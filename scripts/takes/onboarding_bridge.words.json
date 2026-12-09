@@ -1,0 +1,49 @@
+{
+ "line": "Bevor wir loslegen: Darf ich dich kurz kennenlernen?",
+ "said": "Bevor wir loslegen: Darf ich dich kurz kennenlernen?",
+ "trimmed_ms": 720.5,
+ "deltas": [
+  {
+   "text": "Bevor",
+   "start_ms": -520.5,
+   "end_ms": -320.5,
+   "audio_ms": 600
+  },
+  {
+   "text": " wir los",
+   "start_ms": -320.5,
+   "end_ms": -120.5,
+   "audio_ms": 900
+  },
+  {
+   "text": "legen:",
+   "start_ms": -120.5,
+   "end_ms": 79.5,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Darf",
+   "start_ms": 679.5,
+   "end_ms": 879.5,
+   "audio_ms": 1700
+  },
+  {
+   "text": " ich dich",
+   "start_ms": 879.5,
+   "end_ms": 1079.5,
+   "audio_ms": 1900
+  },
+  {
+   "text": " kurz",
+   "start_ms": 1079.5,
+   "end_ms": 1279.5,
+   "audio_ms": 2200
+  },
+  {
+   "text": " kennenlernen?",
+   "start_ms": 1279.5,
+   "end_ms": 1479.5,
+   "audio_ms": 2400
+  }
+ ]
+}

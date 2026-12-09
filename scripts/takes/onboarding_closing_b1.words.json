@@ -1,0 +1,127 @@
+{
+ "line": "Stark… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… mit noch mehr Fluss in deinen Gesprächen!",
+ "said": "Stark… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… mit noch mehr Fluss in deinen Gesprächen!",
+ "trimmed_ms": 1642.3,
+ "deltas": [
+  {
+   "text": "Stark",
+   "start_ms": -642.3,
+   "end_ms": -442.3,
+   "audio_ms": 1500
+  },
+  {
+   "text": "…",
+   "start_ms": -442.3,
+   "end_ms": -242.3,
+   "audio_ms": 1700
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 357.7,
+   "end_ms": 557.7,
+   "audio_ms": 2500
+  },
+  {
+   "text": " weiß",
+   "start_ms": 557.7,
+   "end_ms": 757.7,
+   "audio_ms": 2700
+  },
+  {
+   "text": " ich,",
+   "start_ms": 957.7,
+   "end_ms": 1157.7,
+   "audio_ms": 3100
+  },
+  {
+   "text": " wo du",
+   "start_ms": 1157.7,
+   "end_ms": 1357.7,
+   "audio_ms": 3300
+  },
+  {
+   "text": " stehst",
+   "start_ms": 1357.7,
+   "end_ms": 1557.7,
+   "audio_ms": 3500
+  },
+  {
+   "text": "…",
+   "start_ms": 1557.7,
+   "end_ms": 1757.7,
+   "audio_ms": 3700
+  },
+  {
+   "text": " dann",
+   "start_ms": 2157.7,
+   "end_ms": 2357.7,
+   "audio_ms": 4300
+  },
+  {
+   "text": " können",
+   "start_ms": 2357.7,
+   "end_ms": 2557.7,
+   "audio_ms": 4400
+  },
+  {
+   "text": " wir gerne",
+   "start_ms": 2557.7,
+   "end_ms": 2757.7,
+   "audio_ms": 4600
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 2957.7,
+   "end_ms": 3157.7,
+   "audio_ms": 5000
+  },
+  {
+   "text": "…",
+   "start_ms": 3157.7,
+   "end_ms": 3357.7,
+   "audio_ms": 5200
+  },
+  {
+   "text": " mit",
+   "start_ms": 3757.7,
+   "end_ms": 3957.7,
+   "audio_ms": 5800
+  },
+  {
+   "text": " noch",
+   "start_ms": 3957.7,
+   "end_ms": 4157.7,
+   "audio_ms": 6000
+  },
+  {
+   "text": " mehr",
+   "start_ms": 4157.7,
+   "end_ms": 4357.7,
+   "audio_ms": 6200
+  },
+  {
+   "text": " Fluss",
+   "start_ms": 4357.7,
+   "end_ms": 4557.7,
+   "audio_ms": 6400
+  },
+  {
+   "text": " in deinen",
+   "start_ms": 4757.7,
+   "end_ms": 4957.7,
+   "audio_ms": 6800
+  },
+  {
+   "text": " Gesprächen",
+   "start_ms": 4957.7,
+   "end_ms": 5157.7,
+   "audio_ms": 7000
+  },
+  {
+   "text": "!",
+   "start_ms": 5157.7,
+   "end_ms": 5357.7,
+   "audio_ms": 7100
+  }
+ ]
+}

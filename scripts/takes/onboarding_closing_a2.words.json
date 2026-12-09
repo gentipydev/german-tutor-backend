@@ -1,0 +1,115 @@
+{
+ "line": "Klasse… jetzt weiß ich, wo du stehst… dann können wir gerne gleich mit echten Sätzen loslegen!",
+ "said": "Klasse… jetzt weiß ich, wo du stehst… dann können wir gerne gleich mit echten Sätzen loslegen!",
+ "trimmed_ms": 1434.5,
+ "deltas": [
+  {
+   "text": "Klasse",
+   "start_ms": -434.5,
+   "end_ms": -234.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": "…",
+   "start_ms": -234.5,
+   "end_ms": -34.5,
+   "audio_ms": 1600
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 165.5,
+   "end_ms": 365.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " weiß",
+   "start_ms": 565.5,
+   "end_ms": 765.5,
+   "audio_ms": 2400
+  },
+  {
+   "text": " ich,",
+   "start_ms": 765.5,
+   "end_ms": 965.5,
+   "audio_ms": 2600
+  },
+  {
+   "text": " wo",
+   "start_ms": 1165.5,
+   "end_ms": 1365.5,
+   "audio_ms": 3000
+  },
+  {
+   "text": " du ste",
+   "start_ms": 1365.5,
+   "end_ms": 1565.5,
+   "audio_ms": 3200
+  },
+  {
+   "text": "hst…",
+   "start_ms": 1565.5,
+   "end_ms": 1765.5,
+   "audio_ms": 3400
+  },
+  {
+   "text": " dann",
+   "start_ms": 2365.5,
+   "end_ms": 2565.5,
+   "audio_ms": 4100
+  },
+  {
+   "text": " können",
+   "start_ms": 2565.5,
+   "end_ms": 2765.5,
+   "audio_ms": 4300
+  },
+  {
+   "text": " wir",
+   "start_ms": 2765.5,
+   "end_ms": 2965.5,
+   "audio_ms": 4500
+  },
+  {
+   "text": " gerne",
+   "start_ms": 2965.5,
+   "end_ms": 3165.5,
+   "audio_ms": 4700
+  },
+  {
+   "text": " gleich",
+   "start_ms": 3365.5,
+   "end_ms": 3565.5,
+   "audio_ms": 5100
+  },
+  {
+   "text": " mit",
+   "start_ms": 3765.5,
+   "end_ms": 3965.5,
+   "audio_ms": 5500
+  },
+  {
+   "text": " echten",
+   "start_ms": 3965.5,
+   "end_ms": 4165.5,
+   "audio_ms": 5700
+  },
+  {
+   "text": " Sätzen",
+   "start_ms": 4365.5,
+   "end_ms": 4565.5,
+   "audio_ms": 6100
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 4765.5,
+   "end_ms": 4965.5,
+   "audio_ms": 6500
+  },
+  {
+   "text": "!",
+   "start_ms": 4965.5,
+   "end_ms": 5165.5,
+   "audio_ms": 6700
+  }
+ ]
+}

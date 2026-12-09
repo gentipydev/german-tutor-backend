@@ -1,0 +1,133 @@
+{
+ "line": "Beeindruckend… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… auf Augenhöhe und bis ins Detail!",
+ "said": "Beeindruckend... jetzt weiß ich, wo du stehst... dann können wir gerne loslegen... auf Augenhöhe und bis ins Detail!",
+ "trimmed_ms": 492.0,
+ "deltas": [
+  {
+   "text": "Beeindruck",
+   "start_ms": -492.0,
+   "end_ms": -292.0,
+   "audio_ms": 500
+  },
+  {
+   "text": "end",
+   "start_ms": -292.0,
+   "end_ms": -92.0,
+   "audio_ms": 600
+  },
+  {
+   "text": "... jetzt",
+   "start_ms": 308.0,
+   "end_ms": 508.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " weiß",
+   "start_ms": 708.0,
+   "end_ms": 908.0,
+   "audio_ms": 1600
+  },
+  {
+   "text": " ich,",
+   "start_ms": 1108.0,
+   "end_ms": 1308.0,
+   "audio_ms": 2000
+  },
+  {
+   "text": " wo",
+   "start_ms": 1308.0,
+   "end_ms": 1508.0,
+   "audio_ms": 2200
+  },
+  {
+   "text": " du ste",
+   "start_ms": 1508.0,
+   "end_ms": 1708.0,
+   "audio_ms": 2400
+  },
+  {
+   "text": "hst",
+   "start_ms": 1708.0,
+   "end_ms": 1908.0,
+   "audio_ms": 2600
+  },
+  {
+   "text": "...",
+   "start_ms": 2308.0,
+   "end_ms": 2508.0,
+   "audio_ms": 3200
+  },
+  {
+   "text": " dann",
+   "start_ms": 2708.0,
+   "end_ms": 2908.0,
+   "audio_ms": 3600
+  },
+  {
+   "text": " können",
+   "start_ms": 2908.0,
+   "end_ms": 3108.0,
+   "audio_ms": 3700
+  },
+  {
+   "text": " wir",
+   "start_ms": 3108.0,
+   "end_ms": 3308.0,
+   "audio_ms": 3900
+  },
+  {
+   "text": " gerne",
+   "start_ms": 3308.0,
+   "end_ms": 3508.0,
+   "audio_ms": 4100
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 3508.0,
+   "end_ms": 3708.0,
+   "audio_ms": 4400
+  },
+  {
+   "text": "...",
+   "start_ms": 4108.0,
+   "end_ms": 4308.0,
+   "audio_ms": 5000
+  },
+  {
+   "text": " auf",
+   "start_ms": 4508.0,
+   "end_ms": 4708.0,
+   "audio_ms": 5400
+  },
+  {
+   "text": " Augenhöhe",
+   "start_ms": 4708.0,
+   "end_ms": 4908.0,
+   "audio_ms": 5500
+  },
+  {
+   "text": " und",
+   "start_ms": 5308.0,
+   "end_ms": 5508.0,
+   "audio_ms": 6100
+  },
+  {
+   "text": " bis",
+   "start_ms": 5708.0,
+   "end_ms": 5908.0,
+   "audio_ms": 6500
+  },
+  {
+   "text": " ins",
+   "start_ms": 5908.0,
+   "end_ms": 6108.0,
+   "audio_ms": 6700
+  },
+  {
+   "text": " Detail!",
+   "start_ms": 6108.0,
+   "end_ms": 6308.0,
+   "audio_ms": 6900
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "line": "Sehr gut… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen und an Ausdruck, Tempo und Nuancen feilen!",
+ "said": "Sehr gut… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen und an Ausdruck, Tempo und Nuancen feilen!",
+ "trimmed_ms": 865.7,
+ "deltas": [
+  {
+   "text": "Sehr gut",
+   "start_ms": -665.7,
+   "end_ms": -465.7,
+   "audio_ms": 800
+  },
+  {
+   "text": "…",
+   "start_ms": -465.7,
+   "end_ms": -265.7,
+   "audio_ms": 1000
+  },
+  {
+   "text": " jetzt",
+   "start_ms": -65.7,
+   "end_ms": 134.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": " weiß",
+   "start_ms": 334.3,
+   "end_ms": 534.3,
+   "audio_ms": 1800
+  },
+  {
+   "text": " ich,",
+   "start_ms": 534.3,
+   "end_ms": 734.3,
+   "audio_ms": 2000
+  },
+  {
+   "text": " wo du",
+   "start_ms": 734.3,
+   "end_ms": 934.3,
+   "audio_ms": 2200
+  },
+  {
+   "text": " stehst",
+   "start_ms": 934.3,
+   "end_ms": 1134.3,
+   "audio_ms": 2300
+  },
+  {
+   "text": "…",
+   "start_ms": 1134.3,
+   "end_ms": 1334.3,
+   "audio_ms": 2400
+  },
+  {
+   "text": " dann",
+   "start_ms": 1734.3,
+   "end_ms": 1934.3,
+   "audio_ms": 3000
+  },
+  {
+   "text": " können",
+   "start_ms": 1934.3,
+   "end_ms": 2134.3,
+   "audio_ms": 3200
+  },
+  {
+   "text": " wir",
+   "start_ms": 2134.3,
+   "end_ms": 2334.3,
+   "audio_ms": 3400
+  },
+  {
+   "text": " gerne",
+   "start_ms": 2334.3,
+   "end_ms": 2534.3,
+   "audio_ms": 3700
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 2534.3,
+   "end_ms": 2734.3,
+   "audio_ms": 3900
+  },
+  {
+   "text": " und an",
+   "start_ms": 3334.3,
+   "end_ms": 3534.3,
+   "audio_ms": 4700
+  },
+  {
+   "text": " Ausdruck,",
+   "start_ms": 3534.3,
+   "end_ms": 3734.3,
+   "audio_ms": 4800
+  },
+  {
+   "text": " Tempo",
+   "start_ms": 4134.3,
+   "end_ms": 4334.3,
+   "audio_ms": 5400
+  },
+  {
+   "text": " und Nu",
+   "start_ms": 4734.3,
+   "end_ms": 4934.3,
+   "audio_ms": 6000
+  },
+  {
+   "text": "ancen",
+   "start_ms": 4934.3,
+   "end_ms": 5134.3,
+   "audio_ms": 6100
+  },
+  {
+   "text": " feilen",
+   "start_ms": 5334.3,
+   "end_ms": 5534.3,
+   "audio_ms": 6600
+  },
+  {
+   "text": "!",
+   "start_ms": 5534.3,
+   "end_ms": 5734.3,
+   "audio_ms": 6800
+  }
+ ]
+}

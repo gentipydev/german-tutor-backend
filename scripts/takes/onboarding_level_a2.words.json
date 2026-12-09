@@ -1,0 +1,67 @@
+{
+ "line": "Klasse… da können wir gleich mit echten Sätzen anfangen.",
+ "said": "Klasse … da können wir gleich mit echten Sätzen anfangen.",
+ "trimmed_ms": 1496.2,
+ "deltas": [
+  {
+   "text": "Klasse",
+   "start_ms": -496.2,
+   "end_ms": -296.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " …",
+   "start_ms": -96.2,
+   "end_ms": 103.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " da",
+   "start_ms": 303.8,
+   "end_ms": 503.8,
+   "audio_ms": 2200
+  },
+  {
+   "text": " können",
+   "start_ms": 503.8,
+   "end_ms": 703.8,
+   "audio_ms": 2300
+  },
+  {
+   "text": " wir",
+   "start_ms": 703.8,
+   "end_ms": 903.8,
+   "audio_ms": 2500
+  },
+  {
+   "text": " gleich",
+   "start_ms": 903.8,
+   "end_ms": 1103.8,
+   "audio_ms": 2700
+  },
+  {
+   "text": " mit",
+   "start_ms": 1303.8,
+   "end_ms": 1503.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": " echten",
+   "start_ms": 1703.8,
+   "end_ms": 1903.8,
+   "audio_ms": 3500
+  },
+  {
+   "text": " Sätzen",
+   "start_ms": 1903.8,
+   "end_ms": 2103.8,
+   "audio_ms": 3700
+  },
+  {
+   "text": " anfangen.",
+   "start_ms": 2303.8,
+   "end_ms": 2503.8,
+   "audio_ms": 4100
+  }
+ ]
+}

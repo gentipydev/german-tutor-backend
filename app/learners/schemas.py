@@ -1,0 +1,300 @@
+"""The learner's profile: who they are, their level and goals, and how they
+like to be taught. Stored in `public.learners`. `preferences` is a single
+JSONB column validated here, so adding a preference needs no migration.
+
+Vocabulary, grammar and recurring mistakes come later, with the
+post-session analyzer that fills them in."""
+
+from dataclasses import dataclass
+from datetime import date, datetime
+from enum import StrEnum
+from functools import cache
+from typing import Annotated, Self
+from uuid import UUID
+from zoneinfo import available_timezones
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    computed_field,
+    field_validator,
+    model_validator,
+)
+
+
+class CefrLevel(StrEnum):
+    # Not a CEFR level: a complete beginner, as onboarding's "A0 · Ganz neu".
+    A0 = "A0"
+    A1 = "A1"
+    A2 = "A2"
+    B1 = "B1"
+    B2 = "B2"
+    C1 = "C1"
+    C2 = "C2"
+
+
+class LevelSource(StrEnum):
+    """Where `level` came from, so a better source can overrule a weaker one."""
+
+    DEFAULT = "default"
+    SELF_REPORTED = "self_reported"
+    PLACEMENT = "placement"
+    TUTOR = "tutor"
+
+
+class Goal(StrEnum):
+    TRAVEL = "travel"
+    EXAM = "exam"
+    WORK = "work"
+    RELOCATION = "relocation"
+    STUDY = "study"
+    FAMILY = "family"
+    CULTURE = "culture"
+    DAILY_LIFE = "daily_life"
+    CURIOSITY = "curiosity"
+
+
+class Exam(StrEnum):
+    GOETHE = "goethe"
+    TELC = "telc"
+    TESTDAF = "testdaf"
+    OESD = "oesd"
+    DSH = "dsh"
+    OTHER = "other"
+
+
+class Pace(StrEnum):
+    SLOW = "slow"
+    NORMAL = "normal"
+    NATURAL = "natural"
+
+
+class ExplanationAmount(StrEnum):
+    GERMAN_ONLY = "german_only"
+    WHEN_STUCK = "when_stuck"
+    OFTEN = "often"
+
+
+class Corrections(StrEnum):
+    LIGHT = "light"
+    NORMAL = "normal"
+    THOROUGH = "thorough"
+
+
+class Address(StrEnum):
+    DU = "du"
+    SIE = "sie"
+
+
+class LearningStyle(StrEnum):
+    """How they like to learn, as onboarding asks it ("Wie lernst du am
+    liebsten?"). Each one adds a line to how the tutor teaches them."""
+
+    FREE_SPEAKING = "free_speaking"
+    EVERYDAY_SITUATIONS = "everyday_situations"
+    GENTLE_CORRECTIONS = "gentle_corrections"
+    CLEAR_EXPLANATIONS = "clear_explanations"
+    VOCAB_IN_CONTEXT = "vocab_in_context"
+
+
+LanguageCode = Annotated[str, StringConstraints(pattern=r"^[a-z]{2,3}$")]
+Topic = Annotated[
+    str, StringConstraints(strip_whitespace=True, to_lower=True, min_length=1, max_length=40)
+]
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=60)]
+Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
+
+
+class Preferences(BaseModel):
+    """How they like to be taught. `None` everywhere means "automatic": a
+    default chosen from their level, resolved by the `Learner` properties."""
+
+    # Ignore stored keys a later version removed (writes use the patch).
+    model_config = ConfigDict(extra="ignore")
+
+    voice: str | None = None
+    speaking_pace: Pace | None = None
+    explanations_in: LanguageCode | None = None
+    explanation_amount: ExplanationAmount | None = None
+    corrections: Corrections | None = None
+    address: Address | None = None
+    # In the order they were picked.
+    learning_styles: Annotated[
+        list[LearningStyle], Field(max_length=len(LearningStyle))
+    ] | None = None
+
+    @field_validator("learning_styles")
+    @classmethod
+    def _dedupe(cls, v: list | None) -> list | None:
+        return list(dict.fromkeys(v)) if v is not None else None
+
+
+class PreferencesPatch(Preferences):
+    """Only the keys sent change; an explicit `null` resets one to automatic."""
+
+    model_config = ConfigDict(extra="forbid")
+
+
+class Learner(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    display_name: str | None = None
+    native_language: str | None = None
+    other_languages: list[str] = []
+    timezone: str | None = None
+    level: CefrLevel = CefrLevel.A1
+    level_source: LevelSource = LevelSource.DEFAULT
+    target_level: CefrLevel | None = None
+    target_date: date | None = None
+    goals: list[Goal] = []
+    exam: Exam | None = None
+    goal_note: str | None = None
+    topics: list[str] = []
+    daily_goal_minutes: int | None = None
+    preferences: Preferences = Preferences()
+    onboarded_at: datetime | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+
+    @computed_field
+    @property
+    def onboarded(self) -> bool:
+        return self.onboarded_at is not None
+
+    # The settings the tutor actually uses: their choice, else a level default.
+
+    @property
+    def pace(self) -> Pace:
+        if p := self.preferences.speaking_pace:
+            return p
+        if self.level in (CefrLevel.A0, CefrLevel.A1):
+            return Pace.SLOW
+        if self.level in (CefrLevel.A2, CefrLevel.B1):
+            return Pace.NORMAL
+        return Pace.NATURAL
+
+    @property
+    def explanation_amount(self) -> ExplanationAmount:
+        if a := self.preferences.explanation_amount:
+            return a
+        if self.level in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2):
+            return ExplanationAmount.OFTEN
+        if self.level in (CefrLevel.B1, CefrLevel.B2):
+            return ExplanationAmount.WHEN_STUCK
+        return ExplanationAmount.GERMAN_ONLY
+
+    @property
+    def explanation_language(self) -> str:
+        """ISO code of the language for explanations and translations."""
+        lang = self.preferences.explanations_in or self.native_language or "en"
+        # Explaining German in German isn't a translation; use English.
+        return "en" if lang == "de" else lang
+
+    @property
+    def corrections(self) -> Corrections:
+        if c := self.preferences.corrections:
+            return c
+        # Beginners need to get talking; the advanced want the fine points,
+        # unless they asked to speak freely or to be corrected gently.
+        if self.level in (CefrLevel.A0, CefrLevel.A1):
+            return Corrections.LIGHT
+        if self.level in (CefrLevel.A2, CefrLevel.B1):
+            return Corrections.NORMAL
+        easy = {LearningStyle.FREE_SPEAKING, LearningStyle.GENTLE_CORRECTIONS}
+        if easy.intersection(self.learning_styles):
+            return Corrections.NORMAL
+        return Corrections.THOROUGH
+
+    @property
+    def address(self) -> Address:
+        return self.preferences.address or Address.DU
+
+    @property
+    def learning_styles(self) -> list[LearningStyle]:
+        return self.preferences.learning_styles or []
+
+
+# Fields that are NOT NULL in the table, so a patch can't send `null` for them.
+_NOT_NULL = {"level", "other_languages", "goals", "topics", "preferences", "onboarded"}
+
+
+class LearnerPatch(BaseModel):
+    """`PATCH /v1/me`: only the fields sent change. Onboarding sends its
+    answers here, then `onboarded: true`."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    display_name: Name | None = None
+    native_language: LanguageCode | None = None
+    other_languages: Annotated[list[LanguageCode], Field(max_length=10)] | None = None
+    timezone: str | None = None
+    level: CefrLevel | None = None
+    target_level: CefrLevel | None = None
+    target_date: date | None = None
+    goals: Annotated[list[Goal], Field(max_length=len(Goal))] | None = None
+    exam: Exam | None = None
+    goal_note: Note | None = None
+    topics: Annotated[list[Topic], Field(max_length=15)] | None = None
+    daily_goal_minutes: Annotated[int, Field(ge=1, le=240)] | None = None
+    preferences: PreferencesPatch | None = None
+    onboarded: bool | None = None
+
+    @field_validator("timezone")
+    @classmethod
+    def _known_timezone(cls, v: str | None) -> str | None:
+        if v is not None and v not in _timezones():
+            raise ValueError("unknown IANA timezone")
+        return v
+
+    @field_validator("other_languages", "goals", "topics")
+    @classmethod
+    def _dedupe(cls, v: list | None) -> list | None:
+        return list(dict.fromkeys(v)) if v is not None else None
+
+    @model_validator(mode="after")
+    def _no_nulls_for_required(self) -> Self:
+        for name in self.model_fields_set & _NOT_NULL:
+            if getattr(self, name) is None:
+                raise ValueError(f"{name} cannot be null")
+        return self
+
+    def apply(self, learner: Learner, now: datetime) -> Learner:
+        """The learner with this patch applied (nothing is saved here)."""
+        changes = self.model_dump(exclude_unset=True, exclude={"preferences", "onboarded"})
+        if "level" in changes:
+            changes["level_source"] = LevelSource.SELF_REPORTED
+        if self.preferences is not None:
+            merged = learner.preferences.model_dump(exclude_none=True) | (
+                self.preferences.model_dump(exclude_unset=True)
+            )
+            changes["preferences"] = Preferences.model_validate(merged)
+        if self.onboarded is True and learner.onboarded_at is None:
+            changes["onboarded_at"] = now
+        elif self.onboarded is False:
+            changes["onboarded_at"] = None
+        # Re-validate so the result is exactly what a fresh read would give.
+        return Learner.model_validate(learner.model_dump() | changes)
+
+
+@dataclass(frozen=True)
+class History:
+    """What the tutor needs to know about earlier sessions."""
+
+    sessions: int = 0
+    last_started_at: datetime | None = None
+    last_notes: str | None = None
+
+
+@cache
+def _timezones() -> frozenset[str]:
+    return frozenset(available_timezones())
+
+
+def first_name(full_name: str | None) -> str | None:
+    """What to call someone by default: the first word of their name."""
+    if not full_name or not full_name.split():
+        return None
+    return full_name.split()[0][:60]

@@ -1,0 +1,121 @@
+{
+ "line": "Perfekt… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… ganz entspannt und von Grund auf!",
+ "said": "Perfekt… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… ganz entspannt und von Grund auf!",
+ "trimmed_ms": 1314.5,
+ "deltas": [
+  {
+   "text": "Perfekt",
+   "start_ms": -714.5,
+   "end_ms": -514.5,
+   "audio_ms": 1300
+  },
+  {
+   "text": "…",
+   "start_ms": -314.5,
+   "end_ms": -114.5,
+   "audio_ms": 1700
+  },
+  {
+   "text": " jetzt",
+   "start_ms": -114.5,
+   "end_ms": 85.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": " weiß",
+   "start_ms": 285.5,
+   "end_ms": 485.5,
+   "audio_ms": 2100
+  },
+  {
+   "text": " ich,",
+   "start_ms": 685.5,
+   "end_ms": 885.5,
+   "audio_ms": 2500
+  },
+  {
+   "text": " wo du",
+   "start_ms": 885.5,
+   "end_ms": 1085.5,
+   "audio_ms": 2800
+  },
+  {
+   "text": " stehst",
+   "start_ms": 1085.5,
+   "end_ms": 1285.5,
+   "audio_ms": 2900
+  },
+  {
+   "text": "…",
+   "start_ms": 1685.5,
+   "end_ms": 1885.5,
+   "audio_ms": 3500
+  },
+  {
+   "text": " dann",
+   "start_ms": 1885.5,
+   "end_ms": 2085.5,
+   "audio_ms": 3600
+  },
+  {
+   "text": " können",
+   "start_ms": 2285.5,
+   "end_ms": 2485.5,
+   "audio_ms": 3900
+  },
+  {
+   "text": " wir gerne",
+   "start_ms": 2485.5,
+   "end_ms": 2685.5,
+   "audio_ms": 4100
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 2885.5,
+   "end_ms": 3085.5,
+   "audio_ms": 4400
+  },
+  {
+   "text": "…",
+   "start_ms": 3485.5,
+   "end_ms": 3685.5,
+   "audio_ms": 5100
+  },
+  {
+   "text": " ganz",
+   "start_ms": 3685.5,
+   "end_ms": 3885.5,
+   "audio_ms": 5300
+  },
+  {
+   "text": " entspannt",
+   "start_ms": 4085.5,
+   "end_ms": 4285.5,
+   "audio_ms": 5700
+  },
+  {
+   "text": " und",
+   "start_ms": 4685.5,
+   "end_ms": 4885.5,
+   "audio_ms": 6100
+  },
+  {
+   "text": " von",
+   "start_ms": 4885.5,
+   "end_ms": 5085.5,
+   "audio_ms": 6300
+  },
+  {
+   "text": " Grund",
+   "start_ms": 5085.5,
+   "end_ms": 5285.5,
+   "audio_ms": 6500
+  },
+  {
+   "text": " auf!",
+   "start_ms": 5285.5,
+   "end_ms": 5485.5,
+   "audio_ms": 6600
+  }
+ ]
+}

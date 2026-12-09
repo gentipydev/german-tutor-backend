@@ -1,0 +1,17 @@
+[project]
+name = "german-tutor-backend"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "asyncpg>=0.32",
+    "fastapi[standard]>=0.165.0",
+    "pydantic-settings>=2.16.3",
+    "pyjwt[crypto]>=2.15",
+    "sqlalchemy[asyncio]>=2.1",
+    "websockets>=17.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

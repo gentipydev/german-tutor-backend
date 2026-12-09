@@ -1,0 +1,73 @@
+{
+ "line": "Melde dich mit Google oder Facebook an, dann können wir sprechen.",
+ "said": "Melde dich mit Google oder Facebook an, dann können wir sprechen.",
+ "trimmed_ms": 964.9,
+ "deltas": [
+  {
+   "text": "Melde",
+   "start_ms": -564.9,
+   "end_ms": -364.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " dich",
+   "start_ms": -364.9,
+   "end_ms": -164.9,
+   "audio_ms": 1100
+  },
+  {
+   "text": " mit",
+   "start_ms": -164.9,
+   "end_ms": 35.1,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Google",
+   "start_ms": 35.1,
+   "end_ms": 235.1,
+   "audio_ms": 1500
+  },
+  {
+   "text": " oder",
+   "start_ms": 435.1,
+   "end_ms": 635.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Facebook",
+   "start_ms": 635.1,
+   "end_ms": 835.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": " an,",
+   "start_ms": 1035.1,
+   "end_ms": 1235.1,
+   "audio_ms": 2500
+  },
+  {
+   "text": " dann",
+   "start_ms": 1435.1,
+   "end_ms": 1635.1,
+   "audio_ms": 2800
+  },
+  {
+   "text": " können",
+   "start_ms": 1835.1,
+   "end_ms": 2035.1,
+   "audio_ms": 3100
+  },
+  {
+   "text": " wir sprechen",
+   "start_ms": 2035.1,
+   "end_ms": 2235.1,
+   "audio_ms": 3300
+  },
+  {
+   "text": ".",
+   "start_ms": 2235.1,
+   "end_ms": 2435.1,
+   "audio_ms": 3500
+  }
+ ]
+}

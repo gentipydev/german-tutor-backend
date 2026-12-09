@@ -1,0 +1,37 @@
+{
+ "line": "Wie lernst du am liebsten?",
+ "said": "Wie lernst du am liebsten?",
+ "trimmed_ms": 2030.0,
+ "deltas": [
+  {
+   "text": "Wie lern",
+   "start_ms": -630.0,
+   "end_ms": -430.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": "st",
+   "start_ms": -430.0,
+   "end_ms": -230.0,
+   "audio_ms": 2100
+  },
+  {
+   "text": " du",
+   "start_ms": -230.0,
+   "end_ms": -30.0,
+   "audio_ms": 2300
+  },
+  {
+   "text": " am",
+   "start_ms": -30.0,
+   "end_ms": 170.0,
+   "audio_ms": 2500
+  },
+  {
+   "text": " liebsten?",
+   "start_ms": 170.0,
+   "end_ms": 370.0,
+   "audio_ms": 2700
+  }
+ ]
+}

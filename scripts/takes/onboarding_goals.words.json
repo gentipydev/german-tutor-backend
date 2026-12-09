@@ -1,0 +1,49 @@
+{
+ "line": "Wofür möchtest du Deutsch vor allem nutzen?",
+ "said": "Wofür möchtest du Deutsch vor allem nutzen?",
+ "trimmed_ms": 1091.3,
+ "deltas": [
+  {
+   "text": "Wof",
+   "start_ms": -691.3,
+   "end_ms": -491.3,
+   "audio_ms": 1000
+  },
+  {
+   "text": "ür möchtest",
+   "start_ms": -491.3,
+   "end_ms": -291.3,
+   "audio_ms": 1200
+  },
+  {
+   "text": " du",
+   "start_ms": -91.3,
+   "end_ms": 108.7,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Deutsch",
+   "start_ms": 108.7,
+   "end_ms": 308.7,
+   "audio_ms": 1800
+  },
+  {
+   "text": " vor",
+   "start_ms": 508.7,
+   "end_ms": 708.7,
+   "audio_ms": 2200
+  },
+  {
+   "text": " allem",
+   "start_ms": 708.7,
+   "end_ms": 908.7,
+   "audio_ms": 2400
+  },
+  {
+   "text": " nutzen?",
+   "start_ms": 908.7,
+   "end_ms": 1108.7,
+   "audio_ms": 2600
+  }
+ ]
+}

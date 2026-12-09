@@ -1,0 +1,19 @@
+{
+ "line": "Herzlich willkommen!",
+ "said": "Herzlich willkommen!",
+ "trimmed_ms": 953.9,
+ "deltas": [
+  {
+   "text": "Herzlich",
+   "start_ms": -553.9,
+   "end_ms": -353.9,
+   "audio_ms": 800
+  },
+  {
+   "text": " willkommen!",
+   "start_ms": -353.9,
+   "end_ms": -153.9,
+   "audio_ms": 1000
+  }
+ ]
+}

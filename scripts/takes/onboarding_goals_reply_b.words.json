@@ -1,0 +1,115 @@
+{
+ "line": "Alles klar… dann suche ich Themen aus, die dir wirklich etwas bringen… und jetzt noch eine letzte Frage.",
+ "said": "Alles klar... dann suche ich Themen aus, die dir wirklich etwas bringen... und jetzt noch eine letzte Frage.",
+ "trimmed_ms": 921.5,
+ "deltas": [
+  {
+   "text": "Alles",
+   "start_ms": -721.5,
+   "end_ms": -521.5,
+   "audio_ms": 900
+  },
+  {
+   "text": " klar...",
+   "start_ms": -521.5,
+   "end_ms": -321.5,
+   "audio_ms": 900
+  },
+  {
+   "text": " dann",
+   "start_ms": 478.5,
+   "end_ms": 678.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": " suche",
+   "start_ms": 678.5,
+   "end_ms": 878.5,
+   "audio_ms": 1900
+  },
+  {
+   "text": " ich",
+   "start_ms": 878.5,
+   "end_ms": 1078.5,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Themen",
+   "start_ms": 1078.5,
+   "end_ms": 1278.5,
+   "audio_ms": 2200
+  },
+  {
+   "text": " aus,",
+   "start_ms": 1478.5,
+   "end_ms": 1678.5,
+   "audio_ms": 2500
+  },
+  {
+   "text": " die",
+   "start_ms": 1678.5,
+   "end_ms": 1878.5,
+   "audio_ms": 2800
+  },
+  {
+   "text": " dir",
+   "start_ms": 1878.5,
+   "end_ms": 2078.5,
+   "audio_ms": 3000
+  },
+  {
+   "text": " wirklich",
+   "start_ms": 2078.5,
+   "end_ms": 2278.5,
+   "audio_ms": 3200
+  },
+  {
+   "text": " etwas",
+   "start_ms": 2478.5,
+   "end_ms": 2678.5,
+   "audio_ms": 3600
+  },
+  {
+   "text": " bringen...",
+   "start_ms": 2678.5,
+   "end_ms": 2878.5,
+   "audio_ms": 3700
+  },
+  {
+   "text": " und",
+   "start_ms": 3678.5,
+   "end_ms": 3878.5,
+   "audio_ms": 4400
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 3878.5,
+   "end_ms": 4078.5,
+   "audio_ms": 4600
+  },
+  {
+   "text": " noch",
+   "start_ms": 4278.5,
+   "end_ms": 4478.5,
+   "audio_ms": 4900
+  },
+  {
+   "text": " eine",
+   "start_ms": 4478.5,
+   "end_ms": 4678.5,
+   "audio_ms": 5100
+  },
+  {
+   "text": " letzte",
+   "start_ms": 4678.5,
+   "end_ms": 4878.5,
+   "audio_ms": 5200
+  },
+  {
+   "text": " Frage.",
+   "start_ms": 5078.5,
+   "end_ms": 5278.5,
+   "audio_ms": 5600
+  }
+ ]
+}

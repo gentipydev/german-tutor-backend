@@ -1,0 +1,44 @@
+"""Mirrors `public.tutor_sessions` and `public.session_turns`."""
+
+from datetime import datetime
+from decimal import Decimal
+from uuid import UUID
+
+from sqlalchemy import BigInteger, ForeignKey, Identity, Numeric, Text, func
+from sqlalchemy.orm import Mapped, mapped_column
+
+from app.core.db import Base
+from app.learners.models import CEFR
+
+
+class TutorSessionRow(Base):
+    __tablename__ = "tutor_sessions"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, server_default=func.gen_random_uuid())
+    learner_id: Mapped[UUID] = mapped_column(ForeignKey("learners.id", ondelete="CASCADE"))
+    started_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    ended_at: Mapped[datetime | None]
+    end_reason: Mapped[str | None] = mapped_column(Text)
+    upstream_session_id: Mapped[str | None] = mapped_column(Text)
+    model: Mapped[str] = mapped_column(Text)
+    voice: Mapped[str] = mapped_column(Text)
+    level: Mapped[str] = mapped_column(CEFR)
+    instructions: Mapped[str | None] = mapped_column(Text)
+    billed_seconds: Mapped[Decimal | None] = mapped_column(Numeric)
+    summary: Mapped[str | None] = mapped_column(Text)
+    notes_for_next_time: Mapped[str | None] = mapped_column(Text)
+
+
+class SessionTurnRow(Base):
+    __tablename__ = "session_turns"
+
+    id: Mapped[int] = mapped_column(BigInteger, Identity(always=True), primary_key=True)
+    session_id: Mapped[UUID] = mapped_column(
+        ForeignKey("tutor_sessions.id", ondelete="CASCADE")
+    )
+    seq: Mapped[int]
+    speaker: Mapped[str] = mapped_column(Text)
+    text: Mapped[str] = mapped_column(Text)
+    start_ms: Mapped[int | None]
+    end_ms: Mapped[int | None]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())

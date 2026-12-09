@@ -1,0 +1,115 @@
+{
+ "line": "Gut zu wissen… dann richte ich unsere Gespräche ganz danach aus… bleibt nur noch eine letzte Frage.",
+ "said": "Gut zu wissen... dann richte ich unsere Gespräche ganz danach aus... bleibt nur noch eine letzte Frage.",
+ "trimmed_ms": 1712.6,
+ "deltas": [
+  {
+   "text": "Gut zu",
+   "start_ms": -312.6,
+   "end_ms": -112.6,
+   "audio_ms": 1600
+  },
+  {
+   "text": " wissen",
+   "start_ms": -112.6,
+   "end_ms": 87.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": "...",
+   "start_ms": 487.4,
+   "end_ms": 687.4,
+   "audio_ms": 2400
+  },
+  {
+   "text": " dann",
+   "start_ms": 1087.4,
+   "end_ms": 1287.4,
+   "audio_ms": 3000
+  },
+  {
+   "text": " richte",
+   "start_ms": 1287.4,
+   "end_ms": 1487.4,
+   "audio_ms": 3200
+  },
+  {
+   "text": " ich",
+   "start_ms": 1487.4,
+   "end_ms": 1687.4,
+   "audio_ms": 3400
+  },
+  {
+   "text": " unsere",
+   "start_ms": 1687.4,
+   "end_ms": 1887.4,
+   "audio_ms": 3700
+  },
+  {
+   "text": " Gespräche",
+   "start_ms": 1887.4,
+   "end_ms": 2087.4,
+   "audio_ms": 3700
+  },
+  {
+   "text": " ganz",
+   "start_ms": 2287.4,
+   "end_ms": 2487.4,
+   "audio_ms": 4100
+  },
+  {
+   "text": " danach",
+   "start_ms": 2487.4,
+   "end_ms": 2687.4,
+   "audio_ms": 4200
+  },
+  {
+   "text": " aus",
+   "start_ms": 2887.4,
+   "end_ms": 3087.4,
+   "audio_ms": 4500
+  },
+  {
+   "text": "...",
+   "start_ms": 3287.4,
+   "end_ms": 3487.4,
+   "audio_ms": 4800
+  },
+  {
+   "text": " bleibt",
+   "start_ms": 3687.4,
+   "end_ms": 3887.4,
+   "audio_ms": 5300
+  },
+  {
+   "text": " nur",
+   "start_ms": 4087.4,
+   "end_ms": 4287.4,
+   "audio_ms": 5700
+  },
+  {
+   "text": " noch",
+   "start_ms": 4287.4,
+   "end_ms": 4487.4,
+   "audio_ms": 5900
+  },
+  {
+   "text": " eine",
+   "start_ms": 4487.4,
+   "end_ms": 4687.4,
+   "audio_ms": 6100
+  },
+  {
+   "text": " letzte",
+   "start_ms": 4687.4,
+   "end_ms": 4887.4,
+   "audio_ms": 6400
+  },
+  {
+   "text": " Frage.",
+   "start_ms": 4887.4,
+   "end_ms": 5087.4,
+   "audio_ms": 6500
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "line": "Wunderbar… jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an… dann können wir gerne loslegen!",
+ "said": "Wunderbar… jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an… dann können wir gerne loslegen!",
+ "trimmed_ms": 801.9,
+ "deltas": [
+  {
+   "text": "Wunder",
+   "start_ms": -601.9,
+   "end_ms": -401.9,
+   "audio_ms": 700
+  },
+  {
+   "text": "bar…",
+   "start_ms": -401.9,
+   "end_ms": -201.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 198.1,
+   "end_ms": 398.1,
+   "audio_ms": 1400
+  },
+  {
+   "text": " habe",
+   "start_ms": 598.1,
+   "end_ms": 798.1,
+   "audio_ms": 1700
+  },
+  {
+   "text": " ich ein",
+   "start_ms": 798.1,
+   "end_ms": 998.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " gutes",
+   "start_ms": 998.1,
+   "end_ms": 1198.1,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Bild",
+   "start_ms": 1398.1,
+   "end_ms": 1598.1,
+   "audio_ms": 2400
+  },
+  {
+   "text": " von",
+   "start_ms": 1598.1,
+   "end_ms": 1798.1,
+   "audio_ms": 2600
+  },
+  {
+   "text": " dir",
+   "start_ms": 1798.1,
+   "end_ms": 1998.1,
+   "audio_ms": 2800
+  },
+  {
+   "text": " und",
+   "start_ms": 2198.1,
+   "end_ms": 2398.1,
+   "audio_ms": 3200
+  },
+  {
+   "text": " passe",
+   "start_ms": 2398.1,
+   "end_ms": 2598.1,
+   "audio_ms": 3400
+  },
+  {
+   "text": " mich",
+   "start_ms": 2598.1,
+   "end_ms": 2798.1,
+   "audio_ms": 3600
+  },
+  {
+   "text": " deinem",
+   "start_ms": 2798.1,
+   "end_ms": 2998.1,
+   "audio_ms": 3800
+  },
+  {
+   "text": " Lernstil",
+   "start_ms": 2998.1,
+   "end_ms": 3198.1,
+   "audio_ms": 4000
+  },
+  {
+   "text": " an…",
+   "start_ms": 3598.1,
+   "end_ms": 3798.1,
+   "audio_ms": 4500
+  },
+  {
+   "text": " dann",
+   "start_ms": 3998.1,
+   "end_ms": 4198.1,
+   "audio_ms": 4900
+  },
+  {
+   "text": " können",
+   "start_ms": 4398.1,
+   "end_ms": 4598.1,
+   "audio_ms": 5300
+  },
+  {
+   "text": " wir",
+   "start_ms": 4598.1,
+   "end_ms": 4798.1,
+   "audio_ms": 5500
+  },
+  {
+   "text": " gerne",
+   "start_ms": 4798.1,
+   "end_ms": 4998.1,
+   "audio_ms": 5700
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 4998.1,
+   "end_ms": 5198.1,
+   "audio_ms": 5900
+  },
+  {
+   "text": "!",
+   "start_ms": 5198.1,
+   "end_ms": 5398.1,
+   "audio_ms": 6000
+  }
+ ]
+}
