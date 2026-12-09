@@ -1,6 +1,10 @@
 """The mistakes the brain knows about. The analyzer may only pick these keys;
 the descriptions are our own words, the only text about a mistake that ever
-goes into Nico's prompt, a whisper or a delegation answer."""
+goes into Nico's prompt, a whisper or a delegation answer.
+
+`label_de` and `description_de` are for the learner's notebook only
+(app/notebook): German, never addressing the learner with du or Sie (example
+sentences may), German quotation marks. They never reach a prompt."""
 
 import re
 from dataclasses import dataclass
@@ -21,6 +25,9 @@ class MistakePattern:
     # The level from which it is worth pointing out. None: never whispered or
     # listed (OTHER), only kept.
     min_level: CefrLevel | None
+    # The notebook's German name and explanation (empty for OTHER, never shown).
+    label_de: str = ""
+    description_de: str = ""
 
     @property
     def category(self) -> str:
@@ -31,57 +38,135 @@ A1, A2, B1 = CefrLevel.A1, CefrLevel.A2, CefrLevel.B1
 
 _PATTERNS = [
     MistakePattern("word_order.verb_second", "the verb comes second in a main clause: "
-                   "'Gestern bin ich…', not 'Gestern ich bin…'", A1),
+                   "'Gestern bin ich…', not 'Gestern ich bin…'", A1,
+                   label_de="Verb an Position 2",
+                   description_de="Im Hauptsatz steht das Verb an zweiter Stelle: „Gestern "
+                   "bin ich …“, nicht „Gestern ich bin …“."),
     MistakePattern("word_order.verb_final", "after weil, dass, wenn or ob the verb goes "
-                   "to the end", A2),
+                   "to the end", A2,
+                   label_de="Verb am Ende (weil, dass …)",
+                   description_de="Nach weil, dass, wenn und ob steht das Verb am Ende: "
+                   "„…, weil ich müde bin.“"),
     MistakePattern("word_order.second_verb_end", "the infinitive or participle goes to "
-                   "the end: 'Ich kann heute nicht kommen'", A1),
+                   "the end: 'Ich kann heute nicht kommen'", A1,
+                   label_de="Zweites Verb ans Ende",
+                   description_de="Infinitiv und Partizip stehen am Satzende: „Ich kann "
+                   "heute nicht kommen.“"),
     MistakePattern("word_order.question", "yes/no questions start with the verb; "
-                   "W-questions put it second", A1),
+                   "W-questions put it second", A1,
+                   label_de="Wortstellung in Fragen",
+                   description_de="Ja/Nein-Fragen beginnen mit dem Verb: „Kommst du?“ "
+                   "W-Fragen haben das Verb an Position 2: „Wann kommst du?“"),
     MistakePattern("separable.prefix", "a separable prefix goes to the end: "
-                   "'Ich rufe dich an'", A1),
+                   "'Ich rufe dich an'", A1,
+                   label_de="Trennbare Verben",
+                   description_de="Die Vorsilbe steht am Ende: „Ich rufe dich an.“"),
     MistakePattern("tense.perfekt_auxiliary", "Perfekt with 'sein' for movement or "
-                   "change ('ich bin gegangen'), 'haben' otherwise", A1),
+                   "change ('ich bin gegangen'), 'haben' otherwise", A1,
+                   label_de="Perfekt: sein oder haben?",
+                   description_de="Bewegung und Veränderung mit „sein“: „Ich bin "
+                   "gegangen.“ Sonst mit „haben“."),
     MistakePattern("tense.participle", "the form of the participle: 'gegessen', "
-                   "'gemacht', 'angerufen'", A1),
-    MistakePattern("tense.choice", "a tense that doesn't fit the time", A2),
+                   "'gemacht', 'angerufen'", A1,
+                   label_de="Partizip II",
+                   description_de="Die Form des Partizips: „gegessen“, „gemacht“, "
+                   "„angerufen“."),
+    MistakePattern("tense.choice", "a tense that doesn't fit the time", A2,
+                   label_de="Die passende Zeitform",
+                   description_de="Die Zeitform passt zur Zeit: Was vorbei ist, steht "
+                   "meist im Perfekt."),
     MistakePattern("conjugation.ending", "the verb ending matches the subject: "
-                   "'du gehst', 'er geht'", A1),
+                   "'du gehst', 'er geht'", A1,
+                   label_de="Verbendungen",
+                   description_de="Die Endung passt zum Subjekt: „du gehst“, „er geht“, "
+                   "„wir gehen“."),
     MistakePattern("conjugation.stem_change", "verbs that change their stem: "
-                   "'du fährst', 'er liest', 'sie isst'", A1),
+                   "'du fährst', 'er liest', 'sie isst'", A1,
+                   label_de="Verben mit Vokalwechsel",
+                   description_de="Manche Verben ändern den Vokal: „du fährst“, „er "
+                   "liest“, „sie isst“."),
     MistakePattern("conjugation.modal", "modal verbs: 'ich kann', 'er muss' (no -t), "
-                   "with an infinitive", A1),
-    MistakePattern("gender.noun", "the gender of a noun (der, die, das)", A1),
+                   "with an infinitive", A1,
+                   label_de="Modalverben",
+                   description_de="„ich kann“, „er muss“ (ohne -t), dazu ein Infinitiv am "
+                   "Ende."),
+    MistakePattern("gender.noun", "the gender of a noun (der, die, das)", A1,
+                   label_de="der, die oder das?",
+                   description_de="Jedes Nomen hat sein Genus: der Tisch, die Lampe, das "
+                   "Buch."),
     MistakePattern("article.missing_or_extra", "an article missing, or used where "
-                   "German has none", A1),
+                   "German has none", A1,
+                   label_de="Mit oder ohne Artikel?",
+                   description_de="Ein Artikel fehlt, oder er steht dort, wo Deutsch "
+                   "keinen braucht."),
     MistakePattern("case.accusative", "the accusative for a direct object: "
-                   "'Ich habe einen Bruder'", A1),
+                   "'Ich habe einen Bruder'", A1,
+                   label_de="Akkusativ",
+                   description_de="Das direkte Objekt steht im Akkusativ: „Ich habe einen "
+                   "Bruder.“"),
     MistakePattern("case.dative_preposition", "the dative after mit, bei, von, zu, "
-                   "aus, nach and seit", A1),
+                   "aus, nach and seit", A1,
+                   label_de="Dativ nach mit, bei, von …",
+                   description_de="Nach mit, bei, von, zu, aus, nach und seit kommt der "
+                   "Dativ: „mit meiner Freundin“."),
     MistakePattern("case.accusative_preposition", "the accusative after für, durch, "
-                   "ohne, gegen and um", A2),
+                   "ohne, gegen and um", A2,
+                   label_de="Akkusativ nach für, ohne …",
+                   description_de="Nach für, durch, ohne, gegen und um kommt der "
+                   "Akkusativ: „für meinen Bruder“."),
     MistakePattern("case.two_way_preposition", "'in die Stadt' (where to) against "
-                   "'in der Stadt' (where)", A2),
+                   "'in der Stadt' (where)", A2,
+                   label_de="Wohin oder wo?",
+                   description_de="„in die Stadt“ (wohin?), aber „in der Stadt“ (wo?)."),
     MistakePattern("case.dative_verb", "the dative after helfen, danken, gefallen and "
-                   "gehören", A2),
+                   "gehören", A2,
+                   label_de="Verben mit Dativ",
+                   description_de="helfen, danken, gefallen und gehören brauchen den "
+                   "Dativ: „Ich helfe dir.“"),
     MistakePattern("case.pronoun", "the case of a pronoun: mich/mir, dich/dir, ihn/ihm",
-                   A2),
+                   A2,
+                   label_de="mich oder mir?",
+                   description_de="Das Pronomen im richtigen Fall: mich/mir, dich/dir, "
+                   "ihn/ihm."),
     MistakePattern("adjective.ending", "adjective endings: 'ein guter Freund', "
-                   "'mit dem neuen Auto'", A2),
-    MistakePattern("plural.noun", "the plural form of a noun", A1),
+                   "'mit dem neuen Auto'", A2,
+                   label_de="Adjektivendungen",
+                   description_de="„ein guter Freund“, „mit dem neuen Auto“."),
+    MistakePattern("plural.noun", "the plural form of a noun", A1,
+                   label_de="Pluralformen",
+                   description_de="Die Pluralform des Nomens: die Kinder, die Bücher, die "
+                   "Autos."),
     MistakePattern("preposition.choice", "which preposition: 'nach Hause', "
-                   "'am Montag', 'warten auf'", A1),
+                   "'am Montag', 'warten auf'", A1,
+                   label_de="Die passende Präposition",
+                   description_de="„nach Hause“, „am Montag“, „warten auf“."),
     MistakePattern("negation.nicht_kein", "'kein' before nouns without a definite "
-                   "article, otherwise 'nicht'", A1),
-    MistakePattern("reflexive.pronoun", "the reflexive pronoun: 'ich freue mich'", A2),
+                   "article, otherwise 'nicht'", A1,
+                   label_de="nicht oder kein?",
+                   description_de="„kein“ vor Nomen ohne bestimmten Artikel, sonst "
+                   "„nicht“: „Ich habe kein Auto.“"),
+    MistakePattern("reflexive.pronoun", "the reflexive pronoun: 'ich freue mich'", A2,
+                   label_de="Reflexive Verben",
+                   description_de="Das Reflexivpronomen gehört dazu: „Ich freue mich.“"),
     MistakePattern("word_choice.false_friend", "a word that looks like one in their "
-                   "language but means something else (bekommen is not become)", A1),
+                   "language but means something else (bekommen is not become)", A1,
+                   label_de="Falsche Freunde",
+                   description_de="Das Wort sieht bekannt aus, bedeutet aber etwas "
+                   "anderes: „bekommen“ heißt nicht „become“."),
     MistakePattern("word_choice.other", "a wrong or non-German word where a common "
-                   "German one exists", A1),
+                   "German one exists", A1,
+                   label_de="Das passende Wort",
+                   description_de="Hier passt ein anderes, übliches deutsches Wort besser."),
     MistakePattern("relative.pronoun", "relative pronouns: 'der Mann, den ich kenne'",
-                   B1),
+                   B1,
+                   label_de="Relativpronomen",
+                   description_de="Das Pronomen passt zu Genus und Fall: „der Mann, den "
+                   "ich kenne“."),
     MistakePattern("mood.konjunktiv", "würde, hätte, wäre or könnte for wishes and "
-                   "polite requests", B1),
+                   "polite requests", B1,
+                   label_de="Konjunktiv II",
+                   description_de="würde, hätte, wäre und könnte für Wünsche und höfliche "
+                   "Bitten."),
     MistakePattern(OTHER, "another mistake", None),
 ]
 

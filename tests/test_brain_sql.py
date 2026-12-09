@@ -29,6 +29,32 @@ def test_catalog_keys_match_the_migration_check():
     assert not any('"' in p.description for p in CATALOG.values())
 
 
+def test_every_pattern_has_its_german_notebook_text():
+    """For the learner's notebook only: German, with German quotation marks,
+    never addressing the learner (examples in „…“ may)."""
+    for key, p in CATALOG.items():
+        if key == OTHER:
+            assert p.label_de == p.description_de == ""  # never shown
+            continue
+        assert p.label_de and p.description_de, key
+        text = p.label_de + " " + p.description_de
+        assert '"' not in text and "'" not in text, key
+        assert text.count("„") == text.count("“"), key
+        outside = re.sub(r"„[^“]*“", "", text)
+        assert not re.search(r"\b(du|Sie|dein\w*|Ihr\w*|Ihnen)\b", outside), key
+
+
+def test_the_german_text_never_reaches_a_prompt():
+    from app.brain.analyzer import ANALYZE_PROMPT
+    from app.brain.catalog import describe
+
+    for key, p in CATALOG.items():
+        if key == OTHER:
+            continue
+        assert p.label_de not in ANALYZE_PROMPT and p.description_de not in ANALYZE_PROMPT
+        assert describe(key) == p.description
+
+
 def test_the_migration_keeps_the_new_tables_to_the_backend():
     text = MIGRATION.read_text()
     for table in ("learner_mistakes", "learner_words", "session_findings"):

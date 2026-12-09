@@ -8,7 +8,7 @@ from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.api.routes import client_config, health, live, me
+from app.api.routes import client_config, health, live, me, notebook
 from app.brain.llm import text_model_for
 from app.brain.repository import get_memory_repo
 from app.brain.review import get_jobs, spawner, sweep_forever
@@ -54,6 +54,7 @@ def create_app() -> FastAPI:
     app.include_router(client_config.router, prefix="/v1")
     app.include_router(me.router, prefix="/v1")
     app.include_router(live.router, prefix="/v1")
+    app.include_router(notebook.router, prefix="/v1")
     return app
 
 
