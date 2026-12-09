@@ -172,7 +172,7 @@ def _is_conversation():
 def _session_columns() -> tuple:
     s = TutorSessionRow
     return (s.id, s.started_at, s.ended_at, s.billed_seconds, s.analysis_status,
-            s.analysis_attempts, s.analysis_at)
+            s.analysis_attempts, s.analysis_at, s.recap_de, s.recap_en)
 
 
 def totals_statement(learner_id: UUID):

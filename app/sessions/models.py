@@ -31,6 +31,10 @@ class TutorSessionRow(Base):
     analysis_status: Mapped[str | None] = mapped_column(Text)
     analysis_attempts: Mapped[int] = mapped_column(SmallInteger, server_default="0")
     analysis_at: Mapped[datetime | None]
+    # The learner's recap, for their notebook (written by the review, never
+    # read by Nico). Deferred: loading a whole row never selects them.
+    recap_de: Mapped[str | None] = mapped_column(Text, deferred=True)
+    recap_en: Mapped[str | None] = mapped_column(Text, deferred=True)
 
 
 class SessionTurnRow(Base):

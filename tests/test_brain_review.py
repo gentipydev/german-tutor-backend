@@ -107,9 +107,13 @@ def finding(id_, seq, kind, key=None, confidence=None, **payload) -> StoredFindi
 
 
 def verdict(rejected=(), level="A2", notes="Ask about her new job. Practise verb second.",
-            summary="Mia talked about pizza and books.") -> SessionReview:
-    return SessionReview(summary=summary, notes_for_next_time=notes,
-                         rejected_findings=list(rejected), level=level)
+            summary="Mia talked about pizza and books.",
+            recap_de="Wir haben über Pizza und Bücher gesprochen. Nächstes Mal üben wir "
+                     "das Verb an Position 2.",
+            recap_en="We talked about pizza and books. Next time we'll practise the verb "
+                     "in second place.") -> SessionReview:
+    return SessionReview(summary=summary, notes_for_next_time=notes, recap_de=recap_de,
+                         recap_en=recap_en, rejected_findings=list(rejected), level=level)
 
 
 def analysis(*keys: str) -> ExchangeAnalysis:
@@ -434,3 +438,72 @@ def test_a_failing_job_is_logged(caplog):
 
     asyncio.run(go())
     assert "review x failed" in caplog.text
+
+
+# ---- The learner's recap (NOTEBOOK_HANDOFF.md §2.5) -----------------------------------
+
+def test_review_writes_recap_de_and_en():
+    repo = InMemoryMemories()
+    sid = session(repo, turns=TURNS[:4])
+    repo.findings[sid] = [finding(1, 1, "exchange", seqs=[1]), finding(2, 3, "exchange", seqs=[3])]
+    model = FakeTextModel().reply(verdict())
+    assert review(repo, model, sid) == "done"
+    r = repo.reviews[sid]
+    assert r["recap_de"] == ("Wir haben über Pizza und Bücher gesprochen. Nächstes Mal üben "
+                             "wir das Verb an Position 2.")
+    assert r["recap_en"].startswith("We talked about pizza and books.")
+    assert r["summary"] == "Mia talked about pizza and books."  # Nico's own stays English
+    [call] = model.calls
+    assert call["schema"] is SessionReview
+    assert "recap_de" in call["instructions"] and "never the words" in call["instructions"]
+
+
+def test_recap_is_one_safe_line():
+    repo = InMemoryMemories()
+    sid = session(repo, turns=TURNS[:4])
+    repo.findings[sid] = [finding(1, 1, "exchange", seqs=[1]), finding(2, 3, "exchange", seqs=[3])]
+    messy = 'Wir haben über „Arbeit" gesprochen.\n\n- <b>Super</b>! ' + "Wort " * 100
+    assert review(repo, FakeTextModel().reply(verdict(recap_de=messy, recap_en="so " * 300)),
+                  sid) == "done"
+    r = repo.reviews[sid]
+    for recap in (r["recap_de"], r["recap_en"]):
+        assert "\n" not in recap and '"' not in recap and "„" not in recap and "<" not in recap
+        assert len(recap) <= 400 and len(recap.split()) <= 45
+    assert r["recap_de"].startswith("Wir haben über 'Arbeit' gesprochen. - ‹b›Super‹/b›!")
+    # Nothing written is none at all: the app shows the date and minutes.
+    sid2 = session(repo, turns=TURNS[:4])
+    repo.findings[sid2] = [finding(1, 1, "exchange", seqs=[1]),
+                           finding(2, 3, "exchange", seqs=[3])]
+    assert review(repo, FakeTextModel().reply(verdict(recap_de="  ", recap_en="")),
+                  sid2) == "done"
+    assert repo.reviews[sid2]["recap_de"] is None and repo.reviews[sid2]["recap_en"] is None
+
+
+def test_recap_respects_du_and_sie():
+    from app.brain.review import REVIEW_PROMPT, review_input
+    from app.learners.schemas import Address, Preferences
+
+    for address, said in ((None, "du"), (Address.DU, "du"), (Address.SIE, "Sie")):
+        learner = MIA.model_copy(update={"preferences": Preferences(address=address)})
+        assert f"Form of address: {said}." in review_input(learner, TURNS, [])
+    # The instructions stay one constant, for the prompt cache: the address
+    # comes with the input.
+    assert "form of address given above the transcript (du or Sie)" in REVIEW_PROMPT
+    assert "{" not in REVIEW_PROMPT
+
+
+def test_nico_never_reads_the_recap():
+    """The recap is the learner's: it never goes into Nico's prompt, his
+    whispers or his delegation answers."""
+    from pathlib import Path
+
+    import app.brain
+    import app.learners
+    import app.tutor
+
+    brain = Path(app.brain.__file__).parent
+    readers = [*Path(app.tutor.__file__).parent.glob("*.py"),
+               brain / "desk.py", brain / "coach.py", brain / "session.py",
+               brain / "memory.py", Path(app.learners.__file__).parent / "repository.py"]
+    for path in readers:
+        assert "recap" not in path.read_text(), path

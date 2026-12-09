@@ -90,6 +90,10 @@ class ReviewResult:
     summary: str
     notes: str
     rejected: list[int] = field(default_factory=list)
+    # The learner's recap, for their notebook: German at their level, and
+    # English. None: the review wrote none.
+    recap_de: str | None = None
+    recap_en: str | None = None
 
 
 def tally(findings: list[StoredFinding]) -> tuple[
@@ -423,6 +427,7 @@ class SqlMemoryRepository:
             await db.execute(
                 update(TutorSessionRow).where(TutorSessionRow.id == session_id)
                 .values(summary=result.summary, notes_for_next_time=result.notes,
+                        recap_de=result.recap_de, recap_en=result.recap_en,
                         analysis_status="done", analysis_at=func.now())
             )
         return True
@@ -546,6 +551,7 @@ class InMemoryMemories:
             "learner": learner, "turns": list(turns), "status": status,
             "attempts": attempts, "at": None, "started_at": started_at or now,
             "ended_at": ended_at, "summary": None, "notes": None,
+            "recap_de": None, "recap_en": None,
         }
 
     async def claim(self, session_id: UUID) -> Claim | None:
@@ -608,6 +614,7 @@ class InMemoryMemories:
         fold_words(word_states, words, session_id=session_id, at=at)
         self.words[learner_id] = dict(word_states)
         self.reviews[session_id].update(summary=result.summary, notes=result.notes,
+                                        recap_de=result.recap_de, recap_en=result.recap_en,
                                         status="done", at=datetime.now(UTC))
         return True
 
