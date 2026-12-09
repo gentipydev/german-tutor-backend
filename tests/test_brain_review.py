@@ -16,7 +16,7 @@ from app.brain.memory import (
     fold_patterns,
     fold_words,
 )
-from app.brain.repository import InMemoryMemories, StoredFinding
+from app.brain.repository import InMemoryMemories, ReviewResult, StoredFinding
 from app.brain.review import Jobs, SessionReview, review_session, sweep
 from app.learners.schemas import CefrLevel, Learner
 from app.sessions.transcript import Turn
@@ -351,3 +351,86 @@ def test_the_route_gets_the_brain_the_settings_ask_for():
     on = get_brain_factory(settings(brain_enabled=True), InMemoryMemories())(**kw)
     assert isinstance(off, FallbackBrain) and isinstance(on, LiveSessionBrain)
     assert on.memory.loaded is False  # no memory given: never "a first conversation"
+
+
+
+def test_a_saved_word_counts_once_per_session():
+    states = {("brötchen", "noun"): WordState("Brötchen", "noun", "das", None, "saved",
+                                                saved_at=T0, times_seen=1, first_session_id=S1)}
+    word = WordMemory("Brötchen", "noun", "das", "bread roll", "taught")
+    fold_words(states, [word], session_id=S1, at=T0)  # saved in this very session
+    assert states[("brötchen", "noun")].times_seen == 1
+    assert states[("brötchen", "noun")].gloss == "bread roll"
+    fold_words(states, [word], session_id=S2, at=T0)  # met again later
+    assert states[("brötchen", "noun")].times_seen == 2
+
+
+def test_a_review_that_lost_its_claim_folds_nothing():
+    repo = InMemoryMemories()
+    sid = session(repo, turns=TURNS[:4])
+    repo.findings[sid] = [
+        finding(1, 1, "exchange", seqs=[1]),
+        finding(2, 1, "mistake", "gender.noun", 0.9, said="der Pizza", correct="die Pizza"),
+        finding(3, 3, "exchange", seqs=[3]),
+    ]
+
+    async def go():
+        first = await repo.claim(sid)
+        repo.reviews[sid]["at"] = datetime.now(UTC) - timedelta(minutes=30)  # "stuck"
+        second = await repo.claim(sid)
+        result = ReviewResult("s", "n")
+        late = await repo.apply_review(sid, MIA.id, result, T0, first.attempts)
+        on_time = await repo.apply_review(sid, MIA.id, result, T0, second.attempts)
+        return first.attempts, second.attempts, late, on_time
+
+    assert asyncio.run(go()) == (1, 2, False, True)
+    assert repo.patterns[MIA.id]["gender.noun"].occurrences == 1  # folded once
+
+
+def test_a_running_review_keeps_its_claim_alive():
+    repo = InMemoryMemories()
+    sid = session(repo, turns=TURNS[:4])
+
+    async def go():
+        claim = await repo.claim(sid)
+        repo.reviews[sid]["at"] = datetime.now(UTC) - timedelta(minutes=30)
+        assert await repo.stale() == [sid]  # it looks stuck...
+        await repo.touch(sid, claim.attempts)  # ...until it says it is alive
+        return await repo.stale(), await repo.claim(sid)
+
+    assert asyncio.run(go()) == ([], None)
+
+
+def test_a_review_that_cannot_claim_says_failed():
+    repo = InMemoryMemories()
+    sid = session(repo)
+    repo.fail = ConnectionError("db down")
+    assert review(repo, FakeTextModel(), sid) == "failed"
+
+
+def test_the_review_analyses_what_the_learner_added_after_a_long_mhm():
+    repo = InMemoryMemories()
+    turns = [Turn(0, "tutor", "Was hast du gemacht?"), Turn(1, "learner", "Ich bin gestern ins Kino"),
+             Turn(2, "tutor", "Mhm"), Turn(3, "learner", "gegangen mit meine Freunde und so"),
+             Turn(4, "tutor", "Mit meinen Freunden, schön!")]
+    sid = session(repo, turns=turns)
+    repo.findings[sid] = [finding(1, 1, "exchange", seqs=[1])]  # live saw only the start
+    model = FakeTextModel().reply(analysis("case.dative_preposition")).reply(verdict())
+    assert review(repo, model, sid) == "done"
+    leftover = model.calls[0]["input"]
+    assert "LEARNER: gegangen mit meine Freunde und so" in leftover
+    assert "LEARNER earlier (already checked" in leftover
+    assert "case.dative_preposition" in repo.patterns[MIA.id]
+
+
+def test_a_failing_job_is_logged(caplog):
+    async def boom():
+        raise RuntimeError("review bug")
+
+    async def go():
+        jobs = Jobs()
+        jobs.spawn(boom(), "review x")
+        await asyncio.sleep(0.01)
+
+    asyncio.run(go())
+    assert "review x failed" in caplog.text

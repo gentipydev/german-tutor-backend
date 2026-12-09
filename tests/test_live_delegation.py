@@ -231,7 +231,7 @@ def test_an_error_is_ours_wherever_it_names_our_event():
 
 class BrokenBrain:
     def attach(self, send, send_app, note) -> None:
-        raise RuntimeError("attach bug")
+        pass
 
     def observe(self, raw: str) -> None:
         raise RuntimeError("observe bug")
@@ -248,8 +248,26 @@ def test_a_broken_brain_never_ends_the_conversation(tmp_path):
     assert ended == "client"
     assert app.kinds() == ["session.started", *["session.output_transcript.delta"] * 2]
     text = path.read_text()
-    assert "BRAIN ATTACH FAILED" in text and "BRAIN DETACH FAILED" in text
+    assert "BRAIN DETACH FAILED" in text
     assert text.count("BRAIN OBSERVE FAILED") == 1  # not once per frame
+
+
+class UnattachableBrain(SilentBrain):
+    def attach(self, send, send_app, note) -> None:
+        raise RuntimeError("attach bug")
+
+
+def test_a_brain_that_cannot_attach_is_replaced_by_the_fallback(tmp_path):
+    path = tmp_path / "gpt.log"
+    brain = UnattachableBrain()
+    live = Live([STARTED, delegation("d1")])
+    app = App(enough=acked("session.commentary.appended"))
+    assert run(live, app, brain=brain, live_debug_log=str(path)) == "client"
+    # Delegations are still answered, or he would wait after "Moment" all session.
+    [answer] = live.sent("session.commentary.append")
+    assert (answer["delegation_id"], answer["content"]) == ("d1", NOTHING_TO_LOOK_UP)
+    assert brain.seen == [] and brain.detached == 1
+    assert "BRAIN ATTACH FAILED" in path.read_text()
 
 
 class SlowBrain:

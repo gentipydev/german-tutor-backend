@@ -36,7 +36,7 @@ from app.brain.analyzer import Analysis, analyze, findings_of
 from app.brain.catalog import OTHER, describe
 from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper
 from app.brain.desk import DelegationDesk, DeskTiming
-from app.brain.exchanges import Exchange, exchanges
+from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
 from app.brain.memory import UNLOADED, LearnerMemory, Today
 from app.brain.repository import MemoryRepository, get_memory_repo
@@ -90,7 +90,7 @@ class LiveSessionBrain:
         self.today = Today()
         self.analysed: list[dict] = []  # one entry per exchange looked at
         self._closed_at: dict[int, float] = {}  # learner turn seq -> when it closed
-        self._queued: set[int] = set()  # exchanges queued or passed over
+        self._covered: set[int] = set()  # learner turns queued or passed over
         self._queue: asyncio.Queue[Exchange] | None = None
         self._pending: list = []  # findings not yet written
         self.coach_rules = coach
@@ -143,7 +143,13 @@ class LiveSessionBrain:
             self._usage(raw)
 
     async def detach(self) -> None:
-        await self.tasks.close()
+        """Stops the brain's work, then writes the findings it already has
+        (a moment at most; the review analyses whatever is missing)."""
+        await self.tasks.close(timeout=0.5)
+        try:
+            await asyncio.wait_for(self.flush(), 1.5)
+        except TimeoutError:
+            log.warning("session %s: last findings not written in time", self.session_id)
 
     # ---- For the desk ------------------------------------------------------
 
@@ -191,7 +197,11 @@ class LiveSessionBrain:
         self._take()
         now = self.clock()
         for ex in exchanges(self.turns, self.log.transcript.peek()):
-            if ex.seq in self._queued or ex.learner_open:
+            if ex.learner_open:
+                continue
+            # Usually all of it; after a long "Mhm", only what the learner added.
+            part = uncovered_part(ex, self._covered)
+            if part is None:
                 continue
             if not ex.reply_closed:
                 stopped = self._closed_at.get(ex.last_seq)
@@ -201,13 +211,13 @@ class LiveSessionBrain:
                         if len(ex.reply.split()) <= 2 else self.analysis.reply_wait)
                 if now - stopped < wait:
                     continue
-            self._queued.add(ex.seq)
-            if not ex.worth_analysing:
+            self._covered.update(part.seqs)
+            if not part.worth_analysing:
                 continue
             if len(self.analysed) + self._queue.qsize() >= self.analysis.max_analyses:
-                self.analysed.append({"seq": ex.seq, "skipped": "session cap"})
+                self.analysed.append({"seq": part.seq, "skipped": "session cap"})
                 continue
-            self._queue.put_nowait(ex)
+            self._queue.put_nowait(part)
 
     async def _analyse(self) -> None:
         """One exchange at a time, in order."""

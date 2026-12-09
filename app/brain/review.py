@@ -25,7 +25,7 @@ from pydantic import BaseModel
 from app.brain.analyzer import analyze, findings_of
 from app.brain.base import one_line
 from app.brain.catalog import CATALOG, describe
-from app.brain.exchanges import exchanges
+from app.brain.exchanges import exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
 from app.brain.repository import (
     MemoryRepository,
@@ -119,7 +119,11 @@ async def review_session(
 ) -> str:
     """Reviews one session; returns how it ended (done, skipped, failed, or
     taken: someone else has it, or it needs none)."""
-    claim = await repo.claim(session_id)
+    try:
+        claim = await repo.claim(session_id)
+    except Exception:  # the database is away: the sweep tries again later
+        log.warning("could not claim session %s for its review", session_id, exc_info=True)
+        return "failed"
     if claim is None:
         return "taken"
     try:
@@ -128,7 +132,7 @@ async def review_session(
         if len(learner_turns) < MIN_LEARNER_TURNS:
             await repo.set_status(session_id, "skipped")
             return "skipped"
-        await _analyse_leftovers(session_id, claim.learner_id, data, repo, model, settings)
+        await _analyse_leftovers(session_id, claim, data, repo, model, settings)
         data = await repo.load_session(session_id)
         r = await model.parse(
             SessionReview, model=settings.brain_review_model, instructions=REVIEW_PROMPT,
@@ -141,7 +145,11 @@ async def review_session(
             notes=notes_of(r.value),
             rejected=[i for i in r.value.rejected_findings if i in ids],
         )
-        await repo.apply_review(session_id, claim.learner_id, result, now())
+        if not await repo.apply_review(session_id, claim.learner_id, result, now(),
+                                       claim.attempts):
+            # Taken over by a later attempt while this one ran: it folds instead.
+            log.warning("review of session %s lost its claim; nothing folded", session_id)
+            return "taken"
         log.info("session %s reviewed: %d findings, %d rejected, $%.4f", session_id,
                  len(data.findings), len(result.rejected),
                  r.usage.cost_usd if r.usage else 0.0)
@@ -163,27 +171,26 @@ async def _set(repo: MemoryRepository, session_id: UUID, status: str) -> None:
         log.warning("could not mark session %s %s", session_id, status, exc_info=True)
 
 
-async def _analyse_leftovers(session_id: UUID, learner_id: UUID, data, repo, model,
-                             settings) -> None:
+async def _analyse_leftovers(session_id: UUID, claim, data, repo, model, settings) -> None:
     """The learner turns the live analyzer never got to (the session ended,
-    its findings weren't written, the cap was hit)."""
-    covered_first = {f.turn_seq for f in data.findings if f.kind == "exchange"}
-    covered = set(covered_first)
+    its findings weren't written, the cap was hit, the learner went on after
+    a long "Mhm"). Each one keeps the claim alive."""
+    covered: set[int] = set()
     for f in data.findings:
         if f.kind == "exchange":
-            covered.update(f.payload.get("seqs") or [])
+            covered.update(f.payload.get("seqs") or [f.turn_seq])
     known = sorted({f.pattern_key for f in data.findings
                     if f.kind == "mistake" and f.pattern_key in CATALOG})
-    todo = [ex for ex in exchanges(data.turns)
-            if ex.worth_analysing and ex.seq not in covered_first
-            and not set(ex.seqs) <= covered]
+    parts = [uncovered_part(ex, covered) for ex in exchanges(data.turns)]
+    todo = [p for p in parts if p is not None and p.worth_analysing]
     for ex in todo[:MAX_LEFTOVERS]:
+        await repo.touch(session_id, claim.attempts)
         try:
             a = await analyze(model, settings, data.learner, ex, known)
         except Exception:
             log.warning("review: turn %s not analysed", ex.seq, exc_info=True)
             continue
-        await repo.add_findings(session_id, learner_id, findings_of(a))
+        await repo.add_findings(session_id, claim.learner_id, findings_of(a))
 
 
 # ---- Jobs and the sweep -----------------------------------------------------------
@@ -198,8 +205,13 @@ class Jobs:
     def spawn(self, work, name: str) -> asyncio.Task:
         task = asyncio.get_running_loop().create_task(work, name=name)
         self._tasks.add(task)
-        task.add_done_callback(self._tasks.discard)
+        task.add_done_callback(self._done)
         return task
+
+    def _done(self, task: asyncio.Task) -> None:
+        self._tasks.discard(task)
+        if not task.cancelled() and (e := task.exception()) is not None:
+            log.warning("%s failed", task.get_name(), exc_info=e)
 
     @property
     def running(self) -> int:

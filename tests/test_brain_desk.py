@@ -26,7 +26,8 @@ from app.learners.schemas import CefrLevel, History, Learner
 from app.sessions.transcript import TranscriptAssembler
 from tests.conftest import FakeTextModel, settings
 
-FAST = DeskTiming(settle=0.01, classify=0.2, deadline=0.4, busy_after=0.3, repeat_window=2.0)
+FAST = DeskTiming(settle=0.01, classify=0.2, deadline=0.4, busy_after=0.3, repeat_window=2.0,
+                  save_grace=0.1)
 
 
 class Upstream:
@@ -132,6 +133,11 @@ def test_keywords_find_records_questions_in_german_and_english():
         "Please remember the word Feierabend": Intent.SAVE_WORD,
         "Kannst du mir erklären, wann man der, die und das benutzt?": None,
         "Was heißt eigentlich Stau?": None,
+        # Remembering last time is not saving a word; noticing is not saving.
+        "Do you remember what we did last time?": Intent.LAST_SESSION,
+        "Kannst du dir merken, was wir letztes Mal gemacht haben?": Intent.LAST_SESSION,
+        "Ich habe gemerkt, dass ich Fehler mache.": Intent.MISTAKES,
+        "Welche Vokabeln kenne ich schon?": Intent.WORDS,
     }
     for text, intent in cases.items():
         assert keyword_intent(text) == intent, text
@@ -260,6 +266,8 @@ def test_the_word_is_found_in_the_sentence_when_the_model_cant_help():
     assert guess_word("Merk dir bitte mal Feierabend").lemma == "Feierabend"
     assert guess_word("Please remember the word 'gemütlich'").lemma == "gemütlich"
     assert guess_word("Kannst du dir das merken?") is None
+    assert guess_word("Do you remember what we did?") is None  # no word is named
+    assert guess_word("Can you save this for me?") is None
 
 
 def test_nothing_in_time_sends_the_fallback_once():
@@ -416,3 +424,23 @@ def test_peek_shows_the_open_turn_without_closing_it():
     [closed] = t.take_all()
     assert (closed.seq, closed.text) == (1, "Wie gut ist mein Deutsch?")
     assert t.peek() is None
+
+
+def test_a_records_question_is_never_saved_as_a_word():
+    memories = InMemoryMemories()
+    b, up = brain(model=FakeTextModel().reply(error=RuntimeError("classifier down")),
+                  memories=memories)
+    ask(b, "Do you remember what we did last time?")
+    assert up.answers()[0].startswith("Last conversation (2 days ago)")
+    assert memories.saved == [] and up.app == []
+
+
+def test_a_word_written_just_after_the_deadline_is_still_reported():
+    memories = InMemoryMemories()
+    memories.delay = 0.4  # the write lands after the deadline, within the grace
+    timing = DeskTiming(settle=0.01, classify=0.2, deadline=0.3, busy_after=0.3,
+                        save_grace=0.5)
+    b, up = brain(model=FakeTextModel().reply(brötchen), memories=memories, timing=timing)
+    ask(b, "Kannst du dir das Wort Brötchen merken?", wait=1.5)
+    assert up.answers() == ["Saved to Mia's word list: das Brötchen = 'bread roll'."]
+    assert [e["type"] for e in up.app] == ["tutor.word"]

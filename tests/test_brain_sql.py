@@ -50,7 +50,8 @@ def test_a_saved_word_is_one_upsert_under_the_learners_lock():
     assert "INSERT INTO learner_words" in stmt
     assert "ON CONFLICT (learner_id, lemma_key, pos) DO UPDATE SET" in stmt
     assert "saved_at = %(param_1)s" in stmt or "saved_at =" in stmt
-    assert "source =" in stmt and "times_seen = (learner_words.times_seen +" in stmt
+    assert "source =" in stmt
+    assert "times_seen" not in stmt.split("DO UPDATE SET")[1]  # the review counts sessions
     assert "coalesce(learner_words.article, excluded.article)" in stmt
     assert NewWord("Brötchen").key == "brötchen"
 

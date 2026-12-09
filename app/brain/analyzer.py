@@ -106,10 +106,13 @@ def learner_line(learner: Learner) -> str:
 
 def exchange_block(ex: Exchange, known: list[str]) -> str:
     known_line = ", ".join(k for k in known if k in CATALOG and k != OTHER) or "none"
+    earlier = (f"LEARNER earlier (already checked; context only, don't report it): "
+               f"{_safe(ex.earlier)}\n" if ex.earlier else "")
     return (
         f"KNOWN: {known_line}\n"
         "<exchange>\n"
         f"TUTOR before: {_safe(ex.before)}\n"
+        f"{earlier}"
         f"LEARNER: {_safe(ex.learner)}\n"
         f"TUTOR reply: {_safe(ex.reply)}\n"
         "</exchange>\n"

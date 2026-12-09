@@ -8,7 +8,7 @@ from uuid import uuid4
 
 from app.brain.analyzer import ExchangeAnalysis, MistakeOut, WordOut, clean
 from app.brain.desk import DeskTiming
-from app.brain.exchanges import Exchange, exchanges
+from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.memory import LearnerMemory, PatternMemory
 from app.brain.repository import InMemoryMemories
 from app.brain.session import AnalysisTiming, LiveSessionBrain
@@ -52,7 +52,8 @@ def test_an_exchange_is_question_answer_and_reply():
     assert first == Exchange(1, (1,), "Was hast du gestern gemacht?",
                              "Gestern ich habe Pizza gegessen.",
                              "Ah, gestern habe ich Pizza gegessen! Lecker.",
-                             learner_open=False, reply_closed=True)
+                             learner_open=False, reply_closed=True,
+                             parts=("Gestern ich habe Pizza gegessen.",))
     assert (second.seq, second.before, second.reply) == (
         3, "Ah, gestern habe ich Pizza gegessen! Lecker.", "")
 
@@ -310,3 +311,71 @@ def test_the_brain_numbers_turns_like_the_recorder():
         assert (b.turns == []) is broken
         got = [(t.seq, t.speaker, t.text) for t in [*b.turns, *b.log.transcript.take_all()]]
         assert got == expected
+
+
+def test_only_what_the_learner_added_after_a_long_mhm_is_analysed_again():
+    [ex] = exchanges(turns(("tutor", "Was hast du gemacht?"),
+                           ("learner", "Ich bin gestern ins Kino"), ("tutor", "Mhm"),
+                           ("learner", "gegangen mit meine Freunde und so")))
+    assert uncovered_part(ex, set()) is ex
+    assert uncovered_part(ex, {1, 3}) is None
+    part = uncovered_part(ex, {1})
+    assert (part.seq, part.seqs, part.learner, part.earlier) == (
+        3, (3,), "gegangen mit meine Freunde und so", "Ich bin gestern ins Kino")
+
+
+def test_the_learner_going_on_after_a_long_mhm_is_analysed_too():
+    model = FakeTextModel().reply(result()).reply(result([mistake(
+        key="case.dative_preposition", said="mit meine Freunde", correct="mit meinen Freunden")]))
+    repo = InMemoryMemories()
+    b, *_ = brain(model, repo=repo)
+
+    async def go() -> None:
+        b.plug()
+        for who, text in [("tutor", "Was hast du gestern gemacht?"),
+                          ("learner", "Ich bin gestern ins Kino"), ("tutor", "Mhm")]:
+            b.observe(said(who, text))
+        await asyncio.sleep(0.3)  # a long "Mhm": analysed as it stands
+        for who, text in [("learner", "gegangen mit meine Freunde und so"),
+                          ("tutor", "Ah, mit meinen Freunden! Schön.")]:
+            b.observe(said(who, text))
+        await asyncio.sleep(0.3)
+        await b.detach()
+
+    asyncio.run(go())
+    first, second = model.calls
+    assert "LEARNER: Ich bin gestern ins Kino" in first["input"]
+    assert ("LEARNER earlier (already checked; context only, don't report it): "
+            "Ich bin gestern ins Kino") in second["input"]
+    assert "LEARNER: gegangen mit meine Freunde und so" in second["input"]
+    assert b.today.slips == {"case.dative_preposition": 1}
+    [rows] = repo.findings.values()
+    assert sorted({(f.turn_seq, f.kind) for f in rows if f.kind != "correct_use"}) == [
+        (1, "exchange"), (3, "exchange"), (3, "mistake")]
+
+
+def test_the_last_findings_are_written_when_the_session_ends():
+    repo = InMemoryMemories()
+    b = LiveSessionBrain(
+        learner=MIA, history=History(), memory=LearnerMemory(), session_id=uuid4(),
+        repo=repo, model=FakeTextModel().reply(result([mistake()])),
+        settings=settings(brain_enabled=True), timing=DeskTiming(),
+        analysis=AnalysisTiming(tick=0.01, reply_wait=0.03, flush_every=60.0),
+    )
+
+    async def go() -> None:
+        async def send(e):
+            return "nb_1"
+
+        async def send_app(e):
+            pass
+
+        b.attach(send, send_app, lambda s: None)
+        for who, text in LESSON[:3]:
+            b.observe(said(who, text))
+        await asyncio.sleep(0.2)  # analysed; the next flush would be a minute away
+        await b.detach()
+
+    asyncio.run(go())
+    [rows] = repo.findings.values()
+    assert [(f.turn_seq, f.kind) for f in rows] == [(1, "exchange"), (1, "mistake")]

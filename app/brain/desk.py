@@ -63,29 +63,30 @@ class Intent(StrEnum):
 
 RECORDS = {Intent.PROGRESS, Intent.MISTAKES, Intent.WORDS, Intent.LAST_SESSION}
 
-# Matched against the learner's question, lower-cased, in this order.
-_KEYWORDS: list[tuple[Intent, tuple[str, ...]]] = [
-    (Intent.SAVE_WORD, ("merk", "notier", "speicher", "aufschreib", "schreib dir",
-                        "remember", "save the", "save this", "note down", "write down",
-                        "add it to my list", "my word list")),
-    (Intent.LAST_SESSION, ("letztes mal", "letzte mal", "beim letzten", "letzten gespräch",
-                           "letzte stunde", "zuletzt gemacht", "last time", "last session",
-                           "last lesson")),
-    (Intent.MISTAKES, ("fehler", "falsch", "üben", "verbessern", "mistake", "wrong",
-                       "practise", "practice", "errors")),
-    (Intent.WORDS, ("welche wörter", "wörter gelernt", "neue wörter", "vokabel",
-                    "which words", "what words", "vocabulary", "words have i",
-                    "words did i")),
-    (Intent.PROGRESS, ("wie gut", "mein deutsch", "fortschritt", "niveau",
-                       "besser geworden", "how good", "my level", "my german",
-                       "progress", "how am i doing", "how i'm doing")),
+# Matched as whole words against the learner's question, lower-cased, in
+# this order: "do you remember what we did last time?" is about last time,
+# not a word to save.
+_KEYWORDS: list[tuple[Intent, str]] = [
+    (Intent.LAST_SESSION, r"letzte[ns]? mal|beim letzten mal|letzten gespräch\w*|letzte stunde|"
+                          r"zuletzt gemacht|last time|last session|last lesson"),
+    (Intent.SAVE_WORD, r"merk(?:e|en)? (?:dir|mir)|merken|notier\w*|speicher\w*|aufschreib\w*|"
+                       r"schreib (?:dir|mir)|remember (?:the|this|that) (?:word|phrase)|"
+                       r"save (?:the|this|that) (?:word|phrase)|"
+                       r"(?:note|write) (?:it|this|that) down|"
+                       r"(?:add|put) (?:it|this|that) (?:to|on) my (?:word )?list|my word list"),
+    (Intent.MISTAKES, r"fehler\w*|falsch\w*|üben|verbessern|mistakes?|wrong|practi[cs]e|errors?"),
+    (Intent.WORDS, r"welche wörter|wörter gelernt|neue wörter|vokabel\w*|which words|"
+                   r"what words|vocabulary|words (?:have|did) i"),
+    (Intent.PROGRESS, r"wie gut|mein deutsch|fortschritt\w*|niveau|besser geworden|how good|"
+                      r"my level|my german|progress|how am i doing|how i'?m doing"),
 ]
+_KEYWORD_RES = [(intent, re.compile(rf"\b(?:{words})\b")) for intent, words in _KEYWORDS]
 
 
 def keyword_intent(text: str) -> Intent | None:
     said = " ".join(text.lower().split())
-    for intent, words in _KEYWORDS:
-        if any(w in said for w in words):
+    for intent, pattern in _KEYWORD_RES:
+        if pattern.search(said):
             return intent
     return None
 
@@ -137,6 +138,7 @@ class DeskTiming:
     deadline: float = 4.5  # an answer, whatever happens
     busy_after: float = 10.0  # no whispers this long after an answer
     repeat_window: float = 12.0  # the same question again within this: a loop
+    save_grace: float = 1.0  # past the deadline, for a word that is being written
 
 
 @dataclass
@@ -292,9 +294,11 @@ def ago(then: datetime, now: datetime) -> str:
 _LEMMA = re.compile(r"^[A-Za-zÄÖÜäöüßẞ][A-Za-zÄÖÜäöüßẞ' -]*$")
 _FILLER = {"bitte", "mal", "doch", "das", "den", "die", "der", "dem", "ein", "eine",
            "einen", "wort", "word", "the", "a", "an", "please", "dir", "mir", "noch"}
+# Only explicit ways of naming the word: "remember" alone is too often
+# "do you remember what we did?".
 _TRIGGER = re.compile(
     r"(?:das\s+wort|den\s+ausdruck|das\s+verb|the\s+word|the\s+phrase|merk(?:e|en)?\s+dir|"
-    r"notier(?:e|en)?\s+(?:dir|mir)?|remember|save)\s+(.{1,60})",
+    r"notier(?:e|en)?\s+(?:dir|mir))\s+(.{1,60})",
     re.IGNORECASE,
 )
 
@@ -385,6 +389,7 @@ class DelegationDesk:
         self._last: _Answer | None = None
         self._escalated: set[int | None] = set()
         self._followed_up: set[str] = set()
+        self._saving: dict[str, tuple[asyncio.Future, WordMemory]] = {}
 
     @property
     def busy(self) -> bool:
@@ -423,6 +428,7 @@ class DelegationDesk:
                 content = await self._compose(said, recent, entry)
         except TimeoutError:
             entry["timed_out"] = True
+            content = await self._late_save(delegation_id)
         except Exception:
             log.warning("delegation desk failed", exc_info=True)
             entry["failed"] = True
@@ -512,14 +518,36 @@ class DelegationDesk:
 
     async def _save(self, word: WordMemory, entry: dict) -> str:
         entry["intent"], entry["word"] = Intent.SAVE_WORD, word.lemma
+        did = entry["delegation_id"]
+        # Shielded: the deadline must not cut a write in half, and a write
+        # that lands just after it is still reported (`_late_save`).
+        task = asyncio.ensure_future(self.repo.save_word(
+            self.learner.id, self.session_id,
+            NewWord(word.lemma, word.pos, word.article, word.gloss, "saved"),
+        ))
+        self._saving[did] = (task, word)
         try:
-            result = await self.repo.save_word(
-                self.learner.id, self.session_id,
-                NewWord(word.lemma, word.pos, word.article, word.gloss, "saved"),
-            )
+            result = await asyncio.shield(task)
         except Exception:
+            self._saving.pop(did, None)
             log.warning("could not save a word", exc_info=True)
             return WORD_LIST_FAILED
+        self._saving.pop(did, None)
+        return await self._saved(word, result)
+
+    async def _late_save(self, delegation_id: str) -> str | None:
+        """The answer for a word whose write was still going at the deadline."""
+        pending = self._saving.pop(delegation_id, None)
+        if pending is None:
+            return None
+        task, word = pending
+        try:
+            result = await asyncio.wait_for(asyncio.shield(task), self.timing.save_grace)
+        except Exception:
+            return None
+        return await self._saved(word, result)
+
+    async def _saved(self, word: WordMemory, result) -> str:
         self.saved_words.insert(0, word)
         if self.settings.brain_app_events and result.status == "saved":
             await self.send_app({

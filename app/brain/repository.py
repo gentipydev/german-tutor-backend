@@ -137,11 +137,15 @@ class MemoryRepository(Protocol):
 
     async def set_status(self, session_id: UUID, status: str) -> None: ...
 
+    async def touch(self, session_id: UUID, attempt: int) -> None:
+        """A running review's heartbeat: it isn't stuck, so not re-claimed."""
+
     async def apply_review(self, session_id: UUID, learner_id: UUID,
-                           result: ReviewResult, at: datetime) -> None:
+                           result: ReviewResult, at: datetime, attempt: int) -> bool:
         """In one transaction under the learner's lock: rejects findings,
         folds the rest into their mistakes and words, writes the summary and
-        notes, and marks the session done."""
+        notes, and marks the session done. Only if this review (`attempt`)
+        still holds the claim; returns whether it did."""
 
 
 def learner_lock(learner_id: UUID):
@@ -236,11 +240,10 @@ def save_word_statement(learner_id: UUID, session_id: UUID | None, word: NewWord
     return stmt.on_conflict_do_update(
         index_elements=[LearnerWordRow.learner_id, LearnerWordRow.lemma_key,
                         LearnerWordRow.pos],
-        set_={
+        set_={  # times_seen counts sessions, and the review counts this one
             "saved_at": now,
             "source": "saved",
             "last_seen_at": now,
-            "times_seen": LearnerWordRow.times_seen + 1,
             "article": func.coalesce(LearnerWordRow.article, stmt.excluded.article),
             "gloss": func.coalesce(LearnerWordRow.gloss, stmt.excluded.gloss),
         },
@@ -355,10 +358,31 @@ class SqlMemoryRepository:
                 .values(analysis_status=status, analysis_at=func.now())
             )
 
+    async def touch(self, session_id: UUID, attempt: int) -> None:
+        async with self._sessions() as db, db.begin():
+            await db.execute(
+                update(TutorSessionRow)
+                .where(TutorSessionRow.id == session_id,
+                       TutorSessionRow.analysis_status == "running",
+                       TutorSessionRow.analysis_attempts == attempt)
+                .values(analysis_at=func.now())
+            )
+
     async def apply_review(self, session_id: UUID, learner_id: UUID,
-                           result: ReviewResult, at: datetime) -> None:
+                           result: ReviewResult, at: datetime, attempt: int) -> bool:
         async with self._sessions() as db, db.begin():
             await db.execute(learner_lock(learner_id))
+            # Still ours? A review that ran so long that it was claimed again
+            # must not fold the same session a second time.
+            owned = await db.scalar(
+                select(TutorSessionRow.id)
+                .where(TutorSessionRow.id == session_id,
+                       TutorSessionRow.analysis_status == "running",
+                       TutorSessionRow.analysis_attempts == attempt)
+                .with_for_update()
+            )
+            if owned is None:
+                return False
             if result.rejected:
                 await db.execute(
                     update(SessionFindingRow)
@@ -401,6 +425,7 @@ class SqlMemoryRepository:
                 .values(summary=result.summary, notes_for_next_time=result.notes,
                         analysis_status="done", analysis_at=func.now())
             )
+        return True
 
 
 def stored_of(row: SessionFindingRow) -> StoredFinding:
@@ -492,7 +517,6 @@ class InMemoryMemories:
             old = WordState(lemma=word.lemma, pos=word.pos, article=word.article,
                             gloss=word.gloss, first_seen_at=now, first_session_id=session_id)
         else:
-            old.times_seen += 1
             old.article, old.gloss = old.article or word.article, old.gloss or word.gloss
         old.source, old.saved_at, old.last_seen_at = "saved", now, now
         old.times_seen = max(old.times_seen, 1)
@@ -562,9 +586,18 @@ class InMemoryMemories:
         await self._wait()
         self.reviews[session_id].update(status=status, at=datetime.now(UTC))
 
-    async def apply_review(self, session_id: UUID, learner_id: UUID,
-                           result: ReviewResult, at: datetime) -> None:
+    async def touch(self, session_id: UUID, attempt: int) -> None:
         await self._wait()
+        r = self.reviews[session_id]
+        if r["status"] == "running" and r["attempts"] == attempt:
+            r["at"] = datetime.now(UTC)
+
+    async def apply_review(self, session_id: UUID, learner_id: UUID,
+                           result: ReviewResult, at: datetime, attempt: int) -> bool:
+        await self._wait()
+        r = self.reviews[session_id]
+        if r["status"] != "running" or r["attempts"] != attempt:
+            return False
         rows = self.findings.get(session_id, [])
         rows[:] = [replace(f, rejected=True) if f.id in result.rejected else f for f in rows]
         slips, right, words = tally(rows)
@@ -576,6 +609,7 @@ class InMemoryMemories:
         self.words[learner_id] = dict(word_states)
         self.reviews[session_id].update(summary=result.summary, notes=result.notes,
                                         status="done", at=datetime.now(UTC))
+        return True
 
 
 def _pattern_state(x: PatternMemory | PatternState) -> PatternState:

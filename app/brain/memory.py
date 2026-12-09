@@ -235,8 +235,9 @@ def fold_words(
     at: datetime,
 ) -> dict[tuple[str, str], WordState]:
     """The session's words, merged on (lower-cased lemma, part of speech):
-    counted once per session; an article or gloss fills a gap, never
-    overwrites; a word they saved stays saved."""
+    counted once per session (a word first written in this very session, as
+    when they saved it, is already counted); an article or gloss fills a gap,
+    never overwrites; a word they saved stays saved."""
     seen: set[tuple[str, str]] = set()
     for w in words:
         key = (w.lemma.lower(), w.pos)
@@ -249,10 +250,12 @@ def fold_words(
                 lemma=w.lemma, pos=w.pos, article=w.article, gloss=w.gloss,
                 source=w.source, first_seen_at=at, first_session_id=session_id,
             )
+            s.times_seen = 1
         else:
             s.article = s.article or w.article
             s.gloss = s.gloss or w.gloss
-        s.times_seen += 1
+            if s.first_session_id != session_id:
+                s.times_seen += 1
         s.last_seen_at = at
         s.changed = True
     return states

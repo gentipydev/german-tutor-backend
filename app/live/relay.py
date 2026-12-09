@@ -42,8 +42,8 @@ _CLIENT_EVENTS = {
     "session.close",
 }
 
-# How long the relay waits for a brain to stop.
-_DETACH_TIMEOUT = 2.0
+# How long the relay waits for a brain to stop (it writes its last findings).
+_DETACH_TIMEOUT = 3.0
 
 
 def session_start(
@@ -161,21 +161,26 @@ async def _pass_on(
         except (WebSocketDisconnect, RuntimeError):  # the app has gone
             pass
 
+    active = brain
+    try:
+        brain.attach(send_event, send_app, debug.note)
+    except Exception as e:
+        # A brain that can't start would leave every delegation unanswered:
+        # the fallback takes its place for this session.
+        log.warning("brain failed to attach: %r; using the fallback", e, exc_info=True)
+        debug.note(f"BRAIN ATTACH FAILED {e!r}; the fallback answers delegations")
+        active = FallbackBrain()
+        active.attach(send_event, send_app, debug.note)
+
     failures = itertools.count()
 
     def observe(raw: str) -> None:
         try:
-            brain.observe(raw)
+            active.observe(raw)
         except Exception as e:
             if next(failures) == 0:  # once per session; it would repeat every frame
                 log.warning("brain failed to observe: %r", e, exc_info=True)
                 debug.note(f"BRAIN OBSERVE FAILED {e!r}")
-
-    try:
-        brain.attach(send_event, send_app, debug.note)
-    except Exception as e:
-        log.warning("brain failed to attach: %r", e, exc_info=True)
-        debug.note(f"BRAIN ATTACH FAILED {e!r}")
 
     async def app_to_openai() -> None:
         try:
@@ -190,7 +195,9 @@ async def _pass_on(
                 if kind == "session.instructions.append" and (
                     event.get("delegation_id", "") is not None
                 ):
-                    # Only the brain answers delegations.
+                    # Only the brain answers delegations: a delegation id the
+                    # app sends becomes null, and so does a missing one
+                    # (GPT-Live requires the field). A null passes untouched.
                     event["delegation_id"] = None
                     raw = json.dumps(event, ensure_ascii=False)
                 debug.from_app(raw, forwarded=forward)
@@ -219,6 +226,8 @@ async def _pass_on(
     )
     for t in pending:
         t.cancel()
+    if active is not brain:  # the relay stops the brain it was given
+        await stop_brain(active, debug.note)
     ended = "client" if client in done else "upstream"
     for t in done:
         if (exc := t.exception()) and not isinstance(exc, websockets.ConnectionClosed):

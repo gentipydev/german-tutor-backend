@@ -57,13 +57,9 @@ async def live(
             {"type": "error", "error": {"code": "upstream", "message": str(e)}}
         )
     finally:
-        # Shielded so the session is closed off even if this task is cancelled.
-        await asyncio.shield(_close_off(brain, recorder, reason))
-        if reviews is not None and recorder.session_id is not None:
-            try:  # in the background: gpt-6-sol takes 10–30 s
-                reviews(recorder.session_id)
-            except Exception:
-                log.exception("could not start the session's review")
+        # Shielded so the session is closed off, and its review started, even
+        # if this task is cancelled.
+        await asyncio.shield(_close_off(brain, recorder, reason, reviews))
         try:
             await websocket.close(status.WS_1000_NORMAL_CLOSURE)
         except RuntimeError:
@@ -101,6 +97,12 @@ def _brain_for(
         return FallbackBrain()
 
 
-async def _close_off(brain: LiveBrain, recorder: Recorder, reason: str) -> None:
+async def _close_off(brain: LiveBrain, recorder: Recorder, reason: str,
+                     reviews: ReviewSpawner | None) -> None:
     await stop_brain(brain)
     await recorder.finish(reason)
+    if reviews is not None and recorder.session_id is not None:
+        try:  # in the background: gpt-6-sol takes a while
+            reviews(recorder.session_id)
+        except Exception:
+            log.exception("could not start the session's review")

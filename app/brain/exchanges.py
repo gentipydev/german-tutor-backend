@@ -6,8 +6,8 @@ middle of it. Those pieces are joined here, not in the transcript, so turn
 numbers stay those of `session_turns`. An exchange is known by its first
 learner turn (`seq`) and lists every learner turn it covers (`seqs`)."""
 
-from collections.abc import Sequence
-from dataclasses import dataclass
+from collections.abc import Collection, Sequence
+from dataclasses import dataclass, replace
 
 from app.sessions.transcript import Turn
 
@@ -24,6 +24,8 @@ class Exchange:
     reply: str  # Nico's reply so far ("" if he hasn't answered)
     learner_open: bool = False  # the learner is still speaking
     reply_closed: bool = False  # his reply is over: the learner spoke again
+    parts: tuple[str, ...] = ()  # the learner's words, one per seq
+    earlier: str = ""  # what the learner said before, already analysed: context only
 
     @property
     def last_seq(self) -> int:
@@ -76,8 +78,30 @@ def exchanges(turns: Sequence[Turn], current: Turn | None = None) -> list[Exchan
             reply=reply.text if reply is not None else "",
             learner_open=parts[-1].seq == open_seq,
             reply_closed=reply is not None and reply.seq != open_seq,
+            parts=tuple(p.text for p in parts),
         ))
         if reply is not None and not is_backchannel(reply):
             before = reply.text
         i = j + 1 if reply is not None else j
     return out
+
+
+def uncovered_part(ex: Exchange, covered: Collection[int]) -> Exchange | None:
+    """What of `ex` hasn't been analysed yet: all of it, none of it, or (when
+    the learner went on after a long "Mhm") the turns after the analysed
+    ones, with those as context. Its findings are keyed on its own first turn,
+    so they never collide with the earlier ones."""
+    new = [i for i, s in enumerate(ex.seqs) if s not in covered]
+    if not new:
+        return None
+    if len(new) == len(ex.seqs):
+        return ex
+    texts = ex.parts or (ex.learner,) * len(ex.seqs)
+    return replace(
+        ex,
+        seq=ex.seqs[new[0]],
+        seqs=tuple(ex.seqs[i] for i in new),
+        learner=" ".join(texts[i] for i in new),
+        parts=tuple(texts[i] for i in new),
+        earlier=" ".join(texts[i] for i in range(len(ex.seqs)) if i not in new),
+    )
