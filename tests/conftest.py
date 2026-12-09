@@ -2,6 +2,7 @@
 in-memory learner store and a recorder that keeps everything in memory.
 No test here touches the network or a database (see tests/integration)."""
 
+import asyncio
 import time
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
@@ -11,6 +12,9 @@ import pytest
 from cryptography.hazmat.primitives.asymmetric import ec
 from fastapi.testclient import TestClient
 
+from app.brain.repository import InMemoryMemories, get_memory_repo
+from app.brain.review import get_review_spawner
+from app.brain.session import get_brain_factory
 from app.core.config import Settings, get_settings
 from app.core.security import AuthUser, TokenVerifier, get_verifier
 from app.learners.repository import get_learner_repo
@@ -25,7 +29,9 @@ PRIVATE_KEY = ec.generate_private_key(ec.SECP256R1())
 
 
 def settings(**kw) -> Settings:
+    """Test settings; the real `.env` is never read."""
     return Settings(
+        _env_file=None,
         openai_api_key="sk-test",
         supabase_url=SUPABASE_URL,
         database_url="postgresql://u:p@localhost:5432/test",
@@ -88,6 +94,7 @@ class FakeLearners:
 
 class MemoryRecorder:
     instances: list["MemoryRecorder"] = []
+    session_id: UUID | None = None
 
     def __init__(self, learner: Learner, start_event: dict) -> None:
         self.learner, self.start_event = learner, start_event
@@ -106,17 +113,84 @@ class MemoryRecorder:
         self.finished = reason
 
 
+class FakeTextModel:
+    """Stands in for gpt-6-luna/sol: queued replies, each a value (or a
+    function of the input), an exception to raise, and how long it takes."""
+
+    def __init__(self) -> None:
+        self.replies: list[tuple[object, Exception | None, float]] = []
+        self.calls: list[dict] = []
+
+    def reply(self, value=None, *, error: Exception | None = None,
+              delay: float = 0.0) -> "FakeTextModel":
+        self.replies.append((value, error, delay))
+        return self
+
+    async def parse(self, schema, *, model, instructions, input, effort, timeout,
+                    cache_key=None):
+        from app.brain.llm import ModelFailed, Parsed, Usage
+
+        self.calls.append({"schema": schema, "model": model, "instructions": instructions,
+                           "input": input, "effort": effort, "timeout": timeout})
+        value, error, delay = (self.replies.pop(0) if self.replies
+                               else (None, ModelFailed("no reply queued"), 0.0))
+        async with asyncio.timeout(timeout):
+            await asyncio.sleep(delay)
+        if error is not None:
+            raise error
+        if callable(value):
+            value = value(input)
+        return Parsed(value, Usage(model, 1000, 0, 100), delay)
+
+
+class RecordingBrain:
+    """A brain that answers nothing and keeps what it was given and shown."""
+
+    instances: list["RecordingBrain"] = []
+
+    def __init__(self, **built_with) -> None:
+        self.built_with = built_with
+        self.seen: list[str] = []
+        self.attached = False
+        self.detached = 0
+        RecordingBrain.instances.append(self)
+
+    def attach(self, send, send_app, note) -> None:
+        self.attached = True
+
+    def observe(self, raw: str) -> None:
+        self.seen.append(raw)
+
+    async def detach(self) -> None:
+        self.detached += 1
+
+
 @pytest.fixture
 def learners() -> FakeLearners:
     return FakeLearners()
 
 
 @pytest.fixture
-def client(learners: FakeLearners):
+def memories() -> InMemoryMemories:
+    return InMemoryMemories()
+
+
+@pytest.fixture
+def reviews() -> list:
+    """Session ids whose review the route started."""
+    return []
+
+
+@pytest.fixture
+def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list):
     MemoryRecorder.instances.clear()
+    RecordingBrain.instances.clear()
     app.dependency_overrides[get_settings] = lambda: settings(live_voices="cedar,marin")
     app.dependency_overrides[get_verifier] = lambda: TokenVerifier(ISSUER, StaticKeys())
     app.dependency_overrides[get_learner_repo] = lambda: learners
     app.dependency_overrides[get_recorder_factory] = lambda: MemoryRecorder
+    app.dependency_overrides[get_brain_factory] = lambda: RecordingBrain
+    app.dependency_overrides[get_memory_repo] = lambda: memories
+    app.dependency_overrides[get_review_spawner] = lambda: reviews.append
     yield TestClient(app)
     app.dependency_overrides.clear()

@@ -5,6 +5,7 @@ requires-python = ">=3.13"
 dependencies = [
     "asyncpg>=0.32",
     "fastapi[standard]>=0.165.0",
+    "openai>=3.66.0",
     "pydantic-settings>=2.16.3",
     "pyjwt[crypto]>=2.15",
     "sqlalchemy[asyncio]>=2.1",

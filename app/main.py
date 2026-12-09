@@ -1,3 +1,5 @@
+import asyncio
+import contextlib
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -7,14 +9,33 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.routes import client_config, health, live, me
+from app.brain.llm import text_model_for
+from app.brain.repository import get_memory_repo
+from app.brain.review import get_jobs, spawner, sweep_forever
+from app.core.config import get_settings
 from app.core.db import dispose_engine
 
 log = logging.getLogger(__name__)
 
+# How long session reviews may finish when the server stops; the rest are
+# given back and picked up at the next start.
+DRAIN_SECONDS = 20
+
 
 @asynccontextmanager
-async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    settings = app.dependency_overrides.get(get_settings, get_settings)()
+    sweeper = None
+    if settings.brain_enabled:
+        repo = app.dependency_overrides.get(get_memory_repo, get_memory_repo)()
+        spawn = spawner(repo, text_model_for(settings), settings)
+        sweeper = asyncio.create_task(sweep_forever(repo, spawn))
     yield
+    if sweeper is not None:
+        sweeper.cancel()
+        with contextlib.suppress(asyncio.CancelledError):
+            await sweeper
+    await get_jobs().drain(DRAIN_SECONDS)
     await dispose_engine()
 
 

@@ -1,12 +1,16 @@
+import asyncio
 import json
 from uuid import uuid4
 
 import pytest
 
 from app.api.routes import live as live_route
+from app.brain.base import FallbackBrain
+from app.brain.session import get_brain_factory
+from app.main import app
 from app.learners.schemas import History, Learner
 from app.sessions.transcript import SessionLog, TranscriptAssembler
-from tests.conftest import MemoryRecorder, bearer, make_token
+from tests.conftest import MemoryRecorder, RecordingBrain, bearer, make_token
 
 
 def test_same_speaker_deltas_form_one_turn():
@@ -56,7 +60,8 @@ def test_log_keeps_transcript_id_and_usage_and_ignores_audio():
 def fake_relay(monkeypatch):
     calls = {}
 
-    async def relay(websocket, settings, start, on_event):
+    async def relay(websocket, settings, start, on_event, brain=None):
+        calls["brain"] = brain
         calls["start"] = start
         on_event('{"type": "session.output_transcript.delta", "delta": "Hallo"}')
         await websocket.send_text('{"type": "session.started"}')
@@ -79,6 +84,21 @@ def test_live_session_is_personalised_and_recorded(client, learners, fake_relay)
     assert rec.start_event is fake_relay["start"]
     assert rec.started and rec.finished == "client"
     assert rec.events == ['{"type": "session.output_transcript.delta", "delta": "Hallo"}']
+    # The session's brain is built for this learner and stopped at the end.
+    [brain] = RecordingBrain.instances
+    assert fake_relay["brain"] is brain
+    assert brain.built_with["learner"].id == sub and brain.built_with["session_id"] is None
+    assert brain.detached == 1
+
+
+def test_a_brain_that_cant_be_built_is_replaced_by_the_fallback(client, fake_relay):
+    def broken(**_):
+        raise RuntimeError("no brain today")
+
+    app.dependency_overrides[get_brain_factory] = lambda: broken
+    with client.websocket_connect("/v1/live", headers=bearer()) as ws:
+        ws.receive_text()
+    assert isinstance(fake_relay["brain"], FallbackBrain)
 
 
 def test_live_session_survives_a_database_outage(client, learners, fake_relay):
@@ -90,3 +110,52 @@ def test_live_session_survives_a_database_outage(client, learners, fake_relay):
     with client.websocket_connect("/v1/live", headers=bearer()) as ws:
         ws.receive_text()
     assert "Call them Mia." in fake_relay["start"]["session"]["instructions"]
+
+
+def test_a_memory_outage_never_stops_a_session(client, learners, memories, fake_relay,
+                                               monkeypatch):
+    from app.brain.memory import PatternMemory, WordMemory
+    from app.core.config import get_settings
+    from tests.conftest import settings
+
+    app.dependency_overrides[get_settings] = lambda: settings(brain_enabled=True)
+    monkeypatch.setattr(live_route, "LOAD_TIMEOUT", 0.2)
+    sub = uuid4()
+    learners.rows[sub] = Learner(id=sub, display_name="Mia", level="A2")
+    learners.histories[sub] = History(sessions=2)
+    memories.patterns[sub] = {"gender.noun": PatternMemory("gender.noun", 4, 2)}
+    memories.words[sub] = {("haus", "noun"): WordMemory("Haus", "noun", "das", "house")}
+
+    def connect() -> str:
+        with client.websocket_connect("/v1/live", headers=bearer(make_token(sub))) as ws:
+            ws.receive_text()
+        return fake_relay["start"]["session"]["instructions"]
+
+    text = connect()  # remembered: in the prompt, and handed to the brain
+    assert "What you remember" in text and "das Haus (house)" in text
+    assert "Delegation policy:" in text
+    assert RecordingBrain.instances[-1].built_with["memory"].loaded
+
+    memories.fail = ConnectionError("db down")
+    text = connect()
+    assert "What you remember" not in text and "talked 2 times before" in text
+    assert RecordingBrain.instances[-1].built_with["memory"].loaded is False
+
+    memories.fail, memories.delay = None, 5.0  # too slow: start without it
+    text = connect()
+    assert "What you remember" not in text and "talked 2 times before" in text
+    assert RecordingBrain.instances[-1].built_with["memory"].loaded is False
+
+    memories.delay = 0.0
+    learners.history = lambda _: asyncio.sleep(5)  # a history that never comes
+    text = connect()
+    assert "first conversation" not in text and "talked" not in text
+    assert "What you remember" in text
+
+
+def test_with_the_brain_off_no_memory_is_loaded(client, learners, memories, fake_relay):
+    memories.fail = AssertionError("must not be asked")
+    with client.websocket_connect("/v1/live", headers=bearer()) as ws:
+        ws.receive_text()
+    assert RecordingBrain.instances[-1].built_with["memory"] is None
+    assert "Never delegate" in fake_relay["start"]["session"]["instructions"]

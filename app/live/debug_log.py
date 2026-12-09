@@ -317,6 +317,11 @@ class LiveDebugLog:
         self._frame("US>OAI", raw)
 
     @_safe
+    def to_app(self, raw: str) -> None:
+        """An event the backend itself sends the app (tutor.*)."""
+        self._frame("US>APP", raw)
+
+    @_safe
     def note(self, text: str) -> None:
         self._line(text)
 

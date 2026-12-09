@@ -113,7 +113,7 @@ def test_everything_is_written_down(tmp_path):
         "BINARY 2 B, starts 0102",
         "session.hack", "[NOT FORWARDED]", "NOT JSON",
         "session.input_audio.mute",
-        "US>OAI", "No backend tool is available",
+        "US>OAI", '"event_id": "nb_1"', "There is nothing to look up for this",
         "APP DISCONNECTED code=1001 reason='bye'",
         "CLOSED ended by client",
         "SUMMARY after",
@@ -178,10 +178,12 @@ def test_the_relay_passes_on_the_same_with_the_log_on_or_off(tmp_path):
     ended, got, upstream, observed = off
     assert ended == "client"
     assert [json.loads(r) for r in got] == SENT == [json.loads(r) for r in observed]
-    assert [e["type"] for e in upstream if e["type"] != "session.instructions.append"] == [
+    assert [e["type"] for e in upstream if e["type"] != "session.commentary.append"] == [
         "session.start", *["session.input_audio.append"] * 3, "session.input_audio.mute"
     ]
-    assert sum(e["type"] == "session.instructions.append" for e in upstream) == 1
+    # The delegation is answered once, by the backend.
+    [answer] = [e for e in upstream if e["type"] == "session.commentary.append"]
+    assert answer["delegation_id"] == "d1" and answer["event_id"] == "nb_1"
 
 
 def test_off_writes_nothing(tmp_path, monkeypatch, capsys):

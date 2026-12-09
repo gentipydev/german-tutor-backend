@@ -11,13 +11,16 @@ import logging
 from collections.abc import Callable
 from datetime import UTC, datetime
 from decimal import Decimal
-from typing import Protocol
+from typing import Annotated, Protocol
 from uuid import UUID
+
+from fastapi import Depends
 
 from sqlalchemy import insert, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.core.config import Settings, get_settings
 from app.core.db import get_sessionmaker
 from app.learners.schemas import Learner
 from app.sessions.models import SessionTurnRow, TutorSessionRow
@@ -29,12 +32,18 @@ EndReason = str  # "client" | "upstream" | "error"
 
 
 class Recorder(Protocol):
+    @property
+    def session_id(self) -> UUID | None:
+        """The `tutor_sessions` row, once `start()` has made it."""
+
     async def start(self) -> None: ...
     def observe(self, raw: str) -> None: ...
     async def finish(self, reason: EndReason) -> None: ...
 
 
 class NullRecorder:
+    session_id: UUID | None = None
+
     async def start(self) -> None:
         pass
 
@@ -52,6 +61,7 @@ class SessionRecorder:
         learner: Learner,
         start_event: dict,
         flush_every: float = 5.0,
+        review: bool = False,
     ) -> None:
         s = start_event["session"]
         self._row = {
@@ -61,6 +71,8 @@ class SessionRecorder:
             "level": str(learner.level),
             "instructions": s.get("instructions"),
         }
+        if review:  # the brain reviews it when it ends (app/brain/review.py)
+            self._row["analysis_status"] = "pending"
         self._sessions = sessions
         self._every = flush_every
         self._log = SessionLog()
@@ -153,6 +165,11 @@ class SessionRecorder:
 RecorderFactory = Callable[[Learner, dict], Recorder]
 
 
-def get_recorder_factory() -> RecorderFactory:
+def get_recorder_factory(
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> RecorderFactory:
     sessions = get_sessionmaker()
-    return lambda learner, start_event: SessionRecorder(sessions, learner, start_event)
+    review = settings.brain_enabled
+    return lambda learner, start_event: SessionRecorder(
+        sessions, learner, start_event, review=review
+    )

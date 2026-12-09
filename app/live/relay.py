@@ -4,18 +4,27 @@ The app never sees the OpenAI key or chooses model, voice or prompt: the
 server sends `session.start` itself, then passes audio through. Only the
 client events in `_CLIENT_EVENTS` go upstream; everything from OpenAI goes
 down unchanged, so the app parses the same events it always did. Each
-upstream event is also shown to `on_event` (the session recorder), and with
-`LIVE_DEBUG_LOG` set, everything either way is written down (`LiveDebugLog`).
-"""
+upstream event is also shown to `on_event` (the session recorder) and to the
+session's brain (app/brain/), and with `LIVE_DEBUG_LOG` set, everything either
+way is written down (`LiveDebugLog`).
+
+The brain answers GPT-Live's delegations and may send its own events. They go
+out through one function that marks them as ours (`nb_<n>`), and an error
+GPT-Live raises about one of them is kept from the app: the learner never
+sees our mistakes in red under the orb. Only the brain answers delegations;
+the app can't."""
 
 import asyncio
+import itertools
 import json
 import logging
 from collections.abc import Callable
+from typing import Any
 
 import websockets
 from fastapi import WebSocket, WebSocketDisconnect
 
+from app.brain.base import OUR_PREFIX, FallbackBrain, LiveBrain, parse, refused_event_id
 from app.core.config import Settings
 from app.learners.schemas import History, Learner
 from app.live.debug_log import LiveDebugLog
@@ -33,42 +42,46 @@ _CLIENT_EVENTS = {
     "session.close",
 }
 
+# How long the relay waits for a brain to stop.
+_DETACH_TIMEOUT = 2.0
 
-def session_start(settings: Settings, learner: Learner, history: History = History()) -> dict:
+
+def session_start(
+    settings: Settings,
+    learner: Learner,
+    history: History = History(),
+    memory: Any = None,
+) -> dict:
+    """The `session.start` for this learner. `memory` is their LearnerMemory
+    (app/brain/memory.py) when the brain is on."""
     voice = learner.preferences.voice
     if voice not in settings.allowed_voices:  # unset, or no longer offered
         voice = settings.live_voice
-    return {
-        "type": "session.start",
-        "session": {
-            "model": settings.live_model,
-            "instructions": instructions_for(learner, history),
-            "audio": {
-                "format": {"type": "audio/pcm", "rate": SAMPLE_RATE},
-                "output": {"voice": voice},
-            },
-            "input": [
-                {
-                    "type": "message",
-                    "role": "developer",
-                    "content": [
-                        {"type": "input_text", "text": greeting_for(learner, history)}
-                    ],
-                }
-            ],
+    session: dict = {
+        "model": settings.live_model,
+        "instructions": instructions_for(
+            learner, history, memory=memory, backend=settings.brain_enabled
+        ),
+        "audio": {
+            "format": {"type": "audio/pcm", "rate": SAMPLE_RATE},
+            "output": {"voice": voice},
         },
+        "input": [
+            {
+                "type": "message",
+                "role": "developer",
+                "content": [
+                    {"type": "input_text", "text": greeting_for(learner, history)}
+                ],
+            }
+        ],
     }
-
-
-def _decline_delegation(event: dict) -> str | None:
-    d = event.get("delegation")
-    if not isinstance(d, dict):
-        return None
-    return json.dumps({
-        "type": "session.instructions.append",
-        "delegation_id": d.get("id"),
-        "content": "No backend tool is available. Answer the learner directly yourself.",
-    })
+    if settings.live_ack_delay_ms is not None:
+        session["delegation"] = {
+            "type": "client",
+            "acknowledgement_delay_ms": settings.live_ack_delay_ms,
+        }
+    return {"type": "session.start", "session": session}
 
 
 async def relay(
@@ -76,9 +89,12 @@ async def relay(
     settings: Settings,
     start: dict,
     on_event: Callable[[str], None] = lambda raw: None,
+    brain: LiveBrain | None = None,
 ) -> str:
     """Runs until either side goes. Returns who ended it: "client",
-    "upstream", or "error" if a side failed."""
+    "upstream", or "error" if a side failed. Without a brain, a
+    `FallbackBrain` answers delegations."""
+    brain = brain if brain is not None else FallbackBrain()
     key = settings.openai_api_key.get_secret_value()
     debug = LiveDebugLog.for_session(settings)
     debug.opened(settings.live_endpoint, start)
@@ -90,14 +106,26 @@ async def relay(
             max_size=None,
         ) as upstream:
             debug.connected(upstream)
-            ended = await _pass_on(app_ws, upstream, start, on_event, debug)
+            ended = await _pass_on(app_ws, upstream, start, on_event, debug, brain)
         debug.closed(upstream, ended)
         return ended
     except Exception as e:
         debug.refused(e)
         raise
     finally:
+        # Upstream is closed by now, so the brain's last moments aren't billed.
+        await stop_brain(brain, debug.note)
         debug.finish()
+
+
+async def stop_brain(brain: LiveBrain, note: Callable[[str], None] = lambda s: None) -> None:
+    """Detaches a brain; a brain that fails or hangs here never ends anything."""
+    try:
+        async with asyncio.timeout(_DETACH_TIMEOUT):
+            await brain.detach()
+    except Exception as e:
+        log.warning("brain did not stop cleanly: %r", e)
+        note(f"BRAIN DETACH FAILED {e!r}")
 
 
 async def _pass_on(
@@ -106,23 +134,65 @@ async def _pass_on(
     start: dict,
     on_event: Callable[[str], None],
     debug: LiveDebugLog,
+    brain: LiveBrain,
 ) -> str:
-    async def send(raw: str) -> None:
-        debug.sent(raw)
-        await upstream.send(raw)
+    debug.sent(json.dumps(start))
+    await upstream.send(json.dumps(start))
 
-    await send(json.dumps(start))
+    ids = itertools.count(1)
+
+    async def send_event(event: dict) -> str | None:
+        """Sends one of the brain's events, marked as ours. Returns its id, or
+        None if GPT-Live had gone."""
+        event_id = f"{OUR_PREFIX}{next(ids)}"
+        raw = json.dumps({"type": event["type"], "event_id": event_id, **event})
+        debug.sent(raw)
+        try:
+            await upstream.send(raw)
+        except websockets.ConnectionClosed:
+            return None
+        return event_id
+
+    async def send_app(event: dict) -> None:
+        raw = json.dumps(event, ensure_ascii=False)
+        debug.to_app(raw)
+        try:
+            await app_ws.send_text(raw)
+        except (WebSocketDisconnect, RuntimeError):  # the app has gone
+            pass
+
+    failures = itertools.count()
+
+    def observe(raw: str) -> None:
+        try:
+            brain.observe(raw)
+        except Exception as e:
+            if next(failures) == 0:  # once per session; it would repeat every frame
+                log.warning("brain failed to observe: %r", e, exc_info=True)
+                debug.note(f"BRAIN OBSERVE FAILED {e!r}")
+
+    try:
+        brain.attach(send_event, send_app, debug.note)
+    except Exception as e:
+        log.warning("brain failed to attach: %r", e, exc_info=True)
+        debug.note(f"BRAIN ATTACH FAILED {e!r}")
 
     async def app_to_openai() -> None:
         try:
             while True:
                 raw = await app_ws.receive_text()
-                try:
-                    event = json.loads(raw)
-                except ValueError:
+                event = parse(raw)
+                if event is None:
                     debug.from_app(raw, forwarded=False)
                     continue
-                forward = event.get("type") in _CLIENT_EVENTS
+                kind = event.get("type")
+                forward = kind in _CLIENT_EVENTS
+                if kind == "session.instructions.append" and (
+                    event.get("delegation_id", "") is not None
+                ):
+                    # Only the brain answers delegations.
+                    event["delegation_id"] = None
+                    raw = json.dumps(event, ensure_ascii=False)
                 debug.from_app(raw, forwarded=forward)
                 if forward:
                     await upstream.send(raw)
@@ -134,11 +204,12 @@ async def _pass_on(
             debug.received(raw)
             if isinstance(raw, bytes):
                 continue
-            if '"session.delegation.created"' in raw:
-                reply = _decline_delegation(json.loads(raw))
-                if reply:
-                    await send(reply)
             on_event(raw)
+            observe(raw)
+            if ours := _refusal_of_ours(raw):
+                log.warning("GPT-Live refused the brain's event %s", ours)
+                debug.note(f"KEPT FROM THE APP: the error about {ours}")
+                continue
             await app_ws.send_text(raw)
 
     client = asyncio.create_task(app_to_openai())
@@ -155,3 +226,11 @@ async def _pass_on(
             debug.note(f"RELAY FAILED {exc!r}")
             ended = "error"
     return ended
+
+
+def _refusal_of_ours(raw: str) -> str | None:
+    """The id of our event that this upstream frame is an error about, if any."""
+    if '"error"' not in raw or f'"{OUR_PREFIX}' not in raw:
+        return None
+    event = parse(raw)
+    return refused_event_id(event) if event else None

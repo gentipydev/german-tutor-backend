@@ -1,0 +1,618 @@
+"""Reading and writing what the brain remembers. Each call is one short
+transaction on its own session, like app/learners/repository.py, so a live
+WebSocket never holds a pooled connection. Writes about one learner take the
+same advisory lock, so a review and a word saved mid-session never collide."""
+
+import asyncio
+from dataclasses import dataclass, field, replace
+from datetime import UTC, datetime, timedelta
+from typing import Any, Literal, Protocol
+from uuid import UUID
+
+from sqlalchemy import and_, func, or_, select, tuple_, update
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
+
+from app.brain.memory import (
+    MAX_WORDS,
+    Example,
+    LearnerMemory,
+    PatternMemory,
+    PatternState,
+    WordMemory,
+    WordState,
+    fold_patterns,
+    fold_words,
+    snapshot,
+)
+from app.brain.models import LearnerMistakeRow, LearnerWordRow, SessionFindingRow
+from app.core.db import get_sessionmaker
+from app.learners.models import LearnerRow
+from app.learners.schemas import Learner
+from app.sessions.models import SessionTurnRow, TutorSessionRow
+from app.sessions.transcript import Turn
+
+SURE = 0.8  # mistakes below this confidence are never folded into memory
+MAX_ATTEMPTS = 3
+STUCK_AFTER = timedelta(minutes=10)  # a review "running" this long has died
+SETTLE_AFTER = timedelta(minutes=2)  # the route starts its own review first
+LOST_AFTER = timedelta(hours=3)  # a session never ended: the server died
+
+
+@dataclass(frozen=True)
+class NewWord:
+    lemma: str
+    pos: str = "other"
+    article: str | None = None
+    gloss: str | None = None
+    source: str = "saved"
+
+    @property
+    def key(self) -> str:
+        return self.lemma.lower()
+
+
+@dataclass(frozen=True)
+class SavedWord:
+    status: Literal["saved", "already"]
+    since: datetime | None = None  # for "already": when it was saved
+
+
+@dataclass(frozen=True)
+class Claim:
+    learner_id: UUID
+    attempts: int
+
+
+@dataclass(frozen=True)
+class StoredFinding:
+    id: int
+    turn_seq: int
+    ord: int
+    kind: str
+    pattern_key: str | None
+    payload: dict[str, Any]
+    confidence: float | None
+    rejected: bool = False
+
+
+@dataclass(frozen=True)
+class SessionForReview:
+    learner: Learner
+    turns: list[Turn]
+    findings: list[StoredFinding]
+    started_at: datetime | None = None
+    ended_at: datetime | None = None
+
+
+@dataclass(frozen=True)
+class ReviewResult:
+    summary: str
+    notes: str
+    rejected: list[int] = field(default_factory=list)
+
+
+def tally(findings: list[StoredFinding]) -> tuple[
+        dict[str, list[Example]], dict[str, int], list[WordMemory]]:
+    """A session's unrejected findings: sure slips per pattern, correct uses
+    per pattern, words."""
+    slips: dict[str, list[Example]] = {}
+    right: dict[str, int] = {}
+    words: list[WordMemory] = []
+    for f in findings:
+        if f.rejected:
+            continue
+        p = f.payload or {}
+        if f.kind == "mistake" and f.pattern_key and (f.confidence or 0) >= SURE:
+            slips.setdefault(f.pattern_key, []).append(
+                Example(str(p.get("said", "")), str(p.get("correct", ""))))
+        elif f.kind == "correct_use" and f.pattern_key:
+            right[f.pattern_key] = right.get(f.pattern_key, 0) + 1
+        elif f.kind == "word" and p.get("lemma"):
+            words.append(WordMemory(
+                lemma=str(p["lemma"]), pos=str(p.get("pos") or "other"),
+                article=p.get("article"), gloss=p.get("gloss"),
+                source=str(p.get("source") or "taught")))
+    return slips, right, words
+
+
+class MemoryRepository(Protocol):
+    async def load(self, learner_id: UUID) -> LearnerMemory: ...
+
+    async def save_word(
+        self, learner_id: UUID, session_id: UUID | None, word: NewWord
+    ) -> SavedWord: ...
+
+    async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
+        """Findings (app/brain/analyzer.py `Finding`); a row already there is kept."""
+
+    async def claim(self, session_id: UUID) -> Claim | None:
+        """Takes a session for review, if it is waiting for one (pending, or
+        failed, or running for too long, with attempts left)."""
+
+    async def stale(self, limit: int = 20) -> list[UUID]:
+        """Sessions whose review should have happened by now."""
+
+    async def load_session(self, session_id: UUID) -> SessionForReview: ...
+
+    async def set_status(self, session_id: UUID, status: str) -> None: ...
+
+    async def apply_review(self, session_id: UUID, learner_id: UUID,
+                           result: ReviewResult, at: datetime) -> None:
+        """In one transaction under the learner's lock: rejects findings,
+        folds the rest into their mistakes and words, writes the summary and
+        notes, and marks the session done."""
+
+
+def learner_lock(learner_id: UUID):
+    """`SELECT pg_advisory_xact_lock(…)` for one learner's memory."""
+    return select(func.pg_advisory_xact_lock(func.hashtextextended(str(learner_id), 0)))
+
+
+def findings_statement(session_id: UUID, learner_id: UUID, rows: list):
+    return (
+        pg_insert(SessionFindingRow)
+        .values([
+            {"session_id": session_id, "learner_id": learner_id, "turn_seq": f.turn_seq,
+             "ord": f.ord, "kind": f.kind, "pattern_key": f.pattern_key,
+             "payload": f.payload, "confidence": f.confidence, "model": f.model}
+            for f in rows
+        ])
+        .on_conflict_do_nothing(index_elements=["session_id", "turn_seq", "kind", "ord"])
+    )
+
+
+def claim_statement(session_id: UUID, now: datetime):
+    s = TutorSessionRow
+    return (
+        update(s)
+        .where(
+            s.id == session_id,
+            s.analysis_attempts < MAX_ATTEMPTS,
+            or_(s.analysis_status.in_(("pending", "failed")),
+                and_(s.analysis_status == "running", s.analysis_at < now - STUCK_AFTER)),
+        )
+        .values(analysis_status="running", analysis_attempts=s.analysis_attempts + 1,
+                analysis_at=now)
+        .returning(s.learner_id, s.analysis_attempts)
+    )
+
+
+def stale_statement(now: datetime, limit: int):
+    s = TutorSessionRow
+    over = or_(s.ended_at < now - SETTLE_AFTER,
+               and_(s.ended_at.is_(None), s.started_at < now - LOST_AFTER))
+    return (
+        select(s.id)
+        .where(
+            s.analysis_attempts < MAX_ATTEMPTS,
+            or_(and_(s.analysis_status.in_(("pending", "failed")), over),
+                and_(s.analysis_status == "running", s.analysis_at < now - STUCK_AFTER)),
+        )
+        .order_by(s.started_at)
+        .limit(limit)
+    )
+
+
+def pattern_upsert(learner_id: UUID, s: PatternState):
+    values = {
+        "occurrences": s.occurrences, "sessions_seen": s.sessions_seen,
+        "correct_uses": s.correct_uses, "clean_sessions": s.clean_sessions,
+        "status": s.status, "examples": s.examples, "last_seen_at": s.last_seen_at,
+        "last_session_id": s.last_session_id,
+    }
+    stmt = pg_insert(LearnerMistakeRow).values(
+        learner_id=learner_id, pattern_key=s.key, category=s.key.split(".", 1)[0],
+        first_seen_at=s.first_seen_at, **values,
+    )
+    return stmt.on_conflict_do_update(
+        index_elements=[LearnerMistakeRow.learner_id, LearnerMistakeRow.pattern_key],
+        set_=values,
+    )
+
+
+def word_upsert(learner_id: UUID, s: WordState):
+    stmt = pg_insert(LearnerWordRow).values(
+        learner_id=learner_id, lemma=s.lemma, lemma_key=s.lemma.lower(), pos=s.pos,
+        article=s.article, gloss=s.gloss, source=s.source, saved_at=s.saved_at,
+        times_seen=s.times_seen, first_seen_at=s.first_seen_at,
+        last_seen_at=s.last_seen_at, first_session_id=s.first_session_id,
+    )
+    return stmt.on_conflict_do_update(
+        index_elements=[LearnerWordRow.learner_id, LearnerWordRow.lemma_key,
+                        LearnerWordRow.pos],
+        set_={"article": s.article, "gloss": s.gloss, "times_seen": s.times_seen,
+              "last_seen_at": s.last_seen_at},
+    )
+
+
+def save_word_statement(learner_id: UUID, session_id: UUID | None, word: NewWord,
+                        now: datetime):
+    stmt = pg_insert(LearnerWordRow).values(
+        learner_id=learner_id, lemma=word.lemma, lemma_key=word.key, pos=word.pos,
+        article=word.article, gloss=word.gloss, source="saved", saved_at=now,
+        times_seen=1, first_seen_at=now, last_seen_at=now, first_session_id=session_id,
+    )
+    return stmt.on_conflict_do_update(
+        index_elements=[LearnerWordRow.learner_id, LearnerWordRow.lemma_key,
+                        LearnerWordRow.pos],
+        set_={
+            "saved_at": now,
+            "source": "saved",
+            "last_seen_at": now,
+            "times_seen": LearnerWordRow.times_seen + 1,
+            "article": func.coalesce(LearnerWordRow.article, stmt.excluded.article),
+            "gloss": func.coalesce(LearnerWordRow.gloss, stmt.excluded.gloss),
+        },
+    )
+
+
+class SqlMemoryRepository:
+    def __init__(self, sessions: async_sessionmaker[AsyncSession]) -> None:
+        self._sessions = sessions
+
+    async def load(self, learner_id: UUID) -> LearnerMemory:
+        async with self._sessions() as db:
+            mistakes = (await db.scalars(
+                select(LearnerMistakeRow)
+                .where(LearnerMistakeRow.learner_id == learner_id,
+                       LearnerMistakeRow.status.in_(("active", "improving")))
+                .order_by(LearnerMistakeRow.last_seen_at.desc())
+                .limit(40)
+            )).all()
+            words = (await db.scalars(
+                select(LearnerWordRow)
+                .where(LearnerWordRow.learner_id == learner_id)
+                .order_by(LearnerWordRow.last_seen_at.desc())
+                .limit(MAX_WORDS)
+            )).all()
+            word_count = await db.scalar(
+                select(func.count()).select_from(LearnerWordRow)
+                .where(LearnerWordRow.learner_id == learner_id)
+            )
+            sessions, seconds = (await db.execute(
+                select(func.count(), func.coalesce(func.sum(TutorSessionRow.billed_seconds), 0))
+                .where(TutorSessionRow.learner_id == learner_id)
+            )).one()
+            last = (await db.execute(
+                select(TutorSessionRow.summary, TutorSessionRow.started_at)
+                .where(TutorSessionRow.learner_id == learner_id,
+                       TutorSessionRow.summary.is_not(None))
+                .order_by(TutorSessionRow.started_at.desc())
+                .limit(1)
+            )).first()
+        return snapshot(
+            [pattern_of(r) for r in mistakes],
+            [word_of(r) for r in words],
+            word_count=word_count or 0,
+            sessions=sessions or 0,
+            seconds=float(seconds or 0),
+            last_summary=last.summary if last else None,
+            last_summary_at=last.started_at if last else None,
+        )
+
+    async def save_word(
+        self, learner_id: UUID, session_id: UUID | None, word: NewWord
+    ) -> SavedWord:
+        now = datetime.now(UTC)
+        async with self._sessions() as db, db.begin():
+            await db.execute(learner_lock(learner_id))
+            saved_at = await db.scalar(
+                select(LearnerWordRow.saved_at).where(
+                    LearnerWordRow.learner_id == learner_id,
+                    LearnerWordRow.lemma_key == word.key,
+                    LearnerWordRow.pos == word.pos,
+                )
+            )
+            if saved_at is not None:
+                return SavedWord("already", saved_at)
+            await db.execute(save_word_statement(learner_id, session_id, word, now))
+        return SavedWord("saved", now)
+
+
+    async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
+        if not rows:
+            return
+        async with self._sessions() as db, db.begin():
+            await db.execute(findings_statement(session_id, learner_id, rows))
+
+    async def claim(self, session_id: UUID) -> Claim | None:
+        async with self._sessions() as db, db.begin():
+            row = (await db.execute(claim_statement(session_id, datetime.now(UTC)))).first()
+        return Claim(row.learner_id, row.analysis_attempts) if row else None
+
+    async def stale(self, limit: int = 20) -> list[UUID]:
+        async with self._sessions() as db:
+            return list((await db.scalars(stale_statement(datetime.now(UTC), limit))).all())
+
+    async def load_session(self, session_id: UUID) -> SessionForReview:
+        async with self._sessions() as db:
+            session = await db.get(TutorSessionRow, session_id)
+            if session is None:
+                raise LookupError(session_id)
+            learner = await db.get(LearnerRow, session.learner_id)
+            turns = (await db.scalars(
+                select(SessionTurnRow).where(SessionTurnRow.session_id == session_id)
+                .order_by(SessionTurnRow.seq)
+            )).all()
+            findings = (await db.scalars(
+                select(SessionFindingRow).where(SessionFindingRow.session_id == session_id)
+                .order_by(SessionFindingRow.turn_seq, SessionFindingRow.kind,
+                          SessionFindingRow.ord)
+            )).all()
+        return SessionForReview(
+            learner=Learner.model_validate(learner) if learner else Learner(
+                id=session.learner_id),
+            turns=[Turn(t.seq, t.speaker, t.text, t.start_ms, t.end_ms) for t in turns],
+            findings=[stored_of(f) for f in findings],
+            started_at=session.started_at, ended_at=session.ended_at,
+        )
+
+    async def set_status(self, session_id: UUID, status: str) -> None:
+        async with self._sessions() as db, db.begin():
+            await db.execute(
+                update(TutorSessionRow).where(TutorSessionRow.id == session_id)
+                .values(analysis_status=status, analysis_at=func.now())
+            )
+
+    async def apply_review(self, session_id: UUID, learner_id: UUID,
+                           result: ReviewResult, at: datetime) -> None:
+        async with self._sessions() as db, db.begin():
+            await db.execute(learner_lock(learner_id))
+            if result.rejected:
+                await db.execute(
+                    update(SessionFindingRow)
+                    .where(SessionFindingRow.session_id == session_id,
+                           SessionFindingRow.id.in_(result.rejected))
+                    .values(rejected=True)
+                )
+            # Read again under the lock: what counts is what is there now.
+            rows = (await db.scalars(
+                select(SessionFindingRow).where(SessionFindingRow.session_id == session_id,
+                                                SessionFindingRow.rejected.is_(False))
+            )).all()
+            slips, right, words = tally([stored_of(r) for r in rows])
+            keys = set(slips) | set(right)
+            if keys:
+                current = (await db.scalars(
+                    select(LearnerMistakeRow).where(
+                        LearnerMistakeRow.learner_id == learner_id,
+                        LearnerMistakeRow.pattern_key.in_(keys))
+                )).all()
+                states = {r.pattern_key: state_of(r) for r in current}
+                fold_patterns(states, slips, right, session_id=session_id, at=at)
+                for s in states.values():
+                    if s.changed:
+                        await db.execute(pattern_upsert(learner_id, s))
+            if words:
+                wanted = {(w.lemma.lower(), w.pos) for w in words}
+                current_words = (await db.scalars(
+                    select(LearnerWordRow).where(
+                        LearnerWordRow.learner_id == learner_id,
+                        tuple_(LearnerWordRow.lemma_key, LearnerWordRow.pos).in_(wanted))
+                )).all()
+                word_states = {(r.lemma_key, r.pos): word_state_of(r) for r in current_words}
+                fold_words(word_states, words, session_id=session_id, at=at)
+                for s in word_states.values():
+                    if s.changed:
+                        await db.execute(word_upsert(learner_id, s))
+            await db.execute(
+                update(TutorSessionRow).where(TutorSessionRow.id == session_id)
+                .values(summary=result.summary, notes_for_next_time=result.notes,
+                        analysis_status="done", analysis_at=func.now())
+            )
+
+
+def stored_of(row: SessionFindingRow) -> StoredFinding:
+    return StoredFinding(row.id, row.turn_seq, row.ord, row.kind, row.pattern_key,
+                         dict(row.payload or {}), row.confidence, row.rejected)
+
+
+def state_of(row: LearnerMistakeRow) -> PatternState:
+    return PatternState(
+        key=row.pattern_key, occurrences=row.occurrences, sessions_seen=row.sessions_seen,
+        correct_uses=row.correct_uses, clean_sessions=row.clean_sessions, status=row.status,
+        examples=list(row.examples or []), first_seen_at=row.first_seen_at,
+        last_seen_at=row.last_seen_at, last_session_id=row.last_session_id,
+    )
+
+
+def word_state_of(row: LearnerWordRow) -> WordState:
+    return WordState(
+        lemma=row.lemma, pos=row.pos, article=row.article, gloss=row.gloss,
+        source=row.source, saved_at=row.saved_at, times_seen=row.times_seen,
+        first_seen_at=row.first_seen_at, last_seen_at=row.last_seen_at,
+        first_session_id=row.first_session_id,
+    )
+
+
+def pattern_of(row: LearnerMistakeRow) -> PatternMemory:
+    examples = tuple(
+        Example(str(e.get("said", "")), str(e.get("correct", "")))
+        for e in (row.examples or []) if isinstance(e, dict)
+    )
+    return PatternMemory(
+        key=row.pattern_key, occurrences=row.occurrences, sessions_seen=row.sessions_seen,
+        status=row.status, examples=examples, last_seen_at=row.last_seen_at,
+    )
+
+
+def word_of(row: LearnerWordRow) -> WordMemory:
+    return WordMemory(
+        lemma=row.lemma, pos=row.pos, article=row.article, gloss=row.gloss,
+        source=row.source, saved_at=row.saved_at, last_seen_at=row.last_seen_at,
+    )
+
+
+class InMemoryMemories:
+    """The same, kept in memory: for tests and the live probe. Patterns and
+    words may be given as the frozen memory types (seeding) or as states."""
+
+    def __init__(self) -> None:
+        self.patterns: dict[UUID, dict[str, PatternMemory | PatternState]] = {}
+        self.words: dict[UUID, dict[tuple[str, str], WordMemory | WordState]] = {}
+        self.sessions: dict[UUID, tuple[int, float]] = {}  # count, seconds
+        self.summaries: dict[UUID, tuple[str, datetime]] = {}
+        self.fail: Exception | None = None
+        self.delay = 0.0
+        self.saved: list[tuple[UUID, UUID | None, NewWord]] = []
+        self.findings: dict[UUID, list[StoredFinding]] = {}  # session id -> rows
+        self.reviews: dict[UUID, dict[str, Any]] = {}  # session id -> its review state
+        self._ids = 0
+
+    async def _wait(self) -> None:
+        if self.delay:
+            await asyncio.sleep(self.delay)
+        if self.fail:
+            raise self.fail
+
+    async def load(self, learner_id: UUID) -> LearnerMemory:
+        await self._wait()
+        words = [_word_memory(w) for w in self.words.get(learner_id, {}).values()]
+        count, seconds = self.sessions.get(learner_id, (0, 0.0))
+        summary = self.summaries.get(learner_id)
+        return snapshot(
+            [_pattern_memory(p) for p in self.patterns.get(learner_id, {}).values()], words,
+            word_count=len(words), sessions=count, seconds=seconds,
+            last_summary=summary[0] if summary else None,
+            last_summary_at=summary[1] if summary else None,
+        )
+
+    async def save_word(
+        self, learner_id: UUID, session_id: UUID | None, word: NewWord
+    ) -> SavedWord:
+        await self._wait()
+        now = datetime.now(UTC)
+        words = self.words.setdefault(learner_id, {})
+        old = words.get((word.key, word.pos))
+        old = _word_state(old) if old is not None else None
+        if old is not None and old.saved_at is not None:
+            return SavedWord("already", old.saved_at)
+        if old is None:
+            old = WordState(lemma=word.lemma, pos=word.pos, article=word.article,
+                            gloss=word.gloss, first_seen_at=now, first_session_id=session_id)
+        else:
+            old.times_seen += 1
+            old.article, old.gloss = old.article or word.article, old.gloss or word.gloss
+        old.source, old.saved_at, old.last_seen_at = "saved", now, now
+        old.times_seen = max(old.times_seen, 1)
+        words[(word.key, word.pos)] = old
+        self.saved.append((learner_id, session_id, word))
+        return SavedWord("saved", now)
+
+    async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
+        await self._wait()
+        kept = self.findings.setdefault(session_id, [])
+        have = {(f.turn_seq, f.kind, f.ord) for f in kept}
+        for f in rows:
+            if (f.turn_seq, f.kind, f.ord) in have:
+                continue
+            self._ids += 1
+            kept.append(StoredFinding(self._ids, f.turn_seq, f.ord, f.kind, f.pattern_key,
+                                      dict(f.payload), f.confidence))
+
+    # ---- The review ---------------------------------------------------------------
+
+    def add_session(self, session_id: UUID, learner: Learner, turns: list[Turn], *,
+                    status: str | None = "pending", attempts: int = 0,
+                    started_at: datetime | None = None,
+                    ended_at: datetime | None = None) -> None:
+        now = datetime.now(UTC)
+        self.reviews[session_id] = {
+            "learner": learner, "turns": list(turns), "status": status,
+            "attempts": attempts, "at": None, "started_at": started_at or now,
+            "ended_at": ended_at, "summary": None, "notes": None,
+        }
+
+    async def claim(self, session_id: UUID) -> Claim | None:
+        await self._wait()
+        r = self.reviews.get(session_id)
+        now = datetime.now(UTC)
+        if r is None or r["attempts"] >= MAX_ATTEMPTS:
+            return None
+        if not (r["status"] in ("pending", "failed")
+                or (r["status"] == "running" and r["at"] < now - STUCK_AFTER)):
+            return None
+        r.update(status="running", attempts=r["attempts"] + 1, at=now)
+        return Claim(r["learner"].id, r["attempts"])
+
+    async def stale(self, limit: int = 20) -> list[UUID]:
+        await self._wait()
+        now = datetime.now(UTC)
+        out = []
+        for sid, r in sorted(self.reviews.items(), key=lambda kv: kv[1]["started_at"]):
+            if r["attempts"] >= MAX_ATTEMPTS:
+                continue
+            ended = r["ended_at"]
+            over = (ended is not None and ended < now - SETTLE_AFTER) or (
+                ended is None and r["started_at"] < now - LOST_AFTER)
+            if (r["status"] in ("pending", "failed") and over) or (
+                    r["status"] == "running" and r["at"] < now - STUCK_AFTER):
+                out.append(sid)
+        return out[:limit]
+
+    async def load_session(self, session_id: UUID) -> SessionForReview:
+        await self._wait()
+        r = self.reviews[session_id]
+        return SessionForReview(r["learner"], list(r["turns"]),
+                                list(self.findings.get(session_id, [])),
+                                r["started_at"], r["ended_at"])
+
+    async def set_status(self, session_id: UUID, status: str) -> None:
+        await self._wait()
+        self.reviews[session_id].update(status=status, at=datetime.now(UTC))
+
+    async def apply_review(self, session_id: UUID, learner_id: UUID,
+                           result: ReviewResult, at: datetime) -> None:
+        await self._wait()
+        rows = self.findings.get(session_id, [])
+        rows[:] = [replace(f, rejected=True) if f.id in result.rejected else f for f in rows]
+        slips, right, words = tally(rows)
+        states = {k: _pattern_state(v) for k, v in self.patterns.get(learner_id, {}).items()}
+        fold_patterns(states, slips, right, session_id=session_id, at=at)
+        self.patterns[learner_id] = dict(states)
+        word_states = {k: _word_state(v) for k, v in self.words.get(learner_id, {}).items()}
+        fold_words(word_states, words, session_id=session_id, at=at)
+        self.words[learner_id] = dict(word_states)
+        self.reviews[session_id].update(summary=result.summary, notes=result.notes,
+                                        status="done", at=datetime.now(UTC))
+
+
+def _pattern_state(x: PatternMemory | PatternState) -> PatternState:
+    if isinstance(x, PatternState):
+        return x
+    return PatternState(
+        key=x.key, occurrences=x.occurrences, sessions_seen=x.sessions_seen, status=x.status,
+        examples=[{"said": e.said, "correct": e.correct} for e in x.examples],
+        first_seen_at=x.last_seen_at, last_seen_at=x.last_seen_at,
+    )
+
+
+def _pattern_memory(x: PatternMemory | PatternState) -> PatternMemory:
+    if isinstance(x, PatternMemory):
+        return x
+    return PatternMemory(
+        key=x.key, occurrences=x.occurrences, sessions_seen=x.sessions_seen, status=x.status,
+        examples=tuple(Example(str(e.get("said", "")), str(e.get("correct", "")))
+                       for e in x.examples),
+        last_seen_at=x.last_seen_at,
+    )
+
+
+def _word_state(x: WordMemory | WordState) -> WordState:
+    if isinstance(x, WordState):
+        return x
+    return WordState(lemma=x.lemma, pos=x.pos, article=x.article, gloss=x.gloss,
+                     source=x.source, saved_at=x.saved_at, times_seen=1,
+                     first_seen_at=x.last_seen_at, last_seen_at=x.last_seen_at)
+
+
+def _word_memory(x: WordMemory | WordState) -> WordMemory:
+    if isinstance(x, WordMemory):
+        return x
+    return WordMemory(lemma=x.lemma, pos=x.pos, article=x.article, gloss=x.gloss,
+                      source=x.source, saved_at=x.saved_at, last_seen_at=x.last_seen_at)
+
+
+def get_memory_repo() -> MemoryRepository:
+    return SqlMemoryRepository(get_sessionmaker())

@@ -1,0 +1,361 @@
+"""The brain of one live session, and how the route gets one.
+
+`LiveSessionBrain` sees every frame GPT-Live sends. It keeps its own
+transcript (numbered like the recorder's, because both see the same frames),
+answers delegations through the desk, has each finished exchange analysed
+(one at a time) for mistakes and words, writes the findings every few
+seconds, sends `tutor.*` events to the app, whispers to Nico when the coach
+says so (BRAIN_WHISPERS), and logs how full GPT-Live's context is getting.
+All of its work runs in its own tasks, stopped when the relay ends; nothing
+it does can end the conversation."""
+
+import asyncio
+import logging
+import time
+from collections.abc import Callable
+from dataclasses import dataclass
+from typing import Annotated, Any, Protocol
+from uuid import UUID
+
+from fastapi import Depends
+
+from app.brain.base import (
+    OUR_PREFIX,
+    FallbackBrain,
+    LiveBrain,
+    Note,
+    SendApp,
+    SendEvent,
+    Tasks,
+    client_delegation,
+    parse,
+    refused_event_id,
+    thinking,
+)
+from app.brain.analyzer import Analysis, analyze, findings_of
+from app.brain.catalog import OTHER, describe
+from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper
+from app.brain.desk import DelegationDesk, DeskTiming
+from app.brain.exchanges import Exchange, exchanges
+from app.brain.llm import TextModel, text_model_for
+from app.brain.memory import UNLOADED, LearnerMemory, Today
+from app.brain.repository import MemoryRepository, get_memory_repo
+from app.core.config import Settings, get_settings
+from app.learners.schemas import History, Learner
+from app.sessions.transcript import SessionLog, Turn
+
+log = logging.getLogger(__name__)
+
+# How much of GPT-Live's context is used before we write it down.
+_RATIO_MARKS = (0.5, 0.75, 0.9)
+
+
+@dataclass(frozen=True)
+class AnalysisTiming:
+    tick: float = 0.5  # how often the tracker looks for finished exchanges
+    reply_wait: float = 4.0  # analyse this long after the learner stops
+    backchannel_wait: float = 10.0  # ... or this long, if he has only said "Mhm"
+    flush_every: float = 5.0  # findings to the database
+    max_analyses: int = 150  # per session; the review does the rest
+
+
+class LiveSessionBrain:
+    def __init__(
+        self,
+        *,
+        learner: Learner,
+        history: History,
+        memory: LearnerMemory,
+        session_id: UUID | None,
+        repo: MemoryRepository,
+        model: TextModel,
+        settings: Settings,
+        timing: DeskTiming = DeskTiming(),
+        analysis: AnalysisTiming = AnalysisTiming(),
+        coach: CoachRules = CoachRules(),
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self.learner = learner
+        self.history = history
+        self.memory = memory
+        self.session_id = session_id
+        self.repo = repo
+        self.model = model
+        self.settings = settings
+        self.timing = timing
+        self.analysis = analysis
+        self.clock = clock
+        self.log = SessionLog()
+        self.turns: list[Turn] = []
+        self.today = Today()
+        self.analysed: list[dict] = []  # one entry per exchange looked at
+        self._closed_at: dict[int, float] = {}  # learner turn seq -> when it closed
+        self._queued: set[int] = set()  # exchanges queued or passed over
+        self._queue: asyncio.Queue[Exchange] | None = None
+        self._pending: list = []  # findings not yet written
+        self.coach_rules = coach
+        self.coach = CoachState()
+        self.whispers: list[dict] = []  # what was whispered, for the probe and logs
+        self.tasks = Tasks("brain")
+        self.desk: DelegationDesk | None = None
+        self.usage_ratio: float | None = None
+        self._send: SendEvent | None = None
+        self._send_app: SendApp | None = None
+        self._note: Note = lambda text: None
+        self._marks = list(_RATIO_MARKS)
+
+    # ---- What the relay calls --------------------------------------------
+
+    def attach(self, send: SendEvent, send_app: SendApp, note: Note) -> None:
+        self._send, self._send_app, self._note = send, send_app, note
+        self.tasks = Tasks("brain", note)
+        self.desk = DelegationDesk(
+            learner=self.learner, history=self.history, memory=self.memory,
+            today=self.today, repo=self.repo, model=self.model, settings=self.settings,
+            session_id=self.session_id, context=self.question, send=send,
+            send_app=self.to_app, timing=self.timing, clock=self.clock,
+        )
+        self._queue = asyncio.Queue()
+        self.tasks.spawn(self._track(), "exchange tracker")
+        self.tasks.spawn(self._analyse(), "analyzer")
+        if self.session_id is not None:
+            self.tasks.spawn(self._flush_loop(), "findings flush")
+
+    def observe(self, raw: str) -> None:
+        # First, so that whatever fails below, our turn numbers keep matching
+        # the recorder's.
+        self.log.observe(raw)
+        if self.desk is None:
+            return
+        self._take()
+        if '"session.delegation.created"' in raw:
+            event = parse(raw)
+            did = client_delegation(event) if event else None
+            if did and self.desk.is_new(did):
+                self.tasks.spawn(self.desk.handle(did), "delegation answer")
+        elif '"error"' in raw and f'"{OUR_PREFIX}' in raw:
+            event = parse(raw)
+            ours = refused_event_id(event) if event else None
+            if ours:
+                self._note(f"BRAIN event {ours} refused: {raw[:300]}")
+                self.tasks.spawn(self.desk.on_refusal(ours), "follow-up")
+        elif '"session.usage.updated"' in raw:
+            self._usage(raw)
+
+    async def detach(self) -> None:
+        await self.tasks.close()
+
+    # ---- For the desk ------------------------------------------------------
+
+    def _take(self) -> None:
+        new = self.log.transcript.take_completed()
+        if new:
+            now = self.clock()
+            for turn in new:
+                if turn.speaker == "learner":
+                    self._closed_at[turn.seq] = now
+            self.turns.extend(new)
+
+    def question(self) -> tuple[str, list[Turn], int | None]:
+        """The learner's latest words (fragments split by a "Mhm" from him
+        joined up), the last few turns, and the question's turn number."""
+        self._take()
+        current = self.log.transcript.peek()
+        turns = [*self.turns[-5:], *([current] if current else [])]
+        parts: list[Turn] = []
+        for t in reversed(turns):
+            if t.speaker == "learner":
+                parts.insert(0, t)
+            elif parts and len(t.text.split()) > 2:
+                break  # a real answer from him: the question is complete
+        if not parts:
+            return "", turns[-5:], None
+        return " ".join(p.text for p in parts), turns[-5:], parts[-1].seq
+
+    async def to_app(self, event: dict) -> None:
+        if self.settings.brain_app_events and self._send_app is not None:
+            await self._send_app(event)
+
+    # ---- Exchanges and their analysis -------------------------------------
+
+    async def _track(self) -> None:
+        while True:
+            await asyncio.sleep(self.analysis.tick)
+            self.queue_ready()
+
+    def queue_ready(self) -> None:
+        """Queues every exchange that is over: the learner has stopped, and
+        Nico has replied (or had time to start: his correction is usually in
+        his first sentence, and his words arrive ahead of his voice)."""
+        assert self._queue is not None
+        self._take()
+        now = self.clock()
+        for ex in exchanges(self.turns, self.log.transcript.peek()):
+            if ex.seq in self._queued or ex.learner_open:
+                continue
+            if not ex.reply_closed:
+                stopped = self._closed_at.get(ex.last_seq)
+                if stopped is None:
+                    continue
+                wait = (self.analysis.backchannel_wait
+                        if len(ex.reply.split()) <= 2 else self.analysis.reply_wait)
+                if now - stopped < wait:
+                    continue
+            self._queued.add(ex.seq)
+            if not ex.worth_analysing:
+                continue
+            if len(self.analysed) + self._queue.qsize() >= self.analysis.max_analyses:
+                self.analysed.append({"seq": ex.seq, "skipped": "session cap"})
+                continue
+            self._queue.put_nowait(ex)
+
+    async def _analyse(self) -> None:
+        """One exchange at a time, in order."""
+        assert self._queue is not None
+        while True:
+            ex = await self._queue.get()
+            try:
+                result = await analyze(self.model, self.settings, self.learner, ex,
+                                       self._known())
+            except Exception as e:
+                # Only this exchange's findings are lost; the review retries it.
+                log.warning("analysis of turn %s failed: %r", ex.seq, e)
+                self.analysed.append({"seq": ex.seq, "failed": repr(e)})
+                continue
+            self._apply(result)
+
+    def _known(self) -> list[str]:
+        """Patterns worth checking for a correct use: theirs and today's."""
+        keys = [p.key for p in (*self.memory.patterns, *self.memory.improving)]
+        keys += [k for k in self.today.slips if k not in keys]
+        return keys
+
+    def _apply(self, a: Analysis) -> None:
+        today = self.today
+        today.exchanges += 1
+        for m in a.sure:
+            today.slip(m.key, m.example)
+        for key in a.right:
+            today.right(key)
+        for word in a.words:
+            today.met(word)
+        if self.session_id is not None:
+            self._pending.extend(findings_of(a))
+        self.analysed.append({
+            "seq": a.exchange.seq, "seqs": list(a.exchange.seqs),
+            "mistakes": [(m.key, m.confidence, m.said, m.correct, m.tutor_corrected)
+                         for m in a.mistakes],
+            "right": a.right, "words": [w.lemma for w in a.words], "level": a.level,
+            "seconds": round(a.seconds, 2),
+            "cost_usd": a.usage.cost_usd if a.usage else None,
+        })
+        for m in a.sure:
+            if m.key != OTHER:
+                self.tasks.spawn(self.to_app({
+                    "type": "tutor.correction", "turn_seq": a.exchange.seq,
+                    "said": m.said, "correct": m.correct, "pattern_key": m.key,
+                    "description": describe(m.key), "confidence": round(m.confidence, 2),
+                    "tutor_corrected": m.tutor_corrected,
+                }), "app event")
+        for w in a.words:
+            self.tasks.spawn(self.to_app({
+                "type": "tutor.word", "lemma": w.lemma, "article": w.article,
+                "gloss": w.gloss, "source": w.source,
+            }), "app event")
+        if self.settings.brain_whispers:
+            self._coach(a)
+
+    # ---- Whispers ------------------------------------------------------------
+
+    def _coach(self, a: Analysis) -> None:
+        if self.desk is None or self.desk.busy:
+            return
+        now = self.clock()
+        whisper = next_whisper(a, learner=self.learner, memory=self.memory,
+                               today=self.today, state=self.coach, now=now,
+                               rules=self.coach_rules)
+        if whisper is not None:
+            self.coach.record(whisper, now)
+            self.tasks.spawn(self._whisper(whisper), "whisper")
+
+    async def _whisper(self, w: Whisper) -> None:
+        # Checked again: a delegation may have come in since.
+        if self.desk is None or self.desk.busy or self._send is None:
+            self.whispers.append({"kind": w.kind, "key": w.key, "held": "desk busy"})
+            return
+        event_id = await self._send(thinking(None, w.text))
+        self.whispers.append({"kind": w.kind, "key": w.key, "text": w.text,
+                              "event_id": event_id, "at": self.clock()})
+        self._note(f"BRAIN whisper {event_id}: {w.text}")
+
+    async def _flush_loop(self) -> None:
+        while True:
+            await asyncio.sleep(self.analysis.flush_every)
+            await self.flush()
+
+    async def flush(self) -> None:
+        if not self._pending or self.session_id is None:
+            return
+        batch = list(self._pending)
+        try:
+            await self.repo.add_findings(self.session_id, self.learner.id, batch)
+        except Exception:
+            log.warning("session %s: findings not written, will retry", self.session_id,
+                        exc_info=True)
+            return
+        del self._pending[: len(batch)]
+
+    # ---- Housekeeping ------------------------------------------------------
+
+    def _usage(self, raw: str) -> None:
+        event = parse(raw)
+        if not event:
+            return
+        usage = event.get("usage") if isinstance(event.get("usage"), dict) else {}
+        window = event.get("context_window") or usage.get("context_window") or {}
+        ratio = window.get("usage_ratio") if isinstance(window, dict) else None
+        if not isinstance(ratio, int | float):
+            return
+        self.usage_ratio = float(ratio)
+        while self._marks and ratio >= self._marks[0]:
+            mark = self._marks.pop(0)
+            log.info("live session context %.0f%% full (%.3f)", mark * 100, ratio)
+            self._note(f"BRAIN context window {ratio:.3f} used")
+
+
+# ---- How the route gets a brain ------------------------------------------------
+
+class BrainFactory(Protocol):
+    def __call__(
+        self,
+        *,
+        learner: Learner,
+        history: History,
+        memory: Any,
+        session_id: UUID | None,
+    ) -> LiveBrain: ...
+
+
+def _fallback_only(**_: object) -> LiveBrain:
+    return FallbackBrain()
+
+
+def get_brain_factory(
+    settings: Annotated[Settings, Depends(get_settings)],
+    memories: Annotated[MemoryRepository, Depends(get_memory_repo)],
+) -> BrainFactory:
+    """With BRAIN_ENABLED off, only the fallback: every delegation still gets
+    an answer, from no model and no database."""
+    if not settings.brain_enabled:
+        return _fallback_only
+    model = text_model_for(settings)
+
+    def build(*, learner: Learner, history: History, memory: Any,
+              session_id: UUID | None) -> LiveBrain:
+        return LiveSessionBrain(
+            learner=learner, history=history,
+            memory=memory if isinstance(memory, LearnerMemory) else UNLOADED,
+            session_id=session_id, repo=memories, model=model, settings=settings,
+        )
+
+    return build

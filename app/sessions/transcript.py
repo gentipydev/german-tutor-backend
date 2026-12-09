@@ -59,6 +59,14 @@ class TranscriptAssembler:
         if end_ms is not None:
             turn.end_ms = end_ms
 
+    def peek(self) -> Turn | None:
+        """The turn still being spoken, as it stands, without closing it. It
+        carries the seq it will get when it closes."""
+        turn = self._open
+        if turn is None or not turn.text.strip():
+            return None
+        return Turn(self._seq, turn.speaker, turn.text.strip(), turn.start_ms, turn.end_ms)
+
     def take_completed(self) -> list[Turn]:
         """Turns that are finished, each returned once."""
         done, self._done = self._done, []

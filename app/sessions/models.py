@@ -4,7 +4,7 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import BigInteger, ForeignKey, Identity, Numeric, Text, func
+from sqlalchemy import BigInteger, ForeignKey, Identity, Numeric, SmallInteger, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -27,6 +27,10 @@ class TutorSessionRow(Base):
     billed_seconds: Mapped[Decimal | None] = mapped_column(Numeric)
     summary: Mapped[str | None] = mapped_column(Text)
     notes_for_next_time: Mapped[str | None] = mapped_column(Text)
+    # The review after the session (app/brain/review.py); null: brain off.
+    analysis_status: Mapped[str | None] = mapped_column(Text)
+    analysis_attempts: Mapped[int] = mapped_column(SmallInteger, server_default="0")
+    analysis_at: Mapped[datetime | None]
 
 
 class SessionTurnRow(Base):

@@ -286,6 +286,9 @@ class History:
     sessions: int = 0
     last_started_at: datetime | None = None
     last_notes: str | None = None
+    # False: the history couldn't be read, so nothing may be claimed about it
+    # (least of all that this is a first conversation).
+    loaded: bool = True
 
 
 @cache
