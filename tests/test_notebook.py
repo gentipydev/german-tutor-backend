@@ -55,6 +55,7 @@ def test_help_is_on_for_a0_and_a1_only(client, learners, level, help_):
     _, h = learner(learners, level)
     body = client.get("/v1/notebook", headers=h).json()
     assert body["help"] is help_ and body["level"] == level
+    assert body["name"] == "Mia"
 
 
 def test_reviewing_ignores_sessions_that_never_ended(client, learners, notebook):

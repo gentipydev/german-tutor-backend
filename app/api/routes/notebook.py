@@ -38,7 +38,8 @@ def _cursor(before: str | None, id_type: type[int] | type[UUID]) -> tuple | None
 async def overview(learner: Me, repo: Repo) -> NotebookOverview:
     """A recap of the last conversation, a few numbers, and what's next."""
     now = datetime.now(UTC)
-    return rules.overview_of(await repo.overview(learner.id, now), learner.level, now)
+    return rules.overview_of(await repo.overview(learner.id, now), learner.level, now,
+                             learner.display_name)
 
 
 @router.get("/notebook/words")

@@ -165,7 +165,8 @@ def just_mastered(mistakes: Iterable[MistakeRow], level: CefrLevel,
 
 # ---- Overview ---------------------------------------------------------------------
 
-def overview_of(data: Overview, level: CefrLevel, now: datetime) -> NotebookOverview:
+def overview_of(data: Overview, level: CefrLevel, now: datetime,
+                name: str | None = None) -> NotebookOverview:
     practice = practice_of(data.mistakes, level, now)
     latest = None
     if data.latest is not None:
@@ -175,6 +176,7 @@ def overview_of(data: Overview, level: CefrLevel, now: datetime) -> NotebookOver
         latest = Latest(id=s.id, started_at=s.started_at, minutes=minutes_of(s),
                         status=status, recap_de=recap_de, recap_en=recap_en)
     return NotebookOverview(
+        name=name,
         level=level,
         help=level in HELP_LEVELS,
         stats=Stats(

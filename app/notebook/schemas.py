@@ -41,6 +41,7 @@ class PatternRef(BaseModel):
 
 
 class NotebookOverview(BaseModel):
+    name: str | None  # how the transcript labels the learner's lines
     level: CefrLevel
     help: bool  # English help lines, for A0 and A1 only
     stats: Stats
