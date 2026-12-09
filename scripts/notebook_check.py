@@ -53,10 +53,11 @@ async def main() -> None:
     repo = SqlNotebookRepository(sessions)
     try:
         async with sessions() as db:
-            level = CefrLevel((await db.get(LearnerRow, args.learner)).level)
+            row = await db.get(LearnerRow, args.learner)
+            level, name = CefrLevel(row.level), row.display_name
             raw = {k: (await db.execute(text(q), {"l": args.learner})).all()
                    for k, q in RAW.items()}
-        overview = rules.overview_of(await repo.overview(args.learner, now), level, now)
+        overview = rules.overview_of(await repo.overview(args.learner, now), level, now, name)
         practice = rules.practice_of(await repo.mistakes(args.learner), level, now)
         words, cursor = [], None
         while True:
