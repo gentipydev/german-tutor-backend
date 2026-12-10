@@ -3,32 +3,50 @@ voice, and turns them into the clips the app plays.
 
 Each line is spoken by a real GPT-Live session with the same model and voice
 the app gets (LIVE_MODEL / LIVE_VOICE from .env), so the clips match what
-learners hear later. Run from german-tutor-backend/:
+learners hear later. Every clip, from the greetings to the placement check, is
+gpt-live-1.1 with cedar (2026-12-10: one voice from the first greeting on).
+Run from german-tutor-backend/:
 
     uv run python scripts/record_greetings.py NAME [NAME...] [--gap MS] [--mp3]
     uv run python scripts/record_greetings.py --splice-only [--gap MS]
 
 NAMEs are the lines below (e.g. `invite`, `noch_wach`). Each take is kept in
-scripts/takes/: NAME.wav (mono 16-bit, 24 kHz) and NAME.words.json, the
-transcript deltas with the start/end times GPT-Live sent, moved to the
-trimmed take's clock. --mp3 also writes an MP3 of each take (add
+scripts/takes/: NAME.wav (mono 16-bit, 24 kHz, trimmed to the line),
+NAME.raw.wav (everything GPT-Live sent, since 2026-12-10) and
+NAME.words.json: the transcript deltas with the start/end times GPT-Live
+sent, moved to the trimmed take's clock, where the stream's 20 ms grid falls
+in the take (`phase`, see deseam), and the model, voice and delivery asked
+for. --mp3 also writes an MP3 of each take (add
 `--with lameenc` to the uv command). The live model performs rather than
 reads, so check the printed transcript and re-take a line you don't like.
 
 The screen plays one clip per greeting: the greeting take, a pause (--gap,
 the silence added between the two takes; default 280 ms) and the invitation
-take, gain-matched to the greeting. After a sign-in it plays the welcome
-(`willkommen`) on its own, gain-matched to the greetings. Recording any of
-these rebuilds them in ../german-tutor-mobile/assets/audio/greetings/.
+take. After a sign-in it plays the welcome (`willkommen`) on its own.
+Recording any of these rebuilds them in
+../german-tutor-mobile/assets/audio/greetings/.
+
+What a clip is, whichever line (the clean pass, 2026-12-10; see prepared()
+and tools/face_check/voice_clean_2026_12_10/README.md):
+- as loud as every other clip: its speech RMS is LEVEL, greetings included
+  (until then every clip followed the mean of the four greeting takes, and
+  the greetings themselves differed by 5 dB);
+- free of the stream's seams (deseam: single-sample steps on GPT-Live's
+  20 ms grid, faint ticks) and of mouth clicks deep in its long pauses
+  (declick_pauses);
+- without a pause over MAX_PAUSE_MS (550 ms), the cut made where the pause
+  is quietest and crossfaded; the takes keep their pauses;
+- faded in over 10 ms and out over 40, ending 60 ms after its last sound.
+Check a build with tools/face_check/voice_clean_2026_12_10/audit.py clips;
+test/screens/clip_audio_test.dart holds the level, the ends and the pauses.
 
 After the welcome, onboarding asks whether Nico may get to know the learner
 (the bridge), asks three questions and answers what the learner picks (one
 reply per level, three for the goals by level). His answer to the last thing he
 asked is also the closing line: one after the styles, or one per level for a
-learner who only gave that (`onboarding_*`). Each is its own clip, gain-matched
-to the greetings, in ../german-tutor-mobile/assets/audio/onboarding/. Recording
-one rebuilds those. Pauses longer than MAX_PAUSE_MS are shortened to it there;
-the takes keep them.
+learner who only gave that (`onboarding_*`). Each is its own clip in
+../german-tutor-mobile/assets/audio/onboarding/. Recording one rebuilds
+those.
 
 Listen to a take, or have a speech recogniser transcribe it: the transcript
 the script prints is the model's own text, and it matches even when a word
@@ -40,13 +58,22 @@ microphone) asks for the mic, asks the learner to say hello and answers what
 happens. Each is its own clip, built the same way, in
 ../german-tutor-mobile/assets/audio/mic/. Recording one rebuilds those only.
 
+The placement check after onboarding (`placement_*`) offers a little game,
+asks each card's question and reacts to the answers, then gives his estimate.
+Each is its own clip, built the same way, in
+../german-tutor-mobile/assets/audio/placement/. Recording one rebuilds those
+only.
+
 --splice-only rebuilds every clip from the takes without recording, e.g. to
 change the pause; --build-only rebuilds just the onboarding clips, or just the
-mic page's if a `mic_*` line is named.
+mic page's or the placement check's if a `mic_*` or `placement_*` line is
+named.
 
 --candidate keeps each new take in scripts/takes/candidates/ (named with the
 pace and the time) and touches neither the takes nor the clips: record a few,
-pick one, copy it over scripts/takes/NAME.wav and .words.json, run
+score them (tools/face_check/voice_clean_2026_12_10/audit.py files --words:
+the words a recogniser hears, halts inside a phrase, seams, loudness), pick
+one, copy it over scripts/takes/NAME.wav, .raw.wav and .words.json, run
 --build-only. --pace slow|calm|first_week says them at another pace than the
 line's own (see DELIVERY).
 
@@ -66,6 +93,7 @@ import asyncio
 import base64
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -152,8 +180,78 @@ MIC = {
     "mic_off": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen "
     "anschalten.",
 }
+# The placement check after onboarding (2026-12-10): his offer, the item
+# prompts, his reactions to an answer, and his estimate. The words must match
+# PlacementLines in german-tutor-mobile/lib/screens/placement_lines.dart (the
+# screen writes "A2" where he says "A zwei": the aligner keeps letters only);
+# the clip is named after the part after "placement_", in
+# assets/audio/placement/. Recorded with LIVE_MODEL=gpt-live-1.1 and cedar
+# (the user's decision).
+PLACEMENT = {
+    # Offering it, and what he says to a yes or a no.
+    "placement_offer": "Eine Sache noch… Lust auf ein kleines Spiel? In zwei "
+    "Minuten kann ich dein Deutsch noch besser einschätzen.",
+    "placement_intro": "Prima! Ich frage, du tippst… ganz ohne Druck!",
+    "placement_decline": "Kein Problem! Dann legen wir direkt los.",
+    # His estimate, and how it compares with the level they gave him.
+    "placement_result_a0": "Du fängst gerade erst an… genau dafür bin ich da. "
+    "Wir lernen alles Schritt für Schritt!",
+    "placement_result_a1": "Ich schätze… ungefähr A eins. Die Grundlagen sitzen "
+    "schon!",
+    "placement_result_a2": "Ich schätze… ungefähr A zwei. Einfache Gespräche "
+    "klappen schon richtig gut!",
+    "placement_result_b1": "Ich schätze… ungefähr B eins. Im Alltag kommst du "
+    "schon gut zurecht!",
+    # "eher B zwei" came out as "RB2" (2026-12-10): "sogar" is clearer.
+    "placement_result_b2": "Wow… ich schätze sogar B zwei!",
+    "placement_same": "Das passt genau zu deiner Einschätzung!",
+    "placement_higher": "Du kannst mehr, als du denkst! Das behalte ich im "
+    "Hinterkopf.",
+    "placement_lower": "Ganz entspannt… das behalte ich im Hinterkopf.",
+    # The picture cards' and the talk cards' own questions.
+    "placement_p_kaffee": "Wo ist der Kaffee?",
+    "placement_p_drei": "Zeig mir die Drei!",
+    "placement_p_hund": "Wo ist der Hund?",
+    "placement_p_banane": "Wo ist die Banane?",
+    "placement_p_schluessel": "Wo ist der Schlüssel?",
+    "placement_p_zug": "Wo ist der Zug?",
+    "placement_t_hallo": "Hallo! Wie geht's dir?",
+    "placement_t_woher": "Woher kommst du?",
+    "placement_t_trinken": "Was möchtest du trinken?",
+    "placement_t_wochenende": "Was hast du am Wochenende gemacht?",
+    "placement_t_helfen": "Kannst du mir kurz helfen?",
+    "placement_t_warum": "Warum lernst du eigentlich Deutsch?",
+    "placement_t_lust": "Hättest du Lust, am Samstag wandern zu gehen?",
+    "placement_t_ausgefallen": "Was hättest du gemacht, wenn dein Zug "
+    "ausgefallen wäre?",
+    # The gap and build cards share these.
+    "placement_s_fehlt": "Was fehlt hier?",
+    "placement_s_passt": "Welches Wort passt?",
+    "placement_s_hier": "Und hier?",
+    "placement_s_bau": "Bau den Satz!",
+    "placement_s_jetzt": "Und jetzt… bau den Satz!",
+    # His reactions: right, wrong, "Weiß nicht".
+    "placement_r_genau": "Genau!",
+    "placement_r_richtig": "Richtig!",
+    # "Super!" until 2026-12-10: it came out English (the user heard it;
+    # a recogniser took the take for English, 98 %), so "Klasse!".
+    "placement_r_klasse": "Klasse!",
+    "placement_r_stimmt": "Stimmt!",
+    "placement_r_perfekt": "Perfekt!",
+    "placement_r_sehr_gut": "Sehr gut!",
+    "placement_w_nicht_ganz": "Nicht ganz.",
+    "placement_w_knifflig": "Das war knifflig!",
+    "placement_w_weiter": "Okay… weiter geht's!",
+    "placement_u_macht_nichts": "Macht nichts!",
+    "placement_u_alles_gut": "Alles gut!",
+    # The moments of the game.
+    "placement_m_kniffliger": "Jetzt wird's kniffliger!",
+    "placement_m_letzte": "Und die letzte!",
+    "placement_m_fertig": "Fertig! Mal sehen…",
+}
 LINES = {
     **GREETINGS, "invite": INVITE, "willkommen": WELCOME, **ONBOARDING, **MIC,
+    **PLACEMENT,
 }
 
 # How the replies are paced: nobody is in a hurry.
@@ -166,6 +264,16 @@ _SLOW = (
     "all the time in the world, pronouncing every word clearly"
 )
 _CALM = "Take your time: a calm, relaxed pace, every word clear"
+# Short placement lines (2026-12-10 round 2): the slow pace made them halt
+# between words, and soft onsets swallowed first words ("Genau", "Woher").
+_SMOOTH = (
+    "Say it as one smooth phrase at a calm, easy pace, with no pause between "
+    "the words"
+)
+_CLEAR_START = (
+    "Start the first word clearly and fully voiced, with no soft or breathy "
+    "onset"
+)
 _FIRST_WEEK = (
     "Speak slowly, about 85 words a minute, with every word clear, as to someone in "
     "their first week of German, but each word said as naturally as ever, never "
@@ -257,6 +365,278 @@ DELIVERY = {
         "as a calm, kind, gentle reminder to someone whose microphone is still "
         "switched off, with no hint of reproach", _SLOW,
     ),
+    # The placement check: A0 to B1 learners hear it, so slowly, for a
+    # beginner, except the B1 and B2 questions.
+    "placement_offer": _reply(
+        "as a warm, playful offer of a little game to someone you have just got "
+        "to know, light and inviting, never pushy, no pauses inside a sentence",
+        _SLOW,
+    ),
+    "placement_intro": _reply(
+        "as a bright, easy explanation of a simple game to someone who has just "
+        f"said yes to it, relaxed and encouraging. {_CLEAR_START}", _SLOW,
+    ),
+    "placement_decline": "as a calm, kind, easy-going reply to someone who would "
+    "rather not play a little game now, with no hint of disappointment, with a "
+    f"smile in your voice, every word clear. {_SLOW}",
+    **{
+        f"placement_result_{level}": _reply(
+            f"as a {how} verdict at the end of a little game, kind and honest, "
+            f"glad for them, every word clear. {_CLEAR_START}", _SLOW,
+        )
+        for level, how in (
+            ("a0", "warm, reassuring"),
+            ("a1", "warm, encouraging"),
+            ("a2", "happy, encouraging"),
+            ("b1", "happy, appreciative"),
+            ("b2", "delighted, genuinely impressed"),
+        )
+    },
+    "placement_same": _reply(
+        "as a warm, pleased remark that they judged their own level just right",
+        _SLOW,
+    ),
+    "placement_higher": _reply(
+        "as a warm, delighted remark that they know more than they think, then "
+        "a calm promise to keep it in mind", _SLOW,
+    ),
+    "placement_lower": _reply(
+        "as a calm, kind, reassuring remark, with no hint of disappointment, "
+        "then a calm promise to keep it in mind, no pause inside the second "
+        "sentence", _SLOW,
+    ),
+    **{
+        name: "as a playful, clear question in a little picture game for a "
+        f"beginner, the last word a little stressed. {_SMOOTH}. {_CLEAR_START}"
+        for name in (
+            "placement_p_kaffee", "placement_p_drei", "placement_p_hund",
+            "placement_p_banane", "placement_p_schluessel", "placement_p_zug",
+        )
+    },
+    **{
+        name: "as a friendly, natural question in a conversation, as if you "
+        f"really want to know the answer. {pace}. {_SMOOTH}. {_CLEAR_START}"
+        for name, pace in (
+            ("placement_t_hallo", _SLOW),
+            ("placement_t_woher", _SLOW),
+            ("placement_t_trinken", _SLOW),
+            ("placement_t_wochenende", _SLOW),
+            ("placement_t_helfen", _SLOW),
+            ("placement_t_warum", _CALM),
+            ("placement_t_lust", _CALM),
+            ("placement_t_ausgefallen", _CALM),
+        )
+    },
+    **{
+        name: "as a light, playful prompt in a little game, about a sentence "
+        f"on the screen. {_SMOOTH}. {_CLEAR_START}"
+        for name in (
+            "placement_s_fehlt", "placement_s_passt", "placement_s_hier",
+            "placement_s_bau",
+        )
+    },
+    "placement_s_jetzt": "as a light, playful prompt in a little game, about "
+    "a sentence on the screen, a short pause at the ellipsis, both parts "
+    f"equally loud and clear. {_CLEAR_START}",
+    **{
+        name: "as a quick, bright, genuinely pleased reaction to a right answer "
+        f"in a little game, natural and warm, never shouted, not rushed. {_CLEAR_START}"
+        for name in (
+            "placement_r_genau", "placement_r_richtig", "placement_r_klasse",
+            "placement_r_stimmt", "placement_r_perfekt", "placement_r_sehr_gut",
+        )
+    },
+    **{
+        name: "as a gentle, kind, light reaction to a wrong answer in a little "
+        "game, with no hint of disappointment, already moving on, not rushed, "
+        f"a short pause at an ellipsis only. {_CLEAR_START}"
+        for name in (
+            "placement_w_nicht_ganz", "placement_w_knifflig", "placement_w_weiter",
+        )
+    },
+    **{
+        name: "as a warm, easy reaction to someone who has just said they don't "
+        f"know, reassuring, with no hint of disappointment, not rushed. {_CLEAR_START}"
+        for name in ("placement_u_macht_nichts", "placement_u_alles_gut")
+    },
+    # Third pass (2026-12-10): what the first two takes got wrong.
+    "placement_intro": _reply(
+        "as a bright, easy explanation of a simple game to someone who has just "
+        "said yes to it, relaxed and encouraging, the P of 'Prima' clearly "
+        f"heard. {_CLEAR_START}", _SLOW,
+    ),
+    "placement_result_a0": _reply(
+        "as a warm, reassuring verdict at the end of a little game, kind and "
+        "honest, the last words 'Schritt für Schritt' as loud and clear as the "
+        f"rest, with no pause inside them. {_CLEAR_START}", _SLOW,
+    ),
+    "placement_result_b1": _reply(
+        "as a happy, appreciative verdict at the end of a little game, no pause "
+        "after 'Ich', the word 'Alltag' clearly pronounced with a clear double L "
+        f"and a final K sound. {_CLEAR_START}", _SLOW,
+    ),
+    "placement_result_b2": _reply(
+        "as a delighted, genuinely impressed verdict at the end of a little "
+        f"game, 'B zwei' said clearly. {_CLEAR_START}", _SLOW,
+    ),
+    "placement_t_woher": "as a friendly, natural question in a conversation, as "
+    f"if you really want to know the answer, the last word 'du' clearly said. "
+    f"{_SMOOTH}. {_CLEAR_START}",
+    "placement_t_trinken": "as a friendly, natural question in a conversation, "
+    f"as if you really want to know the answer. {_SMOOTH}. {_CLEAR_START}",
+    "placement_s_passt": "as a light, playful prompt in a little game, about a "
+    f"sentence on the screen, a clear W at the start. {_SMOOTH}. {_CLEAR_START}",
+    "placement_r_genau": "as a quick, bright, genuinely pleased reaction to a "
+    "right answer in a little game, natural and warm, never shouted, not "
+    f"rushed, a clear G at the start. {_CLEAR_START}",
+    "placement_m_kniffliger": "as a playful, teasing announcement that the next "
+    "card in a little game is a bit harder, with a smile in your voice, not rushed",
+    "placement_m_letzte": "as a light, cheerful announcement of the last card in "
+    "a little game, with a smile in your voice, not rushed",
+    "placement_m_fertig": "as a cheerful 'Fertig!' at the end of a little game, "
+    "then, after a short pause, a curious, thoughtful 'Mal sehen…' as you are "
+    "about to give your verdict, 'Mal' said clearly, the last word trailing off "
+    f"with anticipation. {_CLEAR_START}",
+    # gpt-live-1.1 for every line (2026-12-10, the user's choice, so his voice
+    # is the same from the greeting on): what its first takes got wrong.
+    "noch_wach": f"{GREETING_DELIVERY}. {_CLEAR_START}",
+    **{
+        name: f"{GREETING_DELIVERY}, then a short pause, a breath, before "
+        f"'Ich bin Nico.' {_CLEAR_START}"
+        for name in ("guten_morgen", "guten_abend")
+    },
+    "onboarding_bridge": "as a warm, unhurried ask to someone you have just "
+    "welcomed, a little pause after the colon, then 'Darf ich dich kurz "
+    "kennenlernen?' as one smooth phrase with no pause inside it, as loud and "
+    "clear to its last word as the rest",
+    "onboarding_style": "as a warm, curious question to someone you have just "
+    f"welcomed, clearly enough for a beginner to follow. {_SMOOTH}",
+    "onboarding_level_a1": _reply(
+        "as a warm, encouraging reply to someone who has just told you they know "
+        "the basics, 'Schritt für Schritt' said as one phrase with no pause "
+        "inside it", _SLOW,
+    ),
+    "onboarding_goals_reply_a": _reply(
+        "as a warm, happy, encouraging reply to a beginner who has just told you "
+        "what they are learning for, no pause inside the sentence after the "
+        f"ellipsis. {_CLEAR_START}", _FIRST_WEEK,
+    ),
+    "onboarding_goals_reply_b": _reply(
+        "as a warm, appreciative reply to someone who speaks some German who has "
+        "just told you what they are learning for, 'und jetzt noch eine letzte "
+        "Frage' said as one phrase with no pause inside it", _CALM,
+    ),
+    "onboarding_closing": _reply(
+        "as a warm, glad reply to someone who has just told you how they like to "
+        "learn, ending on an inviting note, looking forward to talking with them, "
+        f"no pauses inside a phrase. {_CLEAR_START}", _SLOW,
+    ),
+    **{
+        f"onboarding_closing_{level}": _reply(
+            f"as a {how} reply to someone who has just told you {what}, ending on an "
+            "inviting note, looking forward to talking with them, pausing only at "
+            "the ellipses, never inside a phrase, and saying the whole line to its "
+            "last word",
+            pace,
+        )
+        for level, how, what, pace in _LEVELS
+        if level != "a2"
+    },
+    # Calm made every B2 closing longer than the onboarding allows (7.75 s).
+    "onboarding_closing_b2": _reply(
+        "as a delighted, appreciative reply to someone who has just told you they "
+        "speak fluently, ending on an inviting note, looking forward to talking "
+        "with them, pausing only at the ellipses, never inside a phrase, and "
+        "saying the whole line to its last word, the last word 'feilen' with a "
+        "clear L",
+        "A natural, easy pace, as to someone fluent, every word clear, never slow",
+    ),
+    "mic_ask": _reply(
+        "as a warm, easy ask to someone you have just got to know, just before "
+        "your first conversation together, so they know why you need their "
+        "microphone, saying the whole line to its last word", _SLOW,
+    ),
+    "mic_say": "as a playful, inviting prompt, with a smile in your voice, a "
+    "little pause after the colon, then 'Hallo, Nico!' said clearly as the words "
+    f"for the learner to say to you, not as your own greeting. {_SLOW}. "
+    f"{_CLEAR_START}",
+    "mic_denied": "as a calm, kind, reassuring reply to someone who has just "
+    "chosen not to let you use their microphone, with no hint of disappointment, "
+    "with a smile in your voice, a short pause after 'Kein Problem!', then the "
+    f"rest as one smooth sentence with no pause inside it. {_SLOW}",
+    # The clean pass (2026-12-10, tools/face_check/voice_clean_2026_12_10):
+    # the takes that halted 150 ms or more inside a phrase, or left a word
+    # unclear. Each note names the place it halted.
+    "onboarding_goals": "as a warm, curious question to someone you have just "
+    "welcomed, clearly enough for a beginner to follow, 'vor allem nutzen' said "
+    f"together with no pause before 'nutzen'. {_SMOOTH}",
+    "onboarding_level_c1": _reply(
+        "as a truly impressed reply to someone who has just told you they are "
+        "advanced, as between equals, 'Beeindruckend' as loud and full as the "
+        "rest, then the sentence after the ellipsis as one flowing phrase with "
+        "no pause inside it, every word clear", _CALM,
+    ),
+    "onboarding_closing_a0": _reply(
+        "as a gentle, reassuring reply to someone who has just told you they are "
+        "a complete beginner, ending on an inviting note, looking forward to "
+        "talking with them, pausing only at the ellipses, never inside a phrase "
+        "or a word, 'Perfekt' said in one go, every part equally loud, and "
+        f"saying the whole line to its last word. {_CLEAR_START}", _SLOW,
+    ),
+    # Slowly, it halted around "Schritt für Schritt" in every take: calm.
+    "onboarding_closing_a1": _reply(
+        "as a warm, encouraging reply to someone who has just told you they know "
+        "the basics, ending on an inviting note, looking forward to talking with "
+        "them, pausing only at the ellipses, the words 'loslegen und Schritt "
+        "für Schritt auf deinen Grundlagen aufbauen' flowing on without a "
+        "single pause between them, 'deinen Grundlagen' clearly pronounced, "
+        "every part equally loud, and saying the whole line to its last word",
+        _CALM,
+    ),
+    "onboarding_closing_c1": _reply(
+        "as a truly impressed reply to someone who has just told you they are "
+        "advanced, as between equals, ending on an inviting note, looking "
+        "forward to talking with them, pausing only at the ellipses, never "
+        "inside a phrase, every phrase equally loud and clear, and saying the "
+        f"whole line to its last word. {_CLEAR_START}", _CALM,
+    ),
+    "placement_offer": _reply(
+        "as a warm, playful offer of a little game to someone you have just got "
+        "to know, light and inviting, never pushy, every sentence equally loud "
+        "and clear, the last sentence from 'In zwei Minuten' to 'einschätzen' "
+        "as one flowing sentence with no pause inside it", _SLOW,
+    ),
+    "placement_result_a0": _reply(
+        "as a warm, reassuring verdict at the end of a little game, kind and "
+        "honest, 'Wir lernen alles Schritt für Schritt' as one flowing sentence "
+        "with no pause inside it, as loud and clear as the rest. "
+        f"{_CLEAR_START}", _SLOW,
+    ),
+    "placement_result_b1": _reply(
+        "as a happy, appreciative verdict at the end of a little game, no pause "
+        "after 'Ich', every syllable of 'ungefähr' clearly pronounced, the word "
+        "'Alltag' with a clear double L and a final K sound. "
+        f"{_CLEAR_START}", _SLOW,
+    ),
+    "placement_result_b2": _reply(
+        "as a delighted, genuinely impressed verdict at the end of a little "
+        "game, 'ich schätze sogar B zwei' as one flowing phrase with no pause "
+        f"before 'B zwei', 'B zwei' said clearly. {_CLEAR_START}", _SLOW,
+    ),
+    "placement_higher": _reply(
+        "as a warm, delighted remark that they know more than they think, then "
+        "a calm promise to keep it in mind, 'Das behalte ich im Hinterkopf' as "
+        "one flowing sentence with no pause inside it", _SLOW,
+    ),
+    "placement_t_helfen": "as a friendly, natural question in a conversation, "
+    f"as if you really want to know the answer. {_CALM}. {_SMOOTH}. "
+    f"{_CLEAR_START}",
+    "placement_m_kniffliger": "as a playful, teasing announcement that the next "
+    "card in a little game is a bit harder, with a smile in your voice, not "
+    f"rushed. {_SMOOTH}. {_CLEAR_START}",
+    "placement_u_macht_nichts": "as a warm, easy reaction to someone who has "
+    "just said they don't know, reassuring, with no hint of disappointment, "
+    f"not rushed, at your normal speaking volume. {_CLEAR_START}",
 }
 
 RATE = 24000
@@ -265,17 +645,34 @@ QUIET_MS = 2000  # this much silence after he has spoken = done
 LOUD = 300  # a sample louder than this is speech, not silence
 MAX_S = 25
 GAP_MS = 280  # silence added between the greeting and the invitation
-FADE_MS = 5  # at each join, so no click
-MAX_PAUSE_MS = 700  # the longest pause an onboarding clip keeps
-# Lines that keep shorter pauses: a pause near 700 ms in these sounded as if
-# his voice had cut out (2026-12-04).
-PAUSE_CAP_MS = {
-    "onboarding_goals_reply_a": 550,
-    "onboarding_goals_reply_b": 550,
-    "onboarding_goals_reply_c": 550,
-    "onboarding_closing": 550,
-    **{name: 550 for name in MIC},
-}
+HEAD_FADE_MS = 10  # into a clip: short, his first sound is 60 ms in
+TAIL_FADE_MS = 40  # out of a clip: his last sound dies away, never stops
+JOIN_MS = 20  # the crossfade where the middle of a long pause was cut out
+TAIL_PAD_MS = 150  # a new take keeps this much after its last sound
+# A clip ends this long after its last sound, as every clip has since the
+# first: his mouth holds its last shape until the clip ends, so a longer tail
+# would leave it open that much longer.
+TAIL_KEEP_MS = 60
+# The longest pause any clip keeps (the user's decision, 2026-12-10; a pause
+# near 700 ms sounded as if his voice had cut out, 2026-12-04). The takes
+# keep theirs.
+MAX_PAUSE_MS = 550
+# How loud every clip is: the speech RMS (see speech_rms) each take is brought
+# to, greetings included. It was the mean of the four greeting takes until
+# 2026-12-10; frozen, so a greeting re-take no longer moves every other clip.
+LEVEL = 2540.1  # -22.2 dBFS
+# GPT-Live's audio comes in 20 ms frames, and now and then one doesn't meet
+# the next: a single-sample step in an otherwise smooth waveform, a faint tick
+# (up to 880 of 32767 in the 2026-12-10 takes, about 80 in the 76 takes).
+# deseam() smooths each away. The numbers were set on those takes: with
+# them 76 steps are found on the grid's three sample places and one in three
+# anywhere else, per place (tools/face_check/voice_clean_2026_12_10/README.md).
+GRID = RATE // 50
+SEAM_STEP = 60  # a step this far off the slopes on either side...
+SEAM_SHAPE = 0.3  # ...whose two sides are alike and smooth to this share of it...
+SEAM_OVER_MEDIAN = 6  # ...this many times the unevenness of the 2 ms around...
+SEAM_TURNS = 8  # ...in a waveform whose slope turns no oftener in 1 ms: not hiss
+SEAM_RAMP = RATE * 2 // 1000  # each side of a seam gives way over 2 ms
 PACES = {"slow": _SLOW, "calm": _CALM, "first_week": _FIRST_WEEK}
 CANDIDATES = Path(__file__).resolve().parent / "takes" / "candidates"
 
@@ -284,6 +681,7 @@ TAKES = Path(__file__).resolve().parent / "takes"
 CLIPS = ROOT / "german-tutor-mobile/assets/audio/greetings"
 ONBOARDING_CLIPS = ROOT / "german-tutor-mobile/assets/audio/onboarding"
 MIC_CLIPS = ROOT / "german-tutor-mobile/assets/audio/mic"
+PLACEMENT_CLIPS = ROOT / "german-tutor-mobile/assets/audio/placement"
 
 INSTRUCTIONS = """\
 You are Nico, a warm, patient German tutor with a calm voice. You are
@@ -315,11 +713,14 @@ def session_start(model: str, voice: str, name: str) -> dict:
     }
 
 
-async def record(url: str, key: str, start: dict) -> tuple[bytes, list[dict]]:
-    """The spoken audio, and each transcript delta with GPT-Live's times and
-    how much audio had arrived when it came (both in ms). The audio comes
-    nonstop, silence included, so he's done once it has been quiet for a while."""
-    audio, deltas = bytearray(), []
+async def record(
+    url: str, key: str, start: dict
+) -> tuple[bytes, list[dict], list[int]]:
+    """The spoken audio, each transcript delta with GPT-Live's times and how
+    much audio had arrived when it came (both in ms), and the size of each
+    audio chunk as it came (in samples). The audio comes nonstop, silence
+    included, so he's done once it has been quiet for a while."""
+    audio, deltas, chunks = bytearray(), [], []
     async with websockets.connect(
         url, additional_headers={"Authorization": f"Bearer {key}"}, max_size=None
     ) as ws:
@@ -344,6 +745,7 @@ async def record(url: str, key: str, start: dict) -> tuple[bytes, list[dict]]:
                 if kind == "session.output_audio.delta" and e.get("delta"):
                     chunk = base64.b64decode(e["delta"])
                     audio += chunk
+                    chunks.append(len(chunk) // 2)
                     now_ms = len(audio) / 2 / RATE * 1000
                     if max((abs(v) for v in array("h", chunk)), default=0) > LOUD:
                         loud_ms = now_ms
@@ -362,19 +764,22 @@ async def record(url: str, key: str, start: dict) -> tuple[bytes, list[dict]]:
         finally:
             feeder.cancel()
             await ws.send(json.dumps({"type": "session.close"}))
-    return bytes(audio), deltas
+    return bytes(audio), deltas, chunks
 
 
-def trim(pcm: bytes, floor: int = LOUD, pad_ms: int = 60) -> tuple[bytes, float]:
-    """Cuts the quiet before and after the line, keeping a short pad; also
-    returns how many ms were cut from the start."""
+def trim(
+    pcm: bytes, floor: int = LOUD, pad_ms: int = 60, tail_ms: int = TAIL_PAD_MS
+) -> tuple[bytes, int]:
+    """Cuts the quiet before and after the line, keeping a short pad before
+    (his first sound comes 60 ms in) and a longer one after (his last sound
+    dies away below [floor] for a while); also returns how many samples were
+    cut from the start."""
     s = array("h", pcm)
     loud = [i for i, v in enumerate(s) if abs(v) > floor]
     if not loud:
-        return pcm, 0.0
-    pad = RATE * pad_ms // 1000
-    first = max(0, loud[0] - pad)
-    return s[first: loud[-1] + pad].tobytes(), first / RATE * 1000
+        return pcm, 0
+    first = max(0, loud[0] - RATE * pad_ms // 1000)
+    return s[first: loud[-1] + RATE * tail_ms // 1000].tobytes(), first
 
 
 def read_wav(path: Path) -> array:
@@ -423,74 +828,365 @@ def speech_rms(s: array) -> float:
     return math.sqrt(sum(r * r for r in loud) / len(loud))
 
 
+# What the last shorten_pauses() kept: (where in its result, where in what it
+# was given, how many samples), in order. With it a time in a clip can be
+# traced to its take and into another build of it (the re-timing tools).
+KEPT: list[tuple[int, int, int]] = []
+
+
 def shorten_pauses(s: array, longest_ms: int = MAX_PAUSE_MS) -> array:
-    """[s] with every pause longer than [longest_ms] cut to it: the middle of
-    the silence goes, so his last sound dies away and his next breath comes
-    in as he said them."""
+    """[s] with every pause longer than [longest_ms] cut to it.
+
+    A stretch from inside the silence goes, so his last sound dies away and
+    his next breath comes in as he said them. Which stretch: by default the
+    one that leaves 60 % of the pause after his last sound and 40 % before
+    his next; but if he breathes there, the quietest place for the two ends
+    of the cut instead, at least 60 ms from either sound, so a breath is kept
+    whole or goes whole and never starts halfway. The two ends are crossfaded
+    over JOIN_MS (the quiet has a soft tone of its own: a fade to nothing and
+    back would leave a notch in it).
+
+    What counts as a pause is read from the result too (cutting silence
+    raises what counts as sound a little, and the app reads the clip, not the
+    take), until none is longer."""
+    out = s
+    kept = [(0, 0, len(s))]
+    for _ in range(4):
+        shorter, cuts = _shorten_once(out, longest_ms)
+        if not cuts:
+            break
+        for a, b in reversed(cuts):  # from the last, so earlier places hold
+            after = []
+            for at, source, size in kept:
+                if at + size <= a:
+                    after.append((at, source, size))
+                elif at >= b:
+                    after.append((at - (b - a), source + 0, size))
+                else:
+                    if at < a:
+                        after.append((at, source, a - at))
+                    if at + size > b:
+                        after.append((a, source + (b - at), at + size - b))
+            kept = after
+        out = shorter
+    KEPT[:] = kept
+    return out
+
+
+def _shorten_once(s: array, longest_ms: int) -> tuple[array, list[tuple[int, int]]]:
     rms, floor = loudness(s)
     loud = [r > floor for r in rms]
     last = len(loud) - 1 - loud[::-1].index(True)
-    keep = longest_ms // 10
-    kept, start, i = [], 0, loud.index(True)
+    keep, edge = longest_ms // 10, 6
+    cuts, i = [], loud.index(True)
     while i <= last:
         if loud[i]:
             i += 1
             continue
         end = loud.index(True, i)
         if end - i > keep:
-            before = keep * 2 // 5  # of it, right before the next sound
-            kept.append((start, (i + keep - before) * FRAME))
-            start = (end - before) * FRAME
-            print(f"    pause at {i * 10} ms: {(end - i) * 10} -> {keep * 10} ms")
+            gone = end - i - keep
+            usual = i + keep - keep * 2 // 5
+
+            def cost(a: int) -> float:  # how loud it is where the ends meet
+                return max(rms[a - 1], rms[a], rms[a + gone - 1], rms[a + gone])
+
+            best = min(range(i + edge, end - edge - gone + 1), key=cost)
+            a = usual if cost(usual) <= 1.5 * cost(best) else best
+            cuts.append((a * FRAME, (a + gone) * FRAME))
+            print(
+                f"    pause at {i * 10} ms: {(end - i) * 10} -> {keep * 10} ms"
+                + ("" if a == usual else f" (cut moved to {a * 10} ms, quieter)")
+            )
         i = end
-    kept.append((start, len(s)))
-    out = array("h")
-    for k, (a, b) in enumerate(kept):
-        part = s[a:b]
-        if k > 0:
-            part = fade(part, into=True)
-        if k < len(kept) - 1:
-            part = fade(part, into=False)
-        out.extend(part)
-    return out
+    out, at = array("h"), 0
+    for a, b in cuts:  # s[a:b] goes
+        n = min(RATE * JOIN_MS // 1000, 2 * (b - a))
+        half = n // 2
+        out.extend(s[at:a - half])
+        for k in range(2 * half):
+            w = 0.5 - 0.5 * math.cos(math.pi * (k + 0.5) / (2 * half))
+            out.append(round(s[a - half + k] * (1 - w) + s[b - half + k] * w))
+        at = b + half
+    out.extend(s[at:])
+    return out, cuts
 
 
 def scaled(s: array, gain: float) -> array:
     return array("h", (max(-32768, min(32767, round(v * gain))) for v in s))
 
 
-def fade(s: array, *, into: bool) -> array:
-    n = min(len(s), RATE * FADE_MS // 1000)
+def fade(s: array, *, into: bool, ms: int | None = None) -> array:
+    """[s] rising from nothing ([into]) or dying away to it, over [ms]
+    (HEAD_FADE_MS in, TAIL_FADE_MS out), on a raised cosine."""
+    if ms is None:
+        ms = HEAD_FADE_MS if into else TAIL_FADE_MS
+    n = min(len(s), RATE * ms // 1000)
     out = array("h", s)
     for i in range(n):
-        k = i / n
+        k = 0.5 - 0.5 * math.cos(math.pi * i / n)
         at = i if into else len(out) - 1 - i
         out[at] = round(out[at] * k)
     return out
 
 
+def phase_of(name: str) -> int | None:
+    """Where the stream's 20 ms grid falls in the take [name]: the stream's
+    index of its first sample, mod GRID. A take recorded since 2026-12-10
+    says ("phase"); an older one says how many ms were trimmed (to 0.1 ms, so
+    deseam() looks a sample or two around). None if it can't be known."""
+    meta = TAKES / f"{name}.words.json"
+    if not meta.exists():
+        return None
+    data = json.loads(meta.read_text())
+    if "phase" in data:
+        return int(data["phase"])
+    if data.get("trimmed_ms") is None:
+        return None
+    return round(data["trimmed_ms"] * RATE / 1000) % GRID
+
+
+def _off_slope(s: array, j: int) -> float:
+    """How far the step into sample [j] is from the slopes on either side:
+    about nothing in a smooth waveform, the step's size at a seam."""
+    return (s[j] - s[j - 1]) - 0.5 * ((s[j - 1] - s[j - 2]) + (s[j + 1] - s[j]))
+
+
+def _seam_at(s: array, j: int, least: float = SEAM_STEP) -> float:
+    """The size of the seam at the step into sample [j], or 0 if it isn't
+    one. A seam is a step and nothing else: the slopes just before and just
+    after it are alike, and each side is smooth (a plosive's burst is a
+    spike, rough after it; a steep vowel pulse bends, its slopes differ),
+    and it stands far above the unevenness of the 2 ms around it."""
+    step = _off_slope(s, j)
+    if abs(step) < least:
+        return 0.0
+    before, after = s[j - 1] - s[j - 2], s[j + 1] - s[j]
+    if abs(before - after) > SEAM_SHAPE * abs(step):
+        return 0.0
+    rough = max(
+        abs(before - (s[j - 2] - s[j - 3])), abs((s[j + 2] - s[j + 1]) - after)
+    )
+    if rough > SEAM_SHAPE * abs(step):
+        return 0.0
+    around = sorted(
+        abs(_off_slope(s, m))
+        for m in range(j - SEAM_RAMP, j + SEAM_RAMP + 1)
+        if abs(m - j) > 2
+    )
+    if abs(step) < SEAM_OVER_MEDIAN * (around[len(around) // 2] + 1):
+        return 0.0
+    # An s or a sch is noise: its slope turns at nearly every sample, and a
+    # "step" in it is only its loudest sample. Smoothing that would add a
+    # thump. In his voice, and in the quiet, the slope turns a few times.
+    turns = 0
+    for a, b in ((j - 13, j - 1), (j, j + 12)):  # the 12 steps either side
+        signs = [(s[m + 1] > s[m]) - (s[m + 1] < s[m]) for m in range(a, b)]
+        turns += sum(1 for m in range(1, len(signs)) if signs[m] != signs[m - 1])
+    if turns > SEAM_TURNS:
+        return 0.0
+    return step
+
+
+def deseam(
+    s: array, phase: int | None, name: str = "", least: float = SEAM_STEP
+) -> array:
+    """[s] with the stream's seams of [least] or more smoothed away (see
+    GRID, _seam_at): each side of a seam gives way by half the step over
+    2 ms, on a raised cosine, so the tick becomes a 4 ms swell far below his
+    voice.
+
+    Only steps on the grid are looked at, a sample either side (an older
+    take knows its grid to 0.1 ms), and every 10 ms rather than 20: a clip's
+    pause cuts are whole 10 ms frames, so that is where the check of a built
+    clip (tools/face_check/voice_clean_2026_12_10/audit.py) has to look, and
+    the repair looks where the check does."""
+    if phase is None:
+        return s
+    out = array("h", s)
+    fixed = []
+    for grid in range((-phase) % (GRID // 2), len(out), GRID // 2):
+        for again in range(3):  # a seam can be two samples wide
+            best, step = None, 0.0
+            for j in (grid - 1, grid, grid + 1):
+                if j < SEAM_RAMP + 16 or j > len(out) - SEAM_RAMP - 16:
+                    continue
+                found = _seam_at(out, j, least)
+                if abs(found) > abs(step):
+                    best, step = j, found
+            if best is None:
+                break
+            for k in range(SEAM_RAMP):
+                w = 0.5 + 0.5 * math.cos(math.pi * (k + 0.5) / SEAM_RAMP)
+                before, after = best - 1 - k, best + k
+                out[before] = max(
+                    -32768, min(32767, round(out[before] + step / 2 * w)))
+                out[after] = max(
+                    -32768, min(32767, round(out[after] - step / 2 * w)))
+            if not again:
+                fixed.append((best, step))
+    if fixed:
+        worst = max(fixed, key=lambda f: abs(f[1]))
+        print(
+            f"    {name or 'take'}: {len(fixed)} seam(s) smoothed, the largest "
+            f"{worst[1]:+.0f} at {worst[0] * 1000 / RATE:.1f} ms"
+        )
+    return out
+
+
+def soften_gates(s: array, least_ms: int = 5, ms: int = 10) -> array:
+    """[s] with each dead-silent stretch inside it (GPT-Live gates its own
+    quiet to exact zero now and then) entered and left over [ms], not at a
+    single sample."""
+    out = array("h", s)
+    least, n = RATE * least_ms // 1000, RATE * ms // 1000
+    i, size = 0, len(out)
+    while i < size:
+        if out[i] != 0:
+            i += 1
+            continue
+        j = i
+        while j < size and out[j] == 0:
+            j += 1
+        if j - i >= least and i > 2 * n and j < size - 2 * n:
+            for k in range(n):
+                w = 0.5 - 0.5 * math.cos(math.pi * k / n)
+                out[i - 1 - k] = round(out[i - 1 - k] * w)
+                out[j + k] = round(out[j + k] * w)
+        i = j
+    return out
+
+
+# A mouth click in a pause: a short sound standing alone in the quiet, well
+# away from his words. In a long pause it is the only thing to hear.
+CLICK_PAUSE_MS = 300  # only in pauses this long (a short gap holds a t or a k)
+CLICK_AFTER_MS = 100  # this long after his last sound (it dies away first)...
+CLICK_BEFORE_MS = 60  # ...and this long before his next (its onset is his)
+CLICK_LONGEST_MS = 24
+CLICK_OVER = 6  # times the pause's own level (above its low tone)
+CLICK_LEAST = 25  # and at least this, as the RMS of 2 ms of sample steps
+
+
+def declick_pauses(s: array, name: str = "", least: float = CLICK_LEAST) -> array:
+    """[s] with the mouth clicks in its long pauses healed: each is replaced
+    by the quiet next to it (crossfaded over 3 ms), so the pause keeps its
+    soft tone and loses the click. Nothing within CLICK_AFTER_MS of his last
+    sound or CLICK_BEFORE_MS of his next is touched."""
+    rms, floor = loudness(s)
+    loud = [r > floor for r in rms]
+    last = len(loud) - 1 - loud[::-1].index(True)
+    out = array("h", s)
+    step = RATE * 2 // 1000  # 2 ms
+    healed, i = [], loud.index(True)
+    while i <= last:
+        if loud[i]:
+            i += 1
+            continue
+        end = loud.index(True, i)
+        if (end - i) * 10 >= CLICK_PAUSE_MS:
+            lo = i * FRAME + RATE * CLICK_AFTER_MS // 1000
+            hi = end * FRAME - RATE * CLICK_BEFORE_MS // 1000
+            # How rough each 2 ms is (sample steps: the quiet's own tone is low).
+            rough = []
+            for a in range(lo, hi - step + 1, step):
+                rough.append(math.sqrt(
+                    sum((out[m] - out[m - 1]) ** 2 for m in range(a, a + step)) / step))
+            if len(rough) >= 10:
+                level = sorted(rough)[len(rough) // 2] + 1
+                k = 0
+                while k < len(rough):
+                    if rough[k] <= CLICK_OVER * level or rough[k] <= least:
+                        k += 1
+                        continue
+                    a = k
+                    while a > 0 and rough[a - 1] > 3 * level:
+                        a -= 1
+                    b = k
+                    while b < len(rough) and rough[b] > 3 * level:
+                        b += 1
+                    if (b - a) * 2 <= CLICK_LONGEST_MS:
+                        pad = RATE * 4 // 1000
+                        start, stop = lo + a * step - pad, lo + b * step + pad
+                        size = stop - start
+                        quiet = lambda x, y: all(
+                            r <= 3 * level
+                            for r in rough[max(0, (x - lo) // step):max(0, (y - lo) // step)]
+                        )
+                        if start - size >= lo and quiet(start - size, start):
+                            source = out[start - size:start]
+                        elif stop + size <= hi and quiet(stop, stop + size):
+                            source = out[stop:stop + size]
+                        else:
+                            source = None
+                        ramp = RATE * 3 // 1000
+                        for m in range(size):
+                            w = min(1.0, (m + 0.5) / ramp, (size - m - 0.5) / ramp)
+                            w = 0.5 - 0.5 * math.cos(math.pi * w)
+                            if source is None:  # no clean quiet beside it: turn it down
+                                out[start + m] = round(out[start + m] * (1 - 0.95 * w))
+                            else:
+                                out[start + m] = round(
+                                    out[start + m] * (1 - w) + source[m] * w)
+                        healed.append((lo + a * step) * 1000 // RATE)
+                    k = b
+        i = end
+    if healed:
+        print(f"    {name or 'take'}: mouth click(s) healed in a pause at "
+              f"{', '.join(str(t) for t in healed)} ms")
+    return out
+
+
+def prepared(name: str) -> array:
+    """The take [name] as a clip uses it: seams smoothed, dead-silent
+    stretches softened, mouth clicks in long pauses healed, no pause longer
+    than MAX_PAUSE_MS. A seam or a click counts by its size in the clip, so
+    a quiet take's (turned up later) count from a smaller one."""
+    take = read_wav(TAKES / f"{name}.wav")
+    last = max(i for i, v in enumerate(take) if abs(v) > LOUD)
+    take = take[: last + RATE * TAIL_KEEP_MS // 1000]
+    gain = max(1.0, LEVEL / speech_rms(take))
+    take = deseam(take, phase_of(name), name, 0.85 * SEAM_STEP / gain)
+    take = declick_pauses(soften_gates(take), name, 0.85 * CLICK_LEAST / gain)
+    said = shorten_pauses(take, MAX_PAUSE_MS)
+    # BUILD_LOG=DIR: what each clip kept of its take, for the re-timing tools.
+    log = os.environ.get("BUILD_LOG")
+    if log:
+        Path(log).mkdir(parents=True, exist_ok=True)
+        (Path(log) / f"{name}.kept.json").write_text(json.dumps(KEPT))
+    return said
+
+
+def leveled(s: array, name: str) -> tuple[array, float]:
+    """The prepared take [name] as loud as every clip (LEVEL), and the gain
+    that took. Its seams are looked for once more at the clip's own scale
+    (the grid survives the pause cuts: they are whole 10 ms frames), so what
+    the check of a built clip would find is what was smoothed."""
+    gain = LEVEL / speech_rms(s)
+    gain = min(gain, 0.9 * 32767 / max(abs(v) for v in s))  # never clip
+    return deseam(scaled(s, gain), phase_of(name), name, 0.85 * SEAM_STEP), gain
+
+
 def splice(gap_ms: int) -> None:
-    """Writes each greeting's clip: greeting take, pause, invitation take."""
-    invite = read_wav(TAKES / "invite.wav")
+    """Writes each greeting's clip: greeting take, pause, invitation take,
+    each as loud as every clip (LEVEL)."""
+    said, said_gain = leveled(prepared("invite"), "invite")
+    said = fade(fade(said, into=True), into=False)
     CLIPS.mkdir(parents=True, exist_ok=True)
     print(f"Clips (pause {gap_ms} ms) -> {CLIPS}")
     for name in GREETINGS:
-        greeting = read_wav(TAKES / f"{name}.wav")
+        greeting, gain = leveled(prepared(name), name)
         # The invitation starts on a 10 ms frame (the app analyses the voice
         # in 10 ms frames), so its times and frames shift exactly.
         start = len(greeting) + RATE * gap_ms // 1000
         start += -start % (RATE // 100)
-        gain = speech_rms(greeting) / speech_rms(invite)
-        peak = max(abs(v) for v in invite)
-        gain = min(gain, 0.9 * 32767 / peak)  # never clip
-        said = fade(scaled(invite, gain), into=True)
-        clip = fade(greeting, into=False)
+        clip = fade(fade(greeting, into=True), into=False)
         clip.extend(array("h", bytes(2 * (start - len(greeting)))))
         clip.extend(said)
         write_wav(CLIPS / f"{name}.wav", clip.tobytes())
         print(
             f"  {name}: inviteAt {start * 1000 // RATE} ms, "
-            f"invitation gain {20 * math.log10(gain):+.1f} dB, "
+            f"gain {20 * math.log10(gain):+.1f} dB, "
+            f"invitation gain {20 * math.log10(said_gain):+.1f} dB, "
             f"{len(clip) / RATE:.2f} s"
         )
     welcome()
@@ -525,19 +1221,29 @@ def mic() -> None:
     print("Re-time anything that moved in german-tutor-mobile/lib/screens/mic_lines.dart.")
 
 
+def placement() -> None:
+    """Writes each placement check line's clip: its take alone, as loud as
+    the greetings."""
+    PLACEMENT_CLIPS.mkdir(parents=True, exist_ok=True)
+    print(f"Placement clips -> {PLACEMENT_CLIPS}")
+    for name in PLACEMENT:
+        alone(name, PLACEMENT_CLIPS / f"{name.removeprefix('placement_')}.wav")
+    print(
+        "Re-time anything that moved in "
+        "german-tutor-mobile/lib/screens/placement_lines.dart."
+    )
+
+
 def alone(name: str, out: Path) -> None:
-    """Writes the take [name] on its own to [out], as loud as the greetings,
-    with a short fade at each end and no pause longer than MAX_PAUSE_MS (or
-    the line's PAUSE_CAP_MS)."""
+    """Writes the take [name] on its own to [out], as loud as every clip
+    (LEVEL), with its seams smoothed, a fade at each end and no pause longer
+    than MAX_PAUSE_MS."""
     take = TAKES / f"{name}.wav"
     if not take.exists():
         print(f"  {name}: no take yet (record `{name}`)")
         return
-    said = shorten_pauses(read_wav(take), PAUSE_CAP_MS.get(name, MAX_PAUSE_MS))
-    level = sum(speech_rms(read_wav(TAKES / f"{n}.wav")) for n in GREETINGS)
-    gain = level / len(GREETINGS) / speech_rms(said)
-    gain = min(gain, 0.9 * 32767 / max(abs(v) for v in said))  # never clip
-    clip = fade(fade(scaled(said, gain), into=True), into=False)
+    said, gain = leveled(prepared(name), name)
+    clip = fade(fade(said, into=True), into=False)
     write_wav(out, clip.tobytes())
     print(
         f"  {name}: gain {20 * math.log10(gain):+.1f} dB, "
@@ -573,9 +1279,12 @@ async def main() -> None:
         raise SystemExit(f"Name the lines to record ({', '.join(LINES)}), "
                          "or pass --splice-only or --build-only.")
     if build_only:
-        # The mic page's clips if any of its lines is named, else onboarding's.
+        # The mic page's or the placement check's clips if any of their lines
+        # is named, else onboarding's.
         if any(n in MIC for n in names):
             mic()
+        if any(n in PLACEMENT for n in names):
+            placement()
         if not names or any(n in ONBOARDING for n in names):
             onboarding()
         return
@@ -595,7 +1304,7 @@ async def main() -> None:
     for name in names:
         line = LINES[name]
         print(f"{name}: {line}")
-        pcm, deltas = await record(
+        pcm, deltas, chunks = await record(
             s.live_endpoint, key, session_start(s.live_model, s.live_voice, name))
         if not pcm:
             print("    no audio came back\n")
@@ -605,7 +1314,9 @@ async def main() -> None:
         if max(abs(v) for v in array("h", pcm)) <= LOUD:
             print("    he stayed silent; record it again\n")
             continue
-        pcm, cut_ms = trim(pcm)
+        raw = pcm
+        pcm, first = trim(raw)
+        cut_ms = first / RATE * 1000
         # A candidate goes next to the others in takes/candidates/ and leaves
         # the take (and every clip) alone; copy the one you pick over the take
         # and run --build-only.
@@ -614,11 +1325,20 @@ async def main() -> None:
             CANDIDATES.mkdir(parents=True, exist_ok=True)
             stem = CANDIDATES / f"{name}.{pace or 'line'}.{time.strftime('%H%M%S')}"
         write_wav(stem.with_name(stem.name + ".wav"), pcm)
+        # What GPT-Live sent, untrimmed: a trim can't be undone without it.
+        write_wav(stem.with_name(stem.name + ".raw.wav"), raw)
         said = "".join(d["text"] for d in deltas).strip()
         stem.with_name(stem.name + ".words.json").write_text(json.dumps({
             "line": line,
             "said": said,
             "trimmed_ms": round(cut_ms, 1),
+            # The stream's 20 ms grid in the take (see deseam).
+            "phase": first % GRID,
+            "raw_ms": round(len(raw) / 2 / RATE * 1000, 1),
+            "chunks": chunks,
+            "model": s.live_model,
+            "voice": s.live_voice,
+            "delivery": DELIVERY.get(name, GREETING_DELIVERY),
             "deltas": [
                 {
                     **d,
@@ -639,12 +1359,16 @@ async def main() -> None:
         return
     # Rebuild only what the takes recorded feed (everything for --splice-only),
     # so recording onboarding lines leaves the approved greeting clips alone.
-    if splice_only or any(n not in ONBOARDING and n not in MIC for n in names):
+    if splice_only or any(
+        n not in ONBOARDING and n not in MIC and n not in PLACEMENT for n in names
+    ):
         splice(gap)
     if splice_only or any(n in ONBOARDING for n in names):
         onboarding()
     if any(n in MIC for n in names):
         mic()
+    if any(n in PLACEMENT for n in names):
+        placement()
 
 
 if __name__ == "__main__":

@@ -1,115 +1,109 @@
 {
  "line": "Gut zu wissen… dann richte ich unsere Gespräche ganz danach aus… bleibt nur noch eine letzte Frage.",
- "said": "Gut zu wissen... dann richte ich unsere Gespräche ganz danach aus... bleibt nur noch eine letzte Frage.",
- "trimmed_ms": 1712.6,
+ "said": "Gut zu wissen … dann richte ich unsere Gespräche ganz danach aus … bleibt nur noch eine letzte Frage.",
+ "trimmed_ms": 805.7,
  "deltas": [
   {
-   "text": "Gut zu",
-   "start_ms": -312.6,
-   "end_ms": -112.6,
-   "audio_ms": 1600
+   "text": " Gut zu",
+   "start_ms": -605.7,
+   "end_ms": -405.7,
+   "audio_ms": 700
   },
   {
    "text": " wissen",
-   "start_ms": -112.6,
-   "end_ms": 87.4,
-   "audio_ms": 1800
+   "start_ms": -405.7,
+   "end_ms": -205.7,
+   "audio_ms": 900
   },
   {
-   "text": "...",
-   "start_ms": 487.4,
-   "end_ms": 687.4,
-   "audio_ms": 2400
+   "text": " …",
+   "start_ms": -5.7,
+   "end_ms": 194.3,
+   "audio_ms": 1100
   },
   {
    "text": " dann",
-   "start_ms": 1087.4,
-   "end_ms": 1287.4,
-   "audio_ms": 3000
+   "start_ms": 794.3,
+   "end_ms": 994.3,
+   "audio_ms": 1600
   },
   {
    "text": " richte",
-   "start_ms": 1287.4,
-   "end_ms": 1487.4,
-   "audio_ms": 3200
+   "start_ms": 994.3,
+   "end_ms": 1194.3,
+   "audio_ms": 1700
   },
   {
-   "text": " ich",
-   "start_ms": 1487.4,
-   "end_ms": 1687.4,
-   "audio_ms": 3400
-  },
-  {
-   "text": " unsere",
-   "start_ms": 1687.4,
-   "end_ms": 1887.4,
-   "audio_ms": 3700
+   "text": " ich unsere",
+   "start_ms": 1194.3,
+   "end_ms": 1394.3,
+   "audio_ms": 1900
   },
   {
    "text": " Gespräche",
-   "start_ms": 1887.4,
-   "end_ms": 2087.4,
-   "audio_ms": 3700
+   "start_ms": 1594.3,
+   "end_ms": 1794.3,
+   "audio_ms": 2200
   },
   {
    "text": " ganz",
-   "start_ms": 2287.4,
-   "end_ms": 2487.4,
-   "audio_ms": 4100
+   "start_ms": 2194.3,
+   "end_ms": 2394.3,
+   "audio_ms": 2700
   },
   {
    "text": " danach",
-   "start_ms": 2487.4,
-   "end_ms": 2687.4,
-   "audio_ms": 4200
+   "start_ms": 2394.3,
+   "end_ms": 2594.3,
+   "audio_ms": 2900
   },
   {
    "text": " aus",
-   "start_ms": 2887.4,
-   "end_ms": 3087.4,
-   "audio_ms": 4500
+   "start_ms": 2594.3,
+   "end_ms": 2794.3,
+   "audio_ms": 3000
   },
   {
-   "text": "...",
-   "start_ms": 3287.4,
-   "end_ms": 3487.4,
-   "audio_ms": 4800
+   "text": " …",
+   "start_ms": 3394.3,
+   "end_ms": 3594.3,
+   "audio_ms": 3600
   },
   {
    "text": " bleibt",
-   "start_ms": 3687.4,
-   "end_ms": 3887.4,
-   "audio_ms": 5300
+   "start_ms": 3594.3,
+   "end_ms": 3794.3,
+   "audio_ms": 3800
   },
   {
-   "text": " nur",
-   "start_ms": 4087.4,
-   "end_ms": 4287.4,
-   "audio_ms": 5700
-  },
-  {
-   "text": " noch",
-   "start_ms": 4287.4,
-   "end_ms": 4487.4,
-   "audio_ms": 5900
+   "text": " nur noch",
+   "start_ms": 4194.3,
+   "end_ms": 4394.3,
+   "audio_ms": 4200
   },
   {
    "text": " eine",
-   "start_ms": 4487.4,
-   "end_ms": 4687.4,
-   "audio_ms": 6100
+   "start_ms": 4394.3,
+   "end_ms": 4594.3,
+   "audio_ms": 4300
   },
   {
    "text": " letzte",
-   "start_ms": 4687.4,
-   "end_ms": 4887.4,
-   "audio_ms": 6400
+   "start_ms": 4594.3,
+   "end_ms": 4794.3,
+   "audio_ms": 4400
   },
   {
-   "text": " Frage.",
-   "start_ms": 4887.4,
-   "end_ms": 5087.4,
-   "audio_ms": 6500
+   "text": " Frage",
+   "start_ms": 4994.3,
+   "end_ms": 5194.3,
+   "audio_ms": 4900
+  },
+  {
+   "text": ".",
+   "start_ms": 5394.3,
+   "end_ms": 5594.3,
+   "audio_ms": 5300
   }
  ]
 }

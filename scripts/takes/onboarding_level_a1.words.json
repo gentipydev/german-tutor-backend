@@ -1,73 +1,85 @@
 {
  "line": "Super… auf deinen Grundlagen bauen wir jetzt Schritt für Schritt auf.",
  "said": "Super… auf deinen Grundlagen bauen wir jetzt Schritt für Schritt auf.",
- "trimmed_ms": 1164.0,
+ "trimmed_ms": 735.1,
  "deltas": [
   {
-   "text": "Super…",
-   "start_ms": -364.0,
-   "end_ms": -164.0,
-   "audio_ms": 1100
+   "text": " Super",
+   "start_ms": -535.1,
+   "end_ms": -335.1,
+   "audio_ms": 700
+  },
+  {
+   "text": "…",
+   "start_ms": -135.1,
+   "end_ms": 64.9,
+   "audio_ms": 1000
   },
   {
    "text": " auf",
-   "start_ms": 436.0,
-   "end_ms": 636.0,
+   "start_ms": 864.9,
+   "end_ms": 1064.9,
    "audio_ms": 1900
   },
   {
    "text": " deinen",
-   "start_ms": 636.0,
-   "end_ms": 836.0,
+   "start_ms": 1064.9,
+   "end_ms": 1264.9,
    "audio_ms": 2100
   },
   {
    "text": " Grundlagen",
-   "start_ms": 1036.0,
-   "end_ms": 1236.0,
+   "start_ms": 1264.9,
+   "end_ms": 1464.9,
    "audio_ms": 2300
   },
   {
    "text": " bauen",
-   "start_ms": 1636.0,
-   "end_ms": 1836.0,
-   "audio_ms": 2800
+   "start_ms": 1864.9,
+   "end_ms": 2064.9,
+   "audio_ms": 2700
   },
   {
    "text": " wir",
-   "start_ms": 2036.0,
-   "end_ms": 2236.0,
-   "audio_ms": 3300
+   "start_ms": 2264.9,
+   "end_ms": 2464.9,
+   "audio_ms": 3000
   },
   {
    "text": " jetzt",
-   "start_ms": 2236.0,
-   "end_ms": 2436.0,
+   "start_ms": 2464.9,
+   "end_ms": 2664.9,
+   "audio_ms": 3200
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 2664.9,
+   "end_ms": 2864.9,
    "audio_ms": 3400
   },
   {
+   "text": " für",
+   "start_ms": 3064.9,
+   "end_ms": 3264.9,
+   "audio_ms": 3700
+  },
+  {
    "text": " Schritt",
-   "start_ms": 2636.0,
-   "end_ms": 2836.0,
+   "start_ms": 3264.9,
+   "end_ms": 3464.9,
    "audio_ms": 3800
   },
   {
-   "text": " für",
-   "start_ms": 3036.0,
-   "end_ms": 3236.0,
+   "text": " auf",
+   "start_ms": 3464.9,
+   "end_ms": 3664.9,
+   "audio_ms": 4000
+  },
+  {
+   "text": ".",
+   "start_ms": 3864.9,
+   "end_ms": 4064.9,
    "audio_ms": 4300
-  },
-  {
-   "text": " Schritt",
-   "start_ms": 3236.0,
-   "end_ms": 3436.0,
-   "audio_ms": 4500
-  },
-  {
-   "text": " auf.",
-   "start_ms": 3636.0,
-   "end_ms": 3836.0,
-   "audio_ms": 4900
   }
  ]
 }

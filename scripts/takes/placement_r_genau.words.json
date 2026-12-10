@@ -1,0 +1,19 @@
+{
+ "line": "Genau!",
+ "said": "Genau!",
+ "trimmed_ms": 686.8,
+ "deltas": [
+  {
+   "text": "Genau",
+   "start_ms": -486.8,
+   "end_ms": -286.8,
+   "audio_ms": 600
+  },
+  {
+   "text": "!",
+   "start_ms": -286.8,
+   "end_ms": -86.8,
+   "audio_ms": 800
+  }
+ ]
+}

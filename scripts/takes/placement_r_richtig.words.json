@@ -1,0 +1,19 @@
+{
+ "line": "Richtig!",
+ "said": "Richtig!",
+ "trimmed_ms": 828.2,
+ "deltas": [
+  {
+   "text": " Richtig",
+   "start_ms": -628.2,
+   "end_ms": -428.2,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": -228.2,
+   "end_ms": -28.2,
+   "audio_ms": 1000
+  }
+ ]
+}

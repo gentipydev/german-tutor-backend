@@ -1,0 +1,25 @@
+{
+ "line": "Sehr gut!",
+ "said": "Sehr gut!",
+ "trimmed_ms": 831.5,
+ "deltas": [
+  {
+   "text": " Sehr",
+   "start_ms": -631.5,
+   "end_ms": -431.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " gut",
+   "start_ms": -431.5,
+   "end_ms": -231.5,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": -231.5,
+   "end_ms": -31.5,
+   "audio_ms": 1000
+  }
+ ]
+}

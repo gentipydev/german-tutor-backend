@@ -1,0 +1,43 @@
+{
+ "line": "Guten Morgen! Ich bin Nico.",
+ "said": "Guten Morgen! Ich bin Nico.",
+ "trimmed_ms": 590.2,
+ "deltas": [
+  {
+   "text": " Guten Morgen",
+   "start_ms": -390.2,
+   "end_ms": -190.2,
+   "audio_ms": 500
+  },
+  {
+   "text": "!",
+   "start_ms": 209.8,
+   "end_ms": 409.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Ich",
+   "start_ms": 409.8,
+   "end_ms": 609.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": " bin",
+   "start_ms": 609.8,
+   "end_ms": 809.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " Nico",
+   "start_ms": 809.8,
+   "end_ms": 1009.8,
+   "audio_ms": 1600
+  },
+  {
+   "text": ".",
+   "start_ms": 1009.8,
+   "end_ms": 1209.8,
+   "audio_ms": 1900
+  }
+ ]
+}

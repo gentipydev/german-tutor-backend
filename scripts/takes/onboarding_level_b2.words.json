@@ -1,73 +1,85 @@
 {
  "line": "Sehr gut… dann feilen wir an Ausdruck, Tempo und feinen Nuancen.",
  "said": "Sehr gut… dann feilen wir an Ausdruck, Tempo und feinen Nuancen.",
- "trimmed_ms": 893.5,
+ "trimmed_ms": 903.6,
  "deltas": [
   {
-   "text": "Sehr gut",
-   "start_ms": -693.5,
-   "end_ms": -493.5,
-   "audio_ms": 800
+   "text": " Sehr gut",
+   "start_ms": -303.6,
+   "end_ms": -103.6,
+   "audio_ms": 900
   },
   {
    "text": "…",
-   "start_ms": -293.5,
-   "end_ms": -93.5,
+   "start_ms": 96.4,
+   "end_ms": 296.4,
    "audio_ms": 1200
   },
   {
    "text": " dann",
-   "start_ms": 106.5,
-   "end_ms": 306.5,
-   "audio_ms": 1600
+   "start_ms": 696.4,
+   "end_ms": 896.4,
+   "audio_ms": 1700
   },
   {
    "text": " feilen",
-   "start_ms": 306.5,
-   "end_ms": 506.5,
+   "start_ms": 896.4,
+   "end_ms": 1096.4,
    "audio_ms": 1800
   },
   {
-   "text": " wir an",
-   "start_ms": 706.5,
-   "end_ms": 906.5,
+   "text": " wir",
+   "start_ms": 1296.4,
+   "end_ms": 1496.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": " an",
+   "start_ms": 1496.4,
+   "end_ms": 1696.4,
    "audio_ms": 2200
   },
   {
-   "text": " Ausdruck,",
-   "start_ms": 906.5,
-   "end_ms": 1106.5,
-   "audio_ms": 2400
+   "text": " Ausdruck",
+   "start_ms": 1696.4,
+   "end_ms": 1896.4,
+   "audio_ms": 2300
+  },
+  {
+   "text": ",",
+   "start_ms": 2096.4,
+   "end_ms": 2296.4,
+   "audio_ms": 2600
   },
   {
    "text": " Tempo",
-   "start_ms": 1506.5,
-   "end_ms": 1706.5,
-   "audio_ms": 3000
+   "start_ms": 2296.4,
+   "end_ms": 2496.4,
+   "audio_ms": 2800
   },
   {
    "text": " und",
-   "start_ms": 1906.5,
-   "end_ms": 2106.5,
-   "audio_ms": 3400
+   "start_ms": 2696.4,
+   "end_ms": 2896.4,
+   "audio_ms": 3200
   },
   {
    "text": " feinen",
-   "start_ms": 2306.5,
-   "end_ms": 2506.5,
-   "audio_ms": 3700
+   "start_ms": 2896.4,
+   "end_ms": 3096.4,
+   "audio_ms": 3300
   },
   {
    "text": " Nuancen",
-   "start_ms": 2506.5,
-   "end_ms": 2706.5,
-   "audio_ms": 3900
+   "start_ms": 3296.4,
+   "end_ms": 3496.4,
+   "audio_ms": 3700
   },
   {
    "text": ".",
-   "start_ms": 2706.5,
-   "end_ms": 2906.5,
-   "audio_ms": 4100
+   "start_ms": 3696.4,
+   "end_ms": 3896.4,
+   "audio_ms": 3900
   }
  ]
 }

@@ -1,0 +1,211 @@
+{
+ "line": "Eine Sache noch… Lust auf ein kleines Spiel? In zwei Minuten kann ich dein Deutsch noch besser einschätzen.",
+ "said": "Eine Sache noch… Lust auf ein kleines Spiel? In zwei Minuten kann ich dein Deutsch noch besser einschätzen.",
+ "trimmed_ms": 756.2,
+ "phase": 389,
+ "raw_ms": 8300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a warm, playful offer of a little game to someone you have just got to know, light and inviting, never pushy, every sentence equally loud and clear, the last sentence from 'In zwei Minuten' to 'einschätzen' as one flowing sentence with no pause inside it, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Eine Sache",
+   "start_ms": -556.2,
+   "end_ms": -356.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " noch",
+   "start_ms": -156.2,
+   "end_ms": 43.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": "…",
+   "start_ms": 43.8,
+   "end_ms": 243.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Lust",
+   "start_ms": 443.8,
+   "end_ms": 643.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " auf",
+   "start_ms": 643.8,
+   "end_ms": 843.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " ein",
+   "start_ms": 843.8,
+   "end_ms": 1043.8,
+   "audio_ms": 2100
+  },
+  {
+   "text": " kleines",
+   "start_ms": 1043.8,
+   "end_ms": 1243.8,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Spiel",
+   "start_ms": 1443.8,
+   "end_ms": 1643.8,
+   "audio_ms": 2600
+  },
+  {
+   "text": "?",
+   "start_ms": 1843.8,
+   "end_ms": 2043.8,
+   "audio_ms": 2800
+  },
+  {
+   "text": " In",
+   "start_ms": 2043.8,
+   "end_ms": 2243.8,
+   "audio_ms": 3000
+  },
+  {
+   "text": " zwei",
+   "start_ms": 2243.8,
+   "end_ms": 2443.8,
+   "audio_ms": 3200
+  },
+  {
+   "text": " Minuten",
+   "start_ms": 2443.8,
+   "end_ms": 2643.8,
+   "audio_ms": 3400
+  },
+  {
+   "text": " kann",
+   "start_ms": 2843.8,
+   "end_ms": 3043.8,
+   "audio_ms": 3600
+  },
+  {
+   "text": " ich dein",
+   "start_ms": 3043.8,
+   "end_ms": 3243.8,
+   "audio_ms": 3800
+  },
+  {
+   "text": " Deutsch",
+   "start_ms": 3243.8,
+   "end_ms": 3443.8,
+   "audio_ms": 3900
+  },
+  {
+   "text": " noch",
+   "start_ms": 3643.8,
+   "end_ms": 3843.8,
+   "audio_ms": 4400
+  },
+  {
+   "text": " besser",
+   "start_ms": 3843.8,
+   "end_ms": 4043.8,
+   "audio_ms": 4600
+  },
+  {
+   "text": " einschätzen",
+   "start_ms": 4043.8,
+   "end_ms": 4243.8,
+   "audio_ms": 4800
+  },
+  {
+   "text": ".",
+   "start_ms": 4643.8,
+   "end_ms": 4843.8,
+   "audio_ms": 5200
+  }
+ ]
+}

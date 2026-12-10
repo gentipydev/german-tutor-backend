@@ -1,0 +1,37 @@
+{
+ "line": "Und jetzt… bau den Satz!",
+ "said": "Und jetzt … bau den Satz!",
+ "trimmed_ms": 676.8,
+ "deltas": [
+  {
+   "text": " Und jetzt",
+   "start_ms": -676.8,
+   "end_ms": -476.8,
+   "audio_ms": 500
+  },
+  {
+   "text": " …",
+   "start_ms": -76.8,
+   "end_ms": 123.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " bau",
+   "start_ms": 123.2,
+   "end_ms": 323.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": " den",
+   "start_ms": 323.2,
+   "end_ms": 523.2,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Satz!",
+   "start_ms": 723.2,
+   "end_ms": 923.2,
+   "audio_ms": 1400
+  }
+ ]
+}

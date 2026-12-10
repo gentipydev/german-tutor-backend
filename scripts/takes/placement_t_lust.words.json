@@ -1,0 +1,61 @@
+{
+ "line": "Hättest du Lust, am Samstag wandern zu gehen?",
+ "said": "Hättest du Lust, am Samstag wandern zu gehen?",
+ "trimmed_ms": 746.2,
+ "deltas": [
+  {
+   "text": " Hätt",
+   "start_ms": -346.2,
+   "end_ms": -146.2,
+   "audio_ms": 700
+  },
+  {
+   "text": "est du",
+   "start_ms": -146.2,
+   "end_ms": 53.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " Lust,",
+   "start_ms": 53.8,
+   "end_ms": 253.8,
+   "audio_ms": 1000
+  },
+  {
+   "text": " am",
+   "start_ms": 253.8,
+   "end_ms": 453.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Samstag",
+   "start_ms": 453.8,
+   "end_ms": 653.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": " wandern",
+   "start_ms": 853.8,
+   "end_ms": 1053.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " zu",
+   "start_ms": 1253.8,
+   "end_ms": 1453.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": " gehen",
+   "start_ms": 1453.8,
+   "end_ms": 1653.8,
+   "audio_ms": 2200
+  },
+  {
+   "text": "?",
+   "start_ms": 1653.8,
+   "end_ms": 1853.8,
+   "audio_ms": 2400
+  }
+ ]
+}

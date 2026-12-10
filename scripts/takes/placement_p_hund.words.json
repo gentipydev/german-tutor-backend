@@ -1,0 +1,31 @@
+{
+ "line": "Wo ist der Hund?",
+ "said": "Wo ist der Hund?",
+ "trimmed_ms": 751.1,
+ "deltas": [
+  {
+   "text": " Wo ist",
+   "start_ms": -351.1,
+   "end_ms": -151.1,
+   "audio_ms": 700
+  },
+  {
+   "text": " der",
+   "start_ms": -151.1,
+   "end_ms": 48.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " Hund",
+   "start_ms": 248.9,
+   "end_ms": 448.9,
+   "audio_ms": 1200
+  },
+  {
+   "text": "?",
+   "start_ms": 648.9,
+   "end_ms": 848.9,
+   "audio_ms": 1600
+  }
+ ]
+}

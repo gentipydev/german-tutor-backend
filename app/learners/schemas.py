@@ -107,9 +107,71 @@ Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max
 Note = Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)]
 
 
+class PlacementStatus(StrEnum):
+    """How the app's placement check ended."""
+
+    DONE = "done"  # every card answered: `estimate` is Nico's guess
+    DECLINED = "declined"  # "Lieber nicht" when he offered it
+    STOPPED = "stopped"  # "Beenden" on the way
+
+
+class PlacementOutcome(StrEnum):
+    RIGHT = "right"
+    WRONG = "wrong"
+    UNSURE = "unsure"  # the "Weiß nicht" card
+
+
+PlacementItem = Annotated[str, StringConstraints(pattern=r"^[a-z0-9_]{1,40}$")]
+
+
+class PlacementAnswer(BaseModel):
+    """One card of the check: which item, how it went, how long it took."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    item: PlacementItem
+    outcome: PlacementOutcome
+    ms: Annotated[int, Field(ge=0, le=600_000)]
+
+
+class PlacementAnswerPatch(PlacementAnswer):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Placement(BaseModel):
+    """The app's short placement check after onboarding, offered once to
+    A0–B1 learners and played from recordings (no live call). It never
+    changes `level` (the user's decision, 2026-12-10): its estimate reaches
+    the tutor as a hint, and the answers are kept to calibrate the items.
+    Only the last one is kept; the server stamps `at`."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    status: PlacementStatus
+    estimate: CefrLevel | None = None
+    # Their own level when they took it, so a hint is dropped once it changes.
+    self_level: CefrLevel | None = None
+    answers: Annotated[list[PlacementAnswer], Field(max_length=10)] = []
+    version: Annotated[int, Field(ge=1, le=99)] = 1
+    at: datetime | None = None
+
+    @model_validator(mode="after")
+    def _done_has_an_estimate(self) -> Self:
+        if self.status == PlacementStatus.DONE and self.estimate is None:
+            raise ValueError("a done placement needs its estimate")
+        return self
+
+
+class PlacementPatch(Placement):
+    model_config = ConfigDict(extra="forbid")
+
+    answers: Annotated[list[PlacementAnswerPatch], Field(max_length=10)] = []
+
+
 class Preferences(BaseModel):
     """How they like to be taught. `None` everywhere means "automatic": a
-    default chosen from their level, resolved by the `Learner` properties."""
+    default chosen from their level, resolved by the `Learner` properties.
+    Also the outcome of the app's placement check (`placement`)."""
 
     # Ignore stored keys a later version removed (writes use the patch).
     model_config = ConfigDict(extra="ignore")
@@ -124,6 +186,7 @@ class Preferences(BaseModel):
     learning_styles: Annotated[
         list[LearningStyle], Field(max_length=len(LearningStyle))
     ] | None = None
+    placement: Placement | None = None
 
     @field_validator("learning_styles")
     @classmethod
@@ -135,6 +198,8 @@ class PreferencesPatch(Preferences):
     """Only the keys sent change; an explicit `null` resets one to automatic."""
 
     model_config = ConfigDict(extra="forbid")
+
+    placement: PlacementPatch | None = None
 
 
 class Learner(BaseModel):
@@ -270,6 +335,9 @@ class LearnerPatch(BaseModel):
             merged = learner.preferences.model_dump(exclude_none=True) | (
                 self.preferences.model_dump(exclude_unset=True)
             )
+            if merged.get("placement") and "placement" in self.preferences.model_fields_set:
+                # When it was taken is the server's to say.
+                merged["placement"] = merged["placement"] | {"at": now}
             changes["preferences"] = Preferences.model_validate(merged)
         if self.onboarded is True and learner.onboarded_at is None:
             changes["onboarded_at"] = now

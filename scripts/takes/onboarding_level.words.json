@@ -1,42 +1,54 @@
 {
  "line": "Auf welchem Niveau bist du gerade in Deutsch?",
  "said": "Auf welchem Niveau bist du gerade in Deutsch?",
- "trimmed_ms": 1057.6,
+ "trimmed_ms": 933.2,
  "deltas": [
   {
-   "text": "Auf welchem",
-   "start_ms": -457.6,
-   "end_ms": -257.6,
-   "audio_ms": 1000
+   "text": " Auf",
+   "start_ms": -533.2,
+   "end_ms": -333.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " welchem",
+   "start_ms": -333.2,
+   "end_ms": -133.2,
+   "audio_ms": 800
   },
   {
    "text": " Niveau",
-   "start_ms": -257.6,
-   "end_ms": -57.6,
+   "start_ms": 66.8,
+   "end_ms": 266.8,
    "audio_ms": 1200
   },
   {
    "text": " bist",
-   "start_ms": 142.4,
-   "end_ms": 342.4,
+   "start_ms": 466.8,
+   "end_ms": 666.8,
    "audio_ms": 1600
   },
   {
-   "text": " du gerade",
-   "start_ms": 342.4,
-   "end_ms": 542.4,
+   "text": " du",
+   "start_ms": 666.8,
+   "end_ms": 866.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " gerade",
+   "start_ms": 866.8,
+   "end_ms": 1066.8,
    "audio_ms": 1800
   },
   {
-   "text": " in",
-   "start_ms": 742.4,
-   "end_ms": 942.4,
-   "audio_ms": 2200
+   "text": " in Deutsch",
+   "start_ms": 1266.8,
+   "end_ms": 1466.8,
+   "audio_ms": 2000
   },
   {
-   "text": " Deutsch?",
-   "start_ms": 942.4,
-   "end_ms": 1142.4,
+   "text": "?",
+   "start_ms": 1666.8,
+   "end_ms": 1866.8,
    "audio_ms": 2400
   }
  ]

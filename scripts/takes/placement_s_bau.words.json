@@ -1,0 +1,31 @@
+{
+ "line": "Bau den Satz!",
+ "said": "Bau den Satz!",
+ "trimmed_ms": 923.4,
+ "deltas": [
+  {
+   "text": " Bau",
+   "start_ms": -923.4,
+   "end_ms": -723.4,
+   "audio_ms": 800
+  },
+  {
+   "text": " den",
+   "start_ms": -723.4,
+   "end_ms": -523.4,
+   "audio_ms": 900
+  },
+  {
+   "text": " Satz",
+   "start_ms": -523.4,
+   "end_ms": -323.4,
+   "audio_ms": 1100
+  },
+  {
+   "text": "!",
+   "start_ms": 76.6,
+   "end_ms": 276.6,
+   "audio_ms": 1700
+  }
+ ]
+}

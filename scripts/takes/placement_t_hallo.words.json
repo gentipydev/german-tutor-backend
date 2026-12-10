@@ -1,0 +1,31 @@
+{
+ "line": "Hallo! Wie geht's dir?",
+ "said": "Hallo! Wie geht's dir?",
+ "trimmed_ms": 864.8,
+ "deltas": [
+  {
+   "text": " Hallo!",
+   "start_ms": -464.8,
+   "end_ms": -264.8,
+   "audio_ms": 800
+  },
+  {
+   "text": " Wie",
+   "start_ms": -64.8,
+   "end_ms": 135.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " geht's",
+   "start_ms": 335.2,
+   "end_ms": 535.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": " dir?",
+   "start_ms": 735.2,
+   "end_ms": 935.2,
+   "audio_ms": 1500
+  }
+ ]
+}

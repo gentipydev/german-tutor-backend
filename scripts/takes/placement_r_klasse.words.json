@@ -1,0 +1,52 @@
+{
+ "line": "Klasse!",
+ "said": "Klasse!",
+ "trimmed_ms": 566.8,
+ "phase": 162,
+ "raw_ms": 3200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a quick, bright, genuinely pleased reaction to a right answer in a little game, natural and warm, never shouted, not rushed. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Klasse!",
+   "start_ms": -566.8,
+   "end_ms": -366.8,
+   "audio_ms": 400
+  }
+ ]
+}

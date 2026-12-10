@@ -1,115 +1,122 @@
 {
  "line": "Klasse… jetzt weiß ich, wo du stehst… dann können wir gerne gleich mit echten Sätzen loslegen!",
  "said": "Klasse… jetzt weiß ich, wo du stehst… dann können wir gerne gleich mit echten Sätzen loslegen!",
- "trimmed_ms": 1434.5,
+ "trimmed_ms": 930.5,
+ "phase": 11,
  "deltas": [
   {
-   "text": "Klasse",
-   "start_ms": -434.5,
-   "end_ms": -234.5,
-   "audio_ms": 1400
+   "text": " Klasse",
+   "start_ms": -530.5,
+   "end_ms": -330.5,
+   "audio_ms": 700
   },
   {
    "text": "…",
-   "start_ms": -234.5,
-   "end_ms": -34.5,
-   "audio_ms": 1600
+   "start_ms": -130.5,
+   "end_ms": 69.5,
+   "audio_ms": 1000
   },
   {
    "text": " jetzt",
-   "start_ms": 165.5,
-   "end_ms": 365.5,
-   "audio_ms": 2000
+   "start_ms": 269.5,
+   "end_ms": 469.5,
+   "audio_ms": 1300
   },
   {
    "text": " weiß",
-   "start_ms": 565.5,
-   "end_ms": 765.5,
-   "audio_ms": 2400
+   "start_ms": 669.5,
+   "end_ms": 869.5,
+   "audio_ms": 1800
   },
   {
    "text": " ich,",
-   "start_ms": 765.5,
-   "end_ms": 965.5,
-   "audio_ms": 2600
+   "start_ms": 1069.5,
+   "end_ms": 1269.5,
+   "audio_ms": 2200
   },
   {
    "text": " wo",
-   "start_ms": 1165.5,
-   "end_ms": 1365.5,
-   "audio_ms": 3000
+   "start_ms": 1269.5,
+   "end_ms": 1469.5,
+   "audio_ms": 2400
   },
   {
    "text": " du ste",
-   "start_ms": 1365.5,
-   "end_ms": 1565.5,
-   "audio_ms": 3200
+   "start_ms": 1469.5,
+   "end_ms": 1669.5,
+   "audio_ms": 2500
   },
   {
-   "text": "hst…",
-   "start_ms": 1565.5,
-   "end_ms": 1765.5,
-   "audio_ms": 3400
+   "text": "hst",
+   "start_ms": 1669.5,
+   "end_ms": 1869.5,
+   "audio_ms": 2700
+  },
+  {
+   "text": "…",
+   "start_ms": 2069.5,
+   "end_ms": 2269.5,
+   "audio_ms": 3100
   },
   {
    "text": " dann",
-   "start_ms": 2365.5,
-   "end_ms": 2565.5,
-   "audio_ms": 4100
+   "start_ms": 2669.5,
+   "end_ms": 2869.5,
+   "audio_ms": 3500
   },
   {
    "text": " können",
-   "start_ms": 2565.5,
-   "end_ms": 2765.5,
-   "audio_ms": 4300
+   "start_ms": 3269.5,
+   "end_ms": 3469.5,
+   "audio_ms": 3800
   },
   {
    "text": " wir",
-   "start_ms": 2765.5,
-   "end_ms": 2965.5,
-   "audio_ms": 4500
+   "start_ms": 3469.5,
+   "end_ms": 3669.5,
+   "audio_ms": 3900
   },
   {
    "text": " gerne",
-   "start_ms": 2965.5,
-   "end_ms": 3165.5,
-   "audio_ms": 4700
+   "start_ms": 3669.5,
+   "end_ms": 3869.5,
+   "audio_ms": 4000
   },
   {
    "text": " gleich",
-   "start_ms": 3365.5,
-   "end_ms": 3565.5,
-   "audio_ms": 5100
+   "start_ms": 3869.5,
+   "end_ms": 4069.5,
+   "audio_ms": 4100
   },
   {
    "text": " mit",
-   "start_ms": 3765.5,
-   "end_ms": 3965.5,
-   "audio_ms": 5500
+   "start_ms": 4269.5,
+   "end_ms": 4469.5,
+   "audio_ms": 4400
   },
   {
    "text": " echten",
-   "start_ms": 3965.5,
-   "end_ms": 4165.5,
-   "audio_ms": 5700
+   "start_ms": 4469.5,
+   "end_ms": 4669.5,
+   "audio_ms": 4600
   },
   {
    "text": " Sätzen",
-   "start_ms": 4365.5,
-   "end_ms": 4565.5,
-   "audio_ms": 6100
+   "start_ms": 4869.5,
+   "end_ms": 5069.5,
+   "audio_ms": 4900
   },
   {
    "text": " loslegen",
-   "start_ms": 4765.5,
-   "end_ms": 4965.5,
-   "audio_ms": 6500
+   "start_ms": 5069.5,
+   "end_ms": 5269.5,
+   "audio_ms": 5000
   },
   {
    "text": "!",
-   "start_ms": 4965.5,
-   "end_ms": 5165.5,
-   "audio_ms": 6700
+   "start_ms": 5669.5,
+   "end_ms": 5869.5,
+   "audio_ms": 5400
   }
  ]
 }

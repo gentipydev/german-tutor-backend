@@ -1,0 +1,97 @@
+{
+ "line": "Ich schätze… ungefähr A zwei. Einfache Gespräche klappen schon richtig gut!",
+ "said": "Ich schätze … ungefähr A zwei. Einfache Gespräche klappen schon richtig gut!",
+ "trimmed_ms": 808.5,
+ "deltas": [
+  {
+   "text": " Ich",
+   "start_ms": -608.5,
+   "end_ms": -408.5,
+   "audio_ms": 600
+  },
+  {
+   "text": " schätze",
+   "start_ms": -408.5,
+   "end_ms": -208.5,
+   "audio_ms": 800
+  },
+  {
+   "text": " …",
+   "start_ms": 191.5,
+   "end_ms": 391.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": " ungefähr",
+   "start_ms": 1191.5,
+   "end_ms": 1391.5,
+   "audio_ms": 1900
+  },
+  {
+   "text": " A",
+   "start_ms": 1791.5,
+   "end_ms": 1991.5,
+   "audio_ms": 2500
+  },
+  {
+   "text": " zwei",
+   "start_ms": 1991.5,
+   "end_ms": 2191.5,
+   "audio_ms": 2600
+  },
+  {
+   "text": ".",
+   "start_ms": 2391.5,
+   "end_ms": 2591.5,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Einf",
+   "start_ms": 2791.5,
+   "end_ms": 2991.5,
+   "audio_ms": 3300
+  },
+  {
+   "text": "ache",
+   "start_ms": 2991.5,
+   "end_ms": 3191.5,
+   "audio_ms": 3600
+  },
+  {
+   "text": " Gespräche",
+   "start_ms": 3191.5,
+   "end_ms": 3391.5,
+   "audio_ms": 3700
+  },
+  {
+   "text": " klappen",
+   "start_ms": 3791.5,
+   "end_ms": 3991.5,
+   "audio_ms": 4200
+  },
+  {
+   "text": " schon",
+   "start_ms": 4191.5,
+   "end_ms": 4391.5,
+   "audio_ms": 4600
+  },
+  {
+   "text": " richtig",
+   "start_ms": 4391.5,
+   "end_ms": 4591.5,
+   "audio_ms": 4800
+  },
+  {
+   "text": " gut",
+   "start_ms": 4791.5,
+   "end_ms": 4991.5,
+   "audio_ms": 5200
+  },
+  {
+   "text": "!",
+   "start_ms": 4991.5,
+   "end_ms": 5191.5,
+   "audio_ms": 5400
+  }
+ ]
+}

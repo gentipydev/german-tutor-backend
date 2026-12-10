@@ -1,0 +1,37 @@
+{
+ "line": "Zeig mir die Drei!",
+ "said": "Zeig mir die Drei!",
+ "trimmed_ms": 943.2,
+ "deltas": [
+  {
+   "text": " Zeig",
+   "start_ms": -743.2,
+   "end_ms": -543.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " mir",
+   "start_ms": -543.2,
+   "end_ms": -343.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " die",
+   "start_ms": -343.2,
+   "end_ms": -143.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Drei",
+   "start_ms": -143.2,
+   "end_ms": 56.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": "!",
+   "start_ms": 256.8,
+   "end_ms": 456.8,
+   "audio_ms": 1600
+  }
+ ]
+}

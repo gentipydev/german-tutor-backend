@@ -1,0 +1,31 @@
+{
+ "line": "Hallo! Ich bin Nico.",
+ "said": "Hallo! Ich bin Nico.",
+ "trimmed_ms": 764.7,
+ "deltas": [
+  {
+   "text": " Hallo!",
+   "start_ms": -564.7,
+   "end_ms": -364.7,
+   "audio_ms": 600
+  },
+  {
+   "text": " Ich",
+   "start_ms": -164.7,
+   "end_ms": 35.3,
+   "audio_ms": 900
+  },
+  {
+   "text": " bin",
+   "start_ms": 35.3,
+   "end_ms": 235.3,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Nico.",
+   "start_ms": 235.3,
+   "end_ms": 435.3,
+   "audio_ms": 1200
+  }
+ ]
+}

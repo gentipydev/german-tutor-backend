@@ -1,0 +1,67 @@
+{
+ "line": "Was hättest du gemacht, wenn dein Zug ausgefallen wäre?",
+ "said": "Was hättest du gemacht, wenn dein Zug ausgefallen wäre?",
+ "trimmed_ms": 797.6,
+ "deltas": [
+  {
+   "text": " Was h",
+   "start_ms": -397.6,
+   "end_ms": -197.6,
+   "audio_ms": 700
+  },
+  {
+   "text": "ättest",
+   "start_ms": -197.6,
+   "end_ms": 2.4,
+   "audio_ms": 900
+  },
+  {
+   "text": " du gemacht",
+   "start_ms": 2.4,
+   "end_ms": 202.4,
+   "audio_ms": 1100
+  },
+  {
+   "text": ", wenn",
+   "start_ms": 402.4,
+   "end_ms": 602.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": " dein",
+   "start_ms": 602.4,
+   "end_ms": 802.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Zug",
+   "start_ms": 1002.4,
+   "end_ms": 1202.4,
+   "audio_ms": 2000
+  },
+  {
+   "text": " ausge",
+   "start_ms": 1202.4,
+   "end_ms": 1402.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": "fallen",
+   "start_ms": 1402.4,
+   "end_ms": 1602.4,
+   "audio_ms": 2300
+  },
+  {
+   "text": " wäre",
+   "start_ms": 1802.4,
+   "end_ms": 2002.4,
+   "audio_ms": 2700
+  },
+  {
+   "text": "?",
+   "start_ms": 2002.4,
+   "end_ms": 2202.4,
+   "audio_ms": 2800
+  }
+ ]
+}

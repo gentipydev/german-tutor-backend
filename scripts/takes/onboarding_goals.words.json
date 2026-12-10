@@ -1,49 +1,115 @@
 {
  "line": "Wofür möchtest du Deutsch vor allem nutzen?",
  "said": "Wofür möchtest du Deutsch vor allem nutzen?",
- "trimmed_ms": 1091.3,
+ "trimmed_ms": 825.9,
+ "phase": 141,
+ "raw_ms": 5300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a warm, curious question to someone you have just welcomed, clearly enough for a beginner to follow, 'vor allem nutzen' said together with no pause before 'nutzen'. Say it as one smooth phrase at a calm, easy pace, with no pause between the words",
  "deltas": [
   {
-   "text": "Wof",
-   "start_ms": -691.3,
-   "end_ms": -491.3,
-   "audio_ms": 1000
+   "text": " Wof",
+   "start_ms": -625.9,
+   "end_ms": -425.9,
+   "audio_ms": 700
   },
   {
    "text": "ür möchtest",
-   "start_ms": -491.3,
-   "end_ms": -291.3,
-   "audio_ms": 1200
+   "start_ms": -425.9,
+   "end_ms": -225.9,
+   "audio_ms": 900
   },
   {
    "text": " du",
-   "start_ms": -91.3,
-   "end_ms": 108.7,
-   "audio_ms": 1600
+   "start_ms": -25.9,
+   "end_ms": 174.1,
+   "audio_ms": 1200
   },
   {
    "text": " Deutsch",
-   "start_ms": 108.7,
-   "end_ms": 308.7,
-   "audio_ms": 1800
+   "start_ms": 174.1,
+   "end_ms": 374.1,
+   "audio_ms": 1300
   },
   {
    "text": " vor",
-   "start_ms": 508.7,
-   "end_ms": 708.7,
-   "audio_ms": 2200
+   "start_ms": 574.1,
+   "end_ms": 774.1,
+   "audio_ms": 1700
   },
   {
    "text": " allem",
-   "start_ms": 708.7,
-   "end_ms": 908.7,
-   "audio_ms": 2400
+   "start_ms": 774.1,
+   "end_ms": 974.1,
+   "audio_ms": 1900
   },
   {
-   "text": " nutzen?",
-   "start_ms": 908.7,
-   "end_ms": 1108.7,
-   "audio_ms": 2600
+   "text": " nutzen",
+   "start_ms": 1174.1,
+   "end_ms": 1374.1,
+   "audio_ms": 2300
+  },
+  {
+   "text": "?",
+   "start_ms": 1774.1,
+   "end_ms": 1974.1,
+   "audio_ms": 2800
   }
  ]
 }

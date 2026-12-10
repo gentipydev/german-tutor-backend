@@ -1,0 +1,19 @@
+{
+ "line": "Perfekt!",
+ "said": "Perfekt!",
+ "trimmed_ms": 873.2,
+ "deltas": [
+  {
+   "text": "Perfekt",
+   "start_ms": -673.2,
+   "end_ms": -473.2,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": -273.2,
+   "end_ms": -73.2,
+   "audio_ms": 1100
+  }
+ ]
+}

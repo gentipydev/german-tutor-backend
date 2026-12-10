@@ -1,0 +1,125 @@
+{
+ "line": "Wow… ich schätze sogar B zwei!",
+ "said": "Wow… ich schätze sogar B zwei!",
+ "trimmed_ms": 898.3,
+ "phase": 440,
+ "raw_ms": 5700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a delighted, genuinely impressed verdict at the end of a little game, 'ich schätze sogar B zwei' as one flowing phrase with no pause before 'B zwei', 'B zwei' said clearly. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Wow",
+   "start_ms": -898.3,
+   "end_ms": -698.3,
+   "audio_ms": 700
+  },
+  {
+   "text": "…",
+   "start_ms": -698.3,
+   "end_ms": -498.3,
+   "audio_ms": 900
+  },
+  {
+   "text": " ich",
+   "start_ms": -98.3,
+   "end_ms": 101.7,
+   "audio_ms": 1300
+  },
+  {
+   "text": " sch",
+   "start_ms": 101.7,
+   "end_ms": 301.7,
+   "audio_ms": 1500
+  },
+  {
+   "text": "ätze",
+   "start_ms": 301.7,
+   "end_ms": 501.7,
+   "audio_ms": 1700
+  },
+  {
+   "text": " sogar",
+   "start_ms": 501.7,
+   "end_ms": 701.7,
+   "audio_ms": 1900
+  },
+  {
+   "text": " B",
+   "start_ms": 901.7,
+   "end_ms": 1101.7,
+   "audio_ms": 2400
+  },
+  {
+   "text": " zwei",
+   "start_ms": 1101.7,
+   "end_ms": 1301.7,
+   "audio_ms": 2500
+  },
+  {
+   "text": "!",
+   "start_ms": 1501.7,
+   "end_ms": 1701.7,
+   "audio_ms": 3000
+  }
+ ]
+}

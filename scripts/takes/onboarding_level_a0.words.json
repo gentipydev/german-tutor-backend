@@ -1,67 +1,67 @@
 {
  "line": "Perfekt… dann starten wir ganz entspannt von Grund auf.",
- "said": "Perfekt... dann starten wir ganz entspannt von Grund auf.",
- "trimmed_ms": 1629.5,
+ "said": "Perfekt… dann starten wir ganz entspannt von Grund auf.",
+ "trimmed_ms": 848.9,
  "deltas": [
   {
-   "text": "Perfekt",
-   "start_ms": -629.5,
-   "end_ms": -429.5,
-   "audio_ms": 1600
+   "text": " Perfekt",
+   "start_ms": -648.9,
+   "end_ms": -448.9,
+   "audio_ms": 600
   },
   {
-   "text": "...",
-   "start_ms": -429.5,
-   "end_ms": -229.5,
-   "audio_ms": 1800
+   "text": "…",
+   "start_ms": -248.9,
+   "end_ms": -48.9,
+   "audio_ms": 1000
   },
   {
    "text": " dann",
-   "start_ms": 570.5,
-   "end_ms": 770.5,
-   "audio_ms": 2700
+   "start_ms": 151.1,
+   "end_ms": 351.1,
+   "audio_ms": 1500
   },
   {
    "text": " starten",
-   "start_ms": 770.5,
-   "end_ms": 970.5,
-   "audio_ms": 2900
+   "start_ms": 351.1,
+   "end_ms": 551.1,
+   "audio_ms": 1600
   },
   {
-   "text": " wir",
-   "start_ms": 1170.5,
-   "end_ms": 1370.5,
-   "audio_ms": 3300
-  },
-  {
-   "text": " ganz",
-   "start_ms": 1370.5,
-   "end_ms": 1570.5,
-   "audio_ms": 3500
+   "text": " wir ganz",
+   "start_ms": 751.1,
+   "end_ms": 951.1,
+   "audio_ms": 1800
   },
   {
    "text": " entspannt",
-   "start_ms": 1770.5,
-   "end_ms": 1970.5,
-   "audio_ms": 3900
+   "start_ms": 1151.1,
+   "end_ms": 1351.1,
+   "audio_ms": 2100
   },
   {
    "text": " von",
-   "start_ms": 2170.5,
-   "end_ms": 2370.5,
-   "audio_ms": 4300
+   "start_ms": 1551.1,
+   "end_ms": 1751.1,
+   "audio_ms": 2500
   },
   {
    "text": " Grund",
-   "start_ms": 2370.5,
-   "end_ms": 2570.5,
-   "audio_ms": 4500
+   "start_ms": 1751.1,
+   "end_ms": 1951.1,
+   "audio_ms": 2700
   },
   {
-   "text": " auf.",
-   "start_ms": 2570.5,
-   "end_ms": 2770.5,
-   "audio_ms": 4700
+   "text": " auf",
+   "start_ms": 2151.1,
+   "end_ms": 2351.1,
+   "audio_ms": 3200
+  },
+  {
+   "text": ".",
+   "start_ms": 2351.1,
+   "end_ms": 2551.1,
+   "audio_ms": 3400
   }
  ]
 }

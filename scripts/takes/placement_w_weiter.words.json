@@ -1,0 +1,37 @@
+{
+ "line": "Okay… weiter geht's!",
+ "said": "Okay … weiter geht's!",
+ "trimmed_ms": 826.5,
+ "deltas": [
+  {
+   "text": "Okay",
+   "start_ms": -626.5,
+   "end_ms": -426.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " …",
+   "start_ms": -226.5,
+   "end_ms": -26.5,
+   "audio_ms": 1000
+  },
+  {
+   "text": " weiter",
+   "start_ms": -26.5,
+   "end_ms": 173.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": " geht's",
+   "start_ms": 373.5,
+   "end_ms": 573.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": "!",
+   "start_ms": 573.5,
+   "end_ms": 773.5,
+   "audio_ms": 1500
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "line": "Woher kommst du?",
+ "said": "Woher kommst du?",
+ "trimmed_ms": 841.5,
+ "deltas": [
+  {
+   "text": " Woher",
+   "start_ms": -641.5,
+   "end_ms": -441.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " kommst",
+   "start_ms": -441.5,
+   "end_ms": -241.5,
+   "audio_ms": 900
+  },
+  {
+   "text": " du?",
+   "start_ms": -41.5,
+   "end_ms": 158.5,
+   "audio_ms": 1300
+  }
+ ]
+}

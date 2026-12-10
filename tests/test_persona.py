@@ -10,6 +10,8 @@ from app.learners.schemas import (
     LearningStyle,
     LevelSource,
     Pace,
+    Placement,
+    PlacementStatus,
     Preferences,
 )
 from app.live.relay import session_start
@@ -320,3 +322,42 @@ def test_history_that_did_not_load_is_not_a_first_conversation():
     assert "Greet Mia warmly" in greeting
     assert "met in the app" not in greeting and "back" not in greeting
     assert "Introduce yourself" not in greeting
+
+
+def test_placement_hint_while_it_matches_their_level():
+    def check(**kw) -> Preferences:
+        return Preferences(placement=Placement(**kw))
+
+    higher = instructions_for(learner(
+        level=CefrLevel.A1,
+        level_source=LevelSource.SELF_REPORTED,
+        preferences=check(status=PlacementStatus.DONE, estimate=CefrLevel.A2,
+                          self_level=CefrLevel.A1),
+    ))
+    assert "level is A1 (CEFR, their own estimate" in higher
+    assert "placement check in the app (approximate) put them at about A2" in higher
+    assert "Start at A1, then adapt" in higher
+
+    agreed = instructions_for(learner(
+        level=CefrLevel.B1,
+        preferences=check(status=PlacementStatus.DONE, estimate=CefrLevel.B1,
+                          self_level=CefrLevel.B1),
+    ))
+    assert "placement check in the app agreed with this level" in agreed
+
+    beginner = instructions_for(learner(
+        level=CefrLevel.A0,
+        preferences=check(status=PlacementStatus.DONE, estimate=CefrLevel.A1,
+                          self_level=CefrLevel.A0),
+    ))
+    assert "complete beginner (A0" in beginner
+    assert "put them at about A1. Start at A0" in beginner
+
+    # Taken at another level than they have now, declined, or stopped: nothing.
+    for prefs in (
+        check(status=PlacementStatus.DONE, estimate=CefrLevel.A2, self_level=CefrLevel.B1),
+        check(status=PlacementStatus.DECLINED, self_level=CefrLevel.A1),
+        check(status=PlacementStatus.STOPPED, self_level=CefrLevel.A1),
+    ):
+        text = instructions_for(learner(level=CefrLevel.A1, preferences=prefs))
+        assert "placement check" not in text

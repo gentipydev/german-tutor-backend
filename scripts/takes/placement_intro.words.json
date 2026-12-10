@@ -1,0 +1,79 @@
+{
+ "line": "Prima! Ich frage, du tippst… ganz ohne Druck!",
+ "said": "Prima! Ich frage, du tippst … ganz ohne Druck!",
+ "trimmed_ms": 870.6,
+ "deltas": [
+  {
+   "text": "Prima",
+   "start_ms": -670.6,
+   "end_ms": -470.6,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": -270.6,
+   "end_ms": -70.6,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Ich",
+   "start_ms": -70.6,
+   "end_ms": 129.4,
+   "audio_ms": 1200
+  },
+  {
+   "text": " frage",
+   "start_ms": 129.4,
+   "end_ms": 329.4,
+   "audio_ms": 1400
+  },
+  {
+   "text": ", du",
+   "start_ms": 729.4,
+   "end_ms": 929.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": " tipp",
+   "start_ms": 929.4,
+   "end_ms": 1129.4,
+   "audio_ms": 1900
+  },
+  {
+   "text": "st",
+   "start_ms": 1129.4,
+   "end_ms": 1329.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": " …",
+   "start_ms": 1329.4,
+   "end_ms": 1529.4,
+   "audio_ms": 2200
+  },
+  {
+   "text": " ganz",
+   "start_ms": 1729.4,
+   "end_ms": 1929.4,
+   "audio_ms": 2700
+  },
+  {
+   "text": " ohne",
+   "start_ms": 1929.4,
+   "end_ms": 2129.4,
+   "audio_ms": 2900
+  },
+  {
+   "text": " Druck",
+   "start_ms": 2129.4,
+   "end_ms": 2329.4,
+   "audio_ms": 3000
+  },
+  {
+   "text": "!",
+   "start_ms": 2529.4,
+   "end_ms": 2729.4,
+   "audio_ms": 3300
+  }
+ ]
+}

@@ -60,7 +60,7 @@ def test_patch_merges_preferences_and_null_resets_one(client):
     assert r.json()["preferences"] == {
         "voice": "marin", "speaking_pace": "slow", "explanations_in": None,
         "explanation_amount": None, "corrections": None, "address": "sie",
-        "learning_styles": None,
+        "learning_styles": None, "placement": None,
     }
     r = client.patch("/v1/me", headers=h, json={"preferences": {"speaking_pace": None}})
     assert r.json()["preferences"]["speaking_pace"] is None
@@ -101,6 +101,43 @@ def test_patch_saves_the_onboarding_screen_answers(client):
     assert r.json()["preferences"]["learning_styles"] is None
 
 
+def test_patch_saves_the_placement_check(client):
+    """What the app's placement page sends (PlacementRecord.toPatch): only
+    the check, never the level, which it doesn't change."""
+    h = bearer()
+    client.patch("/v1/me", headers=h, json={"level": "A1", "onboarded": True})
+    check = {
+        "status": "done",
+        "estimate": "A2",
+        "self_level": "A1",
+        "answers": [
+            {"item": "p_kaffee", "outcome": "right", "ms": 3200},
+            {"item": "g_bin", "outcome": "unsure", "ms": 5100},
+        ],
+        "version": 1,
+        "at": "2000-01-01T00:00:00Z",  # the server says when
+    }
+    r = client.patch("/v1/me", headers=h, json={"preferences": {"placement": check}})
+    assert r.status_code == 200, r.text
+    me = r.json()
+    saved = me["preferences"]["placement"]
+    assert saved["status"] == "done" and saved["estimate"] == "A2"
+    assert saved["self_level"] == "A1"
+    assert saved["answers"][1] == {"item": "g_bin", "outcome": "unsure", "ms": 5100}
+    assert saved["at"] and not saved["at"].startswith("2000")
+    assert me["level"] == "A1" and me["level_source"] == "self_reported"
+    assert client.get("/v1/me", headers=h).json() == me
+    # Another preference leaves it alone; a declined one replaces it.
+    r = client.patch("/v1/me", headers=h, json={"preferences": {"address": "sie"}})
+    assert r.json()["preferences"]["placement"] == saved
+    r = client.patch("/v1/me", headers=h, json={
+        "preferences": {"placement": {"status": "declined", "self_level": "A1"}},
+    })
+    declined = r.json()["preferences"]["placement"]
+    assert declined["status"] == "declined" and declined["estimate"] is None
+    assert declined["answers"] == [] and declined["at"]
+
+
 def test_onboarded_false_resets(client):
     h = bearer()
     client.patch("/v1/me", headers=h, json={"onboarded": True})
@@ -128,6 +165,21 @@ def test_onboarded_false_resets(client):
         {"preferences": {"learning_styles": "free_speaking"}},
         {"email": "x@example.com"},
         {"level_source": "tutor"},
+        {"preferences": {"placement": {"status": "done"}}},  # no estimate
+        {"preferences": {"placement": {"status": "maybe"}}},
+        {"preferences": {"placement": {"status": "declined", "level": "B1"}}},
+        {"preferences": {"placement": {"status": "stopped", "answers": [
+            {"item": "P Kaffee", "outcome": "right", "ms": 1},
+        ]}}},
+        {"preferences": {"placement": {"status": "stopped", "answers": [
+            {"item": "p_kaffee", "outcome": "right", "ms": -1},
+        ]}}},
+        {"preferences": {"placement": {"status": "stopped", "answers": [
+            {"item": "p_kaffee", "outcome": "right", "ms": 1, "card": 2},
+        ]}}},
+        {"preferences": {"placement": {"status": "stopped", "answers": [
+            {"item": f"i{n}", "outcome": "wrong", "ms": 1} for n in range(11)
+        ]}}},
     ],
 )
 def test_patch_rejects_invalid_values(client, body):

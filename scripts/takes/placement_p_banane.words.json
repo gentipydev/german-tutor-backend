@@ -1,0 +1,37 @@
+{
+ "line": "Wo ist die Banane?",
+ "said": "Wo ist die Banane?",
+ "trimmed_ms": 814.0,
+ "deltas": [
+  {
+   "text": " Wo ist",
+   "start_ms": -614.0,
+   "end_ms": -414.0,
+   "audio_ms": 800
+  },
+  {
+   "text": " die",
+   "start_ms": -414.0,
+   "end_ms": -214.0,
+   "audio_ms": 900
+  },
+  {
+   "text": " Ban",
+   "start_ms": -214.0,
+   "end_ms": -14.0,
+   "audio_ms": 1000
+  },
+  {
+   "text": "ane",
+   "start_ms": -14.0,
+   "end_ms": 186.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": "?",
+   "start_ms": 386.0,
+   "end_ms": 586.0,
+   "audio_ms": 1500
+  }
+ ]
+}

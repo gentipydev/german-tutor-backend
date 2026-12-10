@@ -1,0 +1,91 @@
+{
+ "line": "Jetzt wird's kniffliger!",
+ "said": "Jetzt wird's kniffliger!",
+ "trimmed_ms": 641.4,
+ "phase": 33,
+ "raw_ms": 4100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a playful, teasing announcement that the next card in a little game is a bit harder, with a smile in your voice, not rushed. Say it as one smooth phrase at a calm, easy pace, with no pause between the words. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "Jetzt",
+   "start_ms": -641.4,
+   "end_ms": -441.4,
+   "audio_ms": 600
+  },
+  {
+   "text": " wird's",
+   "start_ms": -441.4,
+   "end_ms": -241.4,
+   "audio_ms": 800
+  },
+  {
+   "text": " kn",
+   "start_ms": -241.4,
+   "end_ms": -41.4,
+   "audio_ms": 1000
+  },
+  {
+   "text": "iffl",
+   "start_ms": -41.4,
+   "end_ms": 158.6,
+   "audio_ms": 1100
+  },
+  {
+   "text": "iger",
+   "start_ms": 158.6,
+   "end_ms": 358.6,
+   "audio_ms": 1200
+  },
+  {
+   "text": "!",
+   "start_ms": 358.6,
+   "end_ms": 558.6,
+   "audio_ms": 1400
+  }
+ ]
+}

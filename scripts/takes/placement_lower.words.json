@@ -1,0 +1,61 @@
+{
+ "line": "Ganz entspannt… das behalte ich im Hinterkopf.",
+ "said": "Ganz entspannt … das behalte ich im Hinterkopf.",
+ "trimmed_ms": 860.8,
+ "deltas": [
+  {
+   "text": " Ganz",
+   "start_ms": -660.8,
+   "end_ms": -460.8,
+   "audio_ms": 700
+  },
+  {
+   "text": " entspannt",
+   "start_ms": -460.8,
+   "end_ms": -260.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " …",
+   "start_ms": 339.2,
+   "end_ms": 539.2,
+   "audio_ms": 1600
+  },
+  {
+   "text": " das",
+   "start_ms": 539.2,
+   "end_ms": 739.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": " behalte",
+   "start_ms": 939.2,
+   "end_ms": 1139.2,
+   "audio_ms": 2100
+  },
+  {
+   "text": " ich",
+   "start_ms": 1339.2,
+   "end_ms": 1539.2,
+   "audio_ms": 2300
+  },
+  {
+   "text": " im",
+   "start_ms": 1539.2,
+   "end_ms": 1739.2,
+   "audio_ms": 2400
+  },
+  {
+   "text": " Hinterkopf",
+   "start_ms": 1739.2,
+   "end_ms": 1939.2,
+   "audio_ms": 2500
+  },
+  {
+   "text": ".",
+   "start_ms": 2339.2,
+   "end_ms": 2539.2,
+   "audio_ms": 2900
+  }
+ ]
+}

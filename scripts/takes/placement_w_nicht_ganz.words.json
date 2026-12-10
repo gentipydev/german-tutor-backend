@@ -1,0 +1,25 @@
+{
+ "line": "Nicht ganz.",
+ "said": "Nicht ganz.",
+ "trimmed_ms": 739.2,
+ "deltas": [
+  {
+   "text": " Nicht",
+   "start_ms": -739.2,
+   "end_ms": -539.2,
+   "audio_ms": 600
+  },
+  {
+   "text": " ganz",
+   "start_ms": -539.2,
+   "end_ms": -339.2,
+   "audio_ms": 600
+  },
+  {
+   "text": ".",
+   "start_ms": -139.2,
+   "end_ms": 60.8,
+   "audio_ms": 900
+  }
+ ]
+}

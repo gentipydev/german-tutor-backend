@@ -1,0 +1,19 @@
+{
+ "line": "Stimmt!",
+ "said": "Stimmt!",
+ "trimmed_ms": 837.2,
+ "deltas": [
+  {
+   "text": " Stimmt",
+   "start_ms": -637.2,
+   "end_ms": -437.2,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": -437.2,
+   "end_ms": -237.2,
+   "audio_ms": 900
+  }
+ ]
+}

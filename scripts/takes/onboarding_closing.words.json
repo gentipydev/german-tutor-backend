@@ -1,133 +1,139 @@
 {
  "line": "Wunderbar… jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an… dann können wir gerne loslegen!",
- "said": "Wunderbar… jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an… dann können wir gerne loslegen!",
- "trimmed_ms": 801.9,
+ "said": "Wunderbar … jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an … dann können wir gerne loslegen!",
+ "trimmed_ms": 890.1,
  "deltas": [
   {
-   "text": "Wunder",
-   "start_ms": -601.9,
-   "end_ms": -401.9,
-   "audio_ms": 700
+   "text": " Wunderbar",
+   "start_ms": -690.1,
+   "end_ms": -490.1,
+   "audio_ms": 800
   },
   {
-   "text": "bar…",
-   "start_ms": -401.9,
-   "end_ms": -201.9,
-   "audio_ms": 900
+   "text": " …",
+   "start_ms": -90.1,
+   "end_ms": 109.9,
+   "audio_ms": 1300
   },
   {
    "text": " jetzt",
-   "start_ms": 198.1,
-   "end_ms": 398.1,
-   "audio_ms": 1400
-  },
-  {
-   "text": " habe",
-   "start_ms": 598.1,
-   "end_ms": 798.1,
+   "start_ms": 309.9,
+   "end_ms": 509.9,
    "audio_ms": 1700
   },
   {
-   "text": " ich ein",
-   "start_ms": 798.1,
-   "end_ms": 998.1,
-   "audio_ms": 1900
-  },
-  {
-   "text": " gutes",
-   "start_ms": 998.1,
-   "end_ms": 1198.1,
+   "text": " habe",
+   "start_ms": 509.9,
+   "end_ms": 709.9,
    "audio_ms": 2000
   },
   {
+   "text": " ich ein",
+   "start_ms": 709.9,
+   "end_ms": 909.9,
+   "audio_ms": 2200
+  },
+  {
+   "text": " gutes",
+   "start_ms": 909.9,
+   "end_ms": 1109.9,
+   "audio_ms": 2300
+  },
+  {
    "text": " Bild",
-   "start_ms": 1398.1,
-   "end_ms": 1598.1,
-   "audio_ms": 2400
+   "start_ms": 1309.9,
+   "end_ms": 1509.9,
+   "audio_ms": 2500
   },
   {
    "text": " von",
-   "start_ms": 1598.1,
-   "end_ms": 1798.1,
-   "audio_ms": 2600
+   "start_ms": 1509.9,
+   "end_ms": 1709.9,
+   "audio_ms": 2700
   },
   {
    "text": " dir",
-   "start_ms": 1798.1,
-   "end_ms": 1998.1,
-   "audio_ms": 2800
+   "start_ms": 1709.9,
+   "end_ms": 1909.9,
+   "audio_ms": 2900
   },
   {
    "text": " und",
-   "start_ms": 2198.1,
-   "end_ms": 2398.1,
-   "audio_ms": 3200
+   "start_ms": 1909.9,
+   "end_ms": 2109.9,
+   "audio_ms": 3000
   },
   {
    "text": " passe",
-   "start_ms": 2398.1,
-   "end_ms": 2598.1,
-   "audio_ms": 3400
+   "start_ms": 2109.9,
+   "end_ms": 2309.9,
+   "audio_ms": 3200
   },
   {
    "text": " mich",
-   "start_ms": 2598.1,
-   "end_ms": 2798.1,
-   "audio_ms": 3600
+   "start_ms": 2309.9,
+   "end_ms": 2509.9,
+   "audio_ms": 3300
   },
   {
    "text": " deinem",
-   "start_ms": 2798.1,
-   "end_ms": 2998.1,
-   "audio_ms": 3800
+   "start_ms": 2509.9,
+   "end_ms": 2709.9,
+   "audio_ms": 3500
   },
   {
    "text": " Lernstil",
-   "start_ms": 2998.1,
-   "end_ms": 3198.1,
-   "audio_ms": 4000
+   "start_ms": 2909.9,
+   "end_ms": 3109.9,
+   "audio_ms": 3900
   },
   {
-   "text": " an…",
-   "start_ms": 3598.1,
-   "end_ms": 3798.1,
+   "text": " an",
+   "start_ms": 3509.9,
+   "end_ms": 3709.9,
    "audio_ms": 4500
   },
   {
-   "text": " dann",
-   "start_ms": 3998.1,
-   "end_ms": 4198.1,
+   "text": " …",
+   "start_ms": 3909.9,
+   "end_ms": 4109.9,
    "audio_ms": 4900
   },
   {
+   "text": " dann",
+   "start_ms": 4309.9,
+   "end_ms": 4509.9,
+   "audio_ms": 5200
+  },
+  {
    "text": " können",
-   "start_ms": 4398.1,
-   "end_ms": 4598.1,
-   "audio_ms": 5300
+   "start_ms": 4509.9,
+   "end_ms": 4709.9,
+   "audio_ms": 5400
   },
   {
    "text": " wir",
-   "start_ms": 4598.1,
-   "end_ms": 4798.1,
-   "audio_ms": 5500
+   "start_ms": 4709.9,
+   "end_ms": 4909.9,
+   "audio_ms": 5600
   },
   {
    "text": " gerne",
-   "start_ms": 4798.1,
-   "end_ms": 4998.1,
+   "start_ms": 4909.9,
+   "end_ms": 5109.9,
    "audio_ms": 5700
   },
   {
    "text": " loslegen",
-   "start_ms": 4998.1,
-   "end_ms": 5198.1,
-   "audio_ms": 5900
+   "start_ms": 5309.9,
+   "end_ms": 5509.9,
+   "audio_ms": 6000
   },
   {
    "text": "!",
-   "start_ms": 5198.1,
-   "end_ms": 5398.1,
-   "audio_ms": 6000
+   "start_ms": 5709.9,
+   "end_ms": 5909.9,
+   "audio_ms": 6400
   }
  ]
 }

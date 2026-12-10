@@ -1,55 +1,61 @@
 {
  "line": "Super… dann wähle ich Themen für dich.",
  "said": "Super… dann wähle ich Themen für dich.",
- "trimmed_ms": 774.2,
+ "trimmed_ms": 882.6,
  "deltas": [
   {
-   "text": "Super",
-   "start_ms": -774.2,
-   "end_ms": -574.2,
-   "audio_ms": 600
-  },
-  {
-   "text": "…",
-   "start_ms": -574.2,
-   "end_ms": -374.2,
+   "text": " Super",
+   "start_ms": -482.6,
+   "end_ms": -282.6,
    "audio_ms": 800
   },
   {
+   "text": "…",
+   "start_ms": -282.6,
+   "end_ms": -82.6,
+   "audio_ms": 900
+  },
+  {
    "text": " dann",
-   "start_ms": 25.8,
-   "end_ms": 225.8,
-   "audio_ms": 1300
+   "start_ms": 317.4,
+   "end_ms": 517.4,
+   "audio_ms": 1400
   },
   {
    "text": " wäh",
-   "start_ms": 425.8,
-   "end_ms": 625.8,
+   "start_ms": 517.4,
+   "end_ms": 717.4,
    "audio_ms": 1600
   },
   {
    "text": "le ich",
-   "start_ms": 625.8,
-   "end_ms": 825.8,
-   "audio_ms": 1800
+   "start_ms": 717.4,
+   "end_ms": 917.4,
+   "audio_ms": 1700
   },
   {
    "text": " Themen",
-   "start_ms": 825.8,
-   "end_ms": 1025.8,
+   "start_ms": 917.4,
+   "end_ms": 1117.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": " für",
+   "start_ms": 1117.4,
+   "end_ms": 1317.4,
    "audio_ms": 2000
   },
   {
-   "text": " für dich",
-   "start_ms": 1225.8,
-   "end_ms": 1425.8,
-   "audio_ms": 2400
+   "text": " dich",
+   "start_ms": 1317.4,
+   "end_ms": 1517.4,
+   "audio_ms": 2200
   },
   {
    "text": ".",
-   "start_ms": 1425.8,
-   "end_ms": 1625.8,
-   "audio_ms": 2600
+   "start_ms": 1517.4,
+   "end_ms": 1717.4,
+   "audio_ms": 2300
   }
  ]
 }

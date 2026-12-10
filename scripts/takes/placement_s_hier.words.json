@@ -1,0 +1,19 @@
+{
+ "line": "Und hier?",
+ "said": "Und hier?",
+ "trimmed_ms": 612.7,
+ "deltas": [
+  {
+   "text": " Und hier",
+   "start_ms": -412.7,
+   "end_ms": -212.7,
+   "audio_ms": 500
+  },
+  {
+   "text": "?",
+   "start_ms": -212.7,
+   "end_ms": -12.7,
+   "audio_ms": 800
+  }
+ ]
+}

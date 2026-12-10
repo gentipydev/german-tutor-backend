@@ -1,0 +1,19 @@
+{
+ "line": "Alles gut!",
+ "said": "Alles gut!",
+ "trimmed_ms": 934.7,
+ "deltas": [
+  {
+   "text": "Alles",
+   "start_ms": -934.7,
+   "end_ms": -734.7,
+   "audio_ms": 800
+  },
+  {
+   "text": " gut!",
+   "start_ms": -734.7,
+   "end_ms": -534.7,
+   "audio_ms": 900
+  }
+ ]
+}

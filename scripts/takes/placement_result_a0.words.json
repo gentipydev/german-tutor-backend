@@ -1,0 +1,193 @@
+{
+ "line": "Du fängst gerade erst an… genau dafür bin ich da. Wir lernen alles Schritt für Schritt!",
+ "said": "Du fängst gerade erst an… genau dafür bin ich da. Wir lernen alles Schritt für Schritt.",
+ "trimmed_ms": 627.2,
+ "phase": 172,
+ "raw_ms": 7700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a warm, reassuring verdict at the end of a little game, kind and honest, 'Wir lernen alles Schritt für Schritt' as one flowing sentence with no pause inside it, as loud and clear as the rest. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Du f",
+   "start_ms": -427.2,
+   "end_ms": -227.2,
+   "audio_ms": 600
+  },
+  {
+   "text": "ängst",
+   "start_ms": -227.2,
+   "end_ms": -27.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " gerade erst",
+   "start_ms": -27.2,
+   "end_ms": 172.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " an",
+   "start_ms": 172.8,
+   "end_ms": 372.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": "…",
+   "start_ms": 572.8,
+   "end_ms": 772.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " genau",
+   "start_ms": 972.8,
+   "end_ms": 1172.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " dafür",
+   "start_ms": 1372.8,
+   "end_ms": 1572.8,
+   "audio_ms": 2100
+  },
+  {
+   "text": " bin",
+   "start_ms": 1772.8,
+   "end_ms": 1972.8,
+   "audio_ms": 2400
+  },
+  {
+   "text": " ich",
+   "start_ms": 1972.8,
+   "end_ms": 2172.8,
+   "audio_ms": 2700
+  },
+  {
+   "text": " da.",
+   "start_ms": 2172.8,
+   "end_ms": 2372.8,
+   "audio_ms": 2800
+  },
+  {
+   "text": " Wir",
+   "start_ms": 2572.8,
+   "end_ms": 2772.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": " lernen",
+   "start_ms": 2772.8,
+   "end_ms": 2972.8,
+   "audio_ms": 3300
+  },
+  {
+   "text": " alles",
+   "start_ms": 2972.8,
+   "end_ms": 3172.8,
+   "audio_ms": 3500
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 3372.8,
+   "end_ms": 3572.8,
+   "audio_ms": 3800
+  },
+  {
+   "text": " für",
+   "start_ms": 3772.8,
+   "end_ms": 3972.8,
+   "audio_ms": 4300
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 3972.8,
+   "end_ms": 4172.8,
+   "audio_ms": 4500
+  },
+  {
+   "text": ".",
+   "start_ms": 4172.8,
+   "end_ms": 4372.8,
+   "audio_ms": 4600
+  }
+ ]
+}

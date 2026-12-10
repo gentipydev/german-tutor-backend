@@ -1,0 +1,43 @@
+{
+ "line": "Was hast du am Wochenende gemacht?",
+ "said": "Was hast du am Wochenende gemacht?",
+ "trimmed_ms": 817.7,
+ "deltas": [
+  {
+   "text": " Was hast",
+   "start_ms": -417.7,
+   "end_ms": -217.7,
+   "audio_ms": 800
+  },
+  {
+   "text": " du",
+   "start_ms": -217.7,
+   "end_ms": -17.7,
+   "audio_ms": 900
+  },
+  {
+   "text": " am",
+   "start_ms": 182.3,
+   "end_ms": 382.3,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Wochenende",
+   "start_ms": 382.3,
+   "end_ms": 582.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": " gemacht",
+   "start_ms": 982.3,
+   "end_ms": 1182.3,
+   "audio_ms": 1900
+  },
+  {
+   "text": "?",
+   "start_ms": 1382.3,
+   "end_ms": 1582.3,
+   "audio_ms": 2300
+  }
+ ]
+}

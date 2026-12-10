@@ -1,85 +1,97 @@
 {
  "line": "Stark… ab jetzt bringen wir noch mehr Fluss in deine Gespräche.",
  "said": "Stark… ab jetzt bringen wir noch mehr Fluss in deine Gespräche.",
- "trimmed_ms": 973.3,
+ "trimmed_ms": 1239.5,
  "deltas": [
   {
-   "text": "Stark",
-   "start_ms": -573.3,
-   "end_ms": -373.3,
+   "text": " Stark",
+   "start_ms": -839.5,
+   "end_ms": -639.5,
    "audio_ms": 900
   },
   {
    "text": "…",
-   "start_ms": -373.3,
-   "end_ms": -173.3,
-   "audio_ms": 1100
-  },
-  {
-   "text": " ab",
-   "start_ms": 26.7,
-   "end_ms": 226.7,
+   "start_ms": -39.5,
+   "end_ms": 160.5,
    "audio_ms": 1500
   },
   {
+   "text": " ab",
+   "start_ms": 360.5,
+   "end_ms": 560.5,
+   "audio_ms": 1800
+  },
+  {
    "text": " jetzt",
-   "start_ms": 426.7,
-   "end_ms": 626.7,
-   "audio_ms": 1900
+   "start_ms": 560.5,
+   "end_ms": 760.5,
+   "audio_ms": 2000
   },
   {
    "text": " bringen",
-   "start_ms": 626.7,
-   "end_ms": 826.7,
-   "audio_ms": 2100
+   "start_ms": 960.5,
+   "end_ms": 1160.5,
+   "audio_ms": 2400
   },
   {
-   "text": " wir noch",
-   "start_ms": 1026.7,
-   "end_ms": 1226.7,
-   "audio_ms": 2500
-  },
-  {
-   "text": " mehr",
-   "start_ms": 1226.7,
-   "end_ms": 1426.7,
+   "text": " wir",
+   "start_ms": 1160.5,
+   "end_ms": 1360.5,
    "audio_ms": 2700
   },
   {
-   "text": " Fl",
-   "start_ms": 1426.7,
-   "end_ms": 1626.7,
+   "text": " noch",
+   "start_ms": 1360.5,
+   "end_ms": 1560.5,
+   "audio_ms": 2800
+  },
+  {
+   "text": " mehr",
+   "start_ms": 1560.5,
+   "end_ms": 1760.5,
    "audio_ms": 2900
   },
   {
-   "text": "uss",
-   "start_ms": 1626.7,
-   "end_ms": 1826.7,
-   "audio_ms": 3000
-  },
-  {
-   "text": " in",
-   "start_ms": 1826.7,
-   "end_ms": 2026.7,
+   "text": " Fl",
+   "start_ms": 1760.5,
+   "end_ms": 1960.5,
    "audio_ms": 3100
   },
   {
-   "text": " deine",
-   "start_ms": 2026.7,
-   "end_ms": 2226.7,
+   "text": "uss",
+   "start_ms": 1960.5,
+   "end_ms": 2160.5,
+   "audio_ms": 3200
+  },
+  {
+   "text": " in",
+   "start_ms": 2160.5,
+   "end_ms": 2360.5,
    "audio_ms": 3300
   },
   {
-   "text": " Gespräche",
-   "start_ms": 2226.7,
-   "end_ms": 2426.7,
-   "audio_ms": 3500
+   "text": " deine",
+   "start_ms": 2360.5,
+   "end_ms": 2560.5,
+   "audio_ms": 3400
+  },
+  {
+   "text": " Gespr",
+   "start_ms": 2560.5,
+   "end_ms": 2760.5,
+   "audio_ms": 3700
+  },
+  {
+   "text": "äche",
+   "start_ms": 2760.5,
+   "end_ms": 2960.5,
+   "audio_ms": 3900
   },
   {
    "text": ".",
-   "start_ms": 2626.7,
-   "end_ms": 2826.7,
-   "audio_ms": 3900
+   "start_ms": 3160.5,
+   "end_ms": 3360.5,
+   "audio_ms": 4100
   }
  ]
 }

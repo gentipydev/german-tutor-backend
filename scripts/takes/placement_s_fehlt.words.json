@@ -1,0 +1,31 @@
+{
+ "line": "Was fehlt hier?",
+ "said": "Was fehlt hier?",
+ "trimmed_ms": 396.2,
+ "deltas": [
+  {
+   "text": " Was fehlt",
+   "start_ms": -396.2,
+   "end_ms": -196.2,
+   "audio_ms": 300
+  },
+  {
+   "text": " hier",
+   "start_ms": 3.8,
+   "end_ms": 203.8,
+   "audio_ms": 700
+  },
+  {
+   "text": "?",
+   "start_ms": 203.8,
+   "end_ms": 403.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " \n",
+   "start_ms": 803.8,
+   "end_ms": 1003.8,
+   "audio_ms": 1200
+  }
+ ]
+}

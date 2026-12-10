@@ -5,3 +5,5 @@ supabase/.temp/
 supabase/.branches/
 .pytest_cache/
 .ruff_cache/
+# Rejected and alternative voice takes (the picks are copied to scripts/takes/).
+scripts/takes/candidates/

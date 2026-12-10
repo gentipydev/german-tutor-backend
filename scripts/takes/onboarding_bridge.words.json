@@ -1,49 +1,61 @@
 {
  "line": "Bevor wir loslegen: Darf ich dich kurz kennenlernen?",
  "said": "Bevor wir loslegen: Darf ich dich kurz kennenlernen?",
- "trimmed_ms": 720.5,
+ "trimmed_ms": 741.5,
  "deltas": [
   {
-   "text": "Bevor",
-   "start_ms": -520.5,
-   "end_ms": -320.5,
+   "text": " Bevor",
+   "start_ms": -741.5,
+   "end_ms": -541.5,
    "audio_ms": 600
   },
   {
-   "text": " wir los",
-   "start_ms": -320.5,
-   "end_ms": -120.5,
+   "text": " wir",
+   "start_ms": -541.5,
+   "end_ms": -341.5,
+   "audio_ms": 800
+  },
+  {
+   "text": " loslegen",
+   "start_ms": -341.5,
+   "end_ms": -141.5,
    "audio_ms": 900
   },
   {
-   "text": "legen:",
-   "start_ms": -120.5,
-   "end_ms": 79.5,
-   "audio_ms": 1000
+   "text": ":",
+   "start_ms": 258.5,
+   "end_ms": 458.5,
+   "audio_ms": 1400
   },
   {
    "text": " Darf",
-   "start_ms": 679.5,
-   "end_ms": 879.5,
-   "audio_ms": 1700
+   "start_ms": 858.5,
+   "end_ms": 1058.5,
+   "audio_ms": 1800
   },
   {
    "text": " ich dich",
-   "start_ms": 879.5,
-   "end_ms": 1079.5,
-   "audio_ms": 1900
+   "start_ms": 1258.5,
+   "end_ms": 1458.5,
+   "audio_ms": 2100
   },
   {
    "text": " kurz",
-   "start_ms": 1079.5,
-   "end_ms": 1279.5,
-   "audio_ms": 2200
+   "start_ms": 1458.5,
+   "end_ms": 1658.5,
+   "audio_ms": 2300
   },
   {
-   "text": " kennenlernen?",
-   "start_ms": 1279.5,
-   "end_ms": 1479.5,
+   "text": " kennenlernen",
+   "start_ms": 1658.5,
+   "end_ms": 1858.5,
    "audio_ms": 2400
+  },
+  {
+   "text": "?",
+   "start_ms": 2058.5,
+   "end_ms": 2258.5,
+   "audio_ms": 2800
   }
  ]
 }

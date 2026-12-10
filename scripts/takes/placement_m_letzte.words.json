@@ -1,0 +1,25 @@
+{
+ "line": "Und die letzte!",
+ "said": "Und die letzte!",
+ "trimmed_ms": 822.5,
+ "deltas": [
+  {
+   "text": " Und die",
+   "start_ms": -422.5,
+   "end_ms": -222.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " letzte",
+   "start_ms": -222.5,
+   "end_ms": -22.5,
+   "audio_ms": 900
+  },
+  {
+   "text": "!",
+   "start_ms": 377.5,
+   "end_ms": 577.5,
+   "audio_ms": 1400
+  }
+ ]
+}

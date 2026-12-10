@@ -1,79 +1,91 @@
 {
  "line": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen anschalten.",
  "said": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen anschalten.",
- "trimmed_ms": 1135.0,
+ "trimmed_ms": 744.2,
  "deltas": [
   {
-   "text": "Dein",
-   "start_ms": -335.0,
-   "end_ms": -135.0,
-   "audio_ms": 1100
+   "text": " Dein",
+   "start_ms": -744.2,
+   "end_ms": -544.2,
+   "audio_ms": 600
   },
   {
    "text": " Mikrofon",
-   "start_ms": -135.0,
-   "end_ms": 65.0,
-   "audio_ms": 1300
+   "start_ms": -544.2,
+   "end_ms": -344.2,
+   "audio_ms": 800
   },
   {
    "text": " ist",
-   "start_ms": 65.0,
-   "end_ms": 265.0,
-   "audio_ms": 1500
+   "start_ms": 55.8,
+   "end_ms": 255.8,
+   "audio_ms": 1400
   },
   {
    "text": " noch",
-   "start_ms": 265.0,
-   "end_ms": 465.0,
-   "audio_ms": 1700
+   "start_ms": 255.8,
+   "end_ms": 455.8,
+   "audio_ms": 1600
   },
   {
-   "text": " aus…",
-   "start_ms": 665.0,
-   "end_ms": 865.0,
-   "audio_ms": 2100
+   "text": " aus",
+   "start_ms": 655.8,
+   "end_ms": 855.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": "…",
+   "start_ms": 1055.8,
+   "end_ms": 1255.8,
+   "audio_ms": 2400
   },
   {
    "text": " du",
-   "start_ms": 1465.0,
-   "end_ms": 1665.0,
-   "audio_ms": 2700
+   "start_ms": 1255.8,
+   "end_ms": 1455.8,
+   "audio_ms": 2600
   },
   {
    "text": " kannst",
-   "start_ms": 1865.0,
-   "end_ms": 2065.0,
-   "audio_ms": 3000
+   "start_ms": 1455.8,
+   "end_ms": 1655.8,
+   "audio_ms": 2700
   },
   {
    "text": " es",
-   "start_ms": 2065.0,
-   "end_ms": 2265.0,
+   "start_ms": 1855.8,
+   "end_ms": 2055.8,
    "audio_ms": 3200
   },
   {
-   "text": " in den",
-   "start_ms": 2465.0,
-   "end_ms": 2665.0,
-   "audio_ms": 3600
+   "text": " in",
+   "start_ms": 2055.8,
+   "end_ms": 2255.8,
+   "audio_ms": 3300
+  },
+  {
+   "text": " den",
+   "start_ms": 2255.8,
+   "end_ms": 2455.8,
+   "audio_ms": 3500
   },
   {
    "text": " Einstellungen",
-   "start_ms": 2665.0,
-   "end_ms": 2865.0,
+   "start_ms": 2455.8,
+   "end_ms": 2655.8,
    "audio_ms": 3700
   },
   {
    "text": " anschalten",
-   "start_ms": 3265.0,
-   "end_ms": 3465.0,
+   "start_ms": 3255.8,
+   "end_ms": 3455.8,
    "audio_ms": 4400
   },
   {
    "text": ".",
-   "start_ms": 3465.0,
-   "end_ms": 3665.0,
-   "audio_ms": 4500
+   "start_ms": 3855.8,
+   "end_ms": 4055.8,
+   "audio_ms": 4900
   }
  ]
 }

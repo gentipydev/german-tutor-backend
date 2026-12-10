@@ -1,127 +1,139 @@
 {
  "line": "Sehr gut… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen und an Ausdruck, Tempo und Nuancen feilen!",
  "said": "Sehr gut… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen und an Ausdruck, Tempo und Nuancen feilen!",
- "trimmed_ms": 865.7,
+ "trimmed_ms": 1004.5,
  "deltas": [
   {
-   "text": "Sehr gut",
-   "start_ms": -665.7,
-   "end_ms": -465.7,
+   "text": " Sehr",
+   "start_ms": -804.5,
+   "end_ms": -604.5,
    "audio_ms": 800
   },
   {
+   "text": " gut",
+   "start_ms": -604.5,
+   "end_ms": -404.5,
+   "audio_ms": 900
+  },
+  {
    "text": "…",
-   "start_ms": -465.7,
-   "end_ms": -265.7,
-   "audio_ms": 1000
+   "start_ms": -204.5,
+   "end_ms": -4.5,
+   "audio_ms": 1300
   },
   {
    "text": " jetzt",
-   "start_ms": -65.7,
-   "end_ms": 134.3,
-   "audio_ms": 1400
+   "start_ms": 195.5,
+   "end_ms": 395.5,
+   "audio_ms": 1700
   },
   {
    "text": " weiß",
-   "start_ms": 334.3,
-   "end_ms": 534.3,
+   "start_ms": 395.5,
+   "end_ms": 595.5,
    "audio_ms": 1800
   },
   {
    "text": " ich,",
-   "start_ms": 534.3,
-   "end_ms": 734.3,
-   "audio_ms": 2000
+   "start_ms": 795.5,
+   "end_ms": 995.5,
+   "audio_ms": 2100
   },
   {
    "text": " wo du",
-   "start_ms": 734.3,
-   "end_ms": 934.3,
+   "start_ms": 995.5,
+   "end_ms": 1195.5,
    "audio_ms": 2200
   },
   {
    "text": " stehst",
-   "start_ms": 934.3,
-   "end_ms": 1134.3,
+   "start_ms": 1195.5,
+   "end_ms": 1395.5,
    "audio_ms": 2300
   },
   {
    "text": "…",
-   "start_ms": 1134.3,
-   "end_ms": 1334.3,
-   "audio_ms": 2400
+   "start_ms": 1595.5,
+   "end_ms": 1795.5,
+   "audio_ms": 2600
   },
   {
    "text": " dann",
-   "start_ms": 1734.3,
-   "end_ms": 1934.3,
-   "audio_ms": 3000
+   "start_ms": 1995.5,
+   "end_ms": 2195.5,
+   "audio_ms": 2900
   },
   {
    "text": " können",
-   "start_ms": 1934.3,
-   "end_ms": 2134.3,
-   "audio_ms": 3200
+   "start_ms": 2195.5,
+   "end_ms": 2395.5,
+   "audio_ms": 3000
   },
   {
    "text": " wir",
-   "start_ms": 2134.3,
-   "end_ms": 2334.3,
-   "audio_ms": 3400
+   "start_ms": 2395.5,
+   "end_ms": 2595.5,
+   "audio_ms": 3100
   },
   {
    "text": " gerne",
-   "start_ms": 2334.3,
-   "end_ms": 2534.3,
-   "audio_ms": 3700
+   "start_ms": 2595.5,
+   "end_ms": 2795.5,
+   "audio_ms": 3300
   },
   {
    "text": " loslegen",
-   "start_ms": 2534.3,
-   "end_ms": 2734.3,
-   "audio_ms": 3900
+   "start_ms": 2795.5,
+   "end_ms": 2995.5,
+   "audio_ms": 3500
   },
   {
-   "text": " und an",
-   "start_ms": 3334.3,
-   "end_ms": 3534.3,
-   "audio_ms": 4700
+   "text": " und",
+   "start_ms": 3395.5,
+   "end_ms": 3595.5,
+   "audio_ms": 4200
+  },
+  {
+   "text": " an",
+   "start_ms": 3595.5,
+   "end_ms": 3795.5,
+   "audio_ms": 4400
   },
   {
    "text": " Ausdruck,",
-   "start_ms": 3534.3,
-   "end_ms": 3734.3,
-   "audio_ms": 4800
+   "start_ms": 3795.5,
+   "end_ms": 3995.5,
+   "audio_ms": 4500
   },
   {
    "text": " Tempo",
-   "start_ms": 4134.3,
-   "end_ms": 4334.3,
-   "audio_ms": 5400
+   "start_ms": 4395.5,
+   "end_ms": 4595.5,
+   "audio_ms": 5000
   },
   {
    "text": " und Nu",
-   "start_ms": 4734.3,
-   "end_ms": 4934.3,
-   "audio_ms": 6000
+   "start_ms": 4995.5,
+   "end_ms": 5195.5,
+   "audio_ms": 5600
   },
   {
    "text": "ancen",
-   "start_ms": 4934.3,
-   "end_ms": 5134.3,
-   "audio_ms": 6100
+   "start_ms": 5195.5,
+   "end_ms": 5395.5,
+   "audio_ms": 5700
   },
   {
    "text": " feilen",
-   "start_ms": 5334.3,
-   "end_ms": 5534.3,
-   "audio_ms": 6600
+   "start_ms": 5595.5,
+   "end_ms": 5795.5,
+   "audio_ms": 6000
   },
   {
    "text": "!",
-   "start_ms": 5534.3,
-   "end_ms": 5734.3,
-   "audio_ms": 6800
+   "start_ms": 5995.5,
+   "end_ms": 6195.5,
+   "audio_ms": 6400
   }
  ]
 }

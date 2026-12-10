@@ -1,0 +1,79 @@
+{
+ "line": "Ich schätze… ungefähr A eins. Die Grundlagen sitzen schon!",
+ "said": "Ich schätze… ungefähr A eins. Die Grundlagen sitzen schon!",
+ "trimmed_ms": 795.5,
+ "deltas": [
+  {
+   "text": " Ich sch",
+   "start_ms": -395.5,
+   "end_ms": -195.5,
+   "audio_ms": 700
+  },
+  {
+   "text": "ätze",
+   "start_ms": -195.5,
+   "end_ms": 4.5,
+   "audio_ms": 900
+  },
+  {
+   "text": "…",
+   "start_ms": 204.5,
+   "end_ms": 404.5,
+   "audio_ms": 1200
+  },
+  {
+   "text": " ungefähr",
+   "start_ms": 604.5,
+   "end_ms": 804.5,
+   "audio_ms": 1600
+  },
+  {
+   "text": " A",
+   "start_ms": 1004.5,
+   "end_ms": 1204.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " eins",
+   "start_ms": 1204.5,
+   "end_ms": 1404.5,
+   "audio_ms": 2200
+  },
+  {
+   "text": ".",
+   "start_ms": 1404.5,
+   "end_ms": 1604.5,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Die",
+   "start_ms": 1804.5,
+   "end_ms": 2004.5,
+   "audio_ms": 2600
+  },
+  {
+   "text": " Grundlagen",
+   "start_ms": 2004.5,
+   "end_ms": 2204.5,
+   "audio_ms": 2700
+  },
+  {
+   "text": " sitzen",
+   "start_ms": 2804.5,
+   "end_ms": 3004.5,
+   "audio_ms": 3200
+  },
+  {
+   "text": " schon",
+   "start_ms": 3004.5,
+   "end_ms": 3204.5,
+   "audio_ms": 3400
+  },
+  {
+   "text": "!",
+   "start_ms": 3204.5,
+   "end_ms": 3404.5,
+   "audio_ms": 3600
+  }
+ ]
+}

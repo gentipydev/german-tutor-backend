@@ -1,0 +1,43 @@
+{
+ "line": "Warum lernst du eigentlich Deutsch?",
+ "said": "Warum lernst du eigentlich Deutsch?",
+ "trimmed_ms": 1345.3,
+ "deltas": [
+  {
+   "text": " Warum",
+   "start_ms": -545.3,
+   "end_ms": -345.3,
+   "audio_ms": 1300
+  },
+  {
+   "text": " lernst",
+   "start_ms": -345.3,
+   "end_ms": -145.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": " du",
+   "start_ms": -145.3,
+   "end_ms": 54.7,
+   "audio_ms": 1500
+  },
+  {
+   "text": " eigentlich",
+   "start_ms": 54.7,
+   "end_ms": 254.7,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Deutsch",
+   "start_ms": 654.7,
+   "end_ms": 854.7,
+   "audio_ms": 2100
+  },
+  {
+   "text": "?",
+   "start_ms": 1054.7,
+   "end_ms": 1254.7,
+   "audio_ms": 2500
+  }
+ ]
+}

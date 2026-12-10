@@ -1,0 +1,55 @@
+{
+ "line": "Kein Problem! Dann legen wir direkt los.",
+ "said": "Kein Problem! Dann legen wir direkt los.",
+ "trimmed_ms": 870.5,
+ "deltas": [
+  {
+   "text": " Kein Problem",
+   "start_ms": -270.5,
+   "end_ms": -70.5,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": 129.5,
+   "end_ms": 329.5,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Dann",
+   "start_ms": 529.5,
+   "end_ms": 729.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": " legen",
+   "start_ms": 929.5,
+   "end_ms": 1129.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": " wir",
+   "start_ms": 1129.5,
+   "end_ms": 1329.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " direkt",
+   "start_ms": 1329.5,
+   "end_ms": 1529.5,
+   "audio_ms": 2200
+  },
+  {
+   "text": " los",
+   "start_ms": 1729.5,
+   "end_ms": 1929.5,
+   "audio_ms": 2600
+  },
+  {
+   "text": ".",
+   "start_ms": 1929.5,
+   "end_ms": 2129.5,
+   "audio_ms": 2800
+  }
+ ]
+}

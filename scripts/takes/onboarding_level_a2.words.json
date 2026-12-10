@@ -1,67 +1,68 @@
 {
  "line": "Klasse… da können wir gleich mit echten Sätzen anfangen.",
- "said": "Klasse … da können wir gleich mit echten Sätzen anfangen.",
- "trimmed_ms": 1496.2,
+ "said": "Klasse… da können wir gleich mit echten Sätzen anfangen.",
+ "trimmed_ms": 798.3,
+ "phase": 199,
  "deltas": [
   {
-   "text": "Klasse",
-   "start_ms": -496.2,
-   "end_ms": -296.2,
-   "audio_ms": 1400
+   "text": " Klasse",
+   "start_ms": -398.3,
+   "end_ms": -198.3,
+   "audio_ms": 700
   },
   {
-   "text": " …",
-   "start_ms": -96.2,
-   "end_ms": 103.8,
-   "audio_ms": 1800
+   "text": "…",
+   "start_ms": 1.7,
+   "end_ms": 201.7,
+   "audio_ms": 1100
   },
   {
    "text": " da",
-   "start_ms": 303.8,
-   "end_ms": 503.8,
-   "audio_ms": 2200
+   "start_ms": 401.7,
+   "end_ms": 601.7,
+   "audio_ms": 1400
   },
   {
    "text": " können",
-   "start_ms": 503.8,
-   "end_ms": 703.8,
-   "audio_ms": 2300
+   "start_ms": 601.7,
+   "end_ms": 801.7,
+   "audio_ms": 1600
   },
   {
-   "text": " wir",
-   "start_ms": 703.8,
-   "end_ms": 903.8,
-   "audio_ms": 2500
-  },
-  {
-   "text": " gleich",
-   "start_ms": 903.8,
-   "end_ms": 1103.8,
-   "audio_ms": 2700
+   "text": " wir gleich",
+   "start_ms": 801.7,
+   "end_ms": 1001.7,
+   "audio_ms": 1800
   },
   {
    "text": " mit",
-   "start_ms": 1303.8,
-   "end_ms": 1503.8,
-   "audio_ms": 3100
+   "start_ms": 1201.7,
+   "end_ms": 1401.7,
+   "audio_ms": 2200
   },
   {
    "text": " echten",
-   "start_ms": 1703.8,
-   "end_ms": 1903.8,
-   "audio_ms": 3500
+   "start_ms": 1401.7,
+   "end_ms": 1601.7,
+   "audio_ms": 2400
   },
   {
    "text": " Sätzen",
-   "start_ms": 1903.8,
-   "end_ms": 2103.8,
-   "audio_ms": 3700
+   "start_ms": 1601.7,
+   "end_ms": 1801.7,
+   "audio_ms": 2500
   },
   {
-   "text": " anfangen.",
-   "start_ms": 2303.8,
-   "end_ms": 2503.8,
-   "audio_ms": 4100
+   "text": " anfangen",
+   "start_ms": 2001.7,
+   "end_ms": 2201.7,
+   "audio_ms": 2800
+  },
+  {
+   "text": ".",
+   "start_ms": 2401.7,
+   "end_ms": 2601.7,
+   "audio_ms": 3200
   }
  ]
 }

@@ -1,37 +1,49 @@
 {
  "line": "Super… ich höre dich gut!",
  "said": "Super… ich höre dich gut!",
- "trimmed_ms": 814.6,
+ "trimmed_ms": 752.3,
  "deltas": [
   {
-   "text": "Super…",
-   "start_ms": -614.6,
-   "end_ms": -414.6,
+   "text": "Super",
+   "start_ms": -552.3,
+   "end_ms": -352.3,
    "audio_ms": 700
   },
   {
+   "text": "…",
+   "start_ms": -152.3,
+   "end_ms": 47.7,
+   "audio_ms": 1000
+  },
+  {
    "text": " ich",
-   "start_ms": -14.6,
-   "end_ms": 185.4,
-   "audio_ms": 1200
+   "start_ms": 47.7,
+   "end_ms": 247.7,
+   "audio_ms": 1100
   },
   {
    "text": " höre",
-   "start_ms": 185.4,
-   "end_ms": 385.4,
-   "audio_ms": 1400
+   "start_ms": 247.7,
+   "end_ms": 447.7,
+   "audio_ms": 1300
   },
   {
    "text": " dich",
-   "start_ms": 385.4,
-   "end_ms": 585.4,
-   "audio_ms": 1500
+   "start_ms": 647.7,
+   "end_ms": 847.7,
+   "audio_ms": 1700
   },
   {
-   "text": " gut!",
-   "start_ms": 585.4,
-   "end_ms": 785.4,
-   "audio_ms": 1700
+   "text": " gut",
+   "start_ms": 847.7,
+   "end_ms": 1047.7,
+   "audio_ms": 1900
+  },
+  {
+   "text": "!",
+   "start_ms": 1047.7,
+   "end_ms": 1247.7,
+   "audio_ms": 2100
   }
  ]
 }

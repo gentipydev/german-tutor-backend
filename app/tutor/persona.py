@@ -20,6 +20,7 @@ from app.learners.schemas import (
     LearningStyle,
     LevelSource,
     Pace,
+    PlacementStatus,
 )
 
 _BASE = """\
@@ -289,6 +290,8 @@ def _about(learner: Learner) -> str:
             f"- Their level is {learner.level} (CEFR, {_LEVEL_SOURCE[learner.level_source]}). "
             "Keep your German at this level."
         )
+    if hint := _placement_hint(learner):
+        lines.append(f"- {hint}")
     if aim := _aim(learner):
         lines.append(f"- {aim}")
     if learner.goals:
@@ -304,6 +307,24 @@ def _about(learner: Learner) -> str:
         topics = ", ".join(t.replace("_", " ") for t in learner.topics[:15])
         lines.append(f"- They are interested in {topics}. Use these for topics and examples.")
     return "\n".join(lines) + "\n"
+
+
+def _placement_hint(learner: Learner) -> str | None:
+    """What the app's short placement check found, while it still speaks to
+    their level: done, with an estimate, and taken at the level they have
+    now. The check never changes the level itself (the user's decision,
+    2026-12-10), so the tutor gets it as a hint."""
+    check = learner.preferences.placement
+    if check is None or check.status != PlacementStatus.DONE or check.estimate is None:
+        return None
+    if check.self_level != learner.level:
+        return None
+    if check.estimate == learner.level:
+        return "A short placement check in the app agreed with this level."
+    return (
+        "A short placement check in the app (approximate) put them at about "
+        f"{check.estimate}. Start at {learner.level}, then adapt to what you hear."
+    )
 
 
 def _aim(learner: Learner) -> str | None:

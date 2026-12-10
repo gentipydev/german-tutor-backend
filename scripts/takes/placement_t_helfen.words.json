@@ -1,0 +1,99 @@
+{
+ "line": "Kannst du mir kurz helfen?",
+ "said": "Kannst du mir kurz helfen?",
+ "trimmed_ms": 811.9,
+ "phase": 285,
+ "raw_ms": 4900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a friendly, natural question in a conversation, as if you really want to know the answer. Take your time: a calm, relaxed pace, every word clear. Say it as one smooth phrase at a calm, easy pace, with no pause between the words. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Kannst",
+   "start_ms": -811.9,
+   "end_ms": -611.9,
+   "audio_ms": 700
+  },
+  {
+   "text": " du",
+   "start_ms": -611.9,
+   "end_ms": -411.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " mir",
+   "start_ms": -411.9,
+   "end_ms": -211.9,
+   "audio_ms": 1000
+  },
+  {
+   "text": " kurz",
+   "start_ms": -11.9,
+   "end_ms": 188.1,
+   "audio_ms": 1300
+  },
+  {
+   "text": " helfen",
+   "start_ms": 388.1,
+   "end_ms": 588.1,
+   "audio_ms": 1800
+  },
+  {
+   "text": "?",
+   "start_ms": 788.1,
+   "end_ms": 988.1,
+   "audio_ms": 2100
+  }
+ ]
+}

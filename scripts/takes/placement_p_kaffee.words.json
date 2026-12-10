@@ -1,0 +1,31 @@
+{
+ "line": "Wo ist der Kaffee?",
+ "said": "Wo ist der Kaffee?",
+ "trimmed_ms": 512.9,
+ "deltas": [
+  {
+   "text": " Wo ist",
+   "start_ms": -512.9,
+   "end_ms": -312.9,
+   "audio_ms": 500
+  },
+  {
+   "text": " der",
+   "start_ms": -112.9,
+   "end_ms": 87.1,
+   "audio_ms": 800
+  },
+  {
+   "text": " Kaffee",
+   "start_ms": 287.1,
+   "end_ms": 487.1,
+   "audio_ms": 1200
+  },
+  {
+   "text": "?",
+   "start_ms": 687.1,
+   "end_ms": 887.1,
+   "audio_ms": 1600
+  }
+ ]
+}

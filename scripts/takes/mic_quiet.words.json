@@ -1,67 +1,85 @@
 {
- "line": "Hmm… ich höre dich noch nicht. Versuch es noch einmal!",
- "said": "Hmm… ich höre dich noch nicht. Versuch es noch einmal!",
- "trimmed_ms": 922.5,
+ "line": "Hmm… ich höre dich noch nicht. Versuche es noch einmal!",
+ "said": "Hmm… ich höre dich noch nicht. Versuche es noch einmal!",
+ "trimmed_ms": 612.1,
  "deltas": [
   {
-   "text": "Hmm…",
-   "start_ms": -922.5,
-   "end_ms": -722.5,
-   "audio_ms": 800
+   "text": " Hmm",
+   "start_ms": -412.1,
+   "end_ms": -212.1,
+   "audio_ms": 500
+  },
+  {
+   "text": "…",
+   "start_ms": -12.1,
+   "end_ms": 187.9,
+   "audio_ms": 900
   },
   {
    "text": " ich",
-   "start_ms": -522.5,
-   "end_ms": -322.5,
-   "audio_ms": 1100
+   "start_ms": 387.9,
+   "end_ms": 587.9,
+   "audio_ms": 1300
   },
   {
    "text": " höre",
-   "start_ms": -322.5,
-   "end_ms": -122.5,
+   "start_ms": 587.9,
+   "end_ms": 787.9,
    "audio_ms": 1400
   },
   {
    "text": " dich",
-   "start_ms": -122.5,
-   "end_ms": 77.5,
+   "start_ms": 787.9,
+   "end_ms": 987.9,
    "audio_ms": 1600
   },
   {
    "text": " noch",
-   "start_ms": 77.5,
-   "end_ms": 277.5,
+   "start_ms": 987.9,
+   "end_ms": 1187.9,
+   "audio_ms": 1700
+  },
+  {
+   "text": " nicht",
+   "start_ms": 1187.9,
+   "end_ms": 1387.9,
    "audio_ms": 1800
   },
   {
-   "text": " nicht.",
-   "start_ms": 277.5,
-   "end_ms": 477.5,
+   "text": ".",
+   "start_ms": 1387.9,
+   "end_ms": 1587.9,
    "audio_ms": 2000
   },
   {
-   "text": " Versuch",
-   "start_ms": 677.5,
-   "end_ms": 877.5,
-   "audio_ms": 2300
+   "text": " Versuche",
+   "start_ms": 1787.9,
+   "end_ms": 1987.9,
+   "audio_ms": 2400
   },
   {
    "text": " es",
-   "start_ms": 1077.5,
-   "end_ms": 1277.5,
-   "audio_ms": 2700
-  },
-  {
-   "text": " noch",
-   "start_ms": 1277.5,
-   "end_ms": 1477.5,
+   "start_ms": 2187.9,
+   "end_ms": 2387.9,
    "audio_ms": 2800
   },
   {
-   "text": " einmal!",
-   "start_ms": 1677.5,
-   "end_ms": 1877.5,
+   "text": " noch",
+   "start_ms": 2387.9,
+   "end_ms": 2587.9,
    "audio_ms": 3000
+  },
+  {
+   "text": " einmal",
+   "start_ms": 2587.9,
+   "end_ms": 2787.9,
+   "audio_ms": 3100
+  },
+  {
+   "text": "!",
+   "start_ms": 2987.9,
+   "end_ms": 3187.9,
+   "audio_ms": 3500
   }
  ]
 }

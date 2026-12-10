@@ -1,127 +1,246 @@
 {
  "line": "Super… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen und Schritt für Schritt auf deinen Grundlagen aufbauen!",
- "said": "Super... jetzt weiß ich, wo du stehst... dann können wir gerne loslegen und Schritt für Schritt auf deinen Grundlagen aufbauen!",
- "trimmed_ms": 1124.0,
+ "said": "Super… jetzt weiß ich, wo du stehst … dann können wir gerne loslegen und Schritt für Schritt auf deinen Grundlagen aufbauen!",
+ "trimmed_ms": 1126.5,
+ "phase": 157,
+ "raw_ms": 10000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a warm, encouraging reply to someone who has just told you they know the basics, ending on an inviting note, looking forward to talking with them, pausing only at the ellipses, the words 'loslegen und Schritt für Schritt auf deinen Grundlagen aufbauen' flowing on without a single pause between them, 'deinen Grundlagen' clearly pronounced, every part equally loud, and saying the whole line to its last word, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
  "deltas": [
   {
-   "text": "Super",
-   "start_ms": -324.0,
-   "end_ms": -124.0,
+   "text": " Super",
+   "start_ms": -1126.5,
+   "end_ms": -926.5,
+   "audio_ms": 1000
+  },
+  {
+   "text": "…",
+   "start_ms": -926.5,
+   "end_ms": -726.5,
    "audio_ms": 1100
   },
   {
-   "text": "...",
-   "start_ms": 76.0,
-   "end_ms": 276.0,
+   "text": " jetzt",
+   "start_ms": -526.5,
+   "end_ms": -326.5,
    "audio_ms": 1400
   },
   {
-   "text": " jetzt",
-   "start_ms": 476.0,
-   "end_ms": 676.0,
-   "audio_ms": 1800
-  },
-  {
    "text": " weiß",
-   "start_ms": 876.0,
-   "end_ms": 1076.0,
-   "audio_ms": 2200
+   "start_ms": 273.5,
+   "end_ms": 473.5,
+   "audio_ms": 2000
   },
   {
    "text": " ich,",
-   "start_ms": 1276.0,
-   "end_ms": 1476.0,
-   "audio_ms": 2700
+   "start_ms": 473.5,
+   "end_ms": 673.5,
+   "audio_ms": 2100
   },
   {
    "text": " wo du",
-   "start_ms": 1476.0,
-   "end_ms": 1676.0,
-   "audio_ms": 2900
+   "start_ms": 673.5,
+   "end_ms": 873.5,
+   "audio_ms": 2300
   },
   {
    "text": " stehst",
-   "start_ms": 1676.0,
-   "end_ms": 1876.0,
-   "audio_ms": 3000
+   "start_ms": 873.5,
+   "end_ms": 1073.5,
+   "audio_ms": 2400
   },
   {
-   "text": "...",
-   "start_ms": 2076.0,
-   "end_ms": 2276.0,
-   "audio_ms": 3300
+   "text": " …",
+   "start_ms": 1273.5,
+   "end_ms": 1473.5,
+   "audio_ms": 2600
   },
   {
    "text": " dann",
-   "start_ms": 2876.0,
-   "end_ms": 3076.0,
-   "audio_ms": 4000
+   "start_ms": 1673.5,
+   "end_ms": 1873.5,
+   "audio_ms": 2900
   },
   {
    "text": " können",
-   "start_ms": 3076.0,
-   "end_ms": 3276.0,
-   "audio_ms": 4100
+   "start_ms": 1873.5,
+   "end_ms": 2073.5,
+   "audio_ms": 3100
   },
   {
-   "text": " wir gerne",
-   "start_ms": 3476.0,
-   "end_ms": 3676.0,
-   "audio_ms": 4400
+   "text": " wir",
+   "start_ms": 2073.5,
+   "end_ms": 2273.5,
+   "audio_ms": 3200
+  },
+  {
+   "text": " gerne",
+   "start_ms": 2273.5,
+   "end_ms": 2473.5,
+   "audio_ms": 3400
   },
   {
    "text": " loslegen",
-   "start_ms": 3876.0,
-   "end_ms": 4076.0,
-   "audio_ms": 4800
+   "start_ms": 2473.5,
+   "end_ms": 2673.5,
+   "audio_ms": 3500
   },
   {
    "text": " und",
-   "start_ms": 4476.0,
-   "end_ms": 4676.0,
-   "audio_ms": 5500
+   "start_ms": 3073.5,
+   "end_ms": 3273.5,
+   "audio_ms": 3900
   },
   {
    "text": " Schritt",
-   "start_ms": 4676.0,
-   "end_ms": 4876.0,
-   "audio_ms": 5700
+   "start_ms": 3273.5,
+   "end_ms": 3473.5,
+   "audio_ms": 4000
   },
   {
-   "text": " für Schritt",
-   "start_ms": 5076.0,
-   "end_ms": 5276.0,
-   "audio_ms": 6000
+   "text": " für",
+   "start_ms": 3473.5,
+   "end_ms": 3673.5,
+   "audio_ms": 4200
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 3673.5,
+   "end_ms": 3873.5,
+   "audio_ms": 4300
   },
   {
    "text": " auf",
-   "start_ms": 5476.0,
-   "end_ms": 5676.0,
-   "audio_ms": 6500
+   "start_ms": 3873.5,
+   "end_ms": 4073.5,
+   "audio_ms": 4500
   },
   {
    "text": " deinen",
-   "start_ms": 5676.0,
-   "end_ms": 5876.0,
-   "audio_ms": 6700
+   "start_ms": 4273.5,
+   "end_ms": 4473.5,
+   "audio_ms": 4900
   },
   {
    "text": " Grundlagen",
-   "start_ms": 5876.0,
-   "end_ms": 6076.0,
-   "audio_ms": 6900
+   "start_ms": 4473.5,
+   "end_ms": 4673.5,
+   "audio_ms": 5000
   },
   {
    "text": " aufbauen",
-   "start_ms": 6476.0,
-   "end_ms": 6676.0,
-   "audio_ms": 7300
+   "start_ms": 5073.5,
+   "end_ms": 5273.5,
+   "audio_ms": 6000
   },
   {
    "text": "!",
-   "start_ms": 6676.0,
-   "end_ms": 6876.0,
-   "audio_ms": 7600
+   "start_ms": 5473.5,
+   "end_ms": 5673.5,
+   "audio_ms": 6500
   }
  ]
 }

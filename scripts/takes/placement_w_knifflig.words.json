@@ -1,0 +1,37 @@
+{
+ "line": "Das war knifflig!",
+ "said": "Das war knifflig!",
+ "trimmed_ms": 956.7,
+ "deltas": [
+  {
+   "text": "Das",
+   "start_ms": -556.7,
+   "end_ms": -356.7,
+   "audio_ms": 900
+  },
+  {
+   "text": " war",
+   "start_ms": -356.7,
+   "end_ms": -156.7,
+   "audio_ms": 1000
+  },
+  {
+   "text": " knif",
+   "start_ms": -156.7,
+   "end_ms": 43.3,
+   "audio_ms": 1200
+  },
+  {
+   "text": "flig",
+   "start_ms": 43.3,
+   "end_ms": 243.3,
+   "audio_ms": 1300
+  },
+  {
+   "text": "!",
+   "start_ms": 243.3,
+   "end_ms": 443.3,
+   "audio_ms": 1500
+  }
+ ]
+}

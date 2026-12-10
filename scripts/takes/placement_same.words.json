@@ -1,0 +1,43 @@
+{
+ "line": "Das passt genau zu deiner Einschätzung!",
+ "said": "Das passt genau zu deiner Einschätzung!",
+ "trimmed_ms": 943.2,
+ "deltas": [
+  {
+   "text": " Das",
+   "start_ms": -743.2,
+   "end_ms": -543.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " passt",
+   "start_ms": -543.2,
+   "end_ms": -343.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " genau",
+   "start_ms": -343.2,
+   "end_ms": -143.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " zu deiner",
+   "start_ms": 256.8,
+   "end_ms": 456.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " Einschätzung",
+   "start_ms": 656.8,
+   "end_ms": 856.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": "!",
+   "start_ms": 1256.8,
+   "end_ms": 1456.8,
+   "audio_ms": 2500
+  }
+ ]
+}

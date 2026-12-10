@@ -1,0 +1,31 @@
+{
+ "line": "Wo ist der Zug?",
+ "said": "Wo ist der Zug?",
+ "trimmed_ms": 598.2,
+ "deltas": [
+  {
+   "text": " Wo ist",
+   "start_ms": -398.2,
+   "end_ms": -198.2,
+   "audio_ms": 500
+  },
+  {
+   "text": " der",
+   "start_ms": 1.8,
+   "end_ms": 201.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " Zug",
+   "start_ms": 401.8,
+   "end_ms": 601.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": "?",
+   "start_ms": 801.8,
+   "end_ms": 1001.8,
+   "audio_ms": 1500
+  }
+ ]
+}

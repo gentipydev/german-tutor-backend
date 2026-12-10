@@ -1,115 +1,133 @@
 {
  "line": "Alles klar… dann suche ich Themen aus, die dir wirklich etwas bringen… und jetzt noch eine letzte Frage.",
- "said": "Alles klar... dann suche ich Themen aus, die dir wirklich etwas bringen... und jetzt noch eine letzte Frage.",
- "trimmed_ms": 921.5,
+ "said": "Alles klar … dann suche ich Themen aus, die dir wirklich etwas bringen … und jetzt noch eine letzte Frage.",
+ "trimmed_ms": 803.7,
  "deltas": [
   {
-   "text": "Alles",
-   "start_ms": -721.5,
-   "end_ms": -521.5,
+   "text": " Alles",
+   "start_ms": -403.7,
+   "end_ms": -203.7,
+   "audio_ms": 700
+  },
+  {
+   "text": " klar",
+   "start_ms": -203.7,
+   "end_ms": -3.7,
    "audio_ms": 900
   },
   {
-   "text": " klar...",
-   "start_ms": -521.5,
-   "end_ms": -321.5,
-   "audio_ms": 900
+   "text": " …",
+   "start_ms": -3.7,
+   "end_ms": 196.3,
+   "audio_ms": 1000
   },
   {
    "text": " dann",
-   "start_ms": 478.5,
-   "end_ms": 678.5,
-   "audio_ms": 1800
+   "start_ms": 596.3,
+   "end_ms": 796.3,
+   "audio_ms": 1500
   },
   {
    "text": " suche",
-   "start_ms": 678.5,
-   "end_ms": 878.5,
+   "start_ms": 996.3,
+   "end_ms": 1196.3,
    "audio_ms": 1900
   },
   {
    "text": " ich",
-   "start_ms": 878.5,
-   "end_ms": 1078.5,
-   "audio_ms": 2100
-  },
-  {
-   "text": " Themen",
-   "start_ms": 1078.5,
-   "end_ms": 1278.5,
+   "start_ms": 1196.3,
+   "end_ms": 1396.3,
    "audio_ms": 2200
   },
   {
-   "text": " aus,",
-   "start_ms": 1478.5,
-   "end_ms": 1678.5,
-   "audio_ms": 2500
+   "text": " Themen",
+   "start_ms": 1396.3,
+   "end_ms": 1596.3,
+   "audio_ms": 2300
   },
   {
-   "text": " die",
-   "start_ms": 1678.5,
-   "end_ms": 1878.5,
-   "audio_ms": 2800
+   "text": " aus",
+   "start_ms": 1796.3,
+   "end_ms": 1996.3,
+   "audio_ms": 2700
   },
   {
-   "text": " dir",
-   "start_ms": 1878.5,
-   "end_ms": 2078.5,
+   "text": ",",
+   "start_ms": 1996.3,
+   "end_ms": 2196.3,
+   "audio_ms": 2900
+  },
+  {
+   "text": " die dir",
+   "start_ms": 2196.3,
+   "end_ms": 2396.3,
    "audio_ms": 3000
   },
   {
    "text": " wirklich",
-   "start_ms": 2078.5,
-   "end_ms": 2278.5,
+   "start_ms": 2396.3,
+   "end_ms": 2596.3,
    "audio_ms": 3200
   },
   {
    "text": " etwas",
-   "start_ms": 2478.5,
-   "end_ms": 2678.5,
-   "audio_ms": 3600
+   "start_ms": 2796.3,
+   "end_ms": 2996.3,
+   "audio_ms": 3500
   },
   {
-   "text": " bringen...",
-   "start_ms": 2678.5,
-   "end_ms": 2878.5,
-   "audio_ms": 3700
+   "text": " bringen",
+   "start_ms": 3196.3,
+   "end_ms": 3396.3,
+   "audio_ms": 3800
+  },
+  {
+   "text": " …",
+   "start_ms": 3596.3,
+   "end_ms": 3796.3,
+   "audio_ms": 4200
   },
   {
    "text": " und",
-   "start_ms": 3678.5,
-   "end_ms": 3878.5,
-   "audio_ms": 4400
-  },
-  {
-   "text": " jetzt",
-   "start_ms": 3878.5,
-   "end_ms": 4078.5,
+   "start_ms": 3996.3,
+   "end_ms": 4196.3,
    "audio_ms": 4600
   },
   {
+   "text": " jetzt",
+   "start_ms": 4196.3,
+   "end_ms": 4396.3,
+   "audio_ms": 4800
+  },
+  {
    "text": " noch",
-   "start_ms": 4278.5,
-   "end_ms": 4478.5,
-   "audio_ms": 4900
+   "start_ms": 4396.3,
+   "end_ms": 4596.3,
+   "audio_ms": 5000
   },
   {
    "text": " eine",
-   "start_ms": 4478.5,
-   "end_ms": 4678.5,
-   "audio_ms": 5100
+   "start_ms": 4596.3,
+   "end_ms": 4796.3,
+   "audio_ms": 5300
   },
   {
    "text": " letzte",
-   "start_ms": 4678.5,
-   "end_ms": 4878.5,
-   "audio_ms": 5200
+   "start_ms": 4796.3,
+   "end_ms": 4996.3,
+   "audio_ms": 5400
   },
   {
-   "text": " Frage.",
-   "start_ms": 5078.5,
-   "end_ms": 5278.5,
-   "audio_ms": 5600
+   "text": " Frage",
+   "start_ms": 5196.3,
+   "end_ms": 5396.3,
+   "audio_ms": 5700
+  },
+  {
+   "text": ".",
+   "start_ms": 5596.3,
+   "end_ms": 5796.3,
+   "audio_ms": 6100
   }
  ]
 }

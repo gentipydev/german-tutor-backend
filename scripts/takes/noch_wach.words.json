@@ -1,0 +1,55 @@
+{
+ "line": "Na, noch wach? Ich bin Nico.",
+ "said": "Na, noch wach? Ich bin Nico.",
+ "trimmed_ms": 832.0,
+ "deltas": [
+  {
+   "text": " Na,",
+   "start_ms": -632.0,
+   "end_ms": -432.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " noch",
+   "start_ms": -432.0,
+   "end_ms": -232.0,
+   "audio_ms": 800
+  },
+  {
+   "text": " wach",
+   "start_ms": -232.0,
+   "end_ms": -32.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": "?",
+   "start_ms": -32.0,
+   "end_ms": 168.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Ich",
+   "start_ms": 168.0,
+   "end_ms": 368.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " bin",
+   "start_ms": 368.0,
+   "end_ms": 568.0,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Nico",
+   "start_ms": 568.0,
+   "end_ms": 768.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": ".",
+   "start_ms": 968.0,
+   "end_ms": 1168.0,
+   "audio_ms": 2000
+  }
+ ]
+}

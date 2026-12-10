@@ -1,0 +1,188 @@
+{
+ "line": "Ich schätze… ungefähr B eins. Im Alltag kommst du schon gut zurecht!",
+ "said": "Ich schätze… ungefähr B eins. Im Alltag kommst du schon gut zurecht!",
+ "trimmed_ms": 960.4,
+ "phase": 10,
+ "raw_ms": 8400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "delivery": "as a happy, appreciative verdict at the end of a little game, no pause after 'Ich', every syllable of 'ungefähr' clearly pronounced, the word 'Alltag' with a clear double L and a final K sound. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Ich sch",
+   "start_ms": -760.4,
+   "end_ms": -560.4,
+   "audio_ms": 900
+  },
+  {
+   "text": "ätze",
+   "start_ms": -560.4,
+   "end_ms": -360.4,
+   "audio_ms": 900
+  },
+  {
+   "text": "…",
+   "start_ms": -160.4,
+   "end_ms": 39.6,
+   "audio_ms": 1400
+  },
+  {
+   "text": " ungefähr",
+   "start_ms": 439.6,
+   "end_ms": 639.6,
+   "audio_ms": 1800
+  },
+  {
+   "text": " B",
+   "start_ms": 1039.6,
+   "end_ms": 1239.6,
+   "audio_ms": 2300
+  },
+  {
+   "text": " eins",
+   "start_ms": 1239.6,
+   "end_ms": 1439.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": ".",
+   "start_ms": 1639.6,
+   "end_ms": 1839.6,
+   "audio_ms": 2700
+  },
+  {
+   "text": " Im",
+   "start_ms": 2039.6,
+   "end_ms": 2239.6,
+   "audio_ms": 3100
+  },
+  {
+   "text": " Alltag",
+   "start_ms": 2239.6,
+   "end_ms": 2439.6,
+   "audio_ms": 3300
+  },
+  {
+   "text": " kommst",
+   "start_ms": 2839.6,
+   "end_ms": 3039.6,
+   "audio_ms": 3800
+  },
+  {
+   "text": " du schon",
+   "start_ms": 3239.6,
+   "end_ms": 3439.6,
+   "audio_ms": 4100
+  },
+  {
+   "text": " gut",
+   "start_ms": 3639.6,
+   "end_ms": 3839.6,
+   "audio_ms": 4400
+  },
+  {
+   "text": " zure",
+   "start_ms": 3839.6,
+   "end_ms": 4039.6,
+   "audio_ms": 4600
+  },
+  {
+   "text": "cht",
+   "start_ms": 4039.6,
+   "end_ms": 4239.6,
+   "audio_ms": 4800
+  },
+  {
+   "text": "!",
+   "start_ms": 4439.6,
+   "end_ms": 4639.6,
+   "audio_ms": 5100
+  }
+ ]
+}
