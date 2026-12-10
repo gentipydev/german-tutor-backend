@@ -1,0 +1,67 @@
+{
+ "line": "Hmm… ich höre dich noch nicht. Versuch es noch einmal!",
+ "said": "Hmm… ich höre dich noch nicht. Versuch es noch einmal!",
+ "trimmed_ms": 922.5,
+ "deltas": [
+  {
+   "text": "Hmm…",
+   "start_ms": -922.5,
+   "end_ms": -722.5,
+   "audio_ms": 800
+  },
+  {
+   "text": " ich",
+   "start_ms": -522.5,
+   "end_ms": -322.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": " höre",
+   "start_ms": -322.5,
+   "end_ms": -122.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": " dich",
+   "start_ms": -122.5,
+   "end_ms": 77.5,
+   "audio_ms": 1600
+  },
+  {
+   "text": " noch",
+   "start_ms": 77.5,
+   "end_ms": 277.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": " nicht.",
+   "start_ms": 277.5,
+   "end_ms": 477.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Versuch",
+   "start_ms": 677.5,
+   "end_ms": 877.5,
+   "audio_ms": 2300
+  },
+  {
+   "text": " es",
+   "start_ms": 1077.5,
+   "end_ms": 1277.5,
+   "audio_ms": 2700
+  },
+  {
+   "text": " noch",
+   "start_ms": 1277.5,
+   "end_ms": 1477.5,
+   "audio_ms": 2800
+  },
+  {
+   "text": " einmal!",
+   "start_ms": 1677.5,
+   "end_ms": 1877.5,
+   "audio_ms": 3000
+  }
+ ]
+}

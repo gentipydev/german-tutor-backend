@@ -1,0 +1,79 @@
+{
+ "line": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen anschalten.",
+ "said": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen anschalten.",
+ "trimmed_ms": 1135.0,
+ "deltas": [
+  {
+   "text": "Dein",
+   "start_ms": -335.0,
+   "end_ms": -135.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Mikrofon",
+   "start_ms": -135.0,
+   "end_ms": 65.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " ist",
+   "start_ms": 65.0,
+   "end_ms": 265.0,
+   "audio_ms": 1500
+  },
+  {
+   "text": " noch",
+   "start_ms": 265.0,
+   "end_ms": 465.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": " aus…",
+   "start_ms": 665.0,
+   "end_ms": 865.0,
+   "audio_ms": 2100
+  },
+  {
+   "text": " du",
+   "start_ms": 1465.0,
+   "end_ms": 1665.0,
+   "audio_ms": 2700
+  },
+  {
+   "text": " kannst",
+   "start_ms": 1865.0,
+   "end_ms": 2065.0,
+   "audio_ms": 3000
+  },
+  {
+   "text": " es",
+   "start_ms": 2065.0,
+   "end_ms": 2265.0,
+   "audio_ms": 3200
+  },
+  {
+   "text": " in den",
+   "start_ms": 2465.0,
+   "end_ms": 2665.0,
+   "audio_ms": 3600
+  },
+  {
+   "text": " Einstellungen",
+   "start_ms": 2665.0,
+   "end_ms": 2865.0,
+   "audio_ms": 3700
+  },
+  {
+   "text": " anschalten",
+   "start_ms": 3265.0,
+   "end_ms": 3465.0,
+   "audio_ms": 4400
+  },
+  {
+   "text": ".",
+   "start_ms": 3465.0,
+   "end_ms": 3665.0,
+   "audio_ms": 4500
+  }
+ ]
+}

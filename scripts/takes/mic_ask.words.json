@@ -1,0 +1,67 @@
+{
+ "line": "Gleich sprechen wir zusammen… dafür brauche ich dein Mikrofon.",
+ "said": "Gleich sprechen wir zusammen... dafür brauche ich dein Mikrofon.",
+ "trimmed_ms": 898.1,
+ "deltas": [
+  {
+   "text": "Gleich",
+   "start_ms": -498.1,
+   "end_ms": -298.1,
+   "audio_ms": 800
+  },
+  {
+   "text": " sprechen",
+   "start_ms": -298.1,
+   "end_ms": -98.1,
+   "audio_ms": 1000
+  },
+  {
+   "text": " wir",
+   "start_ms": 101.9,
+   "end_ms": 301.9,
+   "audio_ms": 1300
+  },
+  {
+   "text": " zusammen...",
+   "start_ms": 301.9,
+   "end_ms": 501.9,
+   "audio_ms": 1500
+  },
+  {
+   "text": " dafür",
+   "start_ms": 1101.9,
+   "end_ms": 1301.9,
+   "audio_ms": 2200
+  },
+  {
+   "text": " brauche",
+   "start_ms": 1501.9,
+   "end_ms": 1701.9,
+   "audio_ms": 2500
+  },
+  {
+   "text": " ich",
+   "start_ms": 1901.9,
+   "end_ms": 2101.9,
+   "audio_ms": 2900
+  },
+  {
+   "text": " dein",
+   "start_ms": 2101.9,
+   "end_ms": 2301.9,
+   "audio_ms": 3100
+  },
+  {
+   "text": " Mikrofon",
+   "start_ms": 2501.9,
+   "end_ms": 2701.9,
+   "audio_ms": 3500
+  },
+  {
+   "text": ".",
+   "start_ms": 2701.9,
+   "end_ms": 2901.9,
+   "audio_ms": 3700
+  }
+ ]
+}

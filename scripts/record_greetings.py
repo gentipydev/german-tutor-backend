@@ -35,8 +35,14 @@ the script prints is the model's own text, and it matches even when a word
 came out wrong, or when a dash was read out ("in Klammern"). That's why the
 pauses are written as ellipses here, whatever the screen shows.
 
+The mic page (`mic_*`, after onboarding, or when the orb is tapped without the
+microphone) asks for the mic, asks the learner to say hello and answers what
+happens. Each is its own clip, built the same way, in
+../german-tutor-mobile/assets/audio/mic/. Recording one rebuilds those only.
+
 --splice-only rebuilds every clip from the takes without recording, e.g. to
-change the pause; --build-only rebuilds just the onboarding clips.
+change the pause; --build-only rebuilds just the onboarding clips, or just the
+mic page's if a `mic_*` line is named.
 
 --candidate keeps each new take in scripts/takes/candidates/ (named with the
 pace and the time) and touches neither the takes nor the clips: record a few,
@@ -132,7 +138,23 @@ ONBOARDING = {
     "onboarding_closing_c1": "Beeindruckend… jetzt weiß ich, wo du stehst… dann können "
     "wir gerne loslegen… auf Augenhöhe und bis ins Detail!",
 }
-LINES = {**GREETINGS, "invite": INVITE, "willkommen": WELCOME, **ONBOARDING}
+# The mic page, after onboarding or when the orb is tapped without the mic: he
+# asks for it, asks the learner to say hello, and answers what happens. The
+# words must match MicLines in german-tutor-mobile/lib/screens/mic_lines.dart;
+# the clip is named after the part after "mic_", in assets/audio/mic/.
+MIC = {
+    "mic_ask": "Gleich sprechen wir zusammen… dafür brauche ich dein Mikrofon.",
+    "mic_say": "Sag mal: Hallo, Nico!",
+    "mic_heard": "Super… ich höre dich gut!",
+    "mic_quiet": "Hmm… ich höre dich noch nicht. Versuche es noch einmal!",
+    "mic_denied": "Kein Problem! Du kannst das Mikrofon später in den "
+    "Einstellungen erlauben.",
+    "mic_off": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen "
+    "anschalten.",
+}
+LINES = {
+    **GREETINGS, "invite": INVITE, "willkommen": WELCOME, **ONBOARDING, **MIC,
+}
 
 # How the replies are paced: nobody is in a hurry.
 _PAUSE = (
@@ -211,6 +233,30 @@ DELIVERY = {
         )
         for level, how, what, pace in _LEVELS
     },
+    # The mic page: any level may hear these, so slowly, for a beginner.
+    "mic_ask": _reply(
+        "as a warm, easy ask to someone you have just got to know, just before "
+        "your first conversation together, so they know why you need their "
+        "microphone", _SLOW,
+    ),
+    "mic_say": "as a playful, inviting prompt, with a smile in your voice, a "
+    "little pause after the colon, then 'Hallo, Nico!' said clearly as the words "
+    f"for the learner to say to you, not as your own greeting. {_SLOW}",
+    "mic_heard": _reply(
+        "as a delighted, warm reply to someone who has just said hello to you, "
+        "glad you can hear them well", _SLOW,
+    ),
+    "mic_quiet": _reply(
+        "as a gentle, kind reply to someone you could not hear yet, as if "
+        "listening closely, then warmly encouraging them to try once more", _SLOW,
+    ),
+    "mic_denied": "as a calm, kind, reassuring reply to someone who has just "
+    "chosen not to let you use their microphone, with no hint of disappointment, "
+    f"with a smile in your voice. {_SLOW}",
+    "mic_off": _reply(
+        "as a calm, kind, gentle reminder to someone whose microphone is still "
+        "switched off, with no hint of reproach", _SLOW,
+    ),
 }
 
 RATE = 24000
@@ -228,6 +274,7 @@ PAUSE_CAP_MS = {
     "onboarding_goals_reply_b": 550,
     "onboarding_goals_reply_c": 550,
     "onboarding_closing": 550,
+    **{name: 550 for name in MIC},
 }
 PACES = {"slow": _SLOW, "calm": _CALM, "first_week": _FIRST_WEEK}
 CANDIDATES = Path(__file__).resolve().parent / "takes" / "candidates"
@@ -236,6 +283,7 @@ ROOT = Path(__file__).resolve().parents[2]
 TAKES = Path(__file__).resolve().parent / "takes"
 CLIPS = ROOT / "german-tutor-mobile/assets/audio/greetings"
 ONBOARDING_CLIPS = ROOT / "german-tutor-mobile/assets/audio/onboarding"
+MIC_CLIPS = ROOT / "german-tutor-mobile/assets/audio/mic"
 
 INSTRUCTIONS = """\
 You are Nico, a warm, patient German tutor with a calm voice. You are
@@ -467,6 +515,16 @@ def onboarding() -> None:
     )
 
 
+def mic() -> None:
+    """Writes each mic page line's clip: its take alone, as loud as the
+    greetings."""
+    MIC_CLIPS.mkdir(parents=True, exist_ok=True)
+    print(f"Mic page clips -> {MIC_CLIPS}")
+    for name in MIC:
+        alone(name, MIC_CLIPS / f"{name.removeprefix('mic_')}.wav")
+    print("Re-time anything that moved in german-tutor-mobile/lib/screens/mic_lines.dart.")
+
+
 def alone(name: str, out: Path) -> None:
     """Writes the take [name] on its own to [out], as loud as the greetings,
     with a short fade at each end and no pause longer than MAX_PAUSE_MS (or
@@ -515,7 +573,11 @@ async def main() -> None:
         raise SystemExit(f"Name the lines to record ({', '.join(LINES)}), "
                          "or pass --splice-only or --build-only.")
     if build_only:
-        onboarding()
+        # The mic page's clips if any of its lines is named, else onboarding's.
+        if any(n in MIC for n in names):
+            mic()
+        if not names or any(n in ONBOARDING for n in names):
+            onboarding()
         return
     if pace:
         # The same delivery, at another pace, for these takes only.
@@ -577,10 +639,12 @@ async def main() -> None:
         return
     # Rebuild only what the takes recorded feed (everything for --splice-only),
     # so recording onboarding lines leaves the approved greeting clips alone.
-    if splice_only or any(n not in ONBOARDING for n in names):
+    if splice_only or any(n not in ONBOARDING and n not in MIC for n in names):
         splice(gap)
     if splice_only or any(n in ONBOARDING for n in names):
         onboarding()
+    if any(n in MIC for n in names):
+        mic()
 
 
 if __name__ == "__main__":

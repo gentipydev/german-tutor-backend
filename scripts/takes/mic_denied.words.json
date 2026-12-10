@@ -1,0 +1,73 @@
+{
+ "line": "Kein Problem! Du kannst das Mikrofon später in den Einstellungen erlauben.",
+ "said": "Kein Problem! Du kannst das Mikrofon später in den Einstellungen erlauben.",
+ "trimmed_ms": 986.2,
+ "deltas": [
+  {
+   "text": "Kein",
+   "start_ms": -586.2,
+   "end_ms": -386.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " Problem!",
+   "start_ms": -386.2,
+   "end_ms": -186.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Du",
+   "start_ms": 13.8,
+   "end_ms": 213.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " kannst",
+   "start_ms": 213.8,
+   "end_ms": 413.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " das",
+   "start_ms": 413.8,
+   "end_ms": 613.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Mikrofon",
+   "start_ms": 613.8,
+   "end_ms": 813.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": " später",
+   "start_ms": 1013.8,
+   "end_ms": 1213.8,
+   "audio_ms": 2500
+  },
+  {
+   "text": " in",
+   "start_ms": 1413.8,
+   "end_ms": 1613.8,
+   "audio_ms": 2900
+  },
+  {
+   "text": " den Einstellungen",
+   "start_ms": 1613.8,
+   "end_ms": 1813.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": " erlauben",
+   "start_ms": 2213.8,
+   "end_ms": 2413.8,
+   "audio_ms": 3700
+  },
+  {
+   "text": ".",
+   "start_ms": 2413.8,
+   "end_ms": 2613.8,
+   "audio_ms": 3900
+  }
+ ]
+}
