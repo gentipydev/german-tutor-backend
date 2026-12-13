@@ -1,61 +1,151 @@
 {
- "line": "Super… dann wähle ich Themen für dich.",
- "said": "Super… dann wähle ich Themen für dich.",
- "trimmed_ms": 882.6,
+ "line": "Super! Dann suche ich passende Themen für dich aus.",
+ "said": "Super! Dann suche ich passende Themen für dich aus.",
+ "trimmed_ms": 818.8,
+ "phase": 452,
+ "raw_ms": 7200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "cedar"
+ },
+ "passage": "Super! Dann suche ich passende Themen für dich aus.",
+ "delivery": "as a warm, encouraging reply to a beginner who has just told you what they are learning for, with a smile in your voice. Speak slowly, unhurried and relaxed, every word clear and given its full length, all equally loud. After 'Super!' a short breath, then the sentence in one calm, natural flow, its melody falling gently to the end",
  "deltas": [
   {
-   "text": " Super",
-   "start_ms": -482.6,
-   "end_ms": -282.6,
-   "audio_ms": 800
+   "text": " Super!",
+   "start_ms": 200,
+   "end_ms": 400,
+   "audio_ms": 700
   },
   {
-   "text": "…",
-   "start_ms": -282.6,
-   "end_ms": -82.6,
-   "audio_ms": 900
+   "text": " Dann",
+   "start_ms": 1000,
+   "end_ms": 1200,
+   "audio_ms": 1200
   },
   {
-   "text": " dann",
-   "start_ms": 317.4,
-   "end_ms": 517.4,
-   "audio_ms": 1400
+   "text": " suche",
+   "start_ms": 1200,
+   "end_ms": 1400,
+   "audio_ms": 1300
   },
   {
-   "text": " wäh",
-   "start_ms": 517.4,
-   "end_ms": 717.4,
+   "text": " ich",
+   "start_ms": 1600,
+   "end_ms": 1800,
    "audio_ms": 1600
   },
   {
-   "text": "le ich",
-   "start_ms": 717.4,
-   "end_ms": 917.4,
-   "audio_ms": 1700
-  },
-  {
-   "text": " Themen",
-   "start_ms": 917.4,
-   "end_ms": 1117.4,
+   "text": " passende",
+   "start_ms": 1800,
+   "end_ms": 2000,
    "audio_ms": 1800
   },
   {
-   "text": " für",
-   "start_ms": 1117.4,
-   "end_ms": 1317.4,
-   "audio_ms": 2000
-  },
-  {
-   "text": " dich",
-   "start_ms": 1317.4,
-   "end_ms": 1517.4,
+   "text": " Themen",
+   "start_ms": 2200,
+   "end_ms": 2400,
    "audio_ms": 2200
   },
   {
+   "text": " für",
+   "start_ms": 2600,
+   "end_ms": 2800,
+   "audio_ms": 2600
+  },
+  {
+   "text": " dich",
+   "start_ms": 2800,
+   "end_ms": 3000,
+   "audio_ms": 2700
+  },
+  {
+   "text": " aus",
+   "start_ms": 3000,
+   "end_ms": 3200,
+   "audio_ms": 2900
+  },
+  {
    "text": ".",
-   "start_ms": 1517.4,
-   "end_ms": 1717.4,
-   "audio_ms": 2300
+   "start_ms": 3200,
+   "end_ms": 3400,
+   "audio_ms": 3000
   }
  ]
 }

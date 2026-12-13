@@ -143,7 +143,10 @@ ONBOARDING = {
     # level: A0–A2, B1–B2, C1+ (so nothing in them is about one goal). He
     # promises topics that fit (the backend picks them by goal) and, from B1,
     # leads into the last question.
-    "onboarding_goals_reply_a": "Super… dann wähle ich Themen für dich.",
+    # "Dann wähle ich Themen für dich" until 2026-12-13: it came out rushed and
+    # slurred in every one of 21 takes (the user heard it).
+    "onboarding_goals_reply_a": "Super! Dann suche ich passende Themen für dich "
+    "aus.",
     "onboarding_goals_reply_b": "Alles klar… dann suche ich Themen aus, die dir "
     "wirklich etwas bringen… und jetzt noch eine letzte Frage.",
     "onboarding_goals_reply_c": "Gut zu wissen… dann richte ich unsere Gespräche "
@@ -637,6 +640,16 @@ DELIVERY = {
     "placement_u_macht_nichts": "as a warm, easy reaction to someone who has "
     "just said they don't know, reassuring, with no hint of disappointment, "
     f"not rushed, at your normal speaking volume. {_CLEAR_START}",
+    # The goals reply's new sentence (2026-12-13): all three takes came out
+    # clean with this (tools/face_check/voice_match_2026_12_13/README.md).
+    "onboarding_goals_reply_a": "as a warm, encouraging reply to a beginner who "
+    "has just told you what they are learning for, with a smile in your voice. "
+    "Speak slowly, unhurried and relaxed, every word clear and given its full "
+    "length, all equally loud. After 'Super!' a short breath, then the sentence "
+    "in one calm, natural flow, its melody falling gently to the end",
+    # `onboarding_style` (2026-12-13): alone, it kept coming out in a tone
+    # unlike his other lines, whatever the delivery said. Its take was cut from
+    # a longer passage: record_together.py in the same folder.
 }
 
 RATE = 24000
@@ -715,12 +728,13 @@ def session_start(model: str, voice: str, name: str) -> dict:
 
 async def record(
     url: str, key: str, start: dict
-) -> tuple[bytes, list[dict], list[int]]:
+) -> tuple[bytes, list[dict], list[int], dict]:
     """The spoken audio, each transcript delta with GPT-Live's times and how
-    much audio had arrived when it came (both in ms), and the size of each
-    audio chunk as it came (in samples). The audio comes nonstop, silence
+    much audio had arrived when it came (both in ms), the size of each audio
+    chunk as it came (in samples), and the model and voice GPT-Live says it
+    used. The audio comes nonstop, silence
     included, so he's done once it has been quiet for a while."""
-    audio, deltas, chunks = bytearray(), [], []
+    audio, deltas, chunks, served = bytearray(), [], [], {}
     async with websockets.connect(
         url, additional_headers={"Authorization": f"Bearer {key}"}, max_size=None
     ) as ws:
@@ -758,13 +772,17 @@ async def record(
                         "end_ms": e.get("end_ms"),
                         "audio_ms": round(len(audio) / 2 / RATE * 1000),
                     })
+                elif kind == "session.started":
+                    said = e.get("session") or e
+                    out = (said.get("audio") or {}).get("output") or {}
+                    served = {"model": said.get("model"), "voice": out.get("voice")}
                 elif "error" in kind or kind == "session.closed":
                     print(f"    {kind}: {json.dumps(e)[:300]}")
                     break
         finally:
             feeder.cancel()
             await ws.send(json.dumps({"type": "session.close"}))
-    return bytes(audio), deltas, chunks
+    return bytes(audio), deltas, chunks, served
 
 
 def trim(
@@ -1304,7 +1322,7 @@ async def main() -> None:
     for name in names:
         line = LINES[name]
         print(f"{name}: {line}")
-        pcm, deltas, chunks = await record(
+        pcm, deltas, chunks, served = await record(
             s.live_endpoint, key, session_start(s.live_model, s.live_voice, name))
         if not pcm:
             print("    no audio came back\n")
@@ -1338,6 +1356,7 @@ async def main() -> None:
             "chunks": chunks,
             "model": s.live_model,
             "voice": s.live_voice,
+            "served": served,  # what GPT-Live said it used
             "delivery": DELIVERY.get(name, GREETING_DELIVERY),
             "deltas": [
                 {
@@ -1354,7 +1373,8 @@ async def main() -> None:
             stem.with_name(stem.name + ".mp3").write_bytes(to_mp3(pcm))
         flag = "" if norm(said) == norm(line) else "   <-- differs, re-take?"
         print(f"    said: {said!r}{flag}")
-        print(f"    {len(pcm) / 2 / RATE:.2f} s -> {stem}.wav\n")
+        print(f"    {len(pcm) / 2 / RATE:.2f} s -> {stem}.wav")
+        print(f"    GPT-Live says: {served.get('model')}, {served.get('voice')}\n")
     if candidate:
         return
     # Rebuild only what the takes recorded feed (everything for --splice-only),
