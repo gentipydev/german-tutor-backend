@@ -48,6 +48,17 @@ learner who only gave that (`onboarding_*`). Each is its own clip in
 ../german-tutor-mobile/assets/audio/onboarding/. Recording one rebuilds
 those.
 
+--tutor emma records, or rebuilds the clips of, another tutor (TUTORS, since
+2026-12-14): the same lines, deliveries, paces and build, with her name in the
+words, her voice and her persona. Her takes are in scripts/takes/emma/ and her
+clips in ../german-tutor-mobile/assets/audio/emma/, laid out as Nico's are.
+Without it everything is Nico's, as it always was.
+
+--alone rebuilds, for the tutor carousel, each greeting without the invitation
+and the invitation on its own, in greetings/alone/: the same samples as in the
+spliced clips, so every time in them is the spliced clip's (the invitation's
+counted from `inviteAt`). --splice-only writes them too.
+
 Listen to a take, or have a speech recogniser transcribe it: the transcript
 the script prints is the model's own text, and it matches even when a word
 came out wrong, or when a dash was read out ("in Klammern"). That's why the
@@ -99,6 +110,7 @@ import sys
 import time
 import wave
 from array import array
+from dataclasses import dataclass
 from pathlib import Path
 
 import websockets
@@ -703,6 +715,48 @@ line in German, word for word, warmly and naturally, {delivery}. Say
 nothing before or after it. Then stay silent."""
 
 
+@dataclass(frozen=True)
+class Tutor:
+    """Who says the lines. The persona anchor (the first sentence of
+    INSTRUCTIONS) is the same in every take, so the voice stays one person's."""
+
+    id: str
+    name: str
+    voice: str | None  # None: LIVE_VOICE, as the live tutor's
+    anchor: str
+
+
+TUTORS = {
+    "nico": Tutor("nico", "Nico", None,
+                  "You are Nico, a warm, patient German tutor with a calm voice."),
+    "emma": Tutor("emma", "Emma", "marin",
+                  "You are Emma, a warm, patient German tutor with a calm, bright "
+                  "voice."),
+}
+TUTOR = TUTORS["nico"]
+
+
+def use_tutor(tutor: str) -> None:
+    """From here on the script records and builds [tutor]'s lines: the name in
+    the words and the deliveries, the voice, the anchor, and the folders. Nico
+    changes nothing."""
+    global TUTOR, TAKES, CANDIDATES, CLIPS, ONBOARDING_CLIPS, MIC_CLIPS
+    global PLACEMENT_CLIPS, INSTRUCTIONS
+    if tutor == TUTOR.id:
+        return
+    before, TUTOR = TUTOR, TUTORS[tutor]
+    for words in (GREETINGS, ONBOARDING, MIC, PLACEMENT, LINES, DELIVERY):
+        for name, text in words.items():
+            words[name] = text.replace(before.name, TUTOR.name)
+    assert before.anchor in INSTRUCTIONS
+    INSTRUCTIONS = INSTRUCTIONS.replace(before.anchor, TUTOR.anchor)
+    TAKES = TAKES / TUTOR.id
+    CANDIDATES = TAKES / "candidates"
+    audio = ROOT / "german-tutor-mobile/assets/audio" / TUTOR.id
+    CLIPS, ONBOARDING_CLIPS = audio / "greetings", audio / "onboarding"
+    MIC_CLIPS, PLACEMENT_CLIPS = audio / "mic", audio / "placement"
+
+
 def session_start(model: str, voice: str, name: str) -> dict:
     delivery = DELIVERY.get(name, GREETING_DELIVERY)
     return {
@@ -1184,12 +1238,17 @@ def leveled(s: array, name: str) -> tuple[array, float]:
     return deseam(scaled(s, gain), phase_of(name), name, 0.85 * SEAM_STEP), gain
 
 
-def splice(gap_ms: int) -> None:
+def splice(gap_ms: int, alone_only: bool = False) -> None:
     """Writes each greeting's clip: greeting take, pause, invitation take,
-    each as loud as every clip (LEVEL)."""
+    each as loud as every clip (LEVEL); and the two parts on their own, sample
+    for sample as they are in it, in greetings/alone/ (only those with
+    [alone_only])."""
     said, said_gain = leveled(prepared("invite"), "invite")
     said = fade(fade(said, into=True), into=False)
     CLIPS.mkdir(parents=True, exist_ok=True)
+    alone_dir = CLIPS / "alone"
+    alone_dir.mkdir(exist_ok=True)
+    write_wav(alone_dir / "invite.wav", said.tobytes())
     print(f"Clips (pause {gap_ms} ms) -> {CLIPS}")
     for name in GREETINGS:
         greeting, gain = leveled(prepared(name), name)
@@ -1198,15 +1257,19 @@ def splice(gap_ms: int) -> None:
         start = len(greeting) + RATE * gap_ms // 1000
         start += -start % (RATE // 100)
         clip = fade(fade(greeting, into=True), into=False)
+        write_wav(alone_dir / f"{name}.wav", clip.tobytes())
         clip.extend(array("h", bytes(2 * (start - len(greeting)))))
         clip.extend(said)
-        write_wav(CLIPS / f"{name}.wav", clip.tobytes())
+        if not alone_only:
+            write_wav(CLIPS / f"{name}.wav", clip.tobytes())
         print(
             f"  {name}: inviteAt {start * 1000 // RATE} ms, "
             f"gain {20 * math.log10(gain):+.1f} dB, "
             f"invitation gain {20 * math.log10(said_gain):+.1f} dB, "
             f"{len(clip) / RATE:.2f} s"
         )
+    if alone_only:
+        return
     welcome()
     print("Re-time anything that moved in german-tutor-mobile/lib/screens/greetings.dart.")
 
@@ -1275,6 +1338,15 @@ def norm(text: str) -> str:
 
 async def main() -> None:
     args = sys.argv[1:]
+    if "--tutor" in args:
+        at = args.index("--tutor")
+        if args[at + 1:at + 2] == [] or args[at + 1] not in TUTORS:
+            raise SystemExit(f"--tutor is one of {', '.join(TUTORS)}")
+        use_tutor(args[at + 1])
+        del args[at:at + 2]
+    if "--alone" in args:
+        splice(GAP_MS, alone_only=True)
+        return
     mp3 = "--mp3" in args
     splice_only = "--splice-only" in args
     build_only = "--build-only" in args
@@ -1318,12 +1390,13 @@ async def main() -> None:
     if names:
         s = get_settings()
         key = s.openai_api_key.get_secret_value()
-        print(f"model {s.live_model}, voice {s.live_voice}\n")
+        voice = TUTOR.voice or s.live_voice
+        print(f"model {s.live_model}, voice {voice}\n")
     for name in names:
         line = LINES[name]
         print(f"{name}: {line}")
         pcm, deltas, chunks, served = await record(
-            s.live_endpoint, key, session_start(s.live_model, s.live_voice, name))
+            s.live_endpoint, key, session_start(s.live_model, voice, name))
         if not pcm:
             print("    no audio came back\n")
             continue
@@ -1355,7 +1428,7 @@ async def main() -> None:
             "raw_ms": round(len(raw) / 2 / RATE * 1000, 1),
             "chunks": chunks,
             "model": s.live_model,
-            "voice": s.live_voice,
+            "voice": voice,
             "served": served,  # what GPT-Live said it used
             "delivery": DELIVERY.get(name, GREETING_DELIVERY),
             "deltas": [

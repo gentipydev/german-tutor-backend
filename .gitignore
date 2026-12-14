@@ -7,3 +7,4 @@ supabase/.branches/
 .ruff_cache/
 # Rejected and alternative voice takes (the picks are copied to scripts/takes/).
 scripts/takes/candidates/
+scripts/takes/*/candidates/
