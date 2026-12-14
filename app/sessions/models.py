@@ -4,11 +4,21 @@ from datetime import datetime
 from decimal import Decimal
 from uuid import UUID
 
-from sqlalchemy import BigInteger, ForeignKey, Identity, Numeric, SmallInteger, Text, func
+from sqlalchemy import (
+    BigInteger,
+    ForeignKey,
+    Identity,
+    Numeric,
+    SmallInteger,
+    Text,
+    case,
+    func,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
 from app.learners.models import CEFR
+from app.tutor.registry import NICO, TUTORS
 
 
 class TutorSessionRow(Base):
@@ -35,6 +45,17 @@ class TutorSessionRow(Base):
     # read by Nico). Deferred: loading a whole row never selects them.
     recap_de: Mapped[str | None] = mapped_column(Text, deferred=True)
     recap_en: Mapped[str | None] = mapped_column(Text, deferred=True)
+
+
+def session_tutor():
+    """Whose a session was, as SQL: the tutor's id, read off how the prompt
+    stored with it starts (`registry.tutor_of_prompt`). Only the id leaves
+    the database, never the prompt. One without a known opening was Nico's."""
+    return case(
+        *((TutorSessionRow.instructions.startswith(t.opening), t.id.value)
+          for t in TUTORS.values()),
+        else_=NICO.id.value,
+    ).label("tutor")
 
 
 class SessionTurnRow(Base):

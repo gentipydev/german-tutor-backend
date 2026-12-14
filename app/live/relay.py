@@ -29,6 +29,7 @@ from app.core.config import Settings
 from app.learners.schemas import History, Learner
 from app.live.debug_log import LiveDebugLog
 from app.tutor.persona import greeting_for, instructions_for
+from app.tutor.registry import Tutor
 
 log = logging.getLogger(__name__)
 
@@ -46,21 +47,35 @@ _CLIENT_EVENTS = {
 _DETACH_TIMEOUT = 3.0
 
 
+def voice_for(settings: Settings, learner: Learner, tutor: Tutor) -> str:
+    """The voice they hear. A tutor with a voice of their own always has it,
+    whatever LIVE_VOICES offers: it is the one in all their recordings. Nico
+    has LIVE_VOICE, or the one the learner chose for him, while it's offered."""
+    if tutor.voice is not None:
+        return tutor.voice
+    voice = learner.preferences.voice
+    if voice not in settings.allowed_voices:  # unset, or no longer offered
+        voice = settings.live_voice
+    return voice
+
+
 def session_start(
     settings: Settings,
     learner: Learner,
     history: History = History(),
     memory: Any = None,
+    tutor: Tutor | None = None,
 ) -> dict:
     """The `session.start` for this learner. `memory` is their LearnerMemory
-    (app/brain/memory.py) when the brain is on."""
-    voice = learner.preferences.voice
-    if voice not in settings.allowed_voices:  # unset, or no longer offered
-        voice = settings.live_voice
+    (app/brain/memory.py) when the brain is on; `tutor` who speaks (default:
+    the one they chose)."""
+    tutor = tutor or learner.tutor
+    voice = voice_for(settings, learner, tutor)
     session: dict = {
         "model": settings.live_model,
         "instructions": instructions_for(
-            learner, history, memory=memory, backend=settings.brain_enabled
+            learner, history, memory=memory, backend=settings.brain_enabled,
+            tutor=tutor,
         ),
         "audio": {
             "format": {"type": "audio/pcm", "rate": SAMPLE_RATE},
@@ -71,7 +86,8 @@ def session_start(
                 "type": "message",
                 "role": "developer",
                 "content": [
-                    {"type": "input_text", "text": greeting_for(learner, history)}
+                    {"type": "input_text",
+                     "text": greeting_for(learner, history, tutor)}
                 ],
             }
         ],

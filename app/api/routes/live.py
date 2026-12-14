@@ -16,6 +16,7 @@ from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import History, Learner
 from app.live.relay import relay, session_start, stop_brain
 from app.sessions.recorder import Recorder, RecorderFactory, get_recorder_factory
+from app.tutor.registry import tutor_named
 
 router = APIRouter(tags=["live"])
 log = logging.getLogger(__name__)
@@ -36,7 +37,17 @@ async def live(
     brains: Annotated[BrainFactory, Depends(get_brain_factory)],
     memories: Annotated[MemoryRepository, Depends(get_memory_repo)],
     reviews: Annotated[ReviewSpawner | None, Depends(get_review_spawner)],
+    tutor: str | None = None,
 ) -> None:
+    """`?tutor=emma`: who the app shows. It counts for this conversation over
+    the saved choice, so the face and the voice are always the same person's,
+    also when another device chose differently since. An app that says nothing,
+    or names one this server doesn't have, gets the saved choice."""
+    on_screen = tutor_named(tutor)
+    if on_screen is not None and on_screen != learner.tutor:
+        learner = learner.model_copy(update={
+            "preferences": learner.preferences.model_copy(update={"tutor": on_screen.id}),
+        })
     history, memory = await asyncio.gather(
         _load("session history", learners.history(learner.id), History(loaded=False)),
         _load("memory", memories.load(learner.id), UNLOADED)

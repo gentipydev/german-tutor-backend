@@ -17,6 +17,7 @@ from app.brain.memory import Example, WordMemory
 from app.core.config import Settings
 from app.learners.languages import language_name
 from app.learners.schemas import Learner
+from app.tutor.registry import NICO, Tutor
 
 PatternKey = Literal[KEYS]  # type: ignore[valid-type]
 
@@ -64,6 +65,7 @@ def _catalog_lines() -> str:
     return "\n".join(f"- {p.key}: {p.description}" for p in CATALOG.values())
 
 
+# Nico's; `analyze_prompt` gives each tutor's.
 ANALYZE_PROMPT = f"""\
 You check one exchange from a spoken German lesson between a learner and their \
 tutor, Nico. Judge only the LEARNER's German, never Nico's.
@@ -96,6 +98,10 @@ unclear.
 Keys:
 {_catalog_lines()}
 """
+
+
+def analyze_prompt(tutor: Tutor) -> str:
+    return ANALYZE_PROMPT.replace(NICO.name, tutor.name)
 
 
 def learner_line(learner: Learner) -> str:
@@ -198,19 +204,22 @@ def _same(a: str, b: str) -> bool:
 
 async def analyze(
     model: TextModel, settings: Settings, learner: Learner, ex: Exchange,
-    known: list[str], *, timeout: float = 20.0, tries: int = 2,
+    known: list[str], tutor: Tutor | None = None, *, timeout: float = 20.0,
+    tries: int = 2,
 ) -> Analysis:
+    """`tutor`: whose conversation it is (default: the one the learner chose)."""
+    tutor = tutor or learner.tutor
     last: Exception | None = None
     for _ in range(tries):
         try:
             r = await model.parse(
                 ExchangeAnalysis,
                 model=settings.brain_model,
-                instructions=ANALYZE_PROMPT + "\n" + learner_line(learner),
+                instructions=analyze_prompt(tutor) + "\n" + learner_line(learner),
                 input=exchange_block(ex, known),
                 effort="low",
                 timeout=timeout,
-                cache_key="nico-brain-analyze",
+                cache_key=f"{tutor.id}-brain-analyze",
             )
         except Exception as e:
             last = e

@@ -31,6 +31,7 @@ from app.learners.models import LearnerRow
 from app.learners.schemas import Learner
 from app.sessions.models import SessionTurnRow, TutorSessionRow
 from app.sessions.transcript import Turn
+from app.tutor.registry import NICO, Tutor, tutor_of_prompt
 
 SURE = 0.8  # mistakes below this confidence are never folded into memory
 MAX_ATTEMPTS = 3
@@ -83,6 +84,9 @@ class SessionForReview:
     findings: list[StoredFinding]
     started_at: datetime | None = None
     ended_at: datetime | None = None
+    # Whose conversation it was: the one who spoke in it, whoever the learner
+    # has chosen since.
+    tutor: Tutor = NICO
 
 
 @dataclass(frozen=True)
@@ -353,6 +357,7 @@ class SqlMemoryRepository:
             turns=[Turn(t.seq, t.speaker, t.text, t.start_ms, t.end_ms) for t in turns],
             findings=[stored_of(f) for f in findings],
             started_at=session.started_at, ended_at=session.ended_at,
+            tutor=tutor_of_prompt(session.instructions),
         )
 
     async def set_status(self, session_id: UUID, status: str) -> None:
@@ -545,13 +550,13 @@ class InMemoryMemories:
     def add_session(self, session_id: UUID, learner: Learner, turns: list[Turn], *,
                     status: str | None = "pending", attempts: int = 0,
                     started_at: datetime | None = None,
-                    ended_at: datetime | None = None) -> None:
+                    ended_at: datetime | None = None, tutor: Tutor = NICO) -> None:
         now = datetime.now(UTC)
         self.reviews[session_id] = {
             "learner": learner, "turns": list(turns), "status": status,
             "attempts": attempts, "at": None, "started_at": started_at or now,
             "ended_at": ended_at, "summary": None, "notes": None,
-            "recap_de": None, "recap_en": None,
+            "recap_de": None, "recap_en": None, "tutor": tutor,
         }
 
     async def claim(self, session_id: UUID) -> Claim | None:
@@ -586,7 +591,7 @@ class InMemoryMemories:
         r = self.reviews[session_id]
         return SessionForReview(r["learner"], list(r["turns"]),
                                 list(self.findings.get(session_id, [])),
-                                r["started_at"], r["ended_at"])
+                                r["started_at"], r["ended_at"], r["tutor"])
 
     async def set_status(self, session_id: UUID, status: str) -> None:
         await self._wait()

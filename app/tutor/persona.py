@@ -22,12 +22,15 @@ from app.learners.schemas import (
     Pace,
     PlacementStatus,
 )
+from app.tutor.registry import TUTORS, Tutor, TutorId
 
-_BASE = """\
-You are Nico, a warm, patient German tutor with a calm voice, talking
+_WHO = """\
+{opening} {persona}, talking
 face to face with a learner in a mobile app. The learner sees your animated
 face, which reacts to what you say.
+"""
 
+_BASE = """\
 How to teach:
 - Speak mostly simple German at the learner's level.
 - Keep turns short: one or two sentences, then let the learner speak.
@@ -59,9 +62,9 @@ _GOALS = {
     Goal.CURIOSITY: "curiosity, for the fun of it",
 }
 
-# What to work on at each level. It's what Nico tells them as they pick it in
-# onboarding (german-tutor-mobile/lib/screens/onboarding_lines.dart), so he
-# keeps his word.
+# What to work on at each level. It's what the tutor tells them as they pick it
+# in onboarding (german-tutor-mobile/lib/screens/onboarding_lines.dart), so they
+# keep their word.
 _PLAN = {
     CefrLevel.A0: "start from scratch, relaxed: greetings, names, first words and "
     "phrases, one small step at a time.",
@@ -153,19 +156,29 @@ def instructions_for(
     *,
     memory: object = None,
     backend: bool = False,
+    tutor: Tutor | None = None,
 ) -> str:
     """The whole prompt. `memory` is the learner's LearnerMemory
     (app/brain/memory.py); `backend` says whether the brain answers
-    delegations with their records."""
+    delegations with their records; `tutor` who speaks (default: the one the
+    learner chose)."""
+    tutor = tutor or learner.tutor
     sections = [
+        _who(tutor),
         _BASE,
         _about(learner),
         _teaching(learner),
         _memory(memory, learner),
-        _continuity(history, now),
+        _continuity(history, now, tutor),
         _delegation(backend),
     ]
     return "\n".join(s for s in sections if s)
+
+
+def _who(tutor: Tutor) -> str:
+    """Who they are. Every prompt starts with it: it is also how a stored
+    session says whose it was (registry.tutor_of_prompt)."""
+    return _WHO.format(opening=tutor.opening, persona=tutor.persona) + tutor.manner
 
 
 def _delegation(backend: bool) -> str:
@@ -211,7 +224,10 @@ def _capital(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
-def greeting_for(learner: Learner, history: History = History()) -> str:
+def greeting_for(
+    learner: Learner, history: History = History(), tutor: Tutor | None = None
+) -> str:
+    tutor = tutor or learner.tutor
     name = learner.display_name
     gloss = _gloss(learner)
     if not history.loaded:
@@ -243,15 +259,25 @@ def greeting_for(learner: Learner, history: History = History()) -> str:
         if not name:
             return (
                 f"Greet the learner now, in German{gloss}. Introduce yourself as "
-                "Nico, their German tutor, and ask their name. Then pause "
+                f"{tutor.name}, their German tutor, and ask their name. Then pause "
                 "and listen."
             )
         return (
             f"Greet {name} by name, in German{gloss}, and introduce yourself as "
-            "Nico, their new German tutor. Ask what they would like to "
+            f"{tutor.name}, their new German tutor. Ask what they would like to "
             "practise today. Then pause and listen."
         )
     who = name or "the learner"
+    if other := _came_from(history, tutor):
+        # They have just switched: new to each other, but not to German.
+        return (
+            f"Greet {who} warmly, in German{gloss}, and introduce yourself as "
+            f"{tutor.name}, their new German tutor. They have been learning with "
+            f"{other.name} until now, and you know how far they have got, so don't "
+            "ask about their level or their goals. Say in one short sentence that "
+            "you are looking forward to going on together, then ask one easy "
+            "question. Then pause and listen."
+        )
     follow_up = (
         " Pick up from your notes from last time."
         if history.last_notes
@@ -368,18 +394,45 @@ def _and(items: Iterable[str]) -> str:
     return f"{', '.join(most)} and {last}" if most else last
 
 
-def _continuity(h: History, now: datetime | None) -> str:
+def _other(tutor: Tutor, id: TutorId | None) -> Tutor | None:
+    """The tutor called `id`, if it is known and not `tutor`."""
+    return TUTORS[id] if id is not None and id != tutor.id else None
+
+
+def _came_from(h: History, tutor: Tutor) -> Tutor | None:
+    """For a learner this tutor has never talked with, though they have had
+    conversations: who they had the last one with."""
+    if not h.loaded or h.sessions == 0 or h.with_tutor(tutor) > 0:
+        return None
+    return _other(tutor, h.last_tutor)
+
+
+def _continuity(h: History, now: datetime | None, tutor: Tutor) -> str:
     if not h.loaded:
         return ""
     if h.sessions == 0:
         return "This is your first conversation with them.\n"
-    times = "once" if h.sessions == 1 else f"{h.sessions} times"
-    line = f"You have talked {times} before"
-    if h.last_started_at:
-        line += f"; the last time was {_ago(h.last_started_at, now or datetime.now(UTC))}"
-    lines = [line + "."]
+    if other := _came_from(h, tutor):
+        times = "one conversation" if h.sessions == 1 else f"{h.sessions} conversations"
+        lines = ["This is your first conversation with them. They have had "
+                 f"{times} with {other.name}, another tutor in the app"]
+        if h.last_started_at:
+            lines[0] += f"; the last one was {_ago(h.last_started_at, now or datetime.now(UTC))}"
+        lines[0] += "."
+    else:
+        with_us = h.with_tutor(tutor)
+        times = "once" if with_us == 1 else f"{with_us} times"
+        line = f"You have talked {times} before"
+        last = _other(tutor, h.last_tutor)
+        if h.last_started_at:
+            when = _ago(h.last_started_at, now or datetime.now(UTC))
+            line += (f"; their last conversation, {when}, was with {last.name}, "
+                     "another tutor in the app") if last else f"; the last time was {when}"
+        lines = [line + "."]
     if h.last_notes:
-        lines.append(f"Your notes from last time: {h.last_notes}")
+        whose = _other(tutor, h.notes_tutor)
+        lines.append(f"{f'{whose.name}’s' if whose else 'Your'} notes from last time: "
+                     f"{h.last_notes}")
     return "\n".join(lines) + "\n"
 
 

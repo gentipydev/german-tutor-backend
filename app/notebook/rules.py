@@ -49,6 +49,7 @@ from app.notebook.schemas import (
     WordItem,
     WordPage,
 )
+from app.tutor.registry import NICO, TutorId
 
 HELP_LEVELS = frozenset({CefrLevel.A0, CefrLevel.A1})
 MAX_EXAMPLES = 5
@@ -163,6 +164,12 @@ def just_mastered(mistakes: Iterable[MistakeRow], level: CefrLevel,
     return [ref(m.key) for m in sorted(done, key=lambda m: m.key)]
 
 
+def whose(tutor: TutorId) -> TutorId | None:
+    """The tutor the app names beside a conversation or a word; None for Nico
+    (schemas.Whose)."""
+    return None if tutor == NICO.id else tutor
+
+
 # ---- Overview ---------------------------------------------------------------------
 
 def overview_of(data: Overview, level: CefrLevel, now: datetime,
@@ -174,7 +181,8 @@ def overview_of(data: Overview, level: CefrLevel, now: datetime,
         status = status_of(s, now)
         recap_de, recap_en = recap_of(s, status)
         latest = Latest(id=s.id, started_at=s.started_at, minutes=minutes_of(s),
-                        status=status, recap_de=recap_de, recap_en=recap_en)
+                        status=status, recap_de=recap_de, recap_en=recap_en,
+                        tutor=whose(s.tutor))
     return NotebookOverview(
         name=name,
         level=level,
@@ -203,6 +211,7 @@ def words_page(data: Words, limit: int) -> WordPage:
             saved=w.saved_at is not None, saved_at=w.saved_at, times_seen=w.times_seen,
             first_seen_at=w.first_seen_at, last_seen_at=w.last_seen_at,
             new=data.latest_id is not None and w.first_session_id == data.latest_id,
+            tutor=whose(w.tutor),
         )
         for w in rows
     ]
@@ -266,6 +275,7 @@ def conversations_page(data: Conversations, level: CefrLevel, limit: int,
             recap_de=recap_de, recap_en=recap_en,
             corrections=len(shown_mistakes(mine, level, status)),
             words=len(conversation_words(mine, saved, status)),
+            tutor=whose(s.tutor),
         ))
     more = len(data.rows) > limit
     return ConversationPage(
@@ -313,6 +323,7 @@ def conversation_of(data: Conversation, level: CefrLevel, now: datetime) -> Conv
                if t.speaker in ("tutor", "learner")],
         marks=marks,
         words=conversation_words(data.findings, data.saved, status),
+        tutor=whose(s.tutor),
     )
 
 

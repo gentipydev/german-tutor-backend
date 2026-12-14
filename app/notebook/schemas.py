@@ -3,17 +3,22 @@ ISO 8601 with an offset. Only what the learner sees: never the system prompt,
 the model, Nico's summary or notes, or any telemetry."""
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.learners.schemas import CefrLevel
+from app.tutor.registry import TutorId
 
 # A conversation's review, as the app shows it (rules.status_of):
 # done: reviewed, so its recap and corrections show; reviewing: still to come;
 # none: there won't be one (the brain was off, too short, or it gave up).
 Status = Literal["done", "reviewing", "none"]
+
+# Whose it was: left out for Nico, so an answer about his conversations is what
+# it was before there was a choice.
+Whose = Annotated[TutorId | None, Field(exclude_if=lambda v: v is None)]
 
 
 class Stats(BaseModel):
@@ -33,6 +38,7 @@ class Latest(BaseModel):
     status: Status
     recap_de: str | None = None
     recap_en: str | None = None
+    tutor: Whose = None
 
 
 class PatternRef(BaseModel):
@@ -64,6 +70,7 @@ class WordItem(BaseModel):
     first_seen_at: datetime
     last_seen_at: datetime
     new: bool  # first met in the latest conversation
+    tutor: Whose = None  # who they first met it with
 
 
 class WordPage(BaseModel):
@@ -105,6 +112,7 @@ class ConversationItem(BaseModel):
     recap_en: str | None = None
     corrections: int
     words: int
+    tutor: Whose = None
 
 
 class ConversationPage(BaseModel):
@@ -153,3 +161,4 @@ class ConversationDetail(BaseModel):
     turns: list[Turn]
     marks: list[Mark]
     words: list[ConversationWord]
+    tutor: Whose = None

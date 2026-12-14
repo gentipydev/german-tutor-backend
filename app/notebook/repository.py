@@ -18,7 +18,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.brain.models import LearnerMistakeRow, LearnerWordRow, SessionFindingRow
 from app.brain.repository import LOST_AFTER
 from app.core.db import get_sessionmaker
-from app.sessions.models import SessionTurnRow, TutorSessionRow
+from app.sessions.models import SessionTurnRow, TutorSessionRow, session_tutor
+from app.tutor.registry import TutorId
 
 # A conversation that ended this recently may still be being reviewed: the
 # app looks again every few seconds while one is (rules.reviewing_now).
@@ -52,6 +53,7 @@ class SessionRow:
     # a call that just ended (its end is written a few seconds later) from
     # one whose server died.
     last_turn_at: datetime | None = None
+    tutor: TutorId = TutorId.NICO  # whose conversation it was
 
 
 @dataclass(frozen=True)
@@ -67,6 +69,7 @@ class WordRow:
     first_seen_at: datetime
     last_seen_at: datetime
     first_session_id: UUID | None
+    tutor: TutorId = TutorId.NICO  # who they first met it with
 
 
 @dataclass(frozen=True)
@@ -299,7 +302,26 @@ def session_findings_statement(learner_id: UUID, session_id: UUID):
             .order_by(f.turn_seq, f.kind, f.ord))
 
 
+def tutors_statement(learner_id: UUID, session_ids: list[UUID]):
+    """Whose each of these sessions was: only the tutor's id (session_tutor)."""
+    s = TutorSessionRow
+    return (select(s.id, session_tutor())
+            .where(s.learner_id == learner_id, s.id.in_(session_ids)))
+
+
 # ---- The database -----------------------------------------------------------------
+
+async def _tutors(db: AsyncSession, learner_id: UUID, ids) -> dict[UUID, TutorId]:
+    ids = [i for i in dict.fromkeys(ids) if i is not None]
+    if not ids:
+        return {}
+    rows = (await db.execute(tutors_statement(learner_id, ids))).all()
+    return {r.id: TutorId(r.tutor) for r in rows}
+
+
+def _with_tutor(row, tutors: dict[UUID, TutorId], id: UUID | None):
+    return replace(row, tutor=tutors.get(id, TutorId.NICO))
+
 
 def _session(r) -> SessionRow:
     return SessionRow(
@@ -333,10 +355,11 @@ class SqlNotebookRepository:
             latest_done = (await db.execute(latest_statement(learner_id, done=True))).first()
             recent = (await db.execute(recent_statement(learner_id, now))).all()
             mistakes = (await db.execute(mistakes_statement(learner_id))).all()
+            tutors = await _tutors(db, learner_id, [latest.id] if latest else [])
         return Overview(
             conversations=count or 0, seconds=float(seconds or 0),
             words=words or 0, saved=saved or 0,
-            latest=_session(latest) if latest else None,
+            latest=_with_tutor(_session(latest), tutors, latest.id) if latest else None,
             latest_done=_session(latest_done) if latest_done else None,
             recent=[_session(r) for r in recent],
             mistakes=[_mistake(r) for r in mistakes],
@@ -348,9 +371,13 @@ class SqlNotebookRepository:
             rows = (await db.execute(words_statement(
                 learner_id, saved_only=saved_only, limit=limit, before=before))).all()
             latest = (await db.execute(latest_statement(learner_id, done=True))).first()
+            tutors = await _tutors(db, learner_id, [r.first_session_id for r in rows])
         return Words(
-            rows=[WordRow(r.id, r.lemma, r.pos, r.article, r.gloss, r.source, r.saved_at,
-                          r.times_seen, r.first_seen_at, r.last_seen_at, r.first_session_id)
+            rows=[_with_tutor(
+                      WordRow(r.id, r.lemma, r.pos, r.article, r.gloss, r.source,
+                              r.saved_at, r.times_seen, r.first_seen_at, r.last_seen_at,
+                              r.first_session_id),
+                      tutors, r.first_session_id)
                   for r in rows],
             latest_id=latest.id if latest else None,
         )
@@ -372,7 +399,9 @@ class SqlNotebookRepository:
                     page_findings_statement(learner_id, ids))).all()]
                 saved = [_saved(r) for r in (await db.execute(
                     saved_words_statement(learner_id, ids))).all()]
-        return Conversations(rows=rows, findings=findings, saved=saved)
+            tutors = await _tutors(db, learner_id, ids)
+        return Conversations(rows=[_with_tutor(r, tutors, r.id) for r in rows],
+                             findings=findings, saved=saved)
 
     async def conversation(self, learner_id: UUID,
                            session_id: UUID) -> Conversation | None:
@@ -385,8 +414,9 @@ class SqlNotebookRepository:
                 session_findings_statement(learner_id, session_id))).all()
             saved = (await db.execute(
                 saved_words_statement(learner_id, [session_id]))).all()
+            tutors = await _tutors(db, learner_id, [session_id])
         return Conversation(
-            session=_session(row),
+            session=_with_tutor(_session(row), tutors, session_id),
             turns=[TurnRow(t.seq, t.speaker, t.text) for t in turns],
             findings=[_finding(f) for f in findings],
             saved=[_saved(w) for w in saved],
@@ -433,11 +463,12 @@ class InMemoryNotebook:
                     turns: tuple[tuple[str, str], ...] = (("tutor", "Hallo!"),
                                                           ("learner", "Hallo, Nico.")),
                     session_id: UUID | None = None,
-                    last_turn_at: datetime | None = None) -> UUID:
+                    last_turn_at: datetime | None = None,
+                    tutor: TutorId = TutorId.NICO) -> UUID:
         sid = session_id or uuid4()
         row = SessionRow(sid, started_at, ended_at, billed_seconds, status, attempts,
                          analysis_at, recap_de, recap_en,
-                         last_turn_at or ended_at or started_at)
+                         last_turn_at or ended_at or started_at, tutor)
         self.sessions[sid] = _Stored(learner_id, row, [
             TurnRow(seq, speaker, text) for seq, (speaker, text) in enumerate(turns)])
         return sid
@@ -518,6 +549,8 @@ class InMemoryNotebook:
         rows = [w for w in self.words_of.get(learner_id, [])
                 if (not saved_only or w.saved_at is not None)
                 and (before is None or (w.last_seen_at, w.id) < before)]
+        rows = [_with_tutor(w, {i: s.row.tutor for i, s in self.sessions.items()},
+                            w.first_session_id) for w in rows]
         rows.sort(key=lambda w: (w.last_seen_at, w.id), reverse=True)
         done = [s for s in self._conversations(learner_id) if s.row.status == "done"]
         return Words(rows=rows[:limit + 1], latest_id=done[0].row.id if done else None)

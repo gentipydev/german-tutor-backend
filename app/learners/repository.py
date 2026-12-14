@@ -14,7 +14,8 @@ from app.core.db import get_sessionmaker
 from app.core.security import AuthUser
 from app.learners.models import LearnerRow
 from app.learners.schemas import History, Learner, LearnerPatch, first_name
-from app.sessions.models import TutorSessionRow
+from app.sessions.models import TutorSessionRow, session_tutor
+from app.tutor.registry import TutorId
 
 # Columns a patch may change, written back from the patched Learner.
 _WRITABLE = (
@@ -66,25 +67,43 @@ class SqlLearnerRepository:
 
     async def history(self, learner_id: UUID) -> History:
         async with self._sessions() as db:
-            count = await db.scalar(
-                select(func.count()).where(TutorSessionRow.learner_id == learner_id)
-            )
-            last_started = await db.scalar(
-                select(TutorSessionRow.started_at)
-                .where(TutorSessionRow.learner_id == learner_id)
-                .order_by(TutorSessionRow.started_at.desc())
-                .limit(1)
-            )
-            notes = await db.scalar(
-                select(TutorSessionRow.notes_for_next_time)
-                .where(
-                    TutorSessionRow.learner_id == learner_id,
-                    TutorSessionRow.notes_for_next_time.is_not(None),
-                )
-                .order_by(TutorSessionRow.started_at.desc())
-                .limit(1)
-            )
-        return History(sessions=count or 0, last_started_at=last_started, last_notes=notes)
+            counts = (await db.execute(sessions_by_tutor_statement(learner_id))).all()
+            last = (await db.execute(last_session_statement(learner_id))).first()
+            notes = (await db.execute(last_notes_statement(learner_id))).first()
+        by_tutor = {TutorId(r.tutor): r.sessions for r in counts}
+        return History(
+            sessions=sum(by_tutor.values()),
+            last_started_at=last.started_at if last else None,
+            last_notes=notes.notes_for_next_time if notes else None,
+            last_tutor=TutorId(last.tutor) if last else None,
+            notes_tutor=TutorId(notes.tutor) if notes else None,
+            by_tutor=by_tutor,
+        )
+
+
+def sessions_by_tutor_statement(learner_id: UUID):
+    """How many conversations the learner has had with each tutor."""
+    theirs = (select(session_tutor())
+              .where(TutorSessionRow.learner_id == learner_id)
+              .subquery())
+    return (select(theirs.c.tutor, func.count().label("sessions"))
+            .group_by(theirs.c.tutor))
+
+
+def last_session_statement(learner_id: UUID):
+    s = TutorSessionRow
+    return (select(s.started_at, session_tutor())
+            .where(s.learner_id == learner_id)
+            .order_by(s.started_at.desc())
+            .limit(1))
+
+
+def last_notes_statement(learner_id: UUID):
+    s = TutorSessionRow
+    return (select(s.notes_for_next_time, session_tutor())
+            .where(s.learner_id == learner_id, s.notes_for_next_time.is_not(None))
+            .order_by(s.started_at.desc())
+            .limit(1))
 
 
 def get_learner_repo() -> LearnerRepository:

@@ -23,6 +23,8 @@ from pydantic import (
     model_validator,
 )
 
+from app.tutor.registry import NICO, Tutor, TutorId, tutor_named
+
 
 class CefrLevel(StrEnum):
     # Not a CEFR level: a complete beginner, as onboarding's "A0 · Ganz neu".
@@ -187,11 +189,21 @@ class Preferences(BaseModel):
         list[LearningStyle], Field(max_length=len(LearningStyle))
     ] | None = None
     placement: Placement | None = None
+    # Who teaches them; None is Nico, as for everyone before there was a choice
+    # (and then it is left out of what the app reads, as before).
+    tutor: TutorId | None = Field(None, exclude_if=lambda v: v is None)
 
     @field_validator("learning_styles")
     @classmethod
     def _dedupe(cls, v: list | None) -> list | None:
         return list(dict.fromkeys(v)) if v is not None else None
+
+    @field_validator("tutor", mode="before")
+    @classmethod
+    def _known_tutor(cls, v: object) -> object:
+        """A stored tutor this server doesn't have (saved by a newer one)
+        reads as none chosen, never as a learner who can't be read."""
+        return v if v is None or tutor_named(str(v)) else None
 
 
 class PreferencesPatch(Preferences):
@@ -200,6 +212,12 @@ class PreferencesPatch(Preferences):
     model_config = ConfigDict(extra="forbid")
 
     placement: PlacementPatch | None = None
+    tutor: TutorId | None = None
+
+    @field_validator("tutor", mode="before")
+    @classmethod
+    def _known_tutor(cls, v: object) -> object:
+        return v  # an unknown one is refused, not ignored
 
 
 class Learner(BaseModel):
@@ -281,6 +299,11 @@ class Learner(BaseModel):
     def learning_styles(self) -> list[LearningStyle]:
         return self.preferences.learning_styles or []
 
+    @property
+    def tutor(self) -> Tutor:
+        """Who teaches them: their choice, else Nico."""
+        return tutor_named(self.preferences.tutor) or NICO
+
 
 # Fields that are NOT NULL in the table, so a patch can't send `null` for them.
 _NOT_NULL = {"level", "other_languages", "goals", "topics", "preferences", "onboarded"}
@@ -357,6 +380,18 @@ class History:
     # False: the history couldn't be read, so nothing may be claimed about it
     # (least of all that this is a first conversation).
     loaded: bool = True
+    # Whose the last conversation was; None: unknown, taken as this tutor's.
+    last_tutor: TutorId | None = None
+    # Who wrote `last_notes`; None: unknown, taken as this tutor's.
+    notes_tutor: TutorId | None = None
+    # How many of `sessions` each tutor had; None: unknown.
+    by_tutor: dict[TutorId, int] | None = None
+
+    def with_tutor(self, tutor: Tutor) -> int:
+        """How many conversations they have had with this tutor."""
+        if self.by_tutor is None:
+            return self.sessions
+        return self.by_tutor.get(tutor.id, 0)
 
 
 @cache
