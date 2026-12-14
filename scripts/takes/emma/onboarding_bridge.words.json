@@ -1,0 +1,130 @@
+{
+ "line": "Bevor wir loslegen: Darf ich dich kurz kennenlernen?",
+ "said": "Bevor wir loslegen: Darf ich dich kurz kennenlernen?",
+ "trimmed_ms": 1038.2,
+ "phase": 436,
+ "raw_ms": 5700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, unhurried ask to someone you have just welcomed, a little pause after the colon, then 'Darf ich dich kurz kennenlernen?' as one smooth phrase with no pause inside it, as loud and clear to its last word as the rest",
+ "deltas": [
+  {
+   "text": " Bevor",
+   "start_ms": -838.2,
+   "end_ms": -638.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " wir",
+   "start_ms": -638.2,
+   "end_ms": -438.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": " loslegen",
+   "start_ms": -438.2,
+   "end_ms": -238.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": ":",
+   "start_ms": 161.8,
+   "end_ms": 361.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Darf",
+   "start_ms": 1561.8,
+   "end_ms": 1761.8,
+   "audio_ms": 2800
+  },
+  {
+   "text": " ich dich",
+   "start_ms": 1761.8,
+   "end_ms": 1961.8,
+   "audio_ms": 2900
+  },
+  {
+   "text": " kurz",
+   "start_ms": 1961.8,
+   "end_ms": 2161.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": " kennenlernen",
+   "start_ms": 2161.8,
+   "end_ms": 2361.8,
+   "audio_ms": 3200
+  },
+  {
+   "text": "?",
+   "start_ms": 2761.8,
+   "end_ms": 2961.8,
+   "audio_ms": 3900
+  }
+ ],
+ "take": "onboarding_bridge.164815.wav"
+}

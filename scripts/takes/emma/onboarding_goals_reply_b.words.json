@@ -1,0 +1,244 @@
+{
+ "line": "Alles klar… dann suche ich Themen aus, die dir wirklich etwas bringen… und jetzt noch eine letzte Frage.",
+ "said": "Alles klar… dann suche ich Themen aus, die dir wirklich etwas bringen… und jetzt noch eine letzte Frage.",
+ "trimmed_ms": 794.3,
+ "phase": 343,
+ "raw_ms": 9900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, appreciative reply to someone who speaks some German who has just told you what they are learning for, 'und jetzt noch eine letzte Frage' said as one phrase with no pause inside it, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. 'und jetzt noch eine letzte Frage' runs on without any pause between its words",
+ "deltas": [
+  {
+   "text": " Alles",
+   "start_ms": -594.3,
+   "end_ms": -394.3,
+   "audio_ms": 700
+  },
+  {
+   "text": " klar",
+   "start_ms": -194.3,
+   "end_ms": 5.7,
+   "audio_ms": 1200
+  },
+  {
+   "text": "…",
+   "start_ms": 5.7,
+   "end_ms": 205.7,
+   "audio_ms": 1300
+  },
+  {
+   "text": " dann",
+   "start_ms": 1005.7,
+   "end_ms": 1205.7,
+   "audio_ms": 2200
+  },
+  {
+   "text": " suche",
+   "start_ms": 1205.7,
+   "end_ms": 1405.7,
+   "audio_ms": 2300
+  },
+  {
+   "text": " ich",
+   "start_ms": 1605.7,
+   "end_ms": 1805.7,
+   "audio_ms": 2700
+  },
+  {
+   "text": " Themen",
+   "start_ms": 1805.7,
+   "end_ms": 2005.7,
+   "audio_ms": 2800
+  },
+  {
+   "text": " aus,",
+   "start_ms": 2405.7,
+   "end_ms": 2605.7,
+   "audio_ms": 3100
+  },
+  {
+   "text": " die",
+   "start_ms": 2805.7,
+   "end_ms": 3005.7,
+   "audio_ms": 3500
+  },
+  {
+   "text": " dir",
+   "start_ms": 3005.7,
+   "end_ms": 3205.7,
+   "audio_ms": 3800
+  },
+  {
+   "text": " wirklich",
+   "start_ms": 3205.7,
+   "end_ms": 3405.7,
+   "audio_ms": 3900
+  },
+  {
+   "text": " etwas",
+   "start_ms": 3605.7,
+   "end_ms": 3805.7,
+   "audio_ms": 4200
+  },
+  {
+   "text": " bringen",
+   "start_ms": 4005.7,
+   "end_ms": 4205.7,
+   "audio_ms": 4500
+  },
+  {
+   "text": "…",
+   "start_ms": 5005.7,
+   "end_ms": 5205.7,
+   "audio_ms": 5400
+  },
+  {
+   "text": " und",
+   "start_ms": 5405.7,
+   "end_ms": 5605.7,
+   "audio_ms": 5700
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 5805.7,
+   "end_ms": 6005.7,
+   "audio_ms": 6000
+  },
+  {
+   "text": " noch",
+   "start_ms": 6005.7,
+   "end_ms": 6205.7,
+   "audio_ms": 6100
+  },
+  {
+   "text": " eine",
+   "start_ms": 6205.7,
+   "end_ms": 6405.7,
+   "audio_ms": 6300
+  },
+  {
+   "text": " letzte",
+   "start_ms": 6405.7,
+   "end_ms": 6605.7,
+   "audio_ms": 6500
+  },
+  {
+   "text": " Frage",
+   "start_ms": 6805.7,
+   "end_ms": 7005.7,
+   "audio_ms": 6800
+  },
+  {
+   "text": ".",
+   "start_ms": 7205.7,
+   "end_ms": 7405.7,
+   "audio_ms": 7200
+  }
+ ],
+ "take": "onboarding_goals_reply_b.170328.wav"
+}

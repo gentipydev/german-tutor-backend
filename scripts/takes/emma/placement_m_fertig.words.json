@@ -1,0 +1,97 @@
+{
+ "line": "Fertig! Mal sehen…",
+ "said": "Fertig! Mal sehen…",
+ "trimmed_ms": 856.2,
+ "phase": 389,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a cheerful 'Fertig!' at the end of a little game, then, after a short pause, a curious, thoughtful 'Mal sehen…' as you are about to give your verdict, 'Mal' said clearly, the last word trailing off with anticipation. Start the first word clearly and fully voiced, with no soft or breathy onset. Both parts in your usual speaking pitch, not high, 'Mal sehen' as loud and clear as 'Fertig!'",
+ "deltas": [
+  {
+   "text": " Fertig",
+   "start_ms": -856.2,
+   "end_ms": -656.2,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": -656.2,
+   "end_ms": -456.2,
+   "audio_ms": 800
+  },
+  {
+   "text": " Mal",
+   "start_ms": 543.8,
+   "end_ms": 743.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": " sehen",
+   "start_ms": 1143.8,
+   "end_ms": 1343.8,
+   "audio_ms": 2300
+  },
+  {
+   "text": "…",
+   "start_ms": 1543.8,
+   "end_ms": 1743.8,
+   "audio_ms": 2700
+  }
+ ],
+ "take": "placement_m_fertig.172558.wav"
+}

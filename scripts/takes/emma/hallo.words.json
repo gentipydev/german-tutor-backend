@@ -1,0 +1,98 @@
+{
+ "line": "Hallo! Ich bin Emma.",
+ "said": "Hallo! Ich bin Emma.",
+ "trimmed_ms": 833.0,
+ "phase": 312,
+ "raw_ms": 4900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as if greeting someone you have just noticed. A short pause, a breath, before 'Ich bin Emma.', both parts unhurried and in your usual bright speaking pitch",
+ "deltas": [
+  {
+   "text": " Hallo!",
+   "start_ms": -633.0,
+   "end_ms": -433.0,
+   "audio_ms": 800
+  },
+  {
+   "text": " Ich",
+   "start_ms": 967.0,
+   "end_ms": 1167.0,
+   "audio_ms": 2100
+  },
+  {
+   "text": " bin",
+   "start_ms": 1167.0,
+   "end_ms": 1367.0,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Emma",
+   "start_ms": 1367.0,
+   "end_ms": 1567.0,
+   "audio_ms": 2500
+  },
+  {
+   "text": ".",
+   "start_ms": 1767.0,
+   "end_ms": 1967.0,
+   "audio_ms": 2800
+  }
+ ],
+ "take": "hallo.171902.wav"
+}

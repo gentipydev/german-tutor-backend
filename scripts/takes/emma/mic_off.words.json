@@ -1,0 +1,173 @@
+{
+ "line": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen anschalten.",
+ "said": "Dein Mikrofon ist noch aus… du kannst es in den Einstellungen anschalten.",
+ "trimmed_ms": 1038.0,
+ "phase": 431,
+ "raw_ms": 7600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a calm, kind, gentle reminder to someone whose microphone is still switched off, with no hint of reproach, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Dein Mikro",
+   "start_ms": -638.0,
+   "end_ms": -438.0,
+   "audio_ms": 1000
+  },
+  {
+   "text": "fon",
+   "start_ms": -438.0,
+   "end_ms": -238.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": " ist",
+   "start_ms": -38.0,
+   "end_ms": 162.0,
+   "audio_ms": 1500
+  },
+  {
+   "text": " noch",
+   "start_ms": 362.0,
+   "end_ms": 562.0,
+   "audio_ms": 2000
+  },
+  {
+   "text": " aus",
+   "start_ms": 562.0,
+   "end_ms": 762.0,
+   "audio_ms": 2100
+  },
+  {
+   "text": "…",
+   "start_ms": 962.0,
+   "end_ms": 1162.0,
+   "audio_ms": 2500
+  },
+  {
+   "text": " du",
+   "start_ms": 1362.0,
+   "end_ms": 1562.0,
+   "audio_ms": 2800
+  },
+  {
+   "text": " kannst",
+   "start_ms": 1762.0,
+   "end_ms": 1962.0,
+   "audio_ms": 3200
+  },
+  {
+   "text": " es",
+   "start_ms": 2162.0,
+   "end_ms": 2362.0,
+   "audio_ms": 3500
+  },
+  {
+   "text": " in den",
+   "start_ms": 2562.0,
+   "end_ms": 2762.0,
+   "audio_ms": 3900
+  },
+  {
+   "text": " Einstellungen",
+   "start_ms": 2962.0,
+   "end_ms": 3162.0,
+   "audio_ms": 4200
+  },
+  {
+   "text": " anschalten",
+   "start_ms": 3762.0,
+   "end_ms": 3962.0,
+   "audio_ms": 4800
+  },
+  {
+   "text": ".",
+   "start_ms": 4162.0,
+   "end_ms": 4362.0,
+   "audio_ms": 5100
+  }
+ ],
+ "take": "mic_off.164933.wav"
+}

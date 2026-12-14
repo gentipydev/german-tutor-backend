@@ -1,0 +1,104 @@
+{
+ "line": "Na, noch wach? Ich bin Emma.",
+ "said": "Na, noch wach? Ich bin Emma.",
+ "trimmed_ms": 894.3,
+ "phase": 344,
+ "raw_ms": 4300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as if greeting someone you have just noticed. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Na,",
+   "start_ms": -694.3,
+   "end_ms": -494.3,
+   "audio_ms": 800
+  },
+  {
+   "text": " noch",
+   "start_ms": -494.3,
+   "end_ms": -294.3,
+   "audio_ms": 900
+  },
+  {
+   "text": " wach?",
+   "start_ms": -94.3,
+   "end_ms": 105.7,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Ich",
+   "start_ms": 305.7,
+   "end_ms": 505.7,
+   "audio_ms": 1600
+  },
+  {
+   "text": " bin",
+   "start_ms": 705.7,
+   "end_ms": 905.7,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Emma",
+   "start_ms": 905.7,
+   "end_ms": 1105.7,
+   "audio_ms": 2000
+  },
+  {
+   "text": ".",
+   "start_ms": 1305.7,
+   "end_ms": 1505.7,
+   "audio_ms": 2300
+  }
+ ],
+ "take": "noch_wach.164556.wav"
+}

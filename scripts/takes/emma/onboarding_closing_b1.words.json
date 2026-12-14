@@ -1,0 +1,242 @@
+{
+ "line": "Stark… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… mit noch mehr Fluss in deinen Gesprächen!",
+ "said": "Stark… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… mit noch mehr Fluss in deinen Gesprächen!",
+ "trimmed_ms": 561.4,
+ "phase": 34,
+ "raw_ms": 9100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a happy, appreciative reply to someone who has just told you they can hold everyday conversations, ending on an inviting note, looking forward to talking with them, pausing only at the ellipses, never inside a phrase, and saying the whole line to its last word, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. The last phrase 'mit noch mehr Fluss in deinen Gesprächen' as loud and full as the first",
+ "deltas": [
+  {
+   "text": " Stark",
+   "start_ms": -561.4,
+   "end_ms": -361.4,
+   "audio_ms": 500
+  },
+  {
+   "text": "…",
+   "start_ms": -161.4,
+   "end_ms": 38.6,
+   "audio_ms": 1000
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 38.6,
+   "end_ms": 238.6,
+   "audio_ms": 1100
+  },
+  {
+   "text": " weiß",
+   "start_ms": 438.6,
+   "end_ms": 638.6,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ich,",
+   "start_ms": 838.6,
+   "end_ms": 1038.6,
+   "audio_ms": 1900
+  },
+  {
+   "text": " wo",
+   "start_ms": 1038.6,
+   "end_ms": 1238.6,
+   "audio_ms": 2100
+  },
+  {
+   "text": " du ste",
+   "start_ms": 1238.6,
+   "end_ms": 1438.6,
+   "audio_ms": 2200
+  },
+  {
+   "text": "hst",
+   "start_ms": 1438.6,
+   "end_ms": 1638.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": "…",
+   "start_ms": 1838.6,
+   "end_ms": 2038.6,
+   "audio_ms": 2700
+  },
+  {
+   "text": " dann",
+   "start_ms": 2438.6,
+   "end_ms": 2638.6,
+   "audio_ms": 3400
+  },
+  {
+   "text": " können",
+   "start_ms": 2638.6,
+   "end_ms": 2838.6,
+   "audio_ms": 3600
+  },
+  {
+   "text": " wir",
+   "start_ms": 2838.6,
+   "end_ms": 3038.6,
+   "audio_ms": 3800
+  },
+  {
+   "text": " gerne",
+   "start_ms": 3038.6,
+   "end_ms": 3238.6,
+   "audio_ms": 4000
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 3438.6,
+   "end_ms": 3638.6,
+   "audio_ms": 4300
+  },
+  {
+   "text": "…",
+   "start_ms": 4038.6,
+   "end_ms": 4238.6,
+   "audio_ms": 4800
+  },
+  {
+   "text": " mit",
+   "start_ms": 4238.6,
+   "end_ms": 4438.6,
+   "audio_ms": 4900
+  },
+  {
+   "text": " noch",
+   "start_ms": 4438.6,
+   "end_ms": 4638.6,
+   "audio_ms": 5000
+  },
+  {
+   "text": " mehr",
+   "start_ms": 4838.6,
+   "end_ms": 5038.6,
+   "audio_ms": 5400
+  },
+  {
+   "text": " Fluss",
+   "start_ms": 5038.6,
+   "end_ms": 5238.6,
+   "audio_ms": 5500
+  },
+  {
+   "text": " in deinen",
+   "start_ms": 5438.6,
+   "end_ms": 5638.6,
+   "audio_ms": 5800
+  },
+  {
+   "text": " Gesprächen",
+   "start_ms": 5838.6,
+   "end_ms": 6038.6,
+   "audio_ms": 6100
+  },
+  {
+   "text": "!",
+   "start_ms": 6238.6,
+   "end_ms": 6438.6,
+   "audio_ms": 6500
+  }
+ ],
+ "take": "onboarding_closing_b1.170521.wav"
+}

@@ -1,0 +1,181 @@
+{
+ "line": "Beeindruckend… da unterhalten wir uns auf Augenhöhe und gehen ins Detail.",
+ "said": "Beeindruckend… da unterhalten wir uns auf Augenhöhe und gehen ins Detail.",
+ "trimmed_ms": 911.9,
+ "phase": 286,
+ "raw_ms": 7200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a truly impressed reply to someone who has just told you they are advanced, as between equals, 'Beeindruckend' as loud and full as the rest, then the sentence after the ellipsis as one flowing phrase with no pause inside it, every word clear, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Beeindruck",
+   "start_ms": -511.9,
+   "end_ms": -311.9,
+   "audio_ms": 800
+  },
+  {
+   "text": "end",
+   "start_ms": 88.1,
+   "end_ms": 288.1,
+   "audio_ms": 1400
+  },
+  {
+   "text": "…",
+   "start_ms": 288.1,
+   "end_ms": 488.1,
+   "audio_ms": 1500
+  },
+  {
+   "text": " da",
+   "start_ms": 888.1,
+   "end_ms": 1088.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": " unterhalten",
+   "start_ms": 1088.1,
+   "end_ms": 1288.1,
+   "audio_ms": 2200
+  },
+  {
+   "text": " wir",
+   "start_ms": 1688.1,
+   "end_ms": 1888.1,
+   "audio_ms": 2600
+  },
+  {
+   "text": " uns",
+   "start_ms": 1888.1,
+   "end_ms": 2088.1,
+   "audio_ms": 2800
+  },
+  {
+   "text": " auf",
+   "start_ms": 2088.1,
+   "end_ms": 2288.1,
+   "audio_ms": 2900
+  },
+  {
+   "text": " Augen",
+   "start_ms": 2488.1,
+   "end_ms": 2688.1,
+   "audio_ms": 3000
+  },
+  {
+   "text": "höhe",
+   "start_ms": 2888.1,
+   "end_ms": 3088.1,
+   "audio_ms": 3300
+  },
+  {
+   "text": " und",
+   "start_ms": 3088.1,
+   "end_ms": 3288.1,
+   "audio_ms": 3500
+  },
+  {
+   "text": " gehen",
+   "start_ms": 3288.1,
+   "end_ms": 3488.1,
+   "audio_ms": 3600
+  },
+  {
+   "text": " ins",
+   "start_ms": 3688.1,
+   "end_ms": 3888.1,
+   "audio_ms": 3900
+  },
+  {
+   "text": " Detail",
+   "start_ms": 4088.1,
+   "end_ms": 4288.1,
+   "audio_ms": 4300
+  },
+  {
+   "text": ".",
+   "start_ms": 4488.1,
+   "end_ms": 4688.1,
+   "audio_ms": 4500
+  }
+ ],
+ "take": "onboarding_level_c1.164624.wav"
+}

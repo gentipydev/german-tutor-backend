@@ -1,0 +1,153 @@
+{
+ "line": "Prima! Ich frage, du tippst… ganz ohne Druck!",
+ "said": "Prima! Ich frage, du tippst… ganz ohne Druck!",
+ "trimmed_ms": 1139.5,
+ "phase": 468,
+ "raw_ms": 5600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a bright, easy explanation of a simple game to someone who has just said yes to it, relaxed and encouraging, the P of 'Prima' clearly heard. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Prima",
+   "start_ms": -939.5,
+   "end_ms": -739.5,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": -539.5,
+   "end_ms": -339.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Ich",
+   "start_ms": -339.5,
+   "end_ms": -139.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": " frage",
+   "start_ms": 60.5,
+   "end_ms": 260.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": ",",
+   "start_ms": 260.5,
+   "end_ms": 460.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " du",
+   "start_ms": 460.5,
+   "end_ms": 660.5,
+   "audio_ms": 2200
+  },
+  {
+   "text": " tipp",
+   "start_ms": 660.5,
+   "end_ms": 860.5,
+   "audio_ms": 2300
+  },
+  {
+   "text": "st",
+   "start_ms": 860.5,
+   "end_ms": 1060.5,
+   "audio_ms": 2500
+  },
+  {
+   "text": "…",
+   "start_ms": 1260.5,
+   "end_ms": 1460.5,
+   "audio_ms": 2900
+  },
+  {
+   "text": " ganz",
+   "start_ms": 1460.5,
+   "end_ms": 1660.5,
+   "audio_ms": 3000
+  },
+  {
+   "text": " ohne",
+   "start_ms": 2060.5,
+   "end_ms": 2260.5,
+   "audio_ms": 3400
+  },
+  {
+   "text": " Druck",
+   "start_ms": 2260.5,
+   "end_ms": 2460.5,
+   "audio_ms": 3500
+  },
+  {
+   "text": "!",
+   "start_ms": 2660.5,
+   "end_ms": 2860.5,
+   "audio_ms": 3700
+  }
+ ],
+ "take": "placement_intro.164728.wav"
+}

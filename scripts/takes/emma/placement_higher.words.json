@@ -1,0 +1,147 @@
+{
+ "line": "Du kannst mehr, als du denkst! Das behalte ich im Hinterkopf.",
+ "said": "Du kannst mehr, als du denkst! Das behalte ich im Hinterkopf.",
+ "trimmed_ms": 847.9,
+ "phase": 189,
+ "raw_ms": 6200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, delighted remark that they know more than they think, then a calm promise to keep it in mind, 'Das behalte ich im Hinterkopf' as one flowing sentence with no pause inside it, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Du kannst",
+   "start_ms": -647.9,
+   "end_ms": -447.9,
+   "audio_ms": 700
+  },
+  {
+   "text": " mehr,",
+   "start_ms": -247.9,
+   "end_ms": -47.9,
+   "audio_ms": 1000
+  },
+  {
+   "text": " als",
+   "start_ms": -47.9,
+   "end_ms": 152.1,
+   "audio_ms": 1100
+  },
+  {
+   "text": " du denk",
+   "start_ms": 352.1,
+   "end_ms": 552.1,
+   "audio_ms": 1500
+  },
+  {
+   "text": "st!",
+   "start_ms": 552.1,
+   "end_ms": 752.1,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Das beh",
+   "start_ms": 2152.1,
+   "end_ms": 2352.1,
+   "audio_ms": 3000
+  },
+  {
+   "text": "alte",
+   "start_ms": 2352.1,
+   "end_ms": 2552.1,
+   "audio_ms": 3100
+  },
+  {
+   "text": " ich",
+   "start_ms": 2752.1,
+   "end_ms": 2952.1,
+   "audio_ms": 3400
+  },
+  {
+   "text": " im",
+   "start_ms": 2952.1,
+   "end_ms": 3152.1,
+   "audio_ms": 3600
+  },
+  {
+   "text": " Hinterkopf",
+   "start_ms": 3152.1,
+   "end_ms": 3352.1,
+   "audio_ms": 3700
+  },
+  {
+   "text": ".",
+   "start_ms": 3752.1,
+   "end_ms": 3952.1,
+   "audio_ms": 4200
+  }
+ ],
+ "take": "placement_higher.164758.wav"
+}

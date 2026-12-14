@@ -1,0 +1,145 @@
+{
+ "line": "Gleich sprechen wir zusammen… dafür brauche ich dein Mikrofon.",
+ "said": "Gleich sprechen wir zusammen … dafür brauche ich dein Mikrofon.",
+ "trimmed_ms": 855.6,
+ "phase": 375,
+ "raw_ms": 6000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, easy ask to someone you have just got to know, just before your first conversation together, so they know why you need their microphone, saying the whole line to its last word, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Gleich",
+   "start_ms": -655.6,
+   "end_ms": -455.6,
+   "audio_ms": 700
+  },
+  {
+   "text": " sprechen",
+   "start_ms": -455.6,
+   "end_ms": -255.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " wir",
+   "start_ms": -55.6,
+   "end_ms": 144.4,
+   "audio_ms": 1200
+  },
+  {
+   "text": " zusammen",
+   "start_ms": 144.4,
+   "end_ms": 344.4,
+   "audio_ms": 1300
+  },
+  {
+   "text": " …",
+   "start_ms": 744.4,
+   "end_ms": 944.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": " dafür",
+   "start_ms": 1144.4,
+   "end_ms": 1344.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": " brauche",
+   "start_ms": 1544.4,
+   "end_ms": 1744.4,
+   "audio_ms": 2400
+  },
+  {
+   "text": " ich",
+   "start_ms": 1944.4,
+   "end_ms": 2144.4,
+   "audio_ms": 2800
+  },
+  {
+   "text": " dein",
+   "start_ms": 2144.4,
+   "end_ms": 2344.4,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Mikrofon",
+   "start_ms": 2544.4,
+   "end_ms": 2744.4,
+   "audio_ms": 3300
+  },
+  {
+   "text": ".",
+   "start_ms": 2944.4,
+   "end_ms": 3144.4,
+   "audio_ms": 3600
+  }
+ ],
+ "take": "mic_ask.164913.wav"
+}

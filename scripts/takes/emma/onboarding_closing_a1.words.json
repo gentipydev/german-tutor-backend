@@ -1,0 +1,248 @@
+{
+ "line": "Super… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen und Schritt für Schritt auf deinen Grundlagen aufbauen!",
+ "said": "Super… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen und Schritt für Schritt auf deinen Grundlagen aufbauen!",
+ "trimmed_ms": 647.2,
+ "phase": 172,
+ "raw_ms": 9000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, encouraging reply to someone who has just told you they know the basics, ending on an inviting note, looking forward to talking with them, pausing only at the ellipses, the words 'loslegen und Schritt für Schritt auf deinen Grundlagen aufbauen' flowing on without a single pause between them, 'deinen Grundlagen' clearly pronounced, every part equally loud, and saying the whole line to its last word, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. The first word as loud and full as the rest, every phrase equally loud",
+ "deltas": [
+  {
+   "text": " Super",
+   "start_ms": -447.2,
+   "end_ms": -247.2,
+   "audio_ms": 500
+  },
+  {
+   "text": "…",
+   "start_ms": -47.2,
+   "end_ms": 152.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 152.8,
+   "end_ms": 352.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " weiß",
+   "start_ms": 552.8,
+   "end_ms": 752.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ich,",
+   "start_ms": 752.8,
+   "end_ms": 952.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " wo",
+   "start_ms": 952.8,
+   "end_ms": 1152.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " du ste",
+   "start_ms": 1152.8,
+   "end_ms": 1352.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": "hst",
+   "start_ms": 1352.8,
+   "end_ms": 1552.8,
+   "audio_ms": 2100
+  },
+  {
+   "text": "…",
+   "start_ms": 1752.8,
+   "end_ms": 1952.8,
+   "audio_ms": 2400
+  },
+  {
+   "text": " dann",
+   "start_ms": 2152.8,
+   "end_ms": 2352.8,
+   "audio_ms": 2700
+  },
+  {
+   "text": " können",
+   "start_ms": 2352.8,
+   "end_ms": 2552.8,
+   "audio_ms": 2800
+  },
+  {
+   "text": " wir",
+   "start_ms": 2552.8,
+   "end_ms": 2752.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": " gerne",
+   "start_ms": 2752.8,
+   "end_ms": 2952.8,
+   "audio_ms": 3200
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 3152.8,
+   "end_ms": 3352.8,
+   "audio_ms": 3500
+  },
+  {
+   "text": " und",
+   "start_ms": 3752.8,
+   "end_ms": 3952.8,
+   "audio_ms": 4100
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 3952.8,
+   "end_ms": 4152.8,
+   "audio_ms": 4300
+  },
+  {
+   "text": " für",
+   "start_ms": 4152.8,
+   "end_ms": 4352.8,
+   "audio_ms": 4400
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 4352.8,
+   "end_ms": 4552.8,
+   "audio_ms": 4500
+  },
+  {
+   "text": " auf",
+   "start_ms": 4752.8,
+   "end_ms": 4952.8,
+   "audio_ms": 4900
+  },
+  {
+   "text": " deinen",
+   "start_ms": 4952.8,
+   "end_ms": 5152.8,
+   "audio_ms": 5200
+  },
+  {
+   "text": " Grundlagen",
+   "start_ms": 5152.8,
+   "end_ms": 5352.8,
+   "audio_ms": 5300
+  },
+  {
+   "text": " aufbauen",
+   "start_ms": 5752.8,
+   "end_ms": 5952.8,
+   "audio_ms": 5700
+  },
+  {
+   "text": "!",
+   "start_ms": 6552.8,
+   "end_ms": 6752.8,
+   "audio_ms": 6200
+  }
+ ],
+ "pause_added_ms": 160,
+ "take": "onboarding_closing_a1.170653.wav"
+}

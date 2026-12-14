@@ -1,0 +1,71 @@
+{
+ "line": "Herzlich willkommen!",
+ "said": "Herzlich willkommen!",
+ "trimmed_ms": 748.6,
+ "phase": 206,
+ "raw_ms": 3400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a heartfelt welcome to someone who has just signed in, glad they are here",
+ "deltas": [
+  {
+   "text": " Herzlich",
+   "start_ms": -548.6,
+   "end_ms": -348.6,
+   "audio_ms": 600
+  },
+  {
+   "text": " willkommen",
+   "start_ms": 51.4,
+   "end_ms": 251.4,
+   "audio_ms": 1000
+  },
+  {
+   "text": "!",
+   "start_ms": 651.4,
+   "end_ms": 851.4,
+   "audio_ms": 1500
+  }
+ ],
+ "take": "willkommen.164602.wav"
+}

@@ -1,0 +1,257 @@
+{
+ "line": "Wunderbar… jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an… dann können wir gerne loslegen!",
+ "said": "Wunderbar… jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an… dann können wir gerne loslegen!",
+ "trimmed_ms": 840.7,
+ "phase": 17,
+ "raw_ms": 9400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, glad reply to someone who has just told you how they like to learn, ending on an inviting note, looking forward to talking with them, no pauses inside a phrase. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. 'jetzt habe ich ein gutes Bild von dir und passe mich deinem Lernstil an' runs on without any pause between its words",
+ "deltas": [
+  {
+   "text": " Wunder",
+   "start_ms": -440.7,
+   "end_ms": -240.7,
+   "audio_ms": 800
+  },
+  {
+   "text": "bar",
+   "start_ms": -240.7,
+   "end_ms": -40.7,
+   "audio_ms": 900
+  },
+  {
+   "text": "…",
+   "start_ms": 159.3,
+   "end_ms": 359.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 559.3,
+   "end_ms": 759.3,
+   "audio_ms": 1700
+  },
+  {
+   "text": " habe",
+   "start_ms": 759.3,
+   "end_ms": 959.3,
+   "audio_ms": 1900
+  },
+  {
+   "text": " ich",
+   "start_ms": 959.3,
+   "end_ms": 1159.3,
+   "audio_ms": 2000
+  },
+  {
+   "text": " ein",
+   "start_ms": 1159.3,
+   "end_ms": 1359.3,
+   "audio_ms": 2200
+  },
+  {
+   "text": " gutes",
+   "start_ms": 1359.3,
+   "end_ms": 1559.3,
+   "audio_ms": 2400
+  },
+  {
+   "text": " Bild",
+   "start_ms": 1559.3,
+   "end_ms": 1759.3,
+   "audio_ms": 2500
+  },
+  {
+   "text": " von",
+   "start_ms": 1959.3,
+   "end_ms": 2159.3,
+   "audio_ms": 2800
+  },
+  {
+   "text": " dir",
+   "start_ms": 2159.3,
+   "end_ms": 2359.3,
+   "audio_ms": 3000
+  },
+  {
+   "text": " und",
+   "start_ms": 2559.3,
+   "end_ms": 2759.3,
+   "audio_ms": 3200
+  },
+  {
+   "text": " passe",
+   "start_ms": 2759.3,
+   "end_ms": 2959.3,
+   "audio_ms": 3300
+  },
+  {
+   "text": " mich",
+   "start_ms": 3159.3,
+   "end_ms": 3359.3,
+   "audio_ms": 3700
+  },
+  {
+   "text": " deinem",
+   "start_ms": 3559.3,
+   "end_ms": 3759.3,
+   "audio_ms": 4100
+  },
+  {
+   "text": " Lernstil",
+   "start_ms": 3959.3,
+   "end_ms": 4159.3,
+   "audio_ms": 4500
+  },
+  {
+   "text": " an",
+   "start_ms": 4559.3,
+   "end_ms": 4759.3,
+   "audio_ms": 5100
+  },
+  {
+   "text": "…",
+   "start_ms": 4759.3,
+   "end_ms": 4959.3,
+   "audio_ms": 5300
+  },
+  {
+   "text": " dann",
+   "start_ms": 5359.3,
+   "end_ms": 5559.3,
+   "audio_ms": 5700
+  },
+  {
+   "text": " können",
+   "start_ms": 5559.3,
+   "end_ms": 5759.3,
+   "audio_ms": 5900
+  },
+  {
+   "text": " wir",
+   "start_ms": 5759.3,
+   "end_ms": 5959.3,
+   "audio_ms": 6000
+  },
+  {
+   "text": " gerne",
+   "start_ms": 5959.3,
+   "end_ms": 6159.3,
+   "audio_ms": 6200
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 6359.3,
+   "end_ms": 6559.3,
+   "audio_ms": 6500
+  },
+  {
+   "text": "!",
+   "start_ms": 6759.3,
+   "end_ms": 6959.3,
+   "audio_ms": 6800
+  }
+ ],
+ "take": "onboarding_closing.170421.wav"
+}

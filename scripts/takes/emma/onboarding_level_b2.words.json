@@ -1,0 +1,159 @@
+{
+ "line": "Sehr gut… dann feilen wir an Ausdruck, Tempo und feinen Nuancen.",
+ "said": "Sehr gut … dann feilen wir an Ausdruck, Tempo und feinen Nuancen.",
+ "trimmed_ms": 511.4,
+ "phase": 274,
+ "raw_ms": 6800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a delighted, appreciative reply to someone who has just told you they speak fluently, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. The word 'feilen' is pronounced FEI-len, with a clear, long L",
+ "deltas": [
+  {
+   "text": " Sehr gut",
+   "start_ms": -511.4,
+   "end_ms": -311.4,
+   "audio_ms": 500
+  },
+  {
+   "text": " …",
+   "start_ms": 88.6,
+   "end_ms": 288.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " dann",
+   "start_ms": 688.6,
+   "end_ms": 888.6,
+   "audio_ms": 1500
+  },
+  {
+   "text": " feilen",
+   "start_ms": 1088.6,
+   "end_ms": 1288.6,
+   "audio_ms": 1900
+  },
+  {
+   "text": " wir",
+   "start_ms": 1488.6,
+   "end_ms": 1688.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": " an",
+   "start_ms": 1688.6,
+   "end_ms": 1888.6,
+   "audio_ms": 2600
+  },
+  {
+   "text": " Ausdruck,",
+   "start_ms": 1888.6,
+   "end_ms": 2088.6,
+   "audio_ms": 2700
+  },
+  {
+   "text": " Tempo",
+   "start_ms": 2488.6,
+   "end_ms": 2688.6,
+   "audio_ms": 3100
+  },
+  {
+   "text": " und",
+   "start_ms": 3088.6,
+   "end_ms": 3288.6,
+   "audio_ms": 3500
+  },
+  {
+   "text": " feinen",
+   "start_ms": 3288.6,
+   "end_ms": 3488.6,
+   "audio_ms": 3600
+  },
+  {
+   "text": " Nuancen",
+   "start_ms": 3688.6,
+   "end_ms": 3888.6,
+   "audio_ms": 4000
+  },
+  {
+   "text": ".",
+   "start_ms": 4288.6,
+   "end_ms": 4488.6,
+   "audio_ms": 4400
+  }
+ ],
+ "take": "onboarding_level_b2.170316.wav"
+}

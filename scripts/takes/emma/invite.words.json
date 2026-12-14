@@ -1,0 +1,140 @@
+{
+ "line": "Melde dich mit Google oder Facebook an, dann können wir sprechen.",
+ "said": "Melde dich mit Google oder Facebook an, dann können wir sprechen.",
+ "trimmed_ms": 1029.9,
+ "phase": 237,
+ "raw_ms": 6000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a friendly, easy invitation to someone you have just introduced yourself to, at the same calm pace. Unhurried, every word clear, never rushed",
+ "deltas": [
+  {
+   "text": " Melde",
+   "start_ms": -629.9,
+   "end_ms": -429.9,
+   "audio_ms": 1000
+  },
+  {
+   "text": " dich mit",
+   "start_ms": -429.9,
+   "end_ms": -229.9,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Google",
+   "start_ms": -229.9,
+   "end_ms": -29.9,
+   "audio_ms": 1400
+  },
+  {
+   "text": " oder",
+   "start_ms": 370.1,
+   "end_ms": 570.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Facebook",
+   "start_ms": 570.1,
+   "end_ms": 770.1,
+   "audio_ms": 2000
+  },
+  {
+   "text": " an,",
+   "start_ms": 1170.1,
+   "end_ms": 1370.1,
+   "audio_ms": 2600
+  },
+  {
+   "text": " dann",
+   "start_ms": 1570.1,
+   "end_ms": 1770.1,
+   "audio_ms": 2900
+  },
+  {
+   "text": " können",
+   "start_ms": 1970.1,
+   "end_ms": 2170.1,
+   "audio_ms": 3300
+  },
+  {
+   "text": " wir",
+   "start_ms": 2170.1,
+   "end_ms": 2370.1,
+   "audio_ms": 3400
+  },
+  {
+   "text": " sprechen.",
+   "start_ms": 2570.1,
+   "end_ms": 2770.1,
+   "audio_ms": 3600
+  }
+ ],
+ "pause_added_ms": 120,
+ "take": "invite.170404.wav"
+}

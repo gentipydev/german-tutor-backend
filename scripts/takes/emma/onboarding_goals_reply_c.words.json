@@ -1,0 +1,211 @@
+{
+ "line": "Gut zu wissen… dann richte ich unsere Gespräche ganz danach aus… bleibt nur noch eine letzte Frage.",
+ "said": "Gut zu wissen… dann richte ich unsere Gespräche ganz danach aus… bleibt nur noch eine letzte Frage.",
+ "trimmed_ms": 766.2,
+ "phase": 148,
+ "raw_ms": 8400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, thoughtful reply to an advanced learner, as between equals, who has just told you what they are learning for, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. 'bleibt nur noch eine letzte Frage' runs on without any pause between its words",
+ "deltas": [
+  {
+   "text": " Gut zu",
+   "start_ms": -566.2,
+   "end_ms": -366.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " wissen",
+   "start_ms": -366.2,
+   "end_ms": -166.2,
+   "audio_ms": 900
+  },
+  {
+   "text": "…",
+   "start_ms": 33.8,
+   "end_ms": 233.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": " dann",
+   "start_ms": 433.8,
+   "end_ms": 633.8,
+   "audio_ms": 1600
+  },
+  {
+   "text": " richte",
+   "start_ms": 633.8,
+   "end_ms": 833.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " ich",
+   "start_ms": 1033.8,
+   "end_ms": 1233.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": " unsere",
+   "start_ms": 1233.8,
+   "end_ms": 1433.8,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Gespräche",
+   "start_ms": 1633.8,
+   "end_ms": 1833.8,
+   "audio_ms": 2500
+  },
+  {
+   "text": " ganz",
+   "start_ms": 2233.8,
+   "end_ms": 2433.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": " danach",
+   "start_ms": 2433.8,
+   "end_ms": 2633.8,
+   "audio_ms": 3200
+  },
+  {
+   "text": " aus",
+   "start_ms": 2833.8,
+   "end_ms": 3033.8,
+   "audio_ms": 3500
+  },
+  {
+   "text": "… ",
+   "start_ms": 3233.8,
+   "end_ms": 3433.8,
+   "audio_ms": 3900
+  },
+  {
+   "text": "bleibt",
+   "start_ms": 4233.8,
+   "end_ms": 4433.8,
+   "audio_ms": 4700
+  },
+  {
+   "text": " nur noch",
+   "start_ms": 4433.8,
+   "end_ms": 4633.8,
+   "audio_ms": 4900
+  },
+  {
+   "text": " eine",
+   "start_ms": 4633.8,
+   "end_ms": 4833.8,
+   "audio_ms": 5000
+  },
+  {
+   "text": " letzte",
+   "start_ms": 5033.8,
+   "end_ms": 5233.8,
+   "audio_ms": 5400
+  },
+  {
+   "text": " Frage",
+   "start_ms": 5433.8,
+   "end_ms": 5633.8,
+   "audio_ms": 5900
+  },
+  {
+   "text": ".",
+   "start_ms": 5833.8,
+   "end_ms": 6033.8,
+   "audio_ms": 6300
+  }
+ ],
+ "take": "onboarding_goals_reply_c.172606.wav"
+}

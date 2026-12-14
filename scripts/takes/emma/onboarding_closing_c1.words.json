@@ -1,0 +1,243 @@
+{
+ "line": "Beeindruckend… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… auf Augenhöhe und bis ins Detail!",
+ "said": "Beeindruckend… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… auf Augenhöhe und bis ins Detail!",
+ "trimmed_ms": 811.9,
+ "phase": 286,
+ "raw_ms": 9200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a truly impressed reply to someone who has just told you they are advanced, as between equals, ending on an inviting note, looking forward to talking with them, pausing only at the ellipses, never inside a phrase, every phrase equally loud and clear, and saying the whole line to its last word. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Beeindruck",
+   "start_ms": -611.9,
+   "end_ms": -411.9,
+   "audio_ms": 700
+  },
+  {
+   "text": "end",
+   "start_ms": -411.9,
+   "end_ms": -211.9,
+   "audio_ms": 900
+  },
+  {
+   "text": "…",
+   "start_ms": 188.1,
+   "end_ms": 388.1,
+   "audio_ms": 1400
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 588.1,
+   "end_ms": 788.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " weiß",
+   "start_ms": 788.1,
+   "end_ms": 988.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": " ich,",
+   "start_ms": 988.1,
+   "end_ms": 1188.1,
+   "audio_ms": 2200
+  },
+  {
+   "text": " wo",
+   "start_ms": 1188.1,
+   "end_ms": 1388.1,
+   "audio_ms": 2400
+  },
+  {
+   "text": " du",
+   "start_ms": 1388.1,
+   "end_ms": 1588.1,
+   "audio_ms": 2500
+  },
+  {
+   "text": " stehst",
+   "start_ms": 1588.1,
+   "end_ms": 1788.1,
+   "audio_ms": 2600
+  },
+  {
+   "text": "…",
+   "start_ms": 1988.1,
+   "end_ms": 2188.1,
+   "audio_ms": 2900
+  },
+  {
+   "text": " dann",
+   "start_ms": 2588.1,
+   "end_ms": 2788.1,
+   "audio_ms": 3300
+  },
+  {
+   "text": " können",
+   "start_ms": 2788.1,
+   "end_ms": 2988.1,
+   "audio_ms": 3500
+  },
+  {
+   "text": " wir",
+   "start_ms": 2988.1,
+   "end_ms": 3188.1,
+   "audio_ms": 3700
+  },
+  {
+   "text": " gerne",
+   "start_ms": 3188.1,
+   "end_ms": 3388.1,
+   "audio_ms": 3800
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 3388.1,
+   "end_ms": 3588.1,
+   "audio_ms": 3900
+  },
+  {
+   "text": "…",
+   "start_ms": 3988.1,
+   "end_ms": 4188.1,
+   "audio_ms": 4500
+  },
+  {
+   "text": " auf",
+   "start_ms": 4388.1,
+   "end_ms": 4588.1,
+   "audio_ms": 5000
+  },
+  {
+   "text": " Augenhöhe",
+   "start_ms": 4588.1,
+   "end_ms": 4788.1,
+   "audio_ms": 5100
+  },
+  {
+   "text": " und",
+   "start_ms": 5188.1,
+   "end_ms": 5388.1,
+   "audio_ms": 5700
+  },
+  {
+   "text": " bis",
+   "start_ms": 5388.1,
+   "end_ms": 5588.1,
+   "audio_ms": 6000
+  },
+  {
+   "text": " ins",
+   "start_ms": 5588.1,
+   "end_ms": 5788.1,
+   "audio_ms": 6100
+  },
+  {
+   "text": " Detail!",
+   "start_ms": 5988.1,
+   "end_ms": 6188.1,
+   "audio_ms": 6400
+  }
+ ],
+ "take": "onboarding_closing_c1.164913.wav"
+}

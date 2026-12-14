@@ -1,0 +1,146 @@
+{
+ "line": "Ich schätze… ungefähr A eins. Die Grundlagen sitzen schon!",
+ "said": "Ich schätze… ungefähr A eins. Die Grundlagen sitzen schon!",
+ "trimmed_ms": 816.8,
+ "phase": 403,
+ "raw_ms": 6700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, encouraging verdict at the end of a little game, kind and honest, glad for them, every word clear. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. In your usual speaking pitch",
+ "deltas": [
+  {
+   "text": " Ich",
+   "start_ms": -616.8,
+   "end_ms": -416.8,
+   "audio_ms": 700
+  },
+  {
+   "text": " schätze",
+   "start_ms": -416.8,
+   "end_ms": -216.8,
+   "audio_ms": 900
+  },
+  {
+   "text": "…",
+   "start_ms": 183.2,
+   "end_ms": 383.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " ungefähr",
+   "start_ms": 583.2,
+   "end_ms": 783.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": " A",
+   "start_ms": 1183.2,
+   "end_ms": 1383.2,
+   "audio_ms": 2100
+  },
+  {
+   "text": " eins.",
+   "start_ms": 1583.2,
+   "end_ms": 1783.2,
+   "audio_ms": 2400
+  },
+  {
+   "text": " Die Grundlagen",
+   "start_ms": 2983.2,
+   "end_ms": 3183.2,
+   "audio_ms": 3600
+  },
+  {
+   "text": " sitzen",
+   "start_ms": 3583.2,
+   "end_ms": 3783.2,
+   "audio_ms": 4100
+  },
+  {
+   "text": " schon",
+   "start_ms": 3983.2,
+   "end_ms": 4183.2,
+   "audio_ms": 4400
+  },
+  {
+   "text": "!",
+   "start_ms": 4183.2,
+   "end_ms": 4383.2,
+   "audio_ms": 4600
+  }
+ ],
+ "take": "placement_result_a1.171641.wav"
+}

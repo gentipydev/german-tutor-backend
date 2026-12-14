@@ -1,0 +1,213 @@
+{
+ "line": "Klasse… jetzt weiß ich, wo du stehst… dann können wir gerne gleich mit echten Sätzen loslegen!",
+ "said": "Klasse… jetzt weiß ich, wo du stehst… dann können wir gerne gleich mit echten Sätzen loslegen!",
+ "trimmed_ms": 875.0,
+ "phase": 361,
+ "raw_ms": 8600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a happy, encouraging reply to someone who has just told you they can make simple sentences, ending on an inviting note, looking forward to talking with them, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. 'dann können wir gerne gleich mit echten Sätzen loslegen' runs on at a natural, relaxed pace without any pause between its words",
+ "deltas": [
+  {
+   "text": " Klasse",
+   "start_ms": -675.0,
+   "end_ms": -475.0,
+   "audio_ms": 800
+  },
+  {
+   "text": "…",
+   "start_ms": -275.0,
+   "end_ms": -75.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 325.0,
+   "end_ms": 525.0,
+   "audio_ms": 1600
+  },
+  {
+   "text": " weiß",
+   "start_ms": 725.0,
+   "end_ms": 925.0,
+   "audio_ms": 2000
+  },
+  {
+   "text": " ich,",
+   "start_ms": 925.0,
+   "end_ms": 1125.0,
+   "audio_ms": 2200
+  },
+  {
+   "text": " wo",
+   "start_ms": 1125.0,
+   "end_ms": 1325.0,
+   "audio_ms": 2300
+  },
+  {
+   "text": " du",
+   "start_ms": 1325.0,
+   "end_ms": 1525.0,
+   "audio_ms": 2500
+  },
+  {
+   "text": " stehst",
+   "start_ms": 1525.0,
+   "end_ms": 1725.0,
+   "audio_ms": 2700
+  },
+  {
+   "text": "…",
+   "start_ms": 1925.0,
+   "end_ms": 2125.0,
+   "audio_ms": 3000
+  },
+  {
+   "text": " dann",
+   "start_ms": 2725.0,
+   "end_ms": 2925.0,
+   "audio_ms": 3600
+  },
+  {
+   "text": " können",
+   "start_ms": 2925.0,
+   "end_ms": 3125.0,
+   "audio_ms": 3800
+  },
+  {
+   "text": " wir gerne",
+   "start_ms": 3325.0,
+   "end_ms": 3525.0,
+   "audio_ms": 4100
+  },
+  {
+   "text": " gleich",
+   "start_ms": 3725.0,
+   "end_ms": 3925.0,
+   "audio_ms": 4500
+  },
+  {
+   "text": " mit",
+   "start_ms": 3925.0,
+   "end_ms": 4125.0,
+   "audio_ms": 4600
+  },
+  {
+   "text": " echten",
+   "start_ms": 4325.0,
+   "end_ms": 4525.0,
+   "audio_ms": 4800
+  },
+  {
+   "text": " Sätzen",
+   "start_ms": 4925.0,
+   "end_ms": 5125.0,
+   "audio_ms": 5200
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 5325.0,
+   "end_ms": 5525.0,
+   "audio_ms": 5500
+  },
+  {
+   "text": "!",
+   "start_ms": 5925.0,
+   "end_ms": 6125.0,
+   "audio_ms": 6000
+  }
+ ],
+ "take": "onboarding_closing_a2.170428.wav"
+}

@@ -1,0 +1,91 @@
+{
+ "line": "Sag mal: Hallo, Emma!",
+ "said": "Sag mal: Hallo, Emma!",
+ "trimmed_ms": 1007.4,
+ "phase": 177,
+ "raw_ms": 4200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a playful, inviting prompt, with a smile in your voice, a little pause after the colon, then 'Hallo, Emma!' said clearly as the words for the learner to say to you, not as your own greeting. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Sag mal",
+   "start_ms": -607.4,
+   "end_ms": -407.4,
+   "audio_ms": 1000
+  },
+  {
+   "text": ":",
+   "start_ms": -407.4,
+   "end_ms": -207.4,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Hallo",
+   "start_ms": 192.6,
+   "end_ms": 392.6,
+   "audio_ms": 1600
+  },
+  {
+   "text": ",",
+   "start_ms": 592.6,
+   "end_ms": 792.6,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Emma!",
+   "start_ms": 792.6,
+   "end_ms": 992.6,
+   "audio_ms": 2200
+  }
+ ],
+ "take": "mic_say.164710.wav"
+}

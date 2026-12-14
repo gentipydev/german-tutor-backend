@@ -1,0 +1,109 @@
+{
+ "line": "Guten Morgen! Ich bin Emma.",
+ "said": "Guten Morgen! Ich bin Emma.",
+ "trimmed_ms": 995.4,
+ "phase": 370,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as if greeting someone you have just noticed, then a short pause, a breath, before 'Ich bin Emma.' Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Guten",
+   "start_ms": -795.4,
+   "end_ms": -595.4,
+   "audio_ms": 800
+  },
+  {
+   "text": " Morgen",
+   "start_ms": -395.4,
+   "end_ms": -195.4,
+   "audio_ms": 1200
+  },
+  {
+   "text": "!",
+   "start_ms": 204.6,
+   "end_ms": 404.6,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Ich",
+   "start_ms": 1404.6,
+   "end_ms": 1604.6,
+   "audio_ms": 2600
+  },
+  {
+   "text": " bin",
+   "start_ms": 1604.6,
+   "end_ms": 1804.6,
+   "audio_ms": 2800
+  },
+  {
+   "text": " Emma",
+   "start_ms": 1804.6,
+   "end_ms": 2004.6,
+   "audio_ms": 3000
+  },
+  {
+   "text": ".",
+   "start_ms": 2004.6,
+   "end_ms": 2204.6,
+   "audio_ms": 3200
+  }
+ ],
+ "take": "guten_morgen.164556.wav"
+}

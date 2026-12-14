@@ -1,0 +1,133 @@
+{
+ "line": "Perfekt… dann starten wir ganz entspannt von Grund auf.",
+ "said": "Perfekt… dann starten wir ganz entspannt von Grund auf.",
+ "trimmed_ms": 963.8,
+ "phase": 90,
+ "raw_ms": 5300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a gentle, reassuring reply to someone who has just told you they are a complete beginner, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Perfekt",
+   "start_ms": -563.8,
+   "end_ms": -363.8,
+   "audio_ms": 800
+  },
+  {
+   "text": "…",
+   "start_ms": 36.2,
+   "end_ms": 236.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " dann",
+   "start_ms": 236.2,
+   "end_ms": 436.2,
+   "audio_ms": 1500
+  },
+  {
+   "text": " starten",
+   "start_ms": 436.2,
+   "end_ms": 636.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": " wir",
+   "start_ms": 836.2,
+   "end_ms": 1036.2,
+   "audio_ms": 2000
+  },
+  {
+   "text": " ganz",
+   "start_ms": 1036.2,
+   "end_ms": 1236.2,
+   "audio_ms": 2200
+  },
+  {
+   "text": " entspannt",
+   "start_ms": 1236.2,
+   "end_ms": 1436.2,
+   "audio_ms": 2400
+  },
+  {
+   "text": " von",
+   "start_ms": 1636.2,
+   "end_ms": 1836.2,
+   "audio_ms": 2800
+  },
+  {
+   "text": " Grund",
+   "start_ms": 1836.2,
+   "end_ms": 2036.2,
+   "audio_ms": 3000
+  },
+  {
+   "text": " auf.",
+   "start_ms": 2236.2,
+   "end_ms": 2436.2,
+   "audio_ms": 3300
+  }
+ ],
+ "pause_added_ms": 100,
+ "take": "onboarding_level_a0.164816.wav"
+}

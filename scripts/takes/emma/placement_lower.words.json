@@ -1,0 +1,142 @@
+{
+ "line": "Ganz entspannt… das behalte ich im Hinterkopf.",
+ "said": "Ganz entspannt… das behalte ich im Hinterkopf.",
+ "trimmed_ms": 868.2,
+ "phase": 197,
+ "raw_ms": 5700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a calm, kind, reassuring remark, with no hint of disappointment, then a calm promise to keep it in mind, no pause inside the second sentence, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. In your usual speaking pitch, not lower",
+ "deltas": [
+  {
+   "text": " Ganz",
+   "start_ms": -668.2,
+   "end_ms": -468.2,
+   "audio_ms": 800
+  },
+  {
+   "text": " ents",
+   "start_ms": -468.2,
+   "end_ms": -268.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": "pannt",
+   "start_ms": -268.2,
+   "end_ms": -68.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": "…",
+   "start_ms": 531.8,
+   "end_ms": 731.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " das",
+   "start_ms": 1331.8,
+   "end_ms": 1531.8,
+   "audio_ms": 2500
+  },
+  {
+   "text": " behalte",
+   "start_ms": 1531.8,
+   "end_ms": 1731.8,
+   "audio_ms": 2600
+  },
+  {
+   "text": " ich",
+   "start_ms": 1731.8,
+   "end_ms": 1931.8,
+   "audio_ms": 2800
+  },
+  {
+   "text": " im",
+   "start_ms": 1931.8,
+   "end_ms": 2131.8,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Hinter",
+   "start_ms": 2131.8,
+   "end_ms": 2331.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": "kopf",
+   "start_ms": 2331.8,
+   "end_ms": 2531.8,
+   "audio_ms": 3300
+  },
+  {
+   "text": ".",
+   "start_ms": 2731.8,
+   "end_ms": 2931.8,
+   "audio_ms": 3600
+  }
+ ],
+ "take": "placement_lower.170713.wav"
+}

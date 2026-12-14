@@ -1,0 +1,131 @@
+{
+ "line": "Kein Problem! Dann legen wir direkt los.",
+ "said": "Kein Problem! Dann legen wir direkt los.",
+ "trimmed_ms": 985.5,
+ "phase": 132,
+ "raw_ms": 5800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a calm, kind, easy-going reply to someone who would rather not play a little game now, with no hint of disappointment, with a smile in your voice, every word clear. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. In your full, everyday voice",
+ "deltas": [
+  {
+   "text": " Kein",
+   "start_ms": -585.5,
+   "end_ms": -385.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " Problem",
+   "start_ms": -185.5,
+   "end_ms": 14.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": "!",
+   "start_ms": 414.5,
+   "end_ms": 614.5,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Dann",
+   "start_ms": 814.5,
+   "end_ms": 1014.5,
+   "audio_ms": 2100
+  },
+  {
+   "text": " legen",
+   "start_ms": 1214.5,
+   "end_ms": 1414.5,
+   "audio_ms": 2400
+  },
+  {
+   "text": " wir",
+   "start_ms": 1614.5,
+   "end_ms": 1814.5,
+   "audio_ms": 2800
+  },
+  {
+   "text": " direkt",
+   "start_ms": 1814.5,
+   "end_ms": 2014.5,
+   "audio_ms": 3000
+  },
+  {
+   "text": " los",
+   "start_ms": 2214.5,
+   "end_ms": 2414.5,
+   "audio_ms": 3300
+  },
+  {
+   "text": ".",
+   "start_ms": 2614.5,
+   "end_ms": 2814.5,
+   "audio_ms": 3700
+  }
+ ],
+ "take": "placement_decline.171640.wav"
+}

@@ -1,0 +1,150 @@
+{
+ "line": "Hmm… ich höre dich noch nicht. Versuche es noch einmal!",
+ "said": "Hmm… ich höre dich noch nicht. Versuche es noch einmal!",
+ "trimmed_ms": 728.2,
+ "phase": 198,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a gentle, kind reply to someone you could not hear yet, as if listening closely, then warmly encouraging them to try once more, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. 'Versuche es noch einmal' with both e's clearly heard: Ver-su-che es",
+ "deltas": [
+  {
+   "text": " Hmm…",
+   "start_ms": -528.2,
+   "end_ms": -328.2,
+   "audio_ms": 600
+  },
+  {
+   "text": " ich",
+   "start_ms": 71.8,
+   "end_ms": 271.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " höre",
+   "start_ms": 271.8,
+   "end_ms": 471.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": " dich",
+   "start_ms": 671.8,
+   "end_ms": 871.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " noch",
+   "start_ms": 871.8,
+   "end_ms": 1071.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": " nicht",
+   "start_ms": 1071.8,
+   "end_ms": 1271.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": ".",
+   "start_ms": 1271.8,
+   "end_ms": 1471.8,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Versuche",
+   "start_ms": 1871.8,
+   "end_ms": 2071.8,
+   "audio_ms": 2600
+  },
+  {
+   "text": " es",
+   "start_ms": 2471.8,
+   "end_ms": 2671.8,
+   "audio_ms": 3100
+  },
+  {
+   "text": " noch",
+   "start_ms": 2671.8,
+   "end_ms": 2871.8,
+   "audio_ms": 3200
+  },
+  {
+   "text": " einmal",
+   "start_ms": 2871.8,
+   "end_ms": 3071.8,
+   "audio_ms": 3400
+  },
+  {
+   "text": "!",
+   "start_ms": 3071.8,
+   "end_ms": 3271.8,
+   "audio_ms": 3600
+  }
+ ],
+ "take": "mic_quiet.170604.wav"
+}

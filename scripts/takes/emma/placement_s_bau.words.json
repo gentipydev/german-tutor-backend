@@ -1,0 +1,78 @@
+{
+ "line": "Bau den Satz!",
+ "said": "Bau den Satz!",
+ "trimmed_ms": 864.5,
+ "phase": 107,
+ "raw_ms": 3500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a light, playful prompt in a little game, about a sentence on the screen. Say it as one smooth phrase at a calm, easy pace, with no pause between the words. Start the first word clearly and fully voiced, with no soft or breathy onset. The three words 'Bau', 'den' and 'Satz' each fully pronounced, unhurried, in your usual speaking pitch",
+ "deltas": [
+  {
+   "text": " Bau",
+   "start_ms": -864.5,
+   "end_ms": -664.5,
+   "audio_ms": 600
+  },
+  {
+   "text": " den",
+   "start_ms": -664.5,
+   "end_ms": -464.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " Satz",
+   "start_ms": -264.5,
+   "end_ms": -64.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": "!",
+   "start_ms": 135.5,
+   "end_ms": 335.5,
+   "audio_ms": 1400
+  }
+ ],
+ "take": "placement_s_bau.171551.wav"
+}

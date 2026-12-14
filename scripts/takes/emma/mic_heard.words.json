@@ -1,0 +1,106 @@
+{
+ "line": "Super… ich höre dich gut!",
+ "said": "Super… ich höre dich gut!",
+ "trimmed_ms": 856.2,
+ "phase": 389,
+ "raw_ms": 4500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a delighted, warm reply to someone who has just said hello to you, glad you can hear them well, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. 'ich höre dich gut' calm and unhurried, in your usual speaking pitch",
+ "deltas": [
+  {
+   "text": " Super",
+   "start_ms": -656.2,
+   "end_ms": -456.2,
+   "audio_ms": 800
+  },
+  {
+   "text": "…",
+   "start_ms": -256.2,
+   "end_ms": -56.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": " ich",
+   "start_ms": -56.2,
+   "end_ms": 143.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " höre",
+   "start_ms": 343.8,
+   "end_ms": 543.8,
+   "audio_ms": 1600
+  },
+  {
+   "text": " dich",
+   "start_ms": 743.8,
+   "end_ms": 943.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": " gut",
+   "start_ms": 1143.8,
+   "end_ms": 1343.8,
+   "audio_ms": 2200
+  },
+  {
+   "text": "!",
+   "start_ms": 1343.8,
+   "end_ms": 1543.8,
+   "audio_ms": 2300
+  }
+ ],
+ "take": "mic_heard.170528.wav"
+}

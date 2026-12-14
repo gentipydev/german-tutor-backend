@@ -1,0 +1,102 @@
+{
+ "line": "Das passt genau zu deiner Einschätzung!",
+ "said": "Das passt genau zu deiner Einschätzung!",
+ "trimmed_ms": 858.2,
+ "phase": 437,
+ "raw_ms": 4700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, pleased remark that they judged their own level just right, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Das passt",
+   "start_ms": -458.2,
+   "end_ms": -258.2,
+   "audio_ms": 800
+  },
+  {
+   "text": " genau",
+   "start_ms": 141.8,
+   "end_ms": 341.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": " zu",
+   "start_ms": 741.8,
+   "end_ms": 941.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": " deiner",
+   "start_ms": 941.8,
+   "end_ms": 1141.8,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Einschätzung",
+   "start_ms": 1341.8,
+   "end_ms": 1541.8,
+   "audio_ms": 2400
+  },
+  {
+   "text": "!",
+   "start_ms": 1941.8,
+   "end_ms": 2141.8,
+   "audio_ms": 2800
+  }
+ ],
+ "take": "placement_same.164751.wav"
+}

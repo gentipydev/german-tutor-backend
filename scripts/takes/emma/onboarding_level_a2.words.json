@@ -1,0 +1,134 @@
+{
+ "line": "Klasse… da können wir gleich mit echten Sätzen anfangen.",
+ "said": "Klasse … da können wir gleich mit echten Sätzen anfangen.",
+ "trimmed_ms": 638.8,
+ "phase": 450,
+ "raw_ms": 5500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a happy, encouraging reply to someone who has just told you they can make simple sentences, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Klasse",
+   "start_ms": -638.8,
+   "end_ms": -438.8,
+   "audio_ms": 500
+  },
+  {
+   "text": " … da",
+   "start_ms": -38.8,
+   "end_ms": 161.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " können",
+   "start_ms": 361.2,
+   "end_ms": 561.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " wir",
+   "start_ms": 561.2,
+   "end_ms": 761.2,
+   "audio_ms": 1600
+  },
+  {
+   "text": " gleich",
+   "start_ms": 761.2,
+   "end_ms": 961.2,
+   "audio_ms": 1900
+  },
+  {
+   "text": " mit",
+   "start_ms": 1161.2,
+   "end_ms": 1361.2,
+   "audio_ms": 2300
+  },
+  {
+   "text": " echten",
+   "start_ms": 1361.2,
+   "end_ms": 1561.2,
+   "audio_ms": 2500
+  },
+  {
+   "text": " Sätzen",
+   "start_ms": 1761.2,
+   "end_ms": 1961.2,
+   "audio_ms": 2900
+  },
+  {
+   "text": " anfangen",
+   "start_ms": 2561.2,
+   "end_ms": 2761.2,
+   "audio_ms": 3500
+  },
+  {
+   "text": ".",
+   "start_ms": 3161.2,
+   "end_ms": 3361.2,
+   "audio_ms": 3700
+  }
+ ],
+ "take": "onboarding_level_a2.164613.wav"
+}

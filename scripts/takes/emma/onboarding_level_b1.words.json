@@ -1,0 +1,151 @@
+{
+ "line": "Stark… ab jetzt bringen wir noch mehr Fluss in deine Gespräche.",
+ "said": "Stark… ab jetzt bringen wir noch mehr Fluss in deine Gespräche.",
+ "trimmed_ms": 728.5,
+ "phase": 203,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a happy, appreciative reply to someone who has just told you they can hold everyday conversations, with a smile in your voice. Take your time: a calm, relaxed pace, every word clear. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. The sentence after the ellipsis flows at a natural, relaxed pace, not slowed down",
+ "deltas": [
+  {
+   "text": " Stark…",
+   "start_ms": -528.5,
+   "end_ms": -328.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " ab",
+   "start_ms": 71.5,
+   "end_ms": 271.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 271.5,
+   "end_ms": 471.5,
+   "audio_ms": 1300
+  },
+  {
+   "text": " bringen",
+   "start_ms": 471.5,
+   "end_ms": 671.5,
+   "audio_ms": 1500
+  },
+  {
+   "text": " wir",
+   "start_ms": 871.5,
+   "end_ms": 1071.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": " noch",
+   "start_ms": 1071.5,
+   "end_ms": 1271.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " mehr",
+   "start_ms": 1271.5,
+   "end_ms": 1471.5,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Fluss",
+   "start_ms": 1471.5,
+   "end_ms": 1671.5,
+   "audio_ms": 2300
+  },
+  {
+   "text": " in",
+   "start_ms": 1871.5,
+   "end_ms": 2071.5,
+   "audio_ms": 2700
+  },
+  {
+   "text": " deine",
+   "start_ms": 2071.5,
+   "end_ms": 2271.5,
+   "audio_ms": 2800
+  },
+  {
+   "text": " Gespräche",
+   "start_ms": 2471.5,
+   "end_ms": 2671.5,
+   "audio_ms": 3100
+  },
+  {
+   "text": ".",
+   "start_ms": 3071.5,
+   "end_ms": 3271.5,
+   "audio_ms": 3800
+  }
+ ],
+ "pause_added_ms": 260,
+ "take": "onboarding_level_b1.170603.wav"
+}

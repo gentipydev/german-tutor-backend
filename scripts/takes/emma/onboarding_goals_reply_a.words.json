@@ -1,0 +1,123 @@
+{
+ "line": "Super! Dann suche ich passende Themen für dich aus.",
+ "said": "Super! Dann suche ich passende Themen für dich aus.",
+ "trimmed_ms": 803.4,
+ "phase": 81,
+ "raw_ms": 5500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, encouraging reply to a beginner who has just told you what they are learning for, with a smile in your voice. Speak slowly, unhurried and relaxed, every word clear and given its full length, all equally loud. After 'Super!' a short breath, then the sentence in one calm, natural flow, its melody falling gently to the end. The sentence after 'Super!' calm and unhurried, in your usual speaking pitch",
+ "deltas": [
+  {
+   "text": " Super!",
+   "start_ms": -403.4,
+   "end_ms": -203.4,
+   "audio_ms": 700
+  },
+  {
+   "text": " Dann",
+   "start_ms": 196.6,
+   "end_ms": 396.6,
+   "audio_ms": 1300
+  },
+  {
+   "text": " suche",
+   "start_ms": 396.6,
+   "end_ms": 596.6,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ich",
+   "start_ms": 796.6,
+   "end_ms": 996.6,
+   "audio_ms": 1800
+  },
+  {
+   "text": " passende",
+   "start_ms": 996.6,
+   "end_ms": 1196.6,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Themen",
+   "start_ms": 1396.6,
+   "end_ms": 1596.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": " für dich",
+   "start_ms": 1996.6,
+   "end_ms": 2196.6,
+   "audio_ms": 2900
+  },
+  {
+   "text": " aus.",
+   "start_ms": 2396.6,
+   "end_ms": 2596.6,
+   "audio_ms": 3200
+  }
+ ],
+ "pause_added_ms": 220,
+ "take": "onboarding_goals_reply_a.170323.wav"
+}

@@ -1,0 +1,163 @@
+{
+ "line": "Super… auf deinen Grundlagen bauen wir jetzt Schritt für Schritt auf.",
+ "said": "Super… auf deinen Grundlagen bauen wir jetzt Schritt für Schritt auf.",
+ "trimmed_ms": 733.8,
+ "phase": 331,
+ "raw_ms": 6600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a warm, encouraging reply to someone who has just told you they know the basics, 'Schritt für Schritt' said as one phrase with no pause inside it, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Super",
+   "start_ms": -533.8,
+   "end_ms": -333.8,
+   "audio_ms": 700
+  },
+  {
+   "text": "…",
+   "start_ms": -133.8,
+   "end_ms": 66.2,
+   "audio_ms": 1200
+  },
+  {
+   "text": " auf",
+   "start_ms": 66.2,
+   "end_ms": 266.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": " deinen",
+   "start_ms": 466.2,
+   "end_ms": 666.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Grundlagen",
+   "start_ms": 866.2,
+   "end_ms": 1066.2,
+   "audio_ms": 1900
+  },
+  {
+   "text": " bauen",
+   "start_ms": 1466.2,
+   "end_ms": 1666.2,
+   "audio_ms": 2300
+  },
+  {
+   "text": " wir",
+   "start_ms": 1666.2,
+   "end_ms": 1866.2,
+   "audio_ms": 2500
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 1866.2,
+   "end_ms": 2066.2,
+   "audio_ms": 2700
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 2266.2,
+   "end_ms": 2466.2,
+   "audio_ms": 3000
+  },
+  {
+   "text": " für",
+   "start_ms": 2666.2,
+   "end_ms": 2866.2,
+   "audio_ms": 3300
+  },
+  {
+   "text": " Schritt",
+   "start_ms": 3066.2,
+   "end_ms": 3266.2,
+   "audio_ms": 3500
+  },
+  {
+   "text": " auf",
+   "start_ms": 3466.2,
+   "end_ms": 3666.2,
+   "audio_ms": 3900
+  },
+  {
+   "text": ".",
+   "start_ms": 3866.2,
+   "end_ms": 4066.2,
+   "audio_ms": 4200
+  }
+ ],
+ "take": "onboarding_level_a1.164256.wav"
+}

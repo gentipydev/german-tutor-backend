@@ -1,0 +1,159 @@
+{
+ "line": "Kein Problem! Du kannst das Mikrofon später in den Einstellungen erlauben.",
+ "said": "Kein Problem! Du kannst das Mikrofon später in den Einstellungen erlauben.",
+ "trimmed_ms": 816.5,
+ "phase": 396,
+ "raw_ms": 6800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a calm, kind, reassuring reply to someone who has just chosen not to let you use their microphone, with no hint of disappointment, with a smile in your voice, a short pause after 'Kein Problem!', then the rest as one smooth sentence with no pause inside it. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly",
+ "deltas": [
+  {
+   "text": " Kein Problem",
+   "start_ms": -816.5,
+   "end_ms": -616.5,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": -16.5,
+   "end_ms": 183.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Du",
+   "start_ms": 383.5,
+   "end_ms": 583.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": " kannst",
+   "start_ms": 583.5,
+   "end_ms": 783.5,
+   "audio_ms": 1900
+  },
+  {
+   "text": " das",
+   "start_ms": 783.5,
+   "end_ms": 983.5,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Mikro",
+   "start_ms": 983.5,
+   "end_ms": 1183.5,
+   "audio_ms": 2400
+  },
+  {
+   "text": "fon",
+   "start_ms": 1183.5,
+   "end_ms": 1383.5,
+   "audio_ms": 2500
+  },
+  {
+   "text": " später",
+   "start_ms": 1583.5,
+   "end_ms": 1783.5,
+   "audio_ms": 2800
+  },
+  {
+   "text": " in den",
+   "start_ms": 2183.5,
+   "end_ms": 2383.5,
+   "audio_ms": 3400
+  },
+  {
+   "text": " Einstellungen",
+   "start_ms": 2383.5,
+   "end_ms": 2583.5,
+   "audio_ms": 3500
+  },
+  {
+   "text": " erlauben",
+   "start_ms": 3183.5,
+   "end_ms": 3383.5,
+   "audio_ms": 4100
+  },
+  {
+   "text": ".",
+   "start_ms": 3583.5,
+   "end_ms": 3783.5,
+   "audio_ms": 4400
+  }
+ ],
+ "take": "mic_denied.164929.wav"
+}

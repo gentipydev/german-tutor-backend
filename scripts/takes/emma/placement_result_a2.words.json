@@ -1,0 +1,184 @@
+{
+ "line": "Ich schätze… ungefähr A zwei. Einfache Gespräche klappen schon richtig gut!",
+ "said": "Ich schätze … ungefähr A zwei. Einfache Gespräche klappen schon richtig gut!",
+ "trimmed_ms": 842.6,
+ "phase": 62,
+ "raw_ms": 7500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a happy, encouraging verdict at the end of a little game, kind and honest, glad for them, every word clear. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on. The last sentence unhurried, every word clear",
+ "deltas": [
+  {
+   "text": " Ich sch",
+   "start_ms": -642.6,
+   "end_ms": -442.6,
+   "audio_ms": 800
+  },
+  {
+   "text": "ätze",
+   "start_ms": -442.6,
+   "end_ms": -242.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " …",
+   "start_ms": 157.4,
+   "end_ms": 357.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ungefähr",
+   "start_ms": 557.4,
+   "end_ms": 757.4,
+   "audio_ms": 1900
+  },
+  {
+   "text": " A",
+   "start_ms": 1157.4,
+   "end_ms": 1357.4,
+   "audio_ms": 2300
+  },
+  {
+   "text": " zwei",
+   "start_ms": 1357.4,
+   "end_ms": 1557.4,
+   "audio_ms": 2500
+  },
+  {
+   "text": ".",
+   "start_ms": 1757.4,
+   "end_ms": 1957.4,
+   "audio_ms": 2800
+  },
+  {
+   "text": " Ein",
+   "start_ms": 2157.4,
+   "end_ms": 2357.4,
+   "audio_ms": 3100
+  },
+  {
+   "text": "fache",
+   "start_ms": 2357.4,
+   "end_ms": 2557.4,
+   "audio_ms": 3200
+  },
+  {
+   "text": " Gespräche",
+   "start_ms": 2557.4,
+   "end_ms": 2757.4,
+   "audio_ms": 3400
+  },
+  {
+   "text": " klappen",
+   "start_ms": 3157.4,
+   "end_ms": 3357.4,
+   "audio_ms": 3900
+  },
+  {
+   "text": " schon",
+   "start_ms": 3557.4,
+   "end_ms": 3757.4,
+   "audio_ms": 4300
+  },
+  {
+   "text": " richtig",
+   "start_ms": 3757.4,
+   "end_ms": 3957.4,
+   "audio_ms": 4500
+  },
+  {
+   "text": " gut",
+   "start_ms": 4157.4,
+   "end_ms": 4357.4,
+   "audio_ms": 4900
+  },
+  {
+   "text": "!",
+   "start_ms": 4357.4,
+   "end_ms": 4557.4,
+   "audio_ms": 5100
+  }
+ ],
+ "take": "placement_result_a2.170706.wav"
+}

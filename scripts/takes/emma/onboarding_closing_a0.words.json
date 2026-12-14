@@ -1,0 +1,233 @@
+{
+ "line": "Perfekt… jetzt weiß ich, wo du stehst… dann können wir gerne loslegen… ganz entspannt und von Grund auf!",
+ "said": "Perfekt... jetzt weiß ich, wo du stehst... dann können wir gerne loslegen... ganz entspannt und von Grund auf!",
+ "trimmed_ms": 1132.8,
+ "phase": 306,
+ "raw_ms": 10000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a gentle, reassuring reply to someone who has just told you they are a complete beginner, ending on an inviting note, looking forward to talking with them, pausing only at the ellipses, never inside a phrase or a word, 'Perfekt' said in one go, every part equally loud, and saying the whole line to its last word. Start the first word clearly and fully voiced, with no soft or breathy onset, with a smile in your voice. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. At the ellipsis, pause for a moment, about half a second, as people do when they smile before going on",
+ "deltas": [
+  {
+   "text": " Perfekt",
+   "start_ms": -732.8,
+   "end_ms": -532.8,
+   "audio_ms": 800
+  },
+  {
+   "text": "...",
+   "start_ms": 67.2,
+   "end_ms": 267.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": " jetzt",
+   "start_ms": 467.2,
+   "end_ms": 667.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": " weiß",
+   "start_ms": 667.2,
+   "end_ms": 867.2,
+   "audio_ms": 1800
+  },
+  {
+   "text": " ich,",
+   "start_ms": 1067.2,
+   "end_ms": 1267.2,
+   "audio_ms": 2200
+  },
+  {
+   "text": " wo du",
+   "start_ms": 1267.2,
+   "end_ms": 1467.2,
+   "audio_ms": 2300
+  },
+  {
+   "text": " stehst",
+   "start_ms": 1467.2,
+   "end_ms": 1667.2,
+   "audio_ms": 2500
+  },
+  {
+   "text": "...",
+   "start_ms": 2067.2,
+   "end_ms": 2267.2,
+   "audio_ms": 2900
+  },
+  {
+   "text": " dann",
+   "start_ms": 2467.2,
+   "end_ms": 2667.2,
+   "audio_ms": 3200
+  },
+  {
+   "text": " können",
+   "start_ms": 2867.2,
+   "end_ms": 3067.2,
+   "audio_ms": 3500
+  },
+  {
+   "text": " wir gerne",
+   "start_ms": 3267.2,
+   "end_ms": 3467.2,
+   "audio_ms": 3800
+  },
+  {
+   "text": " loslegen",
+   "start_ms": 3667.2,
+   "end_ms": 3867.2,
+   "audio_ms": 4200
+  },
+  {
+   "text": "...",
+   "start_ms": 4267.2,
+   "end_ms": 4467.2,
+   "audio_ms": 4800
+  },
+  {
+   "text": " ganz",
+   "start_ms": 4667.2,
+   "end_ms": 4867.2,
+   "audio_ms": 5200
+  },
+  {
+   "text": " entspannt",
+   "start_ms": 5067.2,
+   "end_ms": 5267.2,
+   "audio_ms": 5500
+  },
+  {
+   "text": " und",
+   "start_ms": 5867.2,
+   "end_ms": 6067.2,
+   "audio_ms": 6100
+  },
+  {
+   "text": " von",
+   "start_ms": 6067.2,
+   "end_ms": 6267.2,
+   "audio_ms": 6200
+  },
+  {
+   "text": " Grund",
+   "start_ms": 6267.2,
+   "end_ms": 6467.2,
+   "audio_ms": 6400
+  },
+  {
+   "text": " auf!",
+   "start_ms": 6667.2,
+   "end_ms": 6867.2,
+   "audio_ms": 6700
+  }
+ ],
+ "take": "onboarding_closing_a0.164648.wav"
+}
