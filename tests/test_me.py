@@ -186,6 +186,102 @@ def test_patch_rejects_invalid_values(client, body):
     assert client.patch("/v1/me", headers=bearer(), json=body).status_code == 422
 
 
+@pytest.mark.parametrize(
+    ("level", "styles", "automatic"),
+    [
+        ("A0", None, ("slow", "often", "light")),
+        ("A1", None, ("slow", "often", "light")),
+        ("A2", None, ("normal", "often", "normal")),
+        ("B1", None, ("normal", "when_stuck", "normal")),
+        ("B2", None, ("natural", "when_stuck", "thorough")),
+        # The advanced who asked to speak freely are corrected more gently.
+        ("B2", ["free_speaking"], ("natural", "when_stuck", "normal")),
+        ("C1", ["gentle_corrections"], ("natural", "german_only", "normal")),
+        ("C2", ["clear_explanations"], ("natural", "german_only", "thorough")),
+    ],
+)
+def test_me_says_what_automatic_means_for_them(client, level, styles, automatic):
+    """For the app's settings: "Automatisch · langsam". Their level's
+    defaults, as the tutor's prompt resolves them."""
+    h = bearer()
+    body = {"level": level}
+    if styles:
+        body["preferences"] = {"learning_styles": styles}
+    r = client.patch("/v1/me", headers=h, json=body)
+    assert r.status_code == 200, r.text
+    pace, amount, corrections = automatic
+    expected = {
+        "speaking_pace": pace,
+        "explanations_in": "en",
+        "explanation_amount": amount,
+        "corrections": corrections,
+        "address": "du",
+    }
+    assert r.json()["automatic"] == expected
+    assert client.get("/v1/me", headers=h).json()["automatic"] == expected
+
+
+def test_automatic_sets_their_own_choices_aside(client):
+    """What they chose shows in `preferences`; `automatic` still says what
+    the automatic choice would be, for each one."""
+    h = bearer()
+    me = client.patch("/v1/me", headers=h, json={
+        "level": "A1",
+        "preferences": {
+            "speaking_pace": "natural",
+            "explanation_amount": "german_only",
+            "corrections": "thorough",
+            "address": "sie",
+            "explanations_in": "es",
+        },
+    }).json()
+    assert me["preferences"]["speaking_pace"] == "natural"
+    assert me["automatic"] == {
+        "speaking_pace": "slow",
+        "explanations_in": "en",
+        "explanation_amount": "often",
+        "corrections": "light",
+        "address": "du",
+    }
+    # A reset to automatic changes nothing in `automatic` either.
+    me = client.patch("/v1/me", headers=h, json={
+        "preferences": {"speaking_pace": None},
+    }).json()
+    assert me["preferences"]["speaking_pace"] is None
+    assert me["automatic"]["speaking_pace"] == "slow"
+
+
+@pytest.mark.parametrize(
+    ("native", "explained_in"), [(None, "en"), ("sq", "sq"), ("de", "en")],
+)
+def test_automatic_explains_in_their_own_language(client, native, explained_in):
+    h = bearer()
+    body = {"native_language": native} if native else {"level": "A2"}
+    me = client.patch("/v1/me", headers=h, json=body).json()
+    assert me["automatic"]["explanations_in"] == explained_in
+
+
+def test_automatic_follows_the_level():
+    """The same rules as the prompt: a learner with no preferences reads the
+    same through `automatic_preferences` as through the properties the prompt uses."""
+    from app.learners.schemas import CefrLevel, Learner, Preferences
+
+    for level in CefrLevel:
+        for styles in (None, ["free_speaking"], ["clear_explanations"]):
+            learner = Learner(
+                id=uuid4(),
+                level=level,
+                native_language="tr",
+                preferences=Preferences(learning_styles=styles),
+            )
+            auto = learner.automatic_preferences
+            assert auto.speaking_pace == learner.pace
+            assert auto.explanations_in == learner.explanation_language == "tr"
+            assert auto.explanation_amount == learner.explanation_amount
+            assert auto.corrections == learner.corrections
+            assert auto.address == learner.address
+
+
 def test_me_needs_a_token(client):
     assert client.get("/v1/me").status_code == 401
     assert client.patch("/v1/me", json={}).status_code == 401

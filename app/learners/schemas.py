@@ -220,6 +220,21 @@ class PreferencesPatch(Preferences):
         return v  # an unknown one is refused, not ignored
 
 
+class Automatic(BaseModel):
+    """What each preference left on automatic (`None`) means for a learner
+    now: the default from their level (and their native language, and how
+    they like to learn), resolved exactly as the tutor's prompt resolves it
+    (`Learner.automatic_preferences`). The app's settings show it beside
+    "Automatisch"."""
+
+    speaking_pace: Pace
+    # An ISO code: their native language, else English (never German).
+    explanations_in: str
+    explanation_amount: ExplanationAmount
+    corrections: Corrections
+    address: Address
+
+
 class Learner(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -303,6 +318,26 @@ class Learner(BaseModel):
     def tutor(self) -> Tutor:
         """Who teaches them: their choice, else Nico."""
         return tutor_named(self.preferences.tutor) or NICO
+
+    @property
+    def automatic_preferences(self) -> Automatic:
+        """What each of the preferences above would be on automatic: their
+        own choices set aside, everything else (level, native language, how
+        they like to learn) as it is."""
+        bare = self.model_copy(
+            update={
+                "preferences": Preferences(
+                    learning_styles=self.preferences.learning_styles,
+                ),
+            },
+        )
+        return Automatic(
+            speaking_pace=bare.pace,
+            explanations_in=bare.explanation_language,
+            explanation_amount=bare.explanation_amount,
+            corrections=bare.corrections,
+            address=bare.address,
+        )
 
 
 # Fields that are NOT NULL in the table, so a patch can't send `null` for them.
