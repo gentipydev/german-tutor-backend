@@ -23,6 +23,8 @@ from app.main import app
 from app.notebook import repository as notebook_repository
 from app.notebook.repository import InMemoryNotebook, get_notebook_repo
 from app.sessions.recorder import get_recorder_factory
+from app.topics import repository as topic_repository
+from app.topics.repository import InMemoryTopics, get_topic_repo
 
 SUPABASE_URL = "https://test-ref.supabase.co"
 ISSUER = f"{SUPABASE_URL}/auth/v1"
@@ -188,6 +190,24 @@ def notebook() -> InMemoryNotebook:
     return InMemoryNotebook()
 
 
+@pytest.fixture
+def topics(memories: InMemoryMemories) -> InMemoryTopics:
+    """The topics of content.json; words kept through "Merken" land in
+    `memories`, as the tutor's do."""
+    return InMemoryTopics(memories)
+
+
+@pytest.fixture(autouse=True)
+def _no_hosted_topics(monkeypatch):
+    """The topics' real repository reads the hosted database (`.env`): a test
+    that builds one fails instead."""
+
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("a test built SqlTopicRepository")
+
+    monkeypatch.setattr(topic_repository.SqlTopicRepository, "__init__", refuse)
+
+
 @pytest.fixture(autouse=True)
 def _no_hosted_notebook(monkeypatch):
     """The notebook's real repository reads the hosted database (`.env`):
@@ -201,7 +221,7 @@ def _no_hosted_notebook(monkeypatch):
 
 @pytest.fixture
 def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
-           notebook: InMemoryNotebook):
+           notebook: InMemoryNotebook, topics: InMemoryTopics):
     MemoryRecorder.instances.clear()
     RecordingBrain.instances.clear()
     app.dependency_overrides[get_settings] = lambda: settings(live_voices="cedar,marin")
@@ -212,5 +232,6 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
     app.dependency_overrides[get_memory_repo] = lambda: memories
     app.dependency_overrides[get_review_spawner] = lambda: reviews.append
     app.dependency_overrides[get_notebook_repo] = lambda: notebook
+    app.dependency_overrides[get_topic_repo] = lambda: topics
     yield TestClient(app)
     app.dependency_overrides.clear()
