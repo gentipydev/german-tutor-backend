@@ -21,7 +21,8 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.models import LearnerWordRow
 from app.brain.repository import InMemoryMemories
-from app.core.db import get_sessionmaker
+from app.core.db import concurrently, get_sessionmaker, read_only
+from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.topics import content
 from app.topics.models import TopicProgressRow, TopicRow, TopicStepRow
 from app.topics.rules import Folded, fold
@@ -48,9 +49,20 @@ class TopicRepository(Protocol):
         """One topic, or None if there is no such topic."""
 
     async def finish(self, learner_id: UUID, topic_id: str, correct: int,
-                     total: int) -> Folded:
+                     total: int, *, idem: Idem | None = None) -> Folded:
         """The learner finished the topic with `correct` of `total` (checked
-        by the route): their results, folded in one transaction."""
+        by the route): their results, folded in one transaction. With `idem`,
+        done once: the same key answers with the same fold."""
+
+    async def content(self) -> list[TopicContent]:
+        """Every topic in order, steps included: the same for everyone (the
+        content cache's source, app/content/topics.py)."""
+
+    async def mine(self, learner_id: UUID,
+                   words: list[tuple[str, str]]) -> tuple[dict[str, Progress],
+                                                          set[tuple[str, str]]]:
+        """The learner's results by topic, and which of `words` (word_key
+        pairs) they have kept."""
 
 
 # ---- Statements (tests/test_topics_sql.py) ---------------------------------------------
@@ -141,11 +153,13 @@ def topic_of(row: TopicRow, steps: Iterable[TopicStepRow]) -> TopicContent | Non
 # ---- Postgres --------------------------------------------------------------------------
 
 class SqlTopicRepository:
-    def __init__(self, sessions: async_sessionmaker[AsyncSession]) -> None:
+    def __init__(self, sessions: async_sessionmaker[AsyncSession],
+                 reads: async_sessionmaker[AsyncSession] | None = None) -> None:
         self._sessions = sessions
+        self._reads = reads or read_only(sessions)
 
     async def topics(self, learner_id: UUID) -> list[tuple[TopicContent, Progress | None]]:
-        async with self._sessions() as db:
+        async with self._reads() as db:
             rows = (await db.scalars(topics_statement())).all()
             steps = (await db.scalars(steps_statement())).all()
             mine = (await db.scalars(progress_statement(learner_id))).all()
@@ -161,7 +175,7 @@ class SqlTopicRepository:
         return out
 
     async def topic(self, learner_id: UUID, topic_id: str) -> Found | None:
-        async with self._sessions() as db:
+        async with self._reads() as db:
             row = await db.get(TopicRow, topic_id)
             if row is None:
                 return None
@@ -176,9 +190,11 @@ class SqlTopicRepository:
         return Found(topic, progress_of(mine) if mine else None, saved)
 
     async def finish(self, learner_id: UUID, topic_id: str, correct: int,
-                     total: int) -> Folded:
+                     total: int, *, idem: Idem | None = None) -> Folded:
         now = datetime.now(UTC)
         async with self._sessions() as db, db.begin():
+            if (stored := await claim(db, idem)) is not None:
+                return folded_of(stored)
             row = await db.scalar(progress_lock_statement(learner_id, topic_id))
             if row is None:
                 folded = fold(None, correct, total, now)
@@ -186,12 +202,56 @@ class SqlTopicRepository:
                     insert_progress_statement(learner_id, topic_id, folded.progress)
                 )).first()
                 if inserted is not None:
+                    await remember(db, idem, stored_of(folded))
                     return folded
                 # Finished twice at once: the other one is in; fold onto it.
                 row = await db.scalar(progress_lock_statement(learner_id, topic_id))
             folded = fold(progress_of(row), correct, total, now)
             await db.execute(update_progress_statement(learner_id, topic_id, folded.progress))
+            await remember(db, idem, stored_of(folded))
         return folded
+
+    async def content(self) -> list[TopicContent]:
+        rows, steps = await concurrently(
+            self._reads,
+            lambda db: _all(db, topics_statement()),
+            lambda db: _all(db, steps_statement()),
+        )
+        by_topic: dict[str, list[TopicStepRow]] = {}
+        for s in steps:
+            by_topic.setdefault(s.topic_id, []).append(s)
+        return [t for row in rows
+                if (t := topic_of(row, by_topic.get(row.id, []))) is not None]
+
+    async def mine(self, learner_id: UUID,
+                   words: list[tuple[str, str]]) -> tuple[dict[str, Progress],
+                                                          set[tuple[str, str]]]:
+        reads = [lambda db: _all(db, progress_statement(learner_id))]
+        if words:
+            reads.append(lambda db: _rows(db, saved_words_statement(learner_id, words)))
+        found = await concurrently(self._reads, *reads)
+        progress = {p.topic_id: progress_of(p) for p in found[0]}
+        kept = {tuple(r) for r in found[1]} if words else set()
+        return progress, kept
+
+
+async def _all(db: AsyncSession, statement) -> list:
+    return list((await db.scalars(statement)).all())
+
+
+async def _rows(db: AsyncSession, statement) -> list:
+    return list((await db.execute(statement)).all())
+
+
+def stored_of(folded: Folded) -> dict:
+    """What an idempotency key keeps of a finish."""
+    return {"progress": folded.progress.model_dump(mode="json"),
+            "improved": folded.improved, "first": folded.first}
+
+
+def folded_of(stored: dict) -> Folded:
+    return Folded(Progress.model_validate(stored["progress"]), improved=stored["improved"],
+                  first=stored["first"])
 
 
 # ---- In memory (tests) -------------------------------------------------------------------
@@ -202,11 +262,14 @@ class InMemoryTopics:
     "Merken" route saves them."""
 
     def __init__(self, memories: InMemoryMemories | None = None,
-                 topics: Iterable[TopicContent] | None = None) -> None:
-        self.content = list(topics if topics is not None else content.topics())
+                 topics: Iterable[TopicContent] | None = None,
+                 keys: InMemoryKeys | None = None) -> None:
+        self.authored = list(topics if topics is not None else content.topics())
         self.memories = memories
         self.progress: dict[tuple[UUID, str], Progress] = {}
         self.fail: Exception | None = None
+        self.keys = keys or InMemoryKeys()
+        self.content_reads = 0
 
     def _check(self) -> None:
         if self.fail:
@@ -214,11 +277,11 @@ class InMemoryTopics:
 
     async def topics(self, learner_id: UUID) -> list[tuple[TopicContent, Progress | None]]:
         self._check()
-        return [(t, self.progress.get((learner_id, t.id))) for t in self.content]
+        return [(t, self.progress.get((learner_id, t.id))) for t in self.authored]
 
     async def topic(self, learner_id: UUID, topic_id: str) -> Found | None:
         self._check()
-        topic = next((t for t in self.content if t.id == topic_id), None)
+        topic = next((t for t in self.authored if t.id == topic_id), None)
         if topic is None:
             return None
         kept: set[tuple[str, str]] = set()
@@ -230,12 +293,32 @@ class InMemoryTopics:
         return Found(topic, self.progress.get((learner_id, topic_id)), saved)
 
     async def finish(self, learner_id: UUID, topic_id: str, correct: int,
-                     total: int) -> Folded:
+                     total: int, *, idem: Idem | None = None) -> Folded:
         self._check()
+        if (stored := self.keys.claim(idem)) is not None:
+            return folded_of(stored)
         folded = fold(self.progress.get((learner_id, topic_id)), correct, total,
                       datetime.now(UTC))
         self.progress[(learner_id, topic_id)] = folded.progress
+        self.keys.remember(idem, stored_of(folded))
         return folded
+
+    async def content(self) -> list[TopicContent]:
+        self._check()
+        self.content_reads += 1
+        return list(self.authored)
+
+    async def mine(self, learner_id: UUID,
+                   words: list[tuple[str, str]]) -> tuple[dict[str, Progress],
+                                                          set[tuple[str, str]]]:
+        self._check()
+        progress = {topic: p for (who, topic), p in self.progress.items() if who == learner_id}
+        kept: set[tuple[str, str]] = set()
+        if self.memories is not None:
+            for key, word in self.memories.words.get(learner_id, {}).items():
+                if word.saved_at is not None and key in words:
+                    kept.add(key)
+        return progress, kept
 
 
 def get_topic_repo() -> TopicRepository:

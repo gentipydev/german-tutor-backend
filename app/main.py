@@ -8,12 +8,13 @@ from fastapi import FastAPI, Request, status
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.api.routes import client_config, health, live, me, notebook, topics
+from app.api.routes import bootstrap, client_config, content, health, live, me, notebook, topics
 from app.brain.llm import text_model_for
 from app.brain.repository import get_memory_repo
 from app.brain.review import get_jobs, spawner, sweep_forever
 from app.core.config import get_settings
 from app.core.db import dispose_engine
+from app.core.http_cache import ConditionalGet
 
 log = logging.getLogger(__name__)
 
@@ -50,12 +51,16 @@ def create_app() -> FastAPI:
     app = FastAPI(title="German Tutor Backend", lifespan=lifespan)
     app.add_exception_handler(SQLAlchemyError, _database_unavailable)
     app.add_exception_handler(ConnectionError, _database_unavailable)
+    # ETags and 304s for every GET under /v1, Server-Timing for every answer.
+    app.add_middleware(ConditionalGet)
     app.include_router(health.router)
     app.include_router(client_config.router, prefix="/v1")
     app.include_router(me.router, prefix="/v1")
     app.include_router(live.router, prefix="/v1")
     app.include_router(notebook.router, prefix="/v1")
     app.include_router(topics.router, prefix="/v1")
+    app.include_router(content.router, prefix="/v1")
+    app.include_router(bootstrap.router, prefix="/v1")
     return app
 
 

@@ -27,6 +27,7 @@ from app.brain.memory import (
 )
 from app.brain.models import LearnerMistakeRow, LearnerWordRow, SessionFindingRow
 from app.core.db import get_sessionmaker
+from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.learners.models import LearnerRow
 from app.learners.schemas import Learner
 from app.sessions.models import SessionTurnRow, TutorSessionRow
@@ -128,8 +129,12 @@ class MemoryRepository(Protocol):
     async def load(self, learner_id: UUID) -> LearnerMemory: ...
 
     async def save_word(
-        self, learner_id: UUID, session_id: UUID | None, word: NewWord
-    ) -> SavedWord: ...
+        self, learner_id: UUID, session_id: UUID | None, word: NewWord, *,
+        idem: Idem | None = None,
+    ) -> SavedWord:
+        """Keeps the word for the learner (the tutor's `save_word`, the
+        topics' "Merken"). With `idem`, done once: the same key answers with
+        the same result."""
 
     async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
         """Findings (app/brain/analyzer.py `Finding`); a row already there is kept."""
@@ -154,6 +159,17 @@ class MemoryRepository(Protocol):
         folds the rest into their mistakes and words, writes the summary and
         notes, and marks the session done. Only if this review (`attempt`)
         still holds the claim; returns whether it did."""
+
+
+def stored_word(saved: SavedWord) -> dict:
+    """What an idempotency key keeps of a saved word."""
+    return {"status": saved.status,
+            "since": saved.since.isoformat() if saved.since else None}
+
+
+def saved_word_of(stored: dict) -> SavedWord:
+    since = stored.get("since")
+    return SavedWord(stored["status"], datetime.fromisoformat(since) if since else None)
 
 
 def learner_lock(learner_id: UUID):
@@ -303,11 +319,14 @@ class SqlMemoryRepository:
         )
 
     async def save_word(
-        self, learner_id: UUID, session_id: UUID | None, word: NewWord
+        self, learner_id: UUID, session_id: UUID | None, word: NewWord, *,
+        idem: Idem | None = None,
     ) -> SavedWord:
         now = datetime.now(UTC)
         async with self._sessions() as db, db.begin():
             await db.execute(learner_lock(learner_id))
+            if (stored := await claim(db, idem)) is not None:
+                return saved_word_of(stored)
             saved_at = await db.scalar(
                 select(LearnerWordRow.saved_at).where(
                     LearnerWordRow.learner_id == learner_id,
@@ -316,9 +335,12 @@ class SqlMemoryRepository:
                 )
             )
             if saved_at is not None:
-                return SavedWord("already", saved_at)
-            await db.execute(save_word_statement(learner_id, session_id, word, now))
-        return SavedWord("saved", now)
+                result = SavedWord("already", saved_at)
+            else:
+                await db.execute(save_word_statement(learner_id, session_id, word, now))
+                result = SavedWord("saved", now)
+            await remember(db, idem, stored_word(result))
+        return result
 
 
     async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
@@ -494,6 +516,7 @@ class InMemoryMemories:
         self.findings: dict[UUID, list[StoredFinding]] = {}  # session id -> rows
         self.reviews: dict[UUID, dict[str, Any]] = {}  # session id -> its review state
         self._ids = 0
+        self.keys = InMemoryKeys()
 
     async def _wait(self) -> None:
         if self.delay:
@@ -514,9 +537,18 @@ class InMemoryMemories:
         )
 
     async def save_word(
-        self, learner_id: UUID, session_id: UUID | None, word: NewWord
+        self, learner_id: UUID, session_id: UUID | None, word: NewWord, *,
+        idem: Idem | None = None,
     ) -> SavedWord:
         await self._wait()
+        if (stored := self.keys.claim(idem)) is not None:
+            return saved_word_of(stored)
+        result = self._save_word(learner_id, session_id, word)
+        self.keys.remember(idem, stored_word(result))
+        return result
+
+    def _save_word(self, learner_id: UUID, session_id: UUID | None,
+                   word: NewWord) -> SavedWord:
         now = datetime.now(UTC)
         words = self.words.setdefault(learner_id, {})
         old = words.get((word.key, word.pos))

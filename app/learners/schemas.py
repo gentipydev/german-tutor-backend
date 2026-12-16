@@ -256,6 +256,9 @@ class Learner(BaseModel):
     onboarded_at: datetime | None = None
     created_at: datetime | None = None
     updated_at: datetime | None = None
+    # When each field (and `preferences.<key>`) was last edited, so the latest
+    # edit wins (LearnerPatch.apply). The server's bookkeeping: never sent.
+    edited_at: dict[str, datetime] = Field(default_factory=dict, exclude=True)
 
     @computed_field
     @property
@@ -384,25 +387,62 @@ class LearnerPatch(BaseModel):
                 raise ValueError(f"{name} cannot be null")
         return self
 
-    def apply(self, learner: Learner, now: datetime) -> Learner:
-        """The learner with this patch applied (nothing is saved here)."""
-        changes = self.model_dump(exclude_unset=True, exclude={"preferences", "onboarded"})
+    def apply(self, learner: Learner, now: datetime,
+              edited_at: datetime | None = None) -> Learner:
+        """The learner with this patch applied (nothing is saved here).
+
+        `edited_at` is when the learner made the change (the app's `Edited-At`,
+        never later than `now`; absent: now). A field, or a preference, edited
+        later than that keeps its value: the latest edit wins, whatever order
+        edits from two devices (or from one that was offline) arrive in."""
+        at = min(edited_at or now, now)
+        times = dict(learner.edited_at)
+        patch = self._newer_than(times, at)
+        changes = patch.model_dump(exclude_unset=True, exclude={"preferences", "onboarded"})
         if "level" in changes:
             changes["level_source"] = LevelSource.SELF_REPORTED
-        if self.preferences is not None:
+        if patch.preferences is not None:
             merged = learner.preferences.model_dump(exclude_none=True) | (
-                self.preferences.model_dump(exclude_unset=True)
+                patch.preferences.model_dump(exclude_unset=True)
             )
-            if merged.get("placement") and "placement" in self.preferences.model_fields_set:
+            if merged.get("placement") and "placement" in patch.preferences.model_fields_set:
                 # When it was taken is the server's to say.
                 merged["placement"] = merged["placement"] | {"at": now}
             changes["preferences"] = Preferences.model_validate(merged)
-        if self.onboarded is True and learner.onboarded_at is None:
+        if patch.onboarded is True and learner.onboarded_at is None:
             changes["onboarded_at"] = now
-        elif self.onboarded is False:
+        elif patch.onboarded is False:
             changes["onboarded_at"] = None
+        for name in patch.model_fields_set - {"preferences"}:
+            times[name] = at
+        if patch.preferences is not None:
+            for name in patch.preferences.model_fields_set:
+                times[f"preferences.{name}"] = at
+        changes["edited_at"] = times
         # Re-validate so the result is exactly what a fresh read would give.
         return Learner.model_validate(learner.model_dump() | changes)
+
+    def _newer_than(self, times: dict[str, datetime], at: datetime) -> "LearnerPatch":
+        """This patch without what was edited after `at`."""
+
+        def later(name: str) -> bool:
+            edited = times.get(name)
+            return edited is not None and edited > at
+
+        fields = {name: getattr(self, name) for name in self.model_fields_set
+                  if name != "preferences" and not later(name)}
+        dropped = len(fields) < len(self.model_fields_set - {"preferences"})
+        if self.preferences is not None:
+            sent = self.preferences.model_fields_set
+            keep = {name: getattr(self.preferences, name) for name in sent
+                    if not later(f"preferences.{name}")}
+            dropped = dropped or len(keep) < len(sent)
+            if keep:
+                fields["preferences"] = PreferencesPatch.model_construct(
+                    _fields_set=set(keep), **keep)
+        if not dropped:
+            return self
+        return LearnerPatch.model_construct(_fields_set=set(fields), **fields)
 
 
 @dataclass(frozen=True)

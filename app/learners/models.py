@@ -34,5 +34,8 @@ class LearnerRow(Base):
     daily_goal_minutes: Mapped[int | None] = mapped_column(SmallInteger)
     preferences: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default="{}")
     onboarded_at: Mapped[datetime | None]
+    # When each field (and `preferences.<key>`) was last edited: the latest
+    # edit wins (LearnerPatch.apply).
+    edited_at: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default="{}")
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now())

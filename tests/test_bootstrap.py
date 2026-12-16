@@ -1,0 +1,43 @@
+"""GET /v1/bootstrap: the app's first screens in one round trip: the learner
+(created on first sign-in), who teaches them, and the content versions."""
+
+from uuid import uuid4
+
+from app.content.topics import served, version_of
+from app.topics.content import topics
+from tests.conftest import bearer, make_token
+
+
+def test_one_call_has_the_profile_the_tutor_and_the_content_versions(client, learners):
+    sub = uuid4()
+    h = bearer(make_token(sub))
+    r = client.get("/v1/bootstrap", headers=h)
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert body["me"] == client.get("/v1/me", headers=h).json()
+    assert body["me"]["id"] == str(sub) and sub in learners.rows  # created
+    assert body["tutor"] is None  # not chosen yet: Nico
+    assert body["content"] == {"topics": version_of(served(topics()))}
+    # (The server's clock comes in the `Date` header, which uvicorn adds in
+    # front of the app; the test client has none.)
+
+
+def test_the_chosen_tutor_comes_with_it(client):
+    h = bearer()
+    client.patch("/v1/me", headers=h, json={"preferences": {"tutor": "emma"}})
+    body = client.get("/v1/bootstrap", headers=h).json()
+    assert body["tutor"] == "emma"
+    assert body["me"]["preferences"]["tutor"] == "emma"
+
+
+def test_unchanged_it_answers_304(client):
+    h = bearer()
+    etag = client.get("/v1/bootstrap", headers=h).headers["etag"]
+    assert client.get("/v1/bootstrap", headers=h | {"If-None-Match": etag}).status_code == 304
+    client.patch("/v1/me", headers=h, json={"level": "B1"})
+    r = client.get("/v1/bootstrap", headers=h | {"If-None-Match": etag})
+    assert r.status_code == 200 and r.json()["me"]["level"] == "B1"
+
+
+def test_it_needs_a_token(client):
+    assert client.get("/v1/bootstrap").status_code == 401

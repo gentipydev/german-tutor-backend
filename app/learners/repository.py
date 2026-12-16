@@ -1,5 +1,6 @@
-"""Reading and writing learner profiles. Each call is one short transaction
-on its own session, safe to use from a long-lived WebSocket."""
+"""Reading and writing learner profiles. Each call is one short session,
+safe to use from a long-lived WebSocket: reads without a transaction
+(app/core/db.py `read_only`), writes in one."""
 
 from datetime import UTC, datetime
 from typing import Protocol
@@ -10,7 +11,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.core.db import get_sessionmaker
+from app.core.db import get_sessionmaker, read_only
+from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.core.security import AuthUser
 from app.learners.models import LearnerRow
 from app.learners.schemas import History, Learner, LearnerPatch, first_name
@@ -27,17 +29,31 @@ _WRITABLE = (
 
 class LearnerRepository(Protocol):
     async def get_or_create(self, user: AuthUser) -> Learner: ...
-    async def update(self, learner_id: UUID, patch: LearnerPatch) -> Learner: ...
+    async def update(self, learner_id: UUID, patch: LearnerPatch, *,
+                     idem: Idem | None = None,
+                     edited_at: datetime | None = None) -> Learner:
+        """The patch applied, the latest edit winning (`edited_at`: when the
+        learner made it). With `idem`, done once: the same key answers with
+        the stored result (app/core/idempotency.py)."""
     async def history(self, learner_id: UUID) -> History: ...
 
 
 class SqlLearnerRepository:
-    def __init__(self, sessions: async_sessionmaker[AsyncSession]) -> None:
+    def __init__(self, sessions: async_sessionmaker[AsyncSession],
+                 reads: async_sessionmaker[AsyncSession] | None = None) -> None:
         self._sessions = sessions
+        self._reads = reads or read_only(sessions)
 
     async def get_or_create(self, user: AuthUser) -> Learner:
         """Their profile; created on first sign-in, named after their Google
-        account. Raises PermissionError if the auth user no longer exists."""
+        account. Raises PermissionError if the auth user no longer exists.
+
+        Every request starts here, so the common case is one read without a
+        transaction; only a first sign-in opens one to insert."""
+        async with self._reads() as db:
+            row = await db.get(LearnerRow, user.id)
+            if row is not None:
+                return Learner.model_validate(row)
         async with self._sessions() as db, db.begin():
             row = await db.get(LearnerRow, user.id)
             if row is None:
@@ -52,21 +68,28 @@ class SqlLearnerRepository:
                 row = await db.get(LearnerRow, user.id)
             return Learner.model_validate(row)
 
-    async def update(self, learner_id: UUID, patch: LearnerPatch) -> Learner:
+    async def update(self, learner_id: UUID, patch: LearnerPatch, *,
+                     idem: Idem | None = None,
+                     edited_at: datetime | None = None) -> Learner:
         async with self._sessions() as db, db.begin():
+            if (stored := await claim(db, idem)) is not None:
+                return Learner.model_validate(stored)
             row = await db.get(LearnerRow, learner_id, with_for_update=True)
             if row is None:
                 raise LookupError(learner_id)
-            new = patch.apply(Learner.model_validate(row), datetime.now(UTC))
+            new = patch.apply(Learner.model_validate(row), datetime.now(UTC), edited_at)
             for name in _WRITABLE:
                 setattr(row, name, getattr(new, name))
             row.preferences = new.preferences.model_dump(mode="json", exclude_none=True)
+            row.edited_at = {k: v.isoformat() for k, v in new.edited_at.items()}
             await db.flush()
             await db.refresh(row)  # picks up updated_at from the trigger
-            return Learner.model_validate(row)
+            updated = Learner.model_validate(row)
+            await remember(db, idem, updated.model_dump(mode="json"))
+            return updated
 
     async def history(self, learner_id: UUID) -> History:
-        async with self._sessions() as db:
+        async with self._reads() as db:
             counts = (await db.execute(sessions_by_tutor_statement(learner_id))).all()
             last = (await db.execute(last_session_statement(learner_id))).first()
             notes = (await db.execute(last_notes_statement(learner_id))).first()
@@ -104,6 +127,38 @@ def last_notes_statement(learner_id: UUID):
             .where(s.learner_id == learner_id, s.notes_for_next_time.is_not(None))
             .order_by(s.started_at.desc())
             .limit(1))
+
+
+class InMemoryLearners:
+    """The same in memory, for tests: profiles by id, keyed writes through
+    the shared `InMemoryKeys`."""
+
+    def __init__(self, keys: InMemoryKeys | None = None) -> None:
+        self.rows: dict[UUID, Learner] = {}
+        self.histories: dict[UUID, History] = {}
+        self.keys = keys or InMemoryKeys()
+
+    async def get_or_create(self, user: AuthUser) -> Learner:
+        if user.id not in self.rows:
+            self.rows[user.id] = Learner(id=user.id, display_name=first_name(user.full_name))
+        return self.rows[user.id]
+
+    async def update(self, learner_id: UUID, patch: LearnerPatch, *,
+                     idem: Idem | None = None,
+                     edited_at: datetime | None = None) -> Learner:
+        if (stored := self.keys.claim(idem)) is not None:
+            return Learner.model_validate(stored)
+        try:
+            new = patch.apply(self.rows[learner_id], datetime.now(UTC), edited_at)
+        except Exception:
+            self.keys.forget(idem)
+            raise
+        self.rows[learner_id] = new
+        self.keys.remember(idem, new.model_dump(mode="json"))
+        return new
+
+    async def history(self, learner_id: UUID) -> History:
+        return self.histories.get(learner_id, History())
 
 
 def get_learner_repo() -> LearnerRepository:

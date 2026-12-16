@@ -4,7 +4,6 @@ No test here touches the network or a database (see tests/integration)."""
 
 import asyncio
 import time
-from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
 import jwt
@@ -15,10 +14,12 @@ from fastapi.testclient import TestClient
 from app.brain.repository import InMemoryMemories, get_memory_repo
 from app.brain.review import get_review_spawner
 from app.brain.session import get_brain_factory
+from app.content.topics import ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
-from app.core.security import AuthUser, TokenVerifier, get_verifier
-from app.learners.repository import get_learner_repo
-from app.learners.schemas import History, Learner, LearnerPatch, first_name
+from app.core.idempotency import InMemoryKeys
+from app.core.security import TokenVerifier, get_verifier
+from app.learners.repository import InMemoryLearners, get_learner_repo
+from app.learners.schemas import Learner
 from app.main import app
 from app.notebook import repository as notebook_repository
 from app.notebook.repository import InMemoryNotebook, get_notebook_repo
@@ -78,22 +79,8 @@ def bearer(token: str | None = None) -> dict[str, str]:
     return {"Authorization": f"Bearer {token or make_token()}"}
 
 
-class FakeLearners:
-    def __init__(self) -> None:
-        self.rows: dict[UUID, Learner] = {}
-        self.histories: dict[UUID, History] = {}
-
-    async def get_or_create(self, user: AuthUser) -> Learner:
-        if user.id not in self.rows:
-            self.rows[user.id] = Learner(id=user.id, display_name=first_name(user.full_name))
-        return self.rows[user.id]
-
-    async def update(self, learner_id: UUID, patch: LearnerPatch) -> Learner:
-        self.rows[learner_id] = patch.apply(self.rows[learner_id], datetime.now(UTC))
-        return self.rows[learner_id]
-
-    async def history(self, learner_id: UUID) -> History:
-        return self.histories.get(learner_id, History())
+# The in-memory learners (app/learners/repository.py), by their old name.
+FakeLearners = InMemoryLearners
 
 
 class MemoryRecorder:
@@ -170,13 +157,27 @@ class RecordingBrain:
 
 
 @pytest.fixture
-def learners() -> FakeLearners:
-    return FakeLearners()
+def keys() -> InMemoryKeys:
+    """The idempotency keys, one table for every in-memory repository."""
+    return InMemoryKeys()
 
 
 @pytest.fixture
-def memories() -> InMemoryMemories:
-    return InMemoryMemories()
+def learners(keys: InMemoryKeys) -> FakeLearners:
+    return FakeLearners(keys)
+
+
+@pytest.fixture
+def memories(keys: InMemoryKeys) -> InMemoryMemories:
+    memories = InMemoryMemories()
+    memories.keys = keys
+    return memories
+
+
+@pytest.fixture
+def content_cache() -> ContentCache:
+    """A fresh content cache per test: the topics come from that test's repo."""
+    return ContentCache()
 
 
 @pytest.fixture
@@ -191,10 +192,10 @@ def notebook() -> InMemoryNotebook:
 
 
 @pytest.fixture
-def topics(memories: InMemoryMemories) -> InMemoryTopics:
+def topics(memories: InMemoryMemories, keys: InMemoryKeys) -> InMemoryTopics:
     """The topics of content.json; words kept through "Merken" land in
     `memories`, as the tutor's do."""
-    return InMemoryTopics(memories)
+    return InMemoryTopics(memories, keys=keys)
 
 
 @pytest.fixture(autouse=True)
@@ -221,7 +222,8 @@ def _no_hosted_notebook(monkeypatch):
 
 @pytest.fixture
 def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
-           notebook: InMemoryNotebook, topics: InMemoryTopics):
+           notebook: InMemoryNotebook, topics: InMemoryTopics,
+           content_cache: ContentCache):
     MemoryRecorder.instances.clear()
     RecordingBrain.instances.clear()
     app.dependency_overrides[get_settings] = lambda: settings(live_voices="cedar,marin")
@@ -233,5 +235,6 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
     app.dependency_overrides[get_review_spawner] = lambda: reviews.append
     app.dependency_overrides[get_notebook_repo] = lambda: notebook
     app.dependency_overrides[get_topic_repo] = lambda: topics
+    app.dependency_overrides[get_content_cache] = lambda: content_cache
     yield TestClient(app)
     app.dependency_overrides.clear()
