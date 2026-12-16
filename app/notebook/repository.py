@@ -1,5 +1,6 @@
-"""Reading what the notebook shows. Read-only: each call is one short session,
-like app/learners/repository.py. Every statement names the learner, so a
+"""Reading what the notebook shows. Read-only: each call is one short session
+without a transaction (app/core/db.py `read_only`), and the overview's
+independent statements run at once (`concurrently`). Every statement names the learner, so a
 learner only ever reads their own rows (tests/test_notebook_sql.py compiles
 each one and checks).
 
@@ -17,7 +18,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.models import LearnerMistakeRow, LearnerWordRow, SessionFindingRow
 from app.brain.repository import LOST_AFTER
-from app.core.db import get_sessionmaker
+from app.core.db import concurrently, get_sessionmaker, read_only
 from app.sessions.models import SessionTurnRow, TutorSessionRow, session_tutor
 from app.tutor.registry import TutorId
 
@@ -343,19 +344,34 @@ def _saved(r) -> SavedWordRow:
     return SavedWordRow(r.id, r.lemma, r.pos, r.article, r.gloss, r.saved_at)
 
 
+# How many connections one overview may hold at once (the pool has 5 + 5).
+OVERVIEW_AT_ONCE = 4
+
+
 class SqlNotebookRepository:
-    def __init__(self, sessions: async_sessionmaker[AsyncSession]) -> None:
-        self._sessions = sessions
+    def __init__(self, sessions: async_sessionmaker[AsyncSession],
+                 reads: async_sessionmaker[AsyncSession] | None = None) -> None:
+        self._sessions = reads or read_only(sessions)
 
     async def overview(self, learner_id: UUID, now: datetime) -> Overview:
-        async with self._sessions() as db:
-            count, seconds = (await db.execute(totals_statement(learner_id))).one()
-            words, saved = (await db.execute(word_totals_statement(learner_id))).one()
-            latest = (await db.execute(latest_statement(learner_id))).first()
-            latest_done = (await db.execute(latest_statement(learner_id, done=True))).first()
-            recent = (await db.execute(recent_statement(learner_id, now))).all()
-            mistakes = (await db.execute(mistakes_statement(learner_id))).all()
-            tutors = await _tutors(db, learner_id, [latest.id] if latest else [])
+        async def latest_and_tutor(db):
+            row = (await db.execute(latest_statement(learner_id))).first()
+            return row, await _tutors(db, learner_id, [row.id] if row else [])
+
+        totals, word_totals, (latest, tutors), latest_done, recent, mistakes = (
+            await concurrently(
+                self._sessions,
+                lambda db: _one(db, totals_statement(learner_id)),
+                lambda db: _one(db, word_totals_statement(learner_id)),
+                latest_and_tutor,
+                lambda db: _first(db, latest_statement(learner_id, done=True)),
+                lambda db: _all(db, recent_statement(learner_id, now)),
+                lambda db: _all(db, mistakes_statement(learner_id)),
+                limit=OVERVIEW_AT_ONCE,
+            )
+        )
+        count, seconds = totals
+        words, saved = word_totals
         return Overview(
             conversations=count or 0, seconds=float(seconds or 0),
             words=words or 0, saved=saved or 0,
@@ -421,6 +437,18 @@ class SqlNotebookRepository:
             findings=[_finding(f) for f in findings],
             saved=[_saved(w) for w in saved],
         )
+
+
+async def _one(db: AsyncSession, statement):
+    return (await db.execute(statement)).one()
+
+
+async def _first(db: AsyncSession, statement):
+    return (await db.execute(statement)).first()
+
+
+async def _all(db: AsyncSession, statement):
+    return (await db.execute(statement)).all()
 
 
 def _mistake(r) -> MistakeRow:

@@ -26,6 +26,19 @@ class Settings(BaseSettings):
     live_debug_audio: bool = False
     supabase_url: str
     database_url: SecretStr
+    # The connection pool. DATABASE_URL is Supabase's session pooler, which
+    # gives each of our connections its own Postgres connection and caps them
+    # at the project's pool size (15 by default on Nano/Micro): 5 + 5 stays
+    # well inside it, with room for scripts. A request waits at most
+    # `db_pool_timeout` s for a connection, then answers 503.
+    db_pool_size: int = Field(5, ge=1, le=15)
+    db_max_overflow: int = Field(5, ge=0, le=15)
+    db_pool_timeout: float = Field(10.0, gt=0)
+    # Connections older than this are replaced (the pooler or Postgres may drop
+    # long-idle ones; pre-ping catches the rest).
+    db_pool_recycle: int = Field(1800, ge=60)
+    # The longest one statement may run.
+    db_command_timeout: float = Field(15.0, gt=0)
     # Nico's Brain (app/brain/): memory between sessions, live analysis and the
     # review after each session. Off, every delegation still gets an answer.
     brain_enabled: bool = False
