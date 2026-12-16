@@ -81,6 +81,16 @@ Each is its own clip, built the same way, in
 ../german-tutor-mobile/audio_masters/placement/. Recording one rebuilds those
 only.
 
+The warm-up before a call (`warmup_*`, 2026-12-16) says one line as it opens
+and one of two as the learner starts, in turn. Each is its own clip, built the
+same way, in ../german-tutor-mobile/audio_masters/warmup/. Recording one
+rebuilds those only.
+
+API_SPEND_LOG=FILE (a CSV) logs what each recording session costs (GPT-Live's
+billed seconds, at USD_PER_MIN), and API_BUDGET_USD=N stops before a session
+once the log's total has reached N (2026-12-16). Without them nothing is
+logged or stopped, as before.
+
 --splice-only rebuilds every clip from the takes without recording, e.g. to
 change the pause; --build-only rebuilds just the onboarding clips, or just the
 mic page's or the placement check's if a `mic_*` or `placement_*` line is
@@ -108,6 +118,7 @@ checked by test/screens/onboarding_lines_test.dart.
 
 import asyncio
 import base64
+import csv
 import json
 import math
 import os
@@ -118,6 +129,7 @@ import time
 import wave
 from array import array
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 import websockets
@@ -271,9 +283,19 @@ PLACEMENT = {
     "placement_m_letzte": "Und die letzte!",
     "placement_m_fertig": "Fertig! Mal sehen…",
 }
+# The warm-up before a call (2026-12-16): one line as it opens, every time,
+# and one of two, in turn, as the learner starts ("Los geht's", "Direkt
+# starten"); the call connects while it plays. The words must match the
+# tutor's WarmUpScript (german-tutor-mobile/lib/screens/warm_up_lines.dart);
+# the clip is named after the part after "warmup_", in audio_masters/warmup/.
+WARMUP = {
+    "warmup_opening": "Bevor wir anfangen: ein paar Dinge für heute.",
+    "warmup_go_a": "Bereit? Dann los!",
+    "warmup_go_b": "Gut, fangen wir an!",
+}
 LINES = {
     **GREETINGS, "invite": INVITE, "willkommen": WELCOME, **ONBOARDING, **MIC,
-    **PLACEMENT,
+    **PLACEMENT, **WARMUP,
 }
 
 # How the replies are paced: nobody is in a hurry.
@@ -669,6 +691,18 @@ DELIVERY = {
     # `onboarding_style` (2026-12-13): alone, it kept coming out in a tone
     # unlike his other lines, whatever the delivery said. Its take was cut from
     # a longer passage: record_together.py in the same folder.
+    # The warm-up (2026-12-16): any level hears them, an A0 learner too.
+    "warmup_opening": "as a warm, calm lead-in to someone just before your "
+    "conversation together starts, with a smile in your voice, a short pause "
+    "after the colon, then 'ein paar Dinge für heute' as one smooth phrase with "
+    f"no pause inside it. {_SLOW}. {_CLEAR_START}",
+    "warmup_go_a": "as a bright, warm, easy 'let's go' to someone who is ready "
+    "to start talking with you, with a smile in your voice, a short, natural "
+    f"pause after 'Bereit?', then 'Dann los!' brightly, not rushed. {_CALM}. "
+    f"{_CLEAR_START}",
+    "warmup_go_b": "as a bright, warm, easy 'let's go' to someone who is ready "
+    "to start talking with you, with a smile in your voice, as one smooth phrase "
+    f"with no pause inside it, not rushed. {_CALM}. {_CLEAR_START}",
 }
 
 RATE = 24000
@@ -719,8 +753,67 @@ CLIPS = MASTERS / "greetings"
 ONBOARDING_CLIPS = MASTERS / "onboarding"
 MIC_CLIPS = MASTERS / "mic"
 PLACEMENT_CLIPS = MASTERS / "placement"
+WARMUP_CLIPS = MASTERS / "warmup"
 # The masters this run wrote, for build_clips().
 WRITTEN: list[Path] = []
+
+# What a recording session costs (2026-12-16, API_SPEND_LOG / API_BUDGET_USD):
+# GPT-Live bills by the minute, and says how many seconds it has billed
+# (`session.usage.updated`); a session that doesn't say is counted by its own
+# length, OpenAI's clock running about 5 % fast (measured 2026-11-30).
+USD_PER_MIN = 0.05
+CLOCK = 1.055
+SPEND_FIELDS = (
+    "when_utc", "what", "tutor", "session_s", "billed_s", "cost_usd", "total_usd",
+)
+
+
+def spent() -> float:
+    """What the spend log (API_SPEND_LOG) has so far, in USD; 0 without one."""
+    log = os.environ.get("API_SPEND_LOG")
+    if not log or not Path(log).exists():
+        return 0.0
+    with open(log, newline="") as f:
+        return sum(float(row["cost_usd"]) for row in csv.DictReader(f))
+
+
+def budget() -> float | None:
+    """The most all recording may cost (API_BUDGET_USD); None: no limit."""
+    limit = os.environ.get("API_BUDGET_USD")
+    return float(limit) if limit else None
+
+
+def over_budget() -> bool:
+    """Whether the spend log has reached the budget: no session starts then."""
+    limit = budget()
+    return limit is not None and spent() >= limit
+
+
+def log_spend(what: str, session_s: float, billed_s: float | None) -> float:
+    """Logs one session (its length, what GPT-Live billed) and returns its
+    cost in USD; written to API_SPEND_LOG if set."""
+    billed = billed_s if billed_s else session_s * CLOCK
+    cost = billed / 60 * USD_PER_MIN
+    log = os.environ.get("API_SPEND_LOG")
+    if log:
+        total = spent() + cost
+        new = not Path(log).exists()
+        Path(log).parent.mkdir(parents=True, exist_ok=True)
+        with open(log, "a", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=SPEND_FIELDS)
+            if new:
+                w.writeheader()
+            w.writerow({
+                "when_utc": datetime.now(UTC).strftime("%Y-%m-%d %H:%M:%S"),
+                "what": what,
+                "tutor": TUTOR.id,
+                "session_s": f"{session_s:.1f}",
+                "billed_s": "" if billed_s is None else f"{billed_s:.1f}",
+                "cost_usd": f"{cost:.5f}",
+                "total_usd": f"{total:.5f}",
+            })
+    return cost
+
 
 INSTRUCTIONS = """\
 You are Nico, a warm, patient German tutor with a calm voice. You are
@@ -755,11 +848,11 @@ def use_tutor(tutor: str) -> None:
     the words and the deliveries, the voice, the anchor, and the folders. Nico
     changes nothing."""
     global TUTOR, TAKES, CANDIDATES, CLIPS, ONBOARDING_CLIPS, MIC_CLIPS
-    global PLACEMENT_CLIPS, INSTRUCTIONS
+    global PLACEMENT_CLIPS, WARMUP_CLIPS, INSTRUCTIONS
     if tutor == TUTOR.id:
         return
     before, TUTOR = TUTOR, TUTORS[tutor]
-    for words in (GREETINGS, ONBOARDING, MIC, PLACEMENT, LINES, DELIVERY):
+    for words in (GREETINGS, ONBOARDING, MIC, PLACEMENT, WARMUP, LINES, DELIVERY):
         for name, text in words.items():
             words[name] = text.replace(before.name, TUTOR.name)
     assert before.anchor in INSTRUCTIONS
@@ -769,6 +862,7 @@ def use_tutor(tutor: str) -> None:
     audio = MASTERS / TUTOR.id
     CLIPS, ONBOARDING_CLIPS = audio / "greetings", audio / "onboarding"
     MIC_CLIPS, PLACEMENT_CLIPS = audio / "mic", audio / "placement"
+    WARMUP_CLIPS = audio / "warmup"
 
 
 def session_start(model: str, voice: str, name: str) -> dict:
@@ -801,8 +895,13 @@ async def record(
     much audio had arrived when it came (both in ms), the size of each audio
     chunk as it came (in samples), and the model and voice GPT-Live says it
     used. The audio comes nonstop, silence
-    included, so he's done once it has been quiet for a while."""
+    included, so he's done once it has been quiet for a while.
+
+    How long the session took and what GPT-Live billed for it (or None) are
+    left in USAGE, for the spend log."""
     audio, deltas, chunks, served = bytearray(), [], [], {}
+    USAGE.update(session_s=0.0, billed_s=None)
+    opened = time.monotonic()
     async with websockets.connect(
         url, additional_headers={"Authorization": f"Bearer {key}"}, max_size=None
     ) as ws:
@@ -840,6 +939,10 @@ async def record(
                         "end_ms": e.get("end_ms"),
                         "audio_ms": round(len(audio) / 2 / RATE * 1000),
                     })
+                elif kind == "session.usage.updated":
+                    seconds = (e.get("usage") or {}).get("seconds")
+                    if isinstance(seconds, (int, float)):
+                        USAGE["billed_s"] = float(seconds)
                 elif kind == "session.started":
                     said = e.get("session") or e
                     out = (said.get("audio") or {}).get("output") or {}
@@ -850,7 +953,12 @@ async def record(
         finally:
             feeder.cancel()
             await ws.send(json.dumps({"type": "session.close"}))
+            USAGE["session_s"] = time.monotonic() - opened
     return bytes(audio), deltas, chunks, served
+
+
+# The last session's length and billed seconds (record()).
+USAGE: dict = {"session_s": 0.0, "billed_s": None}
 
 
 def trim(
@@ -1351,6 +1459,20 @@ def placement() -> None:
     )
 
 
+def warmup() -> None:
+    """Writes each warm-up line's clip: its take alone, as loud as every
+    clip."""
+    WARMUP_CLIPS.mkdir(parents=True, exist_ok=True)
+    print(f"Warm-up clips -> {WARMUP_CLIPS}")
+    for name in WARMUP:
+        alone(name, WARMUP_CLIPS / f"{name.removeprefix('warmup_')}.wav")
+    print(
+        "Re-time anything that moved in the tutor's WarmUpScript "
+        "(german-tutor-mobile/lib/screens/warm_up_lines.dart, Emma's in "
+        "lib/tutors/emma/emma_warm_up.dart)."
+    )
+
+
 def alone(name: str, out: Path) -> None:
     """Writes the take [name] on its own to [out], as loud as every clip
     (LEVEL), with its seams smoothed, a fade at each end and no pause longer
@@ -1412,6 +1534,8 @@ async def main() -> None:
             mic()
         if any(n in PLACEMENT for n in names):
             placement()
+        if any(n in WARMUP for n in names):
+            warmup()
         if not names or any(n in ONBOARDING for n in names):
             onboarding()
         build_clips()
@@ -1432,9 +1556,15 @@ async def main() -> None:
         print(f"model {s.live_model}, voice {voice}\n")
     for name in names:
         line = LINES[name]
+        if over_budget():
+            print(f"Stopped before {name}: the spend log has reached "
+                  f"API_BUDGET_USD ({spent():.3f} of {budget():.2f} USD).")
+            break
         print(f"{name}: {line}")
         pcm, deltas, chunks, served = await record(
             s.live_endpoint, key, session_start(s.live_model, voice, name))
+        cost = log_spend(name, USAGE["session_s"], USAGE["billed_s"])
+        print(f"    session {USAGE['session_s']:.1f} s, about {cost:.4f} USD")
         if not pcm:
             print("    no audio came back\n")
             continue
@@ -1491,7 +1621,8 @@ async def main() -> None:
     # Rebuild only what the takes recorded feed (everything for --splice-only),
     # so recording onboarding lines leaves the approved greeting clips alone.
     if splice_only or any(
-        n not in ONBOARDING and n not in MIC and n not in PLACEMENT for n in names
+        n not in ONBOARDING and n not in MIC and n not in PLACEMENT
+        and n not in WARMUP for n in names
     ):
         splice(gap)
     if splice_only or any(n in ONBOARDING for n in names):
@@ -1500,6 +1631,8 @@ async def main() -> None:
         mic()
     if any(n in PLACEMENT for n in names):
         placement()
+    if any(n in WARMUP for n in names):
+        warmup()
     build_clips()
 
 
