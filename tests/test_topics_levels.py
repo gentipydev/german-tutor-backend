@@ -8,7 +8,14 @@ from itertools import pairwise
 import pytest
 
 from app.topics.content import topics
-from app.topics.spec import LEVEL_SPEC, LEVELS, main_sentences, metrics, problems, sentences
+from app.topics.spec import (
+    LEVEL_SPEC,
+    LEVELS,
+    main_sentences,
+    metrics,
+    problems,
+    sentences,
+)
 
 TOPICS = topics()
 BY_LEVEL = {level: [t for t in TOPICS if t.level == level] for level in LEVELS}
