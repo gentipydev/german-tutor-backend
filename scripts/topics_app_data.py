@@ -1,7 +1,8 @@
-"""Writes the topics into the mobile app, for `TOPICS_LOCAL=true` (a phone
-without the backend's topics): `assets/topics/topics.json`, each topic as
-GET /v1/topics/{id} sends it (without the learner's own fields: help, saved,
-progress), from app/topics/content.json through the routes' own models.
+"""Writes the topics the mobile app's tests take as this backend's answers:
+`test/topics/topics.json`, each topic as GET /v1/topics/{id} sends it
+(without the learner's own fields: help, saved, progress), from
+app/topics/content.json through the routes' own models. The app itself has
+no copy: it reads the topics from Supabase through this backend.
 
     uv run python scripts/topics_app_data.py ../german-tutor-mobile
     uv run python scripts/topics_app_data.py ../german-tutor-mobile --check
@@ -18,7 +19,7 @@ from app.api.routes.topics import _summary  # noqa: E402
 from app.topics.content import topics  # noqa: E402
 from app.topics.schemas import TopicDetail  # noqa: E402
 
-ASSET = Path("assets/topics/topics.json")
+ASSET = Path("test/topics/topics.json")
 _LEARNERS_OWN = ("help", "saved", "progress")
 
 
@@ -40,7 +41,7 @@ def main() -> int:
     text = app_data()
     if "--check" in sys.argv:
         same = path.exists() and path.read_text(encoding="utf-8") == text
-        print("the app's topics match content.json" if same
+        print("the app's test topics match content.json" if same
               else f"{path} is out of date: run scripts/topics_app_data.py")
         return 0 if same else 1
     path.parent.mkdir(parents=True, exist_ok=True)
