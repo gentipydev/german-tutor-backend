@@ -148,9 +148,9 @@ class DialogueStep(_Strict):
         return sum(1 for line in self.lines if line.choices is not None)
 
     def says(self, text: str) -> bool:
-        """Whether `text` is one of its lines, or the right reply at a
-        choice."""
-        return any(line.de == text or (line.choices and line.choices[0].de == text)
+        """Whether `text` is said in it: in one of its lines, or in the right
+        reply at a choice (a word's example is the sentence that uses it)."""
+        return any(text in (line.de or "") or (line.choices and text in line.choices[0].de)
                    for line in self.lines)
 
 

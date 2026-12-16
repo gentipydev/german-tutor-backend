@@ -23,7 +23,9 @@ def with_prepared(store) -> None:
 
 def test_the_format_is_its_steps():
     assert PREPARED.format == "prepare" and PREPARED.questions == 2 + 1 + 1 + 5
-    assert all(t.format == "training" for t in topics())
+    young = {"A0", "A1", "A2"}
+    assert {t.format for t in topics() if t.level.value in young} == {"training"}
+    assert {t.format for t in topics() if t.level.value not in young} == {"prepare"}
     with pytest.raises(ValidationError, match="other format"):
         TopicContent.model_validate(prepared(format="training"))
 
@@ -109,7 +111,9 @@ def test_the_trainings_alone_for_older_apps_every_format_with_v2(client, topics)
     h = bearer()
     old = client.get("/v1/content/topics", headers=h)
     new = client.get("/v1/content/topics?v=2", headers=h)
-    assert [t["format"] for t in old.json()["topics"]] == ["training"] * (len(topics.authored) - 1)
+    assert [t["id"] for t in old.json()["topics"]] == [
+        t.id for t in topics.authored if t.format == "training"]
+    assert {t["format"] for t in new.json()["topics"]} == {"training", "prepare"}
     assert new.json()["topics"][-1]["id"] == "probe_debate"
     assert new.json() == body_of(topics.authored, FORMATS_V2).model_dump(mode="json")
     assert old.headers["etag"] != new.headers["etag"]
@@ -126,7 +130,8 @@ def test_the_old_list_route_holds_the_trainings(client, topics):
     with_prepared(topics)
     h = bearer()
     ids = [t["id"] for t in client.get("/v1/topics", headers=h).json()["topics"]]
-    assert "probe_debate" not in ids and ids == [t.id for t in topics.authored[:-1]]
+    assert "probe_debate" not in ids
+    assert ids == [t.id for t in topics.authored if t.format == "training"]
     # The learner's own part covers every topic.
     mine = client.get("/v1/me/topics", headers=h).json()["topics"]
     assert [t["id"] for t in mine] == [t.id for t in topics.authored]
@@ -134,7 +139,8 @@ def test_the_old_list_route_holds_the_trainings(client, topics):
 
 def test_served_keeps_the_order_and_the_format_asked_for():
     every = [*topics(), PREPARED]
-    assert [t.id for t in served(every, FORMATS_V1)] == [t.id for t in topics()]
+    assert [t.id for t in served(every, FORMATS_V1)] == [
+        t.id for t in topics() if t.format == "training"]
     assert [t.id for t in served(every, FORMATS_V2)] == [t.id for t in every]
 
 

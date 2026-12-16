@@ -72,9 +72,9 @@ LEVELS = list(LEVEL_SPEC)
 
 
 def sentences(text: str) -> list[str]:
-    """The sentences of a text (split after . ! ? and before a capital or
-    the end)."""
-    parts = re.split(r"(?<=[.!?…])\s+(?=[\"„A-ZÄÖÜ0-9])", text.strip())
+    """The sentences of a text: split after . ! ? (or after one and a closing
+    quote) where a capital, a number or an opening quote follows."""
+    parts = re.split(r"(?:(?<=[.!?…])|(?<=[.!?…][“\"]))\s+(?=[\"„A-ZÄÖÜ0-9])", text.strip())
     return [p for p in (part.strip() for part in parts) if p]
 
 

@@ -62,7 +62,7 @@ def test_a_repeated_merken_gets_its_first_answer(client, memories):
 
 @pytest.mark.parametrize("second", [
     ("PATCH", "/v1/me", {"preferences": {"speaking_pace": "natural"}}),
-    ("POST", "/v1/topics/arzt/progress", {"correct": 10, "total": 14}),
+    ("POST", "/v1/topics/arzt/progress", {"correct": 10, "total": 15}),
     ("POST", "/v1/topics/baecker/progress", {"correct": 11, "total": 14}),
 ])
 def test_the_same_key_for_another_request_is_refused(client, second):

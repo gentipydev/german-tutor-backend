@@ -27,9 +27,10 @@ def test_the_topics_come_whole_with_their_version_as_etag(client):
     r = client.get("/v1/content/topics", headers=bearer())
     assert r.status_code == 200, r.text
     body = r.json()
-    assert [t["id"] for t in body["topics"]] == ["baecker", "arzt", "wochenende", "bahnhof"]
+    assert [t["id"] for t in body["topics"]] == [
+        t.id for t in topics() if t.format == "training"]
     first = body["topics"][0]
-    assert first["step_count"] == len(first["steps"]) == 9 and first["questions"] == 14
+    assert first["step_count"] == len(first["steps"]) == 5 and first["questions"] == 7
     # Nothing of the learner's: that comes with GET /v1/me/topics.
     assert not {"help", "saved", "progress"} & first.keys()
     assert r.headers["etag"] == f'"{body["version"]}"'

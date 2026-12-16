@@ -10,7 +10,10 @@ from app.learners.schemas import CefrLevel, Learner
 from app.topics.content import topics
 from tests.conftest import bearer, make_token
 
-IDS = ["baecker", "arzt", "wochenende", "bahnhof"]
+IDS = [t.id for t in topics()]
+# What the old list route holds: the trainings (A0–A2), in order.
+TRAININGS = [t.id for t in topics() if t.format == "training"]
+TOTAL = {t.id: t.questions for t in topics()}
 
 
 def learner(learners, level: str = "A2") -> tuple[UUID, dict[str, str]]:
@@ -19,23 +22,27 @@ def learner(learners, level: str = "A2") -> tuple[UUID, dict[str, str]]:
     return sub, bearer(make_token(sub))
 
 
-def finish(client, h, topic: str = "baecker", correct: int = 10, total: int = 14):
+def finish(client, h, topic: str = "baecker", correct: int = 10, total: int | None = None):
+    total = TOTAL.get(topic, 14) if total is None else total
     return client.post(f"/v1/topics/{topic}/progress", headers=h,
                        json={"correct": correct, "total": total})
 
 
 # ---- The list ---------------------------------------------------------------------------
 
-def test_the_four_topics_in_order(client, learners):
+def test_the_trainings_in_order(client, learners):
     _, h = learner(learners)
     r = client.get("/v1/topics", headers=h)
     assert r.status_code == 200, r.text
     body = r.json()
-    assert [t["id"] for t in body["topics"]] == IDS
+    assert [t["id"] for t in body["topics"]] == TRAININGS
     first = body["topics"][0]
-    assert first["title_de"] == "Beim Bäcker" and first["drawing"] == "bakery"
-    assert first["level"] == "A1" and first["minutes"] == 4
-    assert first["step_count"] == 9 and first["questions"] == 14
+    assert first["title_de"] == "Hallo!" and first["drawing"] == "hallo"
+    assert first["level"] == "A0" and first["minutes"] == 2
+    assert first["step_count"] == 5 and first["questions"] == TOTAL["hallo"]
+    baecker = next(t for t in body["topics"] if t["id"] == "baecker")
+    assert (baecker["drawing"], baecker["level"], baecker["step_count"],
+            baecker["questions"]) == ("bakery", "A1", 9, 14)
     assert all(t["progress"] is None for t in body["topics"])
     # The list carries no steps: they come with one topic.
     assert "steps" not in first
@@ -153,7 +160,7 @@ def test_a_better_score_becomes_the_best_a_worse_one_only_the_last(client, learn
     assert same["improved"] is False and same["progress"]["times_done"] == 4
 
 
-@pytest.mark.parametrize(("correct", "total"), [(15, 14), (5, 13), (5, 15), (-1, 14),
+@pytest.mark.parametrize(("correct", "total"), [(16, 15), (5, 14), (5, 16), (-1, 15),
                                                 (0, 0)])
 def test_a_score_that_cant_be_is_422(client, learners, topics, correct, total):
     sub, h = learner(learners)
@@ -273,5 +280,6 @@ def test_no_test_can_reach_the_hosted_database():
         SqlTopicRepository(None)  # type: ignore[arg-type]
 
 
-def test_the_content_the_routes_serve_is_content_json():
-    assert [t.id for t in topics()] == IDS
+def test_the_content_the_routes_serve_is_content_json(client):
+    every = client.get("/v1/content/topics?v=2", headers=bearer()).json()["topics"]
+    assert [t["id"] for t in every] == IDS
