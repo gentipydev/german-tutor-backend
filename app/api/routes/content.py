@@ -7,7 +7,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel
 
-from app.content.topics import SET, ContentCache, TopicsContent, get_content_cache
+from app.content.topics import ContentCache, TopicsContent, get_content_cache
 from app.core.security import AuthUser, auth_user
 from app.topics.repository import TopicRepository, get_topic_repo
 
@@ -27,7 +27,7 @@ class Manifest(BaseModel):
 
 
 async def manifest_of(cache: ContentCache, repo: TopicRepository) -> dict[str, str]:
-    return {SET: (await cache.topics(repo.content)).version}
+    return (await cache.topics(repo.content)).versions()
 
 
 @router.get("/content/manifest")
@@ -39,10 +39,12 @@ async def manifest(_: User, cache: Cache, repo: Repo) -> Manifest:
 
 @router.get("/content/topics")
 async def topics_content(_: User, response: Response, cache: Cache,
-                         repo: Repo) -> TopicsContent:
-    """Every topic in order, steps included, with the version (also the
-    ETag)."""
+                         repo: Repo, v: int = 1) -> TopicsContent:
+    """The topics in order, steps included, with the version (also the
+    ETag): the trainings alone (the set `topics`, for apps from before round
+    2), or with `?v=2` every format (the set `topics.v2`)."""
     snapshot = await cache.topics(repo.content)
-    response.headers["ETag"] = f'"{snapshot.version}"'
+    body = snapshot.everything if v >= 2 else snapshot.body
+    response.headers["ETag"] = f'"{body.version}"'
     response.headers["Cache-Control"] = CONTENT_CACHE_CONTROL
-    return snapshot.body
+    return body

@@ -78,11 +78,12 @@ def test_a_topic_has_its_steps_in_order(client, learners):
     assert body["step_count"] == len(body["steps"]) == 9
     assert body["questions"] == 14 and body["saved"] == [] and body["progress"] is None
     words = body["steps"][0]["words"]
-    assert words[2] == {"de": "Brezel", "article": "die", "pos": "noun",
-                        "plural": "Brezeln", "en": "pretzel"}
+    assert {k: words[2][k] for k in ("de", "article", "pos", "plural", "en")} == {
+        "de": "Brezel", "article": "die", "pos": "noun", "plural": "Brezeln",
+        "en": "pretzel"}
     # A verb has neither article nor plural: both null.
-    assert words[6] == {"de": "bezahlen", "article": None, "pos": "verb",
-                        "plural": None, "en": "to pay"}
+    assert {k: words[6][k] for k in ("de", "article", "pos", "plural", "en")} == {
+        "de": "bezahlen", "article": None, "pos": "verb", "plural": None, "en": "to pay"}
     dialogue = body["steps"][1]
     assert dialogue["partner"] == {"de": "Verkäuferin", "en": "Shop assistant"}
     assert sum(1 for line in dialogue["lines"] if line["choices"]) == 4
@@ -94,13 +95,14 @@ def test_every_kind_comes_as_the_app_reads_it(client, learners):
     by_kind: dict = {}
     for s in steps:
         by_kind.setdefault(s["kind"], s)  # the first of each kind
-    assert by_kind["gap"] == {"kind": "gap", "sentence": "Der Zug fährt ___ Gleis 7.",
-                              "options": ["von", "nach", "mit"],
-                              "en": "The train leaves from platform 7."}
+    assert {k: by_kind["gap"][k] for k in ("kind", "sentence", "options", "en")} == {
+        "kind": "gap", "sentence": "Der Zug fährt ___ Gleis 7.",
+        "options": ["von", "nach", "mit"], "en": "The train leaves from platform 7."}
     assert by_kind["article"] == {"kind": "article", "noun": "Fahrkarte",
                                   "article": "die", "en": "the ticket"}
     assert by_kind["build"]["tiles"] == ["Wann", "fährt", "der"]
-    assert by_kind["match"]["pairs"][0] == {"de": "der Zug", "en": "train"}
+    assert {k: by_kind["match"]["pairs"][0][k] for k in ("de", "en")} == {
+        "de": "der Zug", "en": "train"}
 
 
 @pytest.mark.parametrize("topic", ["kochen", "BAECKER", "b", "x" * 60, "baecker;drop"])

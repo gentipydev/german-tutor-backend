@@ -28,6 +28,7 @@ from app.brain.base import OUR_PREFIX, FallbackBrain, LiveBrain, parse, refused_
 from app.core.config import Settings
 from app.learners.schemas import History, Learner
 from app.live.debug_log import LiveDebugLog
+from app.topics.schemas import TopicContent
 from app.tutor.persona import greeting_for, instructions_for
 from app.tutor.registry import Tutor
 
@@ -65,17 +66,19 @@ def session_start(
     history: History = History(),
     memory: Any = None,
     tutor: Tutor | None = None,
+    topic: TopicContent | None = None,
 ) -> dict:
     """The `session.start` for this learner. `memory` is their LearnerMemory
     (app/brain/memory.py) when the brain is on; `tutor` who speaks (default:
-    the one they chose)."""
+    the one they chose); `topic` the one they come from in the app's Themen
+    (one line more in the instructions)."""
     tutor = tutor or learner.tutor
     voice = voice_for(settings, learner, tutor)
     session: dict = {
         "model": settings.live_model,
         "instructions": instructions_for(
             learner, history, memory=memory, backend=settings.brain_enabled,
-            tutor=tutor,
+            tutor=tutor, topic=topic,
         ),
         "audio": {
             "format": {"type": "audio/pcm", "rate": SAMPLE_RATE},

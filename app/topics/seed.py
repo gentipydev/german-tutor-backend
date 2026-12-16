@@ -16,8 +16,10 @@ def _text(value: str) -> str:
 
 
 def step_content(step) -> dict:
-    """What `topic_steps.content` holds: the step without its kind (a column)."""
-    return step.model_dump(mode="json", exclude={"kind"}, exclude_none=True)
+    """What `topic_steps.content` holds: the step without its kind (a column)
+    and without what it leaves at its default (an unset note, a match
+    without pictures), so a seed only grows by what the content says."""
+    return step.model_dump(mode="json", exclude={"kind"}, exclude_defaults=True)
 
 
 def seed_sql(topics: Iterable[TopicContent]) -> str:

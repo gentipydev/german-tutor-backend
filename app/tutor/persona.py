@@ -22,6 +22,7 @@ from app.learners.schemas import (
     Pace,
     PlacementStatus,
 )
+from app.topics.schemas import TopicContent
 from app.tutor.registry import TUTORS, Tutor, TutorId
 
 _WHO = """\
@@ -157,11 +158,13 @@ def instructions_for(
     memory: object = None,
     backend: bool = False,
     tutor: Tutor | None = None,
+    topic: TopicContent | None = None,
 ) -> str:
     """The whole prompt. `memory` is the learner's LearnerMemory
     (app/brain/memory.py); `backend` says whether the brain answers
     delegations with their records; `tutor` who speaks (default: the one the
-    learner chose)."""
+    learner chose); `topic` the one they come from in the app's Themen
+    ("Diskutier es live"), which adds one line and nothing else."""
     tutor = tutor or learner.tutor
     sections = [
         _who(tutor),
@@ -170,9 +173,25 @@ def instructions_for(
         _teaching(learner),
         _memory(memory, learner),
         _continuity(history, now, tutor),
+        _topic(topic),
         _delegation(backend),
     ]
     return "\n".join(s for s in sections if s)
+
+
+def _topic(topic: TopicContent | None) -> str:
+    """The topic they have just prepared in the app and want to talk about:
+    one line. A debate topic is talked through from both sides, and the
+    tutor takes none."""
+    if topic is None:
+        return ""
+    if topic.format == "prepare":
+        return (f'They have just prepared the topic "{topic.title_de}" in the app (a short '
+                "text, key expressions, the arguments for both sides) and want to discuss it "
+                "with you: after greeting them, ask for their view and their reasons, bring "
+                "in the other side's strongest points, and take no side yourself.\n")
+    return (f'They have just practised the topic "{topic.title_de}" in the app and want to '
+            "use it with you: after greeting them, start a short role play on it.\n")
 
 
 def _who(tutor: Tutor) -> str:

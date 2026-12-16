@@ -1,8 +1,8 @@
 """Writes the topics the mobile app's tests take as this backend's answers:
-`test/topics/topics.json`, exactly the body of GET /v1/content/topics (every
-topic with its steps, and the content's version), from app/topics/content.json
-through the route's own models. The app itself has no copy: it loads the
-topics from the backend and keeps what it loaded.
+`test/topics/topics.json`, exactly the body of GET /v1/content/topics?v=2
+(every topic of every format with its steps, and the content's version), from
+app/topics/content.json through the route's own models. The app itself has no
+copy: it loads the topics from the backend and keeps what it loaded.
 
     uv run python scripts/topics_app_data.py ../german-tutor-mobile
     uv run python scripts/topics_app_data.py ../german-tutor-mobile --check
@@ -17,14 +17,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.content.topics import body_of  # noqa: E402
+from app.content.topics import FORMATS_V2, body_of  # noqa: E402
 from app.topics.content import topics  # noqa: E402
 
 ASSET = Path("test/topics/topics.json")
 
 
 def app_data() -> str:
-    body = body_of(topics())
+    body = body_of(topics(), FORMATS_V2)
     return json.dumps(body.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n"
 
 

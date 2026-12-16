@@ -1,13 +1,21 @@
 """What a topic is made of, and what the topic routes return.
 
-A topic is a short run of steps: its words, a dialogue, then exercises. The
-step types below validate the content (content.json, and the rows read back
-from `topic_steps`), so the app never gets a step it can't show. Everything
-the learner reads is German, with English for A0–A1 (`help`); every option
-list has its right answer first (the app shuffles)."""
+A topic comes in one of two formats:
 
+- **training** (A0–A2): its words, a dialogue, then exercises;
+- **prepare** ("Gespräch vorbereiten", B1–C2): a text to read with a few
+  questions, key expressions, exercises, then the arguments for both sides
+  of the question.
+
+The step types below validate the content (content.json, and the rows read
+back from `topic_steps`), so the app never gets a step it can't show.
+Everything the learner reads is German, with English for the help levels;
+every option list has its right answer first (the app shuffles). How long
+and how hard each level's topics are is in app/topics/spec.py."""
+
+import re
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, ClassVar, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
@@ -17,7 +25,19 @@ SLOT = "___"
 
 Article = Literal["der", "die", "das"]
 Pos = Literal["noun", "verb", "adjective", "adverb", "phrase", "other"]
-Drawing = Literal["bakery", "doctor", "weekend", "station"]
+Format = Literal["training", "prepare"]
+
+# What a preparation's exercise practises (B1–C2): the app names it above
+# the exercise.
+Skill = Literal["connector", "opinion", "register", "order", "expression", "synonym",
+                "idiom", "style"]
+
+# A topic's id, as routes and the live call's `?topic=` take it.
+TOPIC_ID = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
+
+# A drawing's id: the app draws the ones it knows and nothing for any other,
+# so new content never breaks an older app.
+DrawingId = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{1,40}$")]
 
 _Text = Annotated[str, Field(min_length=1, max_length=200)]
 _Short = Annotated[str, Field(min_length=1, max_length=80)]
@@ -27,15 +47,32 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+def _words(text: str) -> list[str]:
+    """The words of a sentence, lower case, without punctuation."""
+    return sorted(re.findall(r"[\wäöüÄÖÜß-]+", text.lower()))
+
+
+class Example(_Strict):
+    """Where a verb or phrase is used: a line of the topic's dialogue (the
+    app shows it in the word's plate), and its English for the help
+    levels."""
+
+    de: _Text
+    en: _Text
+
+
 class Word(_Strict):
     """A key word: as it's written (a noun without its article), its
-    article if it's a noun, and what it means."""
+    article if it's a noun, what it means, its drawing, and for a verb or a
+    phrase the line of the dialogue that uses it."""
 
     de: Annotated[str, Field(min_length=1, max_length=60)]
     article: Article | None = None
     pos: Pos
     plural: Annotated[str, Field(min_length=1, max_length=60)] | None = None
     en: _Short
+    drawing: DrawingId | None = None
+    example: Example | None = None
 
     @model_validator(mode="after")
     def _noun_has_article(self) -> "Word":
@@ -43,12 +80,20 @@ class Word(_Strict):
             raise ValueError("a noun has an article, and only a noun")
         if self.plural is not None and self.pos != "noun":
             raise ValueError("only a noun has a plural")
+        if self.example is not None and self.pos == "noun":
+            raise ValueError("a noun shows its plural, not an example")
         return self
 
 
 class WordsStep(_Strict):
     kind: Literal["words"] = "words"
-    words: Annotated[list[Word], Field(min_length=6, max_length=8)]
+    words: Annotated[list[Word], Field(min_length=5, max_length=10)]
+
+    @model_validator(mode="after")
+    def _different(self) -> "WordsStep":
+        if len({w.de for w in self.words}) != len(self.words):
+            raise ValueError("every word once")
+        return self
 
 
 class Partner(_Strict):
@@ -88,12 +133,12 @@ class Line(_Strict):
 class DialogueStep(_Strict):
     kind: Literal["dialogue"] = "dialogue"
     partner: Partner
-    lines: Annotated[list[Line], Field(min_length=4, max_length=16)]
+    lines: Annotated[list[Line], Field(min_length=3, max_length=16)]
 
     @model_validator(mode="after")
-    def _three_or_four_choices(self) -> "DialogueStep":
-        if not 3 <= self.choice_points <= 4:
-            raise ValueError("a dialogue asks for the learner's reply 3 or 4 times")
+    def _choices(self) -> "DialogueStep":
+        if not 1 <= self.choice_points <= 4:
+            raise ValueError("a dialogue asks for the learner's reply 1 to 4 times")
         if self.lines[0].who != "partner":
             raise ValueError("the partner speaks first")
         return self
@@ -102,14 +147,24 @@ class DialogueStep(_Strict):
     def choice_points(self) -> int:
         return sum(1 for line in self.lines if line.choices is not None)
 
+    def says(self, text: str) -> bool:
+        """Whether `text` is one of its lines, or the right reply at a
+        choice."""
+        return any(line.de == text or (line.choices and line.choices[0].de == text)
+                   for line in self.lines)
+
 
 class GapStep(_Strict):
-    """A sentence with one gap; three words for it, the right one first."""
+    """A sentence with one gap; three words for it, the right one first;
+    what the sentence means (for the help levels) and, at B1 and above, a
+    short note on why."""
 
     kind: Literal["gap"] = "gap"
     sentence: _Text
     options: Annotated[list[_Short], Field(min_length=3, max_length=3)]
-    en: _Text
+    en: _Text | None = None
+    note: _Text | None = None
+    skill: Skill | None = None
 
     @model_validator(mode="after")
     def _one_gap(self) -> "GapStep":
@@ -125,8 +180,10 @@ class BuildStep(_Strict):
 
     kind: Literal["build"] = "build"
     sentence: _Text
-    tiles: Annotated[list[_Short], Field(min_length=2, max_length=5)]
-    en: _Text
+    tiles: Annotated[list[_Short], Field(min_length=2, max_length=6)]
+    en: _Text | None = None
+    note: _Text | None = None
+    skill: Skill | None = None
 
     @model_validator(mode="after")
     def _a_tile_per_slot(self) -> "BuildStep":
@@ -149,13 +206,16 @@ class ArticleStep(_Strict):
 class Pair(_Strict):
     de: _Short
     en: _Short
+    drawing: DrawingId | None = None
 
 
 class MatchStep(_Strict):
-    """Words and what they mean, to put together."""
+    """Words and what they mean, to put together. With `pictures` (A0) the
+    meanings are the words' drawings; `en` stays for older apps."""
 
     kind: Literal["match"] = "match"
     pairs: Annotated[list[Pair], Field(min_length=3, max_length=5)]
+    pictures: bool = False
 
     @model_validator(mode="after")
     def _different(self) -> "MatchStep":
@@ -163,50 +223,208 @@ class MatchStep(_Strict):
             {p.en for p in self.pairs}
         ) != len(self.pairs):
             raise ValueError("every word and every meaning once")
+        if self.pictures and (any(p.drawing is None for p in self.pairs)
+                              or len({p.drawing for p in self.pairs}) != len(self.pairs)):
+            raise ValueError("a picture match has a different drawing for every pair")
         return self
 
 
+# ---- "Gespräch vorbereiten" (B1–C2) ---------------------------------------------------
+
+class Question(_Strict):
+    """A question on the text; three answers, the right one first."""
+
+    question: _Text
+    options: Annotated[list[_Text], Field(min_length=3, max_length=3)]
+
+    @model_validator(mode="after")
+    def _different(self) -> "Question":
+        if len(set(self.options)) != 3:
+            raise ValueError("three different answers")
+        return self
+
+
+class ReadingStep(_Strict):
+    """Lesen: a short text (paragraphs split by a blank line) and two or
+    three questions on it."""
+
+    kind: Literal["reading"] = "reading"
+    title: _Short
+    text: Annotated[str, Field(min_length=200, max_length=2600)]
+    questions: Annotated[list[Question], Field(min_length=2, max_length=3)]
+
+    @property
+    def word_count(self) -> int:
+        return len(self.text.split())
+
+
+class Expression(_Strict):
+    """A key expression (a collocation, a phrase): as the notebook keeps
+    it, what it means, and a sentence that uses it."""
+
+    de: Annotated[str, Field(min_length=1, max_length=60)]
+    en: _Short
+    example: _Text
+
+
+class ExpressionsStep(_Strict):
+    kind: Literal["expressions"] = "expressions"
+    items: Annotated[list[Expression], Field(min_length=5, max_length=9)]
+
+    @model_validator(mode="after")
+    def _different(self) -> "ExpressionsStep":
+        if len({e.de for e in self.items}) != len(self.items):
+            raise ValueError("every expression once")
+        return self
+
+
+class ChoiceStep(_Strict):
+    """The right sentence of three: the formal one, the fitting opinion
+    phrase, the near-synonym, the idiom, the style. `sentence` is what the
+    prompt is about, if anything; `note` says why, after the answer."""
+
+    kind: Literal["choice"] = "choice"
+    prompt: _Text
+    sentence: _Text | None = None
+    options: Annotated[list[_Text], Field(min_length=3, max_length=3)]
+    note: _Text | None = None
+    en: _Text | None = None
+    skill: Skill | None = None
+
+    @model_validator(mode="after")
+    def _different(self) -> "ChoiceStep":
+        if len(set(self.options)) != 3:
+            raise ValueError("three different options")
+        return self
+
+
+class ArguePoint(_Strict):
+    """One point: as a sentence of its own, and as it goes on after a
+    connector that starts the sentence (verb second, no capital)."""
+
+    id: Annotated[str, Field(pattern=r"^[a-z][a-z0-9]{0,7}$")]
+    de: _Text
+    after: _Text
+
+    @model_validator(mode="after")
+    def _same_words(self) -> "ArguePoint":
+        if _words(self.de) != _words(self.after):
+            raise ValueError(f"{self.id}: 'after' has the same words as 'de'")
+        if not self.after[0].islower() or self.after[-1] not in ".!":
+            raise ValueError(f"{self.id}: 'after' goes on a sentence and ends it")
+        return self
+
+
+class ArgueSide(_Strict):
+    """One view: its three points, the one that follows from the others
+    (it comes last), and the connectors that start its three sentences."""
+
+    view: _Short
+    points: Annotated[list[str], Field(min_length=3, max_length=3)]
+    conclusion: str
+    connectors: Annotated[list[_Short], Field(min_length=3, max_length=3)]
+
+    @model_validator(mode="after")
+    def _conclusion_is_its_own(self) -> "ArgueSide":
+        if self.conclusion not in self.points:
+            raise ValueError("the conclusion is one of the side's points")
+        return self
+
+
+class ArgueStep(_Strict):
+    """Argumente: six points on `question`, three for each view. The
+    learner picks the first view's three, orders them into a statement
+    with its connectors, then orders the other view's into theirs."""
+
+    kind: Literal["argue"] = "argue"
+    question: _Text
+    points: Annotated[list[ArguePoint], Field(min_length=6, max_length=6)]
+    sides: Annotated[list[ArgueSide], Field(min_length=2, max_length=2)]
+
+    @model_validator(mode="after")
+    def _two_fair_sides(self) -> "ArgueStep":
+        ids = [p.id for p in self.points]
+        if len(set(ids)) != 6:
+            raise ValueError("six different points")
+        mine = [i for side in self.sides for i in side.points]
+        if sorted(mine) != sorted(ids):
+            raise ValueError("each point belongs to exactly one side")
+        if self.sides[0].view == self.sides[1].view:
+            raise ValueError("two different views")
+        return self
+
+    # The first side's three points picked, and each side's statement.
+    QUESTIONS: ClassVar[int] = 5
+
+
 Step = Annotated[
-    WordsStep | DialogueStep | GapStep | BuildStep | ArticleStep | MatchStep,
+    WordsStep | DialogueStep | GapStep | BuildStep | ArticleStep | MatchStep
+    | ReadingStep | ExpressionsStep | ChoiceStep | ArgueStep,
     Field(discriminator="kind"),
 ]
 
+TRAINING_EXERCISES = frozenset({"gap", "build", "article", "match"})
+PREPARE_EXERCISES = frozenset({"gap", "build", "choice"})
 
-def questions_in(step: WordsStep | DialogueStep | GapStep | BuildStep | ArticleStep
-                 | MatchStep) -> int:
-    """How many answers of the learner's a step scores: each reply picked, each
-    gap, sentence and article, each pair. The words are only met."""
+
+def questions_in(step) -> int:
+    """How many answers of the learner's a step scores: each reply picked,
+    each gap, sentence, article and choice, each pair, each question on the
+    text, the arguments' five. The words and expressions are only met."""
     match step:
-        case WordsStep():
+        case WordsStep() | ExpressionsStep():
             return 0
         case DialogueStep():
             return step.choice_points
         case MatchStep():
             return len(step.pairs)
+        case ReadingStep():
+            return len(step.questions)
+        case ArgueStep():
+            return ArgueStep.QUESTIONS
         case _:
             return 1
 
 
+def format_of(kinds: list[str]) -> Format:
+    """A topic's format, from its steps: a text to read first is the
+    preparation for a conversation."""
+    return "prepare" if kinds and kinds[0] == "reading" else "training"
+
+
 class TopicContent(_Strict):
     """One topic as authored (content.json) and stored (`topics` +
-    `topic_steps`)."""
+    `topic_steps`; the format is its steps')."""
 
     id: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{1,40}$")]
     level: CefrLevel
+    format: Format = "training"
     title_de: _Short
     title_en: _Short
     blurb_de: Annotated[str, Field(min_length=1, max_length=120)]
     blurb_en: Annotated[str, Field(min_length=1, max_length=120)]
-    drawing: Drawing
+    drawing: DrawingId
     minutes: Annotated[int, Field(ge=1, le=30)]
-    steps: Annotated[list[Step], Field(min_length=8, max_length=10)]
+    steps: Annotated[list[Step], Field(min_length=4, max_length=12)]
 
     @model_validator(mode="after")
-    def _words_then_dialogue(self) -> "TopicContent":
-        if [s.kind for s in self.steps[:2]] != ["words", "dialogue"]:
-            raise ValueError("a topic starts with its words, then its dialogue")
-        if any(s.kind in ("words", "dialogue") for s in self.steps[2:]):
-            raise ValueError("after the dialogue: exercises only")
+    def _its_format(self) -> "TopicContent":
+        kinds = [s.kind for s in self.steps]
+        if format_of(kinds) != self.format:
+            raise ValueError(f"a {self.format} topic's steps are of the other format")
+        if self.format == "training":
+            if kinds[:2] != ["words", "dialogue"]:
+                raise ValueError("a training starts with its words, then its dialogue")
+            if not set(kinds[2:]) <= TRAINING_EXERCISES or len(kinds) < 3:
+                raise ValueError("after the dialogue: exercises only")
+        else:
+            if kinds[:2] != ["reading", "expressions"] or kinds[-1] != "argue":
+                raise ValueError("a preparation: reading, expressions, exercises, "
+                                 "then the arguments")
+            middle = kinds[2:-1]
+            if not middle or not set(middle) <= PREPARE_EXERCISES:
+                raise ValueError("between the expressions and the arguments: "
+                                 "exercises only")
         return self
 
     @property
@@ -216,6 +434,17 @@ class TopicContent(_Strict):
     @property
     def words(self) -> list[Word]:
         return [w for s in self.steps if isinstance(s, WordsStep) for w in s.words]
+
+    @property
+    def expressions(self) -> list[Expression]:
+        return [e for s in self.steps if isinstance(s, ExpressionsStep) for e in s.items]
+
+    @property
+    def keepable(self) -> list[Word]:
+        """What "Merken" can keep in the learner's notebook: the words, and
+        the expressions as phrases with their meaning."""
+        return [*self.words, *(Word(de=e.de, pos="phrase", en=e.en)
+                               for e in self.expressions)]
 
 
 # ---- What the routes return ------------------------------------------------------------
@@ -236,11 +465,12 @@ class Progress(BaseModel):
 class TopicSummary(BaseModel):
     id: str
     level: CefrLevel
+    format: Format
     title_de: str
     title_en: str
     blurb_de: str
     blurb_en: str
-    drawing: Drawing
+    drawing: str
     minutes: int
     step_count: int
     questions: int
@@ -255,7 +485,7 @@ class TopicList(BaseModel):
 class TopicDetail(TopicSummary):
     help: bool
     steps: list[Step]
-    saved: list[str]  # its words the learner has kept in their notebook
+    saved: list[str]  # its words and expressions the learner has kept
 
 
 class ProgressIn(BaseModel):

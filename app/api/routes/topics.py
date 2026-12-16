@@ -4,7 +4,8 @@ only ever reads and writes their own results and words.
 
 The app keeps the topics themselves (GET /v1/content/topics, versioned) and
 asks for the learner's own part in one call (GET /v1/me/topics). GET
-/v1/topics and /v1/topics/{id} stay as they were, for older apps."""
+/v1/topics and /v1/topics/{id} stay as they were, for older apps: the list
+holds the trainings alone, the formats those apps can show."""
 
 import re
 from typing import Annotated
@@ -14,7 +15,7 @@ from pydantic import BaseModel
 
 from app.api.deps import current_learner
 from app.brain.repository import MemoryRepository, NewWord, get_memory_repo
-from app.content.topics import ContentCache, get_content_cache
+from app.content.topics import FORMATS_V1, ContentCache, get_content_cache
 from app.core.idempotency import Idem, KeyProblem, fingerprint, idempotency_key
 from app.learners.schemas import Learner
 from app.notebook.rules import HELP_LEVELS
@@ -45,7 +46,7 @@ _ID = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
 class TopicState(BaseModel):
     id: str
     progress: Progress | None  # theirs; null until they finish it once
-    saved: list[str]  # its words they have kept in their notebook
+    saved: list[str]  # its words and expressions they have kept in their notebook
 
 
 class MyTopics(BaseModel):
@@ -55,7 +56,8 @@ class MyTopics(BaseModel):
 
 def _summary(topic: TopicContent, progress: Progress | None) -> dict:
     return {
-        "id": topic.id, "level": topic.level, "title_de": topic.title_de,
+        "id": topic.id, "level": topic.level, "format": topic.format,
+        "title_de": topic.title_de,
         "title_en": topic.title_en, "blurb_de": topic.blurb_de,
         "blurb_en": topic.blurb_en, "drawing": topic.drawing, "minutes": topic.minutes,
         "step_count": len(topic.steps), "questions": topic.questions,
@@ -88,10 +90,12 @@ def _idem(learner: Learner, key: str | None, request: Request, body: BaseModel) 
 
 @router.get("/topics")
 async def list_topics(learner: Me, repo: Repo) -> TopicList:
-    """Every topic in order, each with the learner's best and last result."""
+    """The trainings in order (what the apps reading this route can show),
+    each with the learner's best and last result."""
     return TopicList(
         help=learner.level in HELP_LEVELS,
-        topics=[TopicSummary(**_summary(t, p)) for t, p in await repo.topics(learner.id)],
+        topics=[TopicSummary(**_summary(t, p)) for t, p in await repo.topics(learner.id)
+                if t.format in FORMATS_V1],
     )
 
 
@@ -104,7 +108,7 @@ async def my_topics(learner: Me, repo: Repo, cache: Cache) -> MyTopics:
     return MyTopics(
         help=learner.level in HELP_LEVELS,
         topics=[TopicState(id=t.id, progress=progress.get(t.id),
-                           saved=[w.de for w in t.words if word_key(w) in kept])
+                           saved=[w.de for w in t.keepable if word_key(w) in kept])
                 for t in snapshot.topics],
     )
 
@@ -118,7 +122,7 @@ async def read_topic(topic_id: str, learner: Me, repo: Repo) -> TopicDetail:
         **_summary(found.topic, found.progress),
         help=learner.level in HELP_LEVELS,
         steps=found.topic.steps,
-        saved=[w.de for w in found.topic.words if w.de in found.saved],
+        saved=[w.de for w in found.topic.keepable if w.de in found.saved],
     )
 
 
@@ -148,15 +152,16 @@ async def finish_topic(topic_id: str, body: ProgressIn, learner: Me, repo: Repo,
 async def keep_word(topic_id: str, body: SaveWordIn, learner: Me, repo: Repo,
                     memory: Memory, cache: Cache, request: Request,
                     key: Key) -> SaveWordOut:
-    """"Merken": one of the topic's words into the learner's notebook, as
-    their tutor keeps a word they ask him to remember (`save_word`): its
-    article and meaning from the topic. Kept already: said so, nothing
-    changes. With an `Idempotency-Key`, a repeated request gets the same
-    answer."""
+    """"Merken": one of the topic's words or expressions into the learner's
+    notebook, as their tutor keeps a word they ask him to remember
+    (`save_word`): its article and meaning from the topic (an expression as
+    a phrase). Kept already: said so, nothing changes. With an
+    `Idempotency-Key`, a repeated request gets the same answer."""
     topic = await _content(cache, repo, topic_id)
-    word = next((w for w in topic.words if w.de == body.lemma), None)
+    word = next((w for w in topic.keepable if w.de == body.lemma), None)
     if word is None:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "not one of this topic's words")
+        raise HTTPException(status.HTTP_404_NOT_FOUND,
+                            "not one of this topic's words or expressions")
     try:
         result = await memory.save_word(
             learner.id, None,

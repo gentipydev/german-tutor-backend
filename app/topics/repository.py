@@ -26,7 +26,7 @@ from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.topics import content
 from app.topics.models import TopicProgressRow, TopicRow, TopicStepRow
 from app.topics.rules import Folded, fold
-from app.topics.schemas import Progress, TopicContent, Word
+from app.topics.schemas import Progress, TopicContent, Word, format_of
 
 log = logging.getLogger(__name__)
 
@@ -38,7 +38,7 @@ class Found:
 
     topic: TopicContent
     progress: Progress | None
-    saved: frozenset[str]  # the words' `de`
+    saved: frozenset[str]  # the kept words' and expressions' `de`
 
 
 class TopicRepository(Protocol):
@@ -138,11 +138,15 @@ def progress_of(row: TopicProgressRow) -> Progress:
 
 
 def topic_of(row: TopicRow, steps: Iterable[TopicStepRow]) -> TopicContent | None:
+    """A topic from its rows; its format is its steps' (no column for it, so
+    this reads the tables before and after round 2's content alike)."""
+    steps = list(steps)
     try:
         return TopicContent.model_validate({
             "id": row.id, "level": row.level, "title_de": row.title_de,
             "title_en": row.title_en, "blurb_de": row.blurb_de, "blurb_en": row.blurb_en,
             "drawing": row.drawing, "minutes": row.minutes,
+            "format": format_of([s.kind for s in steps]),
             "steps": [{**s.content, "kind": s.kind} for s in steps],
         })
     except ValidationError:
@@ -184,9 +188,9 @@ class SqlTopicRepository:
             if topic is None:
                 return None
             mine = await db.scalar(progress_statement(learner_id, topic_id))
-            keys = [word_key(w) for w in topic.words]
+            keys = [word_key(w) for w in topic.keepable]
             kept = set((await db.execute(saved_words_statement(learner_id, keys))).all())
-        saved = frozenset(w.de for w in topic.words if word_key(w) in kept)
+        saved = frozenset(w.de for w in topic.keepable if word_key(w) in kept)
         return Found(topic, progress_of(mine) if mine else None, saved)
 
     async def finish(self, learner_id: UUID, topic_id: str, correct: int,
@@ -289,7 +293,7 @@ class InMemoryTopics:
             for key, word in self.memories.words.get(learner_id, {}).items():
                 if word.saved_at is not None:
                     kept.add(key)
-        saved = frozenset(w.de for w in topic.words if word_key(w) in kept)
+        saved = frozenset(w.de for w in topic.keepable if word_key(w) in kept)
         return Found(topic, self.progress.get((learner_id, topic_id)), saved)
 
     async def finish(self, learner_id: UUID, topic_id: str, correct: int,

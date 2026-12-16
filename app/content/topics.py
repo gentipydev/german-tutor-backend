@@ -1,10 +1,14 @@
 """The topics as the app keeps them, with their version.
 
-`TopicsContent` is GET /v1/content/topics: every topic in order, steps
+`TopicsContent` is GET /v1/content/topics: the topics in order, steps
 included, without anything of the learner's (their results, kept words and
 English help come with GET /v1/me/topics). Its `version` is a hash of exactly
 what is served, so it changes when (and only when) the content does, the
 same on every server instance; it is the route's ETag.
+
+It comes in two sets. `topics` is what apps from before round 2 can show:
+the trainings (A0–A2) alone. `topics.v2` (`?v=2`) is every format, the
+preparations for a conversation (B1–C2) too. The manifest names both.
 
 The content is read from the database (seeded from content.json) and kept
 in this process for `ttl` seconds: a content migration reaches the app
@@ -20,9 +24,14 @@ from dataclasses import dataclass, field
 from pydantic import BaseModel
 
 from app.learners.schemas import CefrLevel
-from app.topics.schemas import Drawing, Step, TopicContent
+from app.topics.schemas import Format, Step, TopicContent
 
-SET = "topics"
+SET = "topics"  # the trainings: what apps before round 2 can show
+SET_V2 = "topics.v2"  # every format
+
+# What each set holds.
+FORMATS_V1: frozenset[str] = frozenset({"training"})
+FORMATS_V2: frozenset[str] = frozenset({"training", "prepare"})
 
 
 class ContentTopic(BaseModel):
@@ -31,11 +40,12 @@ class ContentTopic(BaseModel):
 
     id: str
     level: CefrLevel
+    format: Format
     title_de: str
     title_en: str
     blurb_de: str
     blurb_en: str
-    drawing: Drawing
+    drawing: str
     minutes: int
     step_count: int
     questions: int
@@ -47,12 +57,14 @@ class TopicsContent(BaseModel):
     topics: list[ContentTopic]
 
 
-def served(topics: Iterable[TopicContent]) -> list[ContentTopic]:
-    return [ContentTopic(id=t.id, level=t.level, title_de=t.title_de, title_en=t.title_en,
-                         blurb_de=t.blurb_de, blurb_en=t.blurb_en, drawing=t.drawing,
-                         minutes=t.minutes, step_count=len(t.steps), questions=t.questions,
-                         steps=t.steps)
-            for t in topics]
+def served(topics: Iterable[TopicContent],
+           formats: frozenset[str] = FORMATS_V1) -> list[ContentTopic]:
+    """The topics of these formats, as the app keeps them, in order."""
+    return [ContentTopic(id=t.id, level=t.level, format=t.format, title_de=t.title_de,
+                         title_en=t.title_en, blurb_de=t.blurb_de, blurb_en=t.blurb_en,
+                         drawing=t.drawing, minutes=t.minutes, step_count=len(t.steps),
+                         questions=t.questions, steps=t.steps)
+            for t in topics if t.format in formats]
 
 
 def version_of(topics: list[ContentTopic]) -> str:
@@ -62,26 +74,37 @@ def version_of(topics: list[ContentTopic]) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()[:16]
 
 
-def body_of(topics: Iterable[TopicContent]) -> TopicsContent:
-    content = served(topics)
+def body_of(topics: Iterable[TopicContent],
+            formats: frozenset[str] = FORMATS_V1) -> TopicsContent:
+    content = served(topics, formats)
     return TopicsContent(version=version_of(content), topics=content)
 
 
 @dataclass(frozen=True)
 class TopicsSnapshot:
     topics: tuple[TopicContent, ...]
-    body: TopicsContent
+    body: TopicsContent  # the set `topics`: the trainings
+    body_v2: TopicsContent | None = None  # the set `topics.v2`: every format
     by_id: dict[str, TopicContent] = field(default_factory=dict)
 
     @property
     def version(self) -> str:
         return self.body.version
 
+    @property
+    def everything(self) -> TopicsContent:
+        return self.body_v2 or body_of(self.topics, FORMATS_V2)
+
+    def versions(self) -> dict[str, str]:
+        """Each set's version, as the manifest names them."""
+        return {SET: self.version, SET_V2: self.everything.version}
+
     def words(self) -> list[tuple[str, str]]:
-        """Every topic's words as `learner_words` knows them (lemma_key, pos)."""
+        """What every topic can keep in the notebook (its words and
+        expressions) as `learner_words` knows them (lemma_key, pos)."""
         from app.topics.repository import word_key
 
-        return list(dict.fromkeys(word_key(w) for t in self.topics for w in t.words))
+        return list(dict.fromkeys(word_key(w) for t in self.topics for w in t.keepable))
 
 
 class ContentCache:
@@ -105,7 +128,9 @@ class ContentCache:
             if self._fresh():
                 return self._snapshot
             topics = tuple(await load())
-            self._snapshot = TopicsSnapshot(topics, body_of(topics), {t.id: t for t in topics})
+            self._snapshot = TopicsSnapshot(topics, body_of(topics, FORMATS_V1),
+                                            body_of(topics, FORMATS_V2),
+                                            {t.id: t for t in topics})
             self._read_at = self._clock()
             return self._snapshot
 
