@@ -1,0 +1,86 @@
+{
+ "line": "Gut, fangen wir an!",
+ "said": "Gut, fangen wir an!",
+ "trimmed_ms": 905.9,
+ "phase": 142,
+ "raw_ms": 4300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a bright, warm, easy 'let's go' to someone who is ready to start talking with you, with a smile in your voice, as one smooth phrase with no pause inside it, not rushed. Take your time: a calm, relaxed pace, every word clear. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gut,",
+   "start_ms": -505.9,
+   "end_ms": -305.9,
+   "audio_ms": 800
+  },
+  {
+   "text": " fangen",
+   "start_ms": -305.9,
+   "end_ms": -105.9,
+   "audio_ms": 1000
+  },
+  {
+   "text": " wir",
+   "start_ms": 94.1,
+   "end_ms": 294.1,
+   "audio_ms": 1200
+  },
+  {
+   "text": " an!",
+   "start_ms": 294.1,
+   "end_ms": 494.1,
+   "audio_ms": 1400
+  }
+ ],
+ "take": "warmup_go_b.line.161607.wav"
+}

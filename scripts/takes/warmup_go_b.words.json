@@ -1,0 +1,98 @@
+{
+ "line": "Gut, fangen wir an!",
+ "said": "Gut, fangen wir an!",
+ "trimmed_ms": 767.4,
+ "phase": 178,
+ "raw_ms": 4300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "cedar"
+ },
+ "delivery": "as a warm, easy 'let's go' to someone who is ready to start talking with you, with a smile in your voice, in your usual calm speaking pitch, as one smooth phrase with no pause inside it, unhurried, each word given its full length. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gut",
+   "start_ms": -567.4,
+   "end_ms": -367.4,
+   "audio_ms": 600
+  },
+  {
+   "text": ",",
+   "start_ms": -367.4,
+   "end_ms": -167.4,
+   "audio_ms": 800
+  },
+  {
+   "text": " fangen",
+   "start_ms": -167.4,
+   "end_ms": 32.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " wir",
+   "start_ms": 232.6,
+   "end_ms": 432.6,
+   "audio_ms": 1300
+  },
+  {
+   "text": " an",
+   "start_ms": 432.6,
+   "end_ms": 632.6,
+   "audio_ms": 1500
+  },
+  {
+   "text": "!",
+   "start_ms": 632.6,
+   "end_ms": 832.6,
+   "audio_ms": 1600
+  }
+ ],
+ "take": "warmup_go_b.slow.162901.wav"
+}

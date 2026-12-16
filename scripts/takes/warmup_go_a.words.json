@@ -1,0 +1,85 @@
+{
+ "line": "Bereit? Dann los!",
+ "said": "Bereit? Dann los!",
+ "trimmed_ms": 640.5,
+ "phase": 12,
+ "raw_ms": 4200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "cedar"
+ },
+ "delivery": "as a warm, easy 'let's go' to someone who is ready to start talking with you, with a smile in your voice, in your usual calm speaking pitch, never high: 'Bereit?' as a gentle question, a short, natural pause, then 'Dann los!', both parts equally loud and unhurried, each word given its full length. Take your time: a calm, relaxed pace, every word clear. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Bereit",
+   "start_ms": -640.5,
+   "end_ms": -440.5,
+   "audio_ms": 600
+  },
+  {
+   "text": "?",
+   "start_ms": -440.5,
+   "end_ms": -240.5,
+   "audio_ms": 800
+  },
+  {
+   "text": " Dann los",
+   "start_ms": 559.5,
+   "end_ms": 759.5,
+   "audio_ms": 1500
+  },
+  {
+   "text": "!",
+   "start_ms": 759.5,
+   "end_ms": 959.5,
+   "audio_ms": 1600
+  }
+ ],
+ "take": "warmup_go_a.line.162644.wav"
+}

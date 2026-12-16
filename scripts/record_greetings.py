@@ -703,6 +703,18 @@ DELIVERY = {
     "warmup_go_b": "as a bright, warm, easy 'let's go' to someone who is ready "
     "to start talking with you, with a smile in your voice, as one smooth phrase "
     f"with no pause inside it, not rushed. {_CALM}. {_CLEAR_START}",
+    # Second pass (2026-12-16): what the first takes got wrong. "Bereit?" rose
+    # far above his usual pitch or came out much quieter than "Dann los!", and
+    # both start lines were rushed (over 6 syllables a second).
+    "warmup_go_a": "as a warm, easy 'let's go' to someone who is ready to start "
+    "talking with you, with a smile in your voice, in your usual calm speaking "
+    "pitch, never high: 'Bereit?' as a gentle question, a short, natural pause, "
+    "then 'Dann los!', both parts equally loud and unhurried, each word given "
+    f"its full length. {_CALM}. {_CLEAR_START}",
+    "warmup_go_b": "as a warm, easy 'let's go' to someone who is ready to start "
+    "talking with you, with a smile in your voice, in your usual calm speaking "
+    "pitch, as one smooth phrase with no pause inside it, unhurried, each word "
+    f"given its full length. {_CALM}. {_CLEAR_START}",
 }
 
 RATE = 24000

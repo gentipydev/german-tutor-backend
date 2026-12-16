@@ -1,0 +1,138 @@
+{
+ "line": "Bevor wir anfangen: ein paar Dinge für heute.",
+ "said": "Bevor wir anfangen: ein paar Dinge für heute.",
+ "trimmed_ms": 645.8,
+ "phase": 139,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "cedar",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "cedar"
+ },
+ "delivery": "as a warm, calm lead-in to someone just before your conversation together starts, with a smile in your voice, a short pause after the colon, then 'ein paar Dinge für heute' as one smooth phrase with no pause inside it. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Bevor",
+   "start_ms": -645.8,
+   "end_ms": -445.8,
+   "audio_ms": 600
+  },
+  {
+   "text": " wir",
+   "start_ms": -445.8,
+   "end_ms": -245.8,
+   "audio_ms": 700
+  },
+  {
+   "text": " anfangen",
+   "start_ms": -245.8,
+   "end_ms": -45.8,
+   "audio_ms": 800
+  },
+  {
+   "text": ":",
+   "start_ms": 154.2,
+   "end_ms": 354.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": " ein",
+   "start_ms": 554.2,
+   "end_ms": 754.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " paar",
+   "start_ms": 954.2,
+   "end_ms": 1154.2,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Dinge",
+   "start_ms": 1154.2,
+   "end_ms": 1354.2,
+   "audio_ms": 2000
+  },
+  {
+   "text": " für",
+   "start_ms": 1554.2,
+   "end_ms": 1754.2,
+   "audio_ms": 2200
+  },
+  {
+   "text": " heute",
+   "start_ms": 1954.2,
+   "end_ms": 2154.2,
+   "audio_ms": 2600
+  },
+  {
+   "text": ".",
+   "start_ms": 2154.2,
+   "end_ms": 2354.2,
+   "audio_ms": 2700
+  }
+ ],
+ "take": "warmup_opening.line.162251.wav"
+}

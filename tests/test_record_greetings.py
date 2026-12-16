@@ -121,6 +121,8 @@ def test_the_warm_up_lines_are_lines_with_their_own_folder(rg):
 def _warm_up_takes(rg, tmp_path, monkeypatch):
     rg.TAKES = tmp_path / "takes"
     rg.TAKES.mkdir()
+    # (A --candidate run writes here: never into the repo's own folder.)
+    rg.CANDIDATES = rg.TAKES / "candidates"
     rg.MASTERS = tmp_path / "audio_masters"
     rg.WARMUP_CLIPS = rg.MASTERS / "warmup"
     rg.ONBOARDING_CLIPS = rg.MASTERS / "onboarding"
@@ -209,6 +211,8 @@ def test_the_spend_is_logged_and_recording_stops_at_the_budget(rg, tmp_path, mon
     assert float(rows[1]["total_usd"]) == pytest.approx(0.0125)
     assert rg.spent() == pytest.approx(0.0125)
     assert rg.over_budget()
+    # The candidates went where the test pointed, two of them.
+    assert len(list(rg.CANDIDATES.glob("*.words.json"))) == 2
 
 
 def test_a_session_that_says_nothing_of_its_usage_is_counted_by_its_length(rg, tmp_path, monkeypatch):
