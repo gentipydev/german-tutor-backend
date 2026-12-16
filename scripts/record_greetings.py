@@ -1,6 +1,12 @@
 """Records Nico's sign-in and onboarding lines in the live tutor's own
 voice, and turns them into the clips the app plays.
 
+Every clip is written as a WAV master to ../german-tutor-mobile/audio_masters/
+(the app doesn't bundle them), then built into what the app plays by the
+app's tools/audio/build_clips.py: an AAC .m4a and its loudness frames, at the
+same path under ../german-tutor-mobile/assets/audio/ (it needs ffmpeg and
+Flutter's dart; since 2026-12-16). Nothing here writes into assets/ itself.
+
 Each line is spoken by a real GPT-Live session with the same model and voice
 the app gets (LIVE_MODEL / LIVE_VOICE from .env), so the clips match what
 learners hear later. Every clip, from the greetings to the placement check, is
@@ -24,7 +30,7 @@ The screen plays one clip per greeting: the greeting take, a pause (--gap,
 the silence added between the two takes; default 280 ms) and the invitation
 take. After a sign-in it plays the welcome (`willkommen`) on its own.
 Recording any of these rebuilds them in
-../german-tutor-mobile/assets/audio/greetings/.
+../german-tutor-mobile/audio_masters/greetings/.
 
 What a clip is, whichever line (the clean pass, 2026-12-10; see prepared()
 and tools/face_check/voice_clean_2026_12_10/README.md):
@@ -45,13 +51,13 @@ After the welcome, onboarding asks whether Nico may get to know the learner
 reply per level, three for the goals by level). His answer to the last thing he
 asked is also the closing line: one after the styles, or one per level for a
 learner who only gave that (`onboarding_*`). Each is its own clip in
-../german-tutor-mobile/assets/audio/onboarding/. Recording one rebuilds
+../german-tutor-mobile/audio_masters/onboarding/. Recording one rebuilds
 those.
 
 --tutor emma records, or rebuilds the clips of, another tutor (TUTORS, since
 2026-12-14): the same lines, deliveries, paces and build, with her name in the
 words, her voice and her persona. Her takes are in scripts/takes/emma/ and her
-clips in ../german-tutor-mobile/assets/audio/emma/, laid out as Nico's are.
+clips in ../german-tutor-mobile/audio_masters/emma/, laid out as Nico's are.
 Without it everything is Nico's, as it always was.
 
 --alone rebuilds, for the tutor carousel, each greeting without the invitation
@@ -67,12 +73,12 @@ pauses are written as ellipses here, whatever the screen shows.
 The mic page (`mic_*`, after onboarding, or when the orb is tapped without the
 microphone) asks for the mic, asks the learner to say hello and answers what
 happens. Each is its own clip, built the same way, in
-../german-tutor-mobile/assets/audio/mic/. Recording one rebuilds those only.
+../german-tutor-mobile/audio_masters/mic/. Recording one rebuilds those only.
 
 The placement check after onboarding (`placement_*`) offers a little game,
 asks each card's question and reacts to the answers, then gives his estimate.
 Each is its own clip, built the same way, in
-../german-tutor-mobile/assets/audio/placement/. Recording one rebuilds those
+../german-tutor-mobile/audio_masters/placement/. Recording one rebuilds those
 only.
 
 --splice-only rebuilds every clip from the takes without recording, e.g. to
@@ -106,6 +112,7 @@ import json
 import math
 import os
 import re
+import subprocess
 import sys
 import time
 import wave
@@ -184,7 +191,7 @@ ONBOARDING = {
 # The mic page, after onboarding or when the orb is tapped without the mic: he
 # asks for it, asks the learner to say hello, and answers what happens. The
 # words must match MicLines in german-tutor-mobile/lib/screens/mic_lines.dart;
-# the clip is named after the part after "mic_", in assets/audio/mic/.
+# the clip is named after the part after "mic_", in audio_masters/mic/.
 MIC = {
     "mic_ask": "Gleich sprechen wir zusammen… dafür brauche ich dein Mikrofon.",
     "mic_say": "Sag mal: Hallo, Nico!",
@@ -200,7 +207,7 @@ MIC = {
 # PlacementLines in german-tutor-mobile/lib/screens/placement_lines.dart (the
 # screen writes "A2" where he says "A zwei": the aligner keeps letters only);
 # the clip is named after the part after "placement_", in
-# assets/audio/placement/. Recorded with LIVE_MODEL=gpt-live-1.1 and cedar
+# audio_masters/placement/. Recorded with LIVE_MODEL=gpt-live-1.1 and cedar
 # (the user's decision).
 PLACEMENT = {
     # Offering it, and what he says to a yes or a no.
@@ -703,10 +710,17 @@ CANDIDATES = Path(__file__).resolve().parent / "takes" / "candidates"
 
 ROOT = Path(__file__).resolve().parents[2]
 TAKES = Path(__file__).resolve().parent / "takes"
-CLIPS = ROOT / "german-tutor-mobile/assets/audio/greetings"
-ONBOARDING_CLIPS = ROOT / "german-tutor-mobile/assets/audio/onboarding"
-MIC_CLIPS = ROOT / "german-tutor-mobile/assets/audio/mic"
-PLACEMENT_CLIPS = ROOT / "german-tutor-mobile/assets/audio/placement"
+# Where the clips' WAV masters go; the app's build_clips.py makes the clips it
+# plays (assets/audio/, AAC) from them.
+APP = ROOT / "german-tutor-mobile"
+MASTERS = APP / "audio_masters"
+BUILD_CLIPS = APP / "tools/audio/build_clips.py"
+CLIPS = MASTERS / "greetings"
+ONBOARDING_CLIPS = MASTERS / "onboarding"
+MIC_CLIPS = MASTERS / "mic"
+PLACEMENT_CLIPS = MASTERS / "placement"
+# The masters this run wrote, for build_clips().
+WRITTEN: list[Path] = []
 
 INSTRUCTIONS = """\
 You are Nico, a warm, patient German tutor with a calm voice. You are
@@ -752,7 +766,7 @@ def use_tutor(tutor: str) -> None:
     INSTRUCTIONS = INSTRUCTIONS.replace(before.anchor, TUTOR.anchor)
     TAKES = TAKES / TUTOR.id
     CANDIDATES = TAKES / "candidates"
-    audio = ROOT / "german-tutor-mobile/assets/audio" / TUTOR.id
+    audio = MASTERS / TUTOR.id
     CLIPS, ONBOARDING_CLIPS = audio / "greetings", audio / "onboarding"
     MIC_CLIPS, PLACEMENT_CLIPS = audio / "mic", audio / "placement"
 
@@ -867,6 +881,28 @@ def write_wav(path: Path, pcm: bytes) -> None:
         w.setsampwidth(2)
         w.setframerate(RATE)
         w.writeframes(pcm)
+
+
+def write_master(path: Path, pcm: bytes) -> None:
+    """Writes a clip's WAV master (under MASTERS, never the app's assets/), to
+    be built into the clip the app plays by build_clips()."""
+    if MASTERS not in path.parents:
+        raise ValueError(f"{path}: a clip's master goes under {MASTERS}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    write_wav(path, pcm)
+    WRITTEN.append(path)
+
+
+def build_clips() -> None:
+    """Builds the clips the app plays (AAC + loudness frames, in the app's
+    assets/audio/) from the masters this run wrote, with the app's
+    tools/audio/build_clips.py."""
+    if not WRITTEN:
+        return
+    masters = sorted({str(p) for p in WRITTEN})
+    print(f"Building {len(masters)} clips (AAC + frames) from their masters...")
+    subprocess.run([sys.executable, str(BUILD_CLIPS), *masters], cwd=APP, check=True)
+    WRITTEN.clear()
 
 
 def to_mp3(pcm: bytes) -> bytes:
@@ -1248,7 +1284,7 @@ def splice(gap_ms: int, alone_only: bool = False) -> None:
     CLIPS.mkdir(parents=True, exist_ok=True)
     alone_dir = CLIPS / "alone"
     alone_dir.mkdir(exist_ok=True)
-    write_wav(alone_dir / "invite.wav", said.tobytes())
+    write_master(alone_dir / "invite.wav", said.tobytes())
     print(f"Clips (pause {gap_ms} ms) -> {CLIPS}")
     for name in GREETINGS:
         greeting, gain = leveled(prepared(name), name)
@@ -1257,11 +1293,11 @@ def splice(gap_ms: int, alone_only: bool = False) -> None:
         start = len(greeting) + RATE * gap_ms // 1000
         start += -start % (RATE // 100)
         clip = fade(fade(greeting, into=True), into=False)
-        write_wav(alone_dir / f"{name}.wav", clip.tobytes())
+        write_master(alone_dir / f"{name}.wav", clip.tobytes())
         clip.extend(array("h", bytes(2 * (start - len(greeting)))))
         clip.extend(said)
         if not alone_only:
-            write_wav(CLIPS / f"{name}.wav", clip.tobytes())
+            write_master(CLIPS / f"{name}.wav", clip.tobytes())
         print(
             f"  {name}: inviteAt {start * 1000 // RATE} ms, "
             f"gain {20 * math.log10(gain):+.1f} dB, "
@@ -1325,7 +1361,7 @@ def alone(name: str, out: Path) -> None:
         return
     said, gain = leveled(prepared(name), name)
     clip = fade(fade(said, into=True), into=False)
-    write_wav(out, clip.tobytes())
+    write_master(out, clip.tobytes())
     print(
         f"  {name}: gain {20 * math.log10(gain):+.1f} dB, "
         f"{len(clip) / RATE:.2f} s -> {out.name}"
@@ -1346,6 +1382,7 @@ async def main() -> None:
         del args[at:at + 2]
     if "--alone" in args:
         splice(GAP_MS, alone_only=True)
+        build_clips()
         return
     mp3 = "--mp3" in args
     splice_only = "--splice-only" in args
@@ -1377,6 +1414,7 @@ async def main() -> None:
             placement()
         if not names or any(n in ONBOARDING for n in names):
             onboarding()
+        build_clips()
         return
     if pace:
         # The same delivery, at another pace, for these takes only.
@@ -1462,6 +1500,7 @@ async def main() -> None:
         mic()
     if any(n in PLACEMENT for n in names):
         placement()
+    build_clips()
 
 
 if __name__ == "__main__":
