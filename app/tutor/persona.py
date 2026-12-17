@@ -239,7 +239,7 @@ def _mission(topic: TopicContent, learner: Learner, tutor: Tutor) -> str:
         "a natural chance to say each one; never read the list out.",
         "- How to help: speak slowly and simply. One short question at a time, then "
         "wait. When they are stuck, offer two answers to choose from. Praise briefly "
-        '("Super!", "Genau!"). No grammar lectures.',
+        '("Klasse!", "Genau!"). No grammar lectures.',
         f"- {_MISSION_HELP.get(learner.level, _MISSION_HELP[CefrLevel.A2])}",
         f"- {_MISSION_LANGUAGE[learner.explanation_amount].format(lang=lang)}",
         "- Stay in your role until you are told that time is nearly up; then step "
@@ -261,7 +261,10 @@ def mission_greeting(learner: Learner, topic: TopicContent,
     lines = topic.lines
     first = ""
     if lines and lines[0].who == "partner" and lines[0].de:
-        first = f', for example "{lines[0].de}"'
+        line = lines[0].de
+        if topic.partner_name:  # the tutor plays them under their own name
+            line = line.replace(topic.partner_name, tutor.name)
+        first = f', for example "{line}"'
     who = learner.display_name or "the learner"
     return (f"Say hello to {who} in one short German phrase. Then set the scene with "
             f'exactly this sentence: "{opening}". Then, as the {m.role.en}, say your '

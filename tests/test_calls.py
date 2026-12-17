@@ -458,6 +458,15 @@ def test_the_greeting_sets_the_scene_and_starts_with_the_first_line():
     assert "ich bin der Verkäufer" in start["session"]["input"][0]["content"][0]["text"]
 
 
+def test_a_partner_with_a_name_is_the_tutor_under_their_own():
+    """„Ich heiße Lena“ would be odd from Nico, and confusing from Emma."""
+    hallo = next(t for t in authored() if t.id == "hallo")
+    assert hallo.partner_name == "Lena"
+    assert '"Hallo! Ich heiße Nico. Und du?"' in mission_greeting(learner(), hallo, NICO)
+    assert '"Hallo! Ich heiße Emma. Und du?"' in mission_greeting(learner(), hallo, EMMA)
+    assert BAECKER.partner_name is None
+
+
 def test_whispers_in_a_sprechzeit_keep_to_the_role():
     mia = learner(CefrLevel.A2)
     slip = Mistake(key="case.accusative", said="ich hätte gern ein Kuchen",

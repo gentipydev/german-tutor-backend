@@ -670,6 +670,13 @@ class TopicContent(_Strict):
         return [line for s in self.steps if isinstance(s, DialogueStep) for line in s.lines]
 
     @property
+    def partner_name(self) -> str | None:
+        """The dialogue's partner, when they are a person with a name of their
+        own ("Lena"): the same in German and English. None: a role."""
+        step = next((s for s in self.steps if isinstance(s, DialogueStep)), None)
+        return step.partner.de if step and step.partner.de == step.partner.en else None
+
+    @property
     def grammar(self) -> str | None:
         """The pattern of its grammar card; None: no card fits it."""
         return next((s.pattern for s in self.steps if isinstance(s, GrammarStep)), None)
