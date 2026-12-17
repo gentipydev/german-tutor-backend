@@ -1,0 +1,1736 @@
+{
+  "cards": [
+    {
+      "key": "word_order.verb_second",
+      "rule_de": "Im Hauptsatz steht das Verb an Position 2. Davor steht genau ein Teil: das Subjekt, eine Zeit oder ein Ort.",
+      "rule_en": "In a main clause the verb comes second. Exactly one part comes before it: the subject, a time or a place.",
+      "examples": [
+        {
+          "de": "Heute gehe ich ins Kino.",
+          "en": "Today I'm going to the cinema.",
+          "motion": "move",
+          "focus": [
+            "gehe"
+          ],
+          "from": 2
+        },
+        {
+          "de": "Am Samstag arbeite ich nicht.",
+          "en": "I don't work on Saturdays.",
+          "motion": "move",
+          "focus": [
+            "arbeite"
+          ],
+          "from": 3
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Morgen fahre ich nach Berlin.",
+            "Morgen ich fahre nach Berlin.",
+            "Morgen nach Berlin ich fahre."
+          ],
+          "en": "Tomorrow I'm going to Berlin."
+        },
+        {
+          "kind": "build",
+          "sentence": "___ ___ ___ Fußball.",
+          "tiles": [
+            "Am Sonntag",
+            "spielen",
+            "wir"
+          ],
+          "en": "On Sunday we play football."
+        },
+        {
+          "kind": "build",
+          "sentence": "___ ___ ___ einen Kaffee.",
+          "tiles": [
+            "Heute",
+            "trinke",
+            "ich"
+          ],
+          "en": "Today I'm having a coffee."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Jetzt habe ich Zeit.",
+            "Jetzt ich habe Zeit.",
+            "Jetzt Zeit ich habe."
+          ],
+          "en": "Now I have time."
+        }
+      ]
+    },
+    {
+      "key": "word_order.second_verb_end",
+      "rule_de": "Mit zwei Verben steht das zweite am Ende: der Infinitiv nach können, müssen oder wollen, das Partizip im Perfekt.",
+      "rule_en": "With two verbs, the second goes to the end: the infinitive after können, müssen or wollen, the participle in the Perfekt.",
+      "examples": [
+        {
+          "de": "Ich kann heute nicht kommen.",
+          "en": "I can't come today.",
+          "motion": "move",
+          "focus": [
+            "kommen"
+          ],
+          "from": 2
+        },
+        {
+          "de": "Wir haben gestern Pizza gegessen.",
+          "en": "We had pizza yesterday.",
+          "motion": "move",
+          "focus": [
+            "gegessen"
+          ],
+          "from": 2
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "build",
+          "sentence": "Ich ___ ___ ___.",
+          "tiles": [
+            "muss",
+            "heute",
+            "arbeiten"
+          ],
+          "en": "I have to work today."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Er will morgen Tennis spielen.",
+            "Er will spielen morgen Tennis.",
+            "Er spielen will morgen Tennis."
+          ],
+          "en": "He wants to play tennis tomorrow."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich habe das Buch schon ___.",
+          "options": [
+            "gelesen",
+            "lesen",
+            "lese"
+          ],
+          "en": "I've already read the book."
+        },
+        {
+          "kind": "build",
+          "sentence": "Wir ___ ___ ___ ___.",
+          "tiles": [
+            "können",
+            "am Abend",
+            "ins Kino",
+            "gehen"
+          ],
+          "en": "We can go to the cinema in the evening."
+        }
+      ]
+    },
+    {
+      "key": "word_order.question",
+      "rule_de": "Eine Ja/Nein-Frage beginnt mit dem Verb. In einer W-Frage steht das Verb an Position 2, direkt nach dem Fragewort.",
+      "rule_en": "A yes/no question starts with the verb. In a W-question the verb comes second, right after the question word.",
+      "examples": [
+        {
+          "de": "Kommst du morgen?",
+          "en": "Are you coming tomorrow?",
+          "motion": "move",
+          "focus": [
+            "Kommst"
+          ],
+          "from": 1
+        },
+        {
+          "de": "Wo wohnst du?",
+          "en": "Where do you live?",
+          "motion": "light",
+          "focus": [
+            "Wo",
+            "wohnst"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "choice",
+          "prompt": "Welche Frage ist richtig?",
+          "options": [
+            "Sprichst du Deutsch?",
+            "Du Deutsch sprichst?",
+            "Deutsch du sprichst?"
+          ],
+          "en": "Do you speak German?"
+        },
+        {
+          "kind": "build",
+          "sentence": "___ ___ ___?",
+          "tiles": [
+            "Wann",
+            "beginnt",
+            "der Kurs"
+          ],
+          "en": "When does the course start?"
+        },
+        {
+          "kind": "build",
+          "sentence": "___ ___ ___ ___?",
+          "tiles": [
+            "Wie",
+            "heißt",
+            "deine",
+            "Schwester"
+          ],
+          "en": "What's your sister's name?"
+        },
+        {
+          "kind": "choice",
+          "prompt": "Welche Frage ist richtig?",
+          "options": [
+            "Woher kommen Sie?",
+            "Woher Sie kommen?",
+            "Kommen woher Sie?"
+          ],
+          "en": "Where are you from?"
+        }
+      ]
+    },
+    {
+      "key": "separable.prefix",
+      "rule_de": "Bei Verben wie anrufen, einkaufen oder aufstehen geht die Vorsilbe ans Ende des Satzes: Ich rufe dich an.",
+      "rule_en": "With verbs like anrufen, einkaufen or aufstehen, the prefix goes to the end of the sentence: Ich rufe dich an.",
+      "examples": [
+        {
+          "de": "Ich rufe dich morgen an.",
+          "en": "I'll call you tomorrow.",
+          "motion": "move",
+          "focus": [
+            "an"
+          ],
+          "from": 2
+        },
+        {
+          "de": "Wir kaufen am Samstag ein.",
+          "en": "We do the shopping on Saturday.",
+          "motion": "move",
+          "focus": [
+            "ein"
+          ],
+          "from": 2
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "build",
+          "sentence": "Ich ___ um sieben Uhr ___.",
+          "tiles": [
+            "stehe",
+            "auf"
+          ],
+          "en": "I get up at seven."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Wann kommst du an?",
+            "Wann ankommst du?",
+            "Wann kommst an du?"
+          ],
+          "en": "When do you arrive?"
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Ich kaufe heute ein.",
+            "Ich einkaufe heute.",
+            "Ich kaufe ein heute."
+          ],
+          "en": "I'm doing the shopping today."
+        },
+        {
+          "kind": "build",
+          "sentence": "___ ___ bitte heute ___.",
+          "tiles": [
+            "Ruf",
+            "mich",
+            "an"
+          ],
+          "en": "Please call me today."
+        }
+      ]
+    },
+    {
+      "key": "tense.perfekt_auxiliary",
+      "rule_de": "Perfekt = haben oder sein + Partizip. Verben der Bewegung und der Veränderung (gehen, fahren, kommen) nehmen sein, fast alle anderen haben.",
+      "rule_en": "Perfekt = haben or sein + participle. Verbs of movement or change (gehen, fahren, kommen) take sein; almost all others take haben.",
+      "examples": [
+        {
+          "de": "Ich bin nach Hause gegangen.",
+          "en": "I went home.",
+          "motion": "light",
+          "focus": [
+            "bin",
+            "gegangen"
+          ]
+        },
+        {
+          "de": "Ich habe einen Film gesehen.",
+          "en": "I watched a film.",
+          "motion": "light",
+          "focus": [
+            "habe",
+            "gesehen"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Wir ___ mit dem Zug gefahren.",
+          "options": [
+            "sind",
+            "haben",
+            "hat"
+          ],
+          "en": "We went by train."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich ___ einen Kaffee getrunken.",
+          "options": [
+            "habe",
+            "bin",
+            "ist"
+          ],
+          "en": "I drank a coffee."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Sie ___ gestern nach Berlin gekommen.",
+          "options": [
+            "ist",
+            "hat",
+            "haben"
+          ],
+          "en": "She came to Berlin yesterday."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Er ist spät aufgestanden.",
+            "Er hat spät aufgestanden.",
+            "Er ist spät aufgestehen."
+          ],
+          "en": "He got up late."
+        }
+      ]
+    },
+    {
+      "key": "tense.participle",
+      "rule_de": "Das Partizip hat meist ge- vorne: gemacht, gegessen. Bei trennbaren Verben steht ge- in der Mitte: eingekauft. Verben auf -ieren haben kein ge-: telefoniert.",
+      "rule_en": "The participle usually starts with ge-: gemacht, gegessen. In separable verbs ge- goes in the middle: eingekauft. Verbs in -ieren have no ge-: telefoniert.",
+      "examples": [
+        {
+          "de": "Ich habe eine Pizza gemacht.",
+          "en": "I made a pizza.",
+          "motion": "light",
+          "focus": [
+            "[ge]mach[t]"
+          ]
+        },
+        {
+          "de": "Wir haben im Supermarkt eingekauft.",
+          "en": "We shopped at the supermarket.",
+          "motion": "light",
+          "focus": [
+            "ein[ge]kauf[t]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich habe gestern lange ___.",
+          "options": [
+            "geschlafen",
+            "schlafen",
+            "geschlaft"
+          ],
+          "en": "I slept in yesterday."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Hast du schon ___?",
+          "options": [
+            "eingekauft",
+            "geeinkauft",
+            "einkauft"
+          ],
+          "en": "Have you done the shopping yet?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Er hat mit seiner Mutter ___.",
+          "options": [
+            "telefoniert",
+            "getelefoniert",
+            "telefonieren"
+          ],
+          "en": "He spoke to his mother on the phone."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Ich habe dich angerufen.",
+            "Ich habe dich geanrufen.",
+            "Ich habe dich angeruft."
+          ],
+          "en": "I called you."
+        }
+      ]
+    },
+    {
+      "key": "conjugation.ending",
+      "rule_de": "Die Endung des Verbs passt zur Person: ich gehe, du gehst, er geht, wir gehen, ihr geht, sie gehen.",
+      "rule_en": "The verb's ending matches the person: ich gehe, du gehst, er geht, wir gehen, ihr geht, sie gehen.",
+      "examples": [
+        {
+          "de": "Ich wohne in Köln, du wohnst in Berlin.",
+          "en": "I live in Cologne, you live in Berlin.",
+          "motion": "light",
+          "focus": [
+            "wohn[e]",
+            "wohn[st]"
+          ]
+        },
+        {
+          "de": "Er spielt Gitarre, wir spielen Klavier.",
+          "en": "He plays the guitar, we play the piano.",
+          "motion": "light",
+          "focus": [
+            "spiel[t]",
+            "spiel[en]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Woher ___ du?",
+          "options": [
+            "kommst",
+            "komme",
+            "kommt"
+          ],
+          "en": "Where are you from?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wir ___ heute Abend.",
+          "options": [
+            "kochen",
+            "kocht",
+            "kochst"
+          ],
+          "en": "We're cooking tonight."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Meine Schwester ___ in einer Bank.",
+          "options": [
+            "arbeitet",
+            "arbeite",
+            "arbeiten"
+          ],
+          "en": "My sister works in a bank."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich ___ gern Tee.",
+          "options": [
+            "trinke",
+            "trinkst",
+            "trinkt"
+          ],
+          "en": "I like tea."
+        }
+      ]
+    },
+    {
+      "key": "conjugation.stem_change",
+      "rule_de": "Manche Verben ändern bei du und er/sie/es den Vokal: fahren – du fährst, lesen – er liest, essen – sie isst.",
+      "rule_en": "Some verbs change their vowel with du and er/sie/es: fahren – du fährst, lesen – er liest, essen – sie isst.",
+      "examples": [
+        {
+          "de": "Du fährst mit dem Bus.",
+          "en": "You go by bus.",
+          "motion": "light",
+          "focus": [
+            "f[ä]hrst"
+          ]
+        },
+        {
+          "de": "Er liest ein Buch.",
+          "en": "He's reading a book.",
+          "motion": "light",
+          "focus": [
+            "l[ie]st"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Mein Bruder ___ gern Pizza.",
+          "options": [
+            "isst",
+            "esst",
+            "essen"
+          ],
+          "en": "My brother likes pizza."
+        },
+        {
+          "kind": "gap",
+          "sentence": "___ du Deutsch?",
+          "options": [
+            "Sprichst",
+            "Sprechst",
+            "Spricht"
+          ],
+          "en": "Do you speak German?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Anna ___ jeden Tag die Zeitung.",
+          "options": [
+            "liest",
+            "lest",
+            "lese"
+          ],
+          "en": "Anna reads the paper every day."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wohin ___ du im Sommer?",
+          "options": [
+            "fährst",
+            "fahrst",
+            "fährt"
+          ],
+          "en": "Where are you going in the summer?"
+        }
+      ]
+    },
+    {
+      "key": "conjugation.modal",
+      "rule_de": "Modalverben wie können, müssen und wollen haben bei ich und er/sie/es dieselbe Form, ohne -t: ich kann, er kann. Das zweite Verb steht als Infinitiv am Ende.",
+      "rule_en": "Modal verbs like können, müssen and wollen have the same form for ich and er/sie/es, without -t: ich kann, er kann. The second verb goes to the end, unchanged.",
+      "examples": [
+        {
+          "de": "Er kann gut schwimmen.",
+          "en": "He can swim well.",
+          "motion": "light",
+          "focus": [
+            "kann",
+            "schwimmen"
+          ]
+        },
+        {
+          "de": "Ich muss morgen früh aufstehen.",
+          "en": "I have to get up early tomorrow.",
+          "motion": "light",
+          "focus": [
+            "muss",
+            "aufstehen"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Er ___ heute nicht kommen.",
+          "options": [
+            "kann",
+            "kannt",
+            "können"
+          ],
+          "en": "He can't come today."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich möchte einen Kaffee ___.",
+          "options": [
+            "bestellen",
+            "bestelle",
+            "bestellt"
+          ],
+          "en": "I'd like to order a coffee."
+        },
+        {
+          "kind": "gap",
+          "sentence": "___ du mir helfen?",
+          "options": [
+            "Kannst",
+            "Kann",
+            "Können"
+          ],
+          "en": "Can you help me?"
+        },
+        {
+          "kind": "build",
+          "sentence": "Wir ___ ___ ___.",
+          "tiles": [
+            "müssen",
+            "jetzt",
+            "gehen"
+          ],
+          "en": "We have to go now."
+        }
+      ]
+    },
+    {
+      "key": "gender.noun",
+      "rule_de": "Jedes Nomen hat ein Genus: der, die oder das. Am besten lernt man jedes Nomen mit seinem Artikel.",
+      "rule_en": "Every noun has a gender: der, die or das. It's best to learn each noun with its article.",
+      "examples": [
+        {
+          "de": "Der Tisch, die Lampe und das Buch sind neu.",
+          "en": "The table, the lamp and the book are new.",
+          "motion": "article",
+          "focus": [
+            "Der=der",
+            "Tisch=der",
+            "die=die",
+            "Lampe=die",
+            "das=das",
+            "Buch=das"
+          ]
+        },
+        {
+          "de": "Das Brot und der Käse sind lecker.",
+          "en": "The bread and the cheese are tasty.",
+          "motion": "article",
+          "focus": [
+            "Das=das",
+            "Brot=das",
+            "der=der",
+            "Käse=der"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "___ Kaffee ist heiß.",
+          "options": [
+            "Der",
+            "Die",
+            "Das"
+          ],
+          "en": "The coffee is hot."
+        },
+        {
+          "kind": "gap",
+          "sentence": "___ Wohnung ist groß.",
+          "options": [
+            "Die",
+            "Der",
+            "Das"
+          ],
+          "en": "The flat is big."
+        },
+        {
+          "kind": "gap",
+          "sentence": "___ Kind spielt im Garten.",
+          "options": [
+            "Das",
+            "Der",
+            "Die"
+          ],
+          "en": "The child is playing in the garden."
+        },
+        {
+          "kind": "gap",
+          "sentence": "___ Stadt ist sehr schön.",
+          "options": [
+            "Die",
+            "Der",
+            "Das"
+          ],
+          "en": "The town is very pretty."
+        }
+      ]
+    },
+    {
+      "key": "article.missing_or_extra",
+      "rule_de": "Ein Nomen im Singular braucht meist einen Artikel: Ich habe einen Hund. Ohne Artikel stehen Berufe, Sprachen und die meisten Länder: Ich bin Lehrerin. Ich spreche Deutsch.",
+      "rule_en": "A singular noun usually needs an article: Ich habe einen Hund. Jobs, languages and most countries go without: Ich bin Lehrerin. Ich spreche Deutsch.",
+      "examples": [
+        {
+          "de": "Ich bin Lehrerin.",
+          "en": "I'm a teacher.",
+          "motion": "light",
+          "focus": [
+            "Lehrerin"
+          ]
+        },
+        {
+          "de": "Ich habe einen Hund.",
+          "en": "I have a dog.",
+          "motion": "light",
+          "focus": [
+            "einen"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Ich spreche Deutsch.",
+            "Ich spreche das Deutsch.",
+            "Ich spreche ein Deutsch."
+          ],
+          "en": "I speak German."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Ich suche eine Wohnung.",
+            "Ich suche Wohnung.",
+            "Ich suche die eine Wohnung."
+          ],
+          "en": "I'm looking for a flat."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Ich komme aus Spanien.",
+            "Ich komme aus dem Spanien.",
+            "Ich komme aus einem Spanien."
+          ],
+          "en": "I'm from Spain."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Hast du ein Fahrrad?",
+            "Hast du Fahrrad?",
+            "Hast du einen Fahrrad?"
+          ],
+          "en": "Do you have a bike?"
+        }
+      ]
+    },
+    {
+      "key": "case.accusative",
+      "rule_de": "Das Objekt nach Verben wie haben, brauchen oder sehen steht im Akkusativ. Nur bei der-Wörtern ändert sich etwas: der → den, ein → einen. Die und das bleiben gleich.",
+      "rule_en": "The object after verbs like haben, brauchen or sehen is in the accusative. Only der-words change: der → den, ein → einen. die and das stay the same.",
+      "examples": [
+        {
+          "de": "Ich habe einen Bruder.",
+          "en": "I have a brother.",
+          "motion": "light",
+          "focus": [
+            "ein[en]"
+          ]
+        },
+        {
+          "de": "Ich kaufe den Käse und die Milch.",
+          "en": "I'm buying the cheese and the milk.",
+          "motion": "light",
+          "focus": [
+            "d[en]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich brauche ___ Löffel.",
+          "options": [
+            "einen",
+            "ein",
+            "eine"
+          ],
+          "en": "I need a spoon."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wir sehen heute ___ Film.",
+          "options": [
+            "den",
+            "der",
+            "dem"
+          ],
+          "en": "We're watching the film today."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Hast du ___ Schwester?",
+          "options": [
+            "eine",
+            "einen",
+            "ein"
+          ],
+          "en": "Do you have a sister?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich nehme ___ Brot.",
+          "options": [
+            "das",
+            "den",
+            "der"
+          ],
+          "en": "I'll take the bread."
+        }
+      ]
+    },
+    {
+      "key": "case.dative_preposition",
+      "rule_de": "Nach mit, bei, von, zu, aus, nach und seit kommt immer der Dativ: der → dem, das → dem, die → der.",
+      "rule_en": "After mit, bei, von, zu, aus, nach and seit always comes the dative: der → dem, das → dem, die → der.",
+      "examples": [
+        {
+          "de": "Ich fahre mit dem Bus.",
+          "en": "I'm going by bus.",
+          "motion": "light",
+          "focus": [
+            "mit",
+            "d[em]"
+          ]
+        },
+        {
+          "de": "Sie wohnt bei ihrer Mutter.",
+          "en": "She lives with her mother.",
+          "motion": "light",
+          "focus": [
+            "bei",
+            "ihr[er]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich komme aus ___ Türkei.",
+          "options": [
+            "der",
+            "die",
+            "dem"
+          ],
+          "en": "I'm from Turkey."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich spreche mit ___ Lehrer.",
+          "options": [
+            "dem",
+            "den",
+            "der"
+          ],
+          "en": "I'm talking to the teacher."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Das Geschenk ist von ___ Freundin.",
+          "options": [
+            "meiner",
+            "meine",
+            "meinen"
+          ],
+          "en": "The present is from my friend."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Er fährt mit ___ Fahrrad zur Arbeit.",
+          "options": [
+            "dem",
+            "das",
+            "den"
+          ],
+          "en": "He cycles to work."
+        }
+      ]
+    },
+    {
+      "key": "plural.noun",
+      "rule_de": "Im Plural heißt der Artikel immer die. Die Endung ist verschieden: -e, -en, -er, -s oder keine, oft mit Umlaut. Am besten lernt man den Plural gleich mit.",
+      "rule_en": "In the plural the article is always die. The ending varies: -e, -en, -er, -s or none, often with an umlaut. Best learn the plural with the word.",
+      "examples": [
+        {
+          "de": "Wir haben zwei Kinder und drei Katzen.",
+          "en": "We have two children and three cats.",
+          "motion": "light",
+          "focus": [
+            "Kind[er]",
+            "Katze[n]"
+          ]
+        },
+        {
+          "de": "Im Garten stehen zwei Bäume.",
+          "en": "There are two trees in the garden.",
+          "motion": "light",
+          "focus": [
+            "B[ä]um[e]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich kaufe drei ___.",
+          "options": [
+            "Äpfel",
+            "Apfels",
+            "Apfeln"
+          ],
+          "en": "I'm buying three apples."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Die ___ spielen im Park.",
+          "options": [
+            "Kinder",
+            "Kinds",
+            "Kinden"
+          ],
+          "en": "The children are playing in the park."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wir haben zwei ___.",
+          "options": [
+            "Autos",
+            "Auto",
+            "Autoen"
+          ],
+          "en": "We have two cars."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Welcher Plural ist richtig?",
+          "options": [
+            "die Bücher",
+            "die Buchs",
+            "die Bücheren"
+          ],
+          "en": "the books"
+        }
+      ]
+    },
+    {
+      "key": "preposition.choice",
+      "rule_de": "Manche Präpositionen lernt man am besten als feste Wendung: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
+      "rule_en": "Some prepositions are best learned as fixed phrases: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
+      "examples": [
+        {
+          "de": "Am Montag gehe ich um acht Uhr nach Hause.",
+          "en": "On Monday I go home at eight.",
+          "motion": "light",
+          "focus": [
+            "Am",
+            "um",
+            "nach"
+          ]
+        },
+        {
+          "de": "Im Mai bin ich zu Hause.",
+          "en": "In May I'm at home.",
+          "motion": "light",
+          "focus": [
+            "Im",
+            "zu"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Der Kurs beginnt ___ neun Uhr.",
+          "options": [
+            "um",
+            "am",
+            "im"
+          ],
+          "en": "The course starts at nine."
+        },
+        {
+          "kind": "gap",
+          "sentence": "___ Sonntag schlafe ich lange.",
+          "options": [
+            "Am",
+            "Um",
+            "Im"
+          ],
+          "en": "On Sundays I sleep in."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich gehe jetzt ___ Hause.",
+          "options": [
+            "nach",
+            "zu",
+            "in"
+          ],
+          "en": "I'm going home now."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Mein Geburtstag ist ___ Juli.",
+          "options": [
+            "im",
+            "am",
+            "um"
+          ],
+          "en": "My birthday is in July."
+        }
+      ]
+    },
+    {
+      "key": "negation.nicht_kein",
+      "rule_de": "kein verneint ein Nomen mit ein oder ohne Artikel: Ich habe kein Auto. Alles andere verneint nicht: Ich komme nicht.",
+      "rule_en": "kein negates a noun with ein or without an article: Ich habe kein Auto. Everything else is negated with nicht: Ich komme nicht.",
+      "examples": [
+        {
+          "de": "Ich habe kein Auto.",
+          "en": "I don't have a car.",
+          "motion": "light",
+          "focus": [
+            "kein"
+          ]
+        },
+        {
+          "de": "Ich komme heute nicht.",
+          "en": "I'm not coming today.",
+          "motion": "light",
+          "focus": [
+            "nicht"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich habe ___ Zeit.",
+          "options": [
+            "keine",
+            "nicht",
+            "kein"
+          ],
+          "en": "I have no time."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Das ist ___ teuer.",
+          "options": [
+            "nicht",
+            "kein",
+            "keine"
+          ],
+          "en": "That isn't expensive."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wir haben ___ Kinder.",
+          "options": [
+            "keine",
+            "nicht",
+            "kein"
+          ],
+          "en": "We don't have any children."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Er arbeitet heute ___.",
+          "options": [
+            "nicht",
+            "kein",
+            "keine"
+          ],
+          "en": "He isn't working today."
+        }
+      ]
+    },
+    {
+      "key": "word_choice.false_friend",
+      "rule_de": "Manche deutschen Wörter sehen englisch aus, bedeuten aber etwas anderes: bekommen heißt „get“, nicht „become“. Der Chef ist der Boss, nicht der Koch.",
+      "rule_en": "Some German words look English but mean something else: bekommen means 'get', not 'become'. Der Chef is the boss, not the cook.",
+      "examples": [
+        {
+          "de": "Ich bekomme ein Geschenk.",
+          "en": "I'm getting a present.",
+          "motion": "light",
+          "focus": [
+            "bekomme"
+          ]
+        },
+        {
+          "de": "Mein Chef ist nett.",
+          "en": "My boss is nice.",
+          "motion": "light",
+          "focus": [
+            "Chef"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "choice",
+          "prompt": "„Ich bekomme einen Brief.“ heißt:",
+          "options": [
+            "I'm getting a letter.",
+            "I'm becoming a letter.",
+            "I'm writing a letter."
+          ]
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was heißt „become“ auf Deutsch?",
+          "options": [
+            "werden",
+            "bekommen",
+            "kommen"
+          ],
+          "en": "Which word means 'become'?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich möchte Arzt ___.",
+          "options": [
+            "werden",
+            "bekommen",
+            "kommen"
+          ],
+          "en": "I'd like to become a doctor."
+        },
+        {
+          "kind": "choice",
+          "prompt": "„Der Chef“ heißt:",
+          "options": [
+            "the boss",
+            "the cook",
+            "the waiter"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "word_choice.other",
+      "rule_de": "Für viele Dinge gibt es ein übliches deutsches Wort; ein englisches versteht nicht jeder. Nützlich: das Handy, der Termin, die Rechnung.",
+      "rule_en": "Many things have a usual German word; not everyone understands the English one. Useful: das Handy (mobile), der Termin (appointment), die Rechnung (bill).",
+      "examples": [
+        {
+          "de": "Mein Handy ist kaputt.",
+          "en": "My phone is broken.",
+          "motion": "light",
+          "focus": [
+            "Handy"
+          ]
+        },
+        {
+          "de": "Die Rechnung, bitte!",
+          "en": "The bill, please!",
+          "motion": "light",
+          "focus": [
+            "Rechnung"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich habe morgen einen ___ beim Arzt.",
+          "options": [
+            "Termin",
+            "Appointment",
+            "Datum"
+          ],
+          "en": "I have a doctor's appointment tomorrow."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Kann ich mit Karte ___?",
+          "options": [
+            "bezahlen",
+            "payen",
+            "geben"
+          ],
+          "en": "Can I pay by card?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Im Sommer mache ich zwei Wochen ___.",
+          "options": [
+            "Urlaub",
+            "Holiday",
+            "Freizeit"
+          ],
+          "en": "In the summer I'm taking two weeks off."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was sagt man im Restaurant?",
+          "options": [
+            "Die Rechnung, bitte.",
+            "Die Bill, bitte.",
+            "Die Kasse, bitte."
+          ],
+          "en": "The bill, please."
+        }
+      ]
+    },
+    {
+      "key": "word_order.verb_final",
+      "rule_de": "Nach weil, dass, wenn und ob steht das Verb am Ende des Satzteils: Ich bleibe zu Hause, weil ich müde bin.",
+      "rule_en": "After weil, dass, wenn and ob the verb goes to the end of the clause: Ich bleibe zu Hause, weil ich müde bin.",
+      "examples": [
+        {
+          "de": "Ich bleibe zu Hause, weil ich müde bin.",
+          "en": "I'm staying at home because I'm tired.",
+          "motion": "move",
+          "focus": [
+            "bin"
+          ],
+          "from": 6
+        },
+        {
+          "de": "Ich weiß, dass er morgen kommt.",
+          "en": "I know he's coming tomorrow.",
+          "motion": "move",
+          "focus": [
+            "kommt"
+          ],
+          "from": 4
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "build",
+          "sentence": "Ich lerne Deutsch, weil ___ ___ ___ ___.",
+          "tiles": [
+            "ich",
+            "in Berlin",
+            "arbeiten",
+            "möchte"
+          ],
+          "en": "I'm learning German because I'd like to work in Berlin."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Ich glaube, dass sie krank ist.",
+            "Ich glaube, dass sie ist krank.",
+            "Ich glaube, dass ist sie krank."
+          ],
+          "en": "I think she's ill."
+        },
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Ruf mich an, wenn du Zeit hast.",
+            "Ruf mich an, wenn du hast Zeit.",
+            "Ruf mich an, wenn hast du Zeit."
+          ],
+          "en": "Call me when you have time."
+        },
+        {
+          "kind": "build",
+          "sentence": "Weißt du, ___ ___ ___ ___ ___?",
+          "tiles": [
+            "ob",
+            "der Laden",
+            "heute",
+            "geöffnet",
+            "ist"
+          ],
+          "en": "Do you know whether the shop is open today?"
+        }
+      ]
+    },
+    {
+      "key": "tense.choice",
+      "rule_de": "Was vorbei ist, erzählt man im Gespräch meist im Perfekt: Gestern habe ich gearbeitet. Bei sein und haben nimmt man oft das Präteritum: ich war, ich hatte.",
+      "rule_en": "In conversation, what's past is mostly told in the Perfekt: Gestern habe ich gearbeitet. With sein and haben the Präteritum is common: ich war, ich hatte.",
+      "examples": [
+        {
+          "de": "Gestern habe ich lange gearbeitet.",
+          "en": "Yesterday I worked late.",
+          "motion": "light",
+          "focus": [
+            "Gestern",
+            "habe",
+            "gearbeitet"
+          ]
+        },
+        {
+          "de": "Letztes Jahr war ich in Spanien.",
+          "en": "Last year I was in Spain.",
+          "motion": "light",
+          "focus": [
+            "Letztes",
+            "Jahr",
+            "war"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "choice",
+          "prompt": "Was ist richtig?",
+          "options": [
+            "Gestern bin ich ins Kino gegangen.",
+            "Gestern gehe ich ins Kino.",
+            "Gestern werde ich ins Kino gehen."
+          ],
+          "en": "Yesterday I went to the cinema."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Letzte Woche ___ ich krank.",
+          "options": [
+            "war",
+            "bin",
+            "werde"
+          ],
+          "en": "Last week I was ill."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Am Wochenende ___ wir einen Ausflug gemacht.",
+          "options": [
+            "haben",
+            "machen",
+            "werden"
+          ],
+          "en": "At the weekend we went on a trip."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Als Kind ___ ich einen Hund.",
+          "options": [
+            "hatte",
+            "habe",
+            "hätte"
+          ],
+          "en": "As a child I had a dog."
+        }
+      ]
+    },
+    {
+      "key": "case.accusative_preposition",
+      "rule_de": "Nach für, durch, ohne, gegen und um kommt immer der Akkusativ: für den Bruder, ohne einen Schirm.",
+      "rule_en": "After für, durch, ohne, gegen and um always comes the accusative: für den Bruder, ohne einen Schirm.",
+      "examples": [
+        {
+          "de": "Das Geschenk ist für meinen Vater.",
+          "en": "The present is for my father.",
+          "motion": "light",
+          "focus": [
+            "für",
+            "mein[en]"
+          ]
+        },
+        {
+          "de": "Wir gehen durch den Park.",
+          "en": "We're walking through the park.",
+          "motion": "light",
+          "focus": [
+            "durch",
+            "d[en]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich gehe nie ohne ___ Handy aus dem Haus.",
+          "options": [
+            "mein",
+            "meinem",
+            "meinen"
+          ],
+          "en": "I never leave the house without my phone."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Danke für ___ Hilfe!",
+          "options": [
+            "deine",
+            "deiner",
+            "deinen"
+          ],
+          "en": "Thanks for your help!"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Das ist ein Brief für ___ Lehrer.",
+          "options": [
+            "den",
+            "dem",
+            "der"
+          ],
+          "en": "This is a letter for the teacher."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Der Bus fährt durch ___ Stadt.",
+          "options": [
+            "die",
+            "der",
+            "den"
+          ],
+          "en": "The bus goes through the town."
+        }
+      ]
+    },
+    {
+      "key": "case.two_way_preposition",
+      "rule_de": "in, an, auf, unter, über, vor, hinter, neben, zwischen: Wohin? → Akkusativ (in die Stadt). Wo? → Dativ (in der Stadt).",
+      "rule_en": "in, an, auf, unter, über, vor, hinter, neben, zwischen: where to? → accusative (in die Stadt). Where? → dative (in der Stadt).",
+      "examples": [
+        {
+          "de": "Ich gehe in die Stadt.",
+          "en": "I'm going into town.",
+          "motion": "light",
+          "focus": [
+            "in",
+            "d[ie]"
+          ]
+        },
+        {
+          "de": "Ich bin in der Stadt.",
+          "en": "I'm in town.",
+          "motion": "light",
+          "focus": [
+            "in",
+            "d[er]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich lege das Buch auf ___ Tisch.",
+          "options": [
+            "den",
+            "dem",
+            "der"
+          ],
+          "en": "I'm putting the book on the table."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Das Buch liegt auf ___ Tisch.",
+          "options": [
+            "dem",
+            "den",
+            "der"
+          ],
+          "en": "The book is on the table."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wir gehen heute in ___ Kino.",
+          "options": [
+            "das",
+            "dem",
+            "den"
+          ],
+          "en": "We're going to the cinema today."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Die Katze schläft unter ___ Bett.",
+          "options": [
+            "dem",
+            "das",
+            "den"
+          ],
+          "en": "The cat is sleeping under the bed."
+        }
+      ]
+    },
+    {
+      "key": "case.dative_verb",
+      "rule_de": "helfen, danken, gefallen, gehören und antworten brauchen den Dativ: Ich helfe dir. Das gefällt mir.",
+      "rule_en": "helfen, danken, gefallen, gehören and antworten take the dative: Ich helfe dir. Das gefällt mir.",
+      "examples": [
+        {
+          "de": "Ich helfe dir gern.",
+          "en": "I'm happy to help you.",
+          "motion": "light",
+          "focus": [
+            "helfe",
+            "dir"
+          ]
+        },
+        {
+          "de": "Das Kleid gefällt meiner Schwester.",
+          "en": "My sister likes the dress.",
+          "motion": "light",
+          "focus": [
+            "gefällt",
+            "mein[er]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Kannst du ___ helfen?",
+          "options": [
+            "mir",
+            "mich",
+            "ich"
+          ],
+          "en": "Can you help me?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Das Auto gehört ___ Vater.",
+          "options": [
+            "meinem",
+            "meinen",
+            "mein"
+          ],
+          "en": "The car belongs to my father."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich danke ___ für die Einladung.",
+          "options": [
+            "Ihnen",
+            "Sie",
+            "Ihr"
+          ],
+          "en": "Thank you for the invitation."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wie gefällt ___ die Wohnung?",
+          "options": [
+            "dir",
+            "dich",
+            "du"
+          ],
+          "en": "How do you like the flat?"
+        }
+      ]
+    },
+    {
+      "key": "case.pronoun",
+      "rule_de": "Akkusativ: mich, dich, ihn. Dativ: mir, dir, ihm. Das Verb oder die Präposition entscheidet: Er sieht mich. Er hilft mir.",
+      "rule_en": "Accusative: mich, dich, ihn. Dative: mir, dir, ihm. The verb or the preposition decides: Er sieht mich. Er hilft mir.",
+      "examples": [
+        {
+          "de": "Er ruft mich an.",
+          "en": "He's calling me.",
+          "motion": "light",
+          "focus": [
+            "mich"
+          ]
+        },
+        {
+          "de": "Er gibt mir das Buch.",
+          "en": "He's giving me the book.",
+          "motion": "light",
+          "focus": [
+            "mir"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Ich sehe ___ morgen.",
+          "options": [
+            "dich",
+            "dir",
+            "du"
+          ],
+          "en": "I'll see you tomorrow."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Kommst du mit ___?",
+          "options": [
+            "mir",
+            "mich",
+            "ich"
+          ],
+          "en": "Are you coming with me?"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich kenne ___ nicht.",
+          "options": [
+            "ihn",
+            "ihm",
+            "er"
+          ],
+          "en": "I don't know him."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Kannst du ___ das Salz geben?",
+          "options": [
+            "mir",
+            "mich",
+            "ich"
+          ],
+          "en": "Can you pass me the salt?"
+        }
+      ]
+    },
+    {
+      "key": "adjective.ending",
+      "rule_de": "Vor dem Nomen hat das Adjektiv eine Endung. Nach der, die, das meist -e: der neue Tisch. Nach ein zeigt die Endung das Genus: ein neuer Tisch, ein neues Auto.",
+      "rule_en": "Before a noun the adjective has an ending. After der/die/das it's mostly -e: der neue Tisch. After ein the ending shows the gender: ein neuer Tisch, ein neues Auto.",
+      "examples": [
+        {
+          "de": "Das ist ein neuer Tisch.",
+          "en": "This is a new table.",
+          "motion": "light",
+          "focus": [
+            "neu[er]"
+          ]
+        },
+        {
+          "de": "Ich wohne in einer großen Wohnung.",
+          "en": "I live in a big flat.",
+          "motion": "light",
+          "focus": [
+            "groß[en]"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Das ist ein ___ Auto.",
+          "options": [
+            "neues",
+            "neuer",
+            "neuen"
+          ],
+          "en": "That's a new car."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Ich trinke gern ___ Kaffee.",
+          "options": [
+            "schwarzen",
+            "schwarzer",
+            "schwarzes"
+          ],
+          "en": "I like black coffee."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Die ___ Frau ist meine Lehrerin.",
+          "options": [
+            "junge",
+            "jungen",
+            "junger"
+          ],
+          "en": "The young woman is my teacher."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Er hat einen ___ Hund.",
+          "options": [
+            "kleinen",
+            "kleiner",
+            "kleines"
+          ],
+          "en": "He has a small dog."
+        }
+      ]
+    },
+    {
+      "key": "reflexive.pronoun",
+      "rule_de": "Bei Verben wie sich freuen, sich setzen und sich treffen gehört ein Pronomen dazu: ich freue mich, du freust dich, er freut sich.",
+      "rule_en": "Verbs like sich freuen, sich setzen and sich treffen come with a pronoun: ich freue mich, du freust dich, er freut sich.",
+      "examples": [
+        {
+          "de": "Ich freue mich auf das Wochenende.",
+          "en": "I'm looking forward to the weekend.",
+          "motion": "light",
+          "focus": [
+            "mich"
+          ]
+        },
+        {
+          "de": "Wir treffen uns um acht.",
+          "en": "We're meeting at eight.",
+          "motion": "light",
+          "focus": [
+            "uns"
+          ]
+        }
+      ],
+      "exercises": [
+        {
+          "kind": "gap",
+          "sentence": "Setz ___ bitte!",
+          "options": [
+            "dich",
+            "dir",
+            "sich"
+          ],
+          "en": "Please sit down!"
+        },
+        {
+          "kind": "gap",
+          "sentence": "Er interessiert ___ für Musik.",
+          "options": [
+            "sich",
+            "ihn",
+            "ihm"
+          ],
+          "en": "He's interested in music."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Wir treffen ___ vor dem Kino.",
+          "options": [
+            "uns",
+            "sich",
+            "euch"
+          ],
+          "en": "We're meeting outside the cinema."
+        },
+        {
+          "kind": "gap",
+          "sentence": "Freust du ___ auf den Urlaub?",
+          "options": [
+            "dich",
+            "dir",
+            "sich"
+          ],
+          "en": "Are you looking forward to the holiday?"
+        }
+      ]
+    }
+  ]
+}

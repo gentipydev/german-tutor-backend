@@ -18,9 +18,12 @@ def test_one_call_has_the_profile_the_tutor_and_the_content_versions(client, lea
     assert body["me"]["id"] == str(sub) and sub in learners.rows  # created
     assert body["tutor"] is None  # not chosen yet: Nico
     # (With the course: its set, and its two switches at their defaults.)
+    # (The grammar cards joined the sets with the course's phase 4.)
+    from app.grammar.cards import grammar
     assert body["content"] == {"topics": version_of(served(topics())),
                                "topics.v2": version_of(served(topics(), FORMATS_V2)),
-                               "topics.v3": version_of(served_course(topics()))}
+                               "topics.v3": version_of(served_course(topics())),
+                               "grammar": grammar().version}
     assert body["course"] == {"levels": ["A0", "A1", "A2"],
                               "limit_levels": ["A0", "A1", "A2"]}
     # (The server's clock comes in the `Date` header, which uvicorn adds in

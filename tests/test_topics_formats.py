@@ -125,8 +125,9 @@ def test_the_trainings_alone_for_older_apps_every_format_with_v2(client, topics)
         assert again.status_code == 304, path
     manifest = client.get("/v1/content/manifest", headers=h).json()["sets"]
     # (And the course's set, `topics.v3`: tests/test_course.py.)
+    # (The course added topics.v3, and in its phase 4 the grammar cards.)
     assert manifest == {"topics": old.json()["version"], "topics.v2": new.json()["version"],
-                        "topics.v3": manifest["topics.v3"]}
+                        "topics.v3": manifest["topics.v3"], "grammar": manifest["grammar"]}
 
 
 def test_the_old_list_route_holds_the_trainings(client, topics):

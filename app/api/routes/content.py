@@ -14,6 +14,8 @@ from app.content.topics import (
     get_content_cache,
 )
 from app.core.security import AuthUser, auth_user
+from app.grammar import cards as grammar_cards
+from app.grammar.cards import GrammarContent
 from app.topics.repository import TopicRepository, get_topic_repo
 
 router = APIRouter(tags=["content"])
@@ -32,7 +34,8 @@ class Manifest(BaseModel):
 
 
 async def manifest_of(cache: ContentCache, repo: TopicRepository) -> dict[str, str]:
-    return (await cache.topics(repo.content)).versions()
+    return (await cache.topics(repo.content)).versions() | {
+        grammar_cards.SET: grammar_cards.grammar().version}
 
 
 @router.get("/content/manifest")
@@ -53,6 +56,17 @@ async def topics_content(_: User, response: Response, cache: Cache,
     snapshot = await cache.topics(repo.content)
     body = (snapshot.course if v >= 3 else snapshot.everything if v >= 2
             else snapshot.body)
+    response.headers["ETag"] = f'"{body.version}"'
+    response.headers["Cache-Control"] = CONTENT_CACHE_CONTROL
+    return body
+
+
+@router.get("/content/grammar")
+async def grammar_content(_: User, response: Response) -> GrammarContent:
+    """The grammar cards (the set `grammar`, the course): one per pattern of
+    the catalog that counts from A1 or A2, with the version (also the
+    ETag)."""
+    body = grammar_cards.grammar()
     response.headers["ETag"] = f'"{body.version}"'
     response.headers["Cache-Control"] = CONTENT_CACHE_CONTROL
     return body

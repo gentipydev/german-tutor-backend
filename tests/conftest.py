@@ -22,6 +22,8 @@ from app.learners.repository import InMemoryLearners, get_learner_repo
 from app.learners.schemas import Learner
 from app.main import app
 from app.notebook import repository as notebook_repository
+from app.course_state import repository as course_state_repository
+from app.course_state.repository import InMemoryCourseState, get_course_state
 from app.notebook.repository import InMemoryNotebook, get_notebook_repo
 from app.sessions.allowance import InMemoryCallLog, get_call_log
 from app.sessions.recorder import get_recorder_factory
@@ -229,9 +231,26 @@ def calls() -> InMemoryCallLog:
 
 
 @pytest.fixture
+def course_state() -> InMemoryCourseState:
+    return InMemoryCourseState()
+
+
+@pytest.fixture(autouse=True)
+def _no_hosted_course_state(monkeypatch):
+    """The course state's real repository writes the hosted database: a test
+    that builds one fails instead."""
+
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("a test built SqlCourseState")
+
+    monkeypatch.setattr(course_state_repository.SqlCourseState, "__init__", refuse)
+
+
+@pytest.fixture
 def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
            notebook: InMemoryNotebook, topics: InMemoryTopics,
-           content_cache: ContentCache, calls: InMemoryCallLog):
+           content_cache: ContentCache, calls: InMemoryCallLog,
+           course_state: InMemoryCourseState):
     MemoryRecorder.instances.clear()
     RecordingBrain.instances.clear()
     app.dependency_overrides[get_settings] = lambda: settings(live_voices="cedar,marin")
@@ -245,5 +264,6 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
     app.dependency_overrides[get_topic_repo] = lambda: topics
     app.dependency_overrides[get_call_log] = lambda: calls
     app.dependency_overrides[get_content_cache] = lambda: content_cache
+    app.dependency_overrides[get_course_state] = lambda: course_state
     yield TestClient(app)
     app.dependency_overrides.clear()

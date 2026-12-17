@@ -27,10 +27,13 @@ APP_FIXTURE = (Path(__file__).resolve().parents[2]
 def test_the_manifest_names_each_set_and_its_version(client):
     r = client.get("/v1/content/manifest", headers=bearer())
     assert r.status_code == 200, r.text
-    # (With the course, a third set: everything, for the apps that know it.)
+    # (With the course, a third set: everything, for the apps that know it;
+    # and since its phase 4 the grammar cards, tests/test_grammar.py.)
+    from app.grammar.cards import grammar
     assert r.json() == {"sets": {"topics": version_of(served(topics())),
                                  "topics.v2": version_of(served(topics(), FORMATS_V2)),
-                                 "topics.v3": version_of(served_course(topics()))}}
+                                 "topics.v3": version_of(served_course(topics())),
+                                 "grammar": grammar().version}}
 
 
 def test_the_topics_come_whole_with_their_version_as_etag(client):

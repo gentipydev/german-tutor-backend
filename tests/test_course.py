@@ -258,8 +258,9 @@ def test_the_course_set_is_everything(client):
 
 def test_the_three_sets_have_their_own_versions(client):
     sets = client.get("/v1/content/manifest", headers=bearer()).json()["sets"]
-    assert set(sets) == {"topics", "topics.v2", "topics.v3"}
-    assert len(set(sets.values())) == 3
+    # (And the grammar cards since the course's phase 4: tests/test_grammar.py.)
+    assert set(sets) == {"topics", "topics.v2", "topics.v3", "grammar"}
+    assert len(set(sets.values())) == 4
     assert sets["topics.v2"] == body_of(TOPICS, FORMATS_V2).version
     assert sets["topics.v3"] == course_body_of(TOPICS).version
 

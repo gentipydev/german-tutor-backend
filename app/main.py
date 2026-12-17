@@ -13,6 +13,7 @@ from app.api.routes import (
     calls,
     client_config,
     content,
+    course_state,
     health,
     live,
     me,
@@ -72,6 +73,7 @@ def create_app() -> FastAPI:
     app.include_router(content.router, prefix="/v1")
     app.include_router(bootstrap.router, prefix="/v1")
     app.include_router(calls.router, prefix="/v1")
+    app.include_router(course_state.router, prefix="/v1")
     return app
 
 
