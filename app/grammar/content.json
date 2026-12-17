@@ -16,7 +16,7 @@
         },
         {
           "de": "Am Samstag arbeite ich nicht.",
-          "en": "I don't work on Saturdays.",
+          "en": "I'm not working on Saturday.",
           "motion": "move",
           "focus": [
             "arbeite"
@@ -712,7 +712,7 @@
           "options": [
             "Ich suche eine Wohnung.",
             "Ich suche Wohnung.",
-            "Ich suche die eine Wohnung."
+            "Ich suche einen Wohnung."
           ],
           "en": "I'm looking for a flat."
         },
@@ -740,8 +740,8 @@
     },
     {
       "key": "case.accusative",
-      "rule_de": "Das Objekt nach Verben wie haben, brauchen oder sehen steht im Akkusativ. Nur bei der-Wörtern ändert sich etwas: der → den, ein → einen. Die und das bleiben gleich.",
-      "rule_en": "The object after verbs like haben, brauchen or sehen is in the accusative. Only der-words change: der → den, ein → einen. die and das stay the same.",
+      "rule_de": "Das Objekt nach Verben wie haben, brauchen oder sehen steht im Akkusativ. Nur bei der-Wörtern ändert sich etwas: Aus der wird den, aus ein wird einen.",
+      "rule_en": "The object after verbs like haben, brauchen or sehen is in the accusative. Only der-words change: der becomes den, ein becomes einen.",
       "examples": [
         {
           "de": "Ich habe einen Bruder.",
@@ -805,8 +805,8 @@
     },
     {
       "key": "case.dative_preposition",
-      "rule_de": "Nach mit, bei, von, zu, aus, nach und seit kommt immer der Dativ: der → dem, das → dem, die → der.",
-      "rule_en": "After mit, bei, von, zu, aus, nach and seit always comes the dative: der → dem, das → dem, die → der.",
+      "rule_de": "Nach mit, bei, von, zu, aus, nach und seit kommt immer der Dativ: Aus der und das wird dem, aus die wird der.",
+      "rule_en": "After mit, bei, von, zu, aus, nach and seit always comes the dative: der and das become dem, die becomes der.",
       "examples": [
         {
           "de": "Ich fahre mit dem Bus.",
@@ -1071,8 +1071,8 @@
     },
     {
       "key": "word_choice.false_friend",
-      "rule_de": "Manche deutschen Wörter sehen englisch aus, bedeuten aber etwas anderes: bekommen heißt „get“, nicht „become“. Der Chef ist der Boss, nicht der Koch.",
-      "rule_en": "Some German words look English but mean something else: bekommen means 'get', not 'become'. Der Chef is the boss, not the cook.",
+      "rule_de": "Manche deutschen Wörter sehen englisch aus, bedeuten aber etwas anderes: bekommen heißt „get“, nicht „become“. Chef heißt „boss“, nicht „chef“.",
+      "rule_en": "Some German words look English but mean something else: bekommen means 'get', not 'become'. Chef means 'boss', not 'chef'.",
       "examples": [
         {
           "de": "Ich bekomme ein Geschenk.",
@@ -1255,15 +1255,14 @@
         },
         {
           "kind": "build",
-          "sentence": "Weißt du, ___ ___ ___ ___ ___?",
+          "sentence": "Weißt du, ___ ___ ___ ___?",
           "tiles": [
             "ob",
             "der Laden",
-            "heute",
             "geöffnet",
             "ist"
           ],
-          "en": "Do you know whether the shop is open today?"
+          "en": "Do you know whether the shop is open?"
         }
       ]
     },
@@ -1274,7 +1273,7 @@
       "examples": [
         {
           "de": "Gestern habe ich lange gearbeitet.",
-          "en": "Yesterday I worked late.",
+          "en": "Yesterday I worked for a long time.",
           "motion": "light",
           "focus": [
             "Gestern",
@@ -1405,8 +1404,8 @@
     },
     {
       "key": "case.two_way_preposition",
-      "rule_de": "in, an, auf, unter, über, vor, hinter, neben, zwischen: Wohin? → Akkusativ (in die Stadt). Wo? → Dativ (in der Stadt).",
-      "rule_en": "in, an, auf, unter, über, vor, hinter, neben, zwischen: where to? → accusative (in die Stadt). Where? → dative (in der Stadt).",
+      "rule_de": "Nach in, an, auf, unter, über, vor, hinter, neben und zwischen fragt man: Wohin? Dann kommt der Akkusativ. Wo? Dann kommt der Dativ.",
+      "rule_en": "After in, an, auf, unter, über, vor, hinter, neben and zwischen, ask: where to? Then comes the accusative. Where? Then comes the dative.",
       "examples": [
         {
           "de": "Ich gehe in die Stadt.",
@@ -1450,13 +1449,13 @@
         },
         {
           "kind": "gap",
-          "sentence": "Wir gehen heute in ___ Kino.",
+          "sentence": "Wir gehen heute in ___ Park.",
           "options": [
-            "das",
+            "den",
             "dem",
-            "den"
+            "der"
           ],
-          "en": "We're going to the cinema today."
+          "en": "We're going to the park today."
         },
         {
           "kind": "gap",
@@ -1702,13 +1701,13 @@
         },
         {
           "kind": "gap",
-          "sentence": "Er interessiert ___ für Musik.",
+          "sentence": "Er freut ___ über das Geschenk.",
           "options": [
             "sich",
             "ihn",
             "ihm"
           ],
-          "en": "He's interested in music."
+          "en": "He's pleased with the present."
         },
         {
           "kind": "gap",
@@ -1716,7 +1715,7 @@
           "options": [
             "uns",
             "sich",
-            "euch"
+            "unser"
           ],
           "en": "We're meeting outside the cinema."
         },

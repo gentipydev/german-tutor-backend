@@ -39,7 +39,8 @@ def test_each_card_against_its_catalog_entry(card):
     # English for the help.
     assert len(card.rule_de) <= 200
     assert card.rule_en and card.rule_en != card.rule_de
-    for banned in ("falsch", "Fehler", "wrong", "mistake"):
+    # (The arrow isn't in the app's font.)
+    for banned in ("falsch", "Fehler", "wrong", "mistake", "→"):
         assert banned not in card.rule_de + card.rule_en
     assert len(card.examples) == 2 and 3 <= len(card.exercises) <= 4
     for e in card.exercises:
