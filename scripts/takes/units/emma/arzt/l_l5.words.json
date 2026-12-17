@@ -1,0 +1,144 @@
+{
+ "line": "Gut. Tut Ihnen auch etwas weh?",
+ "say": "Gut. Tut Ihnen auch etwas weh?",
+ "said": "Gut. Tut Ihnen auch etwas weh?",
+ "trimmed_ms": 896.6,
+ "phase": 399,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a kind doctor talking to a patient, speaking to a patient telling the doctor what is wrong, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gut.",
+   "start_ms": -496.6,
+   "end_ms": -296.6,
+   "audio_ms": 800
+  },
+  {
+   "text": " Tut",
+   "start_ms": -96.6,
+   "end_ms": 103.4,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Ihnen",
+   "start_ms": 103.4,
+   "end_ms": 303.4,
+   "audio_ms": 1200
+  },
+  {
+   "text": " auch",
+   "start_ms": 303.4,
+   "end_ms": 503.4,
+   "audio_ms": 1300
+  },
+  {
+   "text": " etwas",
+   "start_ms": 503.4,
+   "end_ms": 703.4,
+   "audio_ms": 1400
+  },
+  {
+   "text": " weh?",
+   "start_ms": 903.4,
+   "end_ms": 1103.4,
+   "audio_ms": 1600
+  }
+ ],
+ "aligned": {
+  "say": "Gut. Tut Ihnen auch etwas weh?",
+  "words": [
+   {
+    "word": "gut",
+    "start": 61,
+    "end": 303,
+    "score": 0.97
+   },
+   {
+    "word": "tut",
+    "start": 666,
+    "end": 828,
+    "score": 1.0
+   },
+   {
+    "word": "ihnen",
+    "start": 888,
+    "end": 1070,
+    "score": 0.9
+   },
+   {
+    "word": "auch",
+    "start": 1090,
+    "end": 1211,
+    "score": 0.99
+   },
+   {
+    "word": "etwas",
+    "start": 1252,
+    "end": 1494,
+    "score": 1.0
+   },
+   {
+    "word": "weh",
+    "start": 1555,
+    "end": 1716,
+    "score": 0.04
+   }
+  ]
+ }
+}

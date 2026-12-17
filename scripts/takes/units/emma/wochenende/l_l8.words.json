@@ -1,0 +1,163 @@
+{
+ "line": "Ja, ich hoffe, die Sonne scheint!",
+ "say": "Ja, ich hoffe, die Sonne scheint!",
+ "said": "Ja, ich hoffe, die Sonne scheint!",
+ "trimmed_ms": 586.9,
+ "phase": 166,
+ "raw_ms": 5500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a friend making plans for the weekend, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja",
+   "start_ms": -386.9,
+   "end_ms": -186.9,
+   "audio_ms": 500
+  },
+  {
+   "text": ", ich",
+   "start_ms": -186.9,
+   "end_ms": 13.1,
+   "audio_ms": 600
+  },
+  {
+   "text": " hoffe",
+   "start_ms": 213.1,
+   "end_ms": 413.1,
+   "audio_ms": 900
+  },
+  {
+   "text": ",",
+   "start_ms": 613.1,
+   "end_ms": 813.1,
+   "audio_ms": 1300
+  },
+  {
+   "text": " die",
+   "start_ms": 813.1,
+   "end_ms": 1013.1,
+   "audio_ms": 1500
+  },
+  {
+   "text": " Sonne",
+   "start_ms": 1213.1,
+   "end_ms": 1413.1,
+   "audio_ms": 1700
+  },
+  {
+   "text": " scheint",
+   "start_ms": 1613.1,
+   "end_ms": 1813.1,
+   "audio_ms": 2200
+  },
+  {
+   "text": "!",
+   "start_ms": 1813.1,
+   "end_ms": 2013.1,
+   "audio_ms": 2300
+  }
+ ],
+ "aligned": {
+  "say": "Ja, ich hoffe, die Sonne scheint!",
+  "words": [
+   {
+    "word": "ja",
+    "start": 120,
+    "end": 221,
+    "score": 1.0
+   },
+   {
+    "word": "ich",
+    "start": 582,
+    "end": 702,
+    "score": 1.0
+   },
+   {
+    "word": "hoffe",
+    "start": 783,
+    "end": 1124,
+    "score": 0.77
+   },
+   {
+    "word": "die",
+    "start": 1525,
+    "end": 1666,
+    "score": 0.91
+   },
+   {
+    "word": "sonne",
+    "start": 1806,
+    "end": 2087,
+    "score": 0.89
+   },
+   {
+    "word": "scheint",
+    "start": 2208,
+    "end": 2649,
+    "score": 0.98
+   }
+  ]
+ }
+}

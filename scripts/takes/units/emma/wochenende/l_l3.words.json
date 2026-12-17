@@ -1,0 +1,199 @@
+{
+ "line": "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+ "say": "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+ "said": "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+ "trimmed_ms": 828.8,
+ "phase": 212,
+ "raw_ms": 6100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend making plans for the weekend, speaking to a friend making plans for the weekend, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ich",
+   "start_ms": -628.8,
+   "end_ms": -428.8,
+   "audio_ms": 700
+  },
+  {
+   "text": " gehe",
+   "start_ms": -428.8,
+   "end_ms": -228.8,
+   "audio_ms": 800
+  },
+  {
+   "text": " am",
+   "start_ms": -228.8,
+   "end_ms": -28.8,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Sonntag",
+   "start_ms": -28.8,
+   "end_ms": 171.2,
+   "audio_ms": 1200
+  },
+  {
+   "text": " ins",
+   "start_ms": 571.2,
+   "end_ms": 771.2,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Kino",
+   "start_ms": 771.2,
+   "end_ms": 971.2,
+   "audio_ms": 2000
+  },
+  {
+   "text": ".",
+   "start_ms": 1171.2,
+   "end_ms": 1371.2,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Kommst",
+   "start_ms": 1571.2,
+   "end_ms": 1771.2,
+   "audio_ms": 2500
+  },
+  {
+   "text": " du mit",
+   "start_ms": 1971.2,
+   "end_ms": 2171.2,
+   "audio_ms": 2800
+  },
+  {
+   "text": "?",
+   "start_ms": 2171.2,
+   "end_ms": 2371.2,
+   "audio_ms": 2900
+  }
+ ],
+ "aligned": {
+  "say": "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+  "words": [
+   {
+    "word": "ich",
+    "start": 80,
+    "end": 261,
+    "score": 0.75
+   },
+   {
+    "word": "gehe",
+    "start": 322,
+    "end": 543,
+    "score": 0.06
+   },
+   {
+    "word": "am",
+    "start": 684,
+    "end": 784,
+    "score": 1.0
+   },
+   {
+    "word": "sonntag",
+    "start": 885,
+    "end": 1367,
+    "score": 0.99
+   },
+   {
+    "word": "ins",
+    "start": 1448,
+    "end": 1608,
+    "score": 0.97
+   },
+   {
+    "word": "kino",
+    "start": 1689,
+    "end": 1970,
+    "score": 0.52
+   },
+   {
+    "word": "kommst",
+    "start": 2352,
+    "end": 2674,
+    "score": 0.92
+   },
+   {
+    "word": "du",
+    "start": 2714,
+    "end": 2775,
+    "score": 1.0
+   },
+   {
+    "word": "mit",
+    "start": 2895,
+    "end": 3096,
+    "score": 1.0
+   }
+  ]
+ }
+}

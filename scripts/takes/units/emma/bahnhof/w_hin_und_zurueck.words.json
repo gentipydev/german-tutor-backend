@@ -1,0 +1,79 @@
+{
+ "line": "hin und zurück",
+ "say": "hin und zurück",
+ "said": "hin und zurück",
+ "trimmed_ms": 826.2,
+ "phase": 150,
+ "raw_ms": 4200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a clear dictionary reading of one word or phrase for a beginner to repeat after you, said once, calm and natural, with the gently falling melody of a word said on its own. A calm, relaxed pace, every sound clear, never drawn out. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " hin",
+   "start_ms": -826.2,
+   "end_ms": -626.2,
+   "audio_ms": 600
+  },
+  {
+   "text": " und",
+   "start_ms": -426.2,
+   "end_ms": -226.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " zurück",
+   "start_ms": -226.2,
+   "end_ms": -26.2,
+   "audio_ms": 1100
+  }
+ ]
+}

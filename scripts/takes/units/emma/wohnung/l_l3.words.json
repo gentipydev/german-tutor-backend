@@ -1,0 +1,254 @@
+{
+ "line": "Kommen Sie herein. Hier ist die Küche, und links ist das Bad.",
+ "say": "Kommen Sie herein. Hier ist die Küche, und links ist das Bad.",
+ "said": "Kommen Sie herein. Hier ist die Küche, und links ist das Bad.",
+ "trimmed_ms": 744.0,
+ "phase": 97,
+ "raw_ms": 7400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly landlady showing a flat, speaking to someone viewing a flat to rent, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Kommen",
+   "start_ms": -544.0,
+   "end_ms": -344.0,
+   "audio_ms": 600
+  },
+  {
+   "text": " Sie herein",
+   "start_ms": -344.0,
+   "end_ms": -144.0,
+   "audio_ms": 800
+  },
+  {
+   "text": ".",
+   "start_ms": 256.0,
+   "end_ms": 456.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Hier",
+   "start_ms": 656.0,
+   "end_ms": 856.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": " ist",
+   "start_ms": 856.0,
+   "end_ms": 1056.0,
+   "audio_ms": 1800
+  },
+  {
+   "text": " die",
+   "start_ms": 1256.0,
+   "end_ms": 1456.0,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Küche",
+   "start_ms": 1456.0,
+   "end_ms": 1656.0,
+   "audio_ms": 2300
+  },
+  {
+   "text": ",",
+   "start_ms": 1856.0,
+   "end_ms": 2056.0,
+   "audio_ms": 2600
+  },
+  {
+   "text": " und",
+   "start_ms": 2056.0,
+   "end_ms": 2256.0,
+   "audio_ms": 2700
+  },
+  {
+   "text": " links",
+   "start_ms": 2456.0,
+   "end_ms": 2656.0,
+   "audio_ms": 3000
+  },
+  {
+   "text": " ist",
+   "start_ms": 2856.0,
+   "end_ms": 3056.0,
+   "audio_ms": 3300
+  },
+  {
+   "text": " das",
+   "start_ms": 3256.0,
+   "end_ms": 3456.0,
+   "audio_ms": 3500
+  },
+  {
+   "text": " Bad",
+   "start_ms": 3456.0,
+   "end_ms": 3656.0,
+   "audio_ms": 3700
+  },
+  {
+   "text": ".",
+   "start_ms": 3656.0,
+   "end_ms": 3856.0,
+   "audio_ms": 3800
+  }
+ ],
+ "aligned": {
+  "say": "Kommen Sie herein. Hier ist die Küche, und links ist das Bad.",
+  "words": [
+   {
+    "word": "kommen",
+    "start": 60,
+    "end": 301,
+    "score": 0.99
+   },
+   {
+    "word": "sie",
+    "start": 341,
+    "end": 461,
+    "score": 1.0
+   },
+   {
+    "word": "herein",
+    "start": 501,
+    "end": 902,
+    "score": 1.0
+   },
+   {
+    "word": "hier",
+    "start": 1524,
+    "end": 1704,
+    "score": 0.98
+   },
+   {
+    "word": "ist",
+    "start": 1764,
+    "end": 1925,
+    "score": 1.0
+   },
+   {
+    "word": "die",
+    "start": 2025,
+    "end": 2125,
+    "score": 0.98
+   },
+   {
+    "word": "küche",
+    "start": 2165,
+    "end": 2466,
+    "score": 0.15
+   },
+   {
+    "word": "und",
+    "start": 3008,
+    "end": 3148,
+    "score": 1.0
+   },
+   {
+    "word": "links",
+    "start": 3268,
+    "end": 3569,
+    "score": 0.85
+   },
+   {
+    "word": "ist",
+    "start": 3749,
+    "end": 3910,
+    "score": 1.0
+   },
+   {
+    "word": "das",
+    "start": 3990,
+    "end": 4110,
+    "score": 1.0
+   },
+   {
+    "word": "bad",
+    "start": 4170,
+    "end": 4431,
+    "score": 0.87
+   }
+  ]
+ }
+}

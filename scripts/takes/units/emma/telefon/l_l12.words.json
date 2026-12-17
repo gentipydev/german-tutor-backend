@@ -1,0 +1,173 @@
+{
+ "line": "Vielen Dank für Ihre Hilfe, auf Wiederhören!",
+ "say": "Vielen Dank für Ihre Hilfe, auf Wiederhören!",
+ "said": "Vielen Dank für Ihre Hilfe, auf Wiederhören!",
+ "trimmed_ms": 913.8,
+ "phase": 330,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer phoning a hair salon for an appointment, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Vielen",
+   "start_ms": -713.8,
+   "end_ms": -513.8,
+   "audio_ms": 800
+  },
+  {
+   "text": " Dank",
+   "start_ms": -513.8,
+   "end_ms": -313.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " für",
+   "start_ms": -313.8,
+   "end_ms": -113.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Ihre",
+   "start_ms": -113.8,
+   "end_ms": 86.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Hilfe,",
+   "start_ms": 286.2,
+   "end_ms": 486.2,
+   "audio_ms": 1500
+  },
+  {
+   "text": " auf",
+   "start_ms": 1086.2,
+   "end_ms": 1286.2,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Wiederh",
+   "start_ms": 1286.2,
+   "end_ms": 1486.2,
+   "audio_ms": 2300
+  },
+  {
+   "text": "ören!",
+   "start_ms": 1486.2,
+   "end_ms": 1686.2,
+   "audio_ms": 2500
+  }
+ ],
+ "aligned": {
+  "say": "Vielen Dank für Ihre Hilfe, auf Wiederhören!",
+  "words": [
+   {
+    "word": "vielen",
+    "start": 81,
+    "end": 362,
+    "score": 0.93
+   },
+   {
+    "word": "dank",
+    "start": 403,
+    "end": 624,
+    "score": 0.95
+   },
+   {
+    "word": "für",
+    "start": 664,
+    "end": 805,
+    "score": 1.0
+   },
+   {
+    "word": "ihre",
+    "start": 845,
+    "end": 1006,
+    "score": 0.85
+   },
+   {
+    "word": "hilfe",
+    "start": 1067,
+    "end": 1409,
+    "score": 1.0
+   },
+   {
+    "word": "auf",
+    "start": 1992,
+    "end": 2153,
+    "score": 0.76
+   },
+   {
+    "word": "wiederhören",
+    "start": 2194,
+    "end": 2757,
+    "score": 0.71
+   }
+  ]
+ }
+}

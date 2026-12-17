@@ -1,0 +1,131 @@
+{
+ "line": "Hallo! Was möchten Sie?",
+ "say": "Hallo! Was möchten Sie?",
+ "said": "Hallo! Was möchten Sie?",
+ "trimmed_ms": 728.7,
+ "phase": 208,
+ "raw_ms": 4700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly waiter in a café, speaking to a guest ordering in a café, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Hallo",
+   "start_ms": -528.7,
+   "end_ms": -328.7,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": -328.7,
+   "end_ms": -128.7,
+   "audio_ms": 800
+  },
+  {
+   "text": " Was",
+   "start_ms": 71.3,
+   "end_ms": 271.3,
+   "audio_ms": 1200
+  },
+  {
+   "text": " möchten",
+   "start_ms": 471.3,
+   "end_ms": 671.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Sie",
+   "start_ms": 871.3,
+   "end_ms": 1071.3,
+   "audio_ms": 1700
+  },
+  {
+   "text": "?",
+   "start_ms": 1071.3,
+   "end_ms": 1271.3,
+   "audio_ms": 1800
+  }
+ ],
+ "aligned": {
+  "say": "Hallo! Was möchten Sie?",
+  "words": [
+   {
+    "word": "hallo",
+    "start": 40,
+    "end": 302,
+    "score": 0.27
+   },
+   {
+    "word": "was",
+    "start": 946,
+    "end": 1127,
+    "score": 0.45
+   },
+   {
+    "word": "möchten",
+    "start": 1208,
+    "end": 1550,
+    "score": 0.0
+   },
+   {
+    "word": "sie",
+    "start": 1610,
+    "end": 1751,
+    "score": 0.47
+   }
+  ]
+ }
+}

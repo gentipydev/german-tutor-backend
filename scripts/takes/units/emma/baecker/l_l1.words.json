@@ -1,0 +1,152 @@
+{
+ "line": "Guten Morgen! Was darf es sein?",
+ "say": "Guten Morgen! Was darf es sein?",
+ "said": "Guten Morgen! Was darf es sein?",
+ "trimmed_ms": 1068.7,
+ "phase": 208,
+ "raw_ms": 5600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a bakery, speaking to a customer in a bakery, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Guten",
+   "start_ms": -868.7,
+   "end_ms": -668.7,
+   "audio_ms": 900
+  },
+  {
+   "text": " Morgen!",
+   "start_ms": -468.7,
+   "end_ms": -268.7,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Was",
+   "start_ms": 131.3,
+   "end_ms": 331.3,
+   "audio_ms": 1700
+  },
+  {
+   "text": " darf",
+   "start_ms": 731.3,
+   "end_ms": 931.3,
+   "audio_ms": 2100
+  },
+  {
+   "text": " es",
+   "start_ms": 931.3,
+   "end_ms": 1131.3,
+   "audio_ms": 2300
+  },
+  {
+   "text": " sein?",
+   "start_ms": 1131.3,
+   "end_ms": 1331.3,
+   "audio_ms": 2400
+  }
+ ],
+ "aligned": {
+  "say": "Guten Morgen! Was darf es sein?",
+  "words": [
+   {
+    "word": "guten",
+    "start": 40,
+    "end": 382,
+    "score": 0.15
+   },
+   {
+    "word": "morgen",
+    "start": 443,
+    "end": 925,
+    "score": 0.06
+   },
+   {
+    "word": "was",
+    "start": 1267,
+    "end": 1529,
+    "score": 0.98
+   },
+   {
+    "word": "darf",
+    "start": 1609,
+    "end": 1851,
+    "score": 0.32
+   },
+   {
+    "word": "es",
+    "start": 1891,
+    "end": 1971,
+    "score": 0.47
+   },
+   {
+    "word": "sein",
+    "start": 2032,
+    "end": 2313,
+    "score": 0.79
+   }
+  ]
+ }
+}

@@ -1,0 +1,114 @@
+{
+ "line": "Mit Karte, bitte.",
+ "say": "Mit Karte, bitte.",
+ "said": "Mit Karte, bitte.",
+ "trimmed_ms": 796.4,
+ "phase": 394,
+ "raw_ms": 4200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a supermarket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Mit",
+   "start_ms": -796.4,
+   "end_ms": -596.4,
+   "audio_ms": 700
+  },
+  {
+   "text": " Karte",
+   "start_ms": -596.4,
+   "end_ms": -396.4,
+   "audio_ms": 800
+  },
+  {
+   "text": ",",
+   "start_ms": -196.4,
+   "end_ms": 3.6,
+   "audio_ms": 1300
+  },
+  {
+   "text": " bitte",
+   "start_ms": 3.6,
+   "end_ms": 203.6,
+   "audio_ms": 1400
+  },
+  {
+   "text": ".",
+   "start_ms": 403.6,
+   "end_ms": 603.6,
+   "audio_ms": 1700
+  }
+ ],
+ "aligned": {
+  "say": "Mit Karte, bitte.",
+  "words": [
+   {
+    "word": "mit",
+    "start": 61,
+    "end": 203,
+    "score": 0.01
+   },
+   {
+    "word": "karte",
+    "start": 284,
+    "end": 690,
+    "score": 0.04
+   },
+   {
+    "word": "bitte",
+    "start": 953,
+    "end": 1197,
+    "score": 0.07
+   }
+  ]
+ }
+}

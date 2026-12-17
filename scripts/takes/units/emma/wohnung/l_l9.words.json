@@ -1,0 +1,289 @@
+{
+ "line": "Möchten Sie die Wohnung mieten? Dann brauche ich noch ein paar Unterlagen von Ihnen.",
+ "say": "Möchten Sie die Wohnung mieten? Dann brauche ich noch ein paar Unterlagen von Ihnen.",
+ "said": "Möchten Sie die Wohnung mieten? Dann brauche ich noch ein paar Unterlagen von Ihnen.",
+ "trimmed_ms": 746.1,
+ "phase": 146,
+ "raw_ms": 8500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly landlady showing a flat, speaking to someone viewing a flat to rent, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Möchten",
+   "start_ms": -346.1,
+   "end_ms": -146.1,
+   "audio_ms": 700
+  },
+  {
+   "text": " Sie",
+   "start_ms": -146.1,
+   "end_ms": 53.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " die",
+   "start_ms": 53.9,
+   "end_ms": 253.9,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Wohnung",
+   "start_ms": 253.9,
+   "end_ms": 453.9,
+   "audio_ms": 1300
+  },
+  {
+   "text": " mieten",
+   "start_ms": 653.9,
+   "end_ms": 853.9,
+   "audio_ms": 1700
+  },
+  {
+   "text": "?",
+   "start_ms": 853.9,
+   "end_ms": 1053.9,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Dann",
+   "start_ms": 1653.9,
+   "end_ms": 1853.9,
+   "audio_ms": 2500
+  },
+  {
+   "text": " brauche",
+   "start_ms": 2053.9,
+   "end_ms": 2253.9,
+   "audio_ms": 2900
+  },
+  {
+   "text": " ich",
+   "start_ms": 2453.9,
+   "end_ms": 2653.9,
+   "audio_ms": 3300
+  },
+  {
+   "text": " noch",
+   "start_ms": 2653.9,
+   "end_ms": 2853.9,
+   "audio_ms": 3400
+  },
+  {
+   "text": " ein",
+   "start_ms": 3053.9,
+   "end_ms": 3253.9,
+   "audio_ms": 3800
+  },
+  {
+   "text": " paar",
+   "start_ms": 3253.9,
+   "end_ms": 3453.9,
+   "audio_ms": 4000
+  },
+  {
+   "text": " Unterlagen",
+   "start_ms": 3653.9,
+   "end_ms": 3853.9,
+   "audio_ms": 4300
+  },
+  {
+   "text": " von",
+   "start_ms": 4453.9,
+   "end_ms": 4653.9,
+   "audio_ms": 4900
+  },
+  {
+   "text": " Ihnen",
+   "start_ms": 4653.9,
+   "end_ms": 4853.9,
+   "audio_ms": 5100
+  },
+  {
+   "text": ".",
+   "start_ms": 4853.9,
+   "end_ms": 5053.9,
+   "audio_ms": 5200
+  }
+ ],
+ "aligned": {
+  "say": "Möchten Sie die Wohnung mieten? Dann brauche ich noch ein paar Unterlagen von Ihnen.",
+  "words": [
+   {
+    "word": "möchten",
+    "start": 60,
+    "end": 422,
+    "score": 0.57
+   },
+   {
+    "word": "sie",
+    "start": 482,
+    "end": 602,
+    "score": 1.0
+   },
+   {
+    "word": "die",
+    "start": 662,
+    "end": 783,
+    "score": 0.99
+   },
+   {
+    "word": "wohnung",
+    "start": 863,
+    "end": 1265,
+    "score": 0.69
+   },
+   {
+    "word": "mieten",
+    "start": 1345,
+    "end": 1767,
+    "score": 0.71
+   },
+   {
+    "word": "dann",
+    "start": 2349,
+    "end": 2530,
+    "score": 0.88
+   },
+   {
+    "word": "brauche",
+    "start": 2610,
+    "end": 3052,
+    "score": 0.98
+   },
+   {
+    "word": "ich",
+    "start": 3112,
+    "end": 3232,
+    "score": 1.0
+   },
+   {
+    "word": "noch",
+    "start": 3312,
+    "end": 3493,
+    "score": 0.99
+   },
+   {
+    "word": "ein",
+    "start": 3594,
+    "end": 3714,
+    "score": 1.0
+   },
+   {
+    "word": "paar",
+    "start": 3794,
+    "end": 4075,
+    "score": 0.8
+   },
+   {
+    "word": "unterlagen",
+    "start": 4296,
+    "end": 4959,
+    "score": 0.95
+   },
+   {
+    "word": "von",
+    "start": 5039,
+    "end": 5180,
+    "score": 1.0
+   },
+   {
+    "word": "ihnen",
+    "start": 5300,
+    "end": 5581,
+    "score": 0.99
+   }
+  ]
+ }
+}

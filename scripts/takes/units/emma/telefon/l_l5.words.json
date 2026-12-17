@@ -1,0 +1,250 @@
+{
+ "line": "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
+ "say": "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
+ "said": "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
+ "trimmed_ms": 797.6,
+ "phase": 423,
+ "raw_ms": 7600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly hairdresser answering the salon's phone, speaking to a customer phoning a hair salon for an appointment, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Am",
+   "start_ms": -597.6,
+   "end_ms": -397.6,
+   "audio_ms": 700
+  },
+  {
+   "text": " Nachmittag",
+   "start_ms": -397.6,
+   "end_ms": -197.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " habe",
+   "start_ms": 202.4,
+   "end_ms": 402.4,
+   "audio_ms": 1400
+  },
+  {
+   "text": " ich",
+   "start_ms": 402.4,
+   "end_ms": 602.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": " am",
+   "start_ms": 802.4,
+   "end_ms": 1002.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Mittwoch",
+   "start_ms": 1002.4,
+   "end_ms": 1202.4,
+   "audio_ms": 1900
+  },
+  {
+   "text": " um",
+   "start_ms": 1802.4,
+   "end_ms": 2002.4,
+   "audio_ms": 2700
+  },
+  {
+   "text": " halb",
+   "start_ms": 2202.4,
+   "end_ms": 2402.4,
+   "audio_ms": 3000
+  },
+  {
+   "text": " vier",
+   "start_ms": 2602.4,
+   "end_ms": 2802.4,
+   "audio_ms": 3400
+  },
+  {
+   "text": " noch",
+   "start_ms": 3002.4,
+   "end_ms": 3202.4,
+   "audio_ms": 3900
+  },
+  {
+   "text": " etwas",
+   "start_ms": 3202.4,
+   "end_ms": 3402.4,
+   "audio_ms": 4100
+  },
+  {
+   "text": " frei",
+   "start_ms": 3602.4,
+   "end_ms": 3802.4,
+   "audio_ms": 4500
+  },
+  {
+   "text": ".",
+   "start_ms": 3802.4,
+   "end_ms": 4002.4,
+   "audio_ms": 4600
+  }
+ ],
+ "aligned": {
+  "say": "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
+  "words": [
+   {
+    "word": "am",
+    "start": 80,
+    "end": 201,
+    "score": 1.0
+   },
+   {
+    "word": "nachmittag",
+    "start": 381,
+    "end": 1003,
+    "score": 0.89
+   },
+   {
+    "word": "habe",
+    "start": 1103,
+    "end": 1304,
+    "score": 0.07
+   },
+   {
+    "word": "ich",
+    "start": 1364,
+    "end": 1464,
+    "score": 1.0
+   },
+   {
+    "word": "am",
+    "start": 1565,
+    "end": 1665,
+    "score": 0.98
+   },
+   {
+    "word": "mittwoch",
+    "start": 1926,
+    "end": 2447,
+    "score": 0.45
+   },
+   {
+    "word": "um",
+    "start": 2708,
+    "end": 2848,
+    "score": 0.99
+   },
+   {
+    "word": "halb",
+    "start": 3069,
+    "end": 3310,
+    "score": 0.36
+   },
+   {
+    "word": "vier",
+    "start": 3430,
+    "end": 3651,
+    "score": 0.69
+   },
+   {
+    "word": "noch",
+    "start": 3751,
+    "end": 3892,
+    "score": 0.99
+   },
+   {
+    "word": "etwas",
+    "start": 3932,
+    "end": 4273,
+    "score": 1.0
+   },
+   {
+    "word": "frei",
+    "start": 4373,
+    "end": 4614,
+    "score": 1.0
+   }
+  ]
+ }
+}

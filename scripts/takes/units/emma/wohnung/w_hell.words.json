@@ -1,0 +1,56 @@
+{
+ "line": "hell",
+ "say": "hell",
+ "said": "hell",
+ "trimmed_ms": 565.1,
+ "phase": 122,
+ "raw_ms": 3100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a clear dictionary reading of one word or phrase for a beginner to repeat after you, said once, calm and natural, with the gently falling melody of a word said on its own. A calm, relaxed pace, every sound clear, never drawn out. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "hell",
+   "start_ms": -565.1,
+   "end_ms": -365.1,
+   "audio_ms": 500
+  }
+ ]
+}

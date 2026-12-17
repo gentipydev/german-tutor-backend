@@ -1,0 +1,83 @@
+{
+ "line": "Wo finde ich …?",
+ "say": "Wo finde ich …?",
+ "said": "Wo finde ich …?",
+ "trimmed_ms": 846.2,
+ "phase": 150,
+ "raw_ms": 4000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a clear dictionary reading of one word or phrase for a beginner to repeat after you, said once, calm and natural, with the gently falling melody of a word said on its own, the ellipsis standing for the thing asked about: say nothing for it, and end on the light, open melody of a question. A calm, relaxed pace, every sound clear, never drawn out. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Wo",
+   "start_ms": -646.2,
+   "end_ms": -446.2,
+   "audio_ms": 800
+  },
+  {
+   "text": " finde",
+   "start_ms": -446.2,
+   "end_ms": -246.2,
+   "audio_ms": 800
+  },
+  {
+   "text": " ich",
+   "start_ms": -46.2,
+   "end_ms": 153.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": " …?",
+   "start_ms": 153.8,
+   "end_ms": 353.8,
+   "audio_ms": 1200
+  }
+ ]
+}

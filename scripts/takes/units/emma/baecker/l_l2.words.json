@@ -1,0 +1,211 @@
+{
+ "line": "Guten Morgen! Ich hätte gern vier Brötchen, bitte.",
+ "say": "Guten Morgen! Ich hätte gern vier Brötchen, bitte.",
+ "said": "Guten Morgen! Ich hätte gern vier Brötchen, bitte.",
+ "trimmed_ms": 828.4,
+ "phase": 202,
+ "raw_ms": 6700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a bakery, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Guten",
+   "start_ms": -428.4,
+   "end_ms": -228.4,
+   "audio_ms": 700
+  },
+  {
+   "text": " Morgen",
+   "start_ms": -228.4,
+   "end_ms": -28.4,
+   "audio_ms": 900
+  },
+  {
+   "text": "!",
+   "start_ms": 171.6,
+   "end_ms": 371.6,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Ich",
+   "start_ms": 571.6,
+   "end_ms": 771.6,
+   "audio_ms": 1600
+  },
+  {
+   "text": " hätte",
+   "start_ms": 771.6,
+   "end_ms": 971.6,
+   "audio_ms": 1700
+  },
+  {
+   "text": " gern",
+   "start_ms": 1171.6,
+   "end_ms": 1371.6,
+   "audio_ms": 2100
+  },
+  {
+   "text": " vier",
+   "start_ms": 1571.6,
+   "end_ms": 1771.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": " Bröt",
+   "start_ms": 1971.6,
+   "end_ms": 2171.6,
+   "audio_ms": 2900
+  },
+  {
+   "text": "chen",
+   "start_ms": 2171.6,
+   "end_ms": 2371.6,
+   "audio_ms": 3000
+  },
+  {
+   "text": ",",
+   "start_ms": 2571.6,
+   "end_ms": 2771.6,
+   "audio_ms": 3400
+  },
+  {
+   "text": " bitte",
+   "start_ms": 2771.6,
+   "end_ms": 2971.6,
+   "audio_ms": 3500
+  },
+  {
+   "text": ".",
+   "start_ms": 3171.6,
+   "end_ms": 3371.6,
+   "audio_ms": 4000
+  }
+ ],
+ "aligned": {
+  "say": "Guten Morgen! Ich hätte gern vier Brötchen, bitte.",
+  "words": [
+   {
+    "word": "guten",
+    "start": 60,
+    "end": 321,
+    "score": 0.91
+   },
+   {
+    "word": "morgen",
+    "start": 401,
+    "end": 763,
+    "score": 1.0
+   },
+   {
+    "word": "ich",
+    "start": 1285,
+    "end": 1405,
+    "score": 0.8
+   },
+   {
+    "word": "hätte",
+    "start": 1445,
+    "end": 1686,
+    "score": 0.93
+   },
+   {
+    "word": "gern",
+    "start": 1766,
+    "end": 2027,
+    "score": 0.98
+   },
+   {
+    "word": "vier",
+    "start": 2228,
+    "end": 2489,
+    "score": 1.0
+   },
+   {
+    "word": "brötchen",
+    "start": 2630,
+    "end": 3192,
+    "score": 0.64
+   },
+   {
+    "word": "bitte",
+    "start": 3433,
+    "end": 3673,
+    "score": 0.98
+   }
+  ]
+ }
+}

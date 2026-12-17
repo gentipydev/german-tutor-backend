@@ -1,0 +1,143 @@
+{
+ "line": "Das macht 12,40 Euro.",
+ "say": "Das macht zwölf Euro vierzig.",
+ "said": "Das macht zwölf Euro vierzig.",
+ "trimmed_ms": 745.0,
+ "phase": 121,
+ "raw_ms": 5300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a supermarket, speaking to a customer in a supermarket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Das",
+   "start_ms": -545.0,
+   "end_ms": -345.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " macht",
+   "start_ms": -345.0,
+   "end_ms": -145.0,
+   "audio_ms": 800
+  },
+  {
+   "text": " zwölf",
+   "start_ms": 55.0,
+   "end_ms": 255.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Euro",
+   "start_ms": 655.0,
+   "end_ms": 855.0,
+   "audio_ms": 1600
+  },
+  {
+   "text": " vierzig",
+   "start_ms": 1055.0,
+   "end_ms": 1255.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": ".",
+   "start_ms": 1455.0,
+   "end_ms": 1655.0,
+   "audio_ms": 2300
+  }
+ ],
+ "aligned": {
+  "say": "Das macht zwölf Euro vierzig.",
+  "words": [
+   {
+    "word": "das",
+    "start": 40,
+    "end": 281,
+    "score": 1.0
+   },
+   {
+    "word": "macht",
+    "start": 401,
+    "end": 703,
+    "score": 0.98
+   },
+   {
+    "word": "zwölf",
+    "start": 923,
+    "end": 1285,
+    "score": 0.9
+   },
+   {
+    "word": "euro",
+    "start": 1445,
+    "end": 1666,
+    "score": 0.99
+   },
+   {
+    "word": "vierzig",
+    "start": 1807,
+    "end": 2329,
+    "score": 0.05
+   }
+  ]
+ }
+}

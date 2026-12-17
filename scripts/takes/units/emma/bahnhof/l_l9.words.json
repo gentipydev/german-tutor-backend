@@ -1,0 +1,155 @@
+{
+ "line": "Gern. Hier ist Ihre Fahrkarte.",
+ "say": "Gern. Hier ist Ihre Fahrkarte.",
+ "said": "Gern. Hier ist Ihre Fahrkarte.",
+ "trimmed_ms": 924.4,
+ "phase": 106,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly clerk at a station ticket counter, speaking to a traveller buying a train ticket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gern",
+   "start_ms": -524.4,
+   "end_ms": -324.4,
+   "audio_ms": 800
+  },
+  {
+   "text": ".",
+   "start_ms": -324.4,
+   "end_ms": -124.4,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Hier",
+   "start_ms": 675.6,
+   "end_ms": 875.6,
+   "audio_ms": 1900
+  },
+  {
+   "text": " ist",
+   "start_ms": 875.6,
+   "end_ms": 1075.6,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Ihre",
+   "start_ms": 1275.6,
+   "end_ms": 1475.6,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Fahrkarte",
+   "start_ms": 1475.6,
+   "end_ms": 1675.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": ".",
+   "start_ms": 2075.6,
+   "end_ms": 2275.6,
+   "audio_ms": 2900
+  }
+ ],
+ "aligned": {
+  "say": "Gern. Hier ist Ihre Fahrkarte.",
+  "words": [
+   {
+    "word": "gern",
+    "start": 60,
+    "end": 302,
+    "score": 0.98
+   },
+   {
+    "word": "hier",
+    "start": 1230,
+    "end": 1451,
+    "score": 0.83
+   },
+   {
+    "word": "ist",
+    "start": 1633,
+    "end": 1814,
+    "score": 1.0
+   },
+   {
+    "word": "ihre",
+    "start": 1895,
+    "end": 2076,
+    "score": 0.91
+   },
+   {
+    "word": "fahrkarte",
+    "start": 2157,
+    "end": 2742,
+    "score": 0.21
+   }
+  ]
+ }
+}

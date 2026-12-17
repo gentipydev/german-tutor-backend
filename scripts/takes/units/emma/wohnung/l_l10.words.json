@@ -1,0 +1,211 @@
+{
+ "line": "Ja, sehr gern. Ich kann Ihnen alles morgen schicken.",
+ "say": "Ja, sehr gern. Ich kann Ihnen alles morgen schicken.",
+ "said": "Ja, sehr gern. Ich kann Ihnen alles morgen schicken.",
+ "trimmed_ms": 760.2,
+ "phase": 6,
+ "raw_ms": 6100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone viewing a flat to rent, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja",
+   "start_ms": -560.2,
+   "end_ms": -360.2,
+   "audio_ms": 600
+  },
+  {
+   "text": ",",
+   "start_ms": -360.2,
+   "end_ms": -160.2,
+   "audio_ms": 800
+  },
+  {
+   "text": " sehr",
+   "start_ms": -160.2,
+   "end_ms": 39.8,
+   "audio_ms": 1000
+  },
+  {
+   "text": " gern",
+   "start_ms": 239.8,
+   "end_ms": 439.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": ".",
+   "start_ms": 639.8,
+   "end_ms": 839.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Ich",
+   "start_ms": 839.8,
+   "end_ms": 1039.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " kann",
+   "start_ms": 1039.8,
+   "end_ms": 1239.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Ihnen",
+   "start_ms": 1239.8,
+   "end_ms": 1439.8,
+   "audio_ms": 2100
+  },
+  {
+   "text": " alles",
+   "start_ms": 1439.8,
+   "end_ms": 1639.8,
+   "audio_ms": 2300
+  },
+  {
+   "text": " morgen",
+   "start_ms": 1839.8,
+   "end_ms": 2039.8,
+   "audio_ms": 2600
+  },
+  {
+   "text": " schicken",
+   "start_ms": 2239.8,
+   "end_ms": 2439.8,
+   "audio_ms": 2900
+  },
+  {
+   "text": ".",
+   "start_ms": 2639.8,
+   "end_ms": 2839.8,
+   "audio_ms": 3200
+  }
+ ],
+ "aligned": {
+  "say": "Ja, sehr gern. Ich kann Ihnen alles morgen schicken.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 100,
+    "end": 181,
+    "score": 1.0
+   },
+   {
+    "word": "sehr",
+    "start": 682,
+    "end": 903,
+    "score": 0.75
+   },
+   {
+    "word": "gern",
+    "start": 943,
+    "end": 1204,
+    "score": 0.83
+   },
+   {
+    "word": "ich",
+    "start": 1585,
+    "end": 1685,
+    "score": 1.0
+   },
+   {
+    "word": "kann",
+    "start": 1705,
+    "end": 1886,
+    "score": 0.89
+   },
+   {
+    "word": "ihnen",
+    "start": 1926,
+    "end": 2066,
+    "score": 0.12
+   },
+   {
+    "word": "alles",
+    "start": 2187,
+    "end": 2447,
+    "score": 1.0
+   },
+   {
+    "word": "morgen",
+    "start": 2548,
+    "end": 2808,
+    "score": 1.0
+   },
+   {
+    "word": "schicken",
+    "start": 2849,
+    "end": 3150,
+    "score": 0.86
+   }
+  ]
+ }
+}

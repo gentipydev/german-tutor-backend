@@ -1,0 +1,112 @@
+{
+ "line": "Kann ich Ihnen helfen?",
+ "say": "Kann ich Ihnen helfen?",
+ "said": "Kann ich Ihnen helfen?",
+ "trimmed_ms": 644.0,
+ "phase": 96,
+ "raw_ms": 4000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a supermarket, speaking to a customer in a supermarket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Kann ich",
+   "start_ms": -444.0,
+   "end_ms": -244.0,
+   "audio_ms": 600
+  },
+  {
+   "text": " Ihnen",
+   "start_ms": -244.0,
+   "end_ms": -44.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " helfen",
+   "start_ms": -44.0,
+   "end_ms": 156.0,
+   "audio_ms": 900
+  },
+  {
+   "text": "?",
+   "start_ms": 356.0,
+   "end_ms": 556.0,
+   "audio_ms": 1100
+  }
+ ],
+ "aligned": {
+  "say": "Kann ich Ihnen helfen?",
+  "words": [
+   {
+    "word": "kann",
+    "start": 61,
+    "end": 223,
+    "score": 0.32
+   },
+   {
+    "word": "ich",
+    "start": 263,
+    "end": 364,
+    "score": 1.0
+   },
+   {
+    "word": "ihnen",
+    "start": 425,
+    "end": 628,
+    "score": 0.96
+   },
+   {
+    "word": "helfen",
+    "start": 709,
+    "end": 1134,
+    "score": 1.0
+   }
+  ]
+ }
+}

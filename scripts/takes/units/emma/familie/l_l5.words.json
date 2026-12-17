@@ -1,0 +1,124 @@
+{
+ "line": "Wie alt ist dein Bruder?",
+ "say": "Wie alt ist dein Bruder?",
+ "said": "Wie alt ist dein Bruder?",
+ "trimmed_ms": 582.4,
+ "phase": 58,
+ "raw_ms": 4600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend looking at a family photo, speaking to someone showing a friend a family photo, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Wie alt",
+   "start_ms": -382.4,
+   "end_ms": -182.4,
+   "audio_ms": 500
+  },
+  {
+   "text": " ist",
+   "start_ms": 17.6,
+   "end_ms": 217.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " dein",
+   "start_ms": 417.6,
+   "end_ms": 617.6,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Bruder?",
+   "start_ms": 817.6,
+   "end_ms": 1017.6,
+   "audio_ms": 1700
+  }
+ ],
+ "aligned": {
+  "say": "Wie alt ist dein Bruder?",
+  "words": [
+   {
+    "word": "wie",
+    "start": 61,
+    "end": 182,
+    "score": 0.87
+   },
+   {
+    "word": "alt",
+    "start": 283,
+    "end": 546,
+    "score": 0.98
+   },
+   {
+    "word": "ist",
+    "start": 728,
+    "end": 951,
+    "score": 0.99
+   },
+   {
+    "word": "dein",
+    "start": 1012,
+    "end": 1255,
+    "score": 1.0
+   },
+   {
+    "word": "bruder",
+    "start": 1376,
+    "end": 1801,
+    "score": 0.88
+   }
+  ]
+ }
+}

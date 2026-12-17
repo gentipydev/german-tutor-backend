@@ -1,0 +1,201 @@
+{
+ "line": "Ja, genau. Ich suche eine Wohnung mit zwei Zimmern.",
+ "say": "Ja, genau. Ich suche eine Wohnung mit zwei Zimmern.",
+ "said": "Ja, genau. Ich suche eine Wohnung mit zwei Zimmern.",
+ "trimmed_ms": 760.8,
+ "phase": 18,
+ "raw_ms": 6300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone viewing a flat to rent, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -360.8,
+   "end_ms": -160.8,
+   "audio_ms": 700
+  },
+  {
+   "text": " genau.",
+   "start_ms": -160.8,
+   "end_ms": 39.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " Ich",
+   "start_ms": 439.2,
+   "end_ms": 639.2,
+   "audio_ms": 1500
+  },
+  {
+   "text": " suche",
+   "start_ms": 839.2,
+   "end_ms": 1039.2,
+   "audio_ms": 1800
+  },
+  {
+   "text": " eine",
+   "start_ms": 1039.2,
+   "end_ms": 1239.2,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Wohnung",
+   "start_ms": 1239.2,
+   "end_ms": 1439.2,
+   "audio_ms": 2100
+  },
+  {
+   "text": " mit",
+   "start_ms": 1839.2,
+   "end_ms": 2039.2,
+   "audio_ms": 2500
+  },
+  {
+   "text": " zwei",
+   "start_ms": 2039.2,
+   "end_ms": 2239.2,
+   "audio_ms": 2700
+  },
+  {
+   "text": " Zimmern",
+   "start_ms": 2439.2,
+   "end_ms": 2639.2,
+   "audio_ms": 3100
+  },
+  {
+   "text": ".",
+   "start_ms": 2839.2,
+   "end_ms": 3039.2,
+   "audio_ms": 3500
+  }
+ ],
+ "aligned": {
+  "say": "Ja, genau. Ich suche eine Wohnung mit zwei Zimmern.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 141,
+    "end": 221,
+    "score": 1.0
+   },
+   {
+    "word": "genau",
+    "start": 382,
+    "end": 683,
+    "score": 0.77
+   },
+   {
+    "word": "ich",
+    "start": 1226,
+    "end": 1346,
+    "score": 1.0
+   },
+   {
+    "word": "suche",
+    "start": 1427,
+    "end": 1668,
+    "score": 0.98
+   },
+   {
+    "word": "eine",
+    "start": 1748,
+    "end": 1889,
+    "score": 1.0
+   },
+   {
+    "word": "wohnung",
+    "start": 1949,
+    "end": 2331,
+    "score": 0.95
+   },
+   {
+    "word": "mit",
+    "start": 2391,
+    "end": 2552,
+    "score": 1.0
+   },
+   {
+    "word": "zwei",
+    "start": 2733,
+    "end": 2974,
+    "score": 0.76
+   },
+   {
+    "word": "zimmern",
+    "start": 3094,
+    "end": 3376,
+    "score": 1.0
+   }
+  ]
+ }
+}

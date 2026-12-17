@@ -1,0 +1,145 @@
+{
+ "line": "Danke! Ich kaufe noch Äpfel.",
+ "say": "Danke! Ich kaufe noch Äpfel.",
+ "said": "Danke! Ich kaufe noch Äpfel.",
+ "trimmed_ms": 646.9,
+ "phase": 165,
+ "raw_ms": 4900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a supermarket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Danke",
+   "start_ms": -646.9,
+   "end_ms": -446.9,
+   "audio_ms": 600
+  },
+  {
+   "text": "!",
+   "start_ms": -446.9,
+   "end_ms": -246.9,
+   "audio_ms": 800
+  },
+  {
+   "text": " Ich",
+   "start_ms": -46.9,
+   "end_ms": 153.1,
+   "audio_ms": 1200
+  },
+  {
+   "text": " kaufe",
+   "start_ms": 153.1,
+   "end_ms": 353.1,
+   "audio_ms": 1400
+  },
+  {
+   "text": " noch",
+   "start_ms": 553.1,
+   "end_ms": 753.1,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Äpf",
+   "start_ms": 753.1,
+   "end_ms": 953.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": "el.",
+   "start_ms": 953.1,
+   "end_ms": 1153.1,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Danke! Ich kaufe noch Äpfel.",
+  "words": [
+   {
+    "word": "danke",
+    "start": 101,
+    "end": 363,
+    "score": 1.0
+   },
+   {
+    "word": "ich",
+    "start": 908,
+    "end": 1029,
+    "score": 0.45
+   },
+   {
+    "word": "kaufe",
+    "start": 1049,
+    "end": 1372,
+    "score": 0.99
+   },
+   {
+    "word": "noch",
+    "start": 1433,
+    "end": 1594,
+    "score": 0.99
+   },
+   {
+    "word": "äpfel",
+    "start": 1715,
+    "end": 2018,
+    "score": 0.04
+   }
+  ]
+ }
+}

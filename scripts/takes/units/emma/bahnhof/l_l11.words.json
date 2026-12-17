@@ -1,0 +1,260 @@
+{
+ "line": "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 7.",
+ "say": "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis sieben.",
+ "said": "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis sieben.",
+ "trimmed_ms": 791.7,
+ "phase": 281,
+ "raw_ms": 7400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly clerk at a station ticket counter, speaking to a traveller buying a train ticket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Leider",
+   "start_ms": -391.7,
+   "end_ms": -191.7,
+   "audio_ms": 700
+  },
+  {
+   "text": " nicht",
+   "start_ms": -191.7,
+   "end_ms": 8.3,
+   "audio_ms": 900
+  },
+  {
+   "text": ".",
+   "start_ms": 8.3,
+   "end_ms": 208.3,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Er",
+   "start_ms": 408.3,
+   "end_ms": 608.3,
+   "audio_ms": 1300
+  },
+  {
+   "text": " hat",
+   "start_ms": 608.3,
+   "end_ms": 808.3,
+   "audio_ms": 1500
+  },
+  {
+   "text": " zehn",
+   "start_ms": 808.3,
+   "end_ms": 1008.3,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Minuten",
+   "start_ms": 1208.3,
+   "end_ms": 1408.3,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Versp",
+   "start_ms": 1608.3,
+   "end_ms": 1808.3,
+   "audio_ms": 2300
+  },
+  {
+   "text": "ätung",
+   "start_ms": 1808.3,
+   "end_ms": 2008.3,
+   "audio_ms": 2400
+  },
+  {
+   "text": " und",
+   "start_ms": 2208.3,
+   "end_ms": 2408.3,
+   "audio_ms": 2700
+  },
+  {
+   "text": " fährt",
+   "start_ms": 2408.3,
+   "end_ms": 2608.3,
+   "audio_ms": 2900
+  },
+  {
+   "text": " von",
+   "start_ms": 2808.3,
+   "end_ms": 3008.3,
+   "audio_ms": 3200
+  },
+  {
+   "text": " Gleis",
+   "start_ms": 3008.3,
+   "end_ms": 3208.3,
+   "audio_ms": 3300
+  },
+  {
+   "text": " sieben",
+   "start_ms": 3408.3,
+   "end_ms": 3608.3,
+   "audio_ms": 3600
+  },
+  {
+   "text": ".",
+   "start_ms": 3808.3,
+   "end_ms": 4008.3,
+   "audio_ms": 4000
+  }
+ ],
+ "aligned": {
+  "say": "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis sieben.",
+  "words": [
+   {
+    "word": "leider",
+    "start": 100,
+    "end": 361,
+    "score": 1.0
+   },
+   {
+    "word": "nicht",
+    "start": 421,
+    "end": 682,
+    "score": 0.79
+   },
+   {
+    "word": "er",
+    "start": 1083,
+    "end": 1143,
+    "score": 1.0
+   },
+   {
+    "word": "hat",
+    "start": 1183,
+    "end": 1323,
+    "score": 1.0
+   },
+   {
+    "word": "zehn",
+    "start": 1443,
+    "end": 1704,
+    "score": 0.74
+   },
+   {
+    "word": "minuten",
+    "start": 1804,
+    "end": 2205,
+    "score": 1.0
+   },
+   {
+    "word": "verspätung",
+    "start": 2265,
+    "end": 2827,
+    "score": 0.5
+   },
+   {
+    "word": "und",
+    "start": 2987,
+    "end": 3107,
+    "score": 0.92
+   },
+   {
+    "word": "fährt",
+    "start": 3188,
+    "end": 3408,
+    "score": 0.03
+   },
+   {
+    "word": "von",
+    "start": 3488,
+    "end": 3629,
+    "score": 1.0
+   },
+   {
+    "word": "gleis",
+    "start": 3709,
+    "end": 3990,
+    "score": 0.87
+   },
+   {
+    "word": "sieben",
+    "start": 4070,
+    "end": 4330,
+    "score": 0.98
+   }
+  ]
+ }
+}

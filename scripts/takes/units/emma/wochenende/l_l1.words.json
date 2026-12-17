@@ -1,0 +1,156 @@
+{
+ "line": "Hallo! Was machst du am Wochenende?",
+ "say": "Hallo! Was machst du am Wochenende?",
+ "said": "Hallo! Was machst du am Wochenende?",
+ "trimmed_ms": 715.3,
+ "phase": 367,
+ "raw_ms": 5400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend making plans for the weekend, speaking to a friend making plans for the weekend, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Hallo!",
+   "start_ms": -715.3,
+   "end_ms": -515.3,
+   "audio_ms": 600
+  },
+  {
+   "text": " Was",
+   "start_ms": -115.3,
+   "end_ms": 84.7,
+   "audio_ms": 1100
+  },
+  {
+   "text": " machst",
+   "start_ms": 284.7,
+   "end_ms": 484.7,
+   "audio_ms": 1400
+  },
+  {
+   "text": " du",
+   "start_ms": 684.7,
+   "end_ms": 884.7,
+   "audio_ms": 1800
+  },
+  {
+   "text": " am",
+   "start_ms": 884.7,
+   "end_ms": 1084.7,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Wochenende",
+   "start_ms": 1084.7,
+   "end_ms": 1284.7,
+   "audio_ms": 2100
+  },
+  {
+   "text": "?",
+   "start_ms": 1684.7,
+   "end_ms": 1884.7,
+   "audio_ms": 2600
+  }
+ ],
+ "aligned": {
+  "say": "Hallo! Was machst du am Wochenende?",
+  "words": [
+   {
+    "word": "hallo",
+    "start": 60,
+    "end": 302,
+    "score": 0.12
+   },
+   {
+    "word": "was",
+    "start": 927,
+    "end": 1088,
+    "score": 1.0
+   },
+   {
+    "word": "machst",
+    "start": 1169,
+    "end": 1491,
+    "score": 0.87
+   },
+   {
+    "word": "du",
+    "start": 1531,
+    "end": 1592,
+    "score": 1.0
+   },
+   {
+    "word": "am",
+    "start": 1793,
+    "end": 1874,
+    "score": 0.99
+   },
+   {
+    "word": "wochenende",
+    "start": 1934,
+    "end": 2498,
+    "score": 0.93
+   }
+  ]
+ }
+}

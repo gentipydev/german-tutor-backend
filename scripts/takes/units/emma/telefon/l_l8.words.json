@@ -1,0 +1,217 @@
+{
+ "line": "Mein Name ist Alex Novak. Soll ich ihn buchstabieren?",
+ "say": "Mein Name ist Alex Novak. Soll ich ihn buchstabieren?",
+ "said": "Mein Name ist Alex Novak. Soll ich ihn buchstabieren?",
+ "trimmed_ms": 932.0,
+ "phase": 289,
+ "raw_ms": 6700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer phoning a hair salon for an appointment, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Mein",
+   "start_ms": -732.0,
+   "end_ms": -532.0,
+   "audio_ms": 800
+  },
+  {
+   "text": " Name",
+   "start_ms": -532.0,
+   "end_ms": -332.0,
+   "audio_ms": 1000
+  },
+  {
+   "text": " ist",
+   "start_ms": -332.0,
+   "end_ms": -132.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Alex",
+   "start_ms": 68.0,
+   "end_ms": 268.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Novak",
+   "start_ms": 468.0,
+   "end_ms": 668.0,
+   "audio_ms": 1800
+  },
+  {
+   "text": ".",
+   "start_ms": 868.0,
+   "end_ms": 1068.0,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Soll",
+   "start_ms": 1468.0,
+   "end_ms": 1668.0,
+   "audio_ms": 2700
+  },
+  {
+   "text": " ich",
+   "start_ms": 1668.0,
+   "end_ms": 1868.0,
+   "audio_ms": 3000
+  },
+  {
+   "text": " ihn",
+   "start_ms": 1868.0,
+   "end_ms": 2068.0,
+   "audio_ms": 3100
+  },
+  {
+   "text": " buchstab",
+   "start_ms": 2068.0,
+   "end_ms": 2268.0,
+   "audio_ms": 3200
+  },
+  {
+   "text": "ieren",
+   "start_ms": 2268.0,
+   "end_ms": 2468.0,
+   "audio_ms": 3400
+  },
+  {
+   "text": "?",
+   "start_ms": 2668.0,
+   "end_ms": 2868.0,
+   "audio_ms": 3700
+  }
+ ],
+ "aligned": {
+  "say": "Mein Name ist Alex Novak. Soll ich ihn buchstabieren?",
+  "words": [
+   {
+    "word": "mein",
+    "start": 80,
+    "end": 241,
+    "score": 1.0
+   },
+   {
+    "word": "name",
+    "start": 281,
+    "end": 542,
+    "score": 1.0
+   },
+   {
+    "word": "ist",
+    "start": 623,
+    "end": 804,
+    "score": 0.77
+   },
+   {
+    "word": "alex",
+    "start": 964,
+    "end": 1225,
+    "score": 0.96
+   },
+   {
+    "word": "novak",
+    "start": 1426,
+    "end": 1868,
+    "score": 0.25
+   },
+   {
+    "word": "soll",
+    "start": 2451,
+    "end": 2611,
+    "score": 0.97
+   },
+   {
+    "word": "ich",
+    "start": 2631,
+    "end": 2732,
+    "score": 0.79
+   },
+   {
+    "word": "ihn",
+    "start": 2772,
+    "end": 2893,
+    "score": 0.71
+   },
+   {
+    "word": "buchstabieren",
+    "start": 2933,
+    "end": 3596,
+    "score": 0.9
+   }
+  ]
+ }
+}

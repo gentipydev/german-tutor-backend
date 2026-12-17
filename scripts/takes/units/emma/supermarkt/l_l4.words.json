@@ -1,0 +1,159 @@
+{
+ "line": "Danke! Und wo ist der Käse?",
+ "say": "Danke! Und wo ist der Käse?",
+ "said": "Danke! Und wo ist der Käse?",
+ "trimmed_ms": 875.9,
+ "phase": 381,
+ "raw_ms": 5100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a supermarket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "Danke",
+   "start_ms": -475.9,
+   "end_ms": -275.9,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": -275.9,
+   "end_ms": -75.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " Und",
+   "start_ms": 124.1,
+   "end_ms": 324.1,
+   "audio_ms": 1200
+  },
+  {
+   "text": " wo",
+   "start_ms": 324.1,
+   "end_ms": 524.1,
+   "audio_ms": 1400
+  },
+  {
+   "text": " ist",
+   "start_ms": 524.1,
+   "end_ms": 724.1,
+   "audio_ms": 1600
+  },
+  {
+   "text": " der",
+   "start_ms": 724.1,
+   "end_ms": 924.1,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Käse",
+   "start_ms": 924.1,
+   "end_ms": 1124.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": "?",
+   "start_ms": 1324.1,
+   "end_ms": 1524.1,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Danke! Und wo ist der Käse?",
+  "words": [
+   {
+    "word": "danke",
+    "start": 61,
+    "end": 344,
+    "score": 0.99
+   },
+   {
+    "word": "und",
+    "start": 870,
+    "end": 991,
+    "score": 1.0
+   },
+   {
+    "word": "wo",
+    "start": 1072,
+    "end": 1153,
+    "score": 1.0
+   },
+   {
+    "word": "ist",
+    "start": 1295,
+    "end": 1416,
+    "score": 1.0
+   },
+   {
+    "word": "der",
+    "start": 1456,
+    "end": 1557,
+    "score": 1.0
+   },
+   {
+    "word": "käse",
+    "start": 1598,
+    "end": 2002,
+    "score": 0.84
+   }
+  ]
+ }
+}

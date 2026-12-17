@@ -1,0 +1,262 @@
+{
+ "line": "Leider nicht, am Vormittag muss ich arbeiten. Geht es auch am Nachmittag?",
+ "say": "Leider nicht, am Vormittag muss ich arbeiten. Geht es auch am Nachmittag?",
+ "said": "Leider nicht, am Vormittag muss ich arbeiten. Geht es auch am Nachmittag?",
+ "trimmed_ms": 849.9,
+ "phase": 237,
+ "raw_ms": 7600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer phoning a hair salon for an appointment, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Leider",
+   "start_ms": -649.9,
+   "end_ms": -449.9,
+   "audio_ms": 700
+  },
+  {
+   "text": " nicht",
+   "start_ms": -449.9,
+   "end_ms": -249.9,
+   "audio_ms": 1000
+  },
+  {
+   "text": ",",
+   "start_ms": -249.9,
+   "end_ms": -49.9,
+   "audio_ms": 1200
+  },
+  {
+   "text": " am",
+   "start_ms": 350.1,
+   "end_ms": 550.1,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Vormitt",
+   "start_ms": 550.1,
+   "end_ms": 750.1,
+   "audio_ms": 1800
+  },
+  {
+   "text": "ag",
+   "start_ms": 750.1,
+   "end_ms": 950.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " muss",
+   "start_ms": 1150.1,
+   "end_ms": 1350.1,
+   "audio_ms": 2200
+  },
+  {
+   "text": " ich",
+   "start_ms": 1350.1,
+   "end_ms": 1550.1,
+   "audio_ms": 2300
+  },
+  {
+   "text": " arbeiten",
+   "start_ms": 1550.1,
+   "end_ms": 1750.1,
+   "audio_ms": 2400
+  },
+  {
+   "text": ".",
+   "start_ms": 1950.1,
+   "end_ms": 2150.1,
+   "audio_ms": 2700
+  },
+  {
+   "text": " Geht",
+   "start_ms": 2950.1,
+   "end_ms": 3150.1,
+   "audio_ms": 3500
+  },
+  {
+   "text": " es auch",
+   "start_ms": 3150.1,
+   "end_ms": 3350.1,
+   "audio_ms": 3700
+  },
+  {
+   "text": " am",
+   "start_ms": 3350.1,
+   "end_ms": 3550.1,
+   "audio_ms": 3900
+  },
+  {
+   "text": " Nachmittag",
+   "start_ms": 3550.1,
+   "end_ms": 3750.1,
+   "audio_ms": 4200
+  },
+  {
+   "text": "?",
+   "start_ms": 4150.1,
+   "end_ms": 4350.1,
+   "audio_ms": 4600
+  }
+ ],
+ "aligned": {
+  "say": "Leider nicht, am Vormittag muss ich arbeiten. Geht es auch am Nachmittag?",
+  "words": [
+   {
+    "word": "leider",
+    "start": 100,
+    "end": 380,
+    "score": 1.0
+   },
+   {
+    "word": "nicht",
+    "start": 441,
+    "end": 721,
+    "score": 1.0
+   },
+   {
+    "word": "am",
+    "start": 1242,
+    "end": 1342,
+    "score": 0.78
+   },
+   {
+    "word": "vormittag",
+    "start": 1422,
+    "end": 1942,
+    "score": 0.85
+   },
+   {
+    "word": "muss",
+    "start": 2023,
+    "end": 2143,
+    "score": 0.98
+   },
+   {
+    "word": "ich",
+    "start": 2203,
+    "end": 2303,
+    "score": 0.98
+   },
+   {
+    "word": "arbeiten",
+    "start": 2383,
+    "end": 2804,
+    "score": 1.0
+   },
+   {
+    "word": "geht",
+    "start": 3244,
+    "end": 3424,
+    "score": 0.93
+   },
+   {
+    "word": "es",
+    "start": 3444,
+    "end": 3544,
+    "score": 1.0
+   },
+   {
+    "word": "auch",
+    "start": 3645,
+    "end": 3805,
+    "score": 0.44
+   },
+   {
+    "word": "am",
+    "start": 3865,
+    "end": 3925,
+    "score": 1.0
+   },
+   {
+    "word": "nachmittag",
+    "start": 3985,
+    "end": 4606,
+    "score": 1.0
+   }
+  ]
+ }
+}

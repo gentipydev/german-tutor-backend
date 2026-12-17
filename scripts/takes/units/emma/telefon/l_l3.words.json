@@ -1,0 +1,258 @@
+{
+ "line": "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
+ "say": "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
+ "said": "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
+ "trimmed_ms": 1012.6,
+ "phase": 302,
+ "raw_ms": 7800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly hairdresser answering the salon's phone, speaking to a customer phoning a hair salon for an appointment, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gern",
+   "start_ms": -412.6,
+   "end_ms": -212.6,
+   "audio_ms": 900
+  },
+  {
+   "text": ".",
+   "start_ms": -212.6,
+   "end_ms": -12.6,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Passt",
+   "start_ms": -12.6,
+   "end_ms": 187.4,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Ihnen",
+   "start_ms": 387.4,
+   "end_ms": 587.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": " nächste",
+   "start_ms": 587.4,
+   "end_ms": 787.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Woche",
+   "start_ms": 987.4,
+   "end_ms": 1187.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Dienstag",
+   "start_ms": 1187.4,
+   "end_ms": 1387.4,
+   "audio_ms": 2200
+  },
+  {
+   "text": " am Vorm",
+   "start_ms": 1987.4,
+   "end_ms": 2187.4,
+   "audio_ms": 2800
+  },
+  {
+   "text": "ittag",
+   "start_ms": 2187.4,
+   "end_ms": 2387.4,
+   "audio_ms": 3000
+  },
+  {
+   "text": ",",
+   "start_ms": 2387.4,
+   "end_ms": 2587.4,
+   "audio_ms": 3200
+  },
+  {
+   "text": " so",
+   "start_ms": 2787.4,
+   "end_ms": 2987.4,
+   "audio_ms": 3500
+  },
+  {
+   "text": " gegen",
+   "start_ms": 2987.4,
+   "end_ms": 3187.4,
+   "audio_ms": 3600
+  },
+  {
+   "text": " zehn",
+   "start_ms": 3387.4,
+   "end_ms": 3587.4,
+   "audio_ms": 3900
+  },
+  {
+   "text": " Uhr?",
+   "start_ms": 3787.4,
+   "end_ms": 3987.4,
+   "audio_ms": 4200
+  }
+ ],
+ "aligned": {
+  "say": "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
+  "words": [
+   {
+    "word": "gern",
+    "start": 60,
+    "end": 301,
+    "score": 0.87
+   },
+   {
+    "word": "passt",
+    "start": 683,
+    "end": 984,
+    "score": 0.82
+   },
+   {
+    "word": "ihnen",
+    "start": 1024,
+    "end": 1245,
+    "score": 0.75
+   },
+   {
+    "word": "nächste",
+    "start": 1305,
+    "end": 1627,
+    "score": 0.85
+   },
+   {
+    "word": "woche",
+    "start": 1687,
+    "end": 1908,
+    "score": 1.0
+   },
+   {
+    "word": "dienstag",
+    "start": 2008,
+    "end": 2530,
+    "score": 0.24
+   },
+   {
+    "word": "am",
+    "start": 2591,
+    "end": 2671,
+    "score": 1.0
+   },
+   {
+    "word": "vormittag",
+    "start": 2751,
+    "end": 3274,
+    "score": 0.0
+   },
+   {
+    "word": "so",
+    "start": 3595,
+    "end": 3675,
+    "score": 1.0
+   },
+   {
+    "word": "gegen",
+    "start": 3756,
+    "end": 3997,
+    "score": 0.28
+   },
+   {
+    "word": "zehn",
+    "start": 4117,
+    "end": 4318,
+    "score": 0.41
+   },
+   {
+    "word": "uhr",
+    "start": 4438,
+    "end": 4559,
+    "score": 0.76
+   }
+  ]
+ }
+}

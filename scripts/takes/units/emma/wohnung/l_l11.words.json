@@ -1,0 +1,234 @@
+{
+ "line": "Sehr gut. Übrigens gibt es im Haus auch einen Aufzug.",
+ "say": "Sehr gut. Übrigens gibt es im Haus auch einen Aufzug.",
+ "said": "Sehr gut. Übrigens gibt es im Haus auch einen Aufzug.",
+ "trimmed_ms": 915.7,
+ "phase": 377,
+ "raw_ms": 6600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly landlady showing a flat, speaking to someone viewing a flat to rent, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Sehr",
+   "start_ms": -715.7,
+   "end_ms": -515.7,
+   "audio_ms": 800
+  },
+  {
+   "text": " gut",
+   "start_ms": -515.7,
+   "end_ms": -315.7,
+   "audio_ms": 900
+  },
+  {
+   "text": ".",
+   "start_ms": -315.7,
+   "end_ms": -115.7,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Ü",
+   "start_ms": 84.3,
+   "end_ms": 284.3,
+   "audio_ms": 1300
+  },
+  {
+   "text": "brigens",
+   "start_ms": 284.3,
+   "end_ms": 484.3,
+   "audio_ms": 1500
+  },
+  {
+   "text": " gibt",
+   "start_ms": 684.3,
+   "end_ms": 884.3,
+   "audio_ms": 1900
+  },
+  {
+   "text": " es",
+   "start_ms": 884.3,
+   "end_ms": 1084.3,
+   "audio_ms": 2100
+  },
+  {
+   "text": " im",
+   "start_ms": 1084.3,
+   "end_ms": 1284.3,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Haus",
+   "start_ms": 1284.3,
+   "end_ms": 1484.3,
+   "audio_ms": 2400
+  },
+  {
+   "text": " auch",
+   "start_ms": 1484.3,
+   "end_ms": 1684.3,
+   "audio_ms": 2600
+  },
+  {
+   "text": " einen",
+   "start_ms": 1884.3,
+   "end_ms": 2084.3,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Auf",
+   "start_ms": 2084.3,
+   "end_ms": 2284.3,
+   "audio_ms": 3200
+  },
+  {
+   "text": "zug",
+   "start_ms": 2284.3,
+   "end_ms": 2484.3,
+   "audio_ms": 3300
+  },
+  {
+   "text": ".",
+   "start_ms": 2684.3,
+   "end_ms": 2884.3,
+   "audio_ms": 3600
+  }
+ ],
+ "aligned": {
+  "say": "Sehr gut. Übrigens gibt es im Haus auch einen Aufzug.",
+  "words": [
+   {
+    "word": "sehr",
+    "start": 140,
+    "end": 341,
+    "score": 0.97
+   },
+   {
+    "word": "gut",
+    "start": 401,
+    "end": 641,
+    "score": 0.99
+   },
+   {
+    "word": "übrigens",
+    "start": 1082,
+    "end": 1483,
+    "score": 0.87
+   },
+   {
+    "word": "gibt",
+    "start": 1523,
+    "end": 1703,
+    "score": 1.0
+   },
+   {
+    "word": "es",
+    "start": 1723,
+    "end": 1824,
+    "score": 1.0
+   },
+   {
+    "word": "im",
+    "start": 1924,
+    "end": 2024,
+    "score": 0.74
+   },
+   {
+    "word": "haus",
+    "start": 2084,
+    "end": 2345,
+    "score": 1.0
+   },
+   {
+    "word": "auch",
+    "start": 2485,
+    "end": 2685,
+    "score": 0.89
+   },
+   {
+    "word": "einen",
+    "start": 2745,
+    "end": 2946,
+    "score": 0.99
+   },
+   {
+    "word": "aufzug",
+    "start": 3026,
+    "end": 3487,
+    "score": 1.0
+   }
+  ]
+ }
+}

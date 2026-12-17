@@ -1,0 +1,119 @@
+{
+ "line": "Einen Kaffee, bitte.",
+ "say": "Einen Kaffee, bitte.",
+ "said": "Einen Kaffee, bitte.",
+ "trimmed_ms": 954.7,
+ "phase": 353,
+ "raw_ms": 4700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a guest ordering in a café, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Einen",
+   "start_ms": -754.7,
+   "end_ms": -554.7,
+   "audio_ms": 700
+  },
+  {
+   "text": " Kaffee",
+   "start_ms": -354.7,
+   "end_ms": -154.7,
+   "audio_ms": 1000
+  },
+  {
+   "text": ",",
+   "start_ms": 245.3,
+   "end_ms": 445.3,
+   "audio_ms": 1500
+  },
+  {
+   "text": " bitte",
+   "start_ms": 445.3,
+   "end_ms": 645.3,
+   "audio_ms": 1700
+  },
+  {
+   "text": ".",
+   "start_ms": 845.3,
+   "end_ms": 1045.3,
+   "audio_ms": 1900
+  }
+ ],
+ "aligned": {
+  "say": "Einen Kaffee, bitte.",
+  "words": [
+   {
+    "word": "einen",
+    "start": 121,
+    "end": 405,
+    "score": 0.12
+   },
+   {
+    "word": "kaffee",
+    "start": 506,
+    "end": 931,
+    "score": 0.01
+   },
+   {
+    "word": "bitte",
+    "start": 1254,
+    "end": 1497,
+    "score": 0.91
+   }
+  ]
+ }
+}

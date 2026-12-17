@@ -1,0 +1,198 @@
+{
+ "line": "Guten Tag! Sie kommen wegen der Anzeige, oder?",
+ "say": "Guten Tag! Sie kommen wegen der Anzeige, oder?",
+ "said": "Guten Tag! Sie kommen wegen der Anzeige, oder?",
+ "trimmed_ms": 902.6,
+ "phase": 63,
+ "raw_ms": 6600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly landlady showing a flat, speaking to someone viewing a flat to rent, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Guten",
+   "start_ms": -502.6,
+   "end_ms": -302.6,
+   "audio_ms": 800
+  },
+  {
+   "text": " Tag",
+   "start_ms": -302.6,
+   "end_ms": -102.6,
+   "audio_ms": 900
+  },
+  {
+   "text": "! Sie",
+   "start_ms": 297.4,
+   "end_ms": 497.4,
+   "audio_ms": 1400
+  },
+  {
+   "text": " kommen",
+   "start_ms": 697.4,
+   "end_ms": 897.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": " wegen",
+   "start_ms": 1097.4,
+   "end_ms": 1297.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": " der",
+   "start_ms": 1497.4,
+   "end_ms": 1697.4,
+   "audio_ms": 2500
+  },
+  {
+   "text": " Anzeige",
+   "start_ms": 1697.4,
+   "end_ms": 1897.4,
+   "audio_ms": 2600
+  },
+  {
+   "text": ",",
+   "start_ms": 1897.4,
+   "end_ms": 2097.4,
+   "audio_ms": 2700
+  },
+  {
+   "text": " oder",
+   "start_ms": 2497.4,
+   "end_ms": 2697.4,
+   "audio_ms": 3100
+  },
+  {
+   "text": "?",
+   "start_ms": 2897.4,
+   "end_ms": 3097.4,
+   "audio_ms": 3400
+  }
+ ],
+ "aligned": {
+  "say": "Guten Tag! Sie kommen wegen der Anzeige, oder?",
+  "words": [
+   {
+    "word": "guten",
+    "start": 60,
+    "end": 321,
+    "score": 0.76
+   },
+   {
+    "word": "tag",
+    "start": 381,
+    "end": 682,
+    "score": 1.0
+   },
+   {
+    "word": "sie",
+    "start": 1284,
+    "end": 1404,
+    "score": 1.0
+   },
+   {
+    "word": "kommen",
+    "start": 1464,
+    "end": 1765,
+    "score": 0.87
+   },
+   {
+    "word": "wegen",
+    "start": 1845,
+    "end": 2126,
+    "score": 0.96
+   },
+   {
+    "word": "der",
+    "start": 2166,
+    "end": 2287,
+    "score": 1.0
+   },
+   {
+    "word": "anzeige",
+    "start": 2367,
+    "end": 2928,
+    "score": 0.9
+   },
+   {
+    "word": "oder",
+    "start": 3249,
+    "end": 3490,
+    "score": 1.0
+   }
+  ]
+ }
+}

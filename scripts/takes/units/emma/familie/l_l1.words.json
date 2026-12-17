@@ -1,0 +1,163 @@
+{
+ "line": "Schönes Foto! Ist das deine Familie?",
+ "say": "Schönes Foto! Ist das deine Familie?",
+ "said": "Schönes Foto! Ist das deine Familie?",
+ "trimmed_ms": 648.4,
+ "phase": 202,
+ "raw_ms": 5500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend looking at a family photo, speaking to someone showing a friend a family photo, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Schönes",
+   "start_ms": -448.4,
+   "end_ms": -248.4,
+   "audio_ms": 600
+  },
+  {
+   "text": " Foto",
+   "start_ms": -248.4,
+   "end_ms": -48.4,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": 351.6,
+   "end_ms": 551.6,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Ist",
+   "start_ms": 751.6,
+   "end_ms": 951.6,
+   "audio_ms": 1700
+  },
+  {
+   "text": " das",
+   "start_ms": 1151.6,
+   "end_ms": 1351.6,
+   "audio_ms": 2100
+  },
+  {
+   "text": " deine",
+   "start_ms": 1351.6,
+   "end_ms": 1551.6,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Familie",
+   "start_ms": 1551.6,
+   "end_ms": 1751.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": "?",
+   "start_ms": 2151.6,
+   "end_ms": 2351.6,
+   "audio_ms": 2700
+  }
+ ],
+ "aligned": {
+  "say": "Schönes Foto! Ist das deine Familie?",
+  "words": [
+   {
+    "word": "schönes",
+    "start": 101,
+    "end": 463,
+    "score": 0.92
+   },
+   {
+    "word": "foto",
+    "start": 523,
+    "end": 825,
+    "score": 0.2
+   },
+   {
+    "word": "ist",
+    "start": 1570,
+    "end": 1711,
+    "score": 0.8
+   },
+   {
+    "word": "das",
+    "start": 1751,
+    "end": 1912,
+    "score": 1.0
+   },
+   {
+    "word": "deine",
+    "start": 1992,
+    "end": 2214,
+    "score": 1.0
+   },
+   {
+    "word": "familie",
+    "start": 2274,
+    "end": 2697,
+    "score": 0.88
+   }
+  ]
+ }
+}

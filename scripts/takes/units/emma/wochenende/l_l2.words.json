@@ -1,0 +1,167 @@
+{
+ "line": "Am Samstag fahre ich Fahrrad. Und du?",
+ "say": "Am Samstag fahre ich Fahrrad. Und du?",
+ "said": "Am Samstag fahre ich Fahrrad. Und du?",
+ "trimmed_ms": 664.1,
+ "phase": 98,
+ "raw_ms": 5300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a friend making plans for the weekend, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Am Samstag",
+   "start_ms": -464.1,
+   "end_ms": -264.1,
+   "audio_ms": 600
+  },
+  {
+   "text": " fahre",
+   "start_ms": -64.1,
+   "end_ms": 135.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " ich",
+   "start_ms": 335.9,
+   "end_ms": 535.9,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Fahrrad",
+   "start_ms": 535.9,
+   "end_ms": 735.9,
+   "audio_ms": 1400
+  },
+  {
+   "text": ".",
+   "start_ms": 1135.9,
+   "end_ms": 1335.9,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Und",
+   "start_ms": 1335.9,
+   "end_ms": 1535.9,
+   "audio_ms": 2200
+  },
+  {
+   "text": " du",
+   "start_ms": 1535.9,
+   "end_ms": 1735.9,
+   "audio_ms": 2400
+  },
+  {
+   "text": "?",
+   "start_ms": 1735.9,
+   "end_ms": 1935.9,
+   "audio_ms": 2600
+  }
+ ],
+ "aligned": {
+  "say": "Am Samstag fahre ich Fahrrad. Und du?",
+  "words": [
+   {
+    "word": "am",
+    "start": 81,
+    "end": 161,
+    "score": 1.0
+   },
+   {
+    "word": "samstag",
+    "start": 242,
+    "end": 726,
+    "score": 0.99
+   },
+   {
+    "word": "fahre",
+    "start": 807,
+    "end": 1069,
+    "score": 0.79
+   },
+   {
+    "word": "ich",
+    "start": 1129,
+    "end": 1230,
+    "score": 0.99
+   },
+   {
+    "word": "fahrrad",
+    "start": 1290,
+    "end": 1714,
+    "score": 0.06
+   },
+   {
+    "word": "und",
+    "start": 2157,
+    "end": 2278,
+    "score": 0.99
+   },
+   {
+    "word": "du",
+    "start": 2319,
+    "end": 2399,
+    "score": 1.0
+   }
+  ]
+ }
+}

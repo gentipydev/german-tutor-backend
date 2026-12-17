@@ -1,0 +1,159 @@
+{
+ "line": "Hallo! Ich heiße Lena. Und du?",
+ "say": "Hallo! Ich heiße Lena. Und du?",
+ "said": "Hallo! Ich heiße Lena. Und du?",
+ "trimmed_ms": 742.6,
+ "phase": 62,
+ "raw_ms": 5100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly new neighbour, meeting someone for the first time, speaking to someone meeting their new neighbour for the first time, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Hallo",
+   "start_ms": -542.6,
+   "end_ms": -342.6,
+   "audio_ms": 600
+  },
+  {
+   "text": "! Ich",
+   "start_ms": -342.6,
+   "end_ms": -142.6,
+   "audio_ms": 800
+  },
+  {
+   "text": " hei",
+   "start_ms": 57.4,
+   "end_ms": 257.4,
+   "audio_ms": 1200
+  },
+  {
+   "text": "ße Lena",
+   "start_ms": 257.4,
+   "end_ms": 457.4,
+   "audio_ms": 1300
+  },
+  {
+   "text": ".",
+   "start_ms": 657.4,
+   "end_ms": 857.4,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Und",
+   "start_ms": 857.4,
+   "end_ms": 1057.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": " du",
+   "start_ms": 1257.4,
+   "end_ms": 1457.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": "?",
+   "start_ms": 1457.4,
+   "end_ms": 1657.4,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Hallo! Ich heiße Lena. Und du?",
+  "words": [
+   {
+    "word": "hallo",
+    "start": 61,
+    "end": 283,
+    "score": 0.3
+   },
+   {
+    "word": "ich",
+    "start": 626,
+    "end": 748,
+    "score": 0.46
+   },
+   {
+    "word": "heiße",
+    "start": 768,
+    "end": 1031,
+    "score": 0.04
+   },
+   {
+    "word": "lena",
+    "start": 1111,
+    "end": 1394,
+    "score": 0.61
+   },
+   {
+    "word": "und",
+    "start": 1738,
+    "end": 1940,
+    "score": 0.01
+   },
+   {
+    "word": "du",
+    "start": 2041,
+    "end": 2101,
+    "score": 0.65
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "line": "bitte",
+ "say": "bitte",
+ "said": "bitte",
+ "trimmed_ms": 965.8,
+ "phase": 139,
+ "raw_ms": 3600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a clear dictionary reading of one word or phrase for a beginner to repeat after you, said once, calm and natural, with the gently falling melody of a word said on its own. A little slower than in everyday talk, every sound clear and given its full length, never drawn out. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "bit",
+   "start_ms": -565.8,
+   "end_ms": -365.8,
+   "audio_ms": 800
+  },
+  {
+   "text": "te",
+   "start_ms": -365.8,
+   "end_ms": -165.8,
+   "audio_ms": 900
+  }
+ ]
+}

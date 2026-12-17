@@ -1,0 +1,232 @@
+{
+ "line": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+ "say": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+ "said": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+ "trimmed_ms": 842.9,
+ "phase": 70,
+ "raw_ms": 6400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a patient telling the doctor what is wrong, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -442.9,
+   "end_ms": -242.9,
+   "audio_ms": 700
+  },
+  {
+   "text": " mir",
+   "start_ms": -42.9,
+   "end_ms": 157.1,
+   "audio_ms": 1000
+  },
+  {
+   "text": " tut",
+   "start_ms": 157.1,
+   "end_ms": 357.1,
+   "audio_ms": 1100
+  },
+  {
+   "text": " der",
+   "start_ms": 357.1,
+   "end_ms": 557.1,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Kopf",
+   "start_ms": 557.1,
+   "end_ms": 757.1,
+   "audio_ms": 1500
+  },
+  {
+   "text": " weh",
+   "start_ms": 757.1,
+   "end_ms": 957.1,
+   "audio_ms": 1600
+  },
+  {
+   "text": ",",
+   "start_ms": 957.1,
+   "end_ms": 1157.1,
+   "audio_ms": 1700
+  },
+  {
+   "text": " und",
+   "start_ms": 1357.1,
+   "end_ms": 1557.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": " ich",
+   "start_ms": 1757.1,
+   "end_ms": 1957.1,
+   "audio_ms": 2500
+  },
+  {
+   "text": " bin",
+   "start_ms": 1957.1,
+   "end_ms": 2157.1,
+   "audio_ms": 2600
+  },
+  {
+   "text": " sehr",
+   "start_ms": 2157.1,
+   "end_ms": 2357.1,
+   "audio_ms": 2700
+  },
+  {
+   "text": " müde",
+   "start_ms": 2557.1,
+   "end_ms": 2757.1,
+   "audio_ms": 3000
+  },
+  {
+   "text": ".",
+   "start_ms": 2757.1,
+   "end_ms": 2957.1,
+   "audio_ms": 3200
+  }
+ ],
+ "aligned": {
+  "say": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 120,
+    "end": 200,
+    "score": 1.0
+   },
+   {
+    "word": "mir",
+    "start": 561,
+    "end": 681,
+    "score": 1.0
+   },
+   {
+    "word": "tut",
+    "start": 742,
+    "end": 922,
+    "score": 1.0
+   },
+   {
+    "word": "der",
+    "start": 962,
+    "end": 1062,
+    "score": 0.93
+   },
+   {
+    "word": "kopf",
+    "start": 1122,
+    "end": 1383,
+    "score": 1.0
+   },
+   {
+    "word": "weh",
+    "start": 1443,
+    "end": 1604,
+    "score": 0.13
+   },
+   {
+    "word": "und",
+    "start": 2024,
+    "end": 2205,
+    "score": 1.0
+   },
+   {
+    "word": "ich",
+    "start": 2405,
+    "end": 2526,
+    "score": 0.95
+   },
+   {
+    "word": "bin",
+    "start": 2546,
+    "end": 2686,
+    "score": 1.0
+   },
+   {
+    "word": "sehr",
+    "start": 2806,
+    "end": 3027,
+    "score": 0.76
+   },
+   {
+    "word": "müde",
+    "start": 3107,
+    "end": 3367,
+    "score": 0.95
+   }
+  ]
+ }
+}

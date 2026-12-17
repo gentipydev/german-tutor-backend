@@ -1,0 +1,124 @@
+{
+ "line": "Dann bis Samstag! Tschüss!",
+ "say": "Dann bis Samstag! Tschüss!",
+ "said": "Dann bis Samstag! Tschüss!",
+ "trimmed_ms": 841.2,
+ "phase": 28,
+ "raw_ms": 4600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend making plans for the weekend, speaking to a friend making plans for the weekend, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Dann bis",
+   "start_ms": -641.2,
+   "end_ms": -441.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " Samstag",
+   "start_ms": -441.2,
+   "end_ms": -241.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": "! T",
+   "start_ms": 158.8,
+   "end_ms": 358.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": "schüss",
+   "start_ms": 358.8,
+   "end_ms": 558.8,
+   "audio_ms": 1600
+  },
+  {
+   "text": "!",
+   "start_ms": 758.8,
+   "end_ms": 958.8,
+   "audio_ms": 1900
+  }
+ ],
+ "aligned": {
+  "say": "Dann bis Samstag! Tschüss!",
+  "words": [
+   {
+    "word": "dann",
+    "start": 40,
+    "end": 201,
+    "score": 0.03
+   },
+   {
+    "word": "bis",
+    "start": 261,
+    "end": 362,
+    "score": 0.0
+   },
+   {
+    "word": "samstag",
+    "start": 402,
+    "end": 905,
+    "score": 0.0
+   },
+   {
+    "word": "tschüss",
+    "start": 945,
+    "end": 1528,
+    "score": 0.0
+   }
+  ]
+ }
+}

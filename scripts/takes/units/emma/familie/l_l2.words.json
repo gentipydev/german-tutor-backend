@@ -1,0 +1,138 @@
+{
+ "line": "Ja, das sind meine Eltern.",
+ "say": "Ja, das sind meine Eltern.",
+ "said": "Ja, das sind meine Eltern.",
+ "trimmed_ms": 768.2,
+ "phase": 196,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone showing a friend a family photo, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -568.2,
+   "end_ms": -368.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " das",
+   "start_ms": -368.2,
+   "end_ms": -168.2,
+   "audio_ms": 800
+  },
+  {
+   "text": " sind",
+   "start_ms": -168.2,
+   "end_ms": 31.8,
+   "audio_ms": 1000
+  },
+  {
+   "text": " meine",
+   "start_ms": 231.8,
+   "end_ms": 431.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Eltern",
+   "start_ms": 631.8,
+   "end_ms": 831.8,
+   "audio_ms": 1600
+  },
+  {
+   "text": ".",
+   "start_ms": 1031.8,
+   "end_ms": 1231.8,
+   "audio_ms": 1900
+  }
+ ],
+ "aligned": {
+  "say": "Ja, das sind meine Eltern.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 81,
+    "end": 161,
+    "score": 1.0
+   },
+   {
+    "word": "das",
+    "start": 543,
+    "end": 684,
+    "score": 0.87
+   },
+   {
+    "word": "sind",
+    "start": 725,
+    "end": 906,
+    "score": 1.0
+   },
+   {
+    "word": "meine",
+    "start": 1027,
+    "end": 1349,
+    "score": 1.0
+   },
+   {
+    "word": "eltern",
+    "start": 1449,
+    "end": 1791,
+    "score": 0.7
+   }
+  ]
+ }
+}

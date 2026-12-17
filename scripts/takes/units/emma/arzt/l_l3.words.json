@@ -1,0 +1,251 @@
+{
+ "line": "Das tut mir leid. Haben Sie schon etwas gegen das Fieber genommen?",
+ "say": "Das tut mir leid. Haben Sie schon etwas gegen das Fieber genommen?",
+ "said": "Das tut mir leid. Haben Sie schon etwas gegen das Fieber genommen?",
+ "trimmed_ms": 1163.2,
+ "phase": 78,
+ "raw_ms": 7100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a kind doctor talking to a patient, speaking to a patient telling the doctor what is wrong, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Das",
+   "start_ms": -563.2,
+   "end_ms": -363.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " tut",
+   "start_ms": -363.2,
+   "end_ms": -163.2,
+   "audio_ms": 1200
+  },
+  {
+   "text": " mir",
+   "start_ms": -163.2,
+   "end_ms": 36.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": " leid",
+   "start_ms": 36.8,
+   "end_ms": 236.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": ".",
+   "start_ms": 436.8,
+   "end_ms": 636.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Haben",
+   "start_ms": 636.8,
+   "end_ms": 836.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Sie",
+   "start_ms": 1036.8,
+   "end_ms": 1236.8,
+   "audio_ms": 2200
+  },
+  {
+   "text": " schon",
+   "start_ms": 1236.8,
+   "end_ms": 1436.8,
+   "audio_ms": 2300
+  },
+  {
+   "text": " etwas",
+   "start_ms": 1436.8,
+   "end_ms": 1636.8,
+   "audio_ms": 2400
+  },
+  {
+   "text": " gegen",
+   "start_ms": 1836.8,
+   "end_ms": 2036.8,
+   "audio_ms": 2800
+  },
+  {
+   "text": " das",
+   "start_ms": 2036.8,
+   "end_ms": 2236.8,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Fieber",
+   "start_ms": 2236.8,
+   "end_ms": 2436.8,
+   "audio_ms": 3200
+  },
+  {
+   "text": " genommen",
+   "start_ms": 2636.8,
+   "end_ms": 2836.8,
+   "audio_ms": 3500
+  },
+  {
+   "text": "?",
+   "start_ms": 3036.8,
+   "end_ms": 3236.8,
+   "audio_ms": 3700
+  }
+ ],
+ "aligned": {
+  "say": "Das tut mir leid. Haben Sie schon etwas gegen das Fieber genommen?",
+  "words": [
+   {
+    "word": "das",
+    "start": 60,
+    "end": 241,
+    "score": 1.0
+   },
+   {
+    "word": "tut",
+    "start": 321,
+    "end": 522,
+    "score": 0.99
+   },
+   {
+    "word": "mir",
+    "start": 582,
+    "end": 703,
+    "score": 1.0
+   },
+   {
+    "word": "leid",
+    "start": 743,
+    "end": 1024,
+    "score": 1.0
+   },
+   {
+    "word": "haben",
+    "start": 1466,
+    "end": 1707,
+    "score": 0.98
+   },
+   {
+    "word": "sie",
+    "start": 1767,
+    "end": 1867,
+    "score": 1.0
+   },
+   {
+    "word": "schon",
+    "start": 1887,
+    "end": 2068,
+    "score": 0.79
+   },
+   {
+    "word": "etwas",
+    "start": 2128,
+    "end": 2450,
+    "score": 1.0
+   },
+   {
+    "word": "gegen",
+    "start": 2530,
+    "end": 2751,
+    "score": 0.92
+   },
+   {
+    "word": "das",
+    "start": 2791,
+    "end": 2931,
+    "score": 1.0
+   },
+   {
+    "word": "fieber",
+    "start": 3032,
+    "end": 3333,
+    "score": 0.83
+   },
+   {
+    "word": "genommen",
+    "start": 3373,
+    "end": 3714,
+    "score": 1.0
+   }
+  ]
+ }
+}

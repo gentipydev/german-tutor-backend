@@ -1,0 +1,166 @@
+{
+ "line": "Ja, gern! Wann beginnt der Film?",
+ "say": "Ja, gern! Wann beginnt der Film?",
+ "said": "Ja, gern! Wann beginnt der Film?",
+ "trimmed_ms": 591.0,
+ "phase": 264,
+ "raw_ms": 5200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a friend making plans for the weekend, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja",
+   "start_ms": -591.0,
+   "end_ms": -391.0,
+   "audio_ms": 500
+  },
+  {
+   "text": ",",
+   "start_ms": -391.0,
+   "end_ms": -191.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " gern",
+   "start_ms": -191.0,
+   "end_ms": 9.0,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": 209.0,
+   "end_ms": 409.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Wann",
+   "start_ms": 609.0,
+   "end_ms": 809.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " beginnt",
+   "start_ms": 1009.0,
+   "end_ms": 1209.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": " der",
+   "start_ms": 1209.0,
+   "end_ms": 1409.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Film",
+   "start_ms": 1409.0,
+   "end_ms": 1609.0,
+   "audio_ms": 2000
+  },
+  {
+   "text": "?",
+   "start_ms": 1609.0,
+   "end_ms": 1809.0,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Ja, gern! Wann beginnt der Film?",
+  "words": [
+   {
+    "word": "ja",
+    "start": 101,
+    "end": 201,
+    "score": 0.99
+   },
+   {
+    "word": "gern",
+    "start": 705,
+    "end": 966,
+    "score": 0.91
+   },
+   {
+    "word": "wann",
+    "start": 1550,
+    "end": 1691,
+    "score": 0.11
+   },
+   {
+    "word": "beginnt",
+    "start": 1731,
+    "end": 2013,
+    "score": 0.65
+   },
+   {
+    "word": "der",
+    "start": 2033,
+    "end": 2114,
+    "score": 0.93
+   },
+   {
+    "word": "film",
+    "start": 2154,
+    "end": 2396,
+    "score": 0.12
+   }
+  ]
+ }
+}

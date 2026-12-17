@@ -1,0 +1,159 @@
+{
+ "line": "Hallo, Lena! Ich heiße Tom.",
+ "say": "Hallo, Lena! Ich heiße Tom.",
+ "said": "Hallo, Lena! Ich heiße Tom.",
+ "trimmed_ms": 734.0,
+ "phase": 335,
+ "raw_ms": 5100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone meeting their new neighbour for the first time, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Hallo",
+   "start_ms": -734.0,
+   "end_ms": -534.0,
+   "audio_ms": 600
+  },
+  {
+   "text": ",",
+   "start_ms": -534.0,
+   "end_ms": -334.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " Lena",
+   "start_ms": -334.0,
+   "end_ms": -134.0,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": 66.0,
+   "end_ms": 266.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Ich",
+   "start_ms": 266.0,
+   "end_ms": 466.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " hei",
+   "start_ms": 666.0,
+   "end_ms": 866.0,
+   "audio_ms": 1500
+  },
+  {
+   "text": "ße",
+   "start_ms": 866.0,
+   "end_ms": 1066.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Tom",
+   "start_ms": 1066.0,
+   "end_ms": 1266.0,
+   "audio_ms": 1800
+  },
+  {
+   "text": ".",
+   "start_ms": 1466.0,
+   "end_ms": 1666.0,
+   "audio_ms": 2100
+  }
+ ],
+ "aligned": {
+  "say": "Hallo, Lena! Ich heiße Tom.",
+  "words": [
+   {
+    "word": "hallo",
+    "start": 61,
+    "end": 323,
+    "score": 0.05
+   },
+   {
+    "word": "lena",
+    "start": 525,
+    "end": 787,
+    "score": 0.15
+   },
+   {
+    "word": "ich",
+    "start": 1352,
+    "end": 1453,
+    "score": 0.02
+   },
+   {
+    "word": "heiße",
+    "start": 1493,
+    "end": 1816,
+    "score": 0.2
+   },
+   {
+    "word": "tom",
+    "start": 1917,
+    "end": 2139,
+    "score": 0.99
+   }
+  ]
+ }
+}

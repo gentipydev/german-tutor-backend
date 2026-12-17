@@ -1,0 +1,146 @@
+{
+ "line": "Super! Ich nehme die Tasse.",
+ "say": "Super! Ich nehme die Tasse.",
+ "said": "Super! Ich nehme die Tasse.",
+ "trimmed_ms": 999.2,
+ "phase": 462,
+ "raw_ms": 5000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer at a market stall, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "Super",
+   "start_ms": -599.2,
+   "end_ms": -399.2,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": -199.2,
+   "end_ms": 0.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Ich",
+   "start_ms": 0.8,
+   "end_ms": 200.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": " nehme",
+   "start_ms": 200.8,
+   "end_ms": 400.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " die",
+   "start_ms": 600.8,
+   "end_ms": 800.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Tasse",
+   "start_ms": 800.8,
+   "end_ms": 1000.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": ".",
+   "start_ms": 1200.8,
+   "end_ms": 1400.8,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Super! Ich nehme die Tasse.",
+  "words": [
+   {
+    "word": "super",
+    "start": 141,
+    "end": 482,
+    "score": 0.82
+   },
+   {
+    "word": "ich",
+    "start": 885,
+    "end": 985,
+    "score": 1.0
+   },
+   {
+    "word": "nehme",
+    "start": 1045,
+    "end": 1246,
+    "score": 0.98
+   },
+   {
+    "word": "die",
+    "start": 1307,
+    "end": 1427,
+    "score": 0.9
+   },
+   {
+    "word": "tasse",
+    "start": 1488,
+    "end": 1829,
+    "score": 0.99
+   }
+  ]
+ }
+}

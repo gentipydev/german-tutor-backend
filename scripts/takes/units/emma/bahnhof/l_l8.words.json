@@ -1,0 +1,179 @@
+{
+ "line": "Ja, bitte, am Fenster, wenn das geht.",
+ "say": "Ja, bitte, am Fenster, wenn das geht.",
+ "said": "Ja, bitte, am Fenster, wenn das geht.",
+ "trimmed_ms": 815.6,
+ "phase": 374,
+ "raw_ms": 5300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a traveller buying a train ticket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -615.6,
+   "end_ms": -415.6,
+   "audio_ms": 800
+  },
+  {
+   "text": " bitte",
+   "start_ms": -415.6,
+   "end_ms": -215.6,
+   "audio_ms": 900
+  },
+  {
+   "text": ",",
+   "start_ms": -215.6,
+   "end_ms": -15.6,
+   "audio_ms": 1100
+  },
+  {
+   "text": " am",
+   "start_ms": -15.6,
+   "end_ms": 184.4,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Fenster",
+   "start_ms": 184.4,
+   "end_ms": 384.4,
+   "audio_ms": 1400
+  },
+  {
+   "text": ",",
+   "start_ms": 584.4,
+   "end_ms": 784.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": " wenn",
+   "start_ms": 784.4,
+   "end_ms": 984.4,
+   "audio_ms": 1900
+  },
+  {
+   "text": " das",
+   "start_ms": 984.4,
+   "end_ms": 1184.4,
+   "audio_ms": 2100
+  },
+  {
+   "text": " geht",
+   "start_ms": 1184.4,
+   "end_ms": 1384.4,
+   "audio_ms": 2200
+  },
+  {
+   "text": ".",
+   "start_ms": 1384.4,
+   "end_ms": 1584.4,
+   "audio_ms": 2400
+  }
+ ],
+ "aligned": {
+  "say": "Ja, bitte, am Fenster, wenn das geht.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 80,
+    "end": 161,
+    "score": 1.0
+   },
+   {
+    "word": "bitte",
+    "start": 342,
+    "end": 603,
+    "score": 0.98
+   },
+   {
+    "word": "am",
+    "start": 925,
+    "end": 1005,
+    "score": 1.0
+   },
+   {
+    "word": "fenster",
+    "start": 1086,
+    "end": 1488,
+    "score": 0.99
+   },
+   {
+    "word": "wenn",
+    "start": 1669,
+    "end": 1810,
+    "score": 0.97
+   },
+   {
+    "word": "das",
+    "start": 1830,
+    "end": 1991,
+    "score": 1.0
+   },
+   {
+    "word": "geht",
+    "start": 2051,
+    "end": 2272,
+    "score": 0.77
+   }
+  ]
+ }
+}

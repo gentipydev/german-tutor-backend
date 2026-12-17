@@ -1,0 +1,126 @@
+{
+ "line": "Bis Samstag! Tschüss!",
+ "say": "Bis Samstag! Tschüss!",
+ "said": "Bis Samstag! Tschüss!",
+ "trimmed_ms": 808.0,
+ "phase": 192,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a friend making plans for the weekend, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Bis",
+   "start_ms": -608.0,
+   "end_ms": -408.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " Samstag",
+   "start_ms": -408.0,
+   "end_ms": -208.0,
+   "audio_ms": 900
+  },
+  {
+   "text": "!",
+   "start_ms": 192.0,
+   "end_ms": 392.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " T",
+   "start_ms": 592.0,
+   "end_ms": 792.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": "schüss",
+   "start_ms": 792.0,
+   "end_ms": 992.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": "!",
+   "start_ms": 1192.0,
+   "end_ms": 1392.0,
+   "audio_ms": 2100
+  }
+ ],
+ "aligned": {
+  "say": "Bis Samstag! Tschüss!",
+  "words": [
+   {
+    "word": "bis",
+    "start": 61,
+    "end": 242,
+    "score": 0.0
+   },
+   {
+    "word": "samstag",
+    "start": 323,
+    "end": 848,
+    "score": 0.0
+   },
+   {
+    "word": "tschüss",
+    "start": 888,
+    "end": 1816,
+    "score": 0.0
+   }
+  ]
+ }
+}

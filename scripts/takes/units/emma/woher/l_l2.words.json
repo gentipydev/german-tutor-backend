@@ -1,0 +1,124 @@
+{
+ "line": "Ich komme aus Spanien.",
+ "say": "Ich komme aus Spanien.",
+ "said": "Ich komme aus Spanien.",
+ "trimmed_ms": 678.2,
+ "phase": 438,
+ "raw_ms": 4600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a classmate in a German class, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ich",
+   "start_ms": -478.2,
+   "end_ms": -278.2,
+   "audio_ms": 500
+  },
+  {
+   "text": " komme",
+   "start_ms": -278.2,
+   "end_ms": -78.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " aus",
+   "start_ms": 121.8,
+   "end_ms": 321.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Spanien",
+   "start_ms": 521.8,
+   "end_ms": 721.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": ".",
+   "start_ms": 1121.8,
+   "end_ms": 1321.8,
+   "audio_ms": 2000
+  }
+ ],
+ "aligned": {
+  "say": "Ich komme aus Spanien.",
+  "words": [
+   {
+    "word": "ich",
+    "start": 81,
+    "end": 223,
+    "score": 1.0
+   },
+   {
+    "word": "komme",
+    "start": 324,
+    "end": 587,
+    "score": 1.0
+   },
+   {
+    "word": "aus",
+    "start": 749,
+    "end": 972,
+    "score": 1.0
+   },
+   {
+    "word": "spanien",
+    "start": 1154,
+    "end": 1721,
+    "score": 0.99
+   }
+  ]
+ }
+}

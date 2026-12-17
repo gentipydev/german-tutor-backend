@@ -1,0 +1,117 @@
+{
+ "line": "Ja, sehr billig!",
+ "say": "Ja, sehr billig!",
+ "said": "Ja, sehr billig!",
+ "trimmed_ms": 1035.6,
+ "phase": 375,
+ "raw_ms": 4500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly seller at a market stall, speaking to a customer at a market stall, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja",
+   "start_ms": -835.6,
+   "end_ms": -635.6,
+   "audio_ms": 800
+  },
+  {
+   "text": ",",
+   "start_ms": -635.6,
+   "end_ms": -435.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " sehr",
+   "start_ms": -435.6,
+   "end_ms": -235.6,
+   "audio_ms": 1100
+  },
+  {
+   "text": " billig",
+   "start_ms": -35.6,
+   "end_ms": 164.4,
+   "audio_ms": 1400
+  },
+  {
+   "text": "!",
+   "start_ms": 364.4,
+   "end_ms": 564.4,
+   "audio_ms": 1700
+  }
+ ],
+ "aligned": {
+  "say": "Ja, sehr billig!",
+  "words": [
+   {
+    "word": "ja",
+    "start": 101,
+    "end": 325,
+    "score": 0.0
+   },
+   {
+    "word": "sehr",
+    "start": 548,
+    "end": 771,
+    "score": 0.0
+   },
+   {
+    "word": "billig",
+    "start": 853,
+    "end": 1218,
+    "score": 0.01
+   }
+  ]
+ }
+}

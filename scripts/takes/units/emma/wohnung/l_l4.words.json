@@ -1,0 +1,225 @@
+{
+ "line": "Die Küche ist schön hell. Gibt es auch einen Balkon?",
+ "say": "Die Küche ist schön hell. Gibt es auch einen Balkon?",
+ "said": "Die Küche ist schön hell. Gibt es auch einen Balkon?",
+ "trimmed_ms": 955.2,
+ "phase": 364,
+ "raw_ms": 6900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone viewing a flat to rent, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Die",
+   "start_ms": -755.2,
+   "end_ms": -555.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " Küche",
+   "start_ms": -555.2,
+   "end_ms": -355.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " ist",
+   "start_ms": 44.8,
+   "end_ms": 244.8,
+   "audio_ms": 1600
+  },
+  {
+   "text": " schön",
+   "start_ms": 244.8,
+   "end_ms": 444.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " hell",
+   "start_ms": 644.8,
+   "end_ms": 844.8,
+   "audio_ms": 2100
+  },
+  {
+   "text": ".",
+   "start_ms": 1044.8,
+   "end_ms": 1244.8,
+   "audio_ms": 2400
+  },
+  {
+   "text": " Gibt",
+   "start_ms": 1244.8,
+   "end_ms": 1444.8,
+   "audio_ms": 2500
+  },
+  {
+   "text": " es",
+   "start_ms": 1644.8,
+   "end_ms": 1844.8,
+   "audio_ms": 2800
+  },
+  {
+   "text": " auch",
+   "start_ms": 1844.8,
+   "end_ms": 2044.8,
+   "audio_ms": 2900
+  },
+  {
+   "text": " einen",
+   "start_ms": 2044.8,
+   "end_ms": 2244.8,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Balkon",
+   "start_ms": 2444.8,
+   "end_ms": 2644.8,
+   "audio_ms": 3300
+  },
+  {
+   "text": "?",
+   "start_ms": 3044.8,
+   "end_ms": 3244.8,
+   "audio_ms": 3600
+  }
+ ],
+ "aligned": {
+  "say": "Die Küche ist schön hell. Gibt es auch einen Balkon?",
+  "words": [
+   {
+    "word": "die",
+    "start": 60,
+    "end": 201,
+    "score": 0.99
+   },
+   {
+    "word": "küche",
+    "start": 301,
+    "end": 663,
+    "score": 0.03
+   },
+   {
+    "word": "ist",
+    "start": 844,
+    "end": 1065,
+    "score": 0.89
+   },
+   {
+    "word": "schön",
+    "start": 1145,
+    "end": 1467,
+    "score": 0.77
+   },
+   {
+    "word": "hell",
+    "start": 1547,
+    "end": 1768,
+    "score": 0.94
+   },
+   {
+    "word": "gibt",
+    "start": 2250,
+    "end": 2471,
+    "score": 1.0
+   },
+   {
+    "word": "es",
+    "start": 2512,
+    "end": 2592,
+    "score": 1.0
+   },
+   {
+    "word": "auch",
+    "start": 2712,
+    "end": 2913,
+    "score": 1.0
+   },
+   {
+    "word": "einen",
+    "start": 2994,
+    "end": 3235,
+    "score": 0.92
+   },
+   {
+    "word": "balkon",
+    "start": 3275,
+    "end": 3757,
+    "score": 1.0
+   }
+  ]
+ }
+}

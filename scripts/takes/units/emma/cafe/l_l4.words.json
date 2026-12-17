@@ -1,0 +1,134 @@
+{
+ "line": "Ja, bitte. Und ein Wasser.",
+ "say": "Ja, bitte. Und ein Wasser.",
+ "said": "Ja, bitte. Und ein Wasser.",
+ "trimmed_ms": 689.5,
+ "phase": 227,
+ "raw_ms": 4400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a guest ordering in a café, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -689.5,
+   "end_ms": -489.5,
+   "audio_ms": 600
+  },
+  {
+   "text": " bitte.",
+   "start_ms": -489.5,
+   "end_ms": -289.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " Und",
+   "start_ms": -89.5,
+   "end_ms": 110.5,
+   "audio_ms": 1000
+  },
+  {
+   "text": " ein",
+   "start_ms": 110.5,
+   "end_ms": 310.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Wasser",
+   "start_ms": 310.5,
+   "end_ms": 510.5,
+   "audio_ms": 1300
+  },
+  {
+   "text": ".",
+   "start_ms": 710.5,
+   "end_ms": 910.5,
+   "audio_ms": 1600
+  }
+ ],
+ "aligned": {
+  "say": "Ja, bitte. Und ein Wasser.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 101,
+    "end": 182,
+    "score": 1.0
+   },
+   {
+    "word": "bitte",
+    "start": 304,
+    "end": 567,
+    "score": 0.89
+   },
+   {
+    "word": "und",
+    "start": 912,
+    "end": 1033,
+    "score": 0.99
+   },
+   {
+    "word": "ein",
+    "start": 1094,
+    "end": 1195,
+    "score": 0.76
+   },
+   {
+    "word": "wasser",
+    "start": 1256,
+    "end": 1560,
+    "score": 0.88
+   }
+  ]
+ }
+}

@@ -1,0 +1,202 @@
+{
+ "line": "Alles klar. Das macht dann 6,20 Euro.",
+ "say": "Alles klar. Das macht dann sechs Euro zwanzig.",
+ "said": "Alles klar. Das macht dann sechs Euro zwanzig.",
+ "trimmed_ms": 803.4,
+ "phase": 81,
+ "raw_ms": 6400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a bakery, speaking to a customer in a bakery, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Alles",
+   "start_ms": -403.4,
+   "end_ms": -203.4,
+   "audio_ms": 700
+  },
+  {
+   "text": " klar",
+   "start_ms": -203.4,
+   "end_ms": -3.4,
+   "audio_ms": 900
+  },
+  {
+   "text": ".",
+   "start_ms": 196.6,
+   "end_ms": 396.6,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Das",
+   "start_ms": 396.6,
+   "end_ms": 596.6,
+   "audio_ms": 1600
+  },
+  {
+   "text": " macht",
+   "start_ms": 796.6,
+   "end_ms": 996.6,
+   "audio_ms": 2000
+  },
+  {
+   "text": " dann",
+   "start_ms": 996.6,
+   "end_ms": 1196.6,
+   "audio_ms": 2100
+  },
+  {
+   "text": " sechs",
+   "start_ms": 1396.6,
+   "end_ms": 1596.6,
+   "audio_ms": 2400
+  },
+  {
+   "text": " Euro",
+   "start_ms": 1796.6,
+   "end_ms": 1996.6,
+   "audio_ms": 2600
+  },
+  {
+   "text": " zwanz",
+   "start_ms": 2196.6,
+   "end_ms": 2396.6,
+   "audio_ms": 2900
+  },
+  {
+   "text": "ig",
+   "start_ms": 2396.6,
+   "end_ms": 2596.6,
+   "audio_ms": 3000
+  },
+  {
+   "text": ".",
+   "start_ms": 2796.6,
+   "end_ms": 2996.6,
+   "audio_ms": 3300
+  }
+ ],
+ "aligned": {
+  "say": "Alles klar. Das macht dann sechs Euro zwanzig.",
+  "words": [
+   {
+    "word": "alles",
+    "start": 81,
+    "end": 302,
+    "score": 1.0
+   },
+   {
+    "word": "klar",
+    "start": 362,
+    "end": 624,
+    "score": 0.99
+   },
+   {
+    "word": "das",
+    "start": 1087,
+    "end": 1288,
+    "score": 1.0
+   },
+   {
+    "word": "macht",
+    "start": 1348,
+    "end": 1570,
+    "score": 0.7
+   },
+   {
+    "word": "dann",
+    "start": 1590,
+    "end": 1771,
+    "score": 0.82
+   },
+   {
+    "word": "sechs",
+    "start": 2053,
+    "end": 2315,
+    "score": 0.88
+   },
+   {
+    "word": "euro",
+    "start": 2455,
+    "end": 2737,
+    "score": 0.92
+   },
+   {
+    "word": "zwanzig",
+    "start": 2959,
+    "end": 3442,
+    "score": 0.68
+   }
+  ]
+ }
+}

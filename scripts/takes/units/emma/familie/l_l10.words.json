@@ -1,0 +1,167 @@
+{
+ "line": "Er ist Lehrer. Er arbeitet in Köln.",
+ "say": "Er ist Lehrer. Er arbeitet in Köln.",
+ "said": "Er ist Lehrer. Er arbeitet in Köln.",
+ "trimmed_ms": 733.0,
+ "phase": 313,
+ "raw_ms": 5300.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone showing a friend a family photo, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Er ist",
+   "start_ms": -533.0,
+   "end_ms": -333.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " Lehrer",
+   "start_ms": -333.0,
+   "end_ms": -133.0,
+   "audio_ms": 800
+  },
+  {
+   "text": ".",
+   "start_ms": 67.0,
+   "end_ms": 267.0,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Er",
+   "start_ms": 267.0,
+   "end_ms": 467.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " arbeitet",
+   "start_ms": 467.0,
+   "end_ms": 667.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " in",
+   "start_ms": 1067.0,
+   "end_ms": 1267.0,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Köln",
+   "start_ms": 1267.0,
+   "end_ms": 1467.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": ".",
+   "start_ms": 1667.0,
+   "end_ms": 1867.0,
+   "audio_ms": 2100
+  }
+ ],
+ "aligned": {
+  "say": "Er ist Lehrer. Er arbeitet in Köln.",
+  "words": [
+   {
+    "word": "er",
+    "start": 80,
+    "end": 141,
+    "score": 1.0
+   },
+   {
+    "word": "ist",
+    "start": 201,
+    "end": 342,
+    "score": 1.0
+   },
+   {
+    "word": "lehrer",
+    "start": 443,
+    "end": 744,
+    "score": 0.62
+   },
+   {
+    "word": "er",
+    "start": 1107,
+    "end": 1187,
+    "score": 1.0
+   },
+   {
+    "word": "arbeitet",
+    "start": 1288,
+    "end": 1771,
+    "score": 0.75
+   },
+   {
+    "word": "in",
+    "start": 1891,
+    "end": 1972,
+    "score": 1.0
+   },
+   {
+    "word": "köln",
+    "start": 2052,
+    "end": 2394,
+    "score": 0.98
+   }
+  ]
+ }
+}

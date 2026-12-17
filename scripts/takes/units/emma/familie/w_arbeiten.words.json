@@ -1,0 +1,63 @@
+{
+ "line": "arbeiten",
+ "say": "arbeiten",
+ "said": "arbeiten",
+ "trimmed_ms": 877.9,
+ "phase": 430,
+ "raw_ms": 3800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a clear dictionary reading of one word or phrase for a beginner to repeat after you, said once, calm and natural, with the gently falling melody of a word said on its own. A calm, relaxed pace, every sound clear, never drawn out. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " arbeiten",
+   "start_ms": -477.9,
+   "end_ms": -277.9,
+   "audio_ms": 800
+  }
+ ]
+}

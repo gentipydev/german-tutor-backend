@@ -1,0 +1,165 @@
+{
+ "line": "Und wer ist das? Ist das dein Bruder?",
+ "say": "Und wer ist das? Ist das dein Bruder?",
+ "said": "Und wer ist das? Ist das dein Bruder?",
+ "trimmed_ms": 837.6,
+ "phase": 423,
+ "raw_ms": 5100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend looking at a family photo, speaking to someone showing a friend a family photo, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Und wer",
+   "start_ms": -637.6,
+   "end_ms": -437.6,
+   "audio_ms": 800
+  },
+  {
+   "text": " ist",
+   "start_ms": -437.6,
+   "end_ms": -237.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " das?",
+   "start_ms": -237.6,
+   "end_ms": -37.6,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Ist",
+   "start_ms": 162.4,
+   "end_ms": 362.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": " das",
+   "start_ms": 362.4,
+   "end_ms": 562.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": " dein",
+   "start_ms": 562.4,
+   "end_ms": 762.4,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Bruder?",
+   "start_ms": 762.4,
+   "end_ms": 962.4,
+   "audio_ms": 2000
+  }
+ ],
+ "aligned": {
+  "say": "Und wer ist das? Ist das dein Bruder?",
+  "words": [
+   {
+    "word": "und",
+    "start": 61,
+    "end": 162,
+    "score": 0.87
+   },
+   {
+    "word": "wer",
+    "start": 222,
+    "end": 384,
+    "score": 0.94
+   },
+   {
+    "word": "ist",
+    "start": 465,
+    "end": 606,
+    "score": 1.0
+   },
+   {
+    "word": "das",
+    "start": 626,
+    "end": 869,
+    "score": 1.0
+   },
+   {
+    "word": "ist",
+    "start": 1091,
+    "end": 1232,
+    "score": 0.99
+   },
+   {
+    "word": "das",
+    "start": 1253,
+    "end": 1394,
+    "score": 0.98
+   },
+   {
+    "word": "dein",
+    "start": 1455,
+    "end": 1616,
+    "score": 1.0
+   },
+   {
+    "word": "bruder",
+    "start": 1677,
+    "end": 2040,
+    "score": 0.79
+   }
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "line": "Ja, am Nachmittag habe ich Zeit.",
+ "say": "Ja, am Nachmittag habe ich Zeit.",
+ "said": "Ja, am Nachmittag habe ich Zeit.",
+ "trimmed_ms": 632.4,
+ "phase": 298,
+ "raw_ms": 5000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a friend making plans for the weekend, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -632.4,
+   "end_ms": -432.4,
+   "audio_ms": 500
+  },
+  {
+   "text": " am",
+   "start_ms": -232.4,
+   "end_ms": -32.4,
+   "audio_ms": 900
+  },
+  {
+   "text": " Nachmittag",
+   "start_ms": -32.4,
+   "end_ms": 167.6,
+   "audio_ms": 1000
+  },
+  {
+   "text": " habe ich",
+   "start_ms": 767.6,
+   "end_ms": 967.6,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Zeit.",
+   "start_ms": 1167.6,
+   "end_ms": 1367.6,
+   "audio_ms": 1900
+  }
+ ],
+ "aligned": {
+  "say": "Ja, am Nachmittag habe ich Zeit.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 80,
+    "end": 160,
+    "score": 1.0
+   },
+   {
+    "word": "am",
+    "start": 722,
+    "end": 802,
+    "score": 1.0
+   },
+   {
+    "word": "nachmittag",
+    "start": 882,
+    "end": 1464,
+    "score": 0.72
+   },
+   {
+    "word": "habe",
+    "start": 1524,
+    "end": 1684,
+    "score": 0.03
+   },
+   {
+    "word": "ich",
+    "start": 1725,
+    "end": 1845,
+    "score": 0.91
+   },
+   {
+    "word": "zeit",
+    "start": 1945,
+    "end": 2226,
+    "score": 1.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,173 @@
+{
+ "line": "Ja, eine Brezel und ein Stück Kuchen, bitte.",
+ "say": "Ja, eine Brezel und ein Stück Kuchen, bitte.",
+ "said": "Ja, eine Brezel und ein Stück Kuchen, bitte.",
+ "trimmed_ms": 846.9,
+ "phase": 166,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a bakery, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -446.9,
+   "end_ms": -246.9,
+   "audio_ms": 800
+  },
+  {
+   "text": " eine",
+   "start_ms": -246.9,
+   "end_ms": -46.9,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Brezel",
+   "start_ms": 153.1,
+   "end_ms": 353.1,
+   "audio_ms": 1400
+  },
+  {
+   "text": " und",
+   "start_ms": 753.1,
+   "end_ms": 953.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " ein Stück",
+   "start_ms": 953.1,
+   "end_ms": 1153.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Kuchen,",
+   "start_ms": 1353.1,
+   "end_ms": 1553.1,
+   "audio_ms": 2400
+  },
+  {
+   "text": " bitte.",
+   "start_ms": 1953.1,
+   "end_ms": 2153.1,
+   "audio_ms": 2800
+  }
+ ],
+ "aligned": {
+  "say": "Ja, eine Brezel und ein Stück Kuchen, bitte.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 100,
+    "end": 201,
+    "score": 1.0
+   },
+   {
+    "word": "eine",
+    "start": 602,
+    "end": 762,
+    "score": 1.0
+   },
+   {
+    "word": "brezel",
+    "start": 822,
+    "end": 1304,
+    "score": 0.95
+   },
+   {
+    "word": "und",
+    "start": 1424,
+    "end": 1525,
+    "score": 1.0
+   },
+   {
+    "word": "ein",
+    "start": 1585,
+    "end": 1705,
+    "score": 0.91
+   },
+   {
+    "word": "stück",
+    "start": 1765,
+    "end": 1966,
+    "score": 0.81
+   },
+   {
+    "word": "kuchen",
+    "start": 2026,
+    "end": 2347,
+    "score": 0.88
+   },
+   {
+    "word": "bitte",
+    "start": 2628,
+    "end": 2848,
+    "score": 1.0
+   }
+  ]
+ }
+}

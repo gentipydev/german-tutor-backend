@@ -1,0 +1,230 @@
+{
+ "line": "Das ist nicht billig, aber die Wohnung gefällt mir wirklich gut.",
+ "say": "Das ist nicht billig, aber die Wohnung gefällt mir wirklich gut.",
+ "said": "Das ist nicht billig, aber die Wohnung gefällt mir wirklich gut.",
+ "trimmed_ms": 1025.0,
+ "phase": 121,
+ "raw_ms": 7400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone viewing a flat to rent, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Das",
+   "start_ms": -825.0,
+   "end_ms": -625.0,
+   "audio_ms": 800
+  },
+  {
+   "text": " ist",
+   "start_ms": -625.0,
+   "end_ms": -425.0,
+   "audio_ms": 900
+  },
+  {
+   "text": " nicht",
+   "start_ms": -425.0,
+   "end_ms": -225.0,
+   "audio_ms": 1000
+  },
+  {
+   "text": " billig,",
+   "start_ms": -25.0,
+   "end_ms": 175.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " aber",
+   "start_ms": 575.0,
+   "end_ms": 775.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": " die",
+   "start_ms": 975.0,
+   "end_ms": 1175.0,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Wohnung",
+   "start_ms": 1175.0,
+   "end_ms": 1375.0,
+   "audio_ms": 2400
+  },
+  {
+   "text": " gefällt",
+   "start_ms": 1575.0,
+   "end_ms": 1775.0,
+   "audio_ms": 2700
+  },
+  {
+   "text": " mir",
+   "start_ms": 2175.0,
+   "end_ms": 2375.0,
+   "audio_ms": 3400
+  },
+  {
+   "text": " wirklich",
+   "start_ms": 2375.0,
+   "end_ms": 2575.0,
+   "audio_ms": 3500
+  },
+  {
+   "text": " gut.",
+   "start_ms": 2975.0,
+   "end_ms": 3175.0,
+   "audio_ms": 3900
+  }
+ ],
+ "aligned": {
+  "say": "Das ist nicht billig, aber die Wohnung gefällt mir wirklich gut.",
+  "words": [
+   {
+    "word": "das",
+    "start": 60,
+    "end": 200,
+    "score": 1.0
+   },
+   {
+    "word": "ist",
+    "start": 261,
+    "end": 401,
+    "score": 1.0
+   },
+   {
+    "word": "nicht",
+    "start": 481,
+    "end": 722,
+    "score": 1.0
+   },
+   {
+    "word": "billig",
+    "start": 822,
+    "end": 1223,
+    "score": 0.04
+   },
+   {
+    "word": "aber",
+    "start": 1563,
+    "end": 1744,
+    "score": 0.99
+   },
+   {
+    "word": "die",
+    "start": 1764,
+    "end": 1884,
+    "score": 0.91
+   },
+   {
+    "word": "wohnung",
+    "start": 1964,
+    "end": 2345,
+    "score": 0.99
+   },
+   {
+    "word": "gefällt",
+    "start": 2425,
+    "end": 2886,
+    "score": 0.15
+   },
+   {
+    "word": "mir",
+    "start": 2986,
+    "end": 3127,
+    "score": 1.0
+   },
+   {
+    "word": "wirklich",
+    "start": 3307,
+    "end": 3808,
+    "score": 0.9
+   },
+   {
+    "word": "gut",
+    "start": 3868,
+    "end": 4129,
+    "score": 1.0
+   }
+  ]
+ }
+}

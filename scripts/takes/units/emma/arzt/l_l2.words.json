@@ -1,0 +1,185 @@
+{
+ "line": "Ich habe seit gestern Fieber und starken Husten.",
+ "say": "Ich habe seit gestern Fieber und starken Husten.",
+ "said": "Ich habe seit gestern Fieber und starken Husten.",
+ "trimmed_ms": 1009.0,
+ "phase": 216,
+ "raw_ms": 6500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a patient telling the doctor what is wrong, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ich habe",
+   "start_ms": -409.0,
+   "end_ms": -209.0,
+   "audio_ms": 900
+  },
+  {
+   "text": " seit",
+   "start_ms": -9.0,
+   "end_ms": 191.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " gestern",
+   "start_ms": 191.0,
+   "end_ms": 391.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Fieber",
+   "start_ms": 591.0,
+   "end_ms": 791.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": " und",
+   "start_ms": 1191.0,
+   "end_ms": 1391.0,
+   "audio_ms": 2200
+  },
+  {
+   "text": " starken",
+   "start_ms": 1591.0,
+   "end_ms": 1791.0,
+   "audio_ms": 2500
+  },
+  {
+   "text": " Husten",
+   "start_ms": 2191.0,
+   "end_ms": 2391.0,
+   "audio_ms": 2900
+  },
+  {
+   "text": ".",
+   "start_ms": 2591.0,
+   "end_ms": 2791.0,
+   "audio_ms": 3100
+  }
+ ],
+ "aligned": {
+  "say": "Ich habe seit gestern Fieber und starken Husten.",
+  "words": [
+   {
+    "word": "ich",
+    "start": 60,
+    "end": 161,
+    "score": 0.93
+   },
+   {
+    "word": "habe",
+    "start": 221,
+    "end": 482,
+    "score": 0.95
+   },
+   {
+    "word": "seit",
+    "start": 602,
+    "end": 783,
+    "score": 0.59
+   },
+   {
+    "word": "gestern",
+    "start": 823,
+    "end": 1244,
+    "score": 0.93
+   },
+   {
+    "word": "fieber",
+    "start": 1385,
+    "end": 1766,
+    "score": 0.36
+   },
+   {
+    "word": "und",
+    "start": 1987,
+    "end": 2107,
+    "score": 1.0
+   },
+   {
+    "word": "starken",
+    "start": 2187,
+    "end": 2689,
+    "score": 0.89
+   },
+   {
+    "word": "husten",
+    "start": 2809,
+    "end": 3271,
+    "score": 0.97
+   }
+  ]
+ }
+}

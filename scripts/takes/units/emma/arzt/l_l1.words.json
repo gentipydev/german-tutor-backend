@@ -1,0 +1,152 @@
+{
+ "line": "Guten Tag! Was fehlt Ihnen denn?",
+ "say": "Guten Tag! Was fehlt Ihnen denn?",
+ "said": "Guten Tag! Was fehlt Ihnen denn?",
+ "trimmed_ms": 727.2,
+ "phase": 174,
+ "raw_ms": 5000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a kind doctor talking to a patient, speaking to a patient telling the doctor what is wrong, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Guten Tag",
+   "start_ms": -527.2,
+   "end_ms": -327.2,
+   "audio_ms": 700
+  },
+  {
+   "text": "!",
+   "start_ms": -127.2,
+   "end_ms": 72.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " Was",
+   "start_ms": 272.8,
+   "end_ms": 472.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " fehlt",
+   "start_ms": 472.8,
+   "end_ms": 672.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Ihnen",
+   "start_ms": 872.8,
+   "end_ms": 1072.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " denn",
+   "start_ms": 1072.8,
+   "end_ms": 1272.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": "?",
+   "start_ms": 1272.8,
+   "end_ms": 1472.8,
+   "audio_ms": 2000
+  }
+ ],
+ "aligned": {
+  "say": "Guten Tag! Was fehlt Ihnen denn?",
+  "words": [
+   {
+    "word": "guten",
+    "start": 60,
+    "end": 282,
+    "score": 1.0
+   },
+   {
+    "word": "tag",
+    "start": 342,
+    "end": 644,
+    "score": 1.0
+   },
+   {
+    "word": "was",
+    "start": 1066,
+    "end": 1207,
+    "score": 1.0
+   },
+   {
+    "word": "fehlt",
+    "start": 1288,
+    "end": 1549,
+    "score": 0.91
+   },
+   {
+    "word": "ihnen",
+    "start": 1610,
+    "end": 1831,
+    "score": 0.94
+   },
+   {
+    "word": "denn",
+    "start": 1871,
+    "end": 2052,
+    "score": 0.89
+   }
+  ]
+ }
+}

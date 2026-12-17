@@ -1,0 +1,129 @@
+{
+ "line": "Hast du auch eine Schwester?",
+ "say": "Hast du auch eine Schwester?",
+ "said": "Hast du auch eine Schwester?",
+ "trimmed_ms": 801.7,
+ "phase": 41,
+ "raw_ms": 4500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend looking at a family photo, speaking to someone showing a friend a family photo, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Hast du",
+   "start_ms": -601.7,
+   "end_ms": -401.7,
+   "audio_ms": 800
+  },
+  {
+   "text": " auch",
+   "start_ms": -401.7,
+   "end_ms": -201.7,
+   "audio_ms": 1000
+  },
+  {
+   "text": " eine",
+   "start_ms": -1.7,
+   "end_ms": 198.3,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Schwester",
+   "start_ms": 198.3,
+   "end_ms": 398.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": "?",
+   "start_ms": 798.3,
+   "end_ms": 998.3,
+   "audio_ms": 1800
+  }
+ ],
+ "aligned": {
+  "say": "Hast du auch eine Schwester?",
+  "words": [
+   {
+    "word": "hast",
+    "start": 61,
+    "end": 303,
+    "score": 0.76
+   },
+   {
+    "word": "du",
+    "start": 343,
+    "end": 403,
+    "score": 1.0
+   },
+   {
+    "word": "auch",
+    "start": 545,
+    "end": 746,
+    "score": 0.99
+   },
+   {
+    "word": "eine",
+    "start": 847,
+    "end": 1009,
+    "score": 1.0
+   },
+   {
+    "word": "schwester",
+    "start": 1069,
+    "end": 1573,
+    "score": 0.98
+   }
+  ]
+ }
+}

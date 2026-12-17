@@ -1,0 +1,202 @@
+{
+ "line": "Danke. Wissen Sie, ob der Zug heute pünktlich ist?",
+ "say": "Danke. Wissen Sie, ob der Zug heute pünktlich ist?",
+ "said": "Danke. Wissen Sie, ob der Zug heute pünktlich ist?",
+ "trimmed_ms": 746.9,
+ "phase": 166,
+ "raw_ms": 6400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a traveller buying a train ticket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Danke.",
+   "start_ms": -746.9,
+   "end_ms": -546.9,
+   "audio_ms": 500
+  },
+  {
+   "text": " Wissen",
+   "start_ms": 53.1,
+   "end_ms": 253.1,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Sie,",
+   "start_ms": 453.1,
+   "end_ms": 653.1,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ob",
+   "start_ms": 853.1,
+   "end_ms": 1053.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " der",
+   "start_ms": 1053.1,
+   "end_ms": 1253.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Zug",
+   "start_ms": 1253.1,
+   "end_ms": 1453.1,
+   "audio_ms": 2200
+  },
+  {
+   "text": " heute",
+   "start_ms": 1453.1,
+   "end_ms": 1653.1,
+   "audio_ms": 2400
+  },
+  {
+   "text": " pün",
+   "start_ms": 1853.1,
+   "end_ms": 2053.1,
+   "audio_ms": 2700
+  },
+  {
+   "text": "ktlich",
+   "start_ms": 2053.1,
+   "end_ms": 2253.1,
+   "audio_ms": 2800
+  },
+  {
+   "text": " ist?",
+   "start_ms": 2453.1,
+   "end_ms": 2653.1,
+   "audio_ms": 3200
+  }
+ ],
+ "aligned": {
+  "say": "Danke. Wissen Sie, ob der Zug heute pünktlich ist?",
+  "words": [
+   {
+    "word": "danke",
+    "start": 60,
+    "end": 361,
+    "score": 1.0
+   },
+   {
+    "word": "wissen",
+    "start": 984,
+    "end": 1265,
+    "score": 1.0
+   },
+   {
+    "word": "sie",
+    "start": 1325,
+    "end": 1486,
+    "score": 1.0
+   },
+   {
+    "word": "ob",
+    "start": 1646,
+    "end": 1727,
+    "score": 1.0
+   },
+   {
+    "word": "der",
+    "start": 1807,
+    "end": 1927,
+    "score": 1.0
+   },
+   {
+    "word": "zug",
+    "start": 2028,
+    "end": 2269,
+    "score": 0.78
+   },
+   {
+    "word": "heute",
+    "start": 2329,
+    "end": 2570,
+    "score": 0.99
+   },
+   {
+    "word": "pünktlich",
+    "start": 2650,
+    "end": 3172,
+    "score": 0.94
+   },
+   {
+    "word": "ist",
+    "start": 3272,
+    "end": 3513,
+    "score": 1.0
+   }
+  ]
+ }
+}

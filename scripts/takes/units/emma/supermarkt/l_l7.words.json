@@ -1,0 +1,156 @@
+{
+ "line": "Zahlen Sie bar oder mit Karte?",
+ "say": "Zahlen Sie bar oder mit Karte?",
+ "said": "Zahlen Sie bar oder mit Karte?",
+ "trimmed_ms": 1103.1,
+ "phase": 75,
+ "raw_ms": 5400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a supermarket, speaking to a customer in a supermarket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Zahlen",
+   "start_ms": -503.1,
+   "end_ms": -303.1,
+   "audio_ms": 900
+  },
+  {
+   "text": " Sie",
+   "start_ms": -103.1,
+   "end_ms": 96.9,
+   "audio_ms": 1300
+  },
+  {
+   "text": " bar",
+   "start_ms": 96.9,
+   "end_ms": 296.9,
+   "audio_ms": 1400
+  },
+  {
+   "text": " oder",
+   "start_ms": 496.9,
+   "end_ms": 696.9,
+   "audio_ms": 1700
+  },
+  {
+   "text": " mit",
+   "start_ms": 896.9,
+   "end_ms": 1096.9,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Karte",
+   "start_ms": 1096.9,
+   "end_ms": 1296.9,
+   "audio_ms": 2100
+  },
+  {
+   "text": "?",
+   "start_ms": 1496.9,
+   "end_ms": 1696.9,
+   "audio_ms": 2600
+  }
+ ],
+ "aligned": {
+  "say": "Zahlen Sie bar oder mit Karte?",
+  "words": [
+   {
+    "word": "zahlen",
+    "start": 121,
+    "end": 485,
+    "score": 0.14
+   },
+   {
+    "word": "sie",
+    "start": 525,
+    "end": 646,
+    "score": 0.99
+   },
+   {
+    "word": "bar",
+    "start": 747,
+    "end": 1010,
+    "score": 0.8
+   },
+   {
+    "word": "oder",
+    "start": 1293,
+    "end": 1474,
+    "score": 1.0
+   },
+   {
+    "word": "mit",
+    "start": 1515,
+    "end": 1656,
+    "score": 0.99
+   },
+   {
+    "word": "karte",
+    "start": 1717,
+    "end": 2121,
+    "score": 0.55
+   }
+  ]
+ }
+}

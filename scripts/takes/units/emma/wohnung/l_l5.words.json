@@ -1,0 +1,204 @@
+{
+ "line": "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+ "say": "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+ "said": "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+ "trimmed_ms": 832.0,
+ "phase": 289,
+ "raw_ms": 6600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly landlady showing a flat, speaking to someone viewing a flat to rent, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "Ja,",
+   "start_ms": -432.0,
+   "end_ms": -232.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " das",
+   "start_ms": 168.0,
+   "end_ms": 368.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Wohnzimmer",
+   "start_ms": 368.0,
+   "end_ms": 568.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " hat",
+   "start_ms": 968.0,
+   "end_ms": 1168.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": " einen",
+   "start_ms": 1168.0,
+   "end_ms": 1368.0,
+   "audio_ms": 2000
+  },
+  {
+   "text": " kleinen",
+   "start_ms": 1368.0,
+   "end_ms": 1568.0,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Balkon",
+   "start_ms": 1968.0,
+   "end_ms": 2168.0,
+   "audio_ms": 2600
+  },
+  {
+   "text": " zum",
+   "start_ms": 2368.0,
+   "end_ms": 2568.0,
+   "audio_ms": 2900
+  },
+  {
+   "text": " Garten",
+   "start_ms": 2568.0,
+   "end_ms": 2768.0,
+   "audio_ms": 3100
+  },
+  {
+   "text": ".",
+   "start_ms": 2968.0,
+   "end_ms": 3168.0,
+   "audio_ms": 3500
+  }
+ ],
+ "aligned": {
+  "say": "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 100,
+    "end": 200,
+    "score": 1.0
+   },
+   {
+    "word": "das",
+    "start": 721,
+    "end": 881,
+    "score": 1.0
+   },
+   {
+    "word": "wohnzimmer",
+    "start": 962,
+    "end": 1502,
+    "score": 0.99
+   },
+   {
+    "word": "hat",
+    "start": 1583,
+    "end": 1703,
+    "score": 1.0
+   },
+   {
+    "word": "einen",
+    "start": 1783,
+    "end": 1983,
+    "score": 1.0
+   },
+   {
+    "word": "kleinen",
+    "start": 2023,
+    "end": 2424,
+    "score": 1.0
+   },
+   {
+    "word": "balkon",
+    "start": 2464,
+    "end": 2905,
+    "score": 0.99
+   },
+   {
+    "word": "zum",
+    "start": 3005,
+    "end": 3145,
+    "score": 1.0
+   },
+   {
+    "word": "garten",
+    "start": 3205,
+    "end": 3586,
+    "score": 1.0
+   }
+  ]
+ }
+}

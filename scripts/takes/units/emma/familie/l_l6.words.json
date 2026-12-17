@@ -1,0 +1,106 @@
+{
+ "line": "Er ist zwölf.",
+ "say": "Er ist zwölf.",
+ "said": "Er ist zwölf.",
+ "trimmed_ms": 695.5,
+ "phase": 372,
+ "raw_ms": 4000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone showing a friend a family photo, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Er",
+   "start_ms": -495.5,
+   "end_ms": -295.5,
+   "audio_ms": 500
+  },
+  {
+   "text": " ist",
+   "start_ms": -295.5,
+   "end_ms": -95.5,
+   "audio_ms": 700
+  },
+  {
+   "text": " zwölf",
+   "start_ms": 104.5,
+   "end_ms": 304.5,
+   "audio_ms": 1200
+  },
+  {
+   "text": ".",
+   "start_ms": 504.5,
+   "end_ms": 704.5,
+   "audio_ms": 1400
+  }
+ ],
+ "aligned": {
+  "say": "Er ist zwölf.",
+  "words": [
+   {
+    "word": "er",
+    "start": 101,
+    "end": 222,
+    "score": 0.95
+   },
+   {
+    "word": "ist",
+    "start": 445,
+    "end": 687,
+    "score": 0.83
+   },
+   {
+    "word": "zwölf",
+    "start": 748,
+    "end": 1072,
+    "score": 0.82
+   }
+  ]
+ }
+}

@@ -1,0 +1,147 @@
+{
+ "line": "Nein, ich habe keine Schwester.",
+ "say": "Nein, ich habe keine Schwester.",
+ "said": "Nein, ich habe keine Schwester.",
+ "trimmed_ms": 714.0,
+ "phase": 336,
+ "raw_ms": 5100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone showing a friend a family photo, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Nein",
+   "start_ms": -514.0,
+   "end_ms": -314.0,
+   "audio_ms": 600
+  },
+  {
+   "text": ",",
+   "start_ms": -314.0,
+   "end_ms": -114.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " ich",
+   "start_ms": 86.0,
+   "end_ms": 286.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " habe",
+   "start_ms": 286.0,
+   "end_ms": 486.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " keine",
+   "start_ms": 686.0,
+   "end_ms": 886.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Schwester",
+   "start_ms": 1086.0,
+   "end_ms": 1286.0,
+   "audio_ms": 1900
+  },
+  {
+   "text": ".",
+   "start_ms": 1486.0,
+   "end_ms": 1686.0,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Nein, ich habe keine Schwester.",
+  "words": [
+   {
+    "word": "nein",
+    "start": 121,
+    "end": 403,
+    "score": 1.0
+   },
+   {
+    "word": "ich",
+    "start": 927,
+    "end": 1028,
+    "score": 1.0
+   },
+   {
+    "word": "habe",
+    "start": 1068,
+    "end": 1270,
+    "score": 1.0
+   },
+   {
+    "word": "keine",
+    "start": 1350,
+    "end": 1693,
+    "score": 0.91
+   },
+   {
+    "word": "schwester",
+    "start": 1753,
+    "end": 2237,
+    "score": 0.93
+   }
+  ]
+ }
+}

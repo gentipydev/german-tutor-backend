@@ -1,0 +1,143 @@
+{
+ "line": "Bis morgen, Tom! Tschüss!",
+ "say": "Bis morgen, Tom! Tschüss!",
+ "said": "Bis morgen, Tom! Tschüss!",
+ "trimmed_ms": 896.8,
+ "phase": 402,
+ "raw_ms": 4700.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly new neighbour, meeting someone for the first time, speaking to someone meeting their new neighbour for the first time, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Bis",
+   "start_ms": -696.8,
+   "end_ms": -496.8,
+   "audio_ms": 600
+  },
+  {
+   "text": " morgen",
+   "start_ms": -496.8,
+   "end_ms": -296.8,
+   "audio_ms": 800
+  },
+  {
+   "text": ",",
+   "start_ms": -296.8,
+   "end_ms": -96.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Tom",
+   "start_ms": -96.8,
+   "end_ms": 103.2,
+   "audio_ms": 1200
+  },
+  {
+   "text": "!",
+   "start_ms": 103.2,
+   "end_ms": 303.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Tsch",
+   "start_ms": 503.2,
+   "end_ms": 703.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": "üss",
+   "start_ms": 703.2,
+   "end_ms": 903.2,
+   "audio_ms": 1800
+  },
+  {
+   "text": "!",
+   "start_ms": 903.2,
+   "end_ms": 1103.2,
+   "audio_ms": 2000
+  }
+ ],
+ "aligned": {
+  "say": "Bis morgen, Tom! Tschüss!",
+  "words": [
+   {
+    "word": "bis",
+    "start": 41,
+    "end": 182,
+    "score": 0.0
+   },
+   {
+    "word": "morgen",
+    "start": 243,
+    "end": 547,
+    "score": 0.0
+   },
+   {
+    "word": "tom",
+    "start": 587,
+    "end": 830,
+    "score": 0.06
+   },
+   {
+    "word": "tschüss",
+    "start": 830,
+    "end": 1641,
+    "score": 0.01
+   }
+  ]
+ }
+}

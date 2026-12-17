@@ -1,0 +1,285 @@
+{
+ "line": "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+ "say": "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+ "said": "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+ "trimmed_ms": 1045.6,
+ "phase": 134,
+ "raw_ms": 8100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a kind doctor talking to a patient, speaking to a patient telling the doctor what is wrong, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -645.6,
+   "end_ms": -445.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " natürlich",
+   "start_ms": -445.6,
+   "end_ms": -245.6,
+   "audio_ms": 1100
+  },
+  {
+   "text": ".",
+   "start_ms": 154.4,
+   "end_ms": 354.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Bleiben",
+   "start_ms": 554.4,
+   "end_ms": 754.4,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Sie bitte",
+   "start_ms": 954.4,
+   "end_ms": 1154.4,
+   "audio_ms": 2200
+  },
+  {
+   "text": " bis",
+   "start_ms": 1354.4,
+   "end_ms": 1554.4,
+   "audio_ms": 2500
+  },
+  {
+   "text": " Freitag",
+   "start_ms": 1554.4,
+   "end_ms": 1754.4,
+   "audio_ms": 2700
+  },
+  {
+   "text": " zu",
+   "start_ms": 1954.4,
+   "end_ms": 2154.4,
+   "audio_ms": 3100
+  },
+  {
+   "text": " Hause",
+   "start_ms": 2154.4,
+   "end_ms": 2354.4,
+   "audio_ms": 3200
+  },
+  {
+   "text": ",",
+   "start_ms": 2554.4,
+   "end_ms": 2754.4,
+   "audio_ms": 3500
+  },
+  {
+   "text": " weil",
+   "start_ms": 2954.4,
+   "end_ms": 3154.4,
+   "audio_ms": 4000
+  },
+  {
+   "text": " Sie",
+   "start_ms": 3154.4,
+   "end_ms": 3354.4,
+   "audio_ms": 4200
+  },
+  {
+   "text": " noch",
+   "start_ms": 3354.4,
+   "end_ms": 3554.4,
+   "audio_ms": 4300
+  },
+  {
+   "text": " krank",
+   "start_ms": 3554.4,
+   "end_ms": 3754.4,
+   "audio_ms": 4500
+  },
+  {
+   "text": " sind",
+   "start_ms": 3754.4,
+   "end_ms": 3954.4,
+   "audio_ms": 4600
+  },
+  {
+   "text": ".",
+   "start_ms": 4354.4,
+   "end_ms": 4554.4,
+   "audio_ms": 5100
+  }
+ ],
+ "aligned": {
+  "say": "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 121,
+    "end": 221,
+    "score": 1.0
+   },
+   {
+    "word": "natürlich",
+    "start": 362,
+    "end": 924,
+    "score": 0.5
+   },
+   {
+    "word": "bleiben",
+    "start": 1406,
+    "end": 1687,
+    "score": 1.0
+   },
+   {
+    "word": "sie",
+    "start": 1728,
+    "end": 1828,
+    "score": 1.0
+   },
+   {
+    "word": "bitte",
+    "start": 1868,
+    "end": 2049,
+    "score": 1.0
+   },
+   {
+    "word": "bis",
+    "start": 2089,
+    "end": 2230,
+    "score": 1.0
+   },
+   {
+    "word": "freitag",
+    "start": 2330,
+    "end": 2772,
+    "score": 0.92
+   },
+   {
+    "word": "zu",
+    "start": 2893,
+    "end": 2973,
+    "score": 1.0
+   },
+   {
+    "word": "hause",
+    "start": 3053,
+    "end": 3415,
+    "score": 1.0
+   },
+   {
+    "word": "weil",
+    "start": 3857,
+    "end": 4017,
+    "score": 1.0
+   },
+   {
+    "word": "sie",
+    "start": 4058,
+    "end": 4138,
+    "score": 0.97
+   },
+   {
+    "word": "noch",
+    "start": 4158,
+    "end": 4279,
+    "score": 1.0
+   },
+   {
+    "word": "krank",
+    "start": 4319,
+    "end": 4580,
+    "score": 1.0
+   },
+   {
+    "word": "sind",
+    "start": 4640,
+    "end": 4881,
+    "score": 1.0
+   }
+  ]
+ }
+}

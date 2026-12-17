@@ -1,0 +1,230 @@
+{
+ "line": "Gern. Wann möchten Sie losfahren, und wann kommen Sie zurück?",
+ "say": "Gern. Wann möchten Sie losfahren, und wann kommen Sie zurück?",
+ "said": "Gern. Wann möchten Sie losfahren, und wann kommen Sie zurück?",
+ "trimmed_ms": 839.1,
+ "phase": 459,
+ "raw_ms": 6800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly clerk at a station ticket counter, speaking to a traveller buying a train ticket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gern",
+   "start_ms": -639.1,
+   "end_ms": -439.1,
+   "audio_ms": 800
+  },
+  {
+   "text": ".",
+   "start_ms": -439.1,
+   "end_ms": -239.1,
+   "audio_ms": 900
+  },
+  {
+   "text": " Wann",
+   "start_ms": -239.1,
+   "end_ms": -39.1,
+   "audio_ms": 1000
+  },
+  {
+   "text": " möchten",
+   "start_ms": 160.9,
+   "end_ms": 360.9,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Sie",
+   "start_ms": 360.9,
+   "end_ms": 560.9,
+   "audio_ms": 1500
+  },
+  {
+   "text": " losfahren",
+   "start_ms": 560.9,
+   "end_ms": 760.9,
+   "audio_ms": 1600
+  },
+  {
+   "text": ",",
+   "start_ms": 760.9,
+   "end_ms": 960.9,
+   "audio_ms": 1800
+  },
+  {
+   "text": " und",
+   "start_ms": 1360.9,
+   "end_ms": 1560.9,
+   "audio_ms": 2600
+  },
+  {
+   "text": " wann",
+   "start_ms": 1560.9,
+   "end_ms": 1760.9,
+   "audio_ms": 2700
+  },
+  {
+   "text": " kommen",
+   "start_ms": 1960.9,
+   "end_ms": 2160.9,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Sie",
+   "start_ms": 2360.9,
+   "end_ms": 2560.9,
+   "audio_ms": 3400
+  },
+  {
+   "text": " zurück",
+   "start_ms": 2560.9,
+   "end_ms": 2760.9,
+   "audio_ms": 3500
+  },
+  {
+   "text": "?",
+   "start_ms": 2760.9,
+   "end_ms": 2960.9,
+   "audio_ms": 3700
+  }
+ ],
+ "aligned": {
+  "say": "Gern. Wann möchten Sie losfahren, und wann kommen Sie zurück?",
+  "words": [
+   {
+    "word": "gern",
+    "start": 40,
+    "end": 261,
+    "score": 0.88
+   },
+   {
+    "word": "wann",
+    "start": 684,
+    "end": 865,
+    "score": 0.71
+   },
+   {
+    "word": "möchten",
+    "start": 945,
+    "end": 1287,
+    "score": 0.54
+   },
+   {
+    "word": "sie",
+    "start": 1327,
+    "end": 1448,
+    "score": 1.0
+   },
+   {
+    "word": "losfahren",
+    "start": 1488,
+    "end": 2071,
+    "score": 0.76
+   },
+   {
+    "word": "und",
+    "start": 2232,
+    "end": 2453,
+    "score": 0.97
+   },
+   {
+    "word": "wann",
+    "start": 2553,
+    "end": 2734,
+    "score": 0.51
+   },
+   {
+    "word": "kommen",
+    "start": 2855,
+    "end": 3136,
+    "score": 0.81
+   },
+   {
+    "word": "sie",
+    "start": 3177,
+    "end": 3297,
+    "score": 1.0
+   },
+   {
+    "word": "zurück",
+    "start": 3378,
+    "end": 3719,
+    "score": 1.0
+   }
+  ]
+ }
+}

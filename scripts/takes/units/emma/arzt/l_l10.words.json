@@ -1,0 +1,158 @@
+{
+ "line": "Gut, das mache ich. Vielen Dank!",
+ "say": "Gut, das mache ich. Vielen Dank!",
+ "said": "Gut, das mache ich. Vielen Dank!",
+ "trimmed_ms": 954.7,
+ "phase": 352,
+ "raw_ms": 5600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a patient telling the doctor what is wrong, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "Gut,",
+   "start_ms": -554.7,
+   "end_ms": -354.7,
+   "audio_ms": 900
+  },
+  {
+   "text": " das",
+   "start_ms": -154.7,
+   "end_ms": 45.3,
+   "audio_ms": 1200
+  },
+  {
+   "text": " mache",
+   "start_ms": 245.3,
+   "end_ms": 445.3,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ich.",
+   "start_ms": 445.3,
+   "end_ms": 645.3,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Vielen",
+   "start_ms": 845.3,
+   "end_ms": 1045.3,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Dank",
+   "start_ms": 1245.3,
+   "end_ms": 1445.3,
+   "audio_ms": 2200
+  },
+  {
+   "text": "!",
+   "start_ms": 1645.3,
+   "end_ms": 1845.3,
+   "audio_ms": 2500
+  }
+ ],
+ "aligned": {
+  "say": "Gut, das mache ich. Vielen Dank!",
+  "words": [
+   {
+    "word": "gut",
+    "start": 40,
+    "end": 201,
+    "score": 0.0
+   },
+   {
+    "word": "das",
+    "start": 664,
+    "end": 886,
+    "score": 1.0
+   },
+   {
+    "word": "mache",
+    "start": 986,
+    "end": 1208,
+    "score": 0.75
+   },
+   {
+    "word": "ich",
+    "start": 1288,
+    "end": 1429,
+    "score": 1.0
+   },
+   {
+    "word": "vielen",
+    "start": 1791,
+    "end": 2093,
+    "score": 0.96
+   },
+   {
+    "word": "dank",
+    "start": 2133,
+    "end": 2395,
+    "score": 1.0
+   }
+  ]
+ }
+}

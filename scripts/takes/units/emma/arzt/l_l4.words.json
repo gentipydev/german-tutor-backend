@@ -1,0 +1,191 @@
+{
+ "line": "Ja, gestern Abend habe ich eine Tablette genommen.",
+ "say": "Ja, gestern Abend habe ich eine Tablette genommen.",
+ "said": "Ja, gestern Abend habe ich eine Tablette genommen.",
+ "trimmed_ms": 813.7,
+ "phase": 329,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a patient telling the doctor what is wrong, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja",
+   "start_ms": -613.7,
+   "end_ms": -413.7,
+   "audio_ms": 700
+  },
+  {
+   "text": ",",
+   "start_ms": -213.7,
+   "end_ms": -13.7,
+   "audio_ms": 1000
+  },
+  {
+   "text": " gestern",
+   "start_ms": -13.7,
+   "end_ms": 186.3,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Abend",
+   "start_ms": 386.3,
+   "end_ms": 586.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": " habe",
+   "start_ms": 786.3,
+   "end_ms": 986.3,
+   "audio_ms": 1700
+  },
+  {
+   "text": " ich",
+   "start_ms": 986.3,
+   "end_ms": 1186.3,
+   "audio_ms": 1900
+  },
+  {
+   "text": " eine",
+   "start_ms": 1186.3,
+   "end_ms": 1386.3,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Tablette",
+   "start_ms": 1386.3,
+   "end_ms": 1586.3,
+   "audio_ms": 2300
+  },
+  {
+   "text": " genommen",
+   "start_ms": 1786.3,
+   "end_ms": 1986.3,
+   "audio_ms": 2600
+  },
+  {
+   "text": ".",
+   "start_ms": 2186.3,
+   "end_ms": 2386.3,
+   "audio_ms": 2900
+  }
+ ],
+ "aligned": {
+  "say": "Ja, gestern Abend habe ich eine Tablette genommen.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 121,
+    "end": 221,
+    "score": 1.0
+   },
+   {
+    "word": "gestern",
+    "start": 805,
+    "end": 1187,
+    "score": 0.8
+   },
+   {
+    "word": "abend",
+    "start": 1288,
+    "end": 1549,
+    "score": 1.0
+   },
+   {
+    "word": "habe",
+    "start": 1590,
+    "end": 1751,
+    "score": 0.11
+   },
+   {
+    "word": "ich",
+    "start": 1751,
+    "end": 1851,
+    "score": 0.85
+   },
+   {
+    "word": "eine",
+    "start": 1912,
+    "end": 2052,
+    "score": 0.93
+   },
+   {
+    "word": "tablette",
+    "start": 2113,
+    "end": 2495,
+    "score": 0.76
+   },
+   {
+    "word": "genommen",
+    "start": 2556,
+    "end": 2898,
+    "score": 0.88
+   }
+  ]
+ }
+}

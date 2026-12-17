@@ -1,0 +1,71 @@
+{
+ "line": "der Zucker",
+ "say": "der Zucker",
+ "said": "der Zucker",
+ "trimmed_ms": 847.5,
+ "phase": 180,
+ "raw_ms": 4000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a clear dictionary reading of one word or phrase for a beginner to repeat after you, said once, calm and natural, with the gently falling melody of a word said on its own, with its article, the two as one unit, the article light. A little slower than in everyday talk, every sound clear and given its full length, never drawn out. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " der",
+   "start_ms": -647.5,
+   "end_ms": -447.5,
+   "audio_ms": 900
+  },
+  {
+   "text": " Zucker",
+   "start_ms": -447.5,
+   "end_ms": -247.5,
+   "audio_ms": 900
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "line": "Ja, bitte. Wo finde ich die Eier?",
+ "say": "Ja, bitte. Wo finde ich die Eier?",
+ "said": "Ja, bitte. Wo finde ich die Eier?",
+ "trimmed_ms": 1040.8,
+ "phase": 20,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a supermarket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -640.8,
+   "end_ms": -440.8,
+   "audio_ms": 800
+  },
+  {
+   "text": " bitte",
+   "start_ms": -40.8,
+   "end_ms": 159.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": ".",
+   "start_ms": 359.2,
+   "end_ms": 559.2,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Wo",
+   "start_ms": 559.2,
+   "end_ms": 759.2,
+   "audio_ms": 2000
+  },
+  {
+   "text": " finde",
+   "start_ms": 959.2,
+   "end_ms": 1159.2,
+   "audio_ms": 2400
+  },
+  {
+   "text": " ich die",
+   "start_ms": 1359.2,
+   "end_ms": 1559.2,
+   "audio_ms": 2800
+  },
+  {
+   "text": " Eier",
+   "start_ms": 1759.2,
+   "end_ms": 1959.2,
+   "audio_ms": 3100
+  },
+  {
+   "text": "?",
+   "start_ms": 1959.2,
+   "end_ms": 2159.2,
+   "audio_ms": 3200
+  }
+ ],
+ "aligned": {
+  "say": "Ja, bitte. Wo finde ich die Eier?",
+  "words": [
+   {
+    "word": "ja",
+    "start": 121,
+    "end": 222,
+    "score": 0.99
+   },
+   {
+    "word": "bitte",
+    "start": 706,
+    "end": 968,
+    "score": 0.77
+   },
+   {
+    "word": "wo",
+    "start": 1452,
+    "end": 1533,
+    "score": 1.0
+   },
+   {
+    "word": "finde",
+    "start": 1674,
+    "end": 1936,
+    "score": 1.0
+   },
+   {
+    "word": "ich",
+    "start": 2017,
+    "end": 2158,
+    "score": 0.89
+   },
+   {
+    "word": "die",
+    "start": 2199,
+    "end": 2299,
+    "score": 1.0
+   },
+   {
+    "word": "eier",
+    "start": 2420,
+    "end": 2642,
+    "score": 0.14
+   }
+  ]
+ }
+}

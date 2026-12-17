@@ -1,0 +1,169 @@
+{
+ "line": "Wie viel kostet die Fahrkarte hin und zurück?",
+ "say": "Wie viel kostet die Fahrkarte hin und zurück?",
+ "said": "Wie viel kostet die Fahrkarte hin und zurück?",
+ "trimmed_ms": 888.4,
+ "phase": 201,
+ "raw_ms": 5500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a traveller buying a train ticket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Wie viel",
+   "start_ms": -488.4,
+   "end_ms": -288.4,
+   "audio_ms": 700
+  },
+  {
+   "text": " kostet",
+   "start_ms": -288.4,
+   "end_ms": -88.4,
+   "audio_ms": 900
+  },
+  {
+   "text": " die Fahr",
+   "start_ms": 311.6,
+   "end_ms": 511.6,
+   "audio_ms": 1500
+  },
+  {
+   "text": "karte",
+   "start_ms": 711.6,
+   "end_ms": 911.6,
+   "audio_ms": 1700
+  },
+  {
+   "text": " hin",
+   "start_ms": 911.6,
+   "end_ms": 1111.6,
+   "audio_ms": 1800
+  },
+  {
+   "text": " und zurück",
+   "start_ms": 1311.6,
+   "end_ms": 1511.6,
+   "audio_ms": 2200
+  },
+  {
+   "text": "?",
+   "start_ms": 1511.6,
+   "end_ms": 1711.6,
+   "audio_ms": 2400
+  }
+ ],
+ "aligned": {
+  "say": "Wie viel kostet die Fahrkarte hin und zurück?",
+  "words": [
+   {
+    "word": "wie",
+    "start": 61,
+    "end": 182,
+    "score": 0.99
+   },
+   {
+    "word": "viel",
+    "start": 222,
+    "end": 404,
+    "score": 0.99
+   },
+   {
+    "word": "kostet",
+    "start": 464,
+    "end": 848,
+    "score": 0.79
+   },
+   {
+    "word": "die",
+    "start": 908,
+    "end": 1009,
+    "score": 0.77
+   },
+   {
+    "word": "fahrkarte",
+    "start": 1029,
+    "end": 1615,
+    "score": 0.02
+   },
+   {
+    "word": "hin",
+    "start": 1675,
+    "end": 1837,
+    "score": 0.92
+   },
+   {
+    "word": "und",
+    "start": 1917,
+    "end": 2018,
+    "score": 1.0
+   },
+   {
+    "word": "zurück",
+    "start": 2079,
+    "end": 2381,
+    "score": 0.95
+   }
+  ]
+ }
+}

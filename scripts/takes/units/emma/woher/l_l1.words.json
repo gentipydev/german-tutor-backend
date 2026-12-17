@@ -1,0 +1,123 @@
+{
+ "line": "Hallo! Woher kommst du?",
+ "say": "Hallo! Woher kommst du?",
+ "said": "Hallo! Woher kommst du?",
+ "trimmed_ms": 724.6,
+ "phase": 110,
+ "raw_ms": 4500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly classmate in a German class, speaking to a classmate in a German class, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Hallo!",
+   "start_ms": -724.6,
+   "end_ms": -524.6,
+   "audio_ms": 600
+  },
+  {
+   "text": " Woher",
+   "start_ms": -324.6,
+   "end_ms": -124.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " kommst",
+   "start_ms": 275.4,
+   "end_ms": 475.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": " du",
+   "start_ms": 475.4,
+   "end_ms": 675.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": "?",
+   "start_ms": 675.4,
+   "end_ms": 875.4,
+   "audio_ms": 1900
+  }
+ ],
+ "aligned": {
+  "say": "Hallo! Woher kommst du?",
+  "words": [
+   {
+    "word": "hallo",
+    "start": 81,
+    "end": 365,
+    "score": 0.18
+   },
+   {
+    "word": "woher",
+    "start": 770,
+    "end": 1095,
+    "score": 0.53
+   },
+   {
+    "word": "kommst",
+    "start": 1135,
+    "end": 1480,
+    "score": 0.01
+   },
+   {
+    "word": "du",
+    "start": 1480,
+    "end": 1521,
+    "score": 0.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,185 @@
+{
+ "line": "Ich möchte nach Hamburg fahren, hin und zurück.",
+ "say": "Ich möchte nach Hamburg fahren, hin und zurück.",
+ "said": "Ich möchte nach Hamburg fahren, hin und zurück.",
+ "trimmed_ms": 808.2,
+ "phase": 196,
+ "raw_ms": 5900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a traveller buying a train ticket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ich möchte",
+   "start_ms": -608.2,
+   "end_ms": -408.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " nach",
+   "start_ms": -208.2,
+   "end_ms": -8.2,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Hamburg",
+   "start_ms": -8.2,
+   "end_ms": 191.8,
+   "audio_ms": 1200
+  },
+  {
+   "text": " fahren",
+   "start_ms": 391.8,
+   "end_ms": 591.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": ",",
+   "start_ms": 791.8,
+   "end_ms": 991.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": " hin",
+   "start_ms": 991.8,
+   "end_ms": 1191.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": " und",
+   "start_ms": 1391.8,
+   "end_ms": 1591.8,
+   "audio_ms": 2200
+  },
+  {
+   "text": " zurück",
+   "start_ms": 1791.8,
+   "end_ms": 1991.8,
+   "audio_ms": 2500
+  },
+  {
+   "text": ".",
+   "start_ms": 2191.8,
+   "end_ms": 2391.8,
+   "audio_ms": 2800
+  }
+ ],
+ "aligned": {
+  "say": "Ich möchte nach Hamburg fahren, hin und zurück.",
+  "words": [
+   {
+    "word": "ich",
+    "start": 60,
+    "end": 161,
+    "score": 1.0
+   },
+   {
+    "word": "möchte",
+    "start": 201,
+    "end": 482,
+    "score": 0.97
+   },
+   {
+    "word": "nach",
+    "start": 563,
+    "end": 723,
+    "score": 0.83
+   },
+   {
+    "word": "hamburg",
+    "start": 764,
+    "end": 1206,
+    "score": 0.99
+   },
+   {
+    "word": "fahren",
+    "start": 1286,
+    "end": 1748,
+    "score": 0.88
+   },
+   {
+    "word": "hin",
+    "start": 1929,
+    "end": 2130,
+    "score": 1.0
+   },
+   {
+    "word": "und",
+    "start": 2331,
+    "end": 2472,
+    "score": 1.0
+   },
+   {
+    "word": "zurück",
+    "start": 2552,
+    "end": 2934,
+    "score": 0.54
+   }
+  ]
+ }
+}

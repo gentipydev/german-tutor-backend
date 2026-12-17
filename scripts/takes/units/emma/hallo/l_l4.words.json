@@ -1,0 +1,101 @@
+{
+ "line": "Tschüss, Lena!",
+ "say": "Tschüss, Lena!",
+ "said": "Tschüss, Lena!",
+ "trimmed_ms": 719.2,
+ "phase": 462,
+ "raw_ms": 4100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone meeting their new neighbour for the first time, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Tsch",
+   "start_ms": -719.2,
+   "end_ms": -519.2,
+   "audio_ms": 600
+  },
+  {
+   "text": "üss",
+   "start_ms": -519.2,
+   "end_ms": -319.2,
+   "audio_ms": 800
+  },
+  {
+   "text": ", Lena",
+   "start_ms": -319.2,
+   "end_ms": -119.2,
+   "audio_ms": 900
+  },
+  {
+   "text": "!",
+   "start_ms": 280.8,
+   "end_ms": 480.8,
+   "audio_ms": 1300
+  }
+ ],
+ "aligned": {
+  "say": "Tschüss, Lena!",
+  "words": [
+   {
+    "word": "tschüss",
+    "start": 41,
+    "end": 446,
+    "score": 0.0
+   },
+   {
+    "word": "lena",
+    "start": 812,
+    "end": 1116,
+    "score": 0.32
+   }
+  ]
+ }
+}

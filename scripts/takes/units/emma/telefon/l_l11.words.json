@@ -1,0 +1,222 @@
+{
+ "line": "Wunderbar. Dann sehen wir uns am Mittwoch. Auf Wiederhören!",
+ "say": "Wunderbar. Dann sehen wir uns am Mittwoch. Auf Wiederhören!",
+ "said": "Wunderbar. Dann sehen wir uns am Mittwoch. Auf Wiederhören!",
+ "trimmed_ms": 603.2,
+ "phase": 77,
+ "raw_ms": 6600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly hairdresser answering the salon's phone, speaking to a customer phoning a hair salon for an appointment, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Wunderbar",
+   "start_ms": -603.2,
+   "end_ms": -403.2,
+   "audio_ms": 500
+  },
+  {
+   "text": ".",
+   "start_ms": -203.2,
+   "end_ms": -3.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " Dann",
+   "start_ms": 196.8,
+   "end_ms": 396.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": " sehen",
+   "start_ms": 596.8,
+   "end_ms": 796.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " wir",
+   "start_ms": 796.8,
+   "end_ms": 996.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " uns",
+   "start_ms": 996.8,
+   "end_ms": 1196.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": " am",
+   "start_ms": 1196.8,
+   "end_ms": 1396.8,
+   "audio_ms": 2100
+  },
+  {
+   "text": " Mittwoch",
+   "start_ms": 1396.8,
+   "end_ms": 1596.8,
+   "audio_ms": 2300
+  },
+  {
+   "text": ".",
+   "start_ms": 1796.8,
+   "end_ms": 1996.8,
+   "audio_ms": 2600
+  },
+  {
+   "text": " Auf",
+   "start_ms": 2196.8,
+   "end_ms": 2396.8,
+   "audio_ms": 3000
+  },
+  {
+   "text": " Wiederh",
+   "start_ms": 2596.8,
+   "end_ms": 2796.8,
+   "audio_ms": 3300
+  },
+  {
+   "text": "ören",
+   "start_ms": 2796.8,
+   "end_ms": 2996.8,
+   "audio_ms": 3500
+  },
+  {
+   "text": "!",
+   "start_ms": 2996.8,
+   "end_ms": 3196.8,
+   "audio_ms": 3600
+  }
+ ],
+ "aligned": {
+  "say": "Wunderbar. Dann sehen wir uns am Mittwoch. Auf Wiederhören!",
+  "words": [
+   {
+    "word": "wunderbar",
+    "start": 80,
+    "end": 641,
+    "score": 0.78
+   },
+   {
+    "word": "dann",
+    "start": 1041,
+    "end": 1222,
+    "score": 0.81
+   },
+   {
+    "word": "sehen",
+    "start": 1302,
+    "end": 1562,
+    "score": 0.99
+   },
+   {
+    "word": "wir",
+    "start": 1602,
+    "end": 1702,
+    "score": 1.0
+   },
+   {
+    "word": "uns",
+    "start": 1782,
+    "end": 1902,
+    "score": 1.0
+   },
+   {
+    "word": "am",
+    "start": 1983,
+    "end": 2043,
+    "score": 0.89
+   },
+   {
+    "word": "mittwoch",
+    "start": 2083,
+    "end": 2503,
+    "score": 0.08
+   },
+   {
+    "word": "auf",
+    "start": 3004,
+    "end": 3124,
+    "score": 0.03
+   },
+   {
+    "word": "wiederhören",
+    "start": 3184,
+    "end": 3785,
+    "score": 0.84
+   }
+  ]
+ }
+}

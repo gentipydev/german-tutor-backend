@@ -1,0 +1,252 @@
+{
+ "line": "Die Miete ist 850 Euro im Monat, ohne Nebenkosten.",
+ "say": "Die Miete ist achthundertfünfzig Euro im Monat, ohne Nebenkosten.",
+ "said": "Die Miete ist achthundertfünfzig Euro im Monat , ohne Nebenkosten.",
+ "trimmed_ms": 769.6,
+ "phase": 231,
+ "raw_ms": 8400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly landlady showing a flat, speaking to someone viewing a flat to rent, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Die M",
+   "start_ms": -569.6,
+   "end_ms": -369.6,
+   "audio_ms": 700
+  },
+  {
+   "text": "iete",
+   "start_ms": -369.6,
+   "end_ms": -169.6,
+   "audio_ms": 900
+  },
+  {
+   "text": " ist",
+   "start_ms": -169.6,
+   "end_ms": 30.4,
+   "audio_ms": 1100
+  },
+  {
+   "text": " achth",
+   "start_ms": 230.4,
+   "end_ms": 430.4,
+   "audio_ms": 1400
+  },
+  {
+   "text": "undertf",
+   "start_ms": 430.4,
+   "end_ms": 630.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": "ünf",
+   "start_ms": 630.4,
+   "end_ms": 830.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": "zig",
+   "start_ms": 830.4,
+   "end_ms": 1030.4,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Euro",
+   "start_ms": 1630.4,
+   "end_ms": 1830.4,
+   "audio_ms": 2500
+  },
+  {
+   "text": " im",
+   "start_ms": 2030.4,
+   "end_ms": 2230.4,
+   "audio_ms": 2800
+  },
+  {
+   "text": " Monat",
+   "start_ms": 2230.4,
+   "end_ms": 2430.4,
+   "audio_ms": 3000
+  },
+  {
+   "text": " ,",
+   "start_ms": 2830.4,
+   "end_ms": 3030.4,
+   "audio_ms": 3400
+  },
+  {
+   "text": " ohne",
+   "start_ms": 3430.4,
+   "end_ms": 3630.4,
+   "audio_ms": 3900
+  },
+  {
+   "text": " Nebenk",
+   "start_ms": 3830.4,
+   "end_ms": 4030.4,
+   "audio_ms": 4200
+  },
+  {
+   "text": "osten",
+   "start_ms": 4030.4,
+   "end_ms": 4230.4,
+   "audio_ms": 4400
+  },
+  {
+   "text": ".",
+   "start_ms": 4630.4,
+   "end_ms": 4830.4,
+   "audio_ms": 4800
+  }
+ ],
+ "aligned": {
+  "say": "Die Miete ist achthundertfünfzig Euro im Monat, ohne Nebenkosten.",
+  "words": [
+   {
+    "word": "die",
+    "start": 80,
+    "end": 180,
+    "score": 0.62
+   },
+   {
+    "word": "miete",
+    "start": 200,
+    "end": 541,
+    "score": 0.11
+   },
+   {
+    "word": "ist",
+    "start": 741,
+    "end": 941,
+    "score": 0.75
+   },
+   {
+    "word": "achthundertfünfzig",
+    "start": 1182,
+    "end": 2284,
+    "score": 0.0
+   },
+   {
+    "word": "euro",
+    "start": 2444,
+    "end": 2744,
+    "score": 0.9
+   },
+   {
+    "word": "im",
+    "start": 2965,
+    "end": 3045,
+    "score": 0.99
+   },
+   {
+    "word": "monat",
+    "start": 3125,
+    "end": 3586,
+    "score": 0.98
+   },
+   {
+    "word": "ohne",
+    "start": 4407,
+    "end": 4627,
+    "score": 1.0
+   },
+   {
+    "word": "nebenkosten",
+    "start": 4707,
+    "end": 5469,
+    "score": 0.05
+   }
+  ]
+ }
+}

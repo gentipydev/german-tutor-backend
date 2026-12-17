@@ -1,0 +1,123 @@
+{
+ "line": "Danke, Ihnen auch! Tschüss!",
+ "say": "Danke, Ihnen auch! Tschüss!",
+ "said": "Danke, Ihnen auch! Tschüss!",
+ "trimmed_ms": 685.7,
+ "phase": 136,
+ "raw_ms": 4500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a bakery, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Danke,",
+   "start_ms": -485.7,
+   "end_ms": -285.7,
+   "audio_ms": 600
+  },
+  {
+   "text": " Ihnen",
+   "start_ms": -285.7,
+   "end_ms": -85.7,
+   "audio_ms": 800
+  },
+  {
+   "text": " auch!",
+   "start_ms": 114.3,
+   "end_ms": 314.3,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Tsch",
+   "start_ms": 514.3,
+   "end_ms": 714.3,
+   "audio_ms": 1600
+  },
+  {
+   "text": "üss!",
+   "start_ms": 714.3,
+   "end_ms": 914.3,
+   "audio_ms": 1800
+  }
+ ],
+ "aligned": {
+  "say": "Danke, Ihnen auch! Tschüss!",
+  "words": [
+   {
+    "word": "danke",
+    "start": 60,
+    "end": 343,
+    "score": 0.99
+   },
+   {
+    "word": "ihnen",
+    "start": 504,
+    "end": 746,
+    "score": 0.79
+   },
+   {
+    "word": "auch",
+    "start": 867,
+    "end": 1069,
+    "score": 1.0
+   },
+   {
+    "word": "tschüss",
+    "start": 1331,
+    "end": 1613,
+    "score": 0.05
+   }
+  ]
+ }
+}

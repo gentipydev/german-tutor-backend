@@ -1,0 +1,138 @@
+{
+ "line": "Der Käse ist hier links.",
+ "say": "Der Käse ist hier links.",
+ "said": "Der Käse ist hier links.",
+ "trimmed_ms": 966.2,
+ "phase": 149,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a supermarket, speaking to a customer in a supermarket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Der Kä",
+   "start_ms": -566.2,
+   "end_ms": -366.2,
+   "audio_ms": 800
+  },
+  {
+   "text": "se",
+   "start_ms": -166.2,
+   "end_ms": 33.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": " ist",
+   "start_ms": 33.8,
+   "end_ms": 233.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " hier",
+   "start_ms": 233.8,
+   "end_ms": 433.8,
+   "audio_ms": 1700
+  },
+  {
+   "text": " links",
+   "start_ms": 433.8,
+   "end_ms": 633.8,
+   "audio_ms": 1800
+  },
+  {
+   "text": ".",
+   "start_ms": 833.8,
+   "end_ms": 1033.8,
+   "audio_ms": 2100
+  }
+ ],
+ "aligned": {
+  "say": "Der Käse ist hier links.",
+  "words": [
+   {
+    "word": "der",
+    "start": 61,
+    "end": 182,
+    "score": 0.98
+   },
+   {
+    "word": "käse",
+    "start": 242,
+    "end": 667,
+    "score": 0.54
+   },
+   {
+    "word": "ist",
+    "start": 788,
+    "end": 950,
+    "score": 0.98
+   },
+   {
+    "word": "hier",
+    "start": 1010,
+    "end": 1233,
+    "score": 0.57
+   },
+   {
+    "word": "links",
+    "start": 1334,
+    "end": 1657,
+    "score": 0.73
+   }
+  ]
+ }
+}

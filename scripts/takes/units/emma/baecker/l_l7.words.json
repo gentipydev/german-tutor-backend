@@ -1,0 +1,162 @@
+{
+ "line": "Ja, natürlich. Brauchen Sie eine Tüte?",
+ "say": "Ja, natürlich. Brauchen Sie eine Tüte?",
+ "said": "Ja, natürlich. Brauchen Sie eine Tüte?",
+ "trimmed_ms": 771.4,
+ "phase": 274,
+ "raw_ms": 5400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a bakery, speaking to a customer in a bakery, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja,",
+   "start_ms": -571.4,
+   "end_ms": -371.4,
+   "audio_ms": 600
+  },
+  {
+   "text": " natürlich",
+   "start_ms": -371.4,
+   "end_ms": -171.4,
+   "audio_ms": 800
+  },
+  {
+   "text": ".",
+   "start_ms": 228.6,
+   "end_ms": 428.6,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Brauchen",
+   "start_ms": 628.6,
+   "end_ms": 828.6,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Sie",
+   "start_ms": 1028.6,
+   "end_ms": 1228.6,
+   "audio_ms": 2000
+  },
+  {
+   "text": " eine",
+   "start_ms": 1228.6,
+   "end_ms": 1428.6,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Tüte",
+   "start_ms": 1428.6,
+   "end_ms": 1628.6,
+   "audio_ms": 2300
+  },
+  {
+   "text": "?",
+   "start_ms": 1628.6,
+   "end_ms": 1828.6,
+   "audio_ms": 2500
+  }
+ ],
+ "aligned": {
+  "say": "Ja, natürlich. Brauchen Sie eine Tüte?",
+  "words": [
+   {
+    "word": "ja",
+    "start": 140,
+    "end": 241,
+    "score": 1.0
+   },
+   {
+    "word": "natürlich",
+    "start": 461,
+    "end": 1043,
+    "score": 0.51
+   },
+   {
+    "word": "brauchen",
+    "start": 1424,
+    "end": 1785,
+    "score": 0.95
+   },
+   {
+    "word": "sie",
+    "start": 1805,
+    "end": 1906,
+    "score": 0.99
+   },
+   {
+    "word": "eine",
+    "start": 1966,
+    "end": 2106,
+    "score": 1.0
+   },
+   {
+    "word": "tüte",
+    "start": 2166,
+    "end": 2447,
+    "score": 0.3
+   }
+  ]
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "line": "Kann ich mit Karte bezahlen?",
+ "say": "Kann ich mit Karte bezahlen?",
+ "said": "Kann ich mit Karte bezahlen?",
+ "trimmed_ms": 966.8,
+ "phase": 162,
+ "raw_ms": 5000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer in a bakery, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Kann ich",
+   "start_ms": -566.8,
+   "end_ms": -366.8,
+   "audio_ms": 900
+  },
+  {
+   "text": " mit",
+   "start_ms": -166.8,
+   "end_ms": 33.2,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Karte",
+   "start_ms": 33.2,
+   "end_ms": 233.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": " bezahlen",
+   "start_ms": 433.2,
+   "end_ms": 633.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": "?",
+   "start_ms": 1033.2,
+   "end_ms": 1233.2,
+   "audio_ms": 2100
+  }
+ ],
+ "aligned": {
+  "say": "Kann ich mit Karte bezahlen?",
+  "words": [
+   {
+    "word": "kann",
+    "start": 60,
+    "end": 241,
+    "score": 0.88
+   },
+   {
+    "word": "ich",
+    "start": 402,
+    "end": 523,
+    "score": 0.99
+   },
+   {
+    "word": "mit",
+    "start": 583,
+    "end": 704,
+    "score": 1.0
+   },
+   {
+    "word": "karte",
+    "start": 805,
+    "end": 1227,
+    "score": 0.95
+   },
+   {
+    "word": "bezahlen",
+    "start": 1308,
+    "end": 1851,
+    "score": 0.99
+   }
+  ]
+ }
+}

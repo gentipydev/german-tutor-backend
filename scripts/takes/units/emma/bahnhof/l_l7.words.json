@@ -1,0 +1,250 @@
+{
+ "line": "Das macht 79 Euro. Möchten Sie auch einen Sitzplatz reservieren?",
+ "say": "Das macht neunundsiebzig Euro. Möchten Sie auch einen Sitzplatz reservieren?",
+ "said": "Das macht neunundsiebzig Euro. Möchten Sie auch einen Sitzplatz reservieren?",
+ "trimmed_ms": 610.8,
+ "phase": 259,
+ "raw_ms": 7600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly clerk at a station ticket counter, speaking to a traveller buying a train ticket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Das macht",
+   "start_ms": -610.8,
+   "end_ms": -410.8,
+   "audio_ms": 600
+  },
+  {
+   "text": " neununds",
+   "start_ms": -210.8,
+   "end_ms": -10.8,
+   "audio_ms": 900
+  },
+  {
+   "text": "iebzig",
+   "start_ms": -10.8,
+   "end_ms": 189.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Euro",
+   "start_ms": 789.2,
+   "end_ms": 989.2,
+   "audio_ms": 1500
+  },
+  {
+   "text": ".",
+   "start_ms": 1189.2,
+   "end_ms": 1389.2,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Mö",
+   "start_ms": 1389.2,
+   "end_ms": 1589.2,
+   "audio_ms": 1900
+  },
+  {
+   "text": "chten",
+   "start_ms": 1589.2,
+   "end_ms": 1789.2,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Sie",
+   "start_ms": 1989.2,
+   "end_ms": 2189.2,
+   "audio_ms": 2300
+  },
+  {
+   "text": " auch",
+   "start_ms": 2189.2,
+   "end_ms": 2389.2,
+   "audio_ms": 2400
+  },
+  {
+   "text": " einen",
+   "start_ms": 2389.2,
+   "end_ms": 2589.2,
+   "audio_ms": 2600
+  },
+  {
+   "text": " Sitz",
+   "start_ms": 2789.2,
+   "end_ms": 2989.2,
+   "audio_ms": 2900
+  },
+  {
+   "text": "platz",
+   "start_ms": 2989.2,
+   "end_ms": 3189.2,
+   "audio_ms": 3000
+  },
+  {
+   "text": " reserv",
+   "start_ms": 3389.2,
+   "end_ms": 3589.2,
+   "audio_ms": 3500
+  },
+  {
+   "text": "ieren",
+   "start_ms": 3589.2,
+   "end_ms": 3789.2,
+   "audio_ms": 3700
+  },
+  {
+   "text": "?",
+   "start_ms": 3989.2,
+   "end_ms": 4189.2,
+   "audio_ms": 3900
+  }
+ ],
+ "aligned": {
+  "say": "Das macht neunundsiebzig Euro. Möchten Sie auch einen Sitzplatz reservieren?",
+  "words": [
+   {
+    "word": "das",
+    "start": 40,
+    "end": 201,
+    "score": 1.0
+   },
+   {
+    "word": "macht",
+    "start": 281,
+    "end": 562,
+    "score": 0.97
+   },
+   {
+    "word": "neunundsiebzig",
+    "start": 723,
+    "end": 1567,
+    "score": 0.05
+   },
+   {
+    "word": "euro",
+    "start": 1707,
+    "end": 1948,
+    "score": 0.96
+   },
+   {
+    "word": "möchten",
+    "start": 2450,
+    "end": 2812,
+    "score": 0.5
+   },
+   {
+    "word": "sie",
+    "start": 2872,
+    "end": 2993,
+    "score": 1.0
+   },
+   {
+    "word": "auch",
+    "start": 3093,
+    "end": 3274,
+    "score": 0.99
+   },
+   {
+    "word": "einen",
+    "start": 3354,
+    "end": 3555,
+    "score": 1.0
+   },
+   {
+    "word": "sitzplatz",
+    "start": 3635,
+    "end": 4157,
+    "score": 0.83
+   },
+   {
+    "word": "reservieren",
+    "start": 4218,
+    "end": 4760,
+    "score": 0.91
+   }
+  ]
+ }
+}

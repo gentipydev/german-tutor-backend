@@ -1,0 +1,180 @@
+{
+ "line": "Guten Tag! Die Tasse kostet 2 Euro.",
+ "say": "Guten Tag! Die Tasse kostet zwei Euro.",
+ "said": "Guten Tag! Die Tasse kostet zwei Euro.",
+ "trimmed_ms": 942.7,
+ "phase": 65,
+ "raw_ms": 6000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly seller at a market stall, speaking to a customer at a market stall, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Guten Tag",
+   "start_ms": -542.7,
+   "end_ms": -342.7,
+   "audio_ms": 900
+  },
+  {
+   "text": "!",
+   "start_ms": -142.7,
+   "end_ms": 57.3,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Die",
+   "start_ms": 257.3,
+   "end_ms": 457.3,
+   "audio_ms": 1700
+  },
+  {
+   "text": " T",
+   "start_ms": 457.3,
+   "end_ms": 657.3,
+   "audio_ms": 1800
+  },
+  {
+   "text": "asse",
+   "start_ms": 657.3,
+   "end_ms": 857.3,
+   "audio_ms": 1900
+  },
+  {
+   "text": " kostet",
+   "start_ms": 857.3,
+   "end_ms": 1057.3,
+   "audio_ms": 2000
+  },
+  {
+   "text": " zwei",
+   "start_ms": 1257.3,
+   "end_ms": 1457.3,
+   "audio_ms": 2500
+  },
+  {
+   "text": " Euro",
+   "start_ms": 1657.3,
+   "end_ms": 1857.3,
+   "audio_ms": 2800
+  },
+  {
+   "text": ".",
+   "start_ms": 2057.3,
+   "end_ms": 2257.3,
+   "audio_ms": 3000
+  }
+ ],
+ "aligned": {
+  "say": "Guten Tag! Die Tasse kostet zwei Euro.",
+  "words": [
+   {
+    "word": "guten",
+    "start": 40,
+    "end": 262,
+    "score": 0.96
+   },
+   {
+    "word": "tag",
+    "start": 322,
+    "end": 624,
+    "score": 1.0
+   },
+   {
+    "word": "die",
+    "start": 1128,
+    "end": 1228,
+    "score": 1.0
+   },
+   {
+    "word": "tasse",
+    "start": 1289,
+    "end": 1591,
+    "score": 1.0
+   },
+   {
+    "word": "kostet",
+    "start": 1691,
+    "end": 2054,
+    "score": 0.57
+   },
+   {
+    "word": "zwei",
+    "start": 2134,
+    "end": 2376,
+    "score": 0.93
+   },
+   {
+    "word": "euro",
+    "start": 2537,
+    "end": 2819,
+    "score": 0.95
+   }
+  ]
+ }
+}

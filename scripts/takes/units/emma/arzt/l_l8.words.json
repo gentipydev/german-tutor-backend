@@ -1,0 +1,172 @@
+{
+ "line": "Bekomme ich die Tabletten in jeder Apotheke?",
+ "say": "Bekomme ich die Tabletten in jeder Apotheke?",
+ "said": "Bekomme ich die Tabletten in jeder Apotheke?",
+ "trimmed_ms": 1067.9,
+ "phase": 189,
+ "raw_ms": 5800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a patient telling the doctor what is wrong, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Bekomme",
+   "start_ms": -667.9,
+   "end_ms": -467.9,
+   "audio_ms": 900
+  },
+  {
+   "text": " ich",
+   "start_ms": -267.9,
+   "end_ms": -67.9,
+   "audio_ms": 1100
+  },
+  {
+   "text": " die",
+   "start_ms": -67.9,
+   "end_ms": 132.1,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Tabletten",
+   "start_ms": 132.1,
+   "end_ms": 332.1,
+   "audio_ms": 1400
+  },
+  {
+   "text": " in",
+   "start_ms": 532.1,
+   "end_ms": 732.1,
+   "audio_ms": 1700
+  },
+  {
+   "text": " jeder",
+   "start_ms": 732.1,
+   "end_ms": 932.1,
+   "audio_ms": 1900
+  },
+  {
+   "text": " Apotheke",
+   "start_ms": 1132.1,
+   "end_ms": 1332.1,
+   "audio_ms": 2300
+  },
+  {
+   "text": "?",
+   "start_ms": 1332.1,
+   "end_ms": 1532.1,
+   "audio_ms": 2400
+  }
+ ],
+ "aligned": {
+  "say": "Bekomme ich die Tabletten in jeder Apotheke?",
+  "words": [
+   {
+    "word": "bekomme",
+    "start": 40,
+    "end": 442,
+    "score": 0.89
+   },
+   {
+    "word": "ich",
+    "start": 562,
+    "end": 682,
+    "score": 1.0
+   },
+   {
+    "word": "die",
+    "start": 723,
+    "end": 823,
+    "score": 1.0
+   },
+   {
+    "word": "tabletten",
+    "start": 843,
+    "end": 1325,
+    "score": 0.94
+   },
+   {
+    "word": "in",
+    "start": 1445,
+    "end": 1525,
+    "score": 0.86
+   },
+   {
+    "word": "jeder",
+    "start": 1626,
+    "end": 1907,
+    "score": 0.96
+   },
+   {
+    "word": "apotheke",
+    "start": 1987,
+    "end": 2529,
+    "score": 0.67
+   }
+  ]
+ }
+}

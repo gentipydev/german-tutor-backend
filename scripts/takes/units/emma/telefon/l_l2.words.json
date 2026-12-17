@@ -1,0 +1,215 @@
+{
+ "line": "Guten Tag, ich möchte gern einen Termin zum Haareschneiden.",
+ "say": "Guten Tag, ich möchte gern einen Termin zum Haareschneiden.",
+ "said": "Guten Tag, ich möchte gern einen Termin zum Haareschneiden.",
+ "trimmed_ms": 795.8,
+ "phase": 379,
+ "raw_ms": 6500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer phoning a hair salon for an appointment, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Guten Tag",
+   "start_ms": -395.8,
+   "end_ms": -195.8,
+   "audio_ms": 700
+  },
+  {
+   "text": ",",
+   "start_ms": -195.8,
+   "end_ms": 4.2,
+   "audio_ms": 900
+  },
+  {
+   "text": " ich",
+   "start_ms": 404.2,
+   "end_ms": 604.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " möchte",
+   "start_ms": 604.2,
+   "end_ms": 804.2,
+   "audio_ms": 1600
+  },
+  {
+   "text": " gern",
+   "start_ms": 1004.2,
+   "end_ms": 1204.2,
+   "audio_ms": 2000
+  },
+  {
+   "text": " einen",
+   "start_ms": 1204.2,
+   "end_ms": 1404.2,
+   "audio_ms": 2200
+  },
+  {
+   "text": " Termin",
+   "start_ms": 1604.2,
+   "end_ms": 1804.2,
+   "audio_ms": 2600
+  },
+  {
+   "text": " zum",
+   "start_ms": 2004.2,
+   "end_ms": 2204.2,
+   "audio_ms": 3100
+  },
+  {
+   "text": " Haa",
+   "start_ms": 2204.2,
+   "end_ms": 2404.2,
+   "audio_ms": 3200
+  },
+  {
+   "text": "resch",
+   "start_ms": 2404.2,
+   "end_ms": 2604.2,
+   "audio_ms": 3500
+  },
+  {
+   "text": "neiden",
+   "start_ms": 2604.2,
+   "end_ms": 2804.2,
+   "audio_ms": 3600
+  },
+  {
+   "text": ".",
+   "start_ms": 3004.2,
+   "end_ms": 3204.2,
+   "audio_ms": 4000
+  }
+ ],
+ "aligned": {
+  "say": "Guten Tag, ich möchte gern einen Termin zum Haareschneiden.",
+  "words": [
+   {
+    "word": "guten",
+    "start": 40,
+    "end": 261,
+    "score": 1.0
+   },
+   {
+    "word": "tag",
+    "start": 301,
+    "end": 583,
+    "score": 1.0
+   },
+   {
+    "word": "ich",
+    "start": 1024,
+    "end": 1145,
+    "score": 1.0
+   },
+   {
+    "word": "möchte",
+    "start": 1205,
+    "end": 1486,
+    "score": 0.52
+   },
+   {
+    "word": "gern",
+    "start": 1587,
+    "end": 1848,
+    "score": 0.98
+   },
+   {
+    "word": "einen",
+    "start": 1948,
+    "end": 2129,
+    "score": 0.99
+   },
+   {
+    "word": "termin",
+    "start": 2189,
+    "end": 2571,
+    "score": 0.23
+   },
+   {
+    "word": "zum",
+    "start": 2631,
+    "end": 2752,
+    "score": 0.98
+   },
+   {
+    "word": "haareschneiden",
+    "start": 2812,
+    "end": 3555,
+    "score": 0.0
+   }
+  ]
+ }
+}

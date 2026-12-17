@@ -1,0 +1,160 @@
+{
+ "line": "Ja, das ist mein Bruder Leo.",
+ "say": "Ja, das ist mein Bruder Leo.",
+ "said": "Ja, das ist mein Bruder Leo.",
+ "trimmed_ms": 867.4,
+ "phase": 178,
+ "raw_ms": 5200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone showing a friend a family photo, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ja",
+   "start_ms": -467.4,
+   "end_ms": -267.4,
+   "audio_ms": 700
+  },
+  {
+   "text": ",",
+   "start_ms": -267.4,
+   "end_ms": -67.4,
+   "audio_ms": 900
+  },
+  {
+   "text": " das",
+   "start_ms": -67.4,
+   "end_ms": 132.6,
+   "audio_ms": 1000
+  },
+  {
+   "text": " ist",
+   "start_ms": 332.6,
+   "end_ms": 532.6,
+   "audio_ms": 1300
+  },
+  {
+   "text": " mein",
+   "start_ms": 532.6,
+   "end_ms": 732.6,
+   "audio_ms": 1500
+  },
+  {
+   "text": " Bruder",
+   "start_ms": 732.6,
+   "end_ms": 932.6,
+   "audio_ms": 1700
+  },
+  {
+   "text": " Leo",
+   "start_ms": 1132.6,
+   "end_ms": 1332.6,
+   "audio_ms": 2000
+  },
+  {
+   "text": ".",
+   "start_ms": 1532.6,
+   "end_ms": 1732.6,
+   "audio_ms": 2300
+  }
+ ],
+ "aligned": {
+  "say": "Ja, das ist mein Bruder Leo.",
+  "words": [
+   {
+    "word": "ja",
+    "start": 100,
+    "end": 201,
+    "score": 1.0
+   },
+   {
+    "word": "das",
+    "start": 702,
+    "end": 863,
+    "score": 1.0
+   },
+   {
+    "word": "ist",
+    "start": 903,
+    "end": 1063,
+    "score": 1.0
+   },
+   {
+    "word": "mein",
+    "start": 1104,
+    "end": 1264,
+    "score": 0.79
+   },
+   {
+    "word": "bruder",
+    "start": 1324,
+    "end": 1726,
+    "score": 1.0
+   },
+   {
+    "word": "leo",
+    "start": 1826,
+    "end": 2067,
+    "score": 0.95
+   }
+  ]
+ }
+}

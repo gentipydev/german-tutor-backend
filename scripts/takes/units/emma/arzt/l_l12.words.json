@@ -1,0 +1,117 @@
+{
+ "line": "Danke! Auf Wiedersehen!",
+ "say": "Danke! Auf Wiedersehen!",
+ "said": "Danke! Auf Wiedersehen!",
+ "trimmed_ms": 838.3,
+ "phase": 440,
+ "raw_ms": 4500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a patient telling the doctor what is wrong, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Danke",
+   "start_ms": -638.3,
+   "end_ms": -438.3,
+   "audio_ms": 600
+  },
+  {
+   "text": "!",
+   "start_ms": -438.3,
+   "end_ms": -238.3,
+   "audio_ms": 900
+  },
+  {
+   "text": " Auf",
+   "start_ms": -38.3,
+   "end_ms": 161.7,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Wiedersehen",
+   "start_ms": 161.7,
+   "end_ms": 361.7,
+   "audio_ms": 1300
+  },
+  {
+   "text": "!",
+   "start_ms": 761.7,
+   "end_ms": 961.7,
+   "audio_ms": 1700
+  }
+ ],
+ "aligned": {
+  "say": "Danke! Auf Wiedersehen!",
+  "words": [
+   {
+    "word": "danke",
+    "start": 40,
+    "end": 344,
+    "score": 1.0
+   },
+   {
+    "word": "auf",
+    "start": 810,
+    "end": 931,
+    "score": 0.02
+   },
+   {
+    "word": "wiedersehen",
+    "start": 972,
+    "end": 1478,
+    "score": 0.93
+   }
+  ]
+ }
+}

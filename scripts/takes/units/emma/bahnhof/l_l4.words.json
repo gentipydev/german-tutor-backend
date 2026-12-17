@@ -1,0 +1,166 @@
+{
+ "line": "Heute Nachmittag, und zurück am Sonntag.",
+ "say": "Heute Nachmittag, und zurück am Sonntag.",
+ "said": "Heute Nachmittag, und zurück am Sonntag.",
+ "trimmed_ms": 922.8,
+ "phase": 67,
+ "raw_ms": 5800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a traveller buying a train ticket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Heute",
+   "start_ms": -922.8,
+   "end_ms": -722.8,
+   "audio_ms": 600
+  },
+  {
+   "text": " Nachmittag",
+   "start_ms": -522.8,
+   "end_ms": -322.8,
+   "audio_ms": 900
+  },
+  {
+   "text": ",",
+   "start_ms": 77.2,
+   "end_ms": 277.2,
+   "audio_ms": 1300
+  },
+  {
+   "text": " und",
+   "start_ms": 277.2,
+   "end_ms": 477.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " zurück",
+   "start_ms": 677.2,
+   "end_ms": 877.2,
+   "audio_ms": 1700
+  },
+  {
+   "text": " am",
+   "start_ms": 1077.2,
+   "end_ms": 1277.2,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Sonntag",
+   "start_ms": 1277.2,
+   "end_ms": 1477.2,
+   "audio_ms": 2200
+  },
+  {
+   "text": ".",
+   "start_ms": 1877.2,
+   "end_ms": 2077.2,
+   "audio_ms": 2700
+  }
+ ],
+ "aligned": {
+  "say": "Heute Nachmittag, und zurück am Sonntag.",
+  "words": [
+   {
+    "word": "heute",
+    "start": 60,
+    "end": 323,
+    "score": 0.99
+   },
+   {
+    "word": "nachmittag",
+    "start": 383,
+    "end": 988,
+    "score": 0.97
+   },
+   {
+    "word": "und",
+    "start": 1290,
+    "end": 1432,
+    "score": 0.8
+   },
+   {
+    "word": "zurück",
+    "start": 1573,
+    "end": 1895,
+    "score": 1.0
+   },
+   {
+    "word": "am",
+    "start": 2077,
+    "end": 2157,
+    "score": 1.0
+   },
+   {
+    "word": "sonntag",
+    "start": 2218,
+    "end": 2661,
+    "score": 0.98
+   }
+  ]
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "line": "Die Eier sind dort, neben der Milch.",
+ "say": "Die Eier sind dort, neben der Milch.",
+ "said": "Die Eier sind dort, neben der Milch.",
+ "trimmed_ms": 814.0,
+ "phase": 337,
+ "raw_ms": 5500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a supermarket, speaking to a customer in a supermarket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "Die Eier",
+   "start_ms": -614.0,
+   "end_ms": -414.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " sind",
+   "start_ms": -214.0,
+   "end_ms": -14.0,
+   "audio_ms": 700
+  },
+  {
+   "text": " dort",
+   "start_ms": -14.0,
+   "end_ms": 186.0,
+   "audio_ms": 700
+  },
+  {
+   "text": ",",
+   "start_ms": 386.0,
+   "end_ms": 586.0,
+   "audio_ms": 1000
+  },
+  {
+   "text": " neben",
+   "start_ms": 786.0,
+   "end_ms": 986.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " der",
+   "start_ms": 1186.0,
+   "end_ms": 1386.0,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Milch",
+   "start_ms": 1386.0,
+   "end_ms": 1586.0,
+   "audio_ms": 1800
+  },
+  {
+   "text": ".",
+   "start_ms": 1786.0,
+   "end_ms": 1986.0,
+   "audio_ms": 2100
+  }
+ ],
+ "aligned": {
+  "say": "Die Eier sind dort, neben der Milch.",
+  "words": [
+   {
+    "word": "die",
+    "start": 60,
+    "end": 161,
+    "score": 1.0
+   },
+   {
+    "word": "eier",
+    "start": 301,
+    "end": 522,
+    "score": 0.9
+   },
+   {
+    "word": "sind",
+    "start": 603,
+    "end": 783,
+    "score": 0.95
+   },
+   {
+    "word": "dort",
+    "start": 824,
+    "end": 1145,
+    "score": 1.0
+   },
+   {
+    "word": "neben",
+    "start": 1627,
+    "end": 1908,
+    "score": 1.0
+   },
+   {
+    "word": "der",
+    "start": 1969,
+    "end": 2089,
+    "score": 1.0
+   },
+   {
+    "word": "milch",
+    "start": 2129,
+    "end": 2471,
+    "score": 0.98
+   }
+  ]
+ }
+}

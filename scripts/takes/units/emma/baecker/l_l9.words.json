@@ -1,0 +1,162 @@
+{
+ "line": "Vielen Dank! Einen schönen Tag noch!",
+ "say": "Vielen Dank! Einen schönen Tag noch!",
+ "said": "Vielen Dank! Einen schönen Tag noch!",
+ "trimmed_ms": 919.5,
+ "phase": 469,
+ "raw_ms": 5400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a bakery, speaking to a customer in a bakery, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Vielen",
+   "start_ms": -519.5,
+   "end_ms": -319.5,
+   "audio_ms": 800
+  },
+  {
+   "text": " Dank",
+   "start_ms": -319.5,
+   "end_ms": -119.5,
+   "audio_ms": 1000
+  },
+  {
+   "text": "!",
+   "start_ms": 80.5,
+   "end_ms": 280.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Einen",
+   "start_ms": 480.5,
+   "end_ms": 680.5,
+   "audio_ms": 1700
+  },
+  {
+   "text": " schönen",
+   "start_ms": 680.5,
+   "end_ms": 880.5,
+   "audio_ms": 1800
+  },
+  {
+   "text": " Tag",
+   "start_ms": 1080.5,
+   "end_ms": 1280.5,
+   "audio_ms": 2100
+  },
+  {
+   "text": " noch",
+   "start_ms": 1480.5,
+   "end_ms": 1680.5,
+   "audio_ms": 2400
+  },
+  {
+   "text": "!",
+   "start_ms": 1680.5,
+   "end_ms": 1880.5,
+   "audio_ms": 2500
+  }
+ ],
+ "aligned": {
+  "say": "Vielen Dank! Einen schönen Tag noch!",
+  "words": [
+   {
+    "word": "vielen",
+    "start": 121,
+    "end": 464,
+    "score": 0.85
+   },
+   {
+    "word": "dank",
+    "start": 505,
+    "end": 788,
+    "score": 1.0
+   },
+   {
+    "word": "einen",
+    "start": 1171,
+    "end": 1393,
+    "score": 1.0
+   },
+   {
+    "word": "schönen",
+    "start": 1454,
+    "end": 1797,
+    "score": 0.98
+   },
+   {
+    "word": "tag",
+    "start": 1858,
+    "end": 2080,
+    "score": 1.0
+   },
+   {
+    "word": "noch",
+    "start": 2161,
+    "end": 2342,
+    "score": 0.88
+   }
+  ]
+ }
+}

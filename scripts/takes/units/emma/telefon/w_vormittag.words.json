@@ -1,0 +1,71 @@
+{
+ "line": "der Vormittag",
+ "say": "der Vormittag",
+ "said": "der Vormittag",
+ "trimmed_ms": 875.4,
+ "phase": 369,
+ "raw_ms": 4000.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as a clear dictionary reading of one word or phrase for a beginner to repeat after you, said once, calm and natural, with the gently falling melody of a word said on its own, with its article, the two as one unit, the article light. A calm, relaxed pace, every sound clear, never drawn out. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "der Vorm",
+   "start_ms": -675.4,
+   "end_ms": -475.4,
+   "audio_ms": 700
+  },
+  {
+   "text": "ittag",
+   "start_ms": -475.4,
+   "end_ms": -275.4,
+   "audio_ms": 800
+  }
+ ]
+}

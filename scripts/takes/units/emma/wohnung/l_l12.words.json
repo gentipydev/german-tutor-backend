@@ -1,0 +1,184 @@
+{
+ "line": "Perfekt! Vielen Dank, dann melde ich mich morgen.",
+ "say": "Perfekt! Vielen Dank, dann melde ich mich morgen.",
+ "said": "Perfekt! Vielen Dank, dann melde ich mich morgen.",
+ "trimmed_ms": 853.0,
+ "phase": 312,
+ "raw_ms": 5800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone viewing a flat to rent, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Perfekt",
+   "start_ms": -453.0,
+   "end_ms": -253.0,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": -253.0,
+   "end_ms": -53.0,
+   "audio_ms": 900
+  },
+  {
+   "text": " Vielen",
+   "start_ms": 147.0,
+   "end_ms": 347.0,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Dank,",
+   "start_ms": 547.0,
+   "end_ms": 747.0,
+   "audio_ms": 1500
+  },
+  {
+   "text": " dann",
+   "start_ms": 947.0,
+   "end_ms": 1147.0,
+   "audio_ms": 1800
+  },
+  {
+   "text": " melde",
+   "start_ms": 1147.0,
+   "end_ms": 1347.0,
+   "audio_ms": 2000
+  },
+  {
+   "text": " ich mich",
+   "start_ms": 1547.0,
+   "end_ms": 1747.0,
+   "audio_ms": 2500
+  },
+  {
+   "text": " morgen",
+   "start_ms": 1747.0,
+   "end_ms": 1947.0,
+   "audio_ms": 2600
+  },
+  {
+   "text": ".",
+   "start_ms": 2147.0,
+   "end_ms": 2347.0,
+   "audio_ms": 3000
+  }
+ ],
+ "aligned": {
+  "say": "Perfekt! Vielen Dank, dann melde ich mich morgen.",
+  "words": [
+   {
+    "word": "perfekt",
+    "start": 40,
+    "end": 402,
+    "score": 0.01
+   },
+   {
+    "word": "vielen",
+    "start": 844,
+    "end": 1145,
+    "score": 0.7
+   },
+   {
+    "word": "dank",
+    "start": 1165,
+    "end": 1427,
+    "score": 0.81
+   },
+   {
+    "word": "dann",
+    "start": 1748,
+    "end": 1889,
+    "score": 0.01
+   },
+   {
+    "word": "melde",
+    "start": 1909,
+    "end": 2130,
+    "score": 0.95
+   },
+   {
+    "word": "ich",
+    "start": 2170,
+    "end": 2271,
+    "score": 0.0
+   },
+   {
+    "word": "mich",
+    "start": 2291,
+    "end": 2431,
+    "score": 0.0
+   },
+   {
+    "word": "morgen",
+    "start": 2452,
+    "end": 2753,
+    "score": 0.02
+   }
+  ]
+ }
+}

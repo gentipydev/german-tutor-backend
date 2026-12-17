@@ -1,0 +1,138 @@
+{
+ "line": "Toll! Und wo wohnst du?",
+ "say": "Toll! Und wo wohnst du?",
+ "said": "Toll! Und wo wohnst du?",
+ "trimmed_ms": 895.0,
+ "phase": 361,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly classmate in a German class, speaking to a classmate in a German class, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": "Toll",
+   "start_ms": -695.0,
+   "end_ms": -495.0,
+   "audio_ms": 800
+  },
+  {
+   "text": "!",
+   "start_ms": -495.0,
+   "end_ms": -295.0,
+   "audio_ms": 900
+  },
+  {
+   "text": " Und",
+   "start_ms": -95.0,
+   "end_ms": 105.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " wo",
+   "start_ms": 105.0,
+   "end_ms": 305.0,
+   "audio_ms": 1400
+  },
+  {
+   "text": " wohnst",
+   "start_ms": 305.0,
+   "end_ms": 505.0,
+   "audio_ms": 1500
+  },
+  {
+   "text": " du?",
+   "start_ms": 705.0,
+   "end_ms": 905.0,
+   "audio_ms": 1800
+  }
+ ],
+ "aligned": {
+  "say": "Toll! Und wo wohnst du?",
+  "words": [
+   {
+    "word": "toll",
+    "start": 61,
+    "end": 284,
+    "score": 0.0
+   },
+   {
+    "word": "und",
+    "start": 851,
+    "end": 993,
+    "score": 0.93
+   },
+   {
+    "word": "wo",
+    "start": 1054,
+    "end": 1115,
+    "score": 0.92
+   },
+   {
+    "word": "wohnst",
+    "start": 1216,
+    "end": 1561,
+    "score": 0.03
+   },
+   {
+    "word": "du",
+    "start": 1561,
+    "end": 1621,
+    "score": 0.29
+   }
+  ]
+ }
+}

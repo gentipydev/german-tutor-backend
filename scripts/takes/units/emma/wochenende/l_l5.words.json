@@ -1,0 +1,289 @@
+{
+ "line": "Um acht. Hast du am Samstag auch Zeit? Wir können ein Picknick im Park machen.",
+ "say": "Um acht. Hast du am Samstag auch Zeit? Wir können ein Picknick im Park machen.",
+ "said": "Um acht. Hast du am Samstag auch Zeit? Wir können ein Picknick im Park machen.",
+ "trimmed_ms": 696.0,
+ "phase": 384,
+ "raw_ms": 7900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friend making plans for the weekend, speaking to a friend making plans for the weekend, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Um acht",
+   "start_ms": -496.0,
+   "end_ms": -296.0,
+   "audio_ms": 600
+  },
+  {
+   "text": ".",
+   "start_ms": -96.0,
+   "end_ms": 104.0,
+   "audio_ms": 900
+  },
+  {
+   "text": " Hast",
+   "start_ms": 304.0,
+   "end_ms": 504.0,
+   "audio_ms": 1200
+  },
+  {
+   "text": " du am",
+   "start_ms": 704.0,
+   "end_ms": 904.0,
+   "audio_ms": 1600
+  },
+  {
+   "text": " Samstag",
+   "start_ms": 904.0,
+   "end_ms": 1104.0,
+   "audio_ms": 1800
+  },
+  {
+   "text": " auch",
+   "start_ms": 1304.0,
+   "end_ms": 1504.0,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Zeit",
+   "start_ms": 1704.0,
+   "end_ms": 1904.0,
+   "audio_ms": 2300
+  },
+  {
+   "text": "?",
+   "start_ms": 1904.0,
+   "end_ms": 2104.0,
+   "audio_ms": 2400
+  },
+  {
+   "text": " Wir",
+   "start_ms": 2504.0,
+   "end_ms": 2704.0,
+   "audio_ms": 2800
+  },
+  {
+   "text": " können",
+   "start_ms": 2704.0,
+   "end_ms": 2904.0,
+   "audio_ms": 3000
+  },
+  {
+   "text": " ein",
+   "start_ms": 2904.0,
+   "end_ms": 3104.0,
+   "audio_ms": 3100
+  },
+  {
+   "text": " Picknick",
+   "start_ms": 3104.0,
+   "end_ms": 3304.0,
+   "audio_ms": 3300
+  },
+  {
+   "text": " im",
+   "start_ms": 3504.0,
+   "end_ms": 3704.0,
+   "audio_ms": 3600
+  },
+  {
+   "text": " Park",
+   "start_ms": 3704.0,
+   "end_ms": 3904.0,
+   "audio_ms": 3800
+  },
+  {
+   "text": " machen",
+   "start_ms": 3904.0,
+   "end_ms": 4104.0,
+   "audio_ms": 3900
+  },
+  {
+   "text": ".",
+   "start_ms": 4304.0,
+   "end_ms": 4504.0,
+   "audio_ms": 4200
+  }
+ ],
+ "aligned": {
+  "say": "Um acht. Hast du am Samstag auch Zeit? Wir können ein Picknick im Park machen.",
+  "words": [
+   {
+    "word": "um",
+    "start": 80,
+    "end": 161,
+    "score": 0.16
+   },
+   {
+    "word": "acht",
+    "start": 281,
+    "end": 542,
+    "score": 0.01
+   },
+   {
+    "word": "hast",
+    "start": 1065,
+    "end": 1326,
+    "score": 0.83
+   },
+   {
+    "word": "du",
+    "start": 1366,
+    "end": 1406,
+    "score": 1.0
+   },
+   {
+    "word": "am",
+    "start": 1506,
+    "end": 1587,
+    "score": 1.0
+   },
+   {
+    "word": "samstag",
+    "start": 1647,
+    "end": 2109,
+    "score": 0.99
+   },
+   {
+    "word": "auch",
+    "start": 2189,
+    "end": 2370,
+    "score": 0.99
+   },
+   {
+    "word": "zeit",
+    "start": 2471,
+    "end": 2732,
+    "score": 1.0
+   },
+   {
+    "word": "wir",
+    "start": 3254,
+    "end": 3354,
+    "score": 1.0
+   },
+   {
+    "word": "können",
+    "start": 3394,
+    "end": 3656,
+    "score": 0.78
+   },
+   {
+    "word": "ein",
+    "start": 3716,
+    "end": 3816,
+    "score": 0.95
+   },
+   {
+    "word": "picknick",
+    "start": 3877,
+    "end": 4238,
+    "score": 0.07
+   },
+   {
+    "word": "im",
+    "start": 4298,
+    "end": 4379,
+    "score": 0.88
+   },
+   {
+    "word": "park",
+    "start": 4439,
+    "end": 4660,
+    "score": 0.58
+   },
+   {
+    "word": "machen",
+    "start": 4740,
+    "end": 4981,
+    "score": 1.0
+   }
+  ]
+ }
+}

@@ -1,0 +1,159 @@
+{
+ "line": "Prima. Wie ist Ihr Name, bitte?",
+ "say": "Prima. Wie ist Ihr Name, bitte?",
+ "said": "Prima. Wie ist Ihr Name, bitte?",
+ "trimmed_ms": 754.7,
+ "phase": 353,
+ "raw_ms": 5100.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly hairdresser answering the salon's phone, speaking to a customer phoning a hair salon for an appointment, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Prima",
+   "start_ms": -554.7,
+   "end_ms": -354.7,
+   "audio_ms": 700
+  },
+  {
+   "text": ".",
+   "start_ms": -354.7,
+   "end_ms": -154.7,
+   "audio_ms": 800
+  },
+  {
+   "text": " Wie",
+   "start_ms": 45.3,
+   "end_ms": 245.3,
+   "audio_ms": 1200
+  },
+  {
+   "text": " ist",
+   "start_ms": 245.3,
+   "end_ms": 445.3,
+   "audio_ms": 1400
+  },
+  {
+   "text": " Ihr",
+   "start_ms": 445.3,
+   "end_ms": 645.3,
+   "audio_ms": 1500
+  },
+  {
+   "text": " Name",
+   "start_ms": 645.3,
+   "end_ms": 845.3,
+   "audio_ms": 1600
+  },
+  {
+   "text": ", bitte",
+   "start_ms": 1045.3,
+   "end_ms": 1245.3,
+   "audio_ms": 2000
+  },
+  {
+   "text": "?",
+   "start_ms": 1245.3,
+   "end_ms": 1445.3,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Prima. Wie ist Ihr Name, bitte?",
+  "words": [
+   {
+    "word": "prima",
+    "start": 60,
+    "end": 342,
+    "score": 0.36
+   },
+   {
+    "word": "wie",
+    "start": 965,
+    "end": 1086,
+    "score": 0.72
+   },
+   {
+    "word": "ist",
+    "start": 1126,
+    "end": 1287,
+    "score": 0.98
+   },
+   {
+    "word": "ihr",
+    "start": 1328,
+    "end": 1428,
+    "score": 0.95
+   },
+   {
+    "word": "name",
+    "start": 1509,
+    "end": 1790,
+    "score": 0.99
+   },
+   {
+    "word": "bitte",
+    "start": 1850,
+    "end": 2112,
+    "score": 1.0
+   }
+  ]
+ }
+}

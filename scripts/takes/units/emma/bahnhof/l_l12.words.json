@@ -1,0 +1,190 @@
+{
+ "line": "Kein Problem, dann trinke ich noch schnell einen Kaffee.",
+ "say": "Kein Problem, dann trinke ich noch schnell einen Kaffee.",
+ "said": "Kein Problem, dann trinke ich noch schnell einen Kaffee.",
+ "trimmed_ms": 754.2,
+ "phase": 341,
+ "raw_ms": 5800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a traveller buying a train ticket, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Kein Problem",
+   "start_ms": -554.2,
+   "end_ms": -354.2,
+   "audio_ms": 700
+  },
+  {
+   "text": ",",
+   "start_ms": -154.2,
+   "end_ms": 45.8,
+   "audio_ms": 1100
+  },
+  {
+   "text": " dann",
+   "start_ms": 245.8,
+   "end_ms": 445.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": " trinke",
+   "start_ms": 445.8,
+   "end_ms": 645.8,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ich",
+   "start_ms": 845.8,
+   "end_ms": 1045.8,
+   "audio_ms": 1900
+  },
+  {
+   "text": " noch schnell",
+   "start_ms": 1045.8,
+   "end_ms": 1245.8,
+   "audio_ms": 2000
+  },
+  {
+   "text": " einen",
+   "start_ms": 1445.8,
+   "end_ms": 1645.8,
+   "audio_ms": 2300
+  },
+  {
+   "text": " Kaffee",
+   "start_ms": 1645.8,
+   "end_ms": 1845.8,
+   "audio_ms": 2400
+  },
+  {
+   "text": ".",
+   "start_ms": 2045.8,
+   "end_ms": 2245.8,
+   "audio_ms": 2700
+  }
+ ],
+ "aligned": {
+  "say": "Kein Problem, dann trinke ich noch schnell einen Kaffee.",
+  "words": [
+   {
+    "word": "kein",
+    "start": 40,
+    "end": 221,
+    "score": 1.0
+   },
+   {
+    "word": "problem",
+    "start": 282,
+    "end": 684,
+    "score": 1.0
+   },
+   {
+    "word": "dann",
+    "start": 1107,
+    "end": 1248,
+    "score": 0.83
+   },
+   {
+    "word": "trinke",
+    "start": 1288,
+    "end": 1550,
+    "score": 0.68
+   },
+   {
+    "word": "ich",
+    "start": 1610,
+    "end": 1731,
+    "score": 0.77
+   },
+   {
+    "word": "noch",
+    "start": 1771,
+    "end": 1912,
+    "score": 0.89
+   },
+   {
+    "word": "schnell",
+    "start": 1952,
+    "end": 2214,
+    "score": 0.9
+   },
+   {
+    "word": "einen",
+    "start": 2295,
+    "end": 2476,
+    "score": 0.81
+   },
+   {
+    "word": "kaffee",
+    "start": 2496,
+    "end": 2858,
+    "score": 0.08
+   }
+  ]
+ }
+}

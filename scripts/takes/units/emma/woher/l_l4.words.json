@@ -1,0 +1,124 @@
+{
+ "line": "Ich wohne in Berlin.",
+ "say": "Ich wohne in Berlin.",
+ "said": "Ich wohne in Berlin.",
+ "trimmed_ms": 1085.2,
+ "phase": 126,
+ "raw_ms": 4600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a classmate in a German class, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Ich",
+   "start_ms": -885.2,
+   "end_ms": -685.2,
+   "audio_ms": 700
+  },
+  {
+   "text": " wohne",
+   "start_ms": -485.2,
+   "end_ms": -285.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " in",
+   "start_ms": -85.2,
+   "end_ms": 114.8,
+   "audio_ms": 1300
+  },
+  {
+   "text": " Berlin",
+   "start_ms": 114.8,
+   "end_ms": 314.8,
+   "audio_ms": 1400
+  },
+  {
+   "text": ".",
+   "start_ms": 514.8,
+   "end_ms": 714.8,
+   "audio_ms": 1700
+  }
+ ],
+ "aligned": {
+  "say": "Ich wohne in Berlin.",
+  "words": [
+   {
+    "word": "ich",
+    "start": 81,
+    "end": 222,
+    "score": 0.03
+   },
+   {
+    "word": "wohne",
+    "start": 322,
+    "end": 685,
+    "score": 0.02
+   },
+   {
+    "word": "in",
+    "start": 806,
+    "end": 886,
+    "score": 0.94
+   },
+   {
+    "word": "berlin",
+    "start": 927,
+    "end": 1249,
+    "score": 0.94
+   }
+  ]
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "line": "Gern. Sonst noch etwas?",
+ "say": "Gern. Sonst noch etwas?",
+ "said": "Gern. Sonst noch etwas?",
+ "trimmed_ms": 507.8,
+ "phase": 188,
+ "raw_ms": 4800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly shop assistant in a bakery, speaking to a customer in a bakery, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gern",
+   "start_ms": -507.8,
+   "end_ms": -307.8,
+   "audio_ms": 500
+  },
+  {
+   "text": ".",
+   "start_ms": -307.8,
+   "end_ms": -107.8,
+   "audio_ms": 600
+  },
+  {
+   "text": " Sonst",
+   "start_ms": 92.2,
+   "end_ms": 292.2,
+   "audio_ms": 1000
+  },
+  {
+   "text": " noch",
+   "start_ms": 692.2,
+   "end_ms": 892.2,
+   "audio_ms": 1400
+  },
+  {
+   "text": " etwas",
+   "start_ms": 892.2,
+   "end_ms": 1092.2,
+   "audio_ms": 1600
+  },
+  {
+   "text": "?",
+   "start_ms": 1492.2,
+   "end_ms": 1692.2,
+   "audio_ms": 1900
+  }
+ ],
+ "aligned": {
+  "say": "Gern. Sonst noch etwas?",
+  "words": [
+   {
+    "word": "gern",
+    "start": 101,
+    "end": 382,
+    "score": 0.98
+   },
+   {
+    "word": "sonst",
+    "start": 1006,
+    "end": 1308,
+    "score": 0.97
+   },
+   {
+    "word": "noch",
+    "start": 1388,
+    "end": 1529,
+    "score": 0.93
+   },
+   {
+    "word": "etwas",
+    "start": 1610,
+    "end": 2012,
+    "score": 1.0
+   }
+  ]
+ }
+}

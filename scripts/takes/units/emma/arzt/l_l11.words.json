@@ -1,0 +1,130 @@
+{
+ "line": "Gerne. Gute Besserung!",
+ "say": "Gerne. Gute Besserung!",
+ "said": "Gerne. Gute Besserung.",
+ "trimmed_ms": 623.0,
+ "phase": 71,
+ "raw_ms": 5200.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a kind doctor talking to a patient, speaking to a patient telling the doctor what is wrong, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Gerne",
+   "start_ms": -623.0,
+   "end_ms": -423.0,
+   "audio_ms": 400
+  },
+  {
+   "text": ".",
+   "start_ms": -223.0,
+   "end_ms": -23.0,
+   "audio_ms": 800
+  },
+  {
+   "text": " Gute",
+   "start_ms": 777.0,
+   "end_ms": 977.0,
+   "audio_ms": 1500
+  },
+  {
+   "text": " Besser",
+   "start_ms": 1177.0,
+   "end_ms": 1377.0,
+   "audio_ms": 1700
+  },
+  {
+   "text": "ung",
+   "start_ms": 1377.0,
+   "end_ms": 1577.0,
+   "audio_ms": 2100
+  },
+  {
+   "text": ".",
+   "start_ms": 1777.0,
+   "end_ms": 1977.0,
+   "audio_ms": 2400
+  }
+ ],
+ "aligned": {
+  "say": "Gerne. Gute Besserung!",
+  "words": [
+   {
+    "word": "gerne",
+    "start": 40,
+    "end": 444,
+    "score": 0.03
+   },
+   {
+    "word": "gute",
+    "start": 1512,
+    "end": 1815,
+    "score": 0.22
+   },
+   {
+    "word": "besserung",
+    "start": 1875,
+    "end": 2420,
+    "score": 0.05
+   }
+  ]
+ }
+}

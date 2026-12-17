@@ -1,0 +1,139 @@
+{
+ "line": "Zwei Euro? Das ist billig!",
+ "say": "Zwei Euro? Das ist billig!",
+ "said": "Zwei Euro? Das ist billig!",
+ "trimmed_ms": 904.9,
+ "phase": 117,
+ "raw_ms": 5500.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer at a market stall, friendly and natural, as in real life, a model for a learner to say after you. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Zwei",
+   "start_ms": -304.9,
+   "end_ms": -104.9,
+   "audio_ms": 800
+  },
+  {
+   "text": " Euro?",
+   "start_ms": 95.1,
+   "end_ms": 295.1,
+   "audio_ms": 1200
+  },
+  {
+   "text": " Das",
+   "start_ms": 695.1,
+   "end_ms": 895.1,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ist",
+   "start_ms": 1295.1,
+   "end_ms": 1495.1,
+   "audio_ms": 2100
+  },
+  {
+   "text": " billig!",
+   "start_ms": 1495.1,
+   "end_ms": 1695.1,
+   "audio_ms": 2200
+  }
+ ],
+ "aligned": {
+  "say": "Zwei Euro? Das ist billig!",
+  "words": [
+   {
+    "word": "zwei",
+    "start": 120,
+    "end": 401,
+    "score": 0.98
+   },
+   {
+    "word": "euro",
+    "start": 542,
+    "end": 803,
+    "score": 0.95
+   },
+   {
+    "word": "das",
+    "start": 1425,
+    "end": 1606,
+    "score": 1.0
+   },
+   {
+    "word": "ist",
+    "start": 1666,
+    "end": 1826,
+    "score": 0.99
+   },
+   {
+    "word": "billig",
+    "start": 1927,
+    "end": 2308,
+    "score": 0.98
+   }
+  ]
+ }
+}

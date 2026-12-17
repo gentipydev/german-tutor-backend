@@ -1,0 +1,178 @@
+{
+ "line": "Wunderbar! Und wie hoch ist die Miete?",
+ "say": "Wunderbar! Und wie hoch ist die Miete?",
+ "said": "Wunderbar! Und wie hoch ist die Miete?",
+ "trimmed_ms": 1076.5,
+ "phase": 397,
+ "raw_ms": 5800.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of someone viewing a flat to rent, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Wunderbar",
+   "start_ms": -476.5,
+   "end_ms": -276.5,
+   "audio_ms": 1000
+  },
+  {
+   "text": "!",
+   "start_ms": -276.5,
+   "end_ms": -76.5,
+   "audio_ms": 1100
+  },
+  {
+   "text": " Und",
+   "start_ms": 323.5,
+   "end_ms": 523.5,
+   "audio_ms": 1500
+  },
+  {
+   "text": " wie",
+   "start_ms": 723.5,
+   "end_ms": 923.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " hoch",
+   "start_ms": 923.5,
+   "end_ms": 1123.5,
+   "audio_ms": 2200
+  },
+  {
+   "text": " ist",
+   "start_ms": 1123.5,
+   "end_ms": 1323.5,
+   "audio_ms": 2400
+  },
+  {
+   "text": " die",
+   "start_ms": 1323.5,
+   "end_ms": 1523.5,
+   "audio_ms": 2500
+  },
+  {
+   "text": " Miete",
+   "start_ms": 1523.5,
+   "end_ms": 1723.5,
+   "audio_ms": 2700
+  },
+  {
+   "text": "?",
+   "start_ms": 1723.5,
+   "end_ms": 1923.5,
+   "audio_ms": 2800
+  }
+ ],
+ "aligned": {
+  "say": "Wunderbar! Und wie hoch ist die Miete?",
+  "words": [
+   {
+    "word": "wunderbar",
+    "start": 81,
+    "end": 584,
+    "score": 1.0
+   },
+   {
+    "word": "und",
+    "start": 1128,
+    "end": 1289,
+    "score": 1.0
+   },
+   {
+    "word": "wie",
+    "start": 1390,
+    "end": 1531,
+    "score": 0.85
+   },
+   {
+    "word": "hoch",
+    "start": 1591,
+    "end": 1813,
+    "score": 0.77
+   },
+   {
+    "word": "ist",
+    "start": 1873,
+    "end": 2014,
+    "score": 0.92
+   },
+   {
+    "word": "die",
+    "start": 2034,
+    "end": 2135,
+    "score": 0.96
+   },
+   {
+    "word": "miete",
+    "start": 2155,
+    "end": 2457,
+    "score": 0.22
+   }
+  ]
+ }
+}

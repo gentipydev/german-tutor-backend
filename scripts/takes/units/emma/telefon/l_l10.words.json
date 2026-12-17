@@ -1,0 +1,156 @@
+{
+ "line": "Natürlich, dann sage ich rechtzeitig ab.",
+ "say": "Natürlich, dann sage ich rechtzeitig ab.",
+ "said": "Natürlich, dann sage ich rechtzeitig ab.",
+ "trimmed_ms": 949.6,
+ "phase": 231,
+ "raw_ms": 5400.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "as the reply of a customer phoning a hair salon for an appointment, friendly and natural, as in real life, a model for a learner to say after you. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Natürlich",
+   "start_ms": -749.6,
+   "end_ms": -549.6,
+   "audio_ms": 800
+  },
+  {
+   "text": ", dann",
+   "start_ms": -149.6,
+   "end_ms": 50.4,
+   "audio_ms": 1200
+  },
+  {
+   "text": " sage",
+   "start_ms": 250.4,
+   "end_ms": 450.4,
+   "audio_ms": 1500
+  },
+  {
+   "text": " ich",
+   "start_ms": 450.4,
+   "end_ms": 650.4,
+   "audio_ms": 1600
+  },
+  {
+   "text": " rechtzeitig",
+   "start_ms": 650.4,
+   "end_ms": 850.4,
+   "audio_ms": 1700
+  },
+  {
+   "text": " ab",
+   "start_ms": 1250.4,
+   "end_ms": 1450.4,
+   "audio_ms": 2300
+  },
+  {
+   "text": ".",
+   "start_ms": 1450.4,
+   "end_ms": 1650.4,
+   "audio_ms": 2400
+  }
+ ],
+ "aligned": {
+  "say": "Natürlich, dann sage ich rechtzeitig ab.",
+  "words": [
+   {
+    "word": "natürlich",
+    "start": 81,
+    "end": 685,
+    "score": 0.5
+   },
+   {
+    "word": "dann",
+    "start": 887,
+    "end": 1048,
+    "score": 0.98
+   },
+   {
+    "word": "sage",
+    "start": 1089,
+    "end": 1330,
+    "score": 0.95
+   },
+   {
+    "word": "ich",
+    "start": 1371,
+    "end": 1472,
+    "score": 0.99
+   },
+   {
+    "word": "rechtzeitig",
+    "start": 1532,
+    "end": 2056,
+    "score": 0.8
+   },
+   {
+    "word": "ab",
+    "start": 2177,
+    "end": 2298,
+    "score": 1.0
+   }
+  ]
+ }
+}

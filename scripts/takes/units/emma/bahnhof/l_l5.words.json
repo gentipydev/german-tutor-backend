@@ -1,0 +1,244 @@
+{
+ "line": "Der Zug um 15:12 Uhr fährt direkt. Sie müssen nicht umsteigen.",
+ "say": "Der Zug um fünfzehn Uhr zwölf fährt direkt. Sie müssen nicht umsteigen.",
+ "said": "Der Zug um fünfzehn Uhr zwölf fährt direkt. Sie müssen nicht umsteigen.",
+ "trimmed_ms": 668.5,
+ "phase": 204,
+ "raw_ms": 7600.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly clerk at a station ticket counter, speaking to a traveller buying a train ticket, friendly and natural, as in real life. Take your time: a calm, relaxed pace, every word clear, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Der Zug",
+   "start_ms": -668.5,
+   "end_ms": -468.5,
+   "audio_ms": 600
+  },
+  {
+   "text": " um",
+   "start_ms": -468.5,
+   "end_ms": -268.5,
+   "audio_ms": 800
+  },
+  {
+   "text": " fünfze",
+   "start_ms": -268.5,
+   "end_ms": -68.5,
+   "audio_ms": 900
+  },
+  {
+   "text": "hn",
+   "start_ms": -68.5,
+   "end_ms": 131.5,
+   "audio_ms": 1000
+  },
+  {
+   "text": " Uhr zwölf",
+   "start_ms": 331.5,
+   "end_ms": 531.5,
+   "audio_ms": 1400
+  },
+  {
+   "text": " fährt",
+   "start_ms": 931.5,
+   "end_ms": 1131.5,
+   "audio_ms": 1700
+  },
+  {
+   "text": " direkt.",
+   "start_ms": 1331.5,
+   "end_ms": 1531.5,
+   "audio_ms": 2000
+  },
+  {
+   "text": " Sie",
+   "start_ms": 2331.5,
+   "end_ms": 2531.5,
+   "audio_ms": 2900
+  },
+  {
+   "text": " müssen",
+   "start_ms": 2531.5,
+   "end_ms": 2731.5,
+   "audio_ms": 3000
+  },
+  {
+   "text": " nicht",
+   "start_ms": 2931.5,
+   "end_ms": 3131.5,
+   "audio_ms": 3200
+  },
+  {
+   "text": " umsteigen",
+   "start_ms": 3131.5,
+   "end_ms": 3331.5,
+   "audio_ms": 3300
+  },
+  {
+   "text": ".",
+   "start_ms": 3731.5,
+   "end_ms": 3931.5,
+   "audio_ms": 3800
+  }
+ ],
+ "aligned": {
+  "say": "Der Zug um fünfzehn Uhr zwölf fährt direkt. Sie müssen nicht umsteigen.",
+  "words": [
+   {
+    "word": "der",
+    "start": 40,
+    "end": 160,
+    "score": 1.0
+   },
+   {
+    "word": "zug",
+    "start": 241,
+    "end": 461,
+    "score": 1.0
+   },
+   {
+    "word": "um",
+    "start": 521,
+    "end": 601,
+    "score": 1.0
+   },
+   {
+    "word": "fünfzehn",
+    "start": 661,
+    "end": 1122,
+    "score": 0.26
+   },
+   {
+    "word": "uhr",
+    "start": 1183,
+    "end": 1283,
+    "score": 0.93
+   },
+   {
+    "word": "zwölf",
+    "start": 1363,
+    "end": 1724,
+    "score": 0.53
+   },
+   {
+    "word": "fährt",
+    "start": 1884,
+    "end": 2165,
+    "score": 0.07
+   },
+   {
+    "word": "direkt",
+    "start": 2245,
+    "end": 2666,
+    "score": 1.0
+   },
+   {
+    "word": "sie",
+    "start": 3367,
+    "end": 3487,
+    "score": 1.0
+   },
+   {
+    "word": "müssen",
+    "start": 3528,
+    "end": 3788,
+    "score": 0.97
+   },
+   {
+    "word": "nicht",
+    "start": 3828,
+    "end": 4049,
+    "score": 0.82
+   },
+   {
+    "word": "umsteigen",
+    "start": 4149,
+    "end": 4710,
+    "score": 0.83
+   }
+  ]
+ }
+}

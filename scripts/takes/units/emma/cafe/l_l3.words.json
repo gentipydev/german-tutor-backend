@@ -1,0 +1,87 @@
+{
+ "line": "Mit Milch?",
+ "say": "Mit Milch?",
+ "said": "Mit Milch?",
+ "trimmed_ms": 922.9,
+ "phase": 70,
+ "raw_ms": 3900.0,
+ "chunks": [
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400,
+  2400
+ ],
+ "model": "gpt-live-1.1",
+ "voice": "marin",
+ "served": {
+  "model": "gpt-live-1.1",
+  "voice": "marin"
+ },
+ "delivery": "in the role of a friendly waiter in a café, speaking to a guest ordering in a café, friendly and natural, as in real life. Speak a little slower than in everyday talk, as to someone in their first weeks of German, every word clear and given its full length, each phrase in one smooth flow with no pause between its words, a short, natural pause only between sentences. Start the first word clearly and fully voiced, with no soft or breathy onset",
+ "deltas": [
+  {
+   "text": " Mit Milch",
+   "start_ms": -722.9,
+   "end_ms": -522.9,
+   "audio_ms": 800
+  },
+  {
+   "text": "?",
+   "start_ms": -122.9,
+   "end_ms": 77.1,
+   "audio_ms": 1300
+  }
+ ],
+ "aligned": {
+  "say": "Mit Milch?",
+  "words": [
+   {
+    "word": "mit",
+    "start": 61,
+    "end": 203,
+    "score": 0.71
+   },
+   {
+    "word": "milch",
+    "start": 285,
+    "end": 650,
+    "score": 0.0
+   }
+  ]
+ }
+}
