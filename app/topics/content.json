@@ -10,11 +10,44 @@
       "blurb_en": "Saying hello and your name",
       "drawing": "hallo",
       "minutes": 2,
+      "course": {
+        "unit": 1,
+        "mission": {
+          "role": {
+            "m": "Nachbar",
+            "f": "Nachbarin",
+            "en": "neighbour"
+          },
+          "situation": {
+            "de": "Du triffst jemanden zum ersten Mal und stellst dich vor.",
+            "en": "You meet someone for the first time and introduce yourself."
+          },
+          "phrases": [
+            {
+              "de": "Hallo!",
+              "en": "Hello!"
+            },
+            {
+              "de": "Ich heiße …",
+              "en": "My name is …"
+            },
+            {
+              "de": "Tschüss!",
+              "en": "Bye!"
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Wir treffen uns zum ersten Mal. Ich bin dein neuer Nachbar.",
+            "f": "Wir spielen: Wir treffen uns zum ersten Mal. Ich bin deine neue Nachbarin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "name",
               "de": "Name",
               "pos": "noun",
               "en": "name",
@@ -23,6 +56,7 @@
               "plural": "Namen"
             },
             {
+              "id": "morgen",
               "de": "Morgen",
               "pos": "noun",
               "en": "morning",
@@ -31,6 +65,7 @@
               "plural": "Morgen"
             },
             {
+              "id": "nacht",
               "de": "Nacht",
               "pos": "noun",
               "en": "night",
@@ -39,6 +74,7 @@
               "plural": "Nächte"
             },
             {
+              "id": "hallo",
               "de": "Hallo",
               "pos": "phrase",
               "en": "hello",
@@ -49,6 +85,7 @@
               }
             },
             {
+              "id": "heissen",
               "de": "heißen",
               "pos": "verb",
               "en": "to be called",
@@ -59,6 +96,7 @@
               }
             },
             {
+              "id": "tschuess",
               "de": "Tschüss",
               "pos": "phrase",
               "en": "bye",
@@ -71,6 +109,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Lena",
@@ -78,11 +119,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Hallo! Ich heiße Lena. Und du?",
               "en": "Hello! My name is Lena. And you?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -100,11 +143,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Bis morgen, Tom! Tschüss!",
               "en": "See you tomorrow, Tom! Bye!"
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -121,6 +166,15 @@
                 }
               ]
             }
+          ]
+        },
+        {
+          "kind": "hear_word",
+          "word": "nacht",
+          "options": [
+            "nacht",
+            "morgen",
+            "name"
           ]
         },
         {
@@ -159,6 +213,16 @@
             "heißen"
           ],
           "en": "My name is Tom."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l1",
+          "options": [
+            "Hallo! Ich heiße Lena. Und du?",
+            "Hallo, Lena! Ich heiße Tom.",
+            "Bis morgen, Tom! Tschüss!"
+          ],
+          "en": "Hello! My name is Lena. And you?"
         }
       ]
     },
@@ -172,11 +236,44 @@
       "blurb_en": "Ordering something to drink",
       "drawing": "cafe",
       "minutes": 2,
+      "course": {
+        "unit": 2,
+        "mission": {
+          "role": {
+            "m": "Kellner",
+            "f": "Kellnerin",
+            "en": "waiter"
+          },
+          "situation": {
+            "de": "Du bist im Café und bestellst etwas zu trinken.",
+            "en": "You're at a café and order something to drink."
+          },
+          "phrases": [
+            {
+              "de": "Einen Kaffee, bitte.",
+              "en": "A coffee, please."
+            },
+            {
+              "de": "Ja, bitte.",
+              "en": "Yes, please."
+            },
+            {
+              "de": "Und ein Wasser.",
+              "en": "And a water."
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du bist im Café, ich bin der Kellner.",
+            "f": "Wir spielen: Du bist im Café, ich bin die Kellnerin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "kaffee",
               "de": "Kaffee",
               "pos": "noun",
               "en": "coffee",
@@ -185,6 +282,7 @@
               "plural": "Kaffees"
             },
             {
+              "id": "tee",
               "de": "Tee",
               "pos": "noun",
               "en": "tea",
@@ -193,6 +291,7 @@
               "plural": "Tees"
             },
             {
+              "id": "milch",
               "de": "Milch",
               "pos": "noun",
               "en": "milk",
@@ -200,6 +299,7 @@
               "article": "die"
             },
             {
+              "id": "zucker",
               "de": "Zucker",
               "pos": "noun",
               "en": "sugar",
@@ -207,6 +307,7 @@
               "article": "der"
             },
             {
+              "id": "wasser",
               "de": "Wasser",
               "pos": "noun",
               "en": "water",
@@ -214,6 +315,7 @@
               "article": "das"
             },
             {
+              "id": "bitte",
               "de": "bitte",
               "pos": "adverb",
               "en": "please",
@@ -226,6 +328,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Kellner",
@@ -233,11 +338,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Hallo! Was möchten Sie?",
               "en": "Hello! What would you like?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -255,11 +362,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Mit Milch?",
               "en": "With milk?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -276,6 +385,15 @@
                 }
               ]
             }
+          ]
+        },
+        {
+          "kind": "hear_word",
+          "word": "zucker",
+          "options": [
+            "zucker",
+            "tee",
+            "wasser"
           ]
         },
         {
@@ -314,6 +432,16 @@
             "nehmen"
           ],
           "en": "I'll have a tea."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l3",
+          "options": [
+            "Mit Milch?",
+            "Mit Zucker?",
+            "Mit Wasser?"
+          ],
+          "en": "With milk?"
         }
       ]
     },
@@ -327,11 +455,44 @@
       "blurb_en": "Saying where you're from",
       "drawing": "woher",
       "minutes": 2,
+      "course": {
+        "unit": 3,
+        "mission": {
+          "role": {
+            "m": "Mitschüler",
+            "f": "Mitschülerin",
+            "en": "classmate"
+          },
+          "situation": {
+            "de": "Du lernst jemanden im Deutschkurs kennen und sagst, woher du kommst.",
+            "en": "You meet someone in your German class and say where you're from."
+          },
+          "phrases": [
+            {
+              "de": "Ich komme aus …",
+              "en": "I'm from …"
+            },
+            {
+              "de": "Ich wohne in …",
+              "en": "I live in …"
+            },
+            {
+              "de": "Woher kommst du?",
+              "en": "Where are you from?"
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Wir sind im Deutschkurs. Ich bin ein Mitschüler.",
+            "f": "Wir spielen: Wir sind im Deutschkurs. Ich bin eine Mitschülerin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "land",
               "de": "Land",
               "pos": "noun",
               "en": "country",
@@ -340,6 +501,7 @@
               "plural": "Länder"
             },
             {
+              "id": "stadt",
               "de": "Stadt",
               "pos": "noun",
               "en": "city, town",
@@ -348,6 +510,7 @@
               "plural": "Städte"
             },
             {
+              "id": "sprache",
               "de": "Sprache",
               "pos": "noun",
               "en": "language",
@@ -356,6 +519,7 @@
               "plural": "Sprachen"
             },
             {
+              "id": "woher",
               "de": "woher",
               "pos": "adverb",
               "en": "where from",
@@ -366,6 +530,7 @@
               }
             },
             {
+              "id": "kommen",
               "de": "kommen",
               "pos": "verb",
               "en": "to come",
@@ -376,6 +541,7 @@
               }
             },
             {
+              "id": "wohnen",
               "de": "wohnen",
               "pos": "verb",
               "en": "to live",
@@ -388,6 +554,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Ana",
@@ -395,11 +564,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Hallo! Woher kommst du?",
               "en": "Hello! Where are you from?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -417,11 +588,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Toll! Und wo wohnst du?",
               "en": "Great! And where do you live?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -438,6 +611,15 @@
                 }
               ]
             }
+          ]
+        },
+        {
+          "kind": "hear_word",
+          "word": "sprache",
+          "options": [
+            "sprache",
+            "land",
+            "stadt"
           ]
         },
         {
@@ -476,6 +658,20 @@
             "kommt"
           ],
           "en": "I'm from Spain."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l3",
+          "options": [
+            "Toll! Und wo wohnst du?",
+            "Hallo! Woher kommst du?",
+            "Ich wohne in Berlin."
+          ],
+          "en": "Great! And where do you live?"
+        },
+        {
+          "kind": "grammar",
+          "pattern": "conjugation.ending"
         }
       ]
     },
@@ -489,11 +685,44 @@
       "blurb_en": "Understanding prices",
       "drawing": "zahlen",
       "minutes": 2,
+      "course": {
+        "unit": 4,
+        "mission": {
+          "role": {
+            "m": "Verkäufer",
+            "f": "Verkäuferin",
+            "en": "seller"
+          },
+          "situation": {
+            "de": "Du bist auf dem Markt und fragst nach Preisen.",
+            "en": "You're at the market and ask about prices."
+          },
+          "phrases": [
+            {
+              "de": "Was kostet die Tasse?",
+              "en": "How much is the cup?"
+            },
+            {
+              "de": "Das ist billig!",
+              "en": "That's cheap!"
+            },
+            {
+              "de": "Ich nehme die Tasse.",
+              "en": "I'll take the cup."
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du bist auf dem Markt, ich bin der Verkäufer.",
+            "f": "Wir spielen: Du bist auf dem Markt, ich bin die Verkäuferin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "zahl",
               "de": "Zahl",
               "pos": "noun",
               "en": "number",
@@ -502,6 +731,7 @@
               "plural": "Zahlen"
             },
             {
+              "id": "euro",
               "de": "Euro",
               "pos": "noun",
               "en": "euro",
@@ -510,6 +740,7 @@
               "plural": "Euro"
             },
             {
+              "id": "tasse",
               "de": "Tasse",
               "pos": "noun",
               "en": "cup",
@@ -518,6 +749,7 @@
               "plural": "Tassen"
             },
             {
+              "id": "markt",
               "de": "Markt",
               "pos": "noun",
               "en": "market",
@@ -526,6 +758,7 @@
               "plural": "Märkte"
             },
             {
+              "id": "kosten",
               "de": "kosten",
               "pos": "verb",
               "en": "to cost",
@@ -536,6 +769,7 @@
               }
             },
             {
+              "id": "billig",
               "de": "billig",
               "pos": "adjective",
               "en": "cheap",
@@ -548,6 +782,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Verkäufer",
@@ -555,11 +792,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Guten Tag! Die Tasse kostet 2 Euro.",
               "en": "Hello! The cup costs 2 euros."
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -577,15 +816,26 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Ja, sehr billig!",
               "en": "Yes, very cheap!"
             },
             {
+              "id": "l4",
               "who": "learner",
               "de": "Super! Ich nehme die Tasse.",
               "en": "Great! I'll take the cup."
             }
+          ]
+        },
+        {
+          "kind": "hear_word",
+          "word": "zahl",
+          "options": [
+            "zahl",
+            "euro",
+            "markt"
           ]
         },
         {
@@ -624,6 +874,16 @@
             "koste"
           ],
           "en": "The cup costs two euros."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l1",
+          "options": [
+            "Guten Tag! Die Tasse kostet 2 Euro.",
+            "Guten Tag! Die Tasse kostet 12 Euro.",
+            "Guten Tag! Die Tasse kostet 3 Euro."
+          ],
+          "en": "Hello! The cup costs 2 euros."
         }
       ]
     },
@@ -637,11 +897,44 @@
       "blurb_en": "Buying bread and rolls",
       "drawing": "bakery",
       "minutes": 4,
+      "course": {
+        "unit": 1,
+        "mission": {
+          "role": {
+            "m": "Verkäufer",
+            "f": "Verkäuferin",
+            "en": "shop assistant"
+          },
+          "situation": {
+            "de": "Du bist in der Bäckerei und kaufst Brot und Brötchen.",
+            "en": "You're at the bakery, buying bread and rolls."
+          },
+          "phrases": [
+            {
+              "de": "Ich hätte gern …",
+              "en": "I'd like …"
+            },
+            {
+              "de": "Kann ich mit Karte bezahlen?",
+              "en": "Can I pay by card?"
+            },
+            {
+              "de": "Danke, Ihnen auch!",
+              "en": "Thanks, you too!"
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du bist in der Bäckerei, ich bin der Verkäufer.",
+            "f": "Wir spielen: Du bist in der Bäckerei, ich bin die Verkäuferin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "brot",
               "de": "Brot",
               "article": "das",
               "pos": "noun",
@@ -650,6 +943,7 @@
               "drawing": "loaf"
             },
             {
+              "id": "broetchen",
               "de": "Brötchen",
               "article": "das",
               "pos": "noun",
@@ -658,6 +952,7 @@
               "drawing": "roll"
             },
             {
+              "id": "brezel",
               "de": "Brezel",
               "article": "die",
               "pos": "noun",
@@ -666,6 +961,7 @@
               "drawing": "pretzel"
             },
             {
+              "id": "kuchen",
               "de": "Kuchen",
               "article": "der",
               "pos": "noun",
@@ -674,6 +970,7 @@
               "drawing": "cake"
             },
             {
+              "id": "stueck",
               "de": "Stück",
               "article": "das",
               "pos": "noun",
@@ -682,6 +979,7 @@
               "drawing": "piece"
             },
             {
+              "id": "tuete",
               "de": "Tüte",
               "article": "die",
               "pos": "noun",
@@ -690,6 +988,7 @@
               "drawing": "paper_bag"
             },
             {
+              "id": "bezahlen",
               "de": "bezahlen",
               "pos": "verb",
               "en": "to pay",
@@ -700,6 +999,7 @@
               }
             },
             {
+              "id": "ich_haette_gern",
               "de": "Ich hätte gern",
               "pos": "phrase",
               "en": "I'd like",
@@ -712,6 +1012,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Verkäuferin",
@@ -719,11 +1022,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Guten Morgen! Was darf es sein?",
               "en": "Good morning! What can I get you?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -741,11 +1046,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Gern. Sonst noch etwas?",
               "en": "Sure. Anything else?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -763,11 +1070,13 @@
               ]
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Alles klar. Das macht dann 6,20 Euro.",
               "en": "All right. That comes to 6.20 euros."
             },
             {
+              "id": "l6",
               "who": "learner",
               "choices": [
                 {
@@ -785,11 +1094,13 @@
               ]
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Ja, natürlich. Brauchen Sie eine Tüte?",
               "en": "Yes, of course. Do you need a bag?"
             },
             {
+              "id": "l8",
               "who": "learner",
               "choices": [
                 {
@@ -807,11 +1118,13 @@
               ]
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Vielen Dank! Einen schönen Tag noch!",
               "en": "Thank you! Have a nice day!"
             },
             {
+              "id": "l10",
               "who": "learner",
               "de": "Danke, Ihnen auch! Tschüss!",
               "en": "Thanks, you too! Bye!"
@@ -843,6 +1156,16 @@
             "gern"
           ],
           "en": "I'd like two rolls, please."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l5",
+          "options": [
+            "Alles klar. Das macht dann 6,20 Euro.",
+            "Alles klar. Das macht dann 6,12 Euro.",
+            "Alles klar. Das macht dann 16,20 Euro."
+          ],
+          "en": "All right. That comes to 6.20 euros."
         },
         {
           "kind": "match",
@@ -890,6 +1213,22 @@
             "hier"
           ],
           "en": "Can I pay by card here?"
+        },
+        {
+          "kind": "hear_build",
+          "line": "l6",
+          "sentence": "___ ___ ___ ___?",
+          "tiles": [
+            "Kann",
+            "ich",
+            "mit Karte",
+            "bezahlen"
+          ],
+          "en": "Can I pay by card?"
+        },
+        {
+          "kind": "grammar",
+          "pattern": "case.accusative"
         }
       ]
     },
@@ -903,11 +1242,44 @@
       "blurb_en": "Asking where things are, and paying",
       "drawing": "supermarkt",
       "minutes": 4,
+      "course": {
+        "unit": 2,
+        "mission": {
+          "role": {
+            "m": "Verkäufer",
+            "f": "Verkäuferin",
+            "en": "shop assistant"
+          },
+          "situation": {
+            "de": "Du bist im Supermarkt, suchst etwas und bezahlst an der Kasse.",
+            "en": "You're at the supermarket, looking for something, then paying."
+          },
+          "phrases": [
+            {
+              "de": "Wo finde ich …?",
+              "en": "Where do I find …?"
+            },
+            {
+              "de": "Ich kaufe noch …",
+              "en": "I'll also buy …"
+            },
+            {
+              "de": "Mit Karte, bitte.",
+              "en": "By card, please."
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du bist im Supermarkt, ich bin der Verkäufer.",
+            "f": "Wir spielen: Du bist im Supermarkt, ich bin die Verkäuferin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "apfel",
               "de": "Apfel",
               "pos": "noun",
               "en": "apple",
@@ -916,6 +1288,7 @@
               "plural": "Äpfel"
             },
             {
+              "id": "kaese",
               "de": "Käse",
               "pos": "noun",
               "en": "cheese",
@@ -923,6 +1296,7 @@
               "article": "der"
             },
             {
+              "id": "ei",
               "de": "Ei",
               "pos": "noun",
               "en": "egg",
@@ -931,6 +1305,7 @@
               "plural": "Eier"
             },
             {
+              "id": "milch",
               "de": "Milch",
               "pos": "noun",
               "en": "milk",
@@ -938,6 +1313,7 @@
               "article": "die"
             },
             {
+              "id": "kasse",
               "de": "Kasse",
               "pos": "noun",
               "en": "checkout, till",
@@ -946,6 +1322,7 @@
               "plural": "Kassen"
             },
             {
+              "id": "karte",
               "de": "Karte",
               "pos": "noun",
               "en": "card",
@@ -954,6 +1331,7 @@
               "plural": "Karten"
             },
             {
+              "id": "kaufen",
               "de": "kaufen",
               "pos": "verb",
               "en": "to buy",
@@ -964,6 +1342,7 @@
               }
             },
             {
+              "id": "wo_finde_ich",
               "de": "Wo finde ich …?",
               "pos": "phrase",
               "en": "Where can I find …?",
@@ -976,6 +1355,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Verkäufer",
@@ -983,11 +1365,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Kann ich Ihnen helfen?",
               "en": "Can I help you?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -1005,11 +1389,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Die Eier sind dort, neben der Milch.",
               "en": "The eggs are over there, next to the milk."
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -1027,21 +1413,25 @@
               ]
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Der Käse ist hier links.",
               "en": "The cheese is here on the left."
             },
             {
+              "id": "l6",
               "who": "learner",
               "de": "Danke! Ich kaufe noch Äpfel.",
               "en": "Thanks! I'll get some apples too."
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Zahlen Sie bar oder mit Karte?",
               "en": "Are you paying cash or by card?"
             },
             {
+              "id": "l8",
               "who": "learner",
               "choices": [
                 {
@@ -1059,11 +1449,13 @@
               ]
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Das macht 12,40 Euro.",
               "en": "That comes to 12.40 euros."
             },
             {
+              "id": "l10",
               "who": "learner",
               "choices": [
                 {
@@ -1107,6 +1499,16 @@
             "noch"
           ],
           "en": "I'll get some apples too."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l3",
+          "options": [
+            "Die Eier sind dort, neben der Milch.",
+            "Die Eier sind dort, neben dem Käse.",
+            "Die Äpfel sind dort, neben der Milch."
+          ],
+          "en": "The eggs are over there, next to the milk."
         },
         {
           "kind": "match",
@@ -1154,6 +1556,22 @@
             "Käse"
           ],
           "en": "Where is the cheese?"
+        },
+        {
+          "kind": "hear_build",
+          "line": "l5",
+          "sentence": "___ ___ ___ ___.",
+          "tiles": [
+            "Der Käse",
+            "ist",
+            "hier",
+            "links"
+          ],
+          "en": "The cheese is here on the left."
+        },
+        {
+          "kind": "grammar",
+          "pattern": "word_order.question"
         }
       ]
     },
@@ -1167,11 +1585,44 @@
       "blurb_en": "Making plans with friends",
       "drawing": "weekend",
       "minutes": 4,
+      "course": {
+        "unit": 3,
+        "mission": {
+          "role": {
+            "m": "Freund",
+            "f": "Freundin",
+            "en": "friend"
+          },
+          "situation": {
+            "de": "Du machst Pläne für das Wochenende.",
+            "en": "You make plans for the weekend."
+          },
+          "phrases": [
+            {
+              "de": "Am Samstag … ich …",
+              "en": "On Saturday I …"
+            },
+            {
+              "de": "Hast du Zeit?",
+              "en": "Do you have time?"
+            },
+            {
+              "de": "Ja, gern!",
+              "en": "Yes, I'd love to!"
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Wir sind Freunde und machen Pläne für das Wochenende.",
+            "f": "Wir spielen: Wir sind Freunde und machen Pläne für das Wochenende."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "wochenende",
               "de": "Wochenende",
               "article": "das",
               "pos": "noun",
@@ -1180,6 +1631,7 @@
               "drawing": "weekend"
             },
             {
+              "id": "samstag",
               "de": "Samstag",
               "article": "der",
               "pos": "noun",
@@ -1188,6 +1640,7 @@
               "drawing": "saturday"
             },
             {
+              "id": "fahrrad",
               "de": "Fahrrad",
               "article": "das",
               "pos": "noun",
@@ -1196,6 +1649,7 @@
               "drawing": "bicycle"
             },
             {
+              "id": "kino",
               "de": "Kino",
               "article": "das",
               "pos": "noun",
@@ -1204,6 +1658,7 @@
               "drawing": "cinema"
             },
             {
+              "id": "park",
               "de": "Park",
               "article": "der",
               "pos": "noun",
@@ -1212,6 +1667,7 @@
               "drawing": "park"
             },
             {
+              "id": "wetter",
               "de": "Wetter",
               "article": "das",
               "pos": "noun",
@@ -1219,6 +1675,7 @@
               "drawing": "weather"
             },
             {
+              "id": "sonne",
               "de": "Sonne",
               "article": "die",
               "pos": "noun",
@@ -1226,6 +1683,7 @@
               "drawing": "sun"
             },
             {
+              "id": "zeit_haben",
               "de": "Zeit haben",
               "pos": "phrase",
               "en": "to have time",
@@ -1238,6 +1696,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Lea",
@@ -1245,11 +1706,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Hallo! Was machst du am Wochenende?",
               "en": "Hi! What are you doing at the weekend?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -1267,11 +1730,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Ich gehe am Sonntag ins Kino. Kommst du mit?",
               "en": "I'm going to the cinema on Sunday. Do you want to come?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -1289,11 +1754,13 @@
               ]
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Um acht. Hast du am Samstag auch Zeit? Wir können ein Picknick im Park machen.",
               "en": "At eight. Are you free on Saturday too? We can have a picnic in the park."
             },
             {
+              "id": "l6",
               "who": "learner",
               "choices": [
                 {
@@ -1311,11 +1778,13 @@
               ]
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Super! Hoffentlich ist das Wetter schön.",
               "en": "Great! Hopefully the weather will be nice."
             },
             {
+              "id": "l8",
               "who": "learner",
               "choices": [
                 {
@@ -1333,11 +1802,13 @@
               ]
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Dann bis Samstag! Tschüss!",
               "en": "See you on Saturday, then! Bye!"
             },
             {
+              "id": "l10",
               "who": "learner",
               "de": "Bis Samstag! Tschüss!",
               "en": "See you on Saturday! Bye!"
@@ -1382,6 +1853,16 @@
           ]
         },
         {
+          "kind": "hear_pick",
+          "line": "l3",
+          "options": [
+            "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+            "Ich gehe am Samstag ins Kino. Kommst du mit?",
+            "Ich gehe am Sonntag in den Park. Kommst du mit?"
+          ],
+          "en": "I'm going to the cinema on Sunday. Do you want to come?"
+        },
+        {
           "kind": "build",
           "sentence": "___ ___ am Sonntag ___?",
           "tiles": [
@@ -1416,6 +1897,22 @@
             "Picknick"
           ],
           "en": "We're having a picnic in the park."
+        },
+        {
+          "kind": "hear_build",
+          "line": "l6",
+          "sentence": "Ja, ___ ___ ___ ___.",
+          "tiles": [
+            "am Nachmittag",
+            "habe",
+            "ich",
+            "Zeit"
+          ],
+          "en": "Yes, I'm free in the afternoon."
+        },
+        {
+          "kind": "grammar",
+          "pattern": "word_order.verb_second"
         }
       ]
     },
@@ -1429,11 +1926,44 @@
       "blurb_en": "Talking about your family",
       "drawing": "familie",
       "minutes": 4,
+      "course": {
+        "unit": 4,
+        "mission": {
+          "role": {
+            "m": "Freund",
+            "f": "Freundin",
+            "en": "friend"
+          },
+          "situation": {
+            "de": "Du zeigst ein Foto und sprichst über deine Familie.",
+            "en": "You show a photo and talk about your family."
+          },
+          "phrases": [
+            {
+              "de": "Das ist mein Bruder.",
+              "en": "This is my brother."
+            },
+            {
+              "de": "Er ist … Jahre alt.",
+              "en": "He is … years old."
+            },
+            {
+              "de": "Ich habe keine Schwester.",
+              "en": "I don't have a sister."
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du zeigst mir ein Foto von deiner Familie.",
+            "f": "Wir spielen: Du zeigst mir ein Foto von deiner Familie."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "familie",
               "de": "Familie",
               "pos": "noun",
               "en": "family",
@@ -1442,6 +1972,7 @@
               "plural": "Familien"
             },
             {
+              "id": "mutter",
               "de": "Mutter",
               "pos": "noun",
               "en": "mother",
@@ -1450,6 +1981,7 @@
               "plural": "Mütter"
             },
             {
+              "id": "vater",
               "de": "Vater",
               "pos": "noun",
               "en": "father",
@@ -1458,6 +1990,7 @@
               "plural": "Väter"
             },
             {
+              "id": "bruder",
               "de": "Bruder",
               "pos": "noun",
               "en": "brother",
@@ -1466,6 +1999,7 @@
               "plural": "Brüder"
             },
             {
+              "id": "schwester",
               "de": "Schwester",
               "pos": "noun",
               "en": "sister",
@@ -1474,6 +2008,7 @@
               "plural": "Schwestern"
             },
             {
+              "id": "foto",
               "de": "Foto",
               "pos": "noun",
               "en": "photo",
@@ -1482,6 +2017,7 @@
               "plural": "Fotos"
             },
             {
+              "id": "alt",
               "de": "alt",
               "pos": "adjective",
               "en": "old",
@@ -1492,6 +2028,7 @@
               }
             },
             {
+              "id": "arbeiten",
               "de": "arbeiten",
               "pos": "verb",
               "en": "to work",
@@ -1504,6 +2041,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Freundin",
@@ -1511,11 +2051,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Schönes Foto! Ist das deine Familie?",
               "en": "Nice photo! Is that your family?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -1533,21 +2075,25 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Und wer ist das? Ist das dein Bruder?",
               "en": "And who is that? Is that your brother?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "de": "Ja, das ist mein Bruder Leo.",
               "en": "Yes, that's my brother Leo."
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Wie alt ist dein Bruder?",
               "en": "How old is your brother?"
             },
             {
+              "id": "l6",
               "who": "learner",
               "choices": [
                 {
@@ -1565,11 +2111,13 @@
               ]
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Hast du auch eine Schwester?",
               "en": "Do you have a sister too?"
             },
             {
+              "id": "l8",
               "who": "learner",
               "choices": [
                 {
@@ -1587,11 +2135,13 @@
               ]
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Und dein Vater? Was macht er?",
               "en": "And your father? What does he do?"
             },
             {
+              "id": "l10",
               "who": "learner",
               "choices": [
                 {
@@ -1635,6 +2185,16 @@
             "ist"
           ],
           "en": "My brother is twelve years old."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l5",
+          "options": [
+            "Wie alt ist dein Bruder?",
+            "Wie alt ist dein Vater?",
+            "Wer ist dein Bruder?"
+          ],
+          "en": "How old is your brother?"
         },
         {
           "kind": "match",
@@ -1682,6 +2242,22 @@
             "Schwester"
           ],
           "en": "I don't have a sister."
+        },
+        {
+          "kind": "hear_build",
+          "line": "l2",
+          "sentence": "Ja, ___ ___ ___ ___.",
+          "tiles": [
+            "das",
+            "sind",
+            "meine",
+            "Eltern"
+          ],
+          "en": "Yes, those are my parents."
+        },
+        {
+          "kind": "grammar",
+          "pattern": "negation.nicht_kein"
         }
       ]
     },
@@ -1695,11 +2271,44 @@
       "blurb_en": "Saying what hurts",
       "drawing": "doctor",
       "minutes": 5,
+      "course": {
+        "unit": 1,
+        "mission": {
+          "role": {
+            "m": "Arzt",
+            "f": "Ärztin",
+            "en": "doctor"
+          },
+          "situation": {
+            "de": "Du bist krank und sagst in der Praxis, was dir fehlt.",
+            "en": "You're ill and say at the doctor's what's wrong."
+          },
+          "phrases": [
+            {
+              "de": "Ich habe seit gestern …",
+              "en": "Since yesterday I've had …"
+            },
+            {
+              "de": "Mir tut … weh.",
+              "en": "My … hurts."
+            },
+            {
+              "de": "Brauche ich ein Rezept?",
+              "en": "Do I need a prescription?"
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du bist krank und kommst in die Praxis. Ich bin der Arzt.",
+            "f": "Wir spielen: Du bist krank und kommst in die Praxis. Ich bin die Ärztin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "termin",
               "de": "Termin",
               "pos": "noun",
               "en": "appointment",
@@ -1708,6 +2317,7 @@
               "plural": "Termine"
             },
             {
+              "id": "fieber",
               "de": "Fieber",
               "pos": "noun",
               "en": "fever",
@@ -1715,6 +2325,7 @@
               "article": "das"
             },
             {
+              "id": "husten",
               "de": "Husten",
               "pos": "noun",
               "en": "cough",
@@ -1722,6 +2333,7 @@
               "article": "der"
             },
             {
+              "id": "kopf",
               "de": "Kopf",
               "pos": "noun",
               "en": "head",
@@ -1730,6 +2342,7 @@
               "plural": "Köpfe"
             },
             {
+              "id": "rezept",
               "de": "Rezept",
               "pos": "noun",
               "en": "prescription",
@@ -1738,6 +2351,7 @@
               "plural": "Rezepte"
             },
             {
+              "id": "tablette",
               "de": "Tablette",
               "pos": "noun",
               "en": "tablet",
@@ -1746,6 +2360,7 @@
               "plural": "Tabletten"
             },
             {
+              "id": "apotheke",
               "de": "Apotheke",
               "pos": "noun",
               "en": "pharmacy",
@@ -1754,6 +2369,7 @@
               "plural": "Apotheken"
             },
             {
+              "id": "krank",
               "de": "krank",
               "pos": "adjective",
               "en": "ill, sick",
@@ -1764,6 +2380,7 @@
               }
             },
             {
+              "id": "wehtun",
               "de": "wehtun",
               "pos": "verb",
               "en": "to hurt",
@@ -1776,6 +2393,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Ärztin",
@@ -1783,11 +2403,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Guten Tag! Was fehlt Ihnen denn?",
               "en": "Hello! What seems to be the matter?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -1805,21 +2427,25 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Das tut mir leid. Haben Sie schon etwas gegen das Fieber genommen?",
               "en": "I'm sorry. Have you taken anything for the fever yet?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "de": "Ja, gestern Abend habe ich eine Tablette genommen.",
               "en": "Yes, I took a tablet last night."
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Gut. Tut Ihnen auch etwas weh?",
               "en": "Good. Does anything hurt as well?"
             },
             {
+              "id": "l6",
               "who": "learner",
               "choices": [
                 {
@@ -1837,11 +2463,13 @@
               ]
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten dreimal am Tag nach dem Essen.",
               "en": "I'll write you a prescription. Take the tablets three times a day after meals."
             },
             {
+              "id": "l8",
               "who": "learner",
               "choices": [
                 {
@@ -1859,11 +2487,13 @@
               ]
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
               "en": "Yes, of course. Please stay at home until Friday, because you're still ill."
             },
             {
+              "id": "l10",
               "who": "learner",
               "choices": [
                 {
@@ -1881,11 +2511,13 @@
               ]
             },
             {
+              "id": "l11",
               "who": "partner",
               "de": "Gerne. Gute Besserung!",
               "en": "You're welcome. Get well soon!"
             },
             {
+              "id": "l12",
               "who": "learner",
               "de": "Danke! Auf Wiedersehen!",
               "en": "Thanks! Goodbye!"
@@ -1917,6 +2549,16 @@
             "Termin"
           ],
           "en": "I need an appointment."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l7",
+          "options": [
+            "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten dreimal am Tag nach dem Essen.",
+            "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten zweimal am Tag nach dem Essen.",
+            "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten dreimal am Tag vor dem Essen."
+          ],
+          "en": "I'll write you a prescription. Take the tablets three times a day after meals."
         },
         {
           "kind": "match",
@@ -1956,6 +2598,19 @@
           "en": "the pharmacy"
         },
         {
+          "kind": "hear_build",
+          "line": "l8",
+          "sentence": "___ ___ ___ ___ ___?",
+          "tiles": [
+            "Bekomme",
+            "ich",
+            "die Tabletten",
+            "in jeder",
+            "Apotheke"
+          ],
+          "en": "Can I get the tablets at any pharmacy?"
+        },
+        {
           "kind": "build",
           "sentence": "Ich ___ ___ ___ krank.",
           "tiles": [
@@ -1974,6 +2629,20 @@
             "hat"
           ],
           "en": "Yesterday I took a tablet."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l9",
+          "options": [
+            "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+            "Ja, natürlich. Bleiben Sie bitte bis Montag zu Hause, weil Sie noch krank sind.",
+            "Ja, natürlich. Bleiben Sie bitte bis Freitag im Bett, weil Sie noch krank sind."
+          ],
+          "en": "Yes, of course. Please stay at home until Friday, because you're still ill."
+        },
+        {
+          "kind": "grammar",
+          "pattern": "tense.perfekt_auxiliary"
         }
       ]
     },
@@ -1987,11 +2656,44 @@
       "blurb_en": "Buying a ticket",
       "drawing": "station",
       "minutes": 5,
+      "course": {
+        "unit": 2,
+        "mission": {
+          "role": {
+            "m": "Bahnmitarbeiter",
+            "f": "Bahnmitarbeiterin",
+            "en": "ticket clerk"
+          },
+          "situation": {
+            "de": "Du bist am Bahnhof und kaufst eine Fahrkarte.",
+            "en": "You're at the station, buying a ticket."
+          },
+          "phrases": [
+            {
+              "de": "Ich möchte nach … fahren.",
+              "en": "I'd like to go to …"
+            },
+            {
+              "de": "Hin und zurück, bitte.",
+              "en": "A return, please."
+            },
+            {
+              "de": "Wie viel kostet die Fahrkarte?",
+              "en": "How much is the ticket?"
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du bist am Bahnhof, ich bin der Mitarbeiter am Schalter.",
+            "f": "Wir spielen: Du bist am Bahnhof, ich bin die Mitarbeiterin am Schalter."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "zug",
               "de": "Zug",
               "pos": "noun",
               "en": "train",
@@ -2000,6 +2702,7 @@
               "plural": "Züge"
             },
             {
+              "id": "fahrkarte",
               "de": "Fahrkarte",
               "pos": "noun",
               "en": "ticket",
@@ -2008,6 +2711,7 @@
               "plural": "Fahrkarten"
             },
             {
+              "id": "gleis",
               "de": "Gleis",
               "pos": "noun",
               "en": "platform",
@@ -2016,6 +2720,7 @@
               "plural": "Gleise"
             },
             {
+              "id": "abfahrt",
               "de": "Abfahrt",
               "pos": "noun",
               "en": "departure",
@@ -2024,6 +2729,7 @@
               "plural": "Abfahrten"
             },
             {
+              "id": "verspaetung",
               "de": "Verspätung",
               "pos": "noun",
               "en": "delay",
@@ -2032,6 +2738,7 @@
               "plural": "Verspätungen"
             },
             {
+              "id": "schalter",
               "de": "Schalter",
               "pos": "noun",
               "en": "ticket counter",
@@ -2040,6 +2747,7 @@
               "plural": "Schalter"
             },
             {
+              "id": "umsteigen",
               "de": "umsteigen",
               "pos": "verb",
               "en": "to change trains",
@@ -2050,6 +2758,7 @@
               }
             },
             {
+              "id": "hin_und_zurueck",
               "de": "hin und zurück",
               "pos": "phrase",
               "en": "there and back, return",
@@ -2060,6 +2769,7 @@
               }
             },
             {
+              "id": "puenktlich",
               "de": "pünktlich",
               "pos": "adjective",
               "en": "on time",
@@ -2072,6 +2782,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Mitarbeiter",
@@ -2079,11 +2792,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Guten Tag! Wohin möchten Sie fahren?",
               "en": "Hello! Where would you like to go?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -2101,21 +2816,25 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Gern. Wann möchten Sie losfahren, und wann kommen Sie zurück?",
               "en": "Certainly. When would you like to leave, and when are you coming back?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "de": "Heute Nachmittag, und zurück am Sonntag.",
               "en": "This afternoon, and back on Sunday."
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Der Zug um 15:12 Uhr fährt direkt. Sie müssen nicht umsteigen.",
               "en": "The 15:12 train is direct. You don't have to change."
             },
             {
+              "id": "l6",
               "who": "learner",
               "choices": [
                 {
@@ -2133,11 +2852,13 @@
               ]
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Das macht 79 Euro. Möchten Sie auch einen Sitzplatz reservieren?",
               "en": "That's 79 euros. Would you like to reserve a seat as well?"
             },
             {
+              "id": "l8",
               "who": "learner",
               "choices": [
                 {
@@ -2155,11 +2876,13 @@
               ]
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Gern. Hier ist Ihre Fahrkarte.",
               "en": "Certainly. Here's your ticket."
             },
             {
+              "id": "l10",
               "who": "learner",
               "choices": [
                 {
@@ -2177,11 +2900,13 @@
               ]
             },
             {
+              "id": "l11",
               "who": "partner",
               "de": "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 7.",
               "en": "I'm afraid not. It's ten minutes late and leaves from platform 7."
             },
             {
+              "id": "l12",
               "who": "learner",
               "de": "Kein Problem, dann trinke ich noch schnell einen Kaffee.",
               "en": "No problem, then I'll quickly have a coffee."
@@ -2213,6 +2938,16 @@
             "der"
           ],
           "en": "When does the next train to Hamburg leave?"
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l5",
+          "options": [
+            "Der Zug um 15:12 Uhr fährt direkt. Sie müssen nicht umsteigen.",
+            "Der Zug um 15:20 Uhr fährt direkt. Sie müssen nicht umsteigen.",
+            "Der Zug um 15:12 Uhr fährt direkt. Sie müssen einmal umsteigen."
+          ],
+          "en": "The 15:12 train is direct. You don't have to change."
         },
         {
           "kind": "match",
@@ -2252,6 +2987,18 @@
           "en": "the platform"
         },
         {
+          "kind": "hear_build",
+          "line": "l6",
+          "sentence": "___ ___ ___ ___?",
+          "tiles": [
+            "Wie viel",
+            "kostet",
+            "die Fahrkarte",
+            "hin und zurück"
+          ],
+          "en": "How much is a return ticket?"
+        },
+        {
           "kind": "build",
           "sentence": "Der Zug hat ___ ___ ___.",
           "tiles": [
@@ -2270,6 +3017,20 @@
             "bist"
           ],
           "en": "Do you know if the train is on time?"
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l11",
+          "options": [
+            "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 7.",
+            "Leider nicht. Er hat zwanzig Minuten Verspätung und fährt von Gleis 7.",
+            "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 17."
+          ],
+          "en": "I'm afraid not. It's ten minutes late and leaves from platform 7."
+        },
+        {
+          "kind": "grammar",
+          "pattern": "conjugation.modal"
         }
       ]
     },
@@ -2283,11 +3044,44 @@
       "blurb_en": "Viewing a flat and asking questions",
       "drawing": "wohnung",
       "minutes": 5,
+      "course": {
+        "unit": 3,
+        "mission": {
+          "role": {
+            "m": "Vermieter",
+            "f": "Vermieterin",
+            "en": "landlord"
+          },
+          "situation": {
+            "de": "Du siehst dir eine Wohnung an und stellst Fragen.",
+            "en": "You're viewing a flat and asking questions."
+          },
+          "phrases": [
+            {
+              "de": "Ich suche eine Wohnung mit …",
+              "en": "I'm looking for a flat with …"
+            },
+            {
+              "de": "Gibt es …?",
+              "en": "Is there …?"
+            },
+            {
+              "de": "Wie hoch ist die Miete?",
+              "en": "How much is the rent?"
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du siehst dir eine Wohnung an, ich bin der Vermieter.",
+            "f": "Wir spielen: Du siehst dir eine Wohnung an, ich bin die Vermieterin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "wohnung",
               "de": "Wohnung",
               "pos": "noun",
               "en": "flat, apartment",
@@ -2296,6 +3090,7 @@
               "plural": "Wohnungen"
             },
             {
+              "id": "zimmer",
               "de": "Zimmer",
               "pos": "noun",
               "en": "room",
@@ -2304,6 +3099,7 @@
               "plural": "Zimmer"
             },
             {
+              "id": "kueche",
               "de": "Küche",
               "pos": "noun",
               "en": "kitchen",
@@ -2312,6 +3108,7 @@
               "plural": "Küchen"
             },
             {
+              "id": "bad",
               "de": "Bad",
               "pos": "noun",
               "en": "bathroom",
@@ -2320,6 +3117,7 @@
               "plural": "Bäder"
             },
             {
+              "id": "balkon",
               "de": "Balkon",
               "pos": "noun",
               "en": "balcony",
@@ -2328,6 +3126,7 @@
               "plural": "Balkone"
             },
             {
+              "id": "miete",
               "de": "Miete",
               "pos": "noun",
               "en": "rent",
@@ -2336,6 +3135,7 @@
               "plural": "Mieten"
             },
             {
+              "id": "aufzug",
               "de": "Aufzug",
               "pos": "noun",
               "en": "lift, elevator",
@@ -2344,6 +3144,7 @@
               "plural": "Aufzüge"
             },
             {
+              "id": "hell",
               "de": "hell",
               "pos": "adjective",
               "en": "bright, light",
@@ -2354,6 +3155,7 @@
               }
             },
             {
+              "id": "mieten",
               "de": "mieten",
               "pos": "verb",
               "en": "to rent",
@@ -2366,6 +3168,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Vermieterin",
@@ -2373,11 +3178,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Guten Tag! Sie kommen wegen der Anzeige, oder?",
               "en": "Hello! You're here about the ad, aren't you?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -2395,11 +3202,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Kommen Sie herein. Hier ist die Küche, und links ist das Bad.",
               "en": "Come in. Here's the kitchen, and on the left is the bathroom."
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -2417,11 +3226,13 @@
               ]
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
               "en": "Yes, the living room has a small balcony onto the garden."
             },
             {
+              "id": "l6",
               "who": "learner",
               "choices": [
                 {
@@ -2439,21 +3250,25 @@
               ]
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Die Miete ist 850 Euro im Monat, ohne Nebenkosten.",
               "en": "The rent is 850 euros a month, not including bills."
             },
             {
+              "id": "l8",
               "who": "learner",
               "de": "Das ist nicht billig, aber die Wohnung gefällt mir wirklich gut.",
               "en": "That's not cheap, but I really like the flat."
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Möchten Sie die Wohnung mieten? Dann brauche ich noch ein paar Unterlagen von Ihnen.",
               "en": "Would you like to rent the flat? Then I'll need a few documents from you."
             },
             {
+              "id": "l10",
               "who": "learner",
               "choices": [
                 {
@@ -2471,11 +3286,13 @@
               ]
             },
             {
+              "id": "l11",
               "who": "partner",
               "de": "Sehr gut. Übrigens gibt es im Haus auch einen Aufzug.",
               "en": "Very good. By the way, there's also a lift in the building."
             },
             {
+              "id": "l12",
               "who": "learner",
               "de": "Perfekt! Vielen Dank, dann melde ich mich morgen.",
               "en": "Perfect! Thank you very much, I'll be in touch tomorrow."
@@ -2507,6 +3324,16 @@
             "sehr"
           ],
           "en": "I like the flat very much."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l7",
+          "options": [
+            "Die Miete ist 850 Euro im Monat, ohne Nebenkosten.",
+            "Die Miete ist 815 Euro im Monat, ohne Nebenkosten.",
+            "Die Miete ist 580 Euro im Monat, ohne Nebenkosten."
+          ],
+          "en": "The rent is 850 euros a month, not including bills."
         },
         {
           "kind": "match",
@@ -2546,6 +3373,19 @@
           "en": "the room"
         },
         {
+          "kind": "hear_build",
+          "line": "l2",
+          "sentence": "Ja, genau. ___ ___ ___ ___ ___.",
+          "tiles": [
+            "Ich",
+            "suche",
+            "eine Wohnung",
+            "mit zwei",
+            "Zimmern"
+          ],
+          "en": "Yes, exactly. I'm looking for a flat with two rooms."
+        },
+        {
           "kind": "build",
           "sentence": "Ich ___ ___ ___ morgen schicken.",
           "tiles": [
@@ -2564,6 +3404,20 @@
             "klein"
           ],
           "en": "The kitchen is bright because it has two big windows."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l5",
+          "options": [
+            "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+            "Ja, das Wohnzimmer hat einen großen Balkon zum Garten.",
+            "Ja, das Schlafzimmer hat einen kleinen Balkon zum Garten."
+          ],
+          "en": "Yes, the living room has a small balcony onto the garden."
+        },
+        {
+          "kind": "grammar",
+          "pattern": "adjective.ending"
         }
       ]
     },
@@ -2577,11 +3431,44 @@
       "blurb_en": "Arranging an appointment on the phone",
       "drawing": "telefon",
       "minutes": 5,
+      "course": {
+        "unit": 4,
+        "mission": {
+          "role": {
+            "m": "Friseur",
+            "f": "Friseurin",
+            "en": "hairdresser"
+          },
+          "situation": {
+            "de": "Du rufst im Friseursalon an und machst einen Termin.",
+            "en": "You call the hair salon and make an appointment."
+          },
+          "phrases": [
+            {
+              "de": "Ich möchte gern einen Termin.",
+              "en": "I'd like an appointment."
+            },
+            {
+              "de": "Geht es auch am Nachmittag?",
+              "en": "Is the afternoon possible too?"
+            },
+            {
+              "de": "Das passt mir gut.",
+              "en": "That suits me well."
+            }
+          ],
+          "opening": {
+            "m": "Wir spielen: Du rufst im Friseursalon an, ich bin der Friseur.",
+            "f": "Wir spielen: Du rufst im Friseursalon an, ich bin die Friseurin."
+          }
+        }
+      },
       "steps": [
         {
           "kind": "words",
           "words": [
             {
+              "id": "telefon",
               "de": "Telefon",
               "pos": "noun",
               "en": "phone",
@@ -2590,6 +3477,7 @@
               "plural": "Telefone"
             },
             {
+              "id": "nummer",
               "de": "Nummer",
               "pos": "noun",
               "en": "number",
@@ -2598,6 +3486,7 @@
               "plural": "Nummern"
             },
             {
+              "id": "woche",
               "de": "Woche",
               "pos": "noun",
               "en": "week",
@@ -2606,6 +3495,7 @@
               "plural": "Wochen"
             },
             {
+              "id": "vormittag",
               "de": "Vormittag",
               "pos": "noun",
               "en": "morning",
@@ -2614,6 +3504,7 @@
               "plural": "Vormittage"
             },
             {
+              "id": "nachmittag",
               "de": "Nachmittag",
               "pos": "noun",
               "en": "afternoon",
@@ -2622,6 +3513,7 @@
               "plural": "Nachmittage"
             },
             {
+              "id": "kalender",
               "de": "Kalender",
               "pos": "noun",
               "en": "calendar, diary",
@@ -2630,6 +3522,7 @@
               "plural": "Kalender"
             },
             {
+              "id": "anrufen",
               "de": "anrufen",
               "pos": "verb",
               "en": "to call",
@@ -2640,6 +3533,7 @@
               }
             },
             {
+              "id": "passen",
               "de": "passen",
               "pos": "verb",
               "en": "to suit, to work for",
@@ -2650,6 +3544,7 @@
               }
             },
             {
+              "id": "absagen",
               "de": "absagen",
               "pos": "verb",
               "en": "to cancel",
@@ -2662,6 +3557,9 @@
           ]
         },
         {
+          "kind": "listen"
+        },
+        {
           "kind": "dialogue",
           "partner": {
             "de": "Friseursalon",
@@ -2669,11 +3567,13 @@
           },
           "lines": [
             {
+              "id": "l1",
               "who": "partner",
               "de": "Friseursalon Becker, guten Tag. Was kann ich für Sie tun?",
               "en": "Becker hair salon, good afternoon. What can I do for you?"
             },
             {
+              "id": "l2",
               "who": "learner",
               "choices": [
                 {
@@ -2691,11 +3591,13 @@
               ]
             },
             {
+              "id": "l3",
               "who": "partner",
               "de": "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
               "en": "Certainly. Does next Tuesday morning suit you, at about ten?"
             },
             {
+              "id": "l4",
               "who": "learner",
               "choices": [
                 {
@@ -2713,11 +3615,13 @@
               ]
             },
             {
+              "id": "l5",
               "who": "partner",
               "de": "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
               "en": "In the afternoon I've still got something free on Wednesday at half past three."
             },
             {
+              "id": "l6",
               "who": "learner",
               "choices": [
                 {
@@ -2735,21 +3639,25 @@
               ]
             },
             {
+              "id": "l7",
               "who": "partner",
               "de": "Prima. Wie ist Ihr Name, bitte?",
               "en": "Great. What's your name, please?"
             },
             {
+              "id": "l8",
               "who": "learner",
               "de": "Mein Name ist Alex Novak. Soll ich ihn buchstabieren?",
               "en": "My name is Alex Novak. Shall I spell it?"
             },
             {
+              "id": "l9",
               "who": "partner",
               "de": "Nein, danke. Und wenn Sie nicht kommen können, rufen Sie bitte einen Tag vorher an.",
               "en": "No, thanks. And if you can't come, please call a day before."
             },
             {
+              "id": "l10",
               "who": "learner",
               "choices": [
                 {
@@ -2767,11 +3675,13 @@
               ]
             },
             {
+              "id": "l11",
               "who": "partner",
               "de": "Wunderbar. Dann sehen wir uns am Mittwoch. Auf Wiederhören!",
               "en": "Wonderful. Then see you on Wednesday. Goodbye!"
             },
             {
+              "id": "l12",
               "who": "learner",
               "de": "Vielen Dank für Ihre Hilfe, auf Wiederhören!",
               "en": "Thank you for your help, goodbye!"
@@ -2803,6 +3713,16 @@
             "arbeiten"
           ],
           "en": "In the morning I have to work."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l3",
+          "options": [
+            "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
+            "Gern. Passt Ihnen nächste Woche Donnerstag am Vormittag, so gegen zehn Uhr?",
+            "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen elf Uhr?"
+          ],
+          "en": "Certainly. Does next Tuesday morning suit you, at about ten?"
         },
         {
           "kind": "match",
@@ -2842,6 +3762,19 @@
           "en": "the afternoon"
         },
         {
+          "kind": "hear_build",
+          "line": "l6",
+          "sentence": "___ ___ ___ ___ ___.",
+          "tiles": [
+            "Mittwoch",
+            "um halb vier",
+            "passt",
+            "mir",
+            "sehr gut"
+          ],
+          "en": "Wednesday at half past three suits me very well."
+        },
+        {
           "kind": "build",
           "sentence": "Bitte ___ ___ ___ vorher an.",
           "tiles": [
@@ -2860,6 +3793,20 @@
             "sagen"
           ],
           "en": "If I can't come, I'll cancel in good time."
+        },
+        {
+          "kind": "hear_pick",
+          "line": "l5",
+          "options": [
+            "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
+            "Am Nachmittag habe ich am Mittwoch um halb fünf noch etwas frei.",
+            "Am Nachmittag habe ich am Montag um halb vier noch etwas frei."
+          ],
+          "en": "In the afternoon I've still got something free on Wednesday at half past three."
+        },
+        {
+          "kind": "grammar",
+          "pattern": "separable.prefix"
         }
       ]
     },

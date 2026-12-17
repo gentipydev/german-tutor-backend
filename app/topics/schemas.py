@@ -2,7 +2,11 @@
 
 A topic comes in one of two formats:
 
-- **training** (A0–A2): its words, a dialogue, then exercises;
+- **training** (A0–A2): its words, a dialogue, then exercises. As a unit
+  of the course (2026-12-17) it also has its dialogue to listen to
+  (`listen`), listening exercises among the others (`hear_pick`,
+  `hear_build`, `hear_word`), a grammar card that fits it (`grammar`), and
+  `course`: its place in its level and the mission of its Sprechzeit;
 - **prepare** ("Gespräch vorbereiten", B1–C2): a text to read with a few
   questions, key expressions, exercises, then the arguments for both sides
   of the question.
@@ -39,6 +43,11 @@ TOPIC_ID = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
 # so new content never breaks an older app.
 DrawingId = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{1,40}$")]
 
+# A word's or a dialogue line's id within its topic: what its recording is
+# named after (`<topic>/w_<id>`, `<topic>/l_<id>`), so it stays when the
+# text around it moves.
+ClipId = Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,30}$")]
+
 _Text = Annotated[str, Field(min_length=1, max_length=200)]
 _Short = Annotated[str, Field(min_length=1, max_length=80)]
 
@@ -66,6 +75,7 @@ class Word(_Strict):
     article if it's a noun, what it means, its drawing, and for a verb or a
     phrase the line of the dialogue that uses it."""
 
+    id: ClipId | None = None
     de: Annotated[str, Field(min_length=1, max_length=60)]
     article: Article | None = None
     pos: Pos
@@ -73,6 +83,11 @@ class Word(_Strict):
     en: _Short
     drawing: DrawingId | None = None
     example: Example | None = None
+
+    @property
+    def full(self) -> str:
+        """With its article, as it is read out: "die Kasse"."""
+        return f"{self.article} {self.de}" if self.article else self.de
 
     @model_validator(mode="after")
     def _noun_has_article(self) -> "Word":
@@ -113,10 +128,21 @@ class Line(_Strict):
     theirs), or a point where the learner picks their reply from three, the
     right one first."""
 
+    id: ClipId | None = None
     who: Literal["partner", "learner"]
     de: _Text | None = None
     en: _Text | None = None
     choices: Annotated[list[Choice], Field(min_length=3, max_length=3)] | None = None
+
+    @property
+    def said(self) -> str:
+        """What is said here: the line, or the right reply at a choice (what
+        its recording says)."""
+        return self.de if self.de is not None else self.choices[0].de
+
+    @property
+    def said_en(self) -> str:
+        return self.en if self.en is not None else self.choices[0].en
 
     @model_validator(mode="after")
     def _said_or_chosen(self) -> "Line":
@@ -227,6 +253,139 @@ class MatchStep(_Strict):
                               or len({p.drawing for p in self.pairs}) != len(self.pairs)):
             raise ValueError("a picture match has a different drawing for every pair")
         return self
+
+
+# ---- The course's stations (A0–A2, 2026-12-17) -------------------------------------------
+
+class ListenStep(_Strict):
+    """Hören: the topic's dialogue as a scene, heard line by line (the right
+    reply at every choice). It has no content of its own: it is the
+    dialogue's, in the recorded voice."""
+
+    kind: Literal["listen"] = "listen"
+
+
+class HearPickStep(_Strict):
+    """Was hörst du? A line of the dialogue plays (`line`, its id); its text
+    among three, the right one first."""
+
+    kind: Literal["hear_pick"] = "hear_pick"
+    line: ClipId
+    options: Annotated[list[_Text], Field(min_length=3, max_length=3)]
+    en: _Text | None = None
+
+    @model_validator(mode="after")
+    def _different(self) -> "HearPickStep":
+        if len(set(self.options)) != 3:
+            raise ValueError("three different texts")
+        return self
+
+
+class HearBuildStep(_Strict):
+    """Hör und bau: a line of the dialogue plays; the learner builds it. As
+    a build: a sentence with slots and its tiles in the right order; filled
+    in, it is the line."""
+
+    kind: Literal["hear_build"] = "hear_build"
+    line: ClipId
+    sentence: _Text
+    tiles: Annotated[list[_Short], Field(min_length=2, max_length=6)]
+    en: _Text | None = None
+
+    @model_validator(mode="after")
+    def _a_tile_per_slot(self) -> "HearBuildStep":
+        if self.sentence.count(SLOT) != len(self.tiles):
+            raise ValueError("one tile per slot")
+        if len(set(self.tiles)) != len(self.tiles):
+            raise ValueError("different tiles")
+        return self
+
+    @property
+    def built(self) -> str:
+        """The sentence with its tiles in their slots."""
+        out = self.sentence
+        for tile in self.tiles:
+            out = out.replace(SLOT, tile, 1)
+        return out
+
+
+class HearWordStep(_Strict):
+    """Welches Wort? (A0) A word plays (`word`, its id); its drawing among
+    three words' drawings (`options`, word ids, the right one first)."""
+
+    kind: Literal["hear_word"] = "hear_word"
+    word: ClipId
+    options: Annotated[list[ClipId], Field(min_length=3, max_length=3)]
+
+    @model_validator(mode="after")
+    def _right_first(self) -> "HearWordStep":
+        if self.options[0] != self.word or len(set(self.options)) != 3:
+            raise ValueError("three different words, the one heard first")
+        return self
+
+
+class GrammarStep(_Strict):
+    """Grammatik: the grammar card that fits the unit, by its pattern in
+    the brain's catalog (one that counts from A1 or A2). The card itself is
+    content of its own (the set `grammar`)."""
+
+    kind: Literal["grammar"] = "grammar"
+    pattern: Annotated[str, Field(pattern=r"^[a-z_]+\.[a-z0-9_]+$")]
+
+    @model_validator(mode="after")
+    def _a_card_there_is(self) -> "GrammarStep":
+        from app.brain.catalog import CATALOG
+
+        found = CATALOG.get(self.pattern)
+        if found is None or found.min_level not in (CefrLevel.A1, CefrLevel.A2):
+            raise ValueError(f"{self.pattern}: not a pattern with a card (A1 or A2)")
+        return self
+
+
+class BothForms(_Strict):
+    """A German text in the form a masculine and a feminine tutor says it
+    ("ich bin der Kellner", "ich bin die Kellnerin")."""
+
+    m: _Text
+    f: _Text
+
+
+class Role(_Strict):
+    """Who the tutor plays: the noun alone, for "Emma als Kellnerin"."""
+
+    m: _Short
+    f: _Short
+    en: _Short
+
+
+class Phrase(_Strict):
+    de: _Short
+    en: _Short
+
+
+class Mission(_Strict):
+    """A unit's Sprechzeit: who the tutor plays, the situation (as the
+    learner reads it), three things the learner should manage to say, and
+    the one sentence the tutor sets the scene with."""
+
+    role: Role
+    situation: Example
+    phrases: Annotated[list[Phrase], Field(min_length=3, max_length=3)]
+    opening: BothForms
+
+    @model_validator(mode="after")
+    def _different(self) -> "Mission":
+        if len({p.de for p in self.phrases}) != 3:
+            raise ValueError("three different phrases")
+        return self
+
+
+class Course(_Strict):
+    """A topic as a unit of the course: its place in its level (1 is the
+    first), and its mission."""
+
+    unit: Annotated[int, Field(ge=1, le=20)]
+    mission: Mission
 
 
 # ---- "Gespräch vorbereiten" (B1–C2) ---------------------------------------------------
@@ -359,12 +518,22 @@ class ArgueStep(_Strict):
 
 Step = Annotated[
     WordsStep | DialogueStep | GapStep | BuildStep | ArticleStep | MatchStep
-    | ReadingStep | ExpressionsStep | ChoiceStep | ArgueStep,
+    | ReadingStep | ExpressionsStep | ChoiceStep | ArgueStep
+    | ListenStep | HearPickStep | HearBuildStep | HearWordStep | GrammarStep,
     Field(discriminator="kind"),
 ]
 
 TRAINING_EXERCISES = frozenset({"gap", "build", "article", "match"})
 PREPARE_EXERCISES = frozenset({"gap", "build", "choice"})
+# The listening exercises, among a unit's others.
+LISTENING_EXERCISES = frozenset({"hear_pick", "hear_build", "hear_word"})
+
+# The kinds every app can show (those from before the course, which drop a
+# whole topic over a kind they don't know): what the sets `topics` and
+# `topics.v2` hold. The course's kinds go out with `topics.v3` alone.
+CLASSIC_KINDS = frozenset({"words", "dialogue", "gap", "build", "article", "match",
+                           "reading", "expressions", "choice", "argue"})
+COURSE_KINDS = frozenset({"listen", "grammar"}) | LISTENING_EXERCISES
 
 
 def questions_in(step) -> int:
@@ -372,7 +541,8 @@ def questions_in(step) -> int:
     each gap, sentence, article and choice, each pair, each question on the
     text, the arguments' five. The words and expressions are only met."""
     match step:
-        case WordsStep() | ExpressionsStep():
+        case WordsStep() | ExpressionsStep() | ListenStep() | GrammarStep():
+            # Met, heard to the end, or a card with exercises of its own.
             return 0
         case DialogueStep():
             return step.choice_points
@@ -405,7 +575,9 @@ class TopicContent(_Strict):
     blurb_en: Annotated[str, Field(min_length=1, max_length=120)]
     drawing: DrawingId
     minutes: Annotated[int, Field(ge=1, le=30)]
-    steps: Annotated[list[Step], Field(min_length=4, max_length=12)]
+    # As a unit of the course (A0–A2); None: a topic outside it.
+    course: Course | None = None
+    steps: Annotated[list[Step], Field(min_length=4, max_length=16)]
 
     @model_validator(mode="after")
     def _its_format(self) -> "TopicContent":
@@ -413,10 +585,18 @@ class TopicContent(_Strict):
         if format_of(kinds) != self.format:
             raise ValueError(f"a {self.format} topic's steps are of the other format")
         if self.format == "training":
-            if kinds[:2] != ["words", "dialogue"]:
-                raise ValueError("a training starts with its words, then its dialogue")
-            if not set(kinds[2:]) <= TRAINING_EXERCISES or len(kinds) < 3:
-                raise ValueError("after the dialogue: exercises only")
+            # words, [listen], dialogue, exercises, [grammar]
+            rest = kinds[1:]
+            if rest[:1] == ["listen"]:
+                rest = rest[1:]
+            if kinds[:1] != ["words"] or rest[:1] != ["dialogue"]:
+                raise ValueError("a training starts with its words, then its dialogue "
+                                 "(heard first, as a unit)")
+            exercises = rest[1:-1] if rest[-1:] == ["grammar"] else rest[1:]
+            if not exercises or not set(exercises) <= (TRAINING_EXERCISES
+                                                        | LISTENING_EXERCISES):
+                raise ValueError("after the dialogue: exercises only, then at most "
+                                 "the grammar card")
         else:
             if kinds[:2] != ["reading", "expressions"] or kinds[-1] != "argue":
                 raise ValueError("a preparation: reading, expressions, exercises, "
@@ -425,6 +605,45 @@ class TopicContent(_Strict):
             if not middle or not set(middle) <= PREPARE_EXERCISES:
                 raise ValueError("between the expressions and the arguments: "
                                  "exercises only")
+            if self.course is not None:
+                raise ValueError("only a training is a unit of the course")
+        return self
+
+    @model_validator(mode="after")
+    def _its_ids(self) -> "TopicContent":
+        """Ids are a topic's own: each word's and each line's once; what a
+        listening exercise names is there, and says what the exercise
+        shows. A unit of the course has them all."""
+        words = {w.id: w for w in self.words if w.id is not None}
+        lines = {line.id: line for line in self.lines if line.id is not None}
+        if len(words) != sum(w.id is not None for w in self.words):
+            raise ValueError("every word id once")
+        if len(lines) != sum(line.id is not None for line in self.lines):
+            raise ValueError("every line id once")
+        if self.course is not None and (len(words) != len(self.words)
+                                        or len(lines) != len(self.lines)):
+            raise ValueError("a unit's words and lines all have their ids")
+        for step in self.steps:
+            match step:
+                case HearPickStep():
+                    line = lines.get(step.line)
+                    if line is None or step.options[0] != line.said:
+                        raise ValueError(f"hear_pick {step.line}: its first text is "
+                                         "the line's")
+                case HearBuildStep():
+                    line = lines.get(step.line)
+                    if line is None or step.built != line.said:
+                        raise ValueError(f"hear_build {step.line}: built, it is the line")
+                case HearWordStep():
+                    heard = [words.get(i) for i in step.options]
+                    if any(w is None or w.drawing is None for w in heard) or len(
+                            {w.drawing for w in heard}) != 3:
+                        raise ValueError(f"hear_word {step.word}: three of the topic's "
+                                         "words, each with its own drawing")
+                case ListenStep():
+                    if len(lines) != len(self.lines):
+                        raise ValueError("a dialogue to listen to has an id on "
+                                         "every line")
         return self
 
     @property
@@ -432,8 +651,28 @@ class TopicContent(_Strict):
         return sum(questions_in(s) for s in self.steps)
 
     @property
+    def classic_steps(self) -> list:
+        """Its steps of the kinds every app can show."""
+        return [s for s in self.steps if s.kind in CLASSIC_KINDS]
+
+    @property
+    def classic_questions(self) -> int:
+        """What a go scores in an app that shows the classic kinds alone."""
+        return sum(questions_in(s) for s in self.classic_steps)
+
+    @property
     def words(self) -> list[Word]:
         return [w for s in self.steps if isinstance(s, WordsStep) for w in s.words]
+
+    @property
+    def lines(self) -> list[Line]:
+        """Its dialogue's lines."""
+        return [line for s in self.steps if isinstance(s, DialogueStep) for line in s.lines]
+
+    @property
+    def grammar(self) -> str | None:
+        """The pattern of its grammar card; None: no card fits it."""
+        return next((s.pattern for s in self.steps if isinstance(s, GrammarStep)), None)
 
     @property
     def expressions(self) -> list[Expression]:
@@ -441,8 +680,9 @@ class TopicContent(_Strict):
 
     @property
     def keepable(self) -> list[Word]:
-        """What "Merken" can keep in the learner's notebook: the words, and
-        the expressions as phrases with their meaning."""
+        """What goes into the learner's notebook with the topic (and what
+        "Merken" could keep): the words, and the expressions as phrases with
+        their meaning."""
         return [*self.words, *(Word(de=e.de, pos="phrase", en=e.en)
                                for e in self.expressions)]
 
@@ -510,3 +750,20 @@ class SaveWordIn(BaseModel):
 class SaveWordOut(BaseModel):
     status: Literal["saved", "already"]
     saved_at: datetime | None  # when it was kept (now, or before)
+
+
+class StationIn(BaseModel):
+    """A station of a topic is done (app/topics/stations.py). `at`: when,
+    by the phone (never taken as later than now; absent: now)."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    station: Annotated[str, Field(pattern=r"^[a-z_]{1,20}$")]
+    at: datetime | None = None
+
+
+class StationOut(BaseModel):
+    station: str
+    first_done_at: datetime
+    done_at: datetime  # the last time
+    times: int

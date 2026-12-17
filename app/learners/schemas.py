@@ -9,7 +9,7 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from enum import StrEnum
 from functools import cache
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 from uuid import UUID
 from zoneinfo import available_timezones
 
@@ -44,6 +44,8 @@ class LevelSource(StrEnum):
     SELF_REPORTED = "self_reported"
     PLACEMENT = "placement"
     TUTOR = "tutor"
+    # The course's level check, passed, and the next level accepted.
+    COURSE = "course"
 
 
 class Goal(StrEnum):
@@ -358,6 +360,9 @@ class LearnerPatch(BaseModel):
     other_languages: Annotated[list[LanguageCode], Field(max_length=10)] | None = None
     timezone: str | None = None
     level: CefrLevel | None = None
+    # With `level` only: the level comes from the course's level check
+    # ("course"). Without it, a level sent is the learner's own word.
+    level_source: Literal[LevelSource.COURSE] | None = None
     target_level: CefrLevel | None = None
     target_date: date | None = None
     goals: Annotated[list[Goal], Field(max_length=len(Goal))] | None = None
@@ -385,6 +390,8 @@ class LearnerPatch(BaseModel):
         for name in self.model_fields_set & _NOT_NULL:
             if getattr(self, name) is None:
                 raise ValueError(f"{name} cannot be null")
+        if self.level_source is not None and self.level is None:
+            raise ValueError("level_source says where `level` comes from: send both")
         return self
 
     def apply(self, learner: Learner, now: datetime,
@@ -398,9 +405,11 @@ class LearnerPatch(BaseModel):
         at = min(edited_at or now, now)
         times = dict(learner.edited_at)
         patch = self._newer_than(times, at)
-        changes = patch.model_dump(exclude_unset=True, exclude={"preferences", "onboarded"})
+        changes = patch.model_dump(exclude_unset=True,
+                                   exclude={"preferences", "onboarded", "level_source"})
         if "level" in changes:
-            changes["level_source"] = LevelSource.SELF_REPORTED
+            # Their own word, unless the course's level check set it.
+            changes["level_source"] = patch.level_source or LevelSource.SELF_REPORTED
         if patch.preferences is not None:
             merged = learner.preferences.model_dump(exclude_none=True) | (
                 patch.preferences.model_dump(exclude_unset=True)
@@ -413,7 +422,7 @@ class LearnerPatch(BaseModel):
             changes["onboarded_at"] = now
         elif patch.onboarded is False:
             changes["onboarded_at"] = None
-        for name in patch.model_fields_set - {"preferences"}:
+        for name in patch.model_fields_set - {"preferences", "level_source"}:
             times[name] = at
         if patch.preferences is not None:
             for name in patch.preferences.model_fields_set:
@@ -429,8 +438,10 @@ class LearnerPatch(BaseModel):
             edited = times.get(name)
             return edited is not None and edited > at
 
+        # `level_source` goes where `level` goes.
         fields = {name: getattr(self, name) for name in self.model_fields_set
-                  if name != "preferences" and not later(name)}
+                  if name != "preferences"
+                  and not later("level" if name == "level_source" else name)}
         dropped = len(fields) < len(self.model_fields_set - {"preferences"})
         if self.preferences is not None:
             sent = self.preferences.model_fields_set

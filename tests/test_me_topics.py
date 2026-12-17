@@ -9,7 +9,9 @@ from app.topics.content import topics
 from tests.conftest import bearer, make_token
 
 IDS = [t.id for t in topics()]
-TOTAL = {t.id: t.questions for t in topics()}
+# As an app from before the course counts (tests/test_course.py has a unit's
+# whole count).
+TOTAL = {t.id: t.classic_questions for t in topics()}
 
 
 def learner(learners, level: str = "A2"):
@@ -22,8 +24,9 @@ def test_every_topic_in_order_with_nothing_done_yet(client, learners):
     _, h = learner(learners)
     r = client.get("/v1/me/topics", headers=h)
     assert r.status_code == 200, r.text
+    # (With the course: each topic's stations done, none yet.)
     assert r.json() == {"help": False, "topics": [
-        {"id": t, "progress": None, "saved": []} for t in IDS]}
+        {"id": t, "progress": None, "saved": [], "stations": {}} for t in IDS]}
 
 
 def test_results_and_kept_words_are_the_ones_the_old_routes_show(client, learners):

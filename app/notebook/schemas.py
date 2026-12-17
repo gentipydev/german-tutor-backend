@@ -63,7 +63,13 @@ class WordItem(BaseModel):
     article: str | None
     pos: str
     gloss: str | None
-    source: Literal["taught", "asked", "saved"]
+    # How it came: the tutor taught it, the learner asked, asked to keep it,
+    # or it came with a topic they finished.
+    source: Literal["taught", "asked", "saved", "topic"]
+    # The topic it belongs to ("Aus dem Thema: Im Supermarkt"), whatever its
+    # source; null: none (or a topic that is gone).
+    topic_id: str | None = None
+    topic_title: str | None = None
     saved: bool
     saved_at: datetime | None
     times_seen: int

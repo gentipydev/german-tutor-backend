@@ -6,9 +6,13 @@ English help come with GET /v1/me/topics). Its `version` is a hash of exactly
 what is served, so it changes when (and only when) the content does, the
 same on every server instance; it is the route's ETag.
 
-It comes in two sets. `topics` is what apps from before round 2 can show:
+It comes in three sets. `topics` is what apps from before round 2 can show:
 the trainings (A0–A2) alone. `topics.v2` (`?v=2`) is every format, the
-preparations for a conversation (B1–C2) too. The manifest names both.
+preparations for a conversation (B1–C2) too. Both hold the classic step
+kinds alone, with their counts: an app from before the course drops a whole
+topic over a kind it doesn't know. `topics.v3` (`?v=3`, the course,
+2026-12-17) is everything: every kind (Hören, the listening exercises,
+Grammatik) and each unit's `course`. The manifest names all three.
 
 The content is read from the database (seeded from content.json) and kept
 in this process for `ttl` seconds: a content migration reaches the app
@@ -24,10 +28,11 @@ from dataclasses import dataclass, field
 from pydantic import BaseModel
 
 from app.learners.schemas import CefrLevel
-from app.topics.schemas import Format, Step, TopicContent
+from app.topics.schemas import Course, Format, Step, TopicContent
 
 SET = "topics"  # the trainings: what apps before round 2 can show
 SET_V2 = "topics.v2"  # every format
+SET_V3 = "topics.v3"  # every format and every kind, with the course
 
 # What each set holds.
 FORMATS_V1: frozenset[str] = frozenset({"training"})
@@ -57,14 +62,39 @@ class TopicsContent(BaseModel):
     topics: list[ContentTopic]
 
 
+class CourseTopic(ContentTopic):
+    """A topic as the set `topics.v3` holds it: every step, and as a unit
+    of the course its place and mission."""
+
+    course: Course | None = None
+
+
+class CourseContent(BaseModel):
+    """The set `topics.v3`."""
+
+    version: str
+    topics: list[CourseTopic]
+
+
 def served(topics: Iterable[TopicContent],
            formats: frozenset[str] = FORMATS_V1) -> list[ContentTopic]:
-    """The topics of these formats, as the app keeps them, in order."""
+    """The topics of these formats, as the app keeps them, in order: their
+    steps of the classic kinds, and the counts of those."""
     return [ContentTopic(id=t.id, level=t.level, format=t.format, title_de=t.title_de,
                          title_en=t.title_en, blurb_de=t.blurb_de, blurb_en=t.blurb_en,
-                         drawing=t.drawing, minutes=t.minutes, step_count=len(t.steps),
-                         questions=t.questions, steps=t.steps)
+                         drawing=t.drawing, minutes=t.minutes,
+                         step_count=len(t.classic_steps),
+                         questions=t.classic_questions, steps=t.classic_steps)
             for t in topics if t.format in formats]
+
+
+def served_course(topics: Iterable[TopicContent]) -> list[CourseTopic]:
+    """Every topic whole, in order: what the set `topics.v3` holds."""
+    return [CourseTopic(id=t.id, level=t.level, format=t.format, title_de=t.title_de,
+                        title_en=t.title_en, blurb_de=t.blurb_de, blurb_en=t.blurb_en,
+                        drawing=t.drawing, minutes=t.minutes, step_count=len(t.steps),
+                        questions=t.questions, steps=t.steps, course=t.course)
+            for t in topics]
 
 
 def version_of(topics: list[ContentTopic]) -> str:
@@ -80,12 +110,18 @@ def body_of(topics: Iterable[TopicContent],
     return TopicsContent(version=version_of(content), topics=content)
 
 
+def course_body_of(topics: Iterable[TopicContent]) -> CourseContent:
+    content = served_course(topics)
+    return CourseContent(version=version_of(content), topics=content)
+
+
 @dataclass(frozen=True)
 class TopicsSnapshot:
     topics: tuple[TopicContent, ...]
     body: TopicsContent  # the set `topics`: the trainings
     body_v2: TopicsContent | None = None  # the set `topics.v2`: every format
     by_id: dict[str, TopicContent] = field(default_factory=dict)
+    body_v3: CourseContent | None = None  # the set `topics.v3`: the course
 
     @property
     def version(self) -> str:
@@ -95,9 +131,14 @@ class TopicsSnapshot:
     def everything(self) -> TopicsContent:
         return self.body_v2 or body_of(self.topics, FORMATS_V2)
 
+    @property
+    def course(self) -> CourseContent:
+        return self.body_v3 or course_body_of(self.topics)
+
     def versions(self) -> dict[str, str]:
         """Each set's version, as the manifest names them."""
-        return {SET: self.version, SET_V2: self.everything.version}
+        return {SET: self.version, SET_V2: self.everything.version,
+                SET_V3: self.course.version}
 
     def words(self) -> list[tuple[str, str]]:
         """What every topic can keep in the notebook (its words and
@@ -130,7 +171,8 @@ class ContentCache:
             topics = tuple(await load())
             self._snapshot = TopicsSnapshot(topics, body_of(topics, FORMATS_V1),
                                             body_of(topics, FORMATS_V2),
-                                            {t.id: t for t in topics})
+                                            {t.id: t for t in topics},
+                                            course_body_of(topics))
             self._read_at = self._clock()
             return self._snapshot
 

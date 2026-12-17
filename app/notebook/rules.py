@@ -10,7 +10,7 @@ tested without a database.
 
 import base64
 import binascii
-from collections.abc import Iterable
+from collections.abc import Iterable, Mapping
 from datetime import datetime
 from uuid import UUID
 
@@ -202,12 +202,19 @@ def overview_of(data: Overview, level: CefrLevel, now: datetime,
 
 # ---- Words ------------------------------------------------------------------------
 
-def words_page(data: Words, limit: int) -> WordPage:
+def words_page(data: Words, limit: int,
+               topics: Mapping[str, str] | None = None) -> WordPage:
+    """`topics`: each topic's German title by its id, for a word that
+    belongs to one."""
+    topics = topics or {}
     rows = data.rows[:limit]
     items = [
         WordItem(
             id=w.id, lemma=w.lemma, article=w.article, pos=w.pos, gloss=w.gloss,
-            source=w.source if w.source in ("taught", "asked", "saved") else "taught",
+            source=w.source if w.source in ("taught", "asked", "saved", "topic")
+            else "taught",
+            topic_id=w.topic_id if w.topic_id in topics else None,
+            topic_title=topics.get(w.topic_id) if w.topic_id else None,
             saved=w.saved_at is not None, saved_at=w.saved_at, times_seen=w.times_seen,
             first_seen_at=w.first_seen_at, last_seen_at=w.last_seen_at,
             new=data.latest_id is not None and w.first_session_id == data.latest_id,

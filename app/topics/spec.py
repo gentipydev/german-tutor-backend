@@ -11,6 +11,9 @@ from typing import get_args
 
 from app.learners.schemas import CefrLevel
 from app.topics.schemas import (
+    LISTENING_EXERCISES,
+    PREPARE_EXERCISES,
+    TRAINING_EXERCISES,
     ArgueStep,
     ChoiceStep,
     DialogueStep,
@@ -42,15 +45,17 @@ class LevelSpec:
     reading_questions: int | None = None
     # What its exercises practise, at the least (a preparation's).
     skills: frozenset[str] = frozenset()
+    # A unit's listening exercises, among the others (the course, A0–A2).
+    listening: tuple[int, int] | None = None
 
 
 LEVEL_SPEC: dict[CefrLevel, LevelSpec] = {
     CefrLevel.A0: LevelSpec(CefrLevel.A0, "training", 2, words=(5, 6), exercises=(3, 3),
-                            lines=(3, 4), choice_points=(1, 2)),
+                            lines=(3, 4), choice_points=(1, 2), listening=(2, 2)),
     CefrLevel.A1: LevelSpec(CefrLevel.A1, "training", 4, words=(7, 8), exercises=(7, 7),
-                            lines=(8, 10), choice_points=(3, 4)),
+                            lines=(8, 10), choice_points=(3, 4), listening=(2, 2)),
     CefrLevel.A2: LevelSpec(CefrLevel.A2, "training", 5, words=(9, 10), exercises=(8, 8),
-                            lines=(12, 12), choice_points=(4, 4)),
+                            lines=(12, 12), choice_points=(4, 4), listening=(3, 3)),
     CefrLevel.B1: LevelSpec(CefrLevel.B1, "prepare", 6, words=(6, 6), exercises=(4, 4),
                             text_words=(100, 140), reading_questions=2,
                             skills=frozenset({"connector", "register", "order"})),
@@ -105,11 +110,12 @@ class Metrics:
     minutes: int
     words: int  # words (training) or expressions (preparation)
     length: int  # dialogue lines (training) or the text's words (preparation)
-    exercises: int
+    exercises: int  # of the classic kinds (gap, build, article, match, choice)
     questions: int
     sentence: float  # mean words per sentence of the main text
     long_words: float  # share of its words with 10 letters or more
     skills: frozenset[str]
+    listening: int = 0  # a unit's listening exercises
 
     @property
     def difficulty(self) -> float:
@@ -123,12 +129,13 @@ def metrics(topic: TopicContent) -> Metrics:
     tokens = [t for s in main for t in re.findall(r"[A-Za-zÄÖÜäöüß]+", s)]
     words = sum(len(s.words) for s in topic.steps if isinstance(s, WordsStep)) + sum(
         len(s.items) for s in topic.steps if isinstance(s, ExpressionsStep))
+    kinds = [s.kind for s in topic.steps]
     if topic.format == "training":
         length = sum(len(s.lines) for s in topic.steps if isinstance(s, DialogueStep))
-        exercises = len(topic.steps) - 2
+        exercises = sum(k in TRAINING_EXERCISES for k in kinds)
     else:
         length = sum(s.word_count for s in topic.steps if isinstance(s, ReadingStep))
-        exercises = len(topic.steps) - 3
+        exercises = sum(k in PREPARE_EXERCISES for k in kinds)
     skills = frozenset(s.skill for s in topic.steps
                        if getattr(s, "skill", None) is not None)
     return Metrics(
@@ -138,6 +145,7 @@ def metrics(topic: TopicContent) -> Metrics:
         long_words=round(sum(1 for t in tokens if len(t) >= 10) / len(tokens), 3)
         if tokens else 0.0,
         skills=skills,
+        listening=sum(k in LISTENING_EXERCISES for k in kinds),
     )
 
 
@@ -157,6 +165,7 @@ def problems(topic: TopicContent) -> list[str]:
         out.append(f"minutes {topic.minutes}, not {spec.minutes}")
     within("words" if spec.format == "training" else "expressions", m.words, spec.words)
     within("exercises", m.exercises, spec.exercises)
+    within("listening exercises", m.listening, spec.listening)
     if spec.format == "training":
         within("dialogue lines", m.length, spec.lines)
         for step in topic.steps:

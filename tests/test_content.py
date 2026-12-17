@@ -8,7 +8,15 @@ from pathlib import Path
 
 import pytest
 
-from app.content.topics import FORMATS_V2, ContentCache, body_of, served, version_of
+from app.content.topics import (
+    FORMATS_V2,
+    ContentCache,
+    body_of,
+    course_body_of,
+    served,
+    served_course,
+    version_of,
+)
 from app.topics.content import topics
 from tests.conftest import bearer
 
@@ -19,8 +27,10 @@ APP_FIXTURE = (Path(__file__).resolve().parents[2]
 def test_the_manifest_names_each_set_and_its_version(client):
     r = client.get("/v1/content/manifest", headers=bearer())
     assert r.status_code == 200, r.text
+    # (With the course, a third set: everything, for the apps that know it.)
     assert r.json() == {"sets": {"topics": version_of(served(topics())),
-                                 "topics.v2": version_of(served(topics(), FORMATS_V2))}}
+                                 "topics.v2": version_of(served(topics(), FORMATS_V2)),
+                                 "topics.v3": version_of(served_course(topics()))}}
 
 
 def test_the_topics_come_whole_with_their_version_as_etag(client):
@@ -116,4 +126,5 @@ def test_the_apps_test_topics_are_this_content():
     """The app's tests answer as this backend: their fixture is the content
     route's body for content.json (scripts/topics_app_data.py writes it)."""
     on_disk = json.loads(APP_FIXTURE.read_text(encoding="utf-8"))
-    assert on_disk == body_of(topics(), FORMATS_V2).model_dump(mode="json")
+    # (The app reads the course's set now, `topics.v3`.)
+    assert on_disk == course_body_of(topics()).model_dump(mode="json")

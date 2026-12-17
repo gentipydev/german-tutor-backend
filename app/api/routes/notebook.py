@@ -8,6 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.api.deps import current_learner
+from app.content.topics import ContentCache, get_content_cache
 from app.learners.schemas import Learner
 from app.notebook import rules
 from app.notebook.repository import NotebookRepository, get_notebook_repo
@@ -18,6 +19,7 @@ from app.notebook.schemas import (
     Practice,
     WordPage,
 )
+from app.topics.repository import TopicRepository, get_topic_repo
 
 router = APIRouter(tags=["notebook"])
 
@@ -46,15 +48,21 @@ async def overview(learner: Me, repo: Repo) -> NotebookOverview:
 async def words(
     learner: Me,
     repo: Repo,
+    cache: Annotated[ContentCache, Depends(get_content_cache)],
+    topics: Annotated[TopicRepository, Depends(get_topic_repo)],
     saved: bool = False,
     limit: Annotated[int, Query(ge=1, le=200)] = 100,
     before: str | None = None,
 ) -> WordPage:
-    """Every word Nico taught, was asked about or was asked to keep, newest
-    first; `saved=true` for only the kept ones."""
+    """Every word the tutor taught, was asked about or was asked to keep, and
+    the words of the topics the learner finished, newest first; `saved=true`
+    for only the kept ones. A word that belongs to a topic names it."""
     data = await repo.words(learner.id, saved_only=saved, limit=limit,
                             before=_cursor(before, int))
-    return rules.words_page(data, limit)
+    titles: dict[str, str] = {}
+    if any(w.topic_id for w in data.rows):
+        titles = {t.id: t.title_de for t in (await cache.topics(topics.content)).topics}
+    return rules.words_page(data, limit, titles)
 
 
 @router.get("/notebook/practice")

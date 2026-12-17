@@ -6,6 +6,10 @@ from typing import Annotated
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
+from app.learners.schemas import CefrLevel
+
+_BEGINNERS = [CefrLevel.A0, CefrLevel.A1, CefrLevel.A2]
+
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
@@ -48,12 +52,26 @@ class Settings(BaseSettings):
     brain_app_events: bool = True
     brain_model: str = "gpt-6-luna"
     brain_review_model: str = "gpt-6-sol"
+    # The course (Themen as a course, 2026-12-17). The levels whose learners
+    # get it in the app, and the levels whose live calls are limited: comma
+    # lists ("A0,A1,A2"), told to the app with GET /v1/bootstrap. Empty:
+    # nobody, and the app is for everyone what it was before the course (the
+    # way back without a release).
+    course_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
+    call_limit_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
 
     @field_validator("live_voices", mode="before")
     @classmethod
     def _split_voices(cls, v: object) -> object:
         if isinstance(v, str):
             return [s.strip() for s in v.split(",") if s.strip()]
+        return v
+
+    @field_validator("course_levels", "call_limit_levels", mode="before")
+    @classmethod
+    def _split_levels(cls, v: object) -> object:
+        if isinstance(v, str):
+            return list(dict.fromkeys(s.strip().upper() for s in v.split(",") if s.strip()))
         return v
 
     @field_validator("live_ack_delay_ms", mode="before")

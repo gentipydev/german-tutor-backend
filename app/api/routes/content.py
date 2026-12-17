@@ -7,7 +7,12 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel
 
-from app.content.topics import ContentCache, TopicsContent, get_content_cache
+from app.content.topics import (
+    ContentCache,
+    CourseContent,
+    TopicsContent,
+    get_content_cache,
+)
 from app.core.security import AuthUser, auth_user
 from app.topics.repository import TopicRepository, get_topic_repo
 
@@ -39,12 +44,15 @@ async def manifest(_: User, cache: Cache, repo: Repo) -> Manifest:
 
 @router.get("/content/topics")
 async def topics_content(_: User, response: Response, cache: Cache,
-                         repo: Repo, v: int = 1) -> TopicsContent:
+                         repo: Repo, v: int = 1) -> TopicsContent | CourseContent:
     """The topics in order, steps included, with the version (also the
     ETag): the trainings alone (the set `topics`, for apps from before round
-    2), or with `?v=2` every format (the set `topics.v2`)."""
+    2), with `?v=2` every format (the set `topics.v2`), both in the classic
+    step kinds; with `?v=3` everything, the course's kinds and each unit's
+    `course` too (the set `topics.v3`)."""
     snapshot = await cache.topics(repo.content)
-    body = snapshot.everything if v >= 2 else snapshot.body
+    body = (snapshot.course if v >= 3 else snapshot.everything if v >= 2
+            else snapshot.body)
     response.headers["ETag"] = f'"{body.version}"'
     response.headers["Cache-Control"] = CONTENT_CACHE_CONTROL
     return body

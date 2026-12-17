@@ -10,6 +10,7 @@ import pytest
 
 from app.topics.content import topics
 from app.topics.schemas import (
+    CLASSIC_KINDS,
     SLOT,
     ArgueStep,
     ArticleStep,
@@ -28,6 +29,7 @@ from app.topics.seed import BEGIN, END, seed_sql, upsert_sql
 MIGRATIONS = Path(__file__).parents[1] / "supabase/migrations"
 FIRST = MIGRATIONS / "20261215120000_topics.sql"
 ROUND_TWO = MIGRATIONS / "20261216150000_topics_round_two.sql"
+COURSE_CONTENT = MIGRATIONS / "20261217110000_course_content.sql"
 TOPICS = topics()
 TRAININGS = [t for t in TOPICS if t.format == "training"]
 PREPARED = [t for t in TOPICS if t.format == "prepare"]
@@ -82,10 +84,15 @@ def test_ids_are_unique_and_the_first_four_are_kept():
 
 @pytest.mark.parametrize("topic", TRAININGS, ids=lambda t: t.id)
 def test_a_training_is_words_dialogue_and_a_mix_of_exercises(topic):
-    kinds = [s.kind for s in topic.steps]
+    # As a unit of the course (2026-12-17) it also has its dialogue to listen
+    # to, listening exercises and its grammar card (tests/test_course.py); in
+    # the kinds every app knows it is what it was.
+    kinds = [s.kind for s in topic.steps if s.kind in CLASSIC_KINDS]
     assert kinds[:2] == ["words", "dialogue"]
-    # Never the same kind twice in a row.
+    # Never the same kind twice in a row (with the course's steps, and
+    # without them).
     assert all(a != b for a, b in pairwise(kinds))
+    assert all(a != b for a, b in pairwise(s.kind for s in topic.steps))
     exercises = set(kinds[2:])
     assert exercises == ({"article", "match", "gap"} if topic.level.value == "A0"
                          else {"gap", "article", "build", "match"})
@@ -221,10 +228,21 @@ def test_its_letters_are_the_apps_fonts(topic):
 
 # ---- The migrations ---------------------------------------------------------------------------
 
-def test_round_two_seeds_exactly_content_json():
-    text = ROUND_TWO.read_text(encoding="utf-8")
-    assert upsert_sql(TOPICS) in text
+def test_the_newest_content_migration_seeds_exactly_content_json():
+    # The course's content (2026-12-17), with each unit's `course`.
+    text = COURSE_CONTENT.read_text(encoding="utf-8")
+    assert upsert_sql(TOPICS, course=True) in text
     assert text.count(BEGIN) == 1 and text.count(END) == 1
+
+
+def test_round_two_stays_as_it_was_pushed():
+    # 2026-12-16's migration is history: 28 topics, none of the course's
+    # step kinds or columns.
+    text = ROUND_TWO.read_text(encoding="utf-8")
+    assert text.count(BEGIN) == 1 and text.count(END) == 1
+    assert "('hallo', 0, 'A0'" in text
+    for word in ("'listen'", "'hear_pick'", "'grammar'", "minutes, course)"):
+        assert word not in text, word
 
 
 def test_the_first_seed_stays_as_it_was_pushed():
@@ -233,8 +251,9 @@ def test_the_first_seed_stays_as_it_was_pushed():
     assert text.count(BEGIN) == 1 and "'baecker', 0, 'A1'" in text
 
 
-def test_round_two_only_adds_and_keeps_the_tables_to_the_backend():
-    text = ROUND_TWO.read_text(encoding="utf-8").lower()
+@pytest.mark.parametrize("migration", [ROUND_TWO, COURSE_CONTENT], ids=lambda p: p.name)
+def test_a_content_migration_only_adds_and_keeps_the_tables_to_the_backend(migration):
+    text = migration.read_text(encoding="utf-8").lower()
     for word in ("drop table", "delete from public.topics", "truncate", "grant ",
                  "create policy", "delete from public.learner_topic_progress"):
         assert word not in text, word

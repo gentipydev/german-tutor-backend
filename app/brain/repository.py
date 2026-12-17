@@ -9,6 +9,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any, Literal, Protocol
 from uuid import UUID
 
+from sqlalchemy import or_
 from sqlalchemy import and_, func, or_, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -172,6 +173,14 @@ def saved_word_of(stored: dict) -> SavedWord:
     return SavedWord(stored["status"], datetime.fromisoformat(since) if since else None)
 
 
+def from_conversations():
+    """The words the tutor's memory is about: met in a conversation. A word
+    that came with a finished topic alone (source "topic", never seen in a
+    conversation) is the notebook's, not something the tutor taught."""
+    w = LearnerWordRow
+    return or_(w.source != "topic", w.times_seen > 0)
+
+
 def learner_lock(learner_id: UUID):
     """`SELECT pg_advisory_xact_lock(…)` for one learner's memory."""
     return select(func.pg_advisory_xact_lock(func.hashtextextended(str(learner_id), 0)))
@@ -289,13 +298,13 @@ class SqlMemoryRepository:
             )).all()
             words = (await db.scalars(
                 select(LearnerWordRow)
-                .where(LearnerWordRow.learner_id == learner_id)
+                .where(LearnerWordRow.learner_id == learner_id, from_conversations())
                 .order_by(LearnerWordRow.last_seen_at.desc())
                 .limit(MAX_WORDS)
             )).all()
             word_count = await db.scalar(
                 select(func.count()).select_from(LearnerWordRow)
-                .where(LearnerWordRow.learner_id == learner_id)
+                .where(LearnerWordRow.learner_id == learner_id, from_conversations())
             )
             sessions, seconds = (await db.execute(
                 select(func.count(), func.coalesce(func.sum(TutorSessionRow.billed_seconds), 0))
@@ -526,7 +535,8 @@ class InMemoryMemories:
 
     async def load(self, learner_id: UUID) -> LearnerMemory:
         await self._wait()
-        words = [_word_memory(w) for w in self.words.get(learner_id, {}).values()]
+        words = [_word_memory(w) for w in self.words.get(learner_id, {}).values()
+                 if not _topic_only(w)]
         count, seconds = self.sessions.get(learner_id, (0, 0.0))
         summary = self.summaries.get(learner_id)
         return snapshot(
@@ -565,6 +575,28 @@ class InMemoryMemories:
         words[(word.key, word.pos)] = old
         self.saved.append((learner_id, session_id, word))
         return SavedWord("saved", now)
+
+    def add_topic_words(self, learner_id: UUID, topic_id: str, words: list,
+                        now: datetime) -> None:
+        """A finished topic's words (app/topics `Word`s), as
+        `topic_words_statement` writes them: a new one as coming from the
+        topic; one already there keeps its history and gains the topic."""
+        mine = self.words.setdefault(learner_id, {})
+        for word in words:
+            key = (word.de.lower(), word.pos)
+            old = mine.get(key)
+            if old is None:
+                mine[key] = WordState(
+                    lemma=word.de, pos=word.pos, article=word.article, gloss=word.en[:80],
+                    source="topic", times_seen=0, first_seen_at=now, last_seen_at=now,
+                    topic_id=topic_id)
+                continue
+            state = _word_state(old)
+            state.times_seen = getattr(old, "times_seen", 1)
+            state.topic_id = getattr(old, "topic_id", None) or topic_id
+            state.article = state.article or word.article
+            state.gloss = state.gloss or word.en[:80]
+            mine[key] = state
 
     async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
         await self._wait()
@@ -690,6 +722,11 @@ def _word_memory(x: WordMemory | WordState) -> WordMemory:
         return x
     return WordMemory(lemma=x.lemma, pos=x.pos, article=x.article, gloss=x.gloss,
                       source=x.source, saved_at=x.saved_at, last_seen_at=x.last_seen_at)
+
+
+def _topic_only(x: WordMemory | WordState) -> bool:
+    """A word that came with a topic and was never met in a conversation."""
+    return x.source == "topic" and getattr(x, "times_seen", 1) == 0
 
 
 def get_memory_repo() -> MemoryRepository:

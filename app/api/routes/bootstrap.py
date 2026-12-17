@@ -1,6 +1,8 @@
 """One start-up call: what the app's first screens need, in one round trip.
 The learner (created on first sign-in, as GET /v1/me does), who teaches them,
-and each content set's version. The server's clock is in the `Date` header."""
+each content set's version, and the course's switches (which levels get the
+course, which get the call limits). The server's clock is in the `Date`
+header."""
 
 from typing import Annotated
 
@@ -11,12 +13,25 @@ from app.api.deps import current_learner
 from app.api.routes.content import manifest_of
 from app.api.routes.me import Me, me_of
 from app.content.topics import ContentCache, get_content_cache
+from app.core.config import Settings, get_settings
 from app.core.security import AuthUser, auth_user
-from app.learners.schemas import Learner
+from app.learners.schemas import CefrLevel, Learner
 from app.topics.repository import TopicRepository, get_topic_repo
 from app.tutor.registry import TutorId
 
 router = APIRouter(tags=["bootstrap"])
+
+
+class CourseSwitches(BaseModel):
+    """Who gets what of the course (the server's settings COURSE_LEVELS and
+    CALL_LIMIT_LEVELS). Both empty: the app as it was before the course, for
+    everyone."""
+
+    # The levels whose learners get Themen as a course and the tutor page
+    # that opens on today's plan.
+    levels: list[CefrLevel]
+    # The levels whose live calls have a time limit and a daily allowance.
+    limit_levels: list[CefrLevel]
 
 
 class Bootstrap(BaseModel):
@@ -25,6 +40,12 @@ class Bootstrap(BaseModel):
     tutor: TutorId | None
     # Each content set's version (as GET /v1/content/manifest).
     content: dict[str, str]
+    course: CourseSwitches
+
+
+def switches_of(settings: Settings) -> CourseSwitches:
+    return CourseSwitches(levels=settings.course_levels,
+                          limit_levels=settings.call_limit_levels)
 
 
 @router.get("/bootstrap")
@@ -33,7 +54,10 @@ async def bootstrap(
     learner: Annotated[Learner, Depends(current_learner)],
     cache: Annotated[ContentCache, Depends(get_content_cache)],
     repo: Annotated[TopicRepository, Depends(get_topic_repo)],
+    settings: Annotated[Settings, Depends(get_settings)],
 ) -> Bootstrap:
-    """The learner, their tutor and the content versions."""
+    """The learner, their tutor, the content versions and the course's
+    switches."""
     return Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
-                     content=await manifest_of(cache, repo))
+                     content=await manifest_of(cache, repo),
+                     course=switches_of(settings))

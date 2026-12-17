@@ -98,7 +98,8 @@ def test_the_format_is_read_back_from_the_steps():
     row = Row(id=PREPARED.id, level="B1", title_de=PREPARED.title_de,
               title_en=PREPARED.title_en, blurb_de=PREPARED.blurb_de,
               blurb_en=PREPARED.blurb_en, drawing=PREPARED.drawing,
-              minutes=PREPARED.minutes)
+              # (The row has a `course` column since the course's migration.)
+              minutes=PREPARED.minutes, course=None)
     steps = [Row(kind=s.kind, content=s.model_dump(mode="json", exclude={"kind"}))
              for s in PREPARED.steps]
     assert topic_of(row, steps) == PREPARED
@@ -123,7 +124,9 @@ def test_the_trainings_alone_for_older_apps_every_format_with_v2(client, topics)
         again = client.get(path, headers=h | {"If-None-Match": r.headers["etag"]})
         assert again.status_code == 304, path
     manifest = client.get("/v1/content/manifest", headers=h).json()["sets"]
-    assert manifest == {"topics": old.json()["version"], "topics.v2": new.json()["version"]}
+    # (And the course's set, `topics.v3`: tests/test_course.py.)
+    assert manifest == {"topics": old.json()["version"], "topics.v2": new.json()["version"],
+                        "topics.v3": manifest["topics.v3"]}
 
 
 def test_the_old_list_route_holds_the_trainings(client, topics):

@@ -179,6 +179,8 @@ class WordState:
     last_seen_at: datetime | None = None
     first_session_id: object = None
     changed: bool = False
+    # The topic that brought it (app/topics); None: none.
+    topic_id: str | None = None
 
     @property
     def key(self) -> tuple[str, str]:

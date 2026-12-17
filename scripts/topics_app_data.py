@@ -1,6 +1,7 @@
 """Writes the topics the mobile app's tests take as this backend's answers:
-`test/topics/topics.json`, exactly the body of GET /v1/content/topics?v=2
-(every topic of every format with its steps, and the content's version), from
+`test/topics/topics.json`, exactly the body of GET /v1/content/topics?v=3
+(every topic of every format with all its steps and, as a unit of the
+course, its `course`; and the content's version), from
 app/topics/content.json through the route's own models. The app itself has no
 copy: it loads the topics from the backend and keeps what it loaded.
 
@@ -17,14 +18,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.content.topics import FORMATS_V2, body_of  # noqa: E402
+from app.content.topics import course_body_of  # noqa: E402
 from app.topics.content import topics  # noqa: E402
 
 ASSET = Path("test/topics/topics.json")
 
 
 def app_data() -> str:
-    body = body_of(topics(), FORMATS_V2)
+    body = course_body_of(topics())
     return json.dumps(body.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n"
 
 

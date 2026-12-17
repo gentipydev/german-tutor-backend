@@ -64,13 +64,14 @@ class WordRow:
     pos: str
     article: str | None
     gloss: str | None
-    source: str  # taught, asked or saved (saving overwrites it)
+    source: str  # taught, asked, saved (saving overwrites it) or topic
     saved_at: datetime | None
     times_seen: int
     first_seen_at: datetime
     last_seen_at: datetime
     first_session_id: UUID | None
     tutor: TutorId = TutorId.NICO  # who they first met it with
+    topic_id: str | None = None  # the topic it belongs to
 
 
 @dataclass(frozen=True)
@@ -233,7 +234,8 @@ def words_statement(learner_id: UUID, *, saved_only: bool, limit: int,
     (last_seen_at, id), along the index learner_words_recent."""
     w = LearnerWordRow
     q = (select(w.id, w.lemma, w.pos, w.article, w.gloss, w.source, w.saved_at,
-                w.times_seen, w.first_seen_at, w.last_seen_at, w.first_session_id)
+                w.times_seen, w.first_seen_at, w.last_seen_at, w.first_session_id,
+                w.topic_id)
          .where(w.learner_id == learner_id))
     if saved_only:
         q = q.where(w.saved_at.is_not(None))
@@ -392,7 +394,7 @@ class SqlNotebookRepository:
             rows=[_with_tutor(
                       WordRow(r.id, r.lemma, r.pos, r.article, r.gloss, r.source,
                               r.saved_at, r.times_seen, r.first_seen_at, r.last_seen_at,
-                              r.first_session_id),
+                              r.first_session_id, topic_id=r.topic_id),
                       tutors, r.first_session_id)
                   for r in rows],
             latest_id=latest.id if latest else None,
@@ -516,11 +518,13 @@ class InMemoryNotebook:
                  pos: str = "noun", article: str | None = None, gloss: str | None = None,
                  source: str = "taught", saved_at: datetime | None = None,
                  times_seen: int = 1, first_seen_at: datetime | None = None,
-                 first_session_id: UUID | None = None) -> int:
+                 first_session_id: UUID | None = None,
+                 topic_id: str | None = None) -> int:
         self._word_ids += 1
         self.words_of.setdefault(learner_id, []).append(WordRow(
             self._word_ids, lemma, pos, article, gloss, source, saved_at, times_seen,
-            first_seen_at or last_seen_at, last_seen_at, first_session_id))
+            first_seen_at or last_seen_at, last_seen_at, first_session_id,
+            topic_id=topic_id))
         return self._word_ids
 
     def add_mistake(self, learner_id: UUID, key: str, last_seen_at: datetime, *,

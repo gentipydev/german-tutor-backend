@@ -1,5 +1,7 @@
 """Mirrors `learner_mistakes`, `learner_words` and `session_findings`
-(supabase/migrations/20261209120000_nicos_brain.sql). Never creates them."""
+(supabase/migrations/20261209120000_nicos_brain.sql; `learner_words.topic_id`
+and the source "topic": 20261217100000_course_schema.sql). Never creates
+them."""
 
 from datetime import datetime
 from typing import Any
@@ -46,7 +48,10 @@ class LearnerWordRow(Base):
     plural: Mapped[str | None] = mapped_column(Text)
     gloss: Mapped[str | None] = mapped_column(Text)
     example: Mapped[str | None] = mapped_column(Text)
+    # taught, asked, saved, or topic (it came with a finished topic).
     source: Mapped[str] = mapped_column(Text)
+    # The topic it belongs to (the first one that brought it); null: none.
+    topic_id: Mapped[str | None] = mapped_column(Text)
     saved_at: Mapped[datetime | None]
     times_seen: Mapped[int] = mapped_column(server_default="1")
     first_seen_at: Mapped[datetime] = mapped_column(server_default=func.now())

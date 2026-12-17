@@ -13,7 +13,10 @@ from tests.conftest import bearer, make_token
 IDS = [t.id for t in topics()]
 # What the old list route holds: the trainings (A0–A2), in order.
 TRAININGS = [t.id for t in topics() if t.format == "training"]
-TOTAL = {t.id: t.questions for t in topics()}
+# What a go scores in an app from before the course (the classic step kinds),
+# as these tests send it; a unit's whole count, with its listening exercises,
+# is tests/test_course.py's.
+TOTAL = {t.id: t.classic_questions for t in topics()}
 
 
 def learner(learners, level: str = "A2") -> tuple[UUID, dict[str, str]]:
@@ -160,7 +163,9 @@ def test_a_better_score_becomes_the_best_a_worse_one_only_the_last(client, learn
     assert same["improved"] is False and same["progress"]["times_done"] == 4
 
 
-@pytest.mark.parametrize(("correct", "total"), [(16, 15), (5, 14), (5, 16), (-1, 15),
+# (The course: a unit's total may be anything from its classic count, 15, to
+# its whole count, 18; outside that it is refused as before.)
+@pytest.mark.parametrize(("correct", "total"), [(16, 15), (5, 14), (5, 19), (-1, 15),
                                                 (0, 0)])
 def test_a_score_that_cant_be_is_422(client, learners, topics, correct, total):
     sub, h = learner(learners)

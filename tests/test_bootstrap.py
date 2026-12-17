@@ -3,7 +3,7 @@
 
 from uuid import uuid4
 
-from app.content.topics import FORMATS_V2, served, version_of
+from app.content.topics import FORMATS_V2, served, served_course, version_of
 from app.topics.content import topics
 from tests.conftest import bearer, make_token
 
@@ -17,8 +17,12 @@ def test_one_call_has_the_profile_the_tutor_and_the_content_versions(client, lea
     assert body["me"] == client.get("/v1/me", headers=h).json()
     assert body["me"]["id"] == str(sub) and sub in learners.rows  # created
     assert body["tutor"] is None  # not chosen yet: Nico
+    # (With the course: its set, and its two switches at their defaults.)
     assert body["content"] == {"topics": version_of(served(topics())),
-                               "topics.v2": version_of(served(topics(), FORMATS_V2))}
+                               "topics.v2": version_of(served(topics(), FORMATS_V2)),
+                               "topics.v3": version_of(served_course(topics()))}
+    assert body["course"] == {"levels": ["A0", "A1", "A2"],
+                              "limit_levels": ["A0", "A1", "A2"]}
     # (The server's clock comes in the `Date` header, which uvicorn adds in
     # front of the app; the test client has none.)
 
