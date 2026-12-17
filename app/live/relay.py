@@ -28,8 +28,9 @@ from app.brain.base import OUR_PREFIX, FallbackBrain, LiveBrain, parse, refused_
 from app.core.config import Settings
 from app.learners.schemas import History, Learner
 from app.live.debug_log import LiveDebugLog
+from app.live.guard import CallGuard
 from app.topics.schemas import TopicContent
-from app.tutor.persona import greeting_for, instructions_for
+from app.tutor.persona import greeting_for, instructions_for, is_mission, mission_greeting
 from app.tutor.registry import Tutor
 
 log = logging.getLogger(__name__)
@@ -67,18 +68,23 @@ def session_start(
     memory: Any = None,
     tutor: Tutor | None = None,
     topic: TopicContent | None = None,
+    mission: bool = False,
 ) -> dict:
     """The `session.start` for this learner. `memory` is their LearnerMemory
     (app/brain/memory.py) when the brain is on; `tutor` who speaks (default:
     the one they chose); `topic` the one they come from in the app's Themen
-    (one line more in the instructions)."""
+    (one line more in the instructions). With `mission` and a unit of the
+    course, the call is its Sprechzeit: the mission's instructions, and a
+    first turn that sets the scene."""
     tutor = tutor or learner.tutor
     voice = voice_for(settings, learner, tutor)
+    first = (mission_greeting(learner, topic, tutor) if is_mission(topic, mission)
+             else greeting_for(learner, history, tutor))
     session: dict = {
         "model": settings.live_model,
         "instructions": instructions_for(
             learner, history, memory=memory, backend=settings.brain_enabled,
-            tutor=tutor, topic=topic,
+            tutor=tutor, topic=topic, mission=mission,
         ),
         "audio": {
             "format": {"type": "audio/pcm", "rate": SAMPLE_RATE},
@@ -88,10 +94,7 @@ def session_start(
             {
                 "type": "message",
                 "role": "developer",
-                "content": [
-                    {"type": "input_text",
-                     "text": greeting_for(learner, history, tutor)}
-                ],
+                "content": [{"type": "input_text", "text": first}],
             }
         ],
     }
@@ -109,10 +112,12 @@ async def relay(
     start: dict,
     on_event: Callable[[str], None] = lambda raw: None,
     brain: LiveBrain | None = None,
+    guard: CallGuard | None = None,
 ) -> str:
     """Runs until either side goes. Returns who ended it: "client",
-    "upstream", or "error" if a side failed. Without a brain, a
-    `FallbackBrain` answers delegations."""
+    "upstream", or "error" if a side failed; with a `guard` (a call with
+    limits, app/live/guard.py) also "limit", "allowance" or "idle" when the
+    guard ended it. Without a brain, a `FallbackBrain` answers delegations."""
     brain = brain if brain is not None else FallbackBrain()
     key = settings.openai_api_key.get_secret_value()
     debug = LiveDebugLog.for_session(settings)
@@ -125,7 +130,8 @@ async def relay(
             max_size=None,
         ) as upstream:
             debug.connected(upstream)
-            ended = await _pass_on(app_ws, upstream, start, on_event, debug, brain)
+            ended = await _pass_on(app_ws, upstream, start, on_event, debug, brain,
+                                   guard)
         debug.closed(upstream, ended)
         return ended
     except Exception as e:
@@ -154,6 +160,7 @@ async def _pass_on(
     on_event: Callable[[str], None],
     debug: LiveDebugLog,
     brain: LiveBrain,
+    guard: CallGuard | None = None,
 ) -> str:
     debug.sent(json.dumps(start))
     await upstream.send(json.dumps(start))
@@ -232,6 +239,8 @@ async def _pass_on(
                 continue
             on_event(raw)
             observe(raw)
+            if guard is not None:
+                guard.observe(raw)
             if ours := _refusal_of_ours(raw):
                 log.warning("GPT-Live refused the brain's event %s", ours)
                 debug.note(f"KEPT FROM THE APP: the error about {ours}")
@@ -240,13 +249,21 @@ async def _pass_on(
 
     client = asyncio.create_task(app_to_openai())
     server = asyncio.create_task(openai_to_app())
-    done, pending = await asyncio.wait(
-        [client, server], return_when=asyncio.FIRST_COMPLETED
-    )
+    tasks = [client, server]
+    # The third task, for a call with limits: it ends the call at its time,
+    # or when the learner has been silent too long, and tells the app why.
+    watch = None
+    if guard is not None:
+        watch = asyncio.create_task(guard.run(send_event, send_app))
+        tasks.append(watch)
+    done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
     for t in pending:
         t.cancel()
     if active is not brain:  # the relay stops the brain it was given
         await stop_brain(active, debug.note)
+    if watch is not None and watch in done and watch.exception() is None:
+        debug.note(f"CALL ENDED BY THE SERVER: {watch.result()}")
+        return watch.result()
     ended = "client" if client in done else "upstream"
     for t in done:
         if (exc := t.exception()) and not isinstance(exc, websockets.ConnectionClosed):

@@ -8,6 +8,7 @@ problem is logged and the conversation carries on, unrecorded."""
 import asyncio
 import contextlib
 import logging
+from dataclasses import dataclass
 from collections.abc import Callable
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -28,7 +29,18 @@ from app.sessions.transcript import SessionLog, Turn
 
 log = logging.getLogger(__name__)
 
-EndReason = str  # "client" | "upstream" | "error"
+EndReason = str  # "client" | "upstream" | "error" | "limit" | "idle" | "allowance"
+END_REASONS = frozenset({"client", "upstream", "error", "limit", "idle", "allowance"})
+
+
+@dataclass(frozen=True)
+class CallMeta:
+    """What a call is (the course, phase 3): the topic it is about, "free"
+    or "mission", and how long it may run (None: no limit)."""
+
+    topic_id: str | None = None
+    mode: str = "free"
+    limit_seconds: int | None = None
 
 
 class Recorder(Protocol):
@@ -38,7 +50,8 @@ class Recorder(Protocol):
 
     async def start(self) -> None: ...
     def observe(self, raw: str) -> None: ...
-    async def finish(self, reason: EndReason) -> None: ...
+    async def finish(self, reason: EndReason, result: dict | None = None) -> None:
+        """The call has ended; `result` is a mission's (app/live/mission.py)."""
 
 
 class NullRecorder:
@@ -50,7 +63,7 @@ class NullRecorder:
     def observe(self, raw: str) -> None:
         pass
 
-    async def finish(self, reason: EndReason) -> None:
+    async def finish(self, reason: EndReason, result: dict | None = None) -> None:
         pass
 
 
@@ -62,14 +75,19 @@ class SessionRecorder:
         start_event: dict,
         flush_every: float = 5.0,
         review: bool = False,
+        call: CallMeta | None = None,
     ) -> None:
         s = start_event["session"]
+        call = call or CallMeta()
         self._row = {
             "learner_id": learner.id,
             "model": s["model"],
             "voice": s["audio"]["output"]["voice"],
             "level": str(learner.level),
             "instructions": s.get("instructions"),
+            "topic_id": call.topic_id,
+            "mode": call.mode,
+            "limit_seconds": call.limit_seconds,
         }
         if review:  # the brain reviews it when it ends (app/brain/review.py)
             self._row["analysis_status"] = "pending"
@@ -100,7 +118,7 @@ class SessionRecorder:
         if self._id is not None:
             self._log.observe(raw)
 
-    async def finish(self, reason: EndReason) -> None:
+    async def finish(self, reason: EndReason, result: dict | None = None) -> None:
         if self._id is None:
             return
         if self._task is not None:
@@ -109,10 +127,11 @@ class SessionRecorder:
                 await self._task
         self._pending += self._log.transcript.take_all()
         try:
-            await self._flush(
-                ended_at=datetime.now(UTC),
-                end_reason=reason if reason in ("client", "upstream", "error") else "error",
-            )
+            end: dict = {"ended_at": datetime.now(UTC),
+                         "end_reason": reason if reason in END_REASONS else "error"}
+            if result is not None:
+                end["mission_result"] = result
+            await self._flush(**end)
         except Exception:
             log.exception("could not save the end of session %s", self._id)
 
@@ -162,7 +181,7 @@ class SessionRecorder:
         self._written = meta
 
 
-RecorderFactory = Callable[[Learner, dict], Recorder]
+RecorderFactory = Callable[..., Recorder]  # (learner, start_event, call=CallMeta)
 
 
 def get_recorder_factory(
@@ -170,6 +189,6 @@ def get_recorder_factory(
 ) -> RecorderFactory:
     sessions = get_sessionmaker()
     review = settings.brain_enabled
-    return lambda learner, start_event: SessionRecorder(
-        sessions, learner, start_event, review=review
+    return lambda learner, start_event, call=None: SessionRecorder(
+        sessions, learner, start_event, review=review, call=call
     )

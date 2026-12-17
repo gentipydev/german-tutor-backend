@@ -14,6 +14,7 @@ from sqlalchemy import (
     case,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
@@ -45,6 +46,13 @@ class TutorSessionRow(Base):
     # read by Nico). Deferred: loading a whole row never selects them.
     recap_de: Mapped[str | None] = mapped_column(Text, deferred=True)
     recap_en: Mapped[str | None] = mapped_column(Text, deferred=True)
+    # The course (2026-12-17): the topic the call is about, "free" or
+    # "mission" (a unit's Sprechzeit), how long it could run (null: no
+    # limit), and for a mission what the learner managed (app/live/mission.py).
+    topic_id: Mapped[str | None] = mapped_column(Text)
+    mode: Mapped[str] = mapped_column(Text, server_default="free")
+    limit_seconds: Mapped[int | None]
+    mission_result: Mapped[dict | None] = mapped_column(JSONB)
 
 
 def session_tutor():

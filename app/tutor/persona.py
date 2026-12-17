@@ -23,7 +23,7 @@ from app.learners.schemas import (
     PlacementStatus,
 )
 from app.topics.schemas import TopicContent
-from app.tutor.registry import TUTORS, Tutor, TutorId
+from app.tutor.registry import TUTORS, Gender, Tutor, TutorId
 
 _WHO = """\
 {opening} {persona}, talking
@@ -159,12 +159,15 @@ def instructions_for(
     backend: bool = False,
     tutor: Tutor | None = None,
     topic: TopicContent | None = None,
+    mission: bool = False,
 ) -> str:
     """The whole prompt. `memory` is the learner's LearnerMemory
     (app/brain/memory.py); `backend` says whether the brain answers
     delegations with their records; `tutor` who speaks (default: the one the
     learner chose); `topic` the one they come from in the app's Themen
-    ("Diskutier es live"), which adds one line and nothing else."""
+    ("Diskutier es live"), which adds one line and nothing else. With
+    `mission` and a unit of the course, the call is the unit's Sprechzeit:
+    its mission block takes that line's place."""
     tutor = tutor or learner.tutor
     sections = [
         _who(tutor),
@@ -173,10 +176,96 @@ def instructions_for(
         _teaching(learner),
         _memory(memory, learner),
         _continuity(history, now, tutor),
-        _topic(topic),
+        _mission(topic, learner, tutor) if is_mission(topic, mission) else _topic(topic),
         _delegation(backend),
     ]
     return "\n".join(s for s in sections if s)
+
+
+def is_mission(topic: TopicContent | None, mission: bool) -> bool:
+    """Whether a call asked for as a mission is one: only a unit of the
+    course has a mission; any other topic gets its one line, as before."""
+    return mission and topic is not None and topic.course is not None
+
+
+def _form(both, tutor: Tutor) -> str:
+    """A text of the mission in the tutor's own form (die Verkäuferin, der
+    Verkäufer)."""
+    return both.f if tutor.gender == Gender.FEMININE else both.m
+
+
+_MISSION_HELP = {
+    CefrLevel.A0: "They are a complete beginner: accept single words and short "
+    "phrases as answers, and show what a whole answer sounds like by saying it "
+    "back kindly.",
+    CefrLevel.A1: "Accept short answers; when one is a single word, say the whole "
+    "sentence back once, kindly, and go on.",
+    CefrLevel.A2: "Expect short whole sentences; when one comes out wrong, say it "
+    "back right once, within your role, and go on.",
+}
+
+_MISSION_LANGUAGE = {
+    ExplanationAmount.OFTEN: "When they look lost, you may add a few words in {lang}, "
+    "then go back to German.",
+    ExplanationAmount.WHEN_STUCK: "Stay in German; use {lang} only when they are "
+    "stuck or ask, and only a few words.",
+    ExplanationAmount.GERMAN_ONLY: "Speak only German, even when they are stuck: "
+    "say it more simply instead of translating.",
+}
+
+
+def _mission(topic: TopicContent, learner: Learner, tutor: Tutor) -> str:
+    """A unit's Sprechzeit (the course, phase 3): a short role play with one
+    goal, the unit's words and three things the learner should manage to
+    say, and how to help a beginner through it. The tutor plays the role
+    and steps out of it only at the end."""
+    m = topic.course.mission
+    role = _form(m.role, tutor)
+    words = ", ".join(w.full for w in topic.words[:12])
+    phrases = "; ".join(f'"{p.de}" ({p.en})' for p in m.phrases)
+    lang = language_name(learner.explanation_language)
+    opening = _form(m.opening, tutor)
+    sie = ("" if learner.address != Address.SIE else
+           ' Say it with "Sie" instead of "du", as you address them.')
+    lines = [
+        f'Today\'s speaking task (Sprechzeit): a short role play from the app\'s unit '
+        f'"{topic.title_de}", which the learner has just worked through.',
+        f"- Your role: {role} ({m.role.en}). The situation: {m.situation.de} "
+        f"({m.situation.en})",
+        f'- Set the scene with exactly this one sentence: "{opening}"{sie} Then go '
+        "straight into your role.",
+        f"- Stay close to the unit's words and phrases: {words}.",
+        f"- The learner should manage to say these three things: {phrases}. Give them "
+        "a natural chance to say each one; never read the list out.",
+        "- How to help: speak slowly and simply. One short question at a time, then "
+        "wait. When they are stuck, offer two answers to choose from. Praise briefly "
+        '("Super!", "Genau!"). No grammar lectures.',
+        f"- {_MISSION_HELP.get(learner.level, _MISSION_HELP[CefrLevel.A2])}",
+        f"- {_MISSION_LANGUAGE[learner.explanation_amount].format(lang=lang)}",
+        "- Stay in your role until you are told that time is nearly up; then step "
+        "out of it for one sentence that names something they did well, and say "
+        "goodbye.",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def mission_greeting(learner: Learner, topic: TopicContent,
+                     tutor: Tutor | None = None) -> str:
+    """The first turn of a Sprechzeit: a short hello, the one sentence that
+    sets the scene, and straight into the role with its first line."""
+    tutor = tutor or learner.tutor
+    m = topic.course.mission
+    opening = _form(m.opening, tutor)
+    if learner.address == Address.SIE:
+        opening += ' (with "Sie" instead of "du")'
+    lines = topic.lines
+    first = ""
+    if lines and lines[0].who == "partner" and lines[0].de:
+        first = f', for example "{lines[0].de}"'
+    who = learner.display_name or "the learner"
+    return (f"Say hello to {who} in one short German phrase. Then set the scene with "
+            f'exactly this sentence: "{opening}". Then, as the {m.role.en}, say your '
+            f"first line of the scene{first}, and wait for their answer.")
 
 
 def _topic(topic: TopicContent | None) -> str:

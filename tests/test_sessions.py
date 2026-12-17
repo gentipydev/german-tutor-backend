@@ -60,8 +60,9 @@ def test_log_keeps_transcript_id_and_usage_and_ignores_audio():
 def fake_relay(monkeypatch):
     calls = {}
 
-    async def relay(websocket, settings, start, on_event, brain=None):
+    async def relay(websocket, settings, start, on_event, brain=None, guard=None):
         calls["brain"] = brain
+        calls["guard"] = guard
         calls["start"] = start
         on_event('{"type": "session.output_transcript.delta", "delta": "Hallo"}')
         await websocket.send_text('{"type": "session.started"}')
@@ -76,6 +77,9 @@ def test_live_session_is_personalised_and_recorded(client, learners, fake_relay)
     learners.rows[sub] = Learner(id=sub, display_name="Mia", native_language="it")
     learners.histories[sub] = History(sessions=2)
     with client.websocket_connect("/v1/live", headers=bearer(make_token(sub))) as ws:
+        # An A1 learner's calls have limits since the course (phase 3): the
+        # app hears them first, then GPT-Live's events as before.
+        assert json.loads(ws.receive_text())["type"] == "call.limits"
         assert json.loads(ws.receive_text())["type"] == "session.started"
     instructions = fake_relay["start"]["session"]["instructions"]
     assert "Call them Mia." in instructions and "talked 2 times before" in instructions

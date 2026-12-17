@@ -1,6 +1,7 @@
 import asyncio
 import logging
 from collections.abc import Awaitable
+from datetime import UTC, datetime
 from typing import Annotated, TypeVar
 
 from fastapi import APIRouter, Depends, WebSocket, status
@@ -15,10 +16,22 @@ from app.content.topics import ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
 from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import History, Learner
+from app.live.guard import CallGuard
+from app.live.mission import result_of
 from app.live.relay import relay, session_start, stop_brain
-from app.sessions.recorder import Recorder, RecorderFactory, get_recorder_factory
+from app.sessions.allowance import (
+    Allowance,
+    CallLog,
+    CallPlan,
+    allowance_for,
+    allowance_of,
+    get_call_log,
+    plan_call,
+)
+from app.sessions.recorder import CallMeta, Recorder, RecorderFactory, get_recorder_factory
 from app.topics.repository import TopicRepository, get_topic_repo
 from app.topics.schemas import TOPIC_ID, TopicContent
+from app.tutor.persona import is_mission
 from app.tutor.registry import tutor_named
 
 router = APIRouter(tags=["live"])
@@ -42,8 +55,10 @@ async def live(
     reviews: Annotated[ReviewSpawner | None, Depends(get_review_spawner)],
     content: Annotated[ContentCache, Depends(get_content_cache)],
     topics: Annotated[TopicRepository, Depends(get_topic_repo)],
+    calls: Annotated[CallLog, Depends(get_call_log)],
     tutor: str | None = None,
     topic: str | None = None,
+    mode: str | None = None,
 ) -> None:
     """`?tutor=emma`: who the app shows. It counts for this conversation over
     the saved choice, so the face and the voice are always the same person's,
@@ -52,36 +67,65 @@ async def live(
 
     `?topic=homeoffice`: the topic the learner comes from in Themen ("Diskutier
     es live"): one line about it in the tutor's instructions, nothing else.
-    One this server doesn't have, or can't read in time, adds nothing."""
+    One this server doesn't have, or can't read in time, adds nothing.
+
+    `?mode=mission` with a unit of the course (the course, phase 3): the
+    unit's Sprechzeit, a role play with the mission's instructions. Anything
+    else is a free conversation.
+
+    **Limits** (the levels in CALL_LIMIT_LEVELS, app/sessions/allowance.py):
+    a call that would start with the day's live minutes used up is refused
+    calmly (`call.refused`, then closed; nothing starts, nothing is billed);
+    any other gets its limit and the idle guard (app/live/guard.py), and the
+    app is told them first (`call.limits`, with the session's id; a mission
+    too). Other levels' free calls have none and run exactly as before."""
     on_screen = tutor_named(tutor)
     if on_screen is not None and on_screen != learner.tutor:
         learner = learner.model_copy(update={
             "preferences": learner.preferences.model_copy(update={"tutor": on_screen.id}),
         })
-    history, memory, on_topic = await asyncio.gather(
+    history, memory, on_topic, allowance = await asyncio.gather(
         _load("session history", learners.history(learner.id), History(loaded=False)),
         _load("memory", memories.load(learner.id), UNLOADED)
         if settings.brain_enabled else _nothing(),
         _load("topic", _topic_named(topic, content, topics), None),
+        # Unreadable: the day counts as unused (the call's own limit stays).
+        _load("allowance", allowance_for(settings, calls, learner),
+              allowance_of(settings, learner, 0, datetime.now(UTC))),
     )
-    start = session_start(settings, learner, history, memory, topic=on_topic)
-    recorder = recorders(learner, start)
+    mission = is_mission(on_topic, mode == "mission")
+    plan = plan_call(settings, learner, "mission" if mission else "free", allowance)
+    if plan is None:
+        await _refuse(websocket, allowance)
+        return
+    start = session_start(settings, learner, history, memory, topic=on_topic,
+                          mission=mission)
+    recorder = recorders(learner, start, call=CallMeta(
+        topic_id=on_topic.id if on_topic else None, mode=plan.mode,
+        limit_seconds=plan.limit_seconds))
 
     await websocket.accept()
     await recorder.start()
-    brain = _brain_for(brains, learner, history, memory, recorder)
+    if plan.limited or mission:
+        await _tell_limits(websocket, plan, allowance, recorder, on_topic)
+    brain = _brain_for(brains, learner, history, memory, recorder, mission)
+    # A call with limits has its guard; a mission has one too, for its result.
+    guard = CallGuard(plan) if plan.limited or mission else None
     reason = "error"
     try:
-        reason = await relay(websocket, settings, start, recorder.observe, brain=brain)
+        reason = await relay(websocket, settings, start, recorder.observe, brain=brain,
+                             guard=guard)
     except Exception as e:  # upstream refused, network, ...
         log.exception("live session failed")
         await websocket.send_json(
             {"type": "error", "error": {"code": "upstream", "message": str(e)}}
         )
     finally:
+        result = _result(on_topic, guard) if mission else None
         # Shielded so the session is closed off, and its review started, even
         # if this task is cancelled.
-        await asyncio.shield(_close_off(brain, recorder, reason, reviews))
+        await asyncio.shield(_close_off(brain, recorder, reason, reviews, result,
+                                        topics, learner, on_topic))
         try:
             await websocket.close(status.WS_1000_NORMAL_CLOSURE)
         except RuntimeError:
@@ -111,13 +155,54 @@ async def _topic_named(topic: str | None, content: ContentCache,
     return (await content.topics(topics.content)).by_id.get(topic)
 
 
+async def _refuse(websocket: WebSocket, allowance: Allowance) -> None:
+    """The day's live minutes are used up: said calmly, as a message the app
+    knows (never an error), and closed."""
+    await websocket.accept()
+    await websocket.send_json({"type": "call.refused", "reason": "allowance",
+                               "allowance": allowance.model_dump(mode="json")})
+    try:
+        await websocket.close(status.WS_1000_NORMAL_CLOSURE)
+    except RuntimeError:
+        pass
+
+
+async def _tell_limits(websocket: WebSocket, plan: CallPlan, allowance: Allowance,
+                       recorder: Recorder, topic: TopicContent | None) -> None:
+    """What the app needs for the ring of time and the recap: the session's
+    id, the call's mode and limit (null: none), and which limit it is."""
+    await websocket.send_json({
+        "type": "call.limits",
+        "session_id": str(recorder.session_id) if recorder.session_id else None,
+        "mode": plan.mode,
+        "topic": topic.id if topic else None,
+        "limit_seconds": plan.limit_seconds,
+        "ends_by": plan.ends_by,
+        "allowance": allowance.model_dump(mode="json"),
+    })
+
+
+def _result(topic: TopicContent | None, guard: CallGuard | None) -> dict | None:
+    """A mission's result, from what the guard heard the learner say."""
+    if topic is None or topic.course is None or guard is None:
+        return None
+    try:
+        return result_of(topic.course.mission, guard.learner_turns(), guard.elapsed)
+    except Exception:
+        log.exception("could not work out the mission's result")
+        return None
+
+
 def _brain_for(
     brains: BrainFactory, learner: Learner, history: History, memory: object,
-    recorder: Recorder,
+    recorder: Recorder, mission: bool = False,
 ) -> LiveBrain:
     """This session's brain; one that can't be built is replaced by the
     fallback, which still answers every delegation."""
     try:
+        if mission:  # its whispers keep to the role play
+            return brains(learner=learner, history=history, memory=memory,
+                          session_id=recorder.session_id, mission=True)
         return brains(
             learner=learner, history=history, memory=memory,
             session_id=recorder.session_id,
@@ -128,9 +213,18 @@ def _brain_for(
 
 
 async def _close_off(brain: LiveBrain, recorder: Recorder, reason: str,
-                     reviews: ReviewSpawner | None) -> None:
+                     reviews: ReviewSpawner | None, result: dict | None = None,
+                     topics: TopicRepository | None = None,
+                     learner: Learner | None = None,
+                     topic: TopicContent | None = None) -> None:
     await stop_brain(brain)
-    await recorder.finish(reason)
+    await recorder.finish(reason, result)
+    if result and result.get("done") and topics is not None and topic is not None:
+        try:  # the Sprechzeit's mark on its unit: the server's own to set
+            await topics.station_done(learner.id, topic.id, "sprechzeit",
+                                      datetime.now(UTC))
+        except Exception:
+            log.exception("could not mark the Sprechzeit done")
     if reviews is not None and recorder.session_id is not None:
         try:  # in the background: gpt-6-sol takes a while
             reviews(recorder.session_id)

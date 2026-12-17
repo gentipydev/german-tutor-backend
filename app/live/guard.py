@@ -1,0 +1,141 @@
+"""The relay's third task for a call with limits (the course, phase 3): it
+watches the clock and the learner's words, and ends the call calmly.
+
+- **Time:** `closing` seconds before the call's limit, the tutor is told,
+  in one of our marked events, to close warmly in one sentence. At the limit,
+  once the tutor has finished the sentence they are in (at most `grace`
+  seconds more), the app is told why the call ends (`call.end`, a message of
+  ours, so it shows a calm ending, never an error) and the call is closed.
+  Its reason is the plan's `ends_by`: "limit" (the call's own) or
+  "allowance" (what was left of the day).
+- **Idle:** with no words from the learner for `idle_ask` seconds the tutor
+  asks once whether they are still there (when they aren't speaking
+  themselves); after `idle_end` seconds the call ends with "idle". Words
+  from the learner start the count again, and the question may come again.
+
+It also keeps the learner's turns, for the mission's result
+(app/live/mission.py). A call without limits has no guard: the relay runs
+as it did before the course."""
+
+import asyncio
+import time
+from collections.abc import Awaitable, Callable
+
+from app.brain.base import instructions, parse
+from app.sessions.allowance import CallPlan
+from app.sessions.transcript import TranscriptAssembler
+
+SendEvent = Callable[[dict], Awaitable[str | None]]
+SendApp = Callable[[dict], Awaitable[None]]
+
+_LEARNER = "session.input_transcript.delta"
+_TUTOR = "session.output_transcript.delta"
+
+CLOSE_MISSION = (
+    "Time is nearly up. Step out of the role play now: in one short, warm sentence "
+    "in simple German, name one thing the learner did well today, then say goodbye. "
+    "Ask nothing more.")
+CLOSE_FREE = (
+    "Time for today's conversation is nearly up. Close warmly now, in one short "
+    "sentence in simple German, and say goodbye. Ask nothing more.")
+ASK_IDLE = (
+    "The learner has said nothing for a while. Ask once, kindly, in one short and "
+    "simple German question, whether they are still there. Then wait quietly.")
+
+
+class CallGuard:
+    def __init__(self, plan: CallPlan, *, clock: Callable[[], float] = time.monotonic,
+                 tick: float = 0.25, quiet: float = 1.5, grace: float = 6.0,
+                 tail: float = 0.8) -> None:
+        self.plan = plan
+        self._clock = clock
+        self._tick = tick
+        self._quiet = quiet  # his words quiet this long: he has finished
+        self._grace = grace  # the longest the end waits for that
+        self._tail = tail  # after `call.end`, for his last sounds to reach the app
+        self._turns = TranscriptAssembler()
+        self._said: list[str] = []
+        self.started = clock()
+        self._last_learner = self.started
+        self._last_tutor: float | None = None
+        self._asked = False
+        self.nudged = False
+        self.ended: str | None = None
+        self.sent: list[str] = []  # what it told the tutor, in order (tests, the log)
+
+    # ---- What it sees -------------------------------------------------------
+
+    def observe(self, raw: str) -> None:
+        """One upstream event, as raw JSON: only the two transcripts count."""
+        if _LEARNER not in raw and _TUTOR not in raw:
+            return
+        event = parse(raw)
+        if event is None:
+            return
+        delta = event.get("delta")
+        if not isinstance(delta, str) or not delta.strip():
+            return
+        now = self._clock()
+        if event.get("type") == _LEARNER:
+            self._last_learner = now
+            self._asked = False
+            self._turns.add("learner", delta)
+        elif event.get("type") == _TUTOR:
+            self._last_tutor = now
+            self._turns.add("tutor", delta)
+
+    @property
+    def elapsed(self) -> float:
+        return self._clock() - self.started
+
+    def learner_turns(self) -> list[str]:
+        """What the learner said so far, turn by turn (a peek: the turn being
+        spoken is included and stays open)."""
+        done = [t.text for t in self._turns.take_completed() if t.speaker == "learner"]
+        self._said += done
+        open_turn = self._turns.peek()
+        tail = [open_turn.text] if open_turn and open_turn.speaker == "learner" else []
+        return [*self._said, *tail]
+
+    def _tutor_talking(self, now: float) -> bool:
+        return self._last_tutor is not None and now - self._last_tutor < self._quiet
+
+    # ---- The task -------------------------------------------------------------
+
+    async def run(self, send_event: SendEvent, send_app: SendApp) -> str:
+        """Runs until the call must end; returns why ("limit", "allowance",
+        "idle"). The relay cancels it when the call ends otherwise."""
+        plan = self.plan
+        reason: str | None = None
+        while reason is None:
+            await asyncio.sleep(self._tick)
+            now = self._clock()
+            t = now - self.started
+            if plan.limit_seconds is not None:
+                if not self.nudged and t >= plan.limit_seconds - plan.closing:
+                    self.nudged = True
+                    await self._tell(send_event,
+                                     CLOSE_MISSION if plan.mode == "mission" else CLOSE_FREE)
+                if t >= plan.limit_seconds:
+                    reason = plan.ends_by or "limit"
+                    break
+            quiet = now - self._last_learner
+            if plan.idle_end is not None and quiet >= plan.idle_end:
+                reason = "idle"
+                break
+            if (plan.idle_ask is not None and not self._asked and quiet >= plan.idle_ask
+                    and not self._tutor_talking(now)):
+                self._asked = True
+                await self._tell(send_event, ASK_IDLE)
+        # He finishes the sentence he is in, then the app hears why it ends.
+        deadline = self._clock() + self._grace
+        while self._tutor_talking(self._clock()) and self._clock() < deadline:
+            await asyncio.sleep(self._tick)
+        self.ended = reason
+        await send_app({"type": "call.end", "reason": reason})
+        await asyncio.sleep(self._tail)
+        return reason
+
+    async def _tell(self, send_event: SendEvent, text: str) -> None:
+        self.sent.append(text)
+        await send_event(instructions(None, text))

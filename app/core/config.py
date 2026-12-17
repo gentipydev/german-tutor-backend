@@ -59,6 +59,23 @@ class Settings(BaseSettings):
     # way back without a release).
     course_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
     call_limit_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
+    # The limits of those levels' calls (phase 3): live seconds a learner may
+    # use a day (in their timezone, UTC without one), counted over every call;
+    # a Sprechzeit's length by level ("A0=180,A1=240,A2=300"; a level not
+    # named gets MISSION_SECONDS_OTHER); a free conversation's longest; and
+    # the idle guard (the tutor asks once after IDLE_ASK_SECONDS without a
+    # word from the learner, the call ends after IDLE_END_SECONDS). A call
+    # is closed warmly CALL_CLOSING_SECONDS before its end, and none starts
+    # with less than MIN_CALL_SECONDS left of the day.
+    daily_live_seconds: int = Field(600, ge=0)
+    mission_seconds: Annotated[dict[CefrLevel, int], NoDecode] = {
+        CefrLevel.A0: 180, CefrLevel.A1: 240, CefrLevel.A2: 300}
+    mission_seconds_other: int = Field(300, ge=30)
+    free_call_seconds: int = Field(900, ge=30)
+    idle_ask_seconds: float = Field(30.0, gt=0)
+    idle_end_seconds: float = Field(75.0, gt=0)
+    call_closing_seconds: float = Field(20.0, ge=0)
+    min_call_seconds: int = Field(45, ge=0)
 
     @field_validator("live_voices", mode="before")
     @classmethod
@@ -74,6 +91,21 @@ class Settings(BaseSettings):
             return list(dict.fromkeys(s.strip().upper() for s in v.split(",") if s.strip()))
         return v
 
+    @field_validator("mission_seconds", mode="before")
+    @classmethod
+    def _split_seconds(cls, v: object) -> object:
+        if isinstance(v, str):  # "A0=180,A1=240"
+            pairs = (p.split("=", 1) for p in v.split(",") if p.strip())
+            return {k.strip().upper(): int(n) for k, n in pairs}
+        return v
+
+    @field_validator("mission_seconds")
+    @classmethod
+    def _positive(cls, v: dict) -> dict:
+        if any(n < 30 for n in v.values()):
+            raise ValueError("a Sprechzeit lasts at least 30 seconds")
+        return v
+
     @field_validator("live_ack_delay_ms", mode="before")
     @classmethod
     def _empty_is_none(cls, v: object) -> object:
@@ -85,6 +117,9 @@ class Settings(BaseSettings):
     @classmethod
     def _strip_slash(cls, v: str) -> str:
         return v.rstrip("/")
+
+    def mission_seconds_for(self, level: CefrLevel) -> int:
+        return self.mission_seconds.get(level, self.mission_seconds_other)
 
     @property
     def allowed_voices(self) -> list[str]:

@@ -4,6 +4,7 @@ each content set's version, and the course's switches (which levels get the
 course, which get the call limits). The server's clock is in the `Date`
 header."""
 
+import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
@@ -16,10 +17,12 @@ from app.content.topics import ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
 from app.core.security import AuthUser, auth_user
 from app.learners.schemas import CefrLevel, Learner
+from app.sessions.allowance import Allowance, CallLog, allowance_for, get_call_log
 from app.topics.repository import TopicRepository, get_topic_repo
 from app.tutor.registry import TutorId
 
 router = APIRouter(tags=["bootstrap"])
+log = logging.getLogger(__name__)
 
 
 class CourseSwitches(BaseModel):
@@ -41,6 +44,9 @@ class Bootstrap(BaseModel):
     # Each content set's version (as GET /v1/content/manifest).
     content: dict[str, str]
     course: CourseSwitches
+    # Today's live minutes (app/sessions/allowance.py): known before the
+    # learner taps a Sprechzeit. Null when they couldn't be read.
+    allowance: Allowance | None = None
 
 
 def switches_of(settings: Settings) -> CourseSwitches:
@@ -55,9 +61,15 @@ async def bootstrap(
     cache: Annotated[ContentCache, Depends(get_content_cache)],
     repo: Annotated[TopicRepository, Depends(get_topic_repo)],
     settings: Annotated[Settings, Depends(get_settings)],
+    calls: Annotated[CallLog, Depends(get_call_log)],
 ) -> Bootstrap:
-    """The learner, their tutor, the content versions and the course's
-    switches."""
+    """The learner, their tutor, the content versions, the course's
+    switches and today's live minutes."""
+    try:
+        allowance = await allowance_for(settings, calls, learner)
+    except Exception:  # the app then asks GET /v1/me/allowance later
+        log.warning("could not read the learner's allowance", exc_info=True)
+        allowance = None
     return Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
                      content=await manifest_of(cache, repo),
-                     course=switches_of(settings))
+                     course=switches_of(settings), allowance=allowance)

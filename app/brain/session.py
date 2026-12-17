@@ -74,8 +74,11 @@ class LiveSessionBrain:
         analysis: AnalysisTiming = AnalysisTiming(),
         coach: CoachRules = CoachRules(),
         clock: Callable[[], float] = time.monotonic,
+        mission: bool = False,
     ) -> None:
         self.learner = learner
+        # A unit's Sprechzeit (the course): its whispers keep to the role play.
+        self.mission = mission
         self.history = history
         self.memory = memory
         self.session_id = session_id
@@ -283,7 +286,7 @@ class LiveSessionBrain:
         now = self.clock()
         whisper = next_whisper(a, learner=self.learner, memory=self.memory,
                                today=self.today, state=self.coach, now=now,
-                               rules=self.coach_rules)
+                               rules=self.coach_rules, mission=self.mission)
         if whisper is not None:
             self.coach.record(whisper, now)
             self.tasks.spawn(self._whisper(whisper), "whisper")
@@ -343,6 +346,7 @@ class BrainFactory(Protocol):
         history: History,
         memory: Any,
         session_id: UUID | None,
+        mission: bool = False,
     ) -> LiveBrain: ...
 
 
@@ -361,11 +365,12 @@ def get_brain_factory(
     model = text_model_for(settings)
 
     def build(*, learner: Learner, history: History, memory: Any,
-              session_id: UUID | None) -> LiveBrain:
+              session_id: UUID | None, mission: bool = False) -> LiveBrain:
         return LiveSessionBrain(
             learner=learner, history=history,
             memory=memory if isinstance(memory, LearnerMemory) else UNLOADED,
             session_id=session_id, repo=memories, model=model, settings=settings,
+            mission=mission,
         )
 
     return build

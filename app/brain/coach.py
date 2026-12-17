@@ -17,6 +17,10 @@ from app.learners.schemas import CefrLevel, Corrections, Learner
 
 CLEAR = 0.9  # a first slip is whispered about only this sure, and only when thorough
 
+# How a mistake is handled in a Sprechzeit's role play.
+IN_ROLE = ("recast it once, inside the role play, without explaining the rule, and "
+           "stay in your role.")
+
 
 @dataclass(frozen=True)
 class CoachRules:
@@ -60,9 +64,13 @@ def next_whisper(
     state: CoachState,
     now: float,
     rules: CoachRules = CoachRules(),
+    mission: bool = False,
 ) -> Whisper | None:
     """The one whisper this analysis is worth, if any. `today` already counts
-    this analysis's findings."""
+    this analysis's findings. In a unit's Sprechzeit (`mission`) a whisper
+    keeps to the role play: a mistake is recast within the role, never
+    explained, and a learner who finds it hard gets two answers to choose
+    from."""
     if a.level in ("below", "at", "above"):
         state.levels.append(a.level)
     if state.sent >= rules.per_session:
@@ -73,8 +81,15 @@ def next_whisper(
     if learner.level != CefrLevel.A0:
         for m in a.sure:
             if _worth_it(m, learner, memory, today, state, now, rules):
-                return Whisper("mistake", m.key, _mistake_text(m, who, memory, today))
-    return _level_whisper(learner, who, state, rules)
+                text = _mistake_text(m, who, memory, today)
+                if mission:
+                    text = text.replace("recast it gently, once.", IN_ROLE)
+                return Whisper("mistake", m.key, text)
+    w = _level_whisper(learner, who, state, rules)
+    if w is not None and mission and "finds" in w.text:
+        w = Whisper(w.kind, w.key, w.text.rstrip(".") + ", and offer two answers to "
+                    "choose from.")
+    return w
 
 
 def _worth_it(m: Mistake, learner: Learner, memory: LearnerMemory, today: Today,

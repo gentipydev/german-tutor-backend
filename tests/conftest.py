@@ -23,6 +23,7 @@ from app.learners.schemas import Learner
 from app.main import app
 from app.notebook import repository as notebook_repository
 from app.notebook.repository import InMemoryNotebook, get_notebook_repo
+from app.sessions.allowance import InMemoryCallLog, get_call_log
 from app.sessions.recorder import get_recorder_factory
 from app.topics import repository as topic_repository
 from app.topics.repository import InMemoryTopics, get_topic_repo
@@ -87,11 +88,12 @@ class MemoryRecorder:
     instances: list["MemoryRecorder"] = []
     session_id: UUID | None = None
 
-    def __init__(self, learner: Learner, start_event: dict) -> None:
-        self.learner, self.start_event = learner, start_event
+    def __init__(self, learner: Learner, start_event: dict, call=None) -> None:
+        self.learner, self.start_event, self.call = learner, start_event, call
         self.events: list[str] = []
         self.started = False
         self.finished: str | None = None
+        self.result: dict | None = None
         MemoryRecorder.instances.append(self)
 
     async def start(self) -> None:
@@ -100,8 +102,9 @@ class MemoryRecorder:
     def observe(self, raw: str) -> None:
         self.events.append(raw)
 
-    async def finish(self, reason: str) -> None:
+    async def finish(self, reason: str, result: dict | None = None) -> None:
         self.finished = reason
+        self.result = result
 
 
 class FakeTextModel:
@@ -221,9 +224,14 @@ def _no_hosted_notebook(monkeypatch):
 
 
 @pytest.fixture
+def calls() -> InMemoryCallLog:
+    return InMemoryCallLog()
+
+
+@pytest.fixture
 def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
            notebook: InMemoryNotebook, topics: InMemoryTopics,
-           content_cache: ContentCache):
+           content_cache: ContentCache, calls: InMemoryCallLog):
     MemoryRecorder.instances.clear()
     RecordingBrain.instances.clear()
     app.dependency_overrides[get_settings] = lambda: settings(live_voices="cedar,marin")
@@ -235,6 +243,7 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
     app.dependency_overrides[get_review_spawner] = lambda: reviews.append
     app.dependency_overrides[get_notebook_repo] = lambda: notebook
     app.dependency_overrides[get_topic_repo] = lambda: topics
+    app.dependency_overrides[get_call_log] = lambda: calls
     app.dependency_overrides[get_content_cache] = lambda: content_cache
     yield TestClient(app)
     app.dependency_overrides.clear()
