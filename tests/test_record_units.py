@@ -153,6 +153,10 @@ def test_a_number_lights_with_the_first_word_said_for_it(ru):
                      "zwanzig")
     starts = ru.shown_starts("Alles klar. Das macht dann 6,20 Euro.", spoken)
     assert starts == [0, 100, 200, 300, 400, 500, 600]
+    # The content keeps a number and its unit together with a no-break
+    # space: still two words, as the app splits them.
+    assert ru.shown_starts(
+        "Alles klar. Das macht dann 6,20\u00a0Euro.", spoken) == starts
     spoken = _spoken("der", "zug", "um", "fünfzehn", "uhr", "zwölf", "fährt",
                      "direkt")
     assert ru.shown_starts("Der Zug um 15:12 Uhr fährt direkt.", spoken) == [

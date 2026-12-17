@@ -261,7 +261,7 @@ def meta_of(item: Item) -> Path:
 
 # --- word times -------------------------------------------------------------------
 
-_SPACE = re.compile("[  ]+")  # as SpokenText.words splits
+_SPACE = re.compile("[ \u00a0]+")  # spaces and no-break spaces, as SpokenText.words splits
 
 
 def shown_words(text: str) -> list[str]:
