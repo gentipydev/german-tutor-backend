@@ -34,10 +34,29 @@ class PieceRef:
     v: int
     rev: int
     optional: bool = False
+    # Where it came from, when its licence asks for that to be shown (CC BY,
+    # CC BY-SA): {"attribution", "licence"}. The app shows it as "Quelle".
+    source: tuple[tuple[str, str], ...] | None = None
 
     @property
     def name(self) -> str:
         return f"{self.type}@{self.v}"
+
+
+def shown_source(licence: str | None, attribution: str | None) -> tuple | None:
+    """What an app shows of a piece's source: its attribution and licence,
+    when the licence's family asks for it (catalog/common.json
+    `attribution_shown`)."""
+    if not licence or not attribution:
+        return None
+    from app.pieces.catalog import catalog
+    from app.pieces.checks import licence_family
+
+    licences = catalog().licences
+    family = licence_family(licence, licences["families"])
+    if family not in licences["attribution_shown"]:
+        return None
+    return (("attribution", attribution), ("licence", licence))
 
 
 @dataclass(frozen=True)
@@ -84,7 +103,8 @@ def build(fields: Mapping[str, Any], pieces: Sequence[Mapping[str, Any]]) -> Liv
             return None
         v, data = held
         steps.append({**data, "kind": piece["type"]})
-        refs.append(PieceRef(piece["id"], piece["type"], v, piece["rev"], piece["optional"]))
+        refs.append(PieceRef(piece["id"], piece["type"], v, piece["rev"], piece["optional"],
+                             shown_source(piece.get("licence"), piece.get("attribution"))))
     try:
         topic = TopicContent.model_validate({
             "id": fields["id"], "level": fields["level"], "title_de": fields["title_de"],

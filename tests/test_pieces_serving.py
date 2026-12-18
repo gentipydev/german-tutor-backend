@@ -152,3 +152,25 @@ def test_the_sets_are_kept_per_capability_a_few_at_a_time(client, content_cache,
     import asyncio
     snapshot = asyncio.run(content_cache.topics(topics.content))
     assert len(snapshot._for_apps) == snapshot.KEPT
+
+
+def test_a_piece_under_cc_by_carries_its_source_for_the_app_to_show():
+    from app.pieces.live import build
+
+    hallo = topics()[0]
+    pieces = [dict(id=f"hallo.{s.kind}.{n}", type=s.kind, v=1, rev=1, optional=False,
+                   data=s.model_dump(mode="json", exclude={"kind"}, exclude_defaults=True))
+              for n, s in enumerate(hallo.steps)]
+    gap = next(p for p in pieces if p["type"] == "gap")
+    gap |= {"licence": "CC-BY-2.0-FR", "attribution": "CK on Tatoeba (https://tatoeba.org)"}
+    article = next(p for p in pieces if p["type"] == "article")
+    article |= {"licence": "own-work", "attribution": "Sprechi"}  # nothing to show
+    pieces = [gap if p["id"] == gap["id"] else article if p["id"] == article["id"] else p
+              for p in pieces]
+    row = dict(id="hallo", level="A0", title_de=hallo.title_de, title_en=hallo.title_en,
+               blurb_de=hallo.blurb_de, blurb_en=hallo.blurb_en, drawing=hallo.drawing,
+               minutes=hallo.minutes, course=hallo.course.model_dump(mode="json"), rev=4)
+    steps = served_for([build(row, pieces)], capability(ALL))["topics"][0]["steps"]
+    sourced = [s for s in steps if "source" in s]
+    assert [(s["type"], s["source"]) for s in sourced] == [("gap", {
+        "attribution": "CK on Tatoeba (https://tatoeba.org)", "licence": "CC-BY-2.0-FR"})]

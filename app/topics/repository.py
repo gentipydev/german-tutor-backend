@@ -99,7 +99,8 @@ def live_pieces_statement(topic_id: str | None = None):
     """Their live pieces (`pieces_live`), in order within each topic; or
     one topic's."""
     stmt = text(
-        "select c.topic_id, c.optional, p.id, p.type, p.v, p.rev, p.data "
+        "select c.topic_id, c.optional, p.id, p.type, p.v, p.rev, p.data, p.licence, "
+        "p.attribution "
         "from public.topic_pieces c "
         "join public.pieces_live p on p.id = c.piece_id "
         "join public.topics_live t on t.id = c.topic_id "

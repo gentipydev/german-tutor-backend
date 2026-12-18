@@ -20,7 +20,9 @@ registry draws) gets the set it asks for with only those pieces: a piece of
 another version is converted when a converter exists
 (app/pieces/convert.py), otherwise left out, and a topic missing a piece it
 needs (one that isn't optional in it) is left out whole. Each step then also
-carries its piece's `id`, `type`, `v` and `rev`, each topic its `rev`. An
+carries its piece's `id`, `type`, `v` and `rev` (and `source`: its
+attribution and licence, where the licence asks for them to be shown), each
+topic its `rev`. An
 app that sends no `X-Pieces` gets the three sets exactly as before, byte for
 byte (tests/test_frozen_answers.py).
 
@@ -192,7 +194,8 @@ def served_for(live: Iterable[LiveTopic], can: Capability, v: int = 3) -> dict:
                 break
             as_v, data = drawn
             steps.append({**data, "kind": step.kind, "id": ref.id, "type": ref.type,
-                          "v": as_v, "rev": ref.rev})
+                          "v": as_v, "rev": ref.rev}
+                         | ({"source": dict(ref.source)} if ref.source else {}))
             questions += questions_in(step)
         if not whole or not steps:
             continue

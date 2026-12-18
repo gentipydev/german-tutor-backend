@@ -120,9 +120,14 @@ async def publish(store: SqlPieceStore, checker: Checker, *, batch: str | None =
     out = await check(store, checker, ids=ids, batch=batch)
     where, params = ("batch = :batch", {"batch": batch}) if batch is not None else (
         "id = any(:ids)", {"ids": ids})
+    # (A bound piece without its topic can't be published: the database
+    # would refuse the whole statement, so it is left out and stays a draft.)
     done = await store.write([(
-        f"update public.pieces set status = 'published' where {where} and status = 'draft' "
-        "and checked_checksum = checksum and (check_report ->> 'ok')::boolean", params)])
+        f"update public.pieces p set status = 'published' where {where} "
+        "and status = 'draft' and checked_checksum = checksum "
+        "and (check_report ->> 'ok')::boolean and (topic_id is not null or not exists ("
+        "select 1 from public.piece_types t where t.type = p.type and t.v = p.v "
+        "and t.meta ->> 'binding' = 'bound'))", params)])
     left = await store.rows(
         f"select id from public.pieces where {where} and status = 'draft' order by id",
         **params)
@@ -196,7 +201,7 @@ def seed_migration(checker: Checker, name: str, *, content: Path = CONTENT,
         found = seed.changes(topics, known)
     except ValueError as e:
         return 1, [str(e)]
-    out = list(said)
+    out = [] if check_only else list(said)  # the warnings, when a seed is written
     out += [f"conflict: the {c} was edited by hand in the database; the seed leaves it "
             "(scripts/pieces.py conflicts)" for c in found.conflicts]
     if not found.any:
