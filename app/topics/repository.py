@@ -3,9 +3,11 @@ session, like app/notebook/repository.py. Every statement about a learner
 names them (tests/test_topics_sql.py compiles each one and checks), so a
 learner only ever reads and writes their own results and kept words.
 
-The topics themselves are content: the same for everyone, validated as they
-are read (app/topics/schemas.py). One that doesn't validate is left out and
-logged, so a bad row never breaks the page."""
+The topics themselves are content: the same for everyone. Since the piece
+catalog (2026-12-18) they are read from what is live (`topics_live`,
+`topic_pieces`, `pieces_live`) and built in app/pieces/live.py, validated as
+they are read (app/topics/schemas.py). One that doesn't validate is left out
+and logged, so a bad row never breaks the page."""
 
 import logging
 from collections.abc import Iterable
@@ -14,8 +16,7 @@ from datetime import UTC, datetime
 from typing import Protocol
 from uuid import UUID
 
-from pydantic import ValidationError
-from sqlalchemy import func, select, tuple_, update
+from sqlalchemy import func, select, text, tuple_, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -23,10 +24,11 @@ from app.brain.models import LearnerWordRow
 from app.brain.repository import InMemoryMemories
 from app.core.db import concurrently, get_sessionmaker, read_only
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
+from app.pieces.live import LiveTopic, build_all
 from app.topics import content
-from app.topics.models import StationProgressRow, TopicProgressRow, TopicRow, TopicStepRow
+from app.topics.models import StationProgressRow, TopicProgressRow
 from app.topics.rules import Folded, fold
-from app.topics.schemas import Progress, StationOut, TopicContent, Word, format_of
+from app.topics.schemas import Progress, StationOut, TopicContent, Word
 
 log = logging.getLogger(__name__)
 
@@ -69,9 +71,10 @@ class TopicRepository(Protocol):
         """The learner's stations as stored, by topic: when each was last
         done."""
 
-    async def content(self) -> list[TopicContent]:
+    async def content(self) -> "list[TopicContent] | list[LiveTopic]":
         """Every topic in order, steps included: the same for everyone (the
-        content cache's source, app/content/topics.py)."""
+        content cache's source, app/content/topics.py). From the database:
+        what is live, each step knowing its piece (app/pieces/live.py)."""
 
     async def mine(self, learner_id: UUID,
                    words: list[tuple[str, str]]) -> tuple[dict[str, Progress],
@@ -82,15 +85,27 @@ class TopicRepository(Protocol):
 
 # ---- Statements (tests/test_topics_sql.py) ---------------------------------------------
 
-def topics_statement():
-    return select(TopicRow).order_by(TopicRow.position)
+def live_topics_statement(topic_id: str | None = None):
+    """The topics that may be served, in order (the view `topics_live`:
+    published, checked as they are, every piece they need live); or one."""
+    stmt = text(
+        "select id, level::text as level, title_de, title_en, blurb_de, blurb_en, drawing, "
+        "minutes, course, rev from public.topics_live "
+        + ("where id = :topic_id " if topic_id is not None else "") + "order by position")
+    return stmt.bindparams(topic_id=topic_id) if topic_id is not None else stmt
 
 
-def steps_statement(topic_ids: list[str] | None = None):
-    stmt = select(TopicStepRow).order_by(TopicStepRow.topic_id, TopicStepRow.position)
-    if topic_ids is not None:
-        stmt = stmt.where(TopicStepRow.topic_id.in_(topic_ids))
-    return stmt
+def live_pieces_statement(topic_id: str | None = None):
+    """Their live pieces (`pieces_live`), in order within each topic; or
+    one topic's."""
+    stmt = text(
+        "select c.topic_id, c.optional, p.id, p.type, p.v, p.rev, p.data "
+        "from public.topic_pieces c "
+        "join public.pieces_live p on p.id = c.piece_id "
+        "join public.topics_live t on t.id = c.topic_id "
+        + ("where c.topic_id = :topic_id " if topic_id is not None else "")
+        + "order by c.topic_id, c.position")
+    return stmt.bindparams(topic_id=topic_id) if topic_id is not None else stmt
 
 
 def progress_statement(learner_id: UUID, topic_id: str | None = None):
@@ -199,24 +214,6 @@ def progress_of(row: TopicProgressRow) -> Progress:
     )
 
 
-def topic_of(row: TopicRow, steps: Iterable[TopicStepRow]) -> TopicContent | None:
-    """A topic from its rows; its format is its steps' (no column for it, so
-    this reads the tables before and after round 2's content alike)."""
-    steps = list(steps)
-    try:
-        return TopicContent.model_validate({
-            "id": row.id, "level": row.level, "title_de": row.title_de,
-            "title_en": row.title_en, "blurb_de": row.blurb_de, "blurb_en": row.blurb_en,
-            "drawing": row.drawing, "minutes": row.minutes,
-            "course": row.course,
-            "format": format_of([s.kind for s in steps]),
-            "steps": [{**s.content, "kind": s.kind} for s in steps],
-        })
-    except ValidationError:
-        log.exception("topic %r doesn't validate; left out", row.id)
-        return None
-
-
 # ---- Postgres --------------------------------------------------------------------------
 
 class SqlTopicRepository:
@@ -227,29 +224,20 @@ class SqlTopicRepository:
 
     async def topics(self, learner_id: UUID) -> list[tuple[TopicContent, Progress | None]]:
         async with self._reads() as db:
-            rows = (await db.scalars(topics_statement())).all()
-            steps = (await db.scalars(steps_statement())).all()
+            topics = await _mappings(db, live_topics_statement())
+            pieces = await _mappings(db, live_pieces_statement())
             mine = (await db.scalars(progress_statement(learner_id))).all()
-        by_topic: dict[str, list[TopicStepRow]] = {}
-        for s in steps:
-            by_topic.setdefault(s.topic_id, []).append(s)
         progress = {p.topic_id: progress_of(p) for p in mine}
-        out = []
-        for row in rows:
-            topic = topic_of(row, by_topic.get(row.id, []))
-            if topic is not None:
-                out.append((topic, progress.get(row.id)))
-        return out
+        return [(live.topic, progress.get(live.topic.id))
+                for live in build_all(topics, pieces)]
 
     async def topic(self, learner_id: UUID, topic_id: str) -> Found | None:
         async with self._reads() as db:
-            row = await db.get(TopicRow, topic_id)
-            if row is None:
+            found = build_all(await _mappings(db, live_topics_statement(topic_id)),
+                              await _mappings(db, live_pieces_statement(topic_id)))
+            if not found:
                 return None
-            steps = (await db.scalars(steps_statement([topic_id]))).all()
-            topic = topic_of(row, steps)
-            if topic is None:
-                return None
+            topic = found[0].topic
             mine = await db.scalar(progress_statement(learner_id, topic_id))
             keys = [word_key(w) for w in topic.keepable]
             kept = set((await db.execute(saved_words_statement(learner_id, keys))).all())
@@ -302,17 +290,13 @@ class SqlTopicRepository:
             out.setdefault(r.topic_id, {})[r.station] = r.done_at
         return out
 
-    async def content(self) -> list[TopicContent]:
-        rows, steps = await concurrently(
+    async def content(self) -> list[LiveTopic]:
+        topics, pieces = await concurrently(
             self._reads,
-            lambda db: _all(db, topics_statement()),
-            lambda db: _all(db, steps_statement()),
+            lambda db: _mappings(db, live_topics_statement()),
+            lambda db: _mappings(db, live_pieces_statement()),
         )
-        by_topic: dict[str, list[TopicStepRow]] = {}
-        for s in steps:
-            by_topic.setdefault(s.topic_id, []).append(s)
-        return [t for row in rows
-                if (t := topic_of(row, by_topic.get(row.id, []))) is not None]
+        return build_all(topics, pieces)
 
     async def mine(self, learner_id: UUID,
                    words: list[tuple[str, str]]) -> tuple[dict[str, Progress],
@@ -328,6 +312,10 @@ class SqlTopicRepository:
 
 async def _all(db: AsyncSession, statement) -> list:
     return list((await db.scalars(statement)).all())
+
+
+async def _mappings(db: AsyncSession, statement) -> list:
+    return list((await db.execute(statement)).mappings().all())
 
 
 async def _rows(db: AsyncSession, statement) -> list:

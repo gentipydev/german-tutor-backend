@@ -14,21 +14,43 @@ topic over a kind it doesn't know. `topics.v3` (`?v=3`, the course,
 2026-12-17) is everything: every kind (Hören, the listening exercises,
 Grammatik) and each unit's `course`. The manifest names all three.
 
-The content is read from the database (seeded from content.json) and kept
-in this process for `ttl` seconds: a content migration reaches the app
-within that time, through the manifest."""
+**What each app can draw** (the piece catalog, 2026-12-18): an app that
+sends `X-Pieces` (`words@1,dialogue@1,gap@1,…`: the type versions its
+registry draws) gets the set it asks for with only those pieces: a piece of
+another version is converted when a converter exists
+(app/pieces/convert.py), otherwise left out, and a topic missing a piece it
+needs (one that isn't optional in it) is left out whole. Each step then also
+carries its piece's `id`, `type`, `v` and `rev`, each topic its `rev`. An
+app that sends no `X-Pieces` gets the three sets exactly as before, byte for
+byte (tests/test_frozen_answers.py).
+
+The content is read from the database (what is live: app/pieces/live.py)
+and kept in this process for `ttl` seconds; the pieces' periodic check
+(app/pieces/service.py) clears it as soon as content changed."""
 
 import asyncio
 import hashlib
 import json
+import re
 import time
+from collections import OrderedDict
 from collections.abc import Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
+from typing import Any, ClassVar
 
 from pydantic import BaseModel
 
 from app.learners.schemas import CefrLevel
-from app.topics.schemas import Course, Format, Step, TopicContent
+from app.pieces.convert import convert
+from app.pieces.live import LiveTopic, live_of
+from app.topics.schemas import (
+    CLASSIC_KINDS,
+    Course,
+    Format,
+    Step,
+    TopicContent,
+    questions_in,
+)
 
 SET = "topics"  # the trainings: what apps before round 2 can show
 SET_V2 = "topics.v2"  # every format
@@ -115,6 +137,78 @@ def course_body_of(topics: Iterable[TopicContent]) -> CourseContent:
     return CourseContent(version=version_of(content), topics=content)
 
 
+# ---- What an app can draw ---------------------------------------------------------------
+
+HEADER = "X-Pieces"
+_ENTRY = re.compile(r"^([a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)?)@([1-9][0-9]{0,3})$")
+Capability = frozenset[tuple[str, int]]
+
+
+def capability(header: str | None) -> Capability | None:
+    """What `X-Pieces` says the app draws: its `type@v` entries (anything
+    else in it is passed over). None: no header, an app from before the
+    piece catalog."""
+    if header is None:
+        return None
+    found = (_ENTRY.match(part.strip()) for part in header[:4000].split(","))
+    return frozenset((m[1], int(m[2])) for m in found if m is not None)
+
+
+def name_of(can: Capability) -> str:
+    """A capability, spelled one way: sorted `type@v`."""
+    return ",".join(f"{t}@{v}" for t, v in sorted(can))
+
+
+def hash_of(value: Any) -> str:
+    """16 hex digits of a sha256 over the canonical JSON."""
+    canonical = json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(canonical.encode()).hexdigest()[:16]
+
+
+def served_for(live: Iterable[LiveTopic], can: Capability, v: int = 3) -> dict:
+    """The set an app asks for (`v`: 1 the trainings, 2 every format, both
+    in the classic kinds; 3 everything, with `course`), as an app that draws
+    `can` gets it: `{"version", "topics"}`, each step with its piece's `id`,
+    `type`, `v` and `rev`, each topic with its `rev`."""
+    formats = FORMATS_V1 if v <= 1 else FORMATS_V2
+    by_type: dict[str, set[int]] = {}
+    for type_, version in can:
+        by_type.setdefault(type_, set()).add(version)
+    topics = []
+    for item in live:
+        topic = item.topic
+        if topic.format not in formats:
+            continue
+        steps, questions, whole = [], 0, True
+        for step, ref in zip(topic.steps, item.refs, strict=True):
+            drawn = None
+            if v >= 3 or step.kind in CLASSIC_KINDS:
+                data = step.model_dump(mode="json")
+                drawn = convert(ref.type, ref.v, data, by_type.get(ref.type, set()))
+            if drawn is None:
+                if ref.optional:
+                    continue
+                whole = False
+                break
+            as_v, data = drawn
+            steps.append({**data, "kind": step.kind, "id": ref.id, "type": ref.type,
+                          "v": as_v, "rev": ref.rev})
+            questions += questions_in(step)
+        if not whole or not steps:
+            continue
+        out = {"id": topic.id, "rev": item.rev, "level": topic.level.value,
+               "format": topic.format, "title_de": topic.title_de,
+               "title_en": topic.title_en, "blurb_de": topic.blurb_de,
+               "blurb_en": topic.blurb_en, "drawing": topic.drawing,
+               "minutes": topic.minutes, "step_count": len(steps), "questions": questions,
+               "steps": steps}
+        if v >= 3:
+            out["course"] = (topic.course.model_dump(mode="json")
+                             if topic.course is not None else None)
+        topics.append(out)
+    return {"version": hash_of(topics), "topics": topics}
+
+
 @dataclass(frozen=True)
 class TopicsSnapshot:
     topics: tuple[TopicContent, ...]
@@ -122,6 +216,31 @@ class TopicsSnapshot:
     body_v2: TopicsContent | None = None  # the set `topics.v2`: every format
     by_id: dict[str, TopicContent] = field(default_factory=dict)
     body_v3: CourseContent | None = None  # the set `topics.v3`: the course
+    # The same topics, each step knowing its piece.
+    live: tuple[LiveTopic, ...] = ()
+    # The sets as apps of different capabilities get them, the last few asked for.
+    _for_apps: OrderedDict = field(default_factory=OrderedDict, compare=False, repr=False)
+
+    # Capabilities kept at once: one per app version in use.
+    KEPT: ClassVar[int] = 24
+
+    def for_app(self, can: Capability, v: int = 3) -> dict:
+        """The set `v` for an app that draws `can` (kept per capability)."""
+        key = (name_of(can), min(max(v, 1), 3))
+        found = self._for_apps.get(key)
+        if found is None:
+            live = self.live or tuple(live_of(t) for t in self.topics)
+            found = self._for_apps[key] = served_for(live, can, key[1])
+            while len(self._for_apps) > self.KEPT:
+                self._for_apps.popitem(last=False)
+        else:
+            self._for_apps.move_to_end(key)
+        return found
+
+    def versions_for(self, can: Capability) -> dict[str, str]:
+        """Each set's version for an app that draws `can`."""
+        return {SET: self.for_app(can, 1)["version"], SET_V2: self.for_app(can, 2)["version"],
+                SET_V3: self.for_app(can, 3)["version"]}
 
     @property
     def version(self) -> str:
@@ -159,7 +278,9 @@ class ContentCache:
         self._lock: asyncio.Lock | None = None
         self._loop: asyncio.AbstractEventLoop | None = None
 
-    async def topics(self, load: Callable[[], Awaitable[list[TopicContent]]]) -> TopicsSnapshot:
+    async def topics(self, load: Callable[[], Awaitable[list]]) -> TopicsSnapshot:
+        """The snapshot; `load` gives the topics in order, as `LiveTopic`s
+        (from the database) or plain `TopicContent`s."""
         if self._fresh():
             return self._snapshot
         loop = asyncio.get_running_loop()
@@ -168,11 +289,12 @@ class ContentCache:
         async with self._lock:
             if self._fresh():
                 return self._snapshot
-            topics = tuple(await load())
+            live = tuple(live_of(t) for t in await load())
+            topics = tuple(t.topic for t in live)
             self._snapshot = TopicsSnapshot(topics, body_of(topics, FORMATS_V1),
                                             body_of(topics, FORMATS_V2),
                                             {t.id: t for t in topics},
-                                            course_body_of(topics))
+                                            course_body_of(topics), live)
             self._read_at = self._clock()
             return self._snapshot
 

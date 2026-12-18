@@ -2,21 +2,28 @@
 The learner (created on first sign-in, as GET /v1/me does), who teaches them,
 each content set's version, and the course's switches (which levels get the
 course, which get the call limits). The server's clock is in the `Date`
-header."""
+header.
+
+An app that sends `X-Pieces` (what it can draw: the piece catalog) gets the
+content versions of the sets as it gets them, and `catalog`: the hash and
+format of the catalog this server knows. An app that doesn't gets the answer
+it always got."""
 
 import logging
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from app.api.deps import current_learner
-from app.api.routes.content import manifest_of
+from app.api.routes.content import Can, manifest_of
 from app.api.routes.me import Me, me_of
-from app.content.topics import ContentCache, get_content_cache
+from app.content.topics import HEADER, ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
 from app.core.security import AuthUser, auth_user
 from app.learners.schemas import CefrLevel, Learner
+from app.pieces.catalog import catalog
 from app.sessions.allowance import Allowance, CallLog, allowance_for, get_call_log
 from app.topics.repository import TopicRepository, get_topic_repo
 from app.tutor.registry import TutorId
@@ -62,14 +69,21 @@ async def bootstrap(
     repo: Annotated[TopicRepository, Depends(get_topic_repo)],
     settings: Annotated[Settings, Depends(get_settings)],
     calls: Annotated[CallLog, Depends(get_call_log)],
+    can: Can,
 ) -> Bootstrap:
     """The learner, their tutor, the content versions, the course's
-    switches and today's live minutes."""
+    switches and today's live minutes; with `X-Pieces`, the catalog too."""
     try:
         allowance = await allowance_for(settings, calls, learner)
     except Exception:  # the app then asks GET /v1/me/allowance later
         log.warning("could not read the learner's allowance", exc_info=True)
         allowance = None
-    return Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
-                     content=await manifest_of(cache, repo),
+    body = Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
+                     content=await manifest_of(cache, repo, can),
                      course=switches_of(settings), allowance=allowance)
+    if can is None:
+        return body
+    known = catalog()
+    return JSONResponse(body.model_dump(mode="json") | {
+        "catalog": {"hash": known.hash, "format": known.index["format"]}},
+        headers={"Vary": HEADER})

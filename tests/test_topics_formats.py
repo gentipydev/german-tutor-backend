@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from app.content.topics import FORMATS_V1, FORMATS_V2, body_of, served
 from app.topics.content import topics
-from app.topics.repository import topic_of
+from app.pieces.live import build
 from app.topics.schemas import ArguePoint, ArgueStep, TopicContent, Word
 from tests.conftest import bearer
 from tests.prepared_topic import PREPARED, prepared
@@ -91,18 +91,14 @@ def test_a_picture_match_has_a_drawing_for_every_pair():
 
 
 def test_the_format_is_read_back_from_the_steps():
-    class Row:
-        def __init__(self, **kw):
-            self.__dict__.update(kw)
-
-    row = Row(id=PREPARED.id, level="B1", title_de=PREPARED.title_de,
-              title_en=PREPARED.title_en, blurb_de=PREPARED.blurb_de,
-              blurb_en=PREPARED.blurb_en, drawing=PREPARED.drawing,
-              # (The row has a `course` column since the course's migration.)
-              minutes=PREPARED.minutes, course=None)
-    steps = [Row(kind=s.kind, content=s.model_dump(mode="json", exclude={"kind"}))
-             for s in PREPARED.steps]
-    assert topic_of(row, steps) == PREPARED
+    row = dict(id=PREPARED.id, level="B1", title_de=PREPARED.title_de,
+               title_en=PREPARED.title_en, blurb_de=PREPARED.blurb_de,
+               blurb_en=PREPARED.blurb_en, drawing=PREPARED.drawing,
+               minutes=PREPARED.minutes, course=None, rev=1)
+    pieces = [dict(id=f"x.{s.kind}.{n}", type=s.kind, v=1, rev=1, optional=False,
+                   data=s.model_dump(mode="json", exclude={"kind"}))
+              for n, s in enumerate(PREPARED.steps)]
+    assert build(row, pieces).topic == PREPARED
 
 
 # ---- Which app gets which ---------------------------------------------------------------

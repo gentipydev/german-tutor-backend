@@ -1,7 +1,8 @@
-"""Mirrors `topics`, `topic_steps` and `learner_topic_progress`
+"""Mirrors `topics` and `learner_topic_progress`
 (supabase/migrations/20261215120000_topics.sql), `topics.course` and
 `learner_station_progress` (20261217100000_course_schema.sql). Never creates
-them."""
+them. (A topic's steps are pieces since 2026-12-18: app/pieces/. The old
+`topic_steps` is a view the backend of before reads; nothing here does.)"""
 
 from datetime import datetime
 from typing import Any
@@ -32,17 +33,6 @@ class TopicRow(Base):
     course: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now())
-
-
-class TopicStepRow(Base):
-    __tablename__ = "topic_steps"
-
-    topic_id: Mapped[str] = mapped_column(
-        Text, ForeignKey("topics.id", ondelete="CASCADE"), primary_key=True
-    )
-    position: Mapped[int] = mapped_column(SmallInteger, primary_key=True)
-    kind: Mapped[str] = mapped_column(Text)
-    content: Mapped[dict[str, Any]] = mapped_column(JSONB)
 
 
 class TopicProgressRow(Base):

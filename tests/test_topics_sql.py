@@ -67,8 +67,13 @@ def test_the_update_is_one_row_of_theirs():
     assert "learner_topic_progress.topic_id = %(topic_id_1)s" in where
 
 
-def test_content_reads_are_the_same_for_everyone():
-    assert "ORDER BY topics.position" in sql(repo.topics_statement())
-    steps = sql(repo.steps_statement(["baecker"]))
-    assert "topic_steps.topic_id IN (__[POSTCOMPILE_topic_id_1])" in steps
-    assert "ORDER BY topic_steps.topic_id, topic_steps.position" in steps
+def test_content_reads_are_the_same_for_everyone_and_only_what_is_live():
+    topics = str(repo.live_topics_statement())
+    assert "from public.topics_live" in topics and "order by position" in topics
+    assert "learner" not in topics
+    pieces = str(repo.live_pieces_statement())
+    assert "join public.pieces_live" in pieces and "join public.topics_live" in pieces
+    assert "order by c.topic_id, c.position" in pieces
+    one = repo.live_pieces_statement("baecker")
+    assert "where c.topic_id = :topic_id" in str(one)
+    assert one.compile().params == {"topic_id": "baecker"}

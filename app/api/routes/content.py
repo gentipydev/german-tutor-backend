@@ -4,13 +4,17 @@ learner is looked up."""
 
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Header, Response
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from app.content.topics import (
+    HEADER,
+    Capability,
     ContentCache,
     CourseContent,
     TopicsContent,
+    capability,
     get_content_cache,
 )
 from app.core.security import AuthUser, auth_user
@@ -29,35 +33,64 @@ Repo = Annotated[TopicRepository, Depends(get_topic_repo)]
 CONTENT_CACHE_CONTROL = "private, max-age=3600"
 
 
+def drawn_by(x_pieces: Annotated[str | None, Header()] = None) -> Capability | None:
+    """What the app says it can draw (`X-Pieces`); None: an app from before
+    the piece catalog, which gets every set as it always did."""
+    return capability(x_pieces)
+
+
+Can = Annotated[Capability | None, Depends(drawn_by)]
+
+
+def _headers(response: Response, version: str) -> None:
+    response.headers["ETag"] = f'"{version}"'
+    response.headers["Cache-Control"] = CONTENT_CACHE_CONTROL
+    # The same URL answers differently by what the app can draw.
+    response.headers["Vary"] = HEADER
+
+
 class Manifest(BaseModel):
     sets: dict[str, str]  # each content set's version
 
 
-async def manifest_of(cache: ContentCache, repo: TopicRepository) -> dict[str, str]:
-    return (await cache.topics(repo.content)).versions() | {
-        grammar_cards.SET: grammar_cards.grammar().version}
+async def manifest_of(cache: ContentCache, repo: TopicRepository,
+                      can: Capability | None = None) -> dict[str, str]:
+    snapshot = await cache.topics(repo.content)
+    sets = snapshot.versions() if can is None else snapshot.versions_for(can)
+    return sets | {grammar_cards.SET: grammar_cards.grammar().version}
 
 
 @router.get("/content/manifest")
-async def manifest(_: User, cache: Cache, repo: Repo) -> Manifest:
+async def manifest(_: User, response: Response, cache: Cache, repo: Repo,
+                   can: Can) -> Manifest:
     """Each content set's version: the app fetches a set only when its
-    version changed."""
-    return Manifest(sets=await manifest_of(cache, repo))
+    version changed. With `X-Pieces`: the versions of the sets as that app
+    gets them."""
+    response.headers["Vary"] = HEADER
+    return Manifest(sets=await manifest_of(cache, repo, can))
 
 
 @router.get("/content/topics")
-async def topics_content(_: User, response: Response, cache: Cache,
-                         repo: Repo, v: int = 1) -> TopicsContent | CourseContent:
+async def topics_content(_: User, response: Response, cache: Cache, repo: Repo, can: Can,
+                         v: int = 1) -> TopicsContent | CourseContent:
     """The topics in order, steps included, with the version (also the
     ETag): the trainings alone (the set `topics`, for apps from before round
     2), with `?v=2` every format (the set `topics.v2`), both in the classic
     step kinds; with `?v=3` everything, the course's kinds and each unit's
-    `course` too (the set `topics.v3`)."""
+    `course` too (the set `topics.v3`).
+
+    With `X-Pieces` (what the app can draw): the same set with only the
+    pieces it draws, each step with its piece's `id`, `type`, `v` and `rev`,
+    each topic with its `rev` (app/content/topics.py)."""
     snapshot = await cache.topics(repo.content)
+    if can is not None:
+        found = snapshot.for_app(can, v)
+        answer = JSONResponse(found)
+        _headers(answer, found["version"])
+        return answer
     body = (snapshot.course if v >= 3 else snapshot.everything if v >= 2
             else snapshot.body)
-    response.headers["ETag"] = f'"{body.version}"'
-    response.headers["Cache-Control"] = CONTENT_CACHE_CONTROL
+    _headers(response, body.version)
     return body
 
 
@@ -67,6 +100,5 @@ async def grammar_content(_: User, response: Response) -> GrammarContent:
     the catalog that counts from A1 or A2, with the version (also the
     ETag)."""
     body = grammar_cards.grammar()
-    response.headers["ETag"] = f'"{body.version}"'
-    response.headers["Cache-Control"] = CONTENT_CACHE_CONTROL
+    _headers(response, body.version)
     return body
