@@ -24,12 +24,7 @@ from app.topics.schemas import (
     TopicContent,
     WordsStep,
 )
-from app.topics.seed import BEGIN, END, seed_sql, upsert_sql
 
-MIGRATIONS = Path(__file__).parents[1] / "supabase/migrations"
-FIRST = MIGRATIONS / "20261215120000_topics.sql"
-ROUND_TWO = MIGRATIONS / "20261216150000_topics_round_two.sql"
-COURSE_CONTENT = MIGRATIONS / "20261217110000_course_content.sql"
 TOPICS = topics()
 TRAININGS = [t for t in TOPICS if t.format == "training"]
 PREPARED = [t for t in TOPICS if t.format == "prepare"]
@@ -224,42 +219,3 @@ def test_its_letters_are_the_apps_fonts(topic):
     # The reading font has no subscript digits (CO2, not CO₂).
     for text in german_texts(topic):
         assert not re.search("[₀-₉]", text), text
-
-
-# ---- The migrations ---------------------------------------------------------------------------
-
-def test_the_newest_content_migration_seeds_exactly_content_json():
-    # The course's content (2026-12-17), with each unit's `course`.
-    text = COURSE_CONTENT.read_text(encoding="utf-8")
-    assert upsert_sql(TOPICS, course=True) in text
-    assert text.count(BEGIN) == 1 and text.count(END) == 1
-
-
-def test_round_two_stays_as_it_was_pushed():
-    # 2026-12-16's migration is history: 28 topics, none of the course's
-    # step kinds or columns.
-    text = ROUND_TWO.read_text(encoding="utf-8")
-    assert text.count(BEGIN) == 1 and text.count(END) == 1
-    assert "('hallo', 0, 'A0'" in text
-    for word in ("'listen'", "'hear_pick'", "'grammar'", "minutes, course)"):
-        assert word not in text, word
-
-
-def test_the_first_seed_stays_as_it_was_pushed():
-    # 2026-12-15's migration is history: it seeded the first four topics.
-    text = FIRST.read_text(encoding="utf-8")
-    assert text.count(BEGIN) == 1 and "'baecker', 0, 'A1'" in text
-
-
-@pytest.mark.parametrize("migration", [ROUND_TWO, COURSE_CONTENT], ids=lambda p: p.name)
-def test_a_content_migration_only_adds_and_keeps_the_tables_to_the_backend(migration):
-    text = migration.read_text(encoding="utf-8").lower()
-    for word in ("drop table", "delete from public.topics", "truncate", "grant ",
-                 "create policy", "delete from public.learner_topic_progress"):
-        assert word not in text, word
-
-
-def test_the_seed_quotes_what_needs_quoting():
-    topic = TOPICS[0].model_copy(update={"title_en": "At the doctor's"})
-    sql = seed_sql([topic])
-    assert "'At the doctor''s'" in sql

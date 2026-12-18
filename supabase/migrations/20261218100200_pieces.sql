@@ -108,10 +108,16 @@ create table public.pieces (
   owner text not null default 'manual' check (owner in ('repo', 'manual', 'import')),
   origin text not null default 'manual'
     check (origin in ('authored', 'manual', 'scraped', 'generated')),
+  -- Where it came from. One source: its link and title here. Several (a
+  -- sentence and the dictionary its words came from): the first here and all
+  -- of them in `sources`, as delivered: [{url, title, licence, attribution}].
   source_url text,
   source_title text,
+  -- The piece's own licence, by its exact name (catalog/common.json), and
+  -- what the app shows as "Quelle" where the licence asks for it.
   licence text,
   attribution text,
+  sources jsonb check (sources is null or jsonb_typeof(sources) = 'array'),
   external_id text,
   batch text,
   rev int not null default 1 check (rev >= 1),
@@ -190,7 +196,10 @@ begin
     -- The backend's check: it wrote the check columns for the content it
     -- read. Nothing else is its to change.
     null;
-  elsif seeding then
+  elsif seeding and (tg_op = 'INSERT' or not old.hand_edited or not new.hand_edited) then
+    -- The seed writing a row of its own. (A row edited by hand stays a
+    -- hand's until the seed is told to take it back: it then clears
+    -- `hand_edited` itself. The seed's own statements never touch such rows.)
     if not (report ->> 'ok')::boolean then
       raise exception 'The seed''s piece % doesn''t match its type %@%: %', new.id, new.type,
         new.v, report -> 'errors' using errcode = 'check_violation';
@@ -362,7 +371,7 @@ begin
 
   if checking then
     null;
-  elsif seeding then
+  elsif seeding and (tg_op = 'INSERT' or not old.hand_edited or not new.hand_edited) then
     if not (report ->> 'ok')::boolean then
       raise exception 'The seed''s topic % doesn''t match the topic''s schema: %', new.id,
         report -> 'errors' using errcode = 'check_violation';

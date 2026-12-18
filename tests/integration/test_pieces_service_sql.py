@@ -126,7 +126,7 @@ def test_a_topics_piece_edited_by_hand_takes_the_topic_off_until_checked(
                           ).startswith("It has errors: A hear_pick names a line")
     finally:
         raw_db.exec("select set_config('app.pieces_seed', 'on', false)")
-        raw_db.exec("update public.pieces p set data = o.content from "
+        raw_db.exec("update public.pieces p set hand_edited = false, data = o.content from "
                     "public.topic_steps_before_pieces o where p.id in ('hallo.gap.1', "
                     "'hallo.dialogue.1') and o.topic_id = 'hallo' and o.kind = p.type "
                     "and o.kind in ('gap', 'dialogue')")

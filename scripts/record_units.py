@@ -1,7 +1,7 @@
 """Records the course's words and dialogue lines (the A0–A2 units,
 2026-12-17) in a tutor's voice, and turns them into the clips the app plays.
 
-The lines are read from app/topics/content.json, never written here: every
+The lines are read from content/topics/ (the repo's content), never written here: every
 word of a unit (a noun with its article, "die Kasse") and every line of its
 dialogue (a partner's line, and a learner's line as its right reply, the
 first of its choices). Each has a stable id in the content, and its clip is
@@ -75,7 +75,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import record_greetings as rg  # noqa: E402
 
 BACKEND = Path(__file__).resolve().parents[1]
-CONTENT = BACKEND / "app" / "topics" / "content.json"
+CONTENT = BACKEND / "content" / "topics"
 LEVELS = ("A0", "A1", "A2")
 UNITS = "units"
 
@@ -164,14 +164,15 @@ class Item:
 def items(content: Path = CONTENT, levels: tuple[str, ...] = LEVELS) -> list[Item]:
     """Every word, then every line, of the units of [levels], in the
     content's order."""
+    order = json.loads((content / "_order.json").read_text())
     topics = [
-        t for t in json.loads(content.read_text())["topics"]
+        t for t in (json.loads((content / f"{name}.json").read_text()) for name in order)
         if t["level"] in levels and t.get("course")
     ]
     topics.sort(key=lambda t: (levels.index(t["level"]), t["course"]["unit"]))
     words, lines = [], []
     for t in topics:
-        for step in t["steps"]:
+        for step in (p["data"] | {"kind": p["type"]} for p in t["pieces"]):
             if step["kind"] == "words":
                 for w in step["words"]:
                     text = f"{w['article']} {w['de']}" if w.get("article") else w["de"]

@@ -198,7 +198,7 @@ def notebook() -> InMemoryNotebook:
 
 @pytest.fixture
 def topics(memories: InMemoryMemories, keys: InMemoryKeys) -> InMemoryTopics:
-    """The topics of content.json; words kept through "Merken" land in
+    """The repo's topics (content/topics/); words kept through "Merken" land in
     `memories`, as the tutor's do."""
     return InMemoryTopics(memories, keys=keys)
 

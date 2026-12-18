@@ -153,9 +153,17 @@ def test_a_repo_row_changed_by_hand_is_marked_and_the_seed_isnt(db):
     db.exec("update public.pieces set data = jsonb_set(data, '{en}', '\"I am Tom.\"') "
             "where id = $1", piece)
     assert db.val("select hand_edited from public.pieces where id = $1", piece)
-    # The seed writing it: not a hand, and live at once.
+    # The seed's own statements leave a hand-edited row alone
+    # (`where not hand_edited`); even a write that reaches it keeps the mark.
     db.as_seed()
-    db.exec("update public.pieces set data = $2::jsonb where id = $1", piece, before["data"])
+    db.exec("update public.pieces set data = $2::jsonb where id = $1 and not hand_edited",
+            piece, before["data"])
+    db.exec("update public.pieces set notes = 'touched' where id = $1", piece)
+    kept = db.row("select * from public.pieces where id = $1", piece)
+    assert kept["hand_edited"] and kept["checked_checksum"] != kept["checksum"]
+    # Told to take it back, the seed clears the mark, and the row is live at once.
+    db.exec("update public.pieces set data = $2::jsonb, hand_edited = false where id = $1",
+            piece, before["data"])
     after = db.row("select * from public.pieces where id = $1", piece)
     assert not after["hand_edited"] and after["checked_checksum"] == after["checksum"]
     assert after["checksum"] == before["checksum"] and after["rev"] == before["rev"] + 2

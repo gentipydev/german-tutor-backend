@@ -1,6 +1,6 @@
 """Versioned content (app/content/, routes in app/api/routes/content.py): the
 manifest, the topics as the app keeps them, the version as their hash and
-ETag, the cache, and the app's test fixture kept equal to content.json."""
+ETag, the cache, and the app's test fixture kept equal to the repo's content."""
 
 import asyncio
 import json
@@ -127,7 +127,7 @@ def test_the_routes_read_the_content_from_the_cache(client, topics):
 @pytest.mark.skipif(not APP_FIXTURE.exists(), reason="the app's checkout isn't beside this one")
 def test_the_apps_test_topics_are_this_content():
     """The app's tests answer as this backend: their fixture is the content
-    route's body for content.json (scripts/topics_app_data.py writes it)."""
+    route's body for the repo's content (scripts/pieces.py app-data writes it)."""
     on_disk = json.loads(APP_FIXTURE.read_text(encoding="utf-8"))
     # (The app reads the course's set now, `topics.v3`.)
     assert on_disk == course_body_of(topics()).model_dump(mode="json")

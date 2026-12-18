@@ -1,12 +1,12 @@
 """A small topic of the "Gespräch vorbereiten" format (B1–C2) for tests
-that need one whatever content.json holds: every step kind of the format,
+that need one whatever the repo's content holds: every step kind of the format,
 each at its least."""
 
 from app.topics.schemas import TopicContent
 
 
 def prepared(**changes) -> dict:
-    """The topic as content.json would hold it, with `changes` on top."""
+    """The topic as the repo's content would hold it, with `changes` on top."""
     topic = {
         "id": "probe_debate", "level": "B1", "format": "prepare",
         "title_de": "Homeoffice oder Büro?", "title_en": "Home or office?",

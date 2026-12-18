@@ -11,7 +11,7 @@ A topic comes in one of two formats:
   questions, key expressions, exercises, then the arguments for both sides
   of the question.
 
-The step types below validate the content (content.json, and the rows read
+The step types below validate the content (content/topics/, and the rows read
 back from `topic_steps`), so the app never gets a step it can't show.
 Everything the learner reads is German, with English for the help levels;
 every option list has its right answer first (the app shuffles). How long
@@ -563,7 +563,7 @@ def format_of(kinds: list[str]) -> Format:
 
 
 class TopicContent(_Strict):
-    """One topic as authored (content.json) and stored (`topics` +
+    """One topic as authored (content/topics/) and stored (`topics` +
     `topic_steps`; the format is its steps')."""
 
     id: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{1,40}$")]

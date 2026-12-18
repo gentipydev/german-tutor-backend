@@ -13,7 +13,7 @@ from app.pieces.catalog import catalog
 from app.pieces.service import CHECKS, Checker, Round, Ticker, check_round, checker_for
 from app.pieces.store import get_piece_store
 from app.topics.content import topics
-from app.topics.seed import step_content
+from app.pieces.content import step_content
 from tests.conftest import bearer, make_token, settings
 
 GAP = {"sentence": "Ich ___ aus Berlin.", "options": ["komme", "kommst", "kommt"],
@@ -92,7 +92,7 @@ class MemoryStore:
         return {}
 
     def add_topic(self, topic) -> None:
-        """A topic of content.json, as the move stored it."""
+        """A topic of the repo's content, as the move stored it."""
         from tests.test_pieces_models import as_pieces
 
         fields, pieces = as_pieces(topic)

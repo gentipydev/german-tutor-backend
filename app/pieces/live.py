@@ -54,7 +54,7 @@ class LiveTopic:
 
 
 def plain(topic: TopicContent, rev: int = 1) -> LiveTopic:
-    """A topic that didn't come from pieces (the tests' content.json), with
+    """A topic that didn't come from pieces (the tests' content/topics/), with
     the ids and optional marks the move gave its steps
     (20261218100300_pieces_move.sql)."""
     count: dict[str, int] = {}

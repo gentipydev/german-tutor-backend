@@ -1,5 +1,5 @@
 """scripts/record_units.py (the course, phase 2, 2026-12-17) records the
-units' words and dialogue lines from app/topics/content.json in a tutor's
+units' words and dialogue lines from content/topics/ in a tutor's
 voice, with record_greetings.py's recorder, clean pass, spend log and
 budget. No recording here: a synthetic take stands in, the session is a
 fake, and the app's build is only asked for, not run."""
@@ -67,9 +67,8 @@ def test_a_noun_is_said_with_its_article_and_a_line_as_its_right_reply(ru):
     by_key = {i.key: i for i in ru.items()}
     assert by_key["baecker/w_brezel"].say == "die Brezel"
     assert by_key["baecker/w_bezahlen"].say == "bezahlen"
-    content = json.loads(ru.CONTENT.read_text())
-    baecker = next(t for t in content["topics"] if t["id"] == "baecker")
-    dialogue = next(s for s in baecker["steps"] if s["kind"] == "dialogue")
+    baecker = json.loads((ru.CONTENT / "baecker.json").read_text())
+    dialogue = next(p["data"] for p in baecker["pieces"] if p["type"] == "dialogue")
     l2 = next(line for line in dialogue["lines"] if line["id"] == "l2")
     assert by_key["baecker/l_l2"].text == l2["choices"][0]["de"]
     assert by_key["baecker/l_l2"].kind == "learner"

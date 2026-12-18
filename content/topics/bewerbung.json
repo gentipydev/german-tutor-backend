@@ -1,0 +1,240 @@
+{
+ "id": "bewerbung",
+ "level": "B2",
+ "title_de": "Das Bewerbungsgespräch",
+ "title_en": "The job interview",
+ "blurb_de": "Ehrlichkeit und Selbstdarstellung im Bewerbungsgespräch",
+ "blurb_en": "Honesty and self-presentation in a job interview",
+ "drawing": "bewerbung",
+ "minutes": 7,
+ "pieces": [
+  {
+   "id": "bewerbung.reading.1",
+   "type": "reading",
+   "v": 1,
+   "data": {
+    "title": "Wie ehrlich muss ich sein?",
+    "text": "„Nächste Woche habe ich mein erstes Vorstellungsgespräch als Mechatronikerin. Angeblich wird man dort immer nach seinen Schwächen gefragt. Soll ich ehrlich antworten oder lieber etwas Positives sagen?“, fragt Lea in einem Karriereforum. Sie hat Angst, dass sie mit einer ehrlichen Antwort ihre Chancen auf die Stelle verschlechtert.\n\nJonas, der in einem großen Betrieb selbst Bewerbungsgespräche führt, rät ihr zur Ehrlichkeit. „Ich merke sofort, wenn jemand nur auswendig gelernte Sätze aufsagt“, schreibt er. Wer offen über eine Schwäche spreche und erkläre, wie er daran arbeite, wirke dagegen glaubwürdig.\n\nMei, eine andere Nutzerin, sieht das etwas anders. Ehrlichkeit sei wichtig, aber man müsse nicht jede Schwäche auf den Tisch legen. Ihr Argument: Auch die anderen Bewerberinnen und Bewerber zeigen sich von ihrer besten Seite. Sie empfiehlt Lea, ihre Stärken in den Vordergrund zu stellen und Lücken im Lebenslauf geschickt zu erklären.\n\nLea bedankt sich für beide Antworten. Wie sie am Ende antworten wird, weiß sie noch nicht.",
+    "questions": [
+     {
+      "question": "Was möchte Lea im Forum wissen?",
+      "options": [
+       "Ob sie offen über ihre Schwächen sprechen soll.",
+       "Wie viel sie als Mechatronikerin verdient.",
+       "Wann sie ihre Bewerbung abschicken muss."
+      ]
+     },
+     {
+      "question": "Wann wirkt jemand auf Jonas glaubwürdig?",
+      "options": [
+       "Wenn er offen über eine Schwäche spricht.",
+       "Wenn er gut auswendig gelernte Sätze aufsagt.",
+       "Wenn er nur über seine Stärken spricht."
+      ]
+     },
+     {
+      "question": "Was empfiehlt Mei?",
+      "options": [
+       "Vor allem die eigenen Stärken zu zeigen.",
+       "Jede Schwäche offen zu nennen.",
+       "Lücken im Lebenslauf zu verschweigen."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bewerbung.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "data": {
+    "items": [
+     {
+      "de": "sich auf eine Stelle bewerben",
+      "en": "to apply for a job",
+      "example": "Lea bewirbt sich auf eine Stelle als Mechatronikerin."
+     },
+     {
+      "de": "einen guten Eindruck machen",
+      "en": "to make a good impression",
+      "example": "Mit ihren klaren Antworten hat sie einen guten Eindruck gemacht."
+     },
+     {
+      "de": "eine Schwäche zugeben",
+      "en": "to admit a weakness",
+      "example": "Vielen Menschen fällt es schwer, eine Schwäche zuzugeben."
+     },
+     {
+      "de": "sich gut verkaufen",
+      "en": "to sell yourself well",
+      "example": "Manche Bewerber können sich einfach gut verkaufen."
+     },
+     {
+      "de": "etwas in den Vordergrund stellen",
+      "en": "to put the focus on something",
+      "example": "Im Gespräch stellt Aylin ihre Erfahrung in den Vordergrund."
+     },
+     {
+      "de": "das Blaue vom Himmel versprechen",
+      "en": "to promise the moon",
+      "example": "Der Verkäufer hat uns das Blaue vom Himmel versprochen."
+     },
+     {
+      "de": "Aus meiner Sicht …",
+      "en": "From my point of view …",
+      "example": "Aus meiner Sicht gehört eine gute Vorbereitung zu jedem Gespräch."
+     }
+    ]
+   }
+  },
+  {
+   "id": "bewerbung.choice.1",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "register",
+    "prompt": "Welcher Satz passt in ein Bewerbungsschreiben?",
+    "options": [
+     "Über eine Einladung zu einem persönlichen Gespräch würde ich mich sehr freuen.",
+     "Ich würde mich freuen, wenn ihr mich mal zum Gespräch einladet.",
+     "Laden Sie mich ein, dann sehen Sie, was ich kann!"
+    ],
+    "note": "Im Bewerbungsschreiben benutzt man „Sie“ und schreibt höflich: „Über … würde ich mich sehr freuen.“"
+   }
+  },
+  {
+   "id": "bewerbung.gap.1",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "connector",
+    "sentence": "___ nur über ihre Stärken zu sprechen, nannte Aylin auch eine Schwäche.",
+    "options": [
+     "Anstatt",
+     "Obwohl",
+     "Damit"
+    ],
+    "note": "Nur „anstatt“ steht mit „zu“ + Infinitiv; nach „obwohl“ und „damit“ folgt ein Nebensatz mit konjugiertem Verb."
+   }
+  },
+  {
+   "id": "bewerbung.choice.2",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "synonym",
+    "prompt": "Welcher Satz bedeutet dasselbe?",
+    "sentence": "Samira hat die Stelle bekommen.",
+    "options": [
+     "Samira wurde eingestellt.",
+     "Samira hat sich vorgestellt.",
+     "Samira hat sich beworben."
+    ],
+    "note": "„Eingestellt werden“ heißt: Man bekommt die Stelle; beworben und vorgestellt hat man sich vorher."
+   }
+  },
+  {
+   "id": "bewerbung.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Wenn ich die Fragen vorher gekannt hätte, ___ ___ ___ ___ ___.",
+    "tiles": [
+     "hätte",
+     "ich",
+     "mich",
+     "besser",
+     "vorbereitet"
+    ],
+    "note": "Nach dem „wenn“-Satz steht zuerst das Verb, dann kommen „ich“ und „mich“: hätte ich mich besser vorbereitet."
+   }
+  },
+  {
+   "id": "bewerbung.choice.3",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "idiom",
+    "prompt": "Was bedeutet der Satz?",
+    "sentence": "Er hat im Gespräch das Blaue vom Himmel versprochen.",
+    "options": [
+     "Er hat mehr versprochen, als er halten kann.",
+     "Er hat über das schöne Wetter gesprochen.",
+     "Er hat ganz ehrlich über sich gesprochen."
+    ],
+    "note": "„Das Blaue vom Himmel versprechen“ heißt: mehr versprechen, als man halten kann."
+   }
+  },
+  {
+   "id": "bewerbung.argue.1",
+   "type": "argue",
+   "v": 1,
+   "data": {
+    "question": "Ganz ehrlich sein oder sich geschickt verkaufen?",
+    "points": [
+     {
+      "id": "a",
+      "de": "Ehrliche Antworten wirken sympathisch und glaubwürdig.",
+      "after": "wirken ehrliche Antworten sympathisch und glaubwürdig."
+     },
+     {
+      "id": "b",
+      "de": "Übertriebene Angaben fallen später im Beruf oft auf.",
+      "after": "fallen übertriebene Angaben später im Beruf oft auf."
+     },
+     {
+      "id": "c",
+      "de": "Man sollte auch offen über Schwächen sprechen.",
+      "after": "sollte man auch offen über Schwächen sprechen."
+     },
+     {
+      "id": "d",
+      "de": "Im Gespräch zählt oft der erste Eindruck.",
+      "after": "zählt im Gespräch oft der erste Eindruck."
+     },
+     {
+      "id": "e",
+      "de": "Die Konkurrenz um gute Stellen ist groß.",
+      "after": "ist die Konkurrenz um gute Stellen groß."
+     },
+     {
+      "id": "f",
+      "de": "Man sollte die eigenen Stärken deutlich zeigen.",
+      "after": "sollte man die eigenen Stärken deutlich zeigen."
+     }
+    ],
+    "sides": [
+     {
+      "view": "Ganz ehrlich sein",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Daher"
+      ]
+     },
+     {
+      "view": "Sich geschickt verkaufen",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

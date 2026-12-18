@@ -28,7 +28,7 @@ from app.pieces.catalog import catalog
 from app.pieces.checks import Context, Piece
 from app.topics.content import topics
 from app.topics.schemas import Step, TopicContent
-from app.topics.seed import course_content, step_content
+from app.pieces.content import course_content, step_content
 
 STEP = TypeAdapter(Step)
 PATTERNS = {key: (p.min_level.value if p.min_level else None) for key, p in CATALOG.items()}

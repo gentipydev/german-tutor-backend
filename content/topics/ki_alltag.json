@@ -1,0 +1,240 @@
+{
+ "id": "ki_alltag",
+ "level": "B2",
+ "title_de": "Künstliche Intelligenz im Alltag",
+ "title_en": "Artificial intelligence in everyday life",
+ "blurb_de": "Chancen und Risiken von KI im Alltag",
+ "blurb_en": "Opportunities and risks of AI in everyday life",
+ "drawing": "ki_alltag",
+ "minutes": 7,
+ "pieces": [
+  {
+   "id": "ki_alltag.reading.1",
+   "type": "reading",
+   "v": 1,
+   "data": {
+    "title": "Ein Programm für alles?",
+    "text": "Künstliche Intelligenz, kurz KI, ist für viele Menschen längst ein Teil des Alltags. Man nutzt sie beim Übersetzen, beim Schreiben von E-Mails oder bei der Planung einer Reise. Die Programme beantworten Fragen in wenigen Sekunden, fassen lange Texte zusammen und schlagen sogar Rezepte für das Abendessen vor.\n\nDie Lehrerin Tanja Weber nutzt KI fast jeden Tag. Früher habe sie abends stundenlang Arbeitsblätter vorbereitet, erzählt sie. Heute mache ein Programm den ersten Entwurf in wenigen Minuten. Die gewonnene Zeit verbringe sie lieber mit ihren Schülerinnen und Schülern. Kindern mit wenig Deutschkenntnissen könne die KI außerdem schwierige Texte in einfacher Sprache erklären.\n\nDer Informatiker Yusuf Demir ist skeptischer und weist darauf hin, dass KI-Programme manchmal überzeugend klingende Antworten geben, die schlicht falsch sind. Er rät deshalb, wichtige Informationen immer selbst zu überprüfen. Außerdem sei oft unklar, was mit den eingegebenen Daten geschehe. „Wer einer Maschine blind vertraut, verlernt vielleicht, selbst kritisch zu denken“, warnt er.\n\nWie viel Verantwortung wir an Programme abgeben wollen, wird uns wohl noch lange beschäftigen.",
+    "questions": [
+     {
+      "question": "Wobei nutzen viele Menschen KI laut Text?",
+      "options": [
+       "Beim Übersetzen und beim Schreiben von E-Mails.",
+       "Beim Reparieren von Autos.",
+       "Beim Einkaufen im Supermarkt."
+      ]
+     },
+     {
+      "question": "Wofür nutzt Tanja Weber die gewonnene Zeit?",
+      "options": [
+       "Für ihre Schülerinnen und Schüler.",
+       "Für noch mehr Arbeitsblätter.",
+       "Für einen Kurs in Informatik."
+      ]
+     },
+     {
+      "question": "Welche Gefahr sieht Yusuf Demir?",
+      "options": [
+       "Menschen könnten verlernen, kritisch zu denken.",
+       "KI-Programme könnten zu langsam werden.",
+       "Lehrkräfte könnten ihre Arbeit verlieren."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "ki_alltag.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "data": {
+    "items": [
+     {
+      "de": "Zeit gewinnen",
+      "en": "to gain time",
+      "example": "Mit dem Programm gewinnt Tanja jeden Abend viel Zeit."
+     },
+     {
+      "de": "einen Text zusammenfassen",
+      "en": "to summarise a text",
+      "example": "Die KI fasst den langen Text in fünf Sätzen zusammen."
+     },
+     {
+      "de": "jemandem blind vertrauen",
+      "en": "to trust someone blindly",
+      "example": "Yusuf warnt davor, einer Maschine blind zu vertrauen."
+     },
+     {
+      "de": "mit Vorsicht zu genießen sein",
+      "en": "to be taken with a pinch of salt",
+      "example": "Gesundheitstipps aus dem Internet sind oft mit Vorsicht zu genießen."
+     },
+     {
+      "de": "mit Daten umgehen",
+      "en": "to handle data",
+      "example": "Viele fragen sich, wie Firmen mit ihren Daten umgehen."
+     },
+     {
+      "de": "etwas kritisch hinterfragen",
+      "en": "to question something critically",
+      "example": "In der Schule lernen Kinder, Informationen kritisch zu hinterfragen."
+     },
+     {
+      "de": "Zwar …, aber …",
+      "en": "Admittedly …, but …",
+      "example": "Zwar nutze ich KI oft, aber wichtige Texte schreibe ich selbst."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ki_alltag.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Man sieht einem Text oft nicht an, ___ ___ ___ ___ ___.",
+    "tiles": [
+     "ob",
+     "er",
+     "von einer KI",
+     "geschrieben",
+     "wurde"
+    ],
+    "note": "Im „ob“-Satz steht das Pronomen „er“ direkt nach „ob“ und das Verb am Ende: … geschrieben wurde."
+   }
+  },
+  {
+   "id": "ki_alltag.choice.1",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "register",
+    "prompt": "Welcher Satz passt in eine E-Mail an den Kundenservice?",
+    "sentence": "Ich will endlich mit einem echten Menschen reden!",
+    "options": [
+     "Ich würde mein Anliegen gern mit einer Mitarbeiterin oder einem Mitarbeiter besprechen.",
+     "Lasst mich mal mit jemandem quatschen, der sich auskennt.",
+     "Ich will jetzt sofort einen Menschen sprechen, kapiert?"
+    ],
+    "note": "An den Kundenservice schreibt man höflich und sachlich: „Ich würde mein Anliegen gern … besprechen.“"
+   }
+  },
+  {
+   "id": "ki_alltag.gap.1",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "connector",
+    "sentence": "Manche nutzen KI jeden Tag, ___ andere ihr kaum vertrauen.",
+    "options": [
+     "während",
+     "dagegen",
+     "trotzdem"
+    ],
+    "note": "„Während“ zeigt hier einen Gegensatz und schickt das Verb ans Ende; nach „dagegen“ und „trotzdem“ steht das Verb an zweiter Stelle."
+   }
+  },
+  {
+   "id": "ki_alltag.choice.2",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "idiom",
+    "prompt": "Was bedeutet der Satz?",
+    "sentence": "Solche Antworten sind mit Vorsicht zu genießen.",
+    "options": [
+     "Man sollte sie kritisch prüfen.",
+     "Man sollte sie langsam lesen.",
+     "Sie sind besonders angenehm."
+    ],
+    "note": "„Mit Vorsicht zu genießen“ heißt: Man sollte es nicht ohne Prüfung glauben."
+   }
+  },
+  {
+   "id": "ki_alltag.gap.2",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "synonym",
+    "sentence": "Die KI hat in wenigen Sekunden einen Text ___.",
+    "options": [
+     "erstellt",
+     "hergestellt",
+     "dargestellt"
+    ],
+    "note": "Einen Text „erstellt“ man; „herstellen“ sagt man bei Waren, und „darstellen“ heißt „zeigen“."
+   }
+  },
+  {
+   "id": "ki_alltag.argue.1",
+   "type": "argue",
+   "v": 1,
+   "data": {
+    "question": "KI im Alltag: mehr Hilfe oder mehr Risiko?",
+    "points": [
+     {
+      "id": "a",
+      "de": "KI erledigt lästige Routineaufgaben in wenigen Sekunden.",
+      "after": "erledigt KI lästige Routineaufgaben in wenigen Sekunden."
+     },
+     {
+      "id": "b",
+      "de": "Schwierige Briefe von Ämtern kann man sich einfach erklären lassen.",
+      "after": "kann man sich schwierige Briefe von Ämtern einfach erklären lassen."
+     },
+     {
+      "id": "c",
+      "de": "Der Alltag wird für viele Menschen leichter.",
+      "after": "wird der Alltag für viele Menschen leichter."
+     },
+     {
+      "id": "d",
+      "de": "Programme geben manchmal falsche Antworten, die überzeugend klingen.",
+      "after": "geben Programme manchmal falsche Antworten, die überzeugend klingen."
+     },
+     {
+      "id": "e",
+      "de": "Viele Menschen prüfen die Ergebnisse nicht mehr selbst.",
+      "after": "prüfen viele Menschen die Ergebnisse nicht mehr selbst."
+     },
+     {
+      "id": "f",
+      "de": "Fehler verbreiten sich schnell und unbemerkt.",
+      "after": "verbreiten sich Fehler schnell und unbemerkt."
+     }
+    ],
+    "sides": [
+     {
+      "view": "KI als Hilfe",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Daher"
+      ]
+     },
+     {
+      "view": "KI als Risiko",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

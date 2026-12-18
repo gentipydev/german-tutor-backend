@@ -16,7 +16,7 @@ from app.pieces import checks, lint
 from app.pieces.catalog import FORMAT, ROOT, catalog, files_hash
 from app.topics import schemas
 from app.topics.content import topics
-from app.topics.seed import step_content
+from app.pieces.content import step_content
 from app.topics.spec import LEVEL_SPEC
 from app.topics.stations import STATION_OF
 

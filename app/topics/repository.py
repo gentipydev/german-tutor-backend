@@ -336,7 +336,7 @@ def folded_of(stored: dict) -> Folded:
 # ---- In memory (tests) -------------------------------------------------------------------
 
 class InMemoryTopics:
-    """The same over content.json and dicts: what the routes are tested
+    """The same over content/topics/ and dicts: what the routes are tested
     against. Kept words are read from the tests' memory store, where the
     "Merken" route saves them."""
 
