@@ -1,0 +1,502 @@
+{
+ "id": "supermarkt",
+ "level": "A1",
+ "title_de": "Im Supermarkt",
+ "title_en": "At the supermarket",
+ "blurb_de": "Fragen, wo etwas ist, und bezahlen",
+ "blurb_en": "Asking where things are, and paying",
+ "drawing": "supermarkt",
+ "minutes": 4,
+ "course": {
+  "unit": 2,
+  "mission": {
+   "role": {
+    "f": "Verkäuferin",
+    "m": "Verkäufer",
+    "en": "shop assistant"
+   },
+   "opening": {
+    "f": "Wir spielen: Du bist im Supermarkt, ich bin die Verkäuferin.",
+    "m": "Wir spielen: Du bist im Supermarkt, ich bin der Verkäufer."
+   },
+   "phrases": [
+    {
+     "de": "Wo finde ich …?",
+     "en": "Where do I find …?"
+    },
+    {
+     "de": "Ich kaufe noch …",
+     "en": "I'll also buy …"
+    },
+    {
+     "de": "Mit Karte, bitte.",
+     "en": "By card, please."
+    }
+   ],
+   "situation": {
+    "de": "Du bist im Supermarkt, suchst etwas und bezahlst an der Kasse.",
+    "en": "You're at the supermarket, looking for something, then paying."
+   }
+  }
+ },
+ "row": {
+  "position": 5,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "supermarkt.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "supermarkt",
+    "level": "A1",
+    "lemmas": [
+     "Apfel",
+     "Käse",
+     "Ei",
+     "Milch",
+     "Kasse",
+     "Karte",
+     "kaufen",
+     "Wo finde ich …?"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Apfel",
+      "en": "apple",
+      "id": "apfel",
+      "pos": "noun",
+      "plural": "Äpfel",
+      "article": "der",
+      "drawing": "apple"
+     },
+     {
+      "de": "Käse",
+      "en": "cheese",
+      "id": "kaese",
+      "pos": "noun",
+      "article": "der",
+      "drawing": "cheese"
+     },
+     {
+      "de": "Ei",
+      "en": "egg",
+      "id": "ei",
+      "pos": "noun",
+      "plural": "Eier",
+      "article": "das",
+      "drawing": "egg"
+     },
+     {
+      "de": "Milch",
+      "en": "milk",
+      "id": "milch",
+      "pos": "noun",
+      "article": "die",
+      "drawing": "milk"
+     },
+     {
+      "de": "Kasse",
+      "en": "checkout, till",
+      "id": "kasse",
+      "pos": "noun",
+      "plural": "Kassen",
+      "article": "die",
+      "drawing": "till"
+     },
+     {
+      "de": "Karte",
+      "en": "card",
+      "id": "karte",
+      "pos": "noun",
+      "plural": "Karten",
+      "article": "die",
+      "drawing": "card"
+     },
+     {
+      "de": "kaufen",
+      "en": "to buy",
+      "id": "kaufen",
+      "pos": "verb",
+      "drawing": "basket",
+      "example": {
+       "de": "Ich kaufe noch Äpfel.",
+       "en": "I'll get some apples too."
+      }
+     },
+     {
+      "de": "Wo finde ich …?",
+      "en": "Where can I find …?",
+      "id": "wo_finde_ich",
+      "pos": "phrase",
+      "drawing": "search",
+      "example": {
+       "de": "Wo finde ich die Eier?",
+       "en": "Where can I find the eggs?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "supermarkt.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "supermarkt",
+    "level": "A1"
+   },
+   "data": {}
+  },
+  {
+   "id": "supermarkt.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "supermarkt",
+    "level": "A1"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Kann ich Ihnen helfen?",
+      "en": "Can I help you?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, bitte. Wo finde ich die Eier?",
+        "en": "Yes, please. Where can I find the eggs?"
+       },
+       {
+        "de": "Ja, ich komme aus Spanien.",
+        "en": "Yes, I'm from Spain."
+       },
+       {
+        "de": "Nein, ich habe keine Schwester.",
+        "en": "No, I don't have a sister."
+       }
+      ]
+     },
+     {
+      "de": "Die Eier sind dort, neben der Milch.",
+      "en": "The eggs are over there, next to the milk.",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Danke! Und wo ist der Käse?",
+        "en": "Thanks! And where is the cheese?"
+       },
+       {
+        "de": "Danke! Wie alt sind Sie?",
+        "en": "Thanks! How old are you?"
+       },
+       {
+        "de": "Danke! Gute Nacht!",
+        "en": "Thanks! Good night!"
+       }
+      ]
+     },
+     {
+      "de": "Der Käse ist hier links.",
+      "en": "The cheese is here on the left.",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "de": "Danke! Ich kaufe noch Äpfel.",
+      "en": "Thanks! I'll get some apples too.",
+      "id": "l6",
+      "who": "learner"
+     },
+     {
+      "de": "Zahlen Sie bar oder mit Karte?",
+      "en": "Are you paying cash or by card?",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Mit Karte, bitte.",
+        "en": "By card, please."
+       },
+       {
+        "de": "Mit Milch, bitte.",
+        "en": "With milk, please."
+       },
+       {
+        "de": "Mit dem Zug, bitte.",
+        "en": "By train, please."
+       }
+      ]
+     },
+     {
+      "de": "Das macht 12,40 Euro.",
+      "en": "That comes to 12.40 euros.",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Hier, bitte. Auf Wiedersehen!",
+        "en": "Here you are. Goodbye!"
+       },
+       {
+        "de": "Zwölf Äpfel, bitte.",
+        "en": "Twelve apples, please."
+       },
+       {
+        "de": "Wo ist der Bahnhof?",
+        "en": "Where is the station?"
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Verkäufer",
+     "en": "Shop assistant"
+    }
+   }
+  },
+  {
+   "id": "supermarkt.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Where can I find the eggs?",
+    "options": [
+     "finde",
+     "findest",
+     "findet"
+    ],
+    "sentence": "Wo ___ ich die Eier?"
+   }
+  },
+  {
+   "id": "supermarkt.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "lemmas": [
+     "Kasse"
+    ]
+   },
+   "data": {
+    "en": "the checkout",
+    "noun": "Kasse",
+    "article": "die"
+   }
+  },
+  {
+   "id": "supermarkt.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "I'll get some apples too.",
+    "tiles": [
+     "Ich",
+     "kaufe",
+     "noch"
+    ],
+    "sentence": "___ ___ ___ Äpfel."
+   }
+  },
+  {
+   "id": "supermarkt.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "supermarkt",
+    "level": "A1"
+   },
+   "data": {
+    "en": "The eggs are over there, next to the milk.",
+    "line": "l3",
+    "options": [
+     "Die Eier sind dort, neben der Milch.",
+     "Die Eier sind dort, neben dem Käse.",
+     "Die Äpfel sind dort, neben der Milch."
+    ]
+   }
+  },
+  {
+   "id": "supermarkt.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "der Apfel",
+      "en": "apple"
+     },
+     {
+      "de": "das Ei",
+      "en": "egg"
+     },
+     {
+      "de": "der Käse",
+      "en": "cheese"
+     },
+     {
+      "de": "die Milch",
+      "en": "milk"
+     }
+    ]
+   }
+  },
+  {
+   "id": "supermarkt.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "I'm paying by card.",
+    "options": [
+     "mit",
+     "von",
+     "aus"
+    ],
+    "sentence": "Ich zahle ___ Karte."
+   }
+  },
+  {
+   "id": "supermarkt.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "lemmas": [
+     "Apfel"
+    ]
+   },
+   "data": {
+    "en": "the apple",
+    "noun": "Apfel",
+    "article": "der"
+   }
+  },
+  {
+   "id": "supermarkt.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Where is the cheese?",
+    "tiles": [
+     "ist",
+     "der",
+     "Käse"
+    ],
+    "sentence": "Wo ___ ___ ___?"
+   }
+  },
+  {
+   "id": "supermarkt.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "supermarkt",
+    "level": "A1"
+   },
+   "data": {
+    "en": "The cheese is here on the left.",
+    "line": "l5",
+    "tiles": [
+     "Der Käse",
+     "ist",
+     "hier",
+     "links"
+    ],
+    "sentence": "___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "supermarkt.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "pattern": "word_order.question"
+   }
+  }
+ ]
+}

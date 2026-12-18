@@ -49,6 +49,9 @@ class Checking(Protocol):
     async def write_piece(self, piece_id: str, checksum: str, report: Json,
                           catalog_hash: str) -> bool: ...
     async def unchecked_topics(self, catalog_hash: str, limit: int) -> list[Json]: ...
+    async def pieces(self, ids: Sequence[str] | None = None,
+                     batch: str | None = None) -> list[Json]: ...
+    async def topics(self, piece_ids: Sequence[str] | None = None) -> list[Json]: ...
     async def composition(self, topic_ids: Sequence[str]) -> dict[str, list[Json]]: ...
     async def write_topic(self, topic_id: str, checksum: str, report: Json,
                           catalog_hash: str) -> bool: ...
@@ -114,6 +117,34 @@ class _SqlChecking:
                                       {"catalog": catalog_hash, "limit": limit})
         return [dict(r) for r in rows.mappings()]
 
+    async def pieces(self, ids: Sequence[str] | None = None,
+                     batch: str | None = None) -> list[Json]:
+        """Pieces by id or batch, or all of them, whatever their check says
+        (retired ones too when asked for by id)."""
+        where, params = "status <> 'retired'", {}
+        if ids is not None:
+            where, params = "id = any(:ids)", {"ids": list(ids)}
+        elif batch is not None:
+            where, params = "batch = :batch and status <> 'retired'", {"batch": batch}
+        rows = await self._db.execute(
+            text(f"select {PIECE_COLUMNS} from public.pieces where {where} order by id"),
+            params)
+        return [dict(r) for r in rows.mappings()]
+
+    async def topics(self, piece_ids: Sequence[str] | None = None) -> list[Json]:
+        """Every topic that isn't retired, or those that hold one of
+        `piece_ids`."""
+        where, params = "", {}
+        if piece_ids is not None:
+            where = ("and exists (select 1 from public.topic_pieces c where "
+                     "c.topic_id = t.id and c.piece_id = any(:ids))")
+            params = {"ids": list(piece_ids)}
+        rows = await self._db.execute(text(
+            "select t.id, public.topic_fields(t) as fields, t.checksum, t.status "
+            f"from public.topics t where t.status <> 'retired' {where} order by t.position"),
+            params)
+        return [dict(r) for r in rows.mappings()]
+
     async def composition(self, topic_ids: Sequence[str]) -> dict[str, list[Json]]:
         rows = await self._db.execute(composition_statement(), {"ids": list(topic_ids)})
         out: dict[str, list[Json]] = {topic_id: [] for topic_id in topic_ids}
@@ -144,6 +175,21 @@ class SqlPieceStore:
                 return None
             await db.execute(text("select set_config('app.pieces_check', 'on', true)"))
             return await work(_SqlChecking(db))
+
+    async def rows(self, sql: str, **params) -> list[Json]:
+        """A read, as rows (for scripts/pieces.py)."""
+        async with self._sessions() as db:
+            return [dict(r) for r in (await db.execute(text(sql), params)).mappings()]
+
+    async def write(self, statements: Sequence[tuple[str, Json]], *,
+                    as_seed: bool = False) -> list[int]:
+        """Statements in one transaction, as a hand or as the seed; how many
+        rows each changed (for scripts/pieces.py)."""
+        async with self._sessions() as db, db.begin():
+            if as_seed:
+                await db.execute(text("select set_config('app.pieces_seed', 'on', true)"))
+            return [(await db.execute(text(sql), params)).rowcount
+                    for sql, params in statements]
 
     async def piece(self, piece_id: str) -> Json | None:
         async with self._sessions() as db:

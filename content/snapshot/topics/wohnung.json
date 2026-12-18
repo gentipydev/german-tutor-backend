@@ -1,0 +1,569 @@
+{
+ "id": "wohnung",
+ "level": "A2",
+ "title_de": "Wohnung suchen",
+ "title_en": "Looking for a flat",
+ "blurb_de": "Eine Wohnung ansehen und nachfragen",
+ "blurb_en": "Viewing a flat and asking questions",
+ "drawing": "wohnung",
+ "minutes": 5,
+ "course": {
+  "unit": 3,
+  "mission": {
+   "role": {
+    "f": "Vermieterin",
+    "m": "Vermieter",
+    "en": "landlord"
+   },
+   "opening": {
+    "f": "Wir spielen: Du siehst dir eine Wohnung an, ich bin die Vermieterin.",
+    "m": "Wir spielen: Du siehst dir eine Wohnung an, ich bin der Vermieter."
+   },
+   "phrases": [
+    {
+     "de": "Ich suche eine Wohnung mit …",
+     "en": "I'm looking for a flat with …"
+    },
+    {
+     "de": "Gibt es …?",
+     "en": "Is there …?"
+    },
+    {
+     "de": "Wie hoch ist die Miete?",
+     "en": "How much is the rent?"
+    }
+   ],
+   "situation": {
+    "de": "Du siehst dir eine Wohnung an und stellst Fragen.",
+    "en": "You're viewing a flat and asking questions."
+   }
+  }
+ },
+ "row": {
+  "position": 10,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "wohnung.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wohnung",
+    "level": "A2",
+    "lemmas": [
+     "Wohnung",
+     "Zimmer",
+     "Küche",
+     "Bad",
+     "Balkon",
+     "Miete",
+     "Aufzug",
+     "hell",
+     "mieten"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Wohnung",
+      "en": "flat, apartment",
+      "id": "wohnung",
+      "pos": "noun",
+      "plural": "Wohnungen",
+      "article": "die",
+      "drawing": "flat"
+     },
+     {
+      "de": "Zimmer",
+      "en": "room",
+      "id": "zimmer",
+      "pos": "noun",
+      "plural": "Zimmer",
+      "article": "das",
+      "drawing": "room"
+     },
+     {
+      "de": "Küche",
+      "en": "kitchen",
+      "id": "kueche",
+      "pos": "noun",
+      "plural": "Küchen",
+      "article": "die",
+      "drawing": "kitchen"
+     },
+     {
+      "de": "Bad",
+      "en": "bathroom",
+      "id": "bad",
+      "pos": "noun",
+      "plural": "Bäder",
+      "article": "das",
+      "drawing": "bathroom"
+     },
+     {
+      "de": "Balkon",
+      "en": "balcony",
+      "id": "balkon",
+      "pos": "noun",
+      "plural": "Balkone",
+      "article": "der",
+      "drawing": "balcony"
+     },
+     {
+      "de": "Miete",
+      "en": "rent",
+      "id": "miete",
+      "pos": "noun",
+      "plural": "Mieten",
+      "article": "die",
+      "drawing": "rent"
+     },
+     {
+      "de": "Aufzug",
+      "en": "lift, elevator",
+      "id": "aufzug",
+      "pos": "noun",
+      "plural": "Aufzüge",
+      "article": "der",
+      "drawing": "lift"
+     },
+     {
+      "de": "hell",
+      "en": "bright, light",
+      "id": "hell",
+      "pos": "adjective",
+      "drawing": "bright",
+      "example": {
+       "de": "Die Küche ist schön hell.",
+       "en": "The kitchen is nice and bright."
+      }
+     },
+     {
+      "de": "mieten",
+      "en": "to rent",
+      "id": "mieten",
+      "pos": "verb",
+      "drawing": "key",
+      "example": {
+       "de": "Möchten Sie die Wohnung mieten?",
+       "en": "Would you like to rent the flat?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wohnung.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wohnung",
+    "level": "A2"
+   },
+   "data": {}
+  },
+  {
+   "id": "wohnung.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wohnung",
+    "level": "A2"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Guten Tag! Sie kommen wegen der Anzeige, oder?",
+      "en": "Hello! You're here about the ad, aren't you?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, genau. Ich suche eine Wohnung mit zwei Zimmern.",
+        "en": "Yes, exactly. I'm looking for a flat with two rooms."
+       },
+       {
+        "de": "Ja, ich habe seit gestern Fieber.",
+        "en": "Yes, I've had a fever since yesterday."
+       },
+       {
+        "de": "Nein, ich nehme lieber einen Tee.",
+        "en": "No, I'd rather have a tea."
+       }
+      ]
+     },
+     {
+      "de": "Kommen Sie herein. Hier ist die Küche, und links ist das Bad.",
+      "en": "Come in. Here's the kitchen, and on the left is the bathroom.",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Die Küche ist schön hell. Gibt es auch einen Balkon?",
+        "en": "The kitchen is nice and bright. Is there a balcony too?"
+       },
+       {
+        "de": "Die Küche hat zehn Minuten Verspätung.",
+        "en": "The kitchen is ten minutes late."
+       },
+       {
+        "de": "Ich fahre am Samstag nach Hamburg.",
+        "en": "I'm going to Hamburg on Saturday."
+       }
+      ]
+     },
+     {
+      "de": "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+      "en": "Yes, the living room has a small balcony onto the garden.",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Wunderbar! Und wie hoch ist die Miete?",
+        "en": "Wonderful! And how much is the rent?"
+       },
+       {
+        "de": "Wunderbar! Wie alt ist Ihr Vater?",
+        "en": "Wonderful! How old is your father?"
+       },
+       {
+        "de": "Wunderbar! Wo finde ich die Eier?",
+        "en": "Wonderful! Where can I find the eggs?"
+       }
+      ]
+     },
+     {
+      "de": "Die Miete ist 850 Euro im Monat, ohne Nebenkosten.",
+      "en": "The rent is 850 euros a month, not including bills.",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "de": "Das ist nicht billig, aber die Wohnung gefällt mir wirklich gut.",
+      "en": "That's not cheap, but I really like the flat.",
+      "id": "l8",
+      "who": "learner"
+     },
+     {
+      "de": "Möchten Sie die Wohnung mieten? Dann brauche ich noch ein paar Unterlagen von Ihnen.",
+      "en": "Would you like to rent the flat? Then I'll need a few documents from you.",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, sehr gern. Ich kann Ihnen alles morgen schicken.",
+        "en": "Yes, very much. I can send you everything tomorrow."
+       },
+       {
+        "de": "Ja, ich komme aus Spanien.",
+        "en": "Yes, I'm from Spain."
+       },
+       {
+        "de": "Nein, mir tut der Kopf weh.",
+        "en": "No, my head hurts."
+       }
+      ]
+     },
+     {
+      "de": "Sehr gut. Übrigens gibt es im Haus auch einen Aufzug.",
+      "en": "Very good. By the way, there's also a lift in the building.",
+      "id": "l11",
+      "who": "partner"
+     },
+     {
+      "de": "Perfekt! Vielen Dank, dann melde ich mich morgen.",
+      "en": "Perfect! Thank you very much, I'll be in touch tomorrow.",
+      "id": "l12",
+      "who": "learner"
+     }
+    ],
+    "partner": {
+     "de": "Vermieterin",
+     "en": "Landlady"
+    }
+   }
+  },
+  {
+   "id": "wohnung.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I'm looking for a flat with two rooms.",
+    "options": [
+     "Zimmern",
+     "Zimmer",
+     "Zimmers"
+    ],
+    "sentence": "Ich suche eine Wohnung mit zwei ___."
+   }
+  },
+  {
+   "id": "wohnung.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Küche"
+    ]
+   },
+   "data": {
+    "en": "the kitchen",
+    "noun": "Küche",
+    "article": "die"
+   }
+  },
+  {
+   "id": "wohnung.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I like the flat very much.",
+    "tiles": [
+     "gefällt",
+     "mir",
+     "sehr"
+    ],
+    "sentence": "Die Wohnung ___ ___ ___ gut."
+   }
+  },
+  {
+   "id": "wohnung.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wohnung",
+    "level": "A2"
+   },
+   "data": {
+    "en": "The rent is 850 euros a month, not including bills.",
+    "line": "l7",
+    "options": [
+     "Die Miete ist 850 Euro im Monat, ohne Nebenkosten.",
+     "Die Miete ist 815 Euro im Monat, ohne Nebenkosten.",
+     "Die Miete ist 580 Euro im Monat, ohne Nebenkosten."
+    ]
+   }
+  },
+  {
+   "id": "wohnung.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "die Küche",
+      "en": "kitchen"
+     },
+     {
+      "de": "das Bad",
+      "en": "bathroom"
+     },
+     {
+      "de": "der Balkon",
+      "en": "balcony"
+     },
+     {
+      "de": "die Miete",
+      "en": "rent"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wohnung.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Is there a balcony?",
+    "options": [
+     "einen",
+     "ein",
+     "eine"
+    ],
+    "sentence": "Gibt es ___ Balkon?"
+   }
+  },
+  {
+   "id": "wohnung.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Zimmer"
+    ]
+   },
+   "data": {
+    "en": "the room",
+    "noun": "Zimmer",
+    "article": "das"
+   }
+  },
+  {
+   "id": "wohnung.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wohnung",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Yes, exactly. I'm looking for a flat with two rooms.",
+    "line": "l2",
+    "tiles": [
+     "Ich",
+     "suche",
+     "eine Wohnung",
+     "mit zwei",
+     "Zimmern"
+    ],
+    "sentence": "Ja, genau. ___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "wohnung.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I can send you everything tomorrow.",
+    "tiles": [
+     "kann",
+     "Ihnen",
+     "alles"
+    ],
+    "sentence": "Ich ___ ___ ___ morgen schicken."
+   }
+  },
+  {
+   "id": "wohnung.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "The kitchen is bright because it has two big windows.",
+    "options": [
+     "hell",
+     "dunkel",
+     "klein"
+    ],
+    "sentence": "Die Küche ist ___, weil sie zwei große Fenster hat."
+   }
+  },
+  {
+   "id": "wohnung.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wohnung",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Yes, the living room has a small balcony onto the garden.",
+    "line": "l5",
+    "options": [
+     "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+     "Ja, das Wohnzimmer hat einen großen Balkon zum Garten.",
+     "Ja, das Schlafzimmer hat einen kleinen Balkon zum Garten."
+    ]
+   }
+  },
+  {
+   "id": "wohnung.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "pattern": "adjective.ending"
+   }
+  }
+ ]
+}

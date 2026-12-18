@@ -47,7 +47,7 @@ alter table public.piece_types enable row level security;
 revoke all on table public.piece_types from anon, authenticated;
 
 -- catalog: written by scripts/pieces_catalog.py migration from catalog/; edit those, not this
--- catalog hash e6081252bbd9722b
+-- catalog hash 73267eab70a3ef84
 insert into public.piece_types
   (type, v, status, category, schema, meta, revision, schema_hash)
 values

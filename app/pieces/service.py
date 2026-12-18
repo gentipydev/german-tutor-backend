@@ -55,10 +55,10 @@ class Checker:
 
     @property
     def stamp(self) -> str:
-        """What a row was checked with (`checked_with`): the catalog's files
-        and the rules' code. A row checked with another stamp is checked
-        again."""
-        return f"{self.catalog.hash}.{CHECKS}"
+        """What a row was checked with (`checked_with`): the catalog's
+        files, the rules' code and the lexicon. A row checked with another
+        stamp is checked again."""
+        return f"{self.catalog.hash}.{CHECKS}.{self.catalog.lexicon_hash[:6]}"
 
     def context(self, level: str | None = None) -> Context:
         return Context(level=level, patterns=self.patterns, cards=self.cards,
@@ -112,17 +112,17 @@ class Round:
         return bool(self.pieces or self.topics)
 
 
-async def check_all(db: Checking, checker: Checker, batch: int = BATCH) -> Round:
-    """Checks what needs it and writes the reports: the pieces first, then
-    the topics (whose check reads their pieces)."""
+async def check_rows(db: Checking, checker: Checker, pieces: Sequence[Json],
+                     topics: Sequence[Json]) -> Round:
+    """Checks these pieces, then these topics (whose check reads their
+    pieces as they are now), and writes the reports."""
     done = Round()
     wanted = checker.stamp
-    for row in await db.unchecked_pieces(wanted, batch):
+    for row in pieces:
         report = checker.piece(row)
         if await db.write_piece(row["id"], row["checksum"], report, wanted):
             done = Round(done.pieces + 1, done.pieces_refused + (not report["ok"]),
                          done.topics, done.topics_refused)
-    topics = await db.unchecked_topics(wanted, batch)
     composed = await db.composition([t["id"] for t in topics]) if topics else {}
     for topic in topics:
         report = checker.topic(topic["fields"], composed.get(topic["id"], []))
@@ -130,6 +130,14 @@ async def check_all(db: Checking, checker: Checker, batch: int = BATCH) -> Round
             done = Round(done.pieces, done.pieces_refused, done.topics + 1,
                          done.topics_refused + (not report["ok"]))
     return done
+
+
+async def check_all(db: Checking, checker: Checker, batch: int = BATCH) -> Round:
+    """Checks what needs it: what is new or changed, or was last checked
+    with another catalog or other rules."""
+    pieces = await db.unchecked_pieces(checker.stamp, batch)
+    return await check_rows(db, checker, pieces,
+                            await db.unchecked_topics(checker.stamp, batch))
 
 
 async def check_round(store: PieceStore, checker: Checker) -> Round | None:
@@ -159,7 +167,8 @@ async def checker_for(settings, store: PieceStore, catalog: Catalog | None = Non
                   for key, p in CATALOG.items()},
         cards=frozenset(card.key for card in grammar().cards),
         lexicon=await lexicon_of(catalog, store),
-        allowed_licences=tuple(settings.allowed_licences) or None)
+        allowed_licences=tuple(settings.allowed_licences) or None,
+        spelling=catalog.words())
 
 
 class Ticker:

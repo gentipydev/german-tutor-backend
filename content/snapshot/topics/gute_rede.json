@@ -1,0 +1,337 @@
+{
+ "id": "gute_rede",
+ "level": "C2",
+ "title_de": "Die gute Rede",
+ "title_en": "What makes a good speech",
+ "blurb_de": "Wie eine Rede ihr Publikum erreicht",
+ "blurb_en": "How a speech reaches its audience",
+ "drawing": "gute_rede",
+ "minutes": 9,
+ "row": {
+  "position": 26,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "gute_rede.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "text": "Als die Abiturientin Selin Öztürk bei ihrer Abschlussfeier ans Pult trat, legte sie ihr Manuskript nach wenigen Sätzen beiseite und sprach frei weiter. Die Aula, eben noch voller Getuschel und Stühlerücken, wurde schlagartig still, und am Ende erhob sich das Publikum zu minutenlangem Applaus. Dass sie dabei zweimal kurz ins Stocken geriet, bemerkte kaum einer der Gäste. Wer frei spreche, so ihr Eindruck, wirke nahbarer und könne unmittelbar auf die Stimmung im Saal reagieren, statt sich hinter einem Blatt Papier zu verstecken.\n\nDie Physikerin Ana Ribeiro hält dagegen, dass gerade bei komplexen Themen jedes Wort sitzen müsse. Ihre Vorträge liest sie deshalb weitgehend vom Blatt, allerdings aus einem Manuskript, das sie zuvor mehrfach laut gelesen und so lange überarbeitet hat, bis es wie gesprochene Sprache klingt. Für sie ist das Manuskript kein Versteck, sondern ein Versprechen an das Publikum, nichts dem Zufall zu überlassen. Wer improvisiere, verliere leicht den Faden oder verschenke kostbare Redezeit mit Wiederholungen, und bei Zahlen sei ein Versprecher schnell peinlich.\n\nDer Rhetoriktrainer Henrik Albers, der seit Jahren Menschen auf große Auftritte vorbereitet, kennt beide Haltungen und warnt davor, die Frage zu einer Glaubensfrage zu machen. Viele berühmte Reden der Geschichte seien Wort für Wort abgelesen worden, ohne dass dies ihrer Wirkung geschadet habe; umgekehrt wirke manche vermeintlich spontane Rede bis ins Detail einstudiert. Freies Sprechen erfordere viel Übung, schaffe aber eine Nähe, die ein Manuskript kaum ersetzen könne. Wer unter Lampenfieber leide, finde dagegen am Blatt Papier oft den nötigen Halt.\n\nWelche Form die bessere ist, hängt für ihn vor allem vom Anlass ab – eine Antwort, mit der sich weder Selin Öztürk noch Ana Ribeiro so recht zufriedengeben mag.",
+    "title": "Zwischen Manuskript und freiem Wort",
+    "questions": [
+     {
+      "options": [
+       "Es wurde still und applaudierte am Ende lange.",
+       "Es tuschelte bis zum Schluss weiter.",
+       "Es bemerkte sofort, dass sie ins Stocken geriet."
+      ],
+      "question": "Wie reagierte das Publikum auf Selin Öztürks freie Rede?"
+     },
+     {
+      "options": [
+       "Sie liest ihr Manuskript mehrmals laut und überarbeitet es.",
+       "Sie lernt den ganzen Text auswendig.",
+       "Sie notiert sich nur ein paar Stichworte."
+      ],
+      "question": "Wie bereitet Ana Ribeiro ihre Vorträge vor?"
+     },
+     {
+      "options": [
+       "Vom Anlass der Rede.",
+       "Von der Länge des Manuskripts.",
+       "Von der Größe des Publikums."
+      ],
+      "question": "Wovon hängt die Wahl der Form laut Henrik Albers vor allem ab?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gute_rede.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "eine Rede halten",
+      "en": "to give a speech",
+      "example": "Zum Abschied hält die Schulleiterin eine kurze Rede."
+     },
+     {
+      "de": "frei sprechen",
+      "en": "to speak without notes",
+      "example": "Sie spricht lieber frei, als vom Blatt zu lesen."
+     },
+     {
+      "de": "etwas vom Blatt ablesen",
+      "en": "to read something out from the page",
+      "example": "Der Bürgermeister las seine Rede Wort für Wort vom Blatt ab."
+     },
+     {
+      "de": "den Faden verlieren",
+      "en": "to lose the thread",
+      "example": "Mitten im Vortrag verlor er kurz den Faden."
+     },
+     {
+      "de": "aus dem Stegreif sprechen",
+      "en": "to speak off the cuff",
+      "example": "Bei der Hochzeit musste er aus dem Stegreif ein paar Worte sagen."
+     },
+     {
+      "de": "das Publikum fesseln",
+      "en": "to captivate the audience",
+      "example": "Mit ihrer persönlichen Geschichte fesselte sie das ganze Publikum."
+     },
+     {
+      "de": "jemandem an den Lippen hängen",
+      "en": "to hang on someone's every word",
+      "example": "Die Zuhörer hingen ihr förmlich an den Lippen."
+     },
+     {
+      "de": "Lampenfieber haben",
+      "en": "to have stage fright",
+      "example": "Vor jeder Rede habe ich furchtbares Lampenfieber."
+     }
+    ]
+   }
+  },
+  {
+   "id": "gute_rede.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Geschweige denn“ steigert eine Verneinung: Schon das eine gelingt kaum, das andere noch viel weniger.",
+    "skill": "connector",
+    "options": [
+     "geschweige denn",
+     "deshalb",
+     "sondern"
+    ],
+    "sentence": "Manche können kaum eine Rede vom Blatt lesen, ___ frei vortragen."
+   }
+  },
+  {
+   "id": "gute_rede.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Wer mit „Sehr geehrte …“ beginnt, bleibt beim „Sie“; „euch“ bricht den förmlichen Ton.",
+    "skill": "register",
+    "prompt": "Welcher Einstieg passt zu einer Rede bei einem offiziellen Festakt?",
+    "options": [
+     "Sehr geehrte Frau Bürgermeisterin, liebe Gäste, ich freue mich, heute zu Ihnen sprechen zu dürfen.",
+     "Hallo zusammen, schön, dass ihr da seid, legen wir einfach mal los!",
+     "Sehr geehrte Frau Bürgermeisterin, liebe Gäste, ich freue mich, heute zu euch sprechen zu dürfen."
+    ]
+   }
+  },
+  {
+   "id": "gute_rede.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Nach „kaum“ am Satzanfang folgt direkt das Verb: Kaum hatte er …",
+    "skill": "order",
+    "tiles": [
+     "hatte",
+     "er",
+     "das Wort",
+     "ergriffen"
+    ],
+    "sentence": "Kaum ___ ___ ___ ___, wurde es im Saal still."
+   }
+  },
+  {
+   "id": "gute_rede.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Wer überzeugt, gewinnt mit Argumenten; wer überredet, drängt jemanden zu etwas.",
+    "skill": "synonym",
+    "options": [
+     "überzeugen",
+     "überreden",
+     "überführen"
+    ],
+    "sentence": "Eine gute Rede will ihr Publikum mit Argumenten ___, nicht zu etwas drängen."
+   }
+  },
+  {
+   "id": "gute_rede.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Aus dem Stegreif“ heißt: ohne jede Vorbereitung.",
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Weil der Festredner kurzfristig absagte, sprach sie aus dem Stegreif.",
+     "Sie hatte ihre Rede wochenlang geübt und hielt sie aus dem Stegreif.",
+     "Weil der Festredner kurzfristig absagte, sprach sie aus dem Steigbügel."
+    ]
+   }
+  },
+  {
+   "id": "gute_rede.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Aus „Preise verleihen“ wird im Nominalstil „die Verleihung der Preise“.",
+    "skill": "style",
+    "options": [
+     "Verleihung",
+     "Ausleihe",
+     "Verleihen"
+    ],
+    "sentence": "Im Anschluss an die ___ der Preise folgt die Festrede."
+   }
+  },
+  {
+   "id": "gute_rede.choice.3",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Förmlich heißt: Konjunktiv II und „Sie“; „begrüßen“ verlangt den Akkusativ.",
+    "skill": "style",
+    "prompt": "Welcher Satz passt in eine förmliche Einladung an eine Festrednerin?",
+    "options": [
+     "Wir würden uns sehr freuen, Sie als Festrednerin begrüßen zu dürfen.",
+     "Wir würden uns sehr freuen, Ihnen als Festrednerin begrüßen zu dürfen.",
+     "Wir freuen uns tierisch, wenn Sie als Festrednerin vorbeikommen."
+    ]
+   }
+  },
+  {
+   "id": "gute_rede.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für die freie Rede",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Vor allem",
+       "Zudem",
+       "Insofern"
+      ]
+     },
+     {
+      "view": "Für das Ablesen",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "In erster Linie",
+       "Überdies",
+       "Folglich"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Freie Redner halten Blickkontakt und wirken dadurch nahbarer.",
+      "id": "a",
+      "after": "halten freie Redner Blickkontakt und wirken dadurch nahbarer."
+     },
+     {
+      "de": "Ohne Manuskript kann man spontan auf die Stimmung im Saal reagieren.",
+      "id": "b",
+      "after": "kann man ohne Manuskript spontan auf die Stimmung im Saal reagieren."
+     },
+     {
+      "de": "Eine freie Rede wirkt lebendiger und glaubwürdiger.",
+      "id": "c",
+      "after": "wirkt eine freie Rede lebendiger und glaubwürdiger."
+     },
+     {
+      "de": "Ein ausformulierter Text verhindert Versprecher und Abschweifungen.",
+      "id": "d",
+      "after": "verhindert ein ausformulierter Text Versprecher und Abschweifungen."
+     },
+     {
+      "de": "Bei Zahlen und heiklen Themen zählt jedes einzelne Wort.",
+      "id": "e",
+      "after": "zählt bei Zahlen und heiklen Themen jedes einzelne Wort."
+     },
+     {
+      "de": "Mit einem Manuskript ist man bei wichtigen Anlässen auf der sicheren Seite.",
+      "id": "f",
+      "after": "ist man mit einem Manuskript bei wichtigen Anlässen auf der sicheren Seite."
+     }
+    ],
+    "question": "Frei sprechen oder vom Blatt lesen?"
+   }
+  }
+ ]
+}

@@ -1,0 +1,321 @@
+{
+ "id": "cafe",
+ "level": "A0",
+ "title_de": "Im Café",
+ "title_en": "At the café",
+ "blurb_de": "Etwas zu trinken bestellen",
+ "blurb_en": "Ordering something to drink",
+ "drawing": "cafe",
+ "minutes": 2,
+ "course": {
+  "unit": 2,
+  "mission": {
+   "role": {
+    "f": "Kellnerin",
+    "m": "Kellner",
+    "en": "waiter"
+   },
+   "opening": {
+    "f": "Wir spielen: Du bist im Café, ich bin die Kellnerin.",
+    "m": "Wir spielen: Du bist im Café, ich bin der Kellner."
+   },
+   "phrases": [
+    {
+     "de": "Einen Kaffee, bitte.",
+     "en": "A coffee, please."
+    },
+    {
+     "de": "Ja, bitte.",
+     "en": "Yes, please."
+    },
+    {
+     "de": "Und ein Wasser.",
+     "en": "And a water."
+    }
+   ],
+   "situation": {
+    "de": "Du bist im Café und bestellst etwas zu trinken.",
+    "en": "You're at a café and order something to drink."
+   }
+  }
+ },
+ "row": {
+  "position": 1,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "cafe.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "cafe",
+    "level": "A0",
+    "lemmas": [
+     "Kaffee",
+     "Tee",
+     "Milch",
+     "Zucker",
+     "Wasser",
+     "bitte"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Kaffee",
+      "en": "coffee",
+      "id": "kaffee",
+      "pos": "noun",
+      "plural": "Kaffees",
+      "article": "der",
+      "drawing": "coffee"
+     },
+     {
+      "de": "Tee",
+      "en": "tea",
+      "id": "tee",
+      "pos": "noun",
+      "plural": "Tees",
+      "article": "der",
+      "drawing": "tea"
+     },
+     {
+      "de": "Milch",
+      "en": "milk",
+      "id": "milch",
+      "pos": "noun",
+      "article": "die",
+      "drawing": "milk"
+     },
+     {
+      "de": "Zucker",
+      "en": "sugar",
+      "id": "zucker",
+      "pos": "noun",
+      "article": "der",
+      "drawing": "sugar"
+     },
+     {
+      "de": "Wasser",
+      "en": "water",
+      "id": "wasser",
+      "pos": "noun",
+      "article": "das",
+      "drawing": "water"
+     },
+     {
+      "de": "bitte",
+      "en": "please",
+      "id": "bitte",
+      "pos": "adverb",
+      "drawing": "please",
+      "example": {
+       "de": "Einen Kaffee, bitte.",
+       "en": "A coffee, please."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cafe.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "cafe",
+    "level": "A0"
+   },
+   "data": {}
+  },
+  {
+   "id": "cafe.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "cafe",
+    "level": "A0"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Hallo! Was möchten Sie?",
+      "en": "Hello! What would you like?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Einen Kaffee, bitte.",
+        "en": "A coffee, please."
+       },
+       {
+        "de": "Ich heiße Tom.",
+        "en": "My name is Tom."
+       },
+       {
+        "de": "Gute Nacht!",
+        "en": "Good night!"
+       }
+      ]
+     },
+     {
+      "de": "Mit Milch?",
+      "en": "With milk?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, bitte. Und ein Wasser.",
+        "en": "Yes, please. And a water."
+       },
+       {
+        "de": "Ja, ich komme aus Spanien.",
+        "en": "Yes, I'm from Spain."
+       },
+       {
+        "de": "Nein, ich heiße Lena.",
+        "en": "No, my name is Lena."
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Kellner",
+     "en": "Waiter"
+    }
+   }
+  },
+  {
+   "id": "cafe.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "cafe",
+    "level": "A0"
+   },
+   "data": {
+    "word": "zucker",
+    "options": [
+     "zucker",
+     "tee",
+     "wasser"
+    ]
+   }
+  },
+  {
+   "id": "cafe.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "lemmas": [
+     "Wasser"
+    ]
+   },
+   "data": {
+    "en": "the water",
+    "noun": "Wasser",
+    "article": "das"
+   }
+  },
+  {
+   "id": "cafe.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "der Kaffee",
+      "en": "coffee",
+      "drawing": "coffee"
+     },
+     {
+      "de": "der Tee",
+      "en": "tea",
+      "drawing": "tea"
+     },
+     {
+      "de": "die Milch",
+      "en": "milk",
+      "drawing": "milk"
+     }
+    ],
+    "pictures": true
+   }
+  },
+  {
+   "id": "cafe.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "en": "I'll have a tea.",
+    "options": [
+     "nehme",
+     "nimmst",
+     "nehmen"
+    ],
+    "sentence": "Ich ___ einen Tee."
+   }
+  },
+  {
+   "id": "cafe.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "cafe",
+    "level": "A0"
+   },
+   "data": {
+    "en": "With milk?",
+    "line": "l3",
+    "options": [
+     "Mit Milch?",
+     "Mit Zucker?",
+     "Mit Wasser?"
+    ]
+   }
+  }
+ ]
+}

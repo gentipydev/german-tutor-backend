@@ -1,0 +1,338 @@
+{
+ "id": "sprache_identitaet",
+ "level": "C2",
+ "title_de": "Sprache und Identität",
+ "title_en": "Language and identity",
+ "blurb_de": "Zwischen Dialekt und Hochdeutsch",
+ "blurb_en": "Between dialect and standard German",
+ "drawing": "sprache_identitaet",
+ "minutes": 9,
+ "row": {
+  "position": 24,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "sprache_identitaet.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "text": "Wenn Johanna Huber mit ihrer Großmutter telefoniert, spricht sie wie selbstverständlich Schwäbisch; im Büro einer Hamburger Kanzlei hingegen achtet sie peinlich genau darauf, dass ihr kein einziges Dialektwort herausrutscht. Zu oft, erzählt die Juristin, habe man ihr wegen ihrer Aussprache weniger zugetraut als anderen. Hochdeutsch sei im Beruf zudem eine Frage der Rücksicht, weil es von Flensburg bis Konstanz verstanden werde. Inzwischen spreche sie auch privat meist Hochdeutsch und bemerke mit einer gewissen Wehmut, wie ihr manche Wörter ihrer Kindheit entgleiten.\n\nGanz anders sieht es Deniz Arslan, der in einem Dorf bei Freiburg aufgewachsen ist und dort heute als Grundschullehrer arbeitet. Viele Kinder in seiner Klasse sprechen zu Hause Türkisch, Arabisch oder Polnisch, auf dem Pausenhof aber zunehmend Alemannisch. Er bestärkt sie ausdrücklich darin, denn der Dialekt sei für sie oft ein Schlüssel zur Zugehörigkeit im Dorf. Wer in der Pause mitreden könne, werde schneller Teil der Gemeinschaft, und genau das habe er als Kind selbst erlebt.\n\nDie Sprachwissenschaftlerin Katharina Lenz hält den vermeintlichen Gegensatz zwischen Dialekt und Hochsprache für überholt. Wer mühelos zwischen beiden wechseln könne, verfüge über eine Art innere Zweisprachigkeit, die das sprachliche Feingefühl eher schärfe als schwäche. Problematisch seien weniger die Dialekte selbst als die Vorurteile, mit denen ihre Sprecherinnen und Sprecher mitunter zu kämpfen hätten. Zugleich räumt sie ein, dass eine sichere Beherrschung der Standardsprache für den Bildungserfolg unverzichtbar sei.\n\nOb man den Dialekt bewusst pflegen oder sich im Zweifel lieber am Hochdeutschen orientieren sollte, beantworten die drei trotz mancher Gemeinsamkeiten sehr unterschiedlich. Vermutlich hängt die Antwort auch davon ab, wo man lebt, womit man sein Geld verdient und mit wem man gerade spricht.",
+    "title": "Zwei Sprachen in einem Kopf",
+    "questions": [
+     {
+      "options": [
+       "Man hat ihr wegen ihrer Aussprache weniger zugetraut.",
+       "Ihre Kollegen in Hamburg haben sie darum gebeten.",
+       "Sie hat das Schwäbische nie richtig gelernt."
+      ],
+      "question": "Warum vermeidet Johanna Huber im Beruf ihren Dialekt?"
+     },
+     {
+      "options": [
+       "Der Dialekt hilft ihnen, Teil der Gemeinschaft zu werden.",
+       "Der Dialekt soll im Unterricht das Hochdeutsche ersetzen.",
+       "Die Eltern der Kinder haben ihn darum gebeten."
+      ],
+      "question": "Warum bestärkt Deniz Arslan die Kinder darin, Alemannisch zu sprechen?"
+     },
+     {
+      "options": [
+       "Die Fähigkeit, mühelos zwischen Dialekt und Hochsprache zu wechseln.",
+       "Das Lernen einer Fremdsprache schon in der Grundschule.",
+       "Die Angst, im falschen Moment Dialekt zu sprechen."
+      ],
+      "question": "Was meint Katharina Lenz mit „innerer Zweisprachigkeit“?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "sprache_identitaet.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "einen Dialekt pflegen",
+      "en": "to keep a dialect alive",
+      "example": "Im Heimatverein pflegen sie den Dialekt mit Liedern und Theaterstücken."
+     },
+     {
+      "de": "jemandem etwas zutrauen",
+      "en": "to think someone capable of something",
+      "example": "Man sollte niemandem wegen seiner Aussprache weniger zutrauen."
+     },
+     {
+      "de": "reden, wie einem der Schnabel gewachsen ist",
+      "en": "to speak naturally, without putting on airs",
+      "example": "Bei ihrer Großmutter redet sie, wie ihr der Schnabel gewachsen ist."
+     },
+     {
+      "de": "mit Vorurteilen zu kämpfen haben",
+      "en": "to face prejudice",
+      "example": "Viele Dialektsprecher haben im Beruf mit Vorurteilen zu kämpfen."
+     },
+     {
+      "de": "zwischen Dialekt und Hochdeutsch wechseln",
+      "en": "to switch between dialect and standard German",
+      "example": "Viele Kinder wechseln mühelos zwischen Dialekt und Hochdeutsch."
+     },
+     {
+      "de": "ein Gefühl der Zugehörigkeit",
+      "en": "a sense of belonging",
+      "example": "Der gemeinsame Dialekt gibt vielen ein Gefühl der Zugehörigkeit."
+     },
+     {
+      "de": "sich an etwas orientieren",
+      "en": "to take something as a guide",
+      "example": "Im Unterricht orientieren sich die Lehrkräfte an der Standardsprache."
+     },
+     {
+      "de": "Man darf nicht außer Acht lassen, dass …",
+      "en": "One must not overlook the fact that …",
+      "example": "Man darf nicht außer Acht lassen, dass Dialekte auch ein Stück Kultur bewahren."
+     }
+    ]
+   }
+  },
+  {
+   "id": "sprache_identitaet.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Nach dem Adverb „gleichwohl“ (= dennoch) folgt direkt das Verb; „obgleich“ und „wenngleich“ leiten Nebensätze ein.",
+    "skill": "connector",
+    "options": [
+     "gleichwohl",
+     "obgleich",
+     "wenngleich"
+    ],
+    "sentence": "Für viele ist der Dialekt ein Stück Heimat, ___ gilt er im Beruf oft als Makel."
+   }
+  },
+  {
+   "id": "sprache_identitaet.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Wissenschaftlich formuliert man vorsichtig und sachlich, etwa mit „legen nahe“ statt „beweisen“ und ohne Umgangssprache.",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in eine wissenschaftliche Arbeit?",
+    "options": [
+     "Die Ergebnisse legen nahe, dass Dialektsprecher im Beruf häufiger unterschätzt werden.",
+     "Die Ergebnisse beweisen, dass alle Dialektsprecher im Beruf unterschätzt werden.",
+     "Die Ergebnisse zeigen, dass Leute mit Dialekt im Job halt oft unterschätzt werden."
+    ]
+   }
+  },
+  {
+   "id": "sprache_identitaet.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Im Nebensatz steht „hat“ hier vor den zwei Infinitiven: hat ablegen müssen.",
+    "skill": "order",
+    "tiles": [
+     "sie",
+     "ihn",
+     "hat",
+     "ablegen",
+     "müssen"
+    ],
+    "sentence": "Ihren Dialekt vermisst sie, seit ___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "sprache_identitaet.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Ein Akzent betrifft nur die Aussprache, ein Dialekt auch Wortschatz und Grammatik.",
+    "skill": "synonym",
+    "options": [
+     "Akzent",
+     "Dialekt",
+     "Wortlaut"
+    ],
+    "sentence": "Sie spricht Hochdeutsch, nur ihr ___ verrät noch, dass sie aus Schwaben stammt."
+   }
+  },
+  {
+   "id": "sprache_identitaet.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Angesichts“ verlangt den Genitiv, und im Nominalstil tragen Nomen wie „Rückgang“ und „Pflege“ die Aussage.",
+    "skill": "style",
+    "prompt": "Welcher Satz ist im Nominalstil und korrekt?",
+    "options": [
+     "Angesichts des Rückgangs der Mundarten fördern einige Länder deren Pflege gezielt.",
+     "Angesichts dem Rückgang der Mundarten fördern einige Länder deren Pflege gezielt.",
+     "Weil die Mundarten zurückgehen, fördern einige Länder gezielt, dass man sie pflegt."
+    ]
+   }
+  },
+  {
+   "id": "sprache_identitaet.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Zwischen zwei Stühlen sitzen“ heißt, zwischen zwei Seiten zu stehen und zu keiner ganz zu gehören.",
+    "skill": "idiom",
+    "options": [
+     "Stühlen",
+     "Bänken",
+     "Sesseln"
+    ],
+    "sentence": "Wer sich weder im Dialekt noch im Hochdeutschen ganz zu Hause fühlt, sitzt zwischen zwei ___."
+   }
+  },
+  {
+   "id": "sprache_identitaet.choice.3",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Reden, wie einem der Schnabel gewachsen ist“ heißt, natürlich und ohne Verstellung zu sprechen.",
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Zu Hause redet er, wie ihm der Schnabel gewachsen ist, also auf Schwäbisch.",
+     "Im Vorstellungsgespräch redet er, wie ihm der Schnabel gewachsen ist, also besonders gewählt.",
+     "Zu Hause redet er, wie ihm die Zunge gewachsen ist, also auf Schwäbisch."
+    ]
+   }
+  },
+  {
+   "id": "sprache_identitaet.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für den Dialekt",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Vor allem",
+       "Zudem",
+       "Insofern"
+      ]
+     },
+     {
+      "view": "Für das Hochdeutsche",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "In erster Linie",
+       "Überdies",
+       "Folglich"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Der Dialekt verbindet Menschen mit ihrer Region und ihrer Familie.",
+      "id": "a",
+      "after": "verbindet der Dialekt Menschen mit ihrer Region und ihrer Familie."
+     },
+     {
+      "de": "Mit jeder Mundart verschwinden Wörter, die es nirgendwo sonst gibt.",
+      "id": "b",
+      "after": "verschwinden mit jeder Mundart Wörter, die es nirgendwo sonst gibt."
+     },
+     {
+      "de": "Es lohnt sich, die Mundart an die nächste Generation weiterzugeben.",
+      "id": "c",
+      "after": "lohnt es sich, die Mundart an die nächste Generation weiterzugeben."
+     },
+     {
+      "de": "Hochdeutsch versteht man im ganzen Sprachraum ohne Mühe.",
+      "id": "d",
+      "after": "versteht man Hochdeutsch im ganzen Sprachraum ohne Mühe."
+     },
+     {
+      "de": "In Schule und Beruf schützt die Standardsprache vor Vorurteilen.",
+      "id": "e",
+      "after": "schützt die Standardsprache in Schule und Beruf vor Vorurteilen."
+     },
+     {
+      "de": "Gerade Kinder sollten das Hochdeutsche früh und sicher beherrschen.",
+      "id": "f",
+      "after": "sollten gerade Kinder das Hochdeutsche früh und sicher beherrschen."
+     }
+    ],
+    "question": "Dialekt pflegen oder Hochdeutsch sprechen?"
+   }
+  }
+ ]
+}

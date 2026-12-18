@@ -1,0 +1,292 @@
+{
+ "id": "klimaschutz",
+ "level": "B2",
+ "title_de": "Klimaschutz im Alltag",
+ "title_en": "Climate action in everyday life",
+ "blurb_de": "Die Rolle des Einzelnen und der Politik",
+ "blurb_en": "The role of individuals and of government",
+ "drawing": "klimaschutz",
+ "minutes": 7,
+ "row": {
+  "position": 18,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "klimaschutz.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "text": "Ein Jahr lang wollte Familie Schulz aus Freiburg so klimafreundlich wie möglich leben. Sie verkaufte ihr zweites Auto, und die Eltern fuhren mit dem Rad zur Arbeit. Statt Fleisch gab es öfter Gemüse aus der Region. In den Urlaub fuhr die Familie mit dem Zug. Am Ende hatte sie ihren CO2-Ausstoß nach eigener Rechnung um ein Drittel gesenkt.\n\n„Wenn viele Menschen so handeln, verändert sich etwas“, sagt Anna Schulz. Außerdem würden Firmen und Politik merken, was den Menschen wichtig sei. Viele Nachbarn hätten inzwischen selbst begonnen, weniger Auto zu fahren.\n\nDer Umweltforscher Malik Diallo findet das Projekt gut, sieht die größere Verantwortung aber bei der Politik. „Ob auf dem Land ein Bus fährt oder ob unser Strom aus Kohle kommt, entscheidet nicht der Einzelne“, sagt er. Dafür brauche es klare Gesetze und Investitionen, zum Beispiel in Bahnstrecken und Radwege.\n\nOb kleine Schritte im Alltag oder große politische Entscheidungen mehr bewirken, darüber wird weiter gestritten.",
+    "title": "Was bringt der eigene Beitrag?",
+    "questions": [
+     {
+      "options": [
+       "Sie ist mit dem Zug in den Urlaub gefahren.",
+       "Sie hat ein neues Auto gekauft.",
+       "Sie hat mehr Fleisch gegessen."
+      ],
+      "question": "Was hat Familie Schulz in diesem Jahr gemacht?"
+     },
+     {
+      "options": [
+       "Weil Firmen und Politik merken, was den Menschen wichtig ist.",
+       "Weil die Familie dadurch viel Geld spart.",
+       "Weil die Nachbarn das von ihr verlangen."
+      ],
+      "question": "Warum hält Anna Schulz den eigenen Beitrag für wichtig?"
+     },
+     {
+      "options": [
+       "Wichtige Entscheidungen trifft nicht der Einzelne.",
+       "Das Projekt der Familie ist sinnlos.",
+       "Jeder kann das Problem allein lösen."
+      ],
+      "question": "Was meint Malik Diallo?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "klimaschutz.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "auf etwas verzichten",
+      "en": "to do without something",
+      "example": "Familie Schulz hat ein Jahr lang auf Flugreisen verzichtet."
+     },
+     {
+      "de": "den CO2-Ausstoß senken",
+      "en": "to cut CO2 emissions",
+      "example": "Die Stadt will ihren CO2-Ausstoß bis 2035 deutlich senken."
+     },
+     {
+      "de": "Verantwortung tragen",
+      "en": "to bear responsibility",
+      "example": "Wer trägt die größere Verantwortung für den Klimaschutz?"
+     },
+     {
+      "de": "einen Beitrag leisten",
+      "en": "to make a contribution",
+      "example": "Mit ihrem Projekt wollte Familie Schulz einen Beitrag leisten."
+     },
+     {
+      "de": "Druck auf jemanden ausüben",
+      "en": "to put pressure on someone",
+      "example": "Mit ihren Einkäufen können Kunden Druck auf Firmen ausüben."
+     },
+     {
+      "de": "ein Tropfen auf den heißen Stein",
+      "en": "a drop in the ocean",
+      "example": "Manche halten kleine Schritte für einen Tropfen auf den heißen Stein."
+     },
+     {
+      "de": "Es ist umstritten, ob …",
+      "en": "It is disputed whether …",
+      "example": "Es ist umstritten, ob kleine Schritte im Alltag genug bewirken."
+     }
+    ]
+   }
+  },
+  {
+   "id": "klimaschutz.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Nur „indem“ leitet einen Nebensatz ein, der sagt, wie man etwas erreicht; das Verb steht am Ende.",
+    "skill": "connector",
+    "options": [
+     "indem",
+     "dadurch",
+     "trotzdem"
+    ],
+    "sentence": "Man kann viel Energie sparen, ___ man die Heizung etwas niedriger stellt."
+   }
+  },
+  {
+   "id": "klimaschutz.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "An eine Behörde schreibt man sachlich und höflich: „Könnten Sie mir bitte mitteilen, ob …?“",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in eine E-Mail an die Stadtverwaltung?",
+    "options": [
+     "Könnten Sie mir bitte mitteilen, ob die Stadt Solaranlagen fördert?",
+     "Sagen Sie mal, zahlt die Stadt da was dazu?",
+     "Ihr zahlt doch was für Solaranlagen, oder?"
+    ],
+    "sentence": "Gibt es von der Stadt Geld für Solaranlagen?"
+   }
+  },
+  {
+   "id": "klimaschutz.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "CO2 oder Schäden „verursacht“ man; „veranlassen“ heißt „anordnen“, und „verbrauchen“ passt zu Energie.",
+    "skill": "synonym",
+    "options": [
+     "verursachen",
+     "veranlassen",
+     "verbrauchen"
+    ],
+    "sentence": "Flugreisen ___ besonders viel CO2."
+   }
+  },
+  {
+   "id": "klimaschutz.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Im Nebensatz steht das Passiv mit Modalverb am Ende: gebaut werden sollen.",
+    "skill": "order",
+    "tiles": [
+     "neue Radwege",
+     "gebaut",
+     "werden",
+     "sollen"
+    ],
+    "sentence": "Die Stadt hat beschlossen, dass ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "klimaschutz.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Ein Tropfen auf den heißen Stein“ ist etwas, das bei einem großen Problem kaum hilft.",
+    "skill": "idiom",
+    "prompt": "Was bedeutet der Satz?",
+    "options": [
+     "Für manche hilft das viel zu wenig.",
+     "Für manche ist das sehr gefährlich.",
+     "Für manche geht das viel zu schnell."
+    ],
+    "sentence": "Für manche ist das nur ein Tropfen auf den heißen Stein."
+   }
+  },
+  {
+   "id": "klimaschutz.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Aufgabe des Einzelnen",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Daher"
+      ]
+     },
+     {
+      "view": "Aufgabe der Politik",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Jeder kann sofort im eigenen Alltag etwas ändern.",
+      "id": "a",
+      "after": "kann jeder sofort im eigenen Alltag etwas ändern."
+     },
+     {
+      "de": "Firmen reagieren schnell darauf, was Kunden kaufen.",
+      "id": "b",
+      "after": "reagieren Firmen schnell darauf, was Kunden kaufen."
+     },
+     {
+      "de": "Kleine Schritte vieler Menschen haben eine große Wirkung.",
+      "id": "c",
+      "after": "haben kleine Schritte vieler Menschen eine große Wirkung."
+     },
+     {
+      "de": "Der Einzelne entscheidet nicht über Kraftwerke und Bahnstrecken.",
+      "id": "d",
+      "after": "entscheidet der Einzelne nicht über Kraftwerke und Bahnstrecken."
+     },
+     {
+      "de": "Klare Gesetze gelten für alle, nicht nur für Freiwillige.",
+      "id": "e",
+      "after": "gelten klare Gesetze für alle, nicht nur für Freiwillige."
+     },
+     {
+      "de": "Die Politik kann viel mehr bewirken als jeder Einzelne.",
+      "id": "f",
+      "after": "kann die Politik viel mehr bewirken als jeder Einzelne."
+     }
+    ],
+    "question": "Klimaschutz: Aufgabe des Einzelnen oder der Politik?"
+   }
+  }
+ ]
+}

@@ -45,6 +45,7 @@ def test_the_index_names_every_version_and_the_hash_of_the_files():
     index = catalog().index
     assert index["format"] == FORMAT
     assert index["hash"] == files_hash(ROOT) == catalog().hash
+    assert index["lexicon_hash"] == files_hash(ROOT, lexicon=True) != index["hash"]
     assert [(r["type"], r["v"], r["status"]) for r in index["types"]] == [
         (kind, 1, "active") for kind in KINDS]
     assert [(r["type"], r["v"]) for r in index["compositions"]] == [("topic", 1)]
@@ -162,8 +163,8 @@ def test_a_warning_reports_and_doesnt_block():
 
 
 def test_a_noun_the_catalog_hasnt_met_is_a_warning_a_wrong_article_an_error():
-    new = catalog().check_piece("article", 1, {"noun": "Zebra", "article": "das",
-                                               "en": "the zebra"}, CTX)
+    new = catalog().check_piece("article", 1, {"noun": "Quastenflosser",
+                                               "article": "der", "en": "the coelacanth"}, CTX)
     assert new.ok and [i.rule for i in new.warnings] == ["article_known"]
     wrong = catalog().check_piece("article", 1, {"noun": "Name", "article": "das",
                                                  "en": "the name"}, CTX)

@@ -1,0 +1,338 @@
+{
+ "id": "streitkultur",
+ "level": "C2",
+ "title_de": "Streitkultur",
+ "title_en": "The art of disagreeing",
+ "blurb_de": "Wie man Konflikte austrägt oder vermeidet",
+ "blurb_en": "Facing conflict or avoiding it",
+ "drawing": "streitkultur",
+ "minutes": 9,
+ "row": {
+  "position": 27,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "streitkultur.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "text": "In einer Wohngenossenschaft am Stadtrand von Kassel schwelt seit Monaten ein Konflikt, der sich an einer scheinbar banalen Frage entzündet hat: Soll der gemeinsame Innenhof weiterhin als Parkplatz dienen oder in einen Garten verwandelt werden? Auf den Versammlungen wird inzwischen mehr über den Ton als über die Sache gestritten, und manche Bewohnerinnen und Bewohner grüßen einander im Treppenhaus nicht mehr.\n\nRuth Albrecht, die seit über zwanzig Jahren in der Siedlung wohnt, würde das Thema am liebsten gar nicht mehr ansprechen. Weder ein Garten noch ein Parkplatz sei es wert, dafür langjährige Nachbarschaften aufs Spiel zu setzen, sagt sie. In großer Runde würden sich die Fronten erfahrungsgemäß eher verhärten als aufweichen, und manche Frage erledige sich mit der Zeit ohnehin von selbst.\n\nIhr Nachbar Tarek Mansour, der sich für den Garten einsetzt, hält genau diese Haltung für das eigentliche Problem. Wer Meinungsverschiedenheiten aus Rücksicht unter den Teppich kehre, lasse den Unmut im Verborgenen weiterwachsen, bis er sich irgendwann an einer Kleinigkeit entlade. In seiner früheren Hausgemeinschaft habe ein jahrelang verschwiegener Streit um Lärm schließlich mit dem Auszug zweier Familien geendet. Er plädiert deshalb für eine offene Aussprache, notfalls auch für einen hitzigen Streit, solange dieser in der Sache hart, im Ton aber respektvoll geführt werde.\n\nDie Mediatorin Elif Yavuz, die seit einigen Wochen zwischen den Parteien vermittelt, sieht in beiden Positionen einen berechtigten Kern. Nicht jeder Konflikt verdiene es, ausgetragen zu werden; andererseits seien Gemeinschaften, in denen nie gestritten werde, oft weniger harmonisch, als sie nach außen wirken. Entscheidend sei weniger, ob gestritten werde, als vielmehr, wie. Wer dem Gegenüber zuhöre und dessen Anliegen ernst nehme, könne auch harte Auseinandersetzungen führen, ohne die Beziehung zu beschädigen. Ob die Bewohnerinnen und Bewohner ihren Streit nun offen austragen oder lieber ruhen lassen, wollen sie im Frühjahr auf einer eigens einberufenen Versammlung entscheiden.",
+    "title": "Wie streitet man gut?",
+    "questions": [
+     {
+      "options": [
+       "Um die künftige Nutzung des Innenhofs.",
+       "Um die Höhe der Mieten in der Siedlung.",
+       "Um den Lärm im Treppenhaus."
+      ],
+      "question": "Worum geht es im Streit der Genossenschaft?"
+     },
+     {
+      "options": [
+       "Ihr ist das gute Verhältnis unter den Nachbarn wichtiger.",
+       "Sie ist mit einem Parkplatz im Hof zufrieden.",
+       "Sie hält einen Garten für zu teuer."
+      ],
+      "question": "Warum möchte Ruth Albrecht das Thema ruhen lassen?"
+     },
+     {
+      "options": [
+       "Dass sich der Unmut später an einer Kleinigkeit entlädt.",
+       "Dass die Versammlungen zu lange dauern.",
+       "Dass die Mediatorin zu viel Einfluss gewinnt."
+      ],
+      "question": "Was befürchtet Tarek Mansour, wenn Konflikte verschwiegen werden?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "streitkultur.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "einen Konflikt austragen",
+      "en": "to deal with a conflict openly",
+      "example": "Manche Teams tragen Konflikte offen in der Besprechung aus."
+     },
+     {
+      "de": "etwas unter den Teppich kehren",
+      "en": "to sweep something under the carpet",
+      "example": "Jahrelang hat der Verein seine Probleme unter den Teppich gekehrt."
+     },
+     {
+      "de": "Die Fronten verhärten sich.",
+      "en": "Positions are hardening.",
+      "example": "Nach der letzten Versammlung haben sich die Fronten weiter verhärtet."
+     },
+     {
+      "de": "für etwas plädieren",
+      "en": "to argue in favour of something",
+      "example": "Sie plädiert für eine offene Aussprache unter allen Beteiligten."
+     },
+     {
+      "de": "Öl ins Feuer gießen",
+      "en": "to add fuel to the fire",
+      "example": "Mit seinem Kommentar hat er nur Öl ins Feuer gegossen."
+     },
+     {
+      "de": "die Wogen glätten",
+      "en": "to calm things down",
+      "example": "Die Mediatorin versucht, die Wogen zu glätten."
+     },
+     {
+      "de": "einen Kompromiss aushandeln",
+      "en": "to negotiate a compromise",
+      "example": "Nach langen Gesprächen handelten beide Seiten einen Kompromiss aus."
+     },
+     {
+      "de": "Bei allem Respekt, …",
+      "en": "With all due respect, …",
+      "example": "Bei allem Respekt, diesen Vorschlag halte ich für überstürzt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "streitkultur.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Sachlich widerspricht man, indem man die Sache kritisiert, ohne die Person abzuwerten oder umgangssprachlich zu werden.",
+    "skill": "register",
+    "prompt": "Wie widerspricht man in einer Versammlung sachlich, aber deutlich?",
+    "options": [
+     "Bei allem Respekt, Ihre Zahlen halte ich für nicht belastbar.",
+     "Ihre Zahlen sind, mit Verlaub, ausgemachter Unsinn.",
+     "Also echt, die Zahlen stimmen doch hinten und vorne nicht."
+    ]
+   }
+  },
+  {
+   "id": "streitkultur.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Auf „zu“ + Adjektiv folgt „als dass“ mit Konjunktiv II: zu verfahren, als dass …",
+    "skill": "connector",
+    "options": [
+     "als dass",
+     "um",
+     "statt"
+    ],
+    "sentence": "Der Konflikt ist zu verfahren, ___ ein kurzes Gespräch ihn lösen könnte."
+   }
+  },
+  {
+   "id": "streitkultur.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Die Präposition steht vor „dessen“, das Verb am Ende des Relativsatzes.",
+    "skill": "order",
+    "tiles": [
+     "über",
+     "dessen",
+     "Zukunft",
+     "sich alle",
+     "streiten"
+    ],
+    "sentence": "Es geht um den Innenhof, ___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "streitkultur.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Etwas unter den Teppich kehren“ heißt, ein Problem zu verbergen, statt es zu klären.",
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Seit Jahren kehrt die Gruppe ihre Meinungsverschiedenheiten unter den Teppich.",
+     "Seit Jahren kehrt die Gruppe ihre Meinungsverschiedenheiten unter den Teppich und bespricht sie offen.",
+     "Seit Jahren kehrt die Gruppe ihre Meinungsverschiedenheiten unter die Matte."
+    ]
+   }
+  },
+  {
+   "id": "streitkultur.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Ein Vorwurf richtet sich gegen eine Person, ein Einwand gegen eine Sache oder ein Argument.",
+    "skill": "synonym",
+    "options": [
+     "Vorwurf",
+     "Einwand",
+     "Hinweis"
+    ],
+    "sentence": "Sie wollte nur die Entscheidung kritisieren, doch er hörte darin einen persönlichen ___."
+   }
+  },
+  {
+   "id": "streitkultur.choice.3",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Ein Protokoll ist sachlich und ohne Wertung wie „leider“; typisch sind Passiv und Nominalstil.",
+    "skill": "style",
+    "prompt": "Welche Formulierung passt in das Protokoll der Versammlung?",
+    "options": [
+     "Nach kontroverser Diskussion wurde die Entscheidung über den Innenhof vertagt.",
+     "Nach einer ziemlich hitzigen Diskussion haben wir das mit dem Innenhof erst mal verschoben.",
+     "Nach kontroverser Diskussion wurde die Entscheidung über den Innenhof leider vertagt."
+    ]
+   }
+  },
+  {
+   "id": "streitkultur.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Beim Konsens stimmen alle wirklich zu, beim Kompromiss gibt jede Seite etwas nach.",
+    "skill": "synonym",
+    "options": [
+     "Konsens",
+     "Kompromiss",
+     "Konflikt"
+    ],
+    "sentence": "Einen echten ___ gibt es selten; meist muss jede Seite etwas nachgeben."
+   }
+  },
+  {
+   "id": "streitkultur.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Konflikte vermeiden",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Vor allem",
+       "Zudem",
+       "Insofern"
+      ]
+     },
+     {
+      "view": "Konflikte austragen",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "In erster Linie",
+       "Überdies",
+       "Folglich"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Viele Meinungsverschiedenheiten erledigen sich mit der Zeit von selbst.",
+      "id": "a",
+      "after": "erledigen sich viele Meinungsverschiedenheiten mit der Zeit von selbst."
+     },
+     {
+      "de": "Offener Streit verhärtet die Fronten oft, statt sie aufzuweichen.",
+      "id": "b",
+      "after": "verhärtet offener Streit die Fronten oft, statt sie aufzuweichen."
+     },
+     {
+      "de": "Nicht jeder Konflikt muss ausgetragen werden.",
+      "id": "c",
+      "after": "muss nicht jeder Konflikt ausgetragen werden."
+     },
+     {
+      "de": "Unausgesprochener Ärger wächst im Verborgenen weiter.",
+      "id": "d",
+      "after": "wächst unausgesprochener Ärger im Verborgenen weiter."
+     },
+     {
+      "de": "Ein offener Streit bringt unterschiedliche Interessen ans Licht.",
+      "id": "e",
+      "after": "bringt ein offener Streit unterschiedliche Interessen ans Licht."
+     },
+     {
+      "de": "Nur im offenen Gespräch lassen sich tragfähige Lösungen finden.",
+      "id": "f",
+      "after": "lassen sich nur im offenen Gespräch tragfähige Lösungen finden."
+     }
+    ],
+    "question": "Konflikte lieber vermeiden oder offen austragen?"
+   }
+  }
+ ]
+}

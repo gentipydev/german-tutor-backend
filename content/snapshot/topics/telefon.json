@@ -1,0 +1,571 @@
+{
+ "id": "telefon",
+ "level": "A2",
+ "title_de": "Ein Termin am Telefon",
+ "title_en": "Making an appointment by phone",
+ "blurb_de": "Am Telefon einen Termin ausmachen",
+ "blurb_en": "Arranging an appointment on the phone",
+ "drawing": "telefon",
+ "minutes": 5,
+ "course": {
+  "unit": 4,
+  "mission": {
+   "role": {
+    "f": "Friseurin",
+    "m": "Friseur",
+    "en": "hairdresser"
+   },
+   "opening": {
+    "f": "Wir spielen: Du rufst im Friseursalon an, ich bin die Friseurin.",
+    "m": "Wir spielen: Du rufst im Friseursalon an, ich bin der Friseur."
+   },
+   "phrases": [
+    {
+     "de": "Ich möchte gern einen Termin.",
+     "en": "I'd like an appointment."
+    },
+    {
+     "de": "Geht es auch am Nachmittag?",
+     "en": "Is the afternoon possible too?"
+    },
+    {
+     "de": "Das passt mir gut.",
+     "en": "That suits me well."
+    }
+   ],
+   "situation": {
+    "de": "Du rufst im Friseursalon an und machst einen Termin.",
+    "en": "You call the hair salon and make an appointment."
+   }
+  }
+ },
+ "row": {
+  "position": 11,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "telefon.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "telefon",
+    "level": "A2",
+    "lemmas": [
+     "Telefon",
+     "Nummer",
+     "Woche",
+     "Vormittag",
+     "Nachmittag",
+     "Kalender",
+     "anrufen",
+     "passen",
+     "absagen"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Telefon",
+      "en": "phone",
+      "id": "telefon",
+      "pos": "noun",
+      "plural": "Telefone",
+      "article": "das",
+      "drawing": "phone"
+     },
+     {
+      "de": "Nummer",
+      "en": "number",
+      "id": "nummer",
+      "pos": "noun",
+      "plural": "Nummern",
+      "article": "die",
+      "drawing": "phone_number"
+     },
+     {
+      "de": "Woche",
+      "en": "week",
+      "id": "woche",
+      "pos": "noun",
+      "plural": "Wochen",
+      "article": "die",
+      "drawing": "week"
+     },
+     {
+      "de": "Vormittag",
+      "en": "morning",
+      "id": "vormittag",
+      "pos": "noun",
+      "plural": "Vormittage",
+      "article": "der",
+      "drawing": "morning"
+     },
+     {
+      "de": "Nachmittag",
+      "en": "afternoon",
+      "id": "nachmittag",
+      "pos": "noun",
+      "plural": "Nachmittage",
+      "article": "der",
+      "drawing": "afternoon"
+     },
+     {
+      "de": "Kalender",
+      "en": "calendar, diary",
+      "id": "kalender",
+      "pos": "noun",
+      "plural": "Kalender",
+      "article": "der",
+      "drawing": "calendar"
+     },
+     {
+      "de": "anrufen",
+      "en": "to call",
+      "id": "anrufen",
+      "pos": "verb",
+      "drawing": "call",
+      "example": {
+       "de": "Und wenn Sie nicht kommen können, rufen Sie bitte einen Tag vorher an.",
+       "en": "And if you can't come, please call a day before."
+      }
+     },
+     {
+      "de": "passen",
+      "en": "to suit, to work for",
+      "id": "passen",
+      "pos": "verb",
+      "drawing": "fits",
+      "example": {
+       "de": "Mittwoch um halb vier passt mir sehr gut.",
+       "en": "Wednesday at half past three suits me very well."
+      }
+     },
+     {
+      "de": "absagen",
+      "en": "to cancel",
+      "id": "absagen",
+      "pos": "verb",
+      "drawing": "cancel",
+      "example": {
+       "de": "Natürlich, dann sage ich rechtzeitig ab.",
+       "en": "Of course, then I'll cancel in good time."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "telefon.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "telefon",
+    "level": "A2"
+   },
+   "data": {}
+  },
+  {
+   "id": "telefon.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "telefon",
+    "level": "A2"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Friseursalon Becker, guten Tag. Was kann ich für Sie tun?",
+      "en": "Becker hair salon, good afternoon. What can I do for you?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Guten Tag, ich möchte gern einen Termin zum Haareschneiden.",
+        "en": "Good afternoon, I'd like an appointment for a haircut."
+       },
+       {
+        "de": "Guten Tag, ich habe seit gestern Fieber.",
+        "en": "Good afternoon, I've had a fever since yesterday."
+       },
+       {
+        "de": "Guten Tag, eine Fahrkarte nach Hamburg, bitte.",
+        "en": "Good afternoon, a ticket to Hamburg, please."
+       }
+      ]
+     },
+     {
+      "de": "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
+      "en": "Certainly. Does next Tuesday morning suit you, at about ten?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Leider nicht, am Vormittag muss ich arbeiten. Geht es auch am Nachmittag?",
+        "en": "Unfortunately not, I have to work in the morning. Is the afternoon possible too?"
+       },
+       {
+        "de": "Ja, ich wohne in Berlin.",
+        "en": "Yes, I live in Berlin."
+       },
+       {
+        "de": "Nein, ich habe keinen Balkon.",
+        "en": "No, I don't have a balcony."
+       }
+      ]
+     },
+     {
+      "de": "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
+      "en": "In the afternoon I've still got something free on Wednesday at half past three.",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Mittwoch um halb vier passt mir sehr gut.",
+        "en": "Wednesday at half past three suits me very well."
+       },
+       {
+        "de": "Ich kaufe noch Äpfel.",
+        "en": "I'll get some apples too."
+       },
+       {
+        "de": "Wie hoch ist die Miete?",
+        "en": "How much is the rent?"
+       }
+      ]
+     },
+     {
+      "de": "Prima. Wie ist Ihr Name, bitte?",
+      "en": "Great. What's your name, please?",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "de": "Mein Name ist Alex Novak. Soll ich ihn buchstabieren?",
+      "en": "My name is Alex Novak. Shall I spell it?",
+      "id": "l8",
+      "who": "learner"
+     },
+     {
+      "de": "Nein, danke. Und wenn Sie nicht kommen können, rufen Sie bitte einen Tag vorher an.",
+      "en": "No, thanks. And if you can't come, please call a day before.",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Natürlich, dann sage ich rechtzeitig ab.",
+        "en": "Of course, then I'll cancel in good time."
+       },
+       {
+        "de": "Natürlich, ich nehme den Bus.",
+        "en": "Of course, I'll take the bus."
+       },
+       {
+        "de": "Natürlich, das macht 79 Euro.",
+        "en": "Of course, that comes to 79 euros."
+       }
+      ]
+     },
+     {
+      "de": "Wunderbar. Dann sehen wir uns am Mittwoch. Auf Wiederhören!",
+      "en": "Wonderful. Then see you on Wednesday. Goodbye!",
+      "id": "l11",
+      "who": "partner"
+     },
+     {
+      "de": "Vielen Dank für Ihre Hilfe, auf Wiederhören!",
+      "en": "Thank you for your help, goodbye!",
+      "id": "l12",
+      "who": "learner"
+     }
+    ],
+    "partner": {
+     "de": "Friseursalon",
+     "en": "Hair salon"
+    }
+   }
+  },
+  {
+   "id": "telefon.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Does Wednesday at half past three suit you?",
+    "options": [
+     "Passt",
+     "Passen",
+     "Passe"
+    ],
+    "sentence": "___ Ihnen Mittwoch um halb vier?"
+   }
+  },
+  {
+   "id": "telefon.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Woche"
+    ]
+   },
+   "data": {
+    "en": "the week",
+    "noun": "Woche",
+    "article": "die"
+   }
+  },
+  {
+   "id": "telefon.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "In the morning I have to work.",
+    "tiles": [
+     "muss",
+     "ich",
+     "arbeiten"
+    ],
+    "sentence": "Am Vormittag ___ ___ ___."
+   }
+  },
+  {
+   "id": "telefon.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "telefon",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Certainly. Does next Tuesday morning suit you, at about ten?",
+    "line": "l3",
+    "options": [
+     "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen zehn Uhr?",
+     "Gern. Passt Ihnen nächste Woche Donnerstag am Vormittag, so gegen zehn Uhr?",
+     "Gern. Passt Ihnen nächste Woche Dienstag am Vormittag, so gegen elf Uhr?"
+    ]
+   }
+  },
+  {
+   "id": "telefon.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "das Telefon",
+      "en": "phone"
+     },
+     {
+      "de": "der Kalender",
+      "en": "calendar, diary"
+     },
+     {
+      "de": "anrufen",
+      "en": "to call"
+     },
+     {
+      "de": "absagen",
+      "en": "to cancel"
+     }
+    ]
+   }
+  },
+  {
+   "id": "telefon.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I'd like to make an appointment.",
+    "options": [
+     "Termin",
+     "Kalender",
+     "Nummer"
+    ],
+    "sentence": "Ich möchte gern einen ___ machen."
+   }
+  },
+  {
+   "id": "telefon.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Nachmittag"
+    ]
+   },
+   "data": {
+    "en": "the afternoon",
+    "noun": "Nachmittag",
+    "article": "der"
+   }
+  },
+  {
+   "id": "telefon.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "telefon",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Wednesday at half past three suits me very well.",
+    "line": "l6",
+    "tiles": [
+     "Mittwoch",
+     "um halb vier",
+     "passt",
+     "mir",
+     "sehr gut"
+    ],
+    "sentence": "___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "telefon.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Please call a day before.",
+    "tiles": [
+     "rufen",
+     "Sie",
+     "einen Tag"
+    ],
+    "sentence": "Bitte ___ ___ ___ vorher an."
+   }
+  },
+  {
+   "id": "telefon.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "If I can't come, I'll cancel in good time.",
+    "options": [
+     "sage",
+     "sagt",
+     "sagen"
+    ],
+    "sentence": "Wenn ich nicht kommen kann, ___ ich rechtzeitig ab."
+   }
+  },
+  {
+   "id": "telefon.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "telefon",
+    "level": "A2"
+   },
+   "data": {
+    "en": "In the afternoon I've still got something free on Wednesday at half past three.",
+    "line": "l5",
+    "options": [
+     "Am Nachmittag habe ich am Mittwoch um halb vier noch etwas frei.",
+     "Am Nachmittag habe ich am Mittwoch um halb fünf noch etwas frei.",
+     "Am Nachmittag habe ich am Montag um halb vier noch etwas frei."
+    ]
+   }
+  },
+  {
+   "id": "telefon.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "separable.prefix"
+   },
+   "data": {
+    "pattern": "separable.prefix"
+   }
+  }
+ ]
+}

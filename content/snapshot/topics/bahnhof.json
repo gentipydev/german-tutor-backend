@@ -1,0 +1,570 @@
+{
+ "id": "bahnhof",
+ "level": "A2",
+ "title_de": "Am Bahnhof",
+ "title_en": "At the station",
+ "blurb_de": "Eine Fahrkarte kaufen",
+ "blurb_en": "Buying a ticket",
+ "drawing": "station",
+ "minutes": 5,
+ "course": {
+  "unit": 2,
+  "mission": {
+   "role": {
+    "f": "Bahnmitarbeiterin",
+    "m": "Bahnmitarbeiter",
+    "en": "ticket clerk"
+   },
+   "opening": {
+    "f": "Wir spielen: Du bist am Bahnhof, ich bin die Mitarbeiterin am Schalter.",
+    "m": "Wir spielen: Du bist am Bahnhof, ich bin der Mitarbeiter am Schalter."
+   },
+   "phrases": [
+    {
+     "de": "Ich möchte nach … fahren.",
+     "en": "I'd like to go to …"
+    },
+    {
+     "de": "Hin und zurück, bitte.",
+     "en": "A return, please."
+    },
+    {
+     "de": "Wie viel kostet die Fahrkarte?",
+     "en": "How much is the ticket?"
+    }
+   ],
+   "situation": {
+    "de": "Du bist am Bahnhof und kaufst eine Fahrkarte.",
+    "en": "You're at the station, buying a ticket."
+   }
+  }
+ },
+ "row": {
+  "position": 9,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "bahnhof.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "bahnhof",
+    "level": "A2",
+    "lemmas": [
+     "Zug",
+     "Fahrkarte",
+     "Gleis",
+     "Abfahrt",
+     "Verspätung",
+     "Schalter",
+     "umsteigen",
+     "hin und zurück",
+     "pünktlich"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Zug",
+      "en": "train",
+      "id": "zug",
+      "pos": "noun",
+      "plural": "Züge",
+      "article": "der",
+      "drawing": "train"
+     },
+     {
+      "de": "Fahrkarte",
+      "en": "ticket",
+      "id": "fahrkarte",
+      "pos": "noun",
+      "plural": "Fahrkarten",
+      "article": "die",
+      "drawing": "ticket"
+     },
+     {
+      "de": "Gleis",
+      "en": "platform",
+      "id": "gleis",
+      "pos": "noun",
+      "plural": "Gleise",
+      "article": "das",
+      "drawing": "platform"
+     },
+     {
+      "de": "Abfahrt",
+      "en": "departure",
+      "id": "abfahrt",
+      "pos": "noun",
+      "plural": "Abfahrten",
+      "article": "die",
+      "drawing": "departure"
+     },
+     {
+      "de": "Verspätung",
+      "en": "delay",
+      "id": "verspaetung",
+      "pos": "noun",
+      "plural": "Verspätungen",
+      "article": "die",
+      "drawing": "delay"
+     },
+     {
+      "de": "Schalter",
+      "en": "ticket counter",
+      "id": "schalter",
+      "pos": "noun",
+      "plural": "Schalter",
+      "article": "der",
+      "drawing": "counter"
+     },
+     {
+      "de": "umsteigen",
+      "en": "to change trains",
+      "id": "umsteigen",
+      "pos": "verb",
+      "drawing": "change_trains",
+      "example": {
+       "de": "Sie müssen nicht umsteigen.",
+       "en": "You don't have to change trains."
+      }
+     },
+     {
+      "de": "hin und zurück",
+      "en": "there and back, return",
+      "id": "hin_und_zurueck",
+      "pos": "phrase",
+      "drawing": "return_trip",
+      "example": {
+       "de": "Ich möchte nach Hamburg fahren, hin und zurück.",
+       "en": "I'd like to go to Hamburg, return."
+      }
+     },
+     {
+      "de": "pünktlich",
+      "en": "on time",
+      "id": "puenktlich",
+      "pos": "adjective",
+      "drawing": "on_time",
+      "example": {
+       "de": "Wissen Sie, ob der Zug heute pünktlich ist?",
+       "en": "Do you know if the train is on time today?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "bahnhof.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "bahnhof",
+    "level": "A2"
+   },
+   "data": {}
+  },
+  {
+   "id": "bahnhof.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "bahnhof",
+    "level": "A2"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Guten Tag! Wohin möchten Sie fahren?",
+      "en": "Hello! Where would you like to go?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ich möchte nach Hamburg fahren, hin und zurück.",
+        "en": "I'd like to go to Hamburg, return."
+       },
+       {
+        "de": "Ich habe seit gestern Fieber.",
+        "en": "I've had a fever since yesterday."
+       },
+       {
+        "de": "Am Wochenende gehe ich ins Kino.",
+        "en": "At the weekend I'm going to the cinema."
+       }
+      ]
+     },
+     {
+      "de": "Gern. Wann möchten Sie losfahren, und wann kommen Sie zurück?",
+      "en": "Certainly. When would you like to leave, and when are you coming back?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "de": "Heute Nachmittag, und zurück am Sonntag.",
+      "en": "This afternoon, and back on Sunday.",
+      "id": "l4",
+      "who": "learner"
+     },
+     {
+      "de": "Der Zug um 15:12 Uhr fährt direkt. Sie müssen nicht umsteigen.",
+      "en": "The 15:12 train is direct. You don't have to change.",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Wie viel kostet die Fahrkarte hin und zurück?",
+        "en": "How much is a return ticket?"
+       },
+       {
+        "de": "Mir tut der Kopf weh.",
+        "en": "My head hurts."
+       },
+       {
+        "de": "Ich hätte gern eine Brezel.",
+        "en": "I'd like a pretzel."
+       }
+      ]
+     },
+     {
+      "de": "Das macht 79 Euro. Möchten Sie auch einen Sitzplatz reservieren?",
+      "en": "That's 79 euros. Would you like to reserve a seat as well?",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, bitte, am Fenster, wenn das geht.",
+        "en": "Yes, please, by the window, if possible."
+       },
+       {
+        "de": "Ja, ich fahre gern Fahrrad.",
+        "en": "Yes, I like cycling."
+       },
+       {
+        "de": "Nehmen Sie die Tabletten dreimal am Tag.",
+        "en": "Take the tablets three times a day."
+       }
+      ]
+     },
+     {
+      "de": "Gern. Hier ist Ihre Fahrkarte.",
+      "en": "Certainly. Here's your ticket.",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Danke. Wissen Sie, ob der Zug heute pünktlich ist?",
+        "en": "Thanks. Do you know if the train is on time today?"
+       },
+       {
+        "de": "Danke. Ich nehme ein Stück Kuchen.",
+        "en": "Thanks. I'll have a piece of cake."
+       },
+       {
+        "de": "Danke. Mein Bruder ist zwölf.",
+        "en": "Thanks. My brother is twelve."
+       }
+      ]
+     },
+     {
+      "de": "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 7.",
+      "en": "I'm afraid not. It's ten minutes late and leaves from platform 7.",
+      "id": "l11",
+      "who": "partner"
+     },
+     {
+      "de": "Kein Problem, dann trinke ich noch schnell einen Kaffee.",
+      "en": "No problem, then I'll quickly have a coffee.",
+      "id": "l12",
+      "who": "learner"
+     }
+    ],
+    "partner": {
+     "de": "Mitarbeiter",
+     "en": "Clerk"
+    }
+   }
+  },
+  {
+   "id": "bahnhof.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "The train leaves from platform 7.",
+    "options": [
+     "von",
+     "nach",
+     "mit"
+    ],
+    "sentence": "Der Zug fährt ___ Gleis 7."
+   }
+  },
+  {
+   "id": "bahnhof.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Fahrkarte"
+    ]
+   },
+   "data": {
+    "en": "the ticket",
+    "noun": "Fahrkarte",
+    "article": "die"
+   }
+  },
+  {
+   "id": "bahnhof.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "When does the next train to Hamburg leave?",
+    "tiles": [
+     "Wann",
+     "fährt",
+     "der"
+    ],
+    "sentence": "___ ___ ___ nächste Zug nach Hamburg?"
+   }
+  },
+  {
+   "id": "bahnhof.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "bahnhof",
+    "level": "A2"
+   },
+   "data": {
+    "en": "The 15:12 train is direct. You don't have to change.",
+    "line": "l5",
+    "options": [
+     "Der Zug um 15:12 Uhr fährt direkt. Sie müssen nicht umsteigen.",
+     "Der Zug um 15:20 Uhr fährt direkt. Sie müssen nicht umsteigen.",
+     "Der Zug um 15:12 Uhr fährt direkt. Sie müssen einmal umsteigen."
+    ]
+   }
+  },
+  {
+   "id": "bahnhof.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "der Zug",
+      "en": "train"
+     },
+     {
+      "de": "das Gleis",
+      "en": "platform"
+     },
+     {
+      "de": "die Abfahrt",
+      "en": "departure"
+     },
+     {
+      "de": "die Verspätung",
+      "en": "delay"
+     }
+    ]
+   }
+  },
+  {
+   "id": "bahnhof.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "You have to change trains in Cologne.",
+    "options": [
+     "umsteigen",
+     "umsteigt",
+     "umsteige"
+    ],
+    "sentence": "In Köln müssen Sie ___."
+   }
+  },
+  {
+   "id": "bahnhof.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Gleis"
+    ]
+   },
+   "data": {
+    "en": "the platform",
+    "noun": "Gleis",
+    "article": "das"
+   }
+  },
+  {
+   "id": "bahnhof.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "bahnhof",
+    "level": "A2"
+   },
+   "data": {
+    "en": "How much is a return ticket?",
+    "line": "l6",
+    "tiles": [
+     "Wie viel",
+     "kostet",
+     "die Fahrkarte",
+     "hin und zurück"
+    ],
+    "sentence": "___ ___ ___ ___?"
+   }
+  },
+  {
+   "id": "bahnhof.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "The train is ten minutes late.",
+    "tiles": [
+     "zehn",
+     "Minuten",
+     "Verspätung"
+    ],
+    "sentence": "Der Zug hat ___ ___ ___."
+   }
+  },
+  {
+   "id": "bahnhof.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Do you know if the train is on time?",
+    "options": [
+     "ist",
+     "sind",
+     "bist"
+    ],
+    "sentence": "Wissen Sie, ob der Zug pünktlich ___?"
+   }
+  },
+  {
+   "id": "bahnhof.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "bahnhof",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I'm afraid not. It's ten minutes late and leaves from platform 7.",
+    "line": "l11",
+    "options": [
+     "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 7.",
+     "Leider nicht. Er hat zwanzig Minuten Verspätung und fährt von Gleis 7.",
+     "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 17."
+    ]
+   }
+  },
+  {
+   "id": "bahnhof.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "conjugation.modal"
+   },
+   "data": {
+    "pattern": "conjugation.modal"
+   }
+  }
+ ]
+}

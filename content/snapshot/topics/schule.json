@@ -1,0 +1,316 @@
+{
+ "id": "schule",
+ "level": "C1",
+ "title_de": "Schule neu denken",
+ "title_en": "Rethinking school",
+ "blurb_de": "Für und gegen Noten in der Schule",
+ "blurb_en": "For and against grades at school",
+ "drawing": "schule",
+ "minutes": 8,
+ "row": {
+  "position": 22,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "schule.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "text": "An einer Gesamtschule in Bremen gibt es bis zur achten Klasse keine Ziffernnoten mehr. Stattdessen erhalten die Kinder zweimal im Jahr ausführliche Lernberichte, in denen die Lehrkräfte beschreiben, was ein Kind bereits kann und woran es noch arbeiten sollte.\n\nDie Lehrerin Leyla Kaya ist von dem Konzept überzeugt. Ohne den ständigen Vergleich mit anderen würden sich gerade schwächere Kinder mehr zutrauen, und die Angst vor Klassenarbeiten sei spürbar zurückgegangen. Zudem lerne man so, die eigene Arbeit realistisch einzuschätzen, statt nur auf eine Zahl zu schauen. In ihrer Klasse arbeite inzwischen jedes Kind an eigenen Zielen, die es mit ihr in regelmäßigen Gesprächen vereinbare.\n\nDer Vater Thomas Richter vermisst dagegen eine klare Rückmeldung: Aus einem dreiseitigen Bericht werde er oft nicht schlau, während eine Note auf einen Blick zeige, wo sein Sohn stehe. Außerdem müssten sich die Kinder spätestens bei der ersten Bewerbung ohnehin mit anderen messen. Sein Sohn selbst findet die Berichte hilfreich, wünscht sich aber zusätzlich eine Note, um zu wissen, woran er ist.\n\nDie Bildungsforscherin Amira Saleh kann beide Seiten verstehen. Eine Note sei schnell vergeben und leicht vergleichbar, sage aber wenig darüber aus, wie ein Kind lerne. Ein Bericht sei zwar aufschlussreicher, koste die Lehrkräfte jedoch viel Zeit, die dann im Unterricht fehle. Ob weitere Schulen dem Bremer Beispiel folgen, ist bislang offen.",
+    "title": "Lernen ohne Ziffern",
+    "questions": [
+     {
+      "options": [
+       "Ausführliche Berichte über ihr Lernen.",
+       "Punkte für jede Klassenarbeit.",
+       "Eine Rangliste der ganzen Klasse."
+      ],
+      "question": "Was erhalten die Kinder an der Bremer Schule statt Noten?"
+     },
+     {
+      "options": [
+       "Er erkennt daraus nicht schnell, wo sein Sohn steht.",
+       "Sie sind ihm zu kurz und zu allgemein.",
+       "Sie vergleichen seinen Sohn ständig mit anderen."
+      ],
+      "question": "Was kritisiert Thomas Richter an den Lernberichten?"
+     },
+     {
+      "options": [
+       "Sie kosten die Lehrkräfte viel Zeit.",
+       "Sie sagen wenig darüber aus, wie ein Kind lernt.",
+       "Sie machen den Kindern Angst vor Klassenarbeiten."
+      ],
+      "question": "Welchen Nachteil der Berichte nennt Amira Saleh?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "schule.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "Leistungen bewerten",
+      "en": "to assess performance",
+      "example": "Lehrkräfte bewerten Leistungen auch ohne Ziffern."
+     },
+     {
+      "de": "eine Rückmeldung geben",
+      "en": "to give feedback",
+      "example": "Ein Bericht gibt eine genauere Rückmeldung als eine Zahl."
+     },
+     {
+      "de": "unter Leistungsdruck stehen",
+      "en": "to be under pressure to perform",
+      "example": "Viele Kinder stehen schon in der Grundschule unter Leistungsdruck."
+     },
+     {
+      "de": "sich mit anderen messen",
+      "en": "to compete with others",
+      "example": "Im Sport messen sich viele Kinder gern mit anderen."
+     },
+     {
+      "de": "auf einen Blick erkennen",
+      "en": "to see at a glance",
+      "example": "An einer Note erkennt man auf einen Blick, wo ein Kind steht."
+     },
+     {
+      "de": "wissen, woran man ist",
+      "en": "to know where one stands",
+      "example": "Mit einer Note weiß man sofort, woran man ist."
+     },
+     {
+      "de": "alle über einen Kamm scheren",
+      "en": "to lump everyone together",
+      "example": "Gute Lehrkräfte scheren nicht alle Kinder über einen Kamm."
+     },
+     {
+      "de": "Ich halte es für fraglich, ob …",
+      "en": "I doubt whether …",
+      "example": "Ich halte es für fraglich, ob ein Bericht die Note ganz ersetzen kann."
+     }
+    ]
+   }
+  },
+  {
+   "id": "schule.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Ein guter Einwand ist höflich und sachlich, aber weder grob noch so steif wie vor Gericht.",
+    "skill": "register",
+    "prompt": "Welcher Einwand passt auf einem Elternabend?",
+    "options": [
+     "Ich verstehe Ihren Ansatz, sehe aber ein Problem bei der Vergleichbarkeit.",
+     "Das ist doch kompletter Unsinn, was Sie da erzählen.",
+     "Hiermit erhebe ich förmlich Einspruch gegen Ihre Ausführungen."
+    ]
+   }
+  },
+  {
+   "id": "schule.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Indem“ nennt das Mittel und leitet einen Nebensatz mit dem Verb am Ende ein.",
+    "skill": "connector",
+    "options": [
+     "indem",
+     "dadurch",
+     "mithilfe"
+    ],
+    "sentence": "Lehrkräfte fördern die Kinder, ___ sie ihnen genaue Rückmeldungen geben."
+   }
+  },
+  {
+   "id": "schule.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Bei „ohne … zu“ mit Modalverb steht „zu“ direkt vor dem Modalverb: vergleichen zu müssen.",
+    "skill": "order",
+    "tiles": [
+     "ohne",
+     "sich ständig",
+     "vergleichen",
+     "zu müssen"
+    ],
+    "sentence": "Frau Kaya möchte, dass Kinder lernen, ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "schule.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Im förmlichen Brief steht „Wir bitten Sie, … zu …“, hier mit „zu“ im Verb: zurückzugeben.",
+    "skill": "style",
+    "prompt": "Welcher Satz passt in einen offiziellen Brief der Schule an die Eltern?",
+    "options": [
+     "Wir bitten Sie, den Lernbericht bis Freitag unterschrieben zurückzugeben.",
+     "Gebt den Lernbericht bitte bis Freitag unterschrieben zurück!",
+     "Wir bitten Sie, den Lernbericht bis Freitag unterschrieben zurückgeben."
+    ]
+   }
+  },
+  {
+   "id": "schule.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Benoten“ heißt, eine Note zu geben; bewerten und beurteilen kann man auch mit Worten.",
+    "skill": "synonym",
+    "options": [
+     "benotet",
+     "beurteilt",
+     "begutachtet"
+    ],
+    "sentence": "Die Arbeiten werden weiterhin bewertet, aber nicht mehr ___."
+   }
+  },
+  {
+   "id": "schule.choice.3",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Alle über einen Kamm scheren“ heißt, alle gleich zu behandeln, ohne Unterschiede zu beachten.",
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Eine einzige Zahl schert alle Kinder über einen Kamm, sagen Kritiker.",
+     "Eine einzige Zahl schert alle Kinder über einen Haufen, sagen Kritiker.",
+     "Ein Lernbericht schert jedes Kind über einen Kamm, weil er es einzeln beschreibt."
+    ]
+   }
+  },
+  {
+   "id": "schule.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für die Abschaffung der Noten",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zunächst",
+       "Darüber hinaus",
+       "Folglich"
+      ]
+     },
+     {
+      "view": "Für die Beibehaltung der Noten",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zudem",
+       "Daher"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Ohne Noten lernen Kinder aus Interesse statt aus Angst.",
+      "id": "a",
+      "after": "lernen Kinder ohne Noten aus Interesse statt aus Angst."
+     },
+     {
+      "de": "Ein Bericht zeigt genauer, was ein Kind schon kann.",
+      "id": "b",
+      "after": "zeigt ein Bericht genauer, was ein Kind schon kann."
+     },
+     {
+      "de": "Kinder behalten auf Dauer die Freude am Lernen.",
+      "id": "c",
+      "after": "behalten Kinder auf Dauer die Freude am Lernen."
+     },
+     {
+      "de": "Eine Note zeigt Kindern und Eltern auf einen Blick den Leistungsstand.",
+      "id": "d",
+      "after": "zeigt eine Note Kindern und Eltern auf einen Blick den Leistungsstand."
+     },
+     {
+      "de": "Für Bewerbungen braucht man vergleichbare Ergebnisse.",
+      "id": "e",
+      "after": "braucht man für Bewerbungen vergleichbare Ergebnisse."
+     },
+     {
+      "de": "Die Schule sollte auf Noten nicht verzichten.",
+      "id": "f",
+      "after": "sollte die Schule auf Noten nicht verzichten."
+     }
+    ],
+    "question": "Schulnoten abschaffen oder beibehalten?"
+   }
+  }
+ ]
+}

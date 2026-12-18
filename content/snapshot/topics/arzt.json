@@ -1,0 +1,567 @@
+{
+ "id": "arzt",
+ "level": "A2",
+ "title_de": "Beim Arzt",
+ "title_en": "At the doctor's",
+ "blurb_de": "Sagen, was wehtut",
+ "blurb_en": "Saying what hurts",
+ "drawing": "doctor",
+ "minutes": 5,
+ "course": {
+  "unit": 1,
+  "mission": {
+   "role": {
+    "f": "Ärztin",
+    "m": "Arzt",
+    "en": "doctor"
+   },
+   "opening": {
+    "f": "Wir spielen: Du bist krank und kommst in die Praxis. Ich bin die Ärztin.",
+    "m": "Wir spielen: Du bist krank und kommst in die Praxis. Ich bin der Arzt."
+   },
+   "phrases": [
+    {
+     "de": "Ich habe seit gestern …",
+     "en": "Since yesterday I've had …"
+    },
+    {
+     "de": "Mir tut … weh.",
+     "en": "My … hurts."
+    },
+    {
+     "de": "Brauche ich ein Rezept?",
+     "en": "Do I need a prescription?"
+    }
+   ],
+   "situation": {
+    "de": "Du bist krank und sagst in der Praxis, was dir fehlt.",
+    "en": "You're ill and say at the doctor's what's wrong."
+   }
+  }
+ },
+ "row": {
+  "position": 8,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "arzt.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "arzt",
+    "level": "A2",
+    "lemmas": [
+     "Termin",
+     "Fieber",
+     "Husten",
+     "Kopf",
+     "Rezept",
+     "Tablette",
+     "Apotheke",
+     "krank",
+     "wehtun"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Termin",
+      "en": "appointment",
+      "id": "termin",
+      "pos": "noun",
+      "plural": "Termine",
+      "article": "der",
+      "drawing": "appointment"
+     },
+     {
+      "de": "Fieber",
+      "en": "fever",
+      "id": "fieber",
+      "pos": "noun",
+      "article": "das",
+      "drawing": "fever"
+     },
+     {
+      "de": "Husten",
+      "en": "cough",
+      "id": "husten",
+      "pos": "noun",
+      "article": "der",
+      "drawing": "cough"
+     },
+     {
+      "de": "Kopf",
+      "en": "head",
+      "id": "kopf",
+      "pos": "noun",
+      "plural": "Köpfe",
+      "article": "der",
+      "drawing": "head"
+     },
+     {
+      "de": "Rezept",
+      "en": "prescription",
+      "id": "rezept",
+      "pos": "noun",
+      "plural": "Rezepte",
+      "article": "das",
+      "drawing": "prescription"
+     },
+     {
+      "de": "Tablette",
+      "en": "tablet",
+      "id": "tablette",
+      "pos": "noun",
+      "plural": "Tabletten",
+      "article": "die",
+      "drawing": "tablet"
+     },
+     {
+      "de": "Apotheke",
+      "en": "pharmacy",
+      "id": "apotheke",
+      "pos": "noun",
+      "plural": "Apotheken",
+      "article": "die",
+      "drawing": "pharmacy"
+     },
+     {
+      "de": "krank",
+      "en": "ill, sick",
+      "id": "krank",
+      "pos": "adjective",
+      "drawing": "ill",
+      "example": {
+       "de": "Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+       "en": "Please stay at home until Friday, because you're still ill."
+      }
+     },
+     {
+      "de": "wehtun",
+      "en": "to hurt",
+      "id": "wehtun",
+      "pos": "verb",
+      "drawing": "hurt",
+      "example": {
+       "de": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+       "en": "Yes, my head hurts, and I'm very tired."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "arzt.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "arzt",
+    "level": "A2"
+   },
+   "data": {}
+  },
+  {
+   "id": "arzt.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "arzt",
+    "level": "A2"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Guten Tag! Was fehlt Ihnen denn?",
+      "en": "Hello! What seems to be the matter?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ich habe seit gestern Fieber und starken Husten.",
+        "en": "I've had a fever and a bad cough since yesterday."
+       },
+       {
+        "de": "Ich hätte gern zwei Brötchen.",
+        "en": "I'd like two rolls."
+       },
+       {
+        "de": "Mir geht es sehr gut, danke.",
+        "en": "I'm very well, thank you."
+       }
+      ]
+     },
+     {
+      "de": "Das tut mir leid. Haben Sie schon etwas gegen das Fieber genommen?",
+      "en": "I'm sorry. Have you taken anything for the fever yet?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "de": "Ja, gestern Abend habe ich eine Tablette genommen.",
+      "en": "Yes, I took a tablet last night.",
+      "id": "l4",
+      "who": "learner"
+     },
+     {
+      "de": "Gut. Tut Ihnen auch etwas weh?",
+      "en": "Good. Does anything hurt as well?",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+        "en": "Yes, my head hurts, and I'm very tired."
+       },
+       {
+        "de": "Ja, ich gehe am Samstag ins Kino.",
+        "en": "Yes, I'm going to the cinema on Saturday."
+       },
+       {
+        "de": "Nein, ich hätte gern ein Stück Kuchen.",
+        "en": "No, I'd like a piece of cake."
+       }
+      ]
+     },
+     {
+      "de": "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten dreimal am Tag nach dem Essen.",
+      "en": "I'll write you a prescription. Take the tablets three times a day after meals.",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Bekomme ich die Tabletten in jeder Apotheke?",
+        "en": "Can I get the tablets at any pharmacy?"
+       },
+       {
+        "de": "Wie viel kostet ein Stück Kuchen?",
+        "en": "How much is a piece of cake?"
+       },
+       {
+        "de": "Fährt der Zug von Gleis 7?",
+        "en": "Does the train leave from platform 7?"
+       }
+      ]
+     },
+     {
+      "de": "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+      "en": "Yes, of course. Please stay at home until Friday, because you're still ill.",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Gut, das mache ich. Vielen Dank!",
+        "en": "All right, I'll do that. Thank you very much!"
+       },
+       {
+        "de": "Nein, ich habe keinen Hunger.",
+        "en": "No, I'm not hungry."
+       },
+       {
+        "de": "Ja, das macht 6,20 Euro.",
+        "en": "Yes, that comes to 6.20 euros."
+       }
+      ]
+     },
+     {
+      "de": "Gerne. Gute Besserung!",
+      "en": "You're welcome. Get well soon!",
+      "id": "l11",
+      "who": "partner"
+     },
+     {
+      "de": "Danke! Auf Wiedersehen!",
+      "en": "Thanks! Goodbye!",
+      "id": "l12",
+      "who": "learner"
+     }
+    ],
+    "partner": {
+     "de": "Ärztin",
+     "en": "Doctor"
+    }
+   }
+  },
+  {
+   "id": "arzt.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "My head hurts.",
+    "options": [
+     "tut",
+     "tue",
+     "tun"
+    ],
+    "sentence": "Mir ___ der Kopf weh."
+   }
+  },
+  {
+   "id": "arzt.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Rezept"
+    ]
+   },
+   "data": {
+    "en": "the prescription",
+    "noun": "Rezept",
+    "article": "das"
+   }
+  },
+  {
+   "id": "arzt.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I need an appointment.",
+    "tiles": [
+     "brauche",
+     "einen",
+     "Termin"
+    ],
+    "sentence": "Ich ___ ___ ___."
+   }
+  },
+  {
+   "id": "arzt.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "arzt",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I'll write you a prescription. Take the tablets three times a day after meals.",
+    "line": "l7",
+    "options": [
+     "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten dreimal am Tag nach dem Essen.",
+     "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten zweimal am Tag nach dem Essen.",
+     "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten dreimal am Tag vor dem Essen."
+    ]
+   }
+  },
+  {
+   "id": "arzt.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "das Fieber",
+      "en": "fever"
+     },
+     {
+      "de": "der Husten",
+      "en": "cough"
+     },
+     {
+      "de": "die Apotheke",
+      "en": "pharmacy"
+     },
+     {
+      "de": "krank",
+      "en": "ill, sick"
+     }
+    ]
+   }
+  },
+  {
+   "id": "arzt.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I've had a cough for two days.",
+    "options": [
+     "seit",
+     "für",
+     "um"
+    ],
+    "sentence": "Ich habe ___ zwei Tagen Husten."
+   }
+  },
+  {
+   "id": "arzt.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "lemmas": [
+     "Apotheke"
+    ]
+   },
+   "data": {
+    "en": "the pharmacy",
+    "noun": "Apotheke",
+    "article": "die"
+   }
+  },
+  {
+   "id": "arzt.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "arzt",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Can I get the tablets at any pharmacy?",
+    "line": "l8",
+    "tiles": [
+     "Bekomme",
+     "ich",
+     "die Tabletten",
+     "in jeder",
+     "Apotheke"
+    ],
+    "sentence": "___ ___ ___ ___ ___?"
+   }
+  },
+  {
+   "id": "arzt.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I've been ill since Monday.",
+    "tiles": [
+     "bin",
+     "seit",
+     "Montag"
+    ],
+    "sentence": "Ich ___ ___ ___ krank."
+   }
+  },
+  {
+   "id": "arzt.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Yesterday I took a tablet.",
+    "options": [
+     "habe",
+     "bin",
+     "hat"
+    ],
+    "sentence": "Gestern ___ ich eine Tablette genommen."
+   }
+  },
+  {
+   "id": "arzt.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "arzt",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Yes, of course. Please stay at home until Friday, because you're still ill.",
+    "line": "l9",
+    "options": [
+     "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+     "Ja, natürlich. Bleiben Sie bitte bis Montag zu Hause, weil Sie noch krank sind.",
+     "Ja, natürlich. Bleiben Sie bitte bis Freitag im Bett, weil Sie noch krank sind."
+    ]
+   }
+  },
+  {
+   "id": "arzt.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "pattern": "tense.perfekt_auxiliary"
+   }
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "id": "ehrenamt",
+ "level": "B1",
+ "title_de": "Ehrenamt",
+ "title_en": "Volunteering",
+ "blurb_de": "Für und gegen ein soziales Jahr für alle",
+ "blurb_en": "For and against a year of service for everyone",
+ "drawing": "ehrenamt",
+ "minutes": 6,
+ "row": {
+  "position": 15,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "ehrenamt.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "text": "In Deutschland arbeiten Millionen Menschen ehrenamtlich, zum Beispiel im Sportverein, bei der Feuerwehr oder im Altenheim. Sie bekommen dafür kein Geld. Viele junge Leute machen nach der Schule außerdem ein Freiwilliges Soziales Jahr in einem Krankenhaus oder Kindergarten. Nun schlagen einige Politikerinnen und Politiker ein Pflichtjahr für alle jungen Menschen vor.\n\nHannah, 18, findet die Idee gut. So lernen junge Leute Menschen kennen, die ganz anders leben als sie. Außerdem fehlen in Krankenhäusern und Altenheimen ihrer Meinung nach dringend Helfer.\n\nAmir, 19, ist dagegen, obwohl er sich selbst in einem Verein engagiert. Wer helfen muss, hat seiner Meinung nach oft keine Lust dazu. Außerdem möchte er direkt nach der Schule studieren.\n\nWie die Politik am Ende entscheidet, ist noch offen.",
+    "title": "Ein Jahr für andere?",
+    "questions": [
+     {
+      "options": [
+       "Kein Geld.",
+       "Einen kleinen Lohn.",
+       "Einen Studienplatz."
+      ],
+      "question": "Was bekommen Menschen für ihre ehrenamtliche Arbeit?"
+     },
+     {
+      "options": [
+       "Weil er direkt nach der Schule studieren möchte.",
+       "Weil er nicht gern anderen Menschen hilft.",
+       "Weil er schon ein soziales Jahr gemacht hat."
+      ],
+      "question": "Warum ist Amir gegen ein Pflichtjahr?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ehrenamt.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "sich ehrenamtlich engagieren",
+      "en": "to volunteer",
+      "example": "Meine Nachbarin engagiert sich ehrenamtlich bei der Feuerwehr."
+     },
+     {
+      "de": "Erfahrungen sammeln",
+      "en": "to gain experience",
+      "example": "In einem sozialen Jahr kann man viele Erfahrungen sammeln."
+     },
+     {
+      "de": "Verantwortung übernehmen",
+      "en": "to take on responsibility",
+      "example": "Im Sportverein übernehmen schon Jugendliche Verantwortung für die Kleinen."
+     },
+     {
+      "de": "Lust auf etwas haben",
+      "en": "to feel like (doing) something",
+      "example": "Nach der Schule habe ich Lust auf eine ganz neue Aufgabe."
+     },
+     {
+      "de": "dafür oder dagegen sein",
+      "en": "to be for or against it",
+      "example": "Beim Thema Pflichtjahr ist Hannah dafür und Amir dagegen."
+     },
+     {
+      "de": "Ich bin überzeugt, dass …",
+      "en": "I'm convinced that …",
+      "example": "Ich bin überzeugt, dass man beim Helfen viel lernt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ehrenamt.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Im „ob“-Satz steht das Modalverb ganz am Ende: … helfen kann.",
+    "skill": "order",
+    "tiles": [
+     "man",
+     "am Wochenende",
+     "helfen",
+     "kann"
+    ],
+    "sentence": "Ich möchte gern wissen, ob ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "ehrenamt.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "In einer E-Mail an das Tierheim benutzt man „Sie“ und schreibt höflich: „Ich würde gern bei Ihnen mithelfen.“",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in eine E-Mail an das Tierheim?",
+    "options": [
+     "Ich würde gern bei Ihnen mithelfen.",
+     "Ich will bei euch mithelfen, geht das?",
+     "Hallo Leute, ich helfe ab jetzt bei euch mit!"
+    ],
+    "sentence": "Ich will bei euch mithelfen."
+   }
+  },
+  {
+   "id": "ehrenamt.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Nach „denn“ steht das Verb an zweiter Stelle: … denn dort lerne ich viele Leute kennen.",
+    "skill": "connector",
+    "options": [
+     "denn",
+     "weil",
+     "obwohl"
+    ],
+    "sentence": "Ich helfe gern im Verein, ___ dort lerne ich viele Leute kennen."
+   }
+  },
+  {
+   "id": "ehrenamt.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Mit „dass“ steht das Verb am Ende, ohne „dass“ an zweiter Stelle: Ich glaube, viele Menschen helfen gern.",
+    "skill": "opinion",
+    "prompt": "Welcher Satz ist richtig?",
+    "options": [
+     "Ich glaube, dass viele Menschen gern helfen.",
+     "Ich glaube, dass viele Menschen helfen gern.",
+     "Ich glaube, viele Menschen gern helfen."
+    ]
+   }
+  },
+  {
+   "id": "ehrenamt.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für ein Pflichtjahr",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Erstens",
+       "Außerdem",
+       "Deshalb"
+      ]
+     },
+     {
+      "view": "Für ein freiwilliges Jahr",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst",
+       "Außerdem",
+       "Darum"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Junge Leute lernen neue Berufe kennen.",
+      "id": "a",
+      "after": "lernen junge Leute neue Berufe kennen."
+     },
+     {
+      "de": "Altenheime und Krankenhäuser bekommen mehr Helfer.",
+      "id": "b",
+      "after": "bekommen Altenheime und Krankenhäuser mehr Helfer."
+     },
+     {
+      "de": "Beide Seiten haben etwas davon.",
+      "id": "c",
+      "after": "haben beide Seiten etwas davon."
+     },
+     {
+      "de": "Freiwillige Helfer arbeiten mit mehr Freude.",
+      "id": "d",
+      "after": "arbeiten freiwillige Helfer mit mehr Freude."
+     },
+     {
+      "de": "Viele junge Leute haben schon feste Pläne für ihre Zukunft.",
+      "id": "e",
+      "after": "haben viele junge Leute schon feste Pläne für ihre Zukunft."
+     },
+     {
+      "de": "Jeder sollte selbst entscheiden können.",
+      "id": "f",
+      "after": "sollte jeder selbst entscheiden können."
+     }
+    ],
+    "question": "Soziales Jahr: Pflicht oder freiwillig?"
+   }
+  }
+ ]
+}

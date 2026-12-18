@@ -1,0 +1,328 @@
+{
+ "id": "hallo",
+ "level": "A0",
+ "title_de": "Hallo!",
+ "title_en": "Hello!",
+ "blurb_de": "Sich begrüßen und vorstellen",
+ "blurb_en": "Saying hello and your name",
+ "drawing": "hallo",
+ "minutes": 2,
+ "course": {
+  "unit": 1,
+  "mission": {
+   "role": {
+    "f": "Nachbarin",
+    "m": "Nachbar",
+    "en": "neighbour"
+   },
+   "opening": {
+    "f": "Wir spielen: Wir treffen uns zum ersten Mal. Ich bin deine neue Nachbarin.",
+    "m": "Wir spielen: Wir treffen uns zum ersten Mal. Ich bin dein neuer Nachbar."
+   },
+   "phrases": [
+    {
+     "de": "Hallo!",
+     "en": "Hello!"
+    },
+    {
+     "de": "Ich heiße …",
+     "en": "My name is …"
+    },
+    {
+     "de": "Tschüss!",
+     "en": "Bye!"
+    }
+   ],
+   "situation": {
+    "de": "Du triffst jemanden zum ersten Mal und stellst dich vor.",
+    "en": "You meet someone for the first time and introduce yourself."
+   }
+  }
+ },
+ "row": {
+  "position": 0,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "hallo.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "hallo",
+    "level": "A0",
+    "lemmas": [
+     "Name",
+     "Morgen",
+     "Nacht",
+     "Hallo",
+     "heißen",
+     "Tschüss"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Name",
+      "en": "name",
+      "id": "name",
+      "pos": "noun",
+      "plural": "Namen",
+      "article": "der",
+      "drawing": "name_tag"
+     },
+     {
+      "de": "Morgen",
+      "en": "morning",
+      "id": "morgen",
+      "pos": "noun",
+      "plural": "Morgen",
+      "article": "der",
+      "drawing": "sunrise"
+     },
+     {
+      "de": "Nacht",
+      "en": "night",
+      "id": "nacht",
+      "pos": "noun",
+      "plural": "Nächte",
+      "article": "die",
+      "drawing": "moon"
+     },
+     {
+      "de": "Hallo",
+      "en": "hello",
+      "id": "hallo",
+      "pos": "phrase",
+      "drawing": "wave_hello",
+      "example": {
+       "de": "Hallo, Lena! Ich heiße Tom.",
+       "en": "Hello, Lena! My name is Tom."
+      }
+     },
+     {
+      "de": "heißen",
+      "en": "to be called",
+      "id": "heissen",
+      "pos": "verb",
+      "drawing": "say_name",
+      "example": {
+       "de": "Ich heiße Lena.",
+       "en": "My name is Lena."
+      }
+     },
+     {
+      "de": "Tschüss",
+      "en": "bye",
+      "id": "tschuess",
+      "pos": "phrase",
+      "drawing": "wave_bye",
+      "example": {
+       "de": "Tschüss, Lena!",
+       "en": "Bye, Lena!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "hallo.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "hallo",
+    "level": "A0"
+   },
+   "data": {}
+  },
+  {
+   "id": "hallo.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "hallo",
+    "level": "A0"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Hallo! Ich heiße Lena. Und du?",
+      "en": "Hello! My name is Lena. And you?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Hallo, Lena! Ich heiße Tom.",
+        "en": "Hello, Lena! My name is Tom."
+       },
+       {
+        "de": "Gute Nacht, Lena!",
+        "en": "Good night, Lena!"
+       },
+       {
+        "de": "Tschüss, Lena!",
+        "en": "Bye, Lena!"
+       }
+      ]
+     },
+     {
+      "de": "Bis morgen, Tom! Tschüss!",
+      "en": "See you tomorrow, Tom! Bye!",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Tschüss, Lena!",
+        "en": "Bye, Lena!"
+       },
+       {
+        "de": "Hallo, Lena!",
+        "en": "Hello, Lena!"
+       },
+       {
+        "de": "Guten Morgen, Lena!",
+        "en": "Good morning, Lena!"
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Lena",
+     "en": "Lena"
+    }
+   }
+  },
+  {
+   "id": "hallo.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "hallo",
+    "level": "A0"
+   },
+   "data": {
+    "word": "nacht",
+    "options": [
+     "nacht",
+     "morgen",
+     "name"
+    ]
+   }
+  },
+  {
+   "id": "hallo.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "lemmas": [
+     "Name"
+    ]
+   },
+   "data": {
+    "en": "the name",
+    "noun": "Name",
+    "article": "der"
+   }
+  },
+  {
+   "id": "hallo.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "Hallo",
+      "en": "hello",
+      "drawing": "wave_hello"
+     },
+     {
+      "de": "die Nacht",
+      "en": "night",
+      "drawing": "moon"
+     },
+     {
+      "de": "der Morgen",
+      "en": "morning",
+      "drawing": "sunrise"
+     }
+    ],
+    "pictures": true
+   }
+  },
+  {
+   "id": "hallo.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "en": "My name is Tom.",
+    "options": [
+     "heiße",
+     "heißt",
+     "heißen"
+    ],
+    "sentence": "Ich ___ Tom."
+   }
+  },
+  {
+   "id": "hallo.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "hallo",
+    "level": "A0"
+   },
+   "data": {
+    "en": "Hello! My name is Lena. And you?",
+    "line": "l1",
+    "options": [
+     "Hallo! Ich heiße Lena. Und du?",
+     "Hallo, Lena! Ich heiße Tom.",
+     "Bis morgen, Tom! Tschüss!"
+    ]
+   }
+  }
+ ]
+}

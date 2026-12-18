@@ -1,0 +1,357 @@
+"""What `scripts/pieces.py` does, command by command. Each takes the store
+(a database), the catalog and the folders it reads or writes, and returns
+the lines it says: the script only parses arguments and prints.
+
+Nothing here publishes by itself except `publish`, and nothing touches a
+row of another owner's than it says (catalog/AUTHORING.md, IMPORT.md)."""
+
+import json
+import re
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from app.pieces import importer, seed, snapshot
+from app.pieces.catalog import Catalog
+from app.pieces.content import ROOT as CONTENT
+from app.pieces.content import RepoTopic, load
+from app.pieces.service import Checker, check_rows
+from app.pieces.store import SqlPieceStore
+
+Json = dict[str, Any]
+SNAPSHOT = CONTENT / "snapshot"
+MIGRATIONS = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
+NAME = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
+
+
+# ---- template, usage ------------------------------------------------------------------
+
+def template(catalog: Catalog, type_: str, v: int | None = None) -> list[str]:
+    versions = sorted(key[1] for key in catalog.versions if key[0] == type_)
+    if not versions:
+        names = ", ".join(sorted({t.type for t in catalog.versions.values()}))
+        return [f"no type {type_}: the catalog has {names}"]
+    found = catalog.get(type_, v or versions[-1])
+    if found is None:
+        return [f"{type_} has the versions {versions}"]
+    return [json.dumps(found.template, ensure_ascii=False, indent=2)]
+
+
+async def usage(store: SqlPieceStore, catalog: Catalog) -> list[str]:
+    """Which type versions are used, by how many pieces, live or not."""
+    rows = await store.rows(
+        "select t.type, t.v, t.status, count(p.id) as pieces, "
+        "count(p.id) filter (where p.status = 'published') as published, "
+        "count(l.id) as live, count(p.id) filter (where p.status = 'draft') as drafts, "
+        "count(distinct c.topic_id) as topics "
+        "from public.piece_types t "
+        "left join public.pieces p on p.type = t.type and p.v = t.v "
+        "left join public.pieces_live l on l.id = p.id "
+        "left join public.topic_pieces c on c.piece_id = p.id "
+        "where t.category <> 'composition' group by t.type, t.v, t.status "
+        "order by t.type, t.v")
+    out = [f"{'type':<16}{'status':<12}{'pieces':>7}{'published':>10}{'live':>6}"
+           f"{'drafts':>7}{'topics':>7}"]
+    for r in rows:
+        out.append(f"{r['type'] + '@' + str(r['v']):<16}{r['status']:<12}{r['pieces']:>7}"
+                   f"{r['published']:>10}{r['live']:>6}{r['drafts']:>7}{r['topics']:>7}")
+    unused = [f"{r['type']}@{r['v']}" for r in rows if r["pieces"] == 0]
+    if unused:
+        out.append(f"used by no piece: {', '.join(unused)}")
+    out.append("A version may be retired only when no piece uses it AND no app in use can "
+               "only draw it (the apps' X-Pieces; the database doesn't know them).")
+    missing = sorted(set(t.name for t in catalog.types())
+                     - {f"{r['type']}@{r['v']}" for r in rows})
+    if missing:
+        out.append(f"in catalog/ but not in piece_types (push its migration): "
+                   f"{', '.join(missing)}")
+    return out
+
+
+# ---- check, publish, retire -----------------------------------------------------------
+
+async def _problems(store: SqlPieceStore, where: str = "", **params) -> list[str]:
+    rows = await store.rows(
+        "select id, type, status, why, errors, warnings from public.pieces_problems "
+        f"where status <> 'retired' {where} order by id", **params)
+    out = []
+    for r in rows:
+        out.append(f"  {r['id']} ({r['type']}, {r['status']}): {r['why']}")
+        for e in (r["errors"] or [])[1:]:
+            out.append(f"      also: {e['message']}")
+    return out
+
+
+async def check(store: SqlPieceStore, checker: Checker, *, ids: list[str] | None = None,
+                batch: str | None = None, everything: bool = False) -> list[str]:
+    """Runs the checks and writes the reports: one piece, a batch,
+    everything, or (none of these) what is new or changed."""
+    async def work(db):
+        if ids is None and batch is None and not everything:
+            from app.pieces.service import check_all
+            return await check_all(db, checker)
+        pieces = await db.pieces(ids, batch)
+        topics = await db.topics(None if everything else [p["id"] for p in pieces])
+        return await check_rows(db, checker, pieces, topics)
+
+    done = await store.checking(work)
+    if done is None:
+        return ["another instance is checking right now; try again in a moment"]
+    out = [f"checked {done.pieces} pieces ({done.pieces_refused} with errors) and "
+           f"{done.topics} topics ({done.topics_refused} with errors)"]
+    if ids is not None:
+        out += await _problems(store, "and id = any(:ids)", ids=ids)
+    elif batch is not None:
+        out += await _problems(store, "and batch = :batch", batch=batch)
+    else:
+        out += await _problems(store, "and status = 'published'")
+        topics = await store.rows("select id, why from public.topics_problems "
+                                  "where status = 'published' order by id")
+        out += [f"  topic {t['id']}: {t['why']}" for t in topics]
+    return out
+
+
+async def publish(store: SqlPieceStore, checker: Checker, *, batch: str | None = None,
+                  ids: list[str] | None = None) -> list[str]:
+    """Publishes the drafts of a batch (or the pieces named) that pass their
+    check; says which don't, and why."""
+    if batch is None and not ids:
+        return ["publish: name --batch or --id"]
+    out = await check(store, checker, ids=ids, batch=batch)
+    where, params = ("batch = :batch", {"batch": batch}) if batch is not None else (
+        "id = any(:ids)", {"ids": ids})
+    done = await store.write([(
+        f"update public.pieces set status = 'published' where {where} and status = 'draft' "
+        "and checked_checksum = checksum and (check_report ->> 'ok')::boolean", params)])
+    left = await store.rows(
+        f"select id from public.pieces where {where} and status = 'draft' order by id",
+        **params)
+    out.append(f"published {done[0]}; left as drafts: {len(left)}")
+    return out
+
+
+async def retire(store: SqlPieceStore, piece_id: str, force: bool = False) -> list[str]:
+    needed = await store.rows(
+        "select c.topic_id from public.topic_pieces c where c.piece_id = :id "
+        "and not c.optional", id=piece_id)
+    if needed and not force:
+        topics = ", ".join(r["topic_id"] for r in needed)
+        return [f"{piece_id} is needed by {topics}: retiring it takes the topic off the air. "
+                "Take it out of the topic first (topic_pieces), or say --force."]
+    done = await store.write([("update public.pieces set status = 'retired' where id = :id",
+                               {"id": piece_id})])
+    return [f"retired {piece_id}" if done[0] else f"no piece {piece_id}"]
+
+
+# ---- export, seed, conflicts ----------------------------------------------------------
+
+async def snapshot_of(store: SqlPieceStore) -> snapshot.Snapshot:
+    topics = await store.rows(
+        "select id, position, level::text as level, title_de, title_en, blurb_de, blurb_en, "
+        "drawing, minutes, course, status, owner, hand_edited, notes "
+        "from public.topics order by id")
+    composition = await store.rows(
+        "select topic_id, position, piece_id, optional from public.topic_pieces "
+        "order by topic_id, position")
+    pieces = await store.rows(
+        "select id, type, v, data, topic_id, level::text as level, tags, pattern_key, lemmas, "
+        "status, owner, origin, source_url, source_title, licence, attribution, sources, "
+        "external_id, batch, hand_edited, notes from public.pieces order by id")
+    return snapshot.of_rows(topics, composition, pieces)
+
+
+async def export(store: SqlPieceStore, root: Path = SNAPSHOT) -> list[str]:
+    """Writes every piece and topic (all owners) into content/snapshot/."""
+    found = await snapshot_of(store)
+    files = snapshot.write(root, found)
+    return [f"wrote {len(found.topics)} topics and {len(found.pieces())} pieces "
+            f"({len(found.loose)} in no topic) into {files} files under {root}"]
+
+
+def validated(topics: tuple[RepoTopic, ...], checker: Checker) -> list[str]:
+    """What is wrong with the repo's content, by the same checks the
+    database's rows get (errors; a topic's warnings are told too)."""
+    out = []
+    for topic in topics:
+        composition = [{"id": p.id, "type": p.type, "v": p.v, "data": p.data,
+                        "optional": p.optional, "home": p.topic_id} for p in topic.pieces]
+        report = checker.topic(topic.fields, composition)
+        out += [f"{topic.id}: {e['path']}: {e['message']}" for e in report["errors"]]
+        out += [f"{topic.id}: warning: {w['path']}: {w['message']}"
+                for w in report["warnings"]]
+    return out
+
+
+def seed_migration(checker: Checker, name: str, *, content: Path = CONTENT,
+                   snapshot_root: Path = SNAPSHOT, migrations: Path = MIGRATIONS,
+                   check_only: bool = False, stamp: str | None = None) -> tuple[int, list[str]]:
+    """Compares content/ with the snapshot and writes what changed as a new
+    migration; then notes it in the snapshot. (exit code, what to say.)"""
+    topics = load(content, checker.catalog)
+    said = validated(topics, checker)
+    if any(": warning: " not in line for line in said):
+        return 1, ["content/ has errors; nothing written:", *said]
+    known = snapshot.read(snapshot_root)
+    try:
+        found = seed.changes(topics, known)
+    except ValueError as e:
+        return 1, [str(e)]
+    out = list(said)
+    out += [f"conflict: the {c} was edited by hand in the database; the seed leaves it "
+            "(scripts/pieces.py conflicts)" for c in found.conflicts]
+    if not found.any:
+        return 0, [*out, "content/ and the snapshot say the same: nothing to seed"]
+    if check_only:
+        return 1, [*out, f"a seed is owed: {found.summary()} "
+                         "(scripts/pieces.py seed --name …)"]
+    if not NAME.match(name):
+        return 1, ["--name: lower case letters, digits and _ (it names the migration)"]
+    stamp = stamp or datetime.now(UTC).strftime("%Y%m%d%H%M%S")
+    path = migrations / f"{stamp}_content_{name}.sql"
+    changed = sorted({p["id"] for p in found.pieces} | set(found.retired)
+                     | {t["id"] for t in found.topics} | {i for i, _ in found.composed})
+    header = (
+        f"-- Content: {name} ({datetime.now(UTC).date().isoformat()}).\n"
+        f"-- {found.summary()}.\n"
+        "--\n"
+        "-- Written by scripts/pieces.py seed from content/: only what changed since the\n"
+        "-- last seed, only rows whose owner is `repo`, never a row edited by hand (those\n"
+        "-- are named in a warning as this runs). The rows are live at once: they were\n"
+        "-- checked when this was written.\n"
+        "--\n"
+        "-- Changed: " + ", ".join(changed)[:1500] + "\n"
+        "--\n"
+        "-- Way back: check out content/ as it was before this change and run\n"
+        "--   uv run python scripts/pieces.py seed --name undo_" + name + "\n"
+        "-- which writes the migration that puts these rows back (a piece that was new\n"
+        "-- is then retired, never deleted). Then\n"
+        f"--   delete from supabase_migrations.schema_migrations where version = '{stamp}';\n"
+        "-- is NOT needed: the undo is a migration of its own.\n\n")
+    path.write_text(header + seed.sql(found, checker.stamp),
+                    encoding="utf-8")
+    snapshot.write(snapshot_root, seed.noted(known, topics, found))
+    return 0, [*out, f"wrote {path.name}: {found.summary()}",
+               "content/snapshot/ now says what the database will hold once it is pushed"]
+
+
+async def conflicts(store: SqlPieceStore, catalog: Catalog, *, content: Path = CONTENT,
+                    take_repo: str | None = None,
+                    keep_mine: str | None = None) -> list[str]:
+    """The repo's rows that were edited by hand in the database (the seed
+    skips them), with what differs from content/. `take_repo`: put a piece
+    back to what content/ says. `keep_mine`: write the database's version
+    of a piece into content/ (commit that). Either clears the mark."""
+    topics = load(content, catalog)
+    wanted = {p.id: (t, p) for t in topics for p in t.pieces}
+    if take_repo or keep_mine:
+        piece_id = take_repo or keep_mine
+        if piece_id not in wanted:
+            return [f"{piece_id} isn't a piece of content/"]
+        topic, piece = wanted[piece_id]
+        if take_repo:
+            row = piece.row()
+            done = await store.write([(
+                "update public.pieces set v = :v, data = cast(:data as jsonb), level = :level, "
+                "pattern_key = :pattern_key, lemmas = :lemmas, tags = :tags, "
+                "status = 'published', hand_edited = false where id = :id and owner = 'repo'",
+                row | {"data": json.dumps(row["data"], ensure_ascii=False)})], as_seed=True)
+            return [f"{piece_id}: back to what content/ says" if done[0]
+                    else f"no repo piece {piece_id} in the database"]
+        mine = await store.rows("select data, v from public.pieces where id = :id",
+                                id=piece_id)
+        if not mine:
+            return [f"no piece {piece_id} in the database"]
+        path = content / "topics" / f"{topic.id}.json"
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        for entry in raw["pieces"]:
+            if entry["id"] == piece_id:
+                entry["data"], entry["v"] = mine[0]["data"], mine[0]["v"]
+        path.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        await store.write([("update public.pieces set hand_edited = false where id = :id "
+                            "and owner = 'repo'", {"id": piece_id})], as_seed=True)
+        return [f"{piece_id}: content/topics/{topic.id}.json now holds the database's "
+                "version (commit it); the mark is cleared"]
+    pieces = await store.rows(
+        "select id, type, v, data, status from public.pieces where owner = 'repo' "
+        "and hand_edited order by id")
+    edited_topics = await store.rows(
+        "select id from public.topics where owner = 'repo' and hand_edited order by id")
+    if not pieces and not edited_topics:
+        return ["no conflicts: no repo row was edited by hand"]
+    out = []
+    for row in pieces:
+        if row["id"] not in wanted:
+            out.append(f"piece {row['id']}: edited by hand; content/ no longer has it")
+            continue
+        repo = wanted[row["id"]][1]
+        keys = sorted(k for k in set(repo.data) | set(row["data"])
+                      if repo.data.get(k) != row["data"].get(k))
+        what = (f"differs in: {', '.join(keys)}" if keys else
+                "its data is the same as content/" + (
+                    f" (status {row['status']})" if row["status"] != "published" else ""))
+        out.append(f"piece {row['id']}: edited by hand; {what}")
+    out += [f"topic {t['id']}: its fields or its pieces' order were edited by hand"
+            for t in edited_topics]
+    out.append("for a piece: --take-repo ID (the repo's version wins) or --keep-mine ID "
+               "(the database's version goes into content/)")
+    return out
+
+
+# ---- import ---------------------------------------------------------------------------
+
+def _slug(batch: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", batch.lower()).strip("-")[:30] or "batch"
+
+
+async def import_file(store: SqlPieceStore, checker: Checker, lines: list[str], batch: str,
+                      *, dry_run: bool = False) -> list[str]:
+    """Reads a file of pieces (catalog/IMPORT.md), and inserts those that
+    pass as drafts (owner `import`). Never publishes."""
+    existing = await store.rows("select id, type, data, external_id from public.pieces")
+    found = importer.read(lines, batch, checker.catalog, existing, checker.context())
+    out = [found.report()]
+    if dry_run:
+        return [*out, "dry run: nothing written"]
+    statements = []
+    for row in found.rows:
+        piece_id = f"i.{_slug(batch)}.{row['type']}.{importer.fingerprint(row['type'], row['data'])[:10]}"
+        statements.append((
+            "insert into public.pieces (id, type, v, data, level, tags, lemmas, pattern_key, "
+            "external_id, origin, licence, attribution, source_url, source_title, sources, "
+            "notes, batch, owner, status) values (:id, :type, :v, cast(:data as jsonb), "
+            "cast(:level as public.cefr_level), :tags, :lemmas, :pattern_key, :external_id, "
+            ":origin, :licence, :attribution, :source_url, :source_title, "
+            "cast(:sources as jsonb), :notes, :batch, 'import', 'draft') "
+            "on conflict (id) do nothing",
+            row | {"id": piece_id, "data": json.dumps(row["data"], ensure_ascii=False),
+                   "sources": json.dumps(row["sources"], ensure_ascii=False)
+                   if row["sources"] is not None else None}))
+    done = await store.write(statements) if statements else []
+    out.append(f"inserted {sum(done)} drafts (batch {batch}). Next: "
+               f"scripts/pieces.py check --batch {batch}, look at them, then "
+               f"scripts/pieces.py publish --batch {batch}")
+    return out
+
+
+# ---- the app's fixtures ---------------------------------------------------------------
+
+def app_topics(snapshot_root: Path = SNAPSHOT) -> str:
+    """The app's test fixture test/topics/topics.json: the body of
+    GET /v1/content/topics?v=3 for the repo's published topics, from the
+    snapshot."""
+    from app.content.topics import course_body_of
+    from app.topics.schemas import TopicContent, format_of
+
+    known = snapshot.read(snapshot_root)
+    topics = sorted((t for t in known.topics.values()
+                     if t["row"].get("owner") == "repo" and t["row"].get("status") == "published"),
+                    key=lambda t: t["row"]["position"])
+    content = []
+    for topic in topics:
+        pieces = [p for p in topic["pieces"] if p["row"].get("status") == "published"]
+        fields = {k: v for k, v in topic.items() if k not in ("row", "pieces")}
+        content.append(TopicContent.model_validate(fields | {
+            "format": format_of([p["type"] for p in pieces]),
+            "steps": [{**p["data"], "kind": p["type"]} for p in pieces]}))
+    body = course_body_of(content)
+    return json.dumps(body.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n"

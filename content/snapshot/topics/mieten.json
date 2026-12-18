@@ -1,0 +1,292 @@
+{
+ "id": "mieten",
+ "level": "B2",
+ "title_de": "Mieten in der Stadt",
+ "title_en": "Renting in the city",
+ "blurb_de": "Mieten oder kaufen: Vor- und Nachteile abwägen",
+ "blurb_en": "Renting or buying: weighing up the pros and cons",
+ "drawing": "mieten",
+ "minutes": 7,
+ "row": {
+  "position": 16,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "mieten.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "text": "In vielen deutschen Großstädten sind die Mieten in den letzten zehn Jahren deutlich gestiegen. Wer eine bezahlbare Wohnung sucht, braucht oft viel Geduld. Deshalb fragen sich immer mehr Paare und Familien, ob sie lieber kaufen sollten.\n\nKofi und Marta aus Köln haben vor drei Jahren eine Wohnung gekauft. Die monatliche Rate für ihren Kredit ist etwa so hoch wie ihre alte Miete. „Aber am Ende gehört die Wohnung uns, und niemand kann uns kündigen“, sagt Marta.\n\nInes Novak sieht das anders. Die Ingenieurin wohnt bewusst zur Miete, weil sie flexibel bleiben will. Mit einem Kredit wäre sie für viele Jahre an einen Ort gebunden. Als Mieterin kann sie dagegen einfach umziehen, wenn sie eine Stelle in einer anderen Stadt bekommt. Teure Reparaturen am Dach oder an der Heizung muss außerdem der Vermieter bezahlen.\n\nOb sich ein Kauf lohnt, hängt also von vielen Dingen ab. Wichtig sind vor allem die Zinsen, der Wohnort und die eigenen Pläne.",
+    "title": "Miete zahlen oder Kredit abbezahlen?",
+    "questions": [
+     {
+      "options": [
+       "Die Mieten sind deutlich gestiegen.",
+       "Die Mieten sind etwas gesunken.",
+       "Es gibt viel mehr freie Wohnungen."
+      ],
+      "question": "Was ist laut Text in vielen Großstädten passiert?"
+     },
+     {
+      "options": [
+       "Weil ihnen die Wohnung am Ende gehört.",
+       "Weil die Rate viel niedriger ist als die Miete.",
+       "Weil sie bald in eine andere Stadt ziehen wollen."
+      ],
+      "question": "Warum haben Kofi und Marta eine Wohnung gekauft?"
+     },
+     {
+      "options": [
+       "Weil sie flexibel bleiben will.",
+       "Weil sie keinen Kredit bekommt.",
+       "Weil sie für immer in ihrer Stadt bleiben will."
+      ],
+      "question": "Warum wohnt Ines Novak zur Miete?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mieten.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "zur Miete wohnen",
+      "en": "to live in a rented home",
+      "example": "In Großstädten wohnen die meisten Menschen zur Miete."
+     },
+     {
+      "de": "einen Kredit aufnehmen",
+      "en": "to take out a loan",
+      "example": "Für die Wohnung mussten Kofi und Marta einen hohen Kredit aufnehmen."
+     },
+     {
+      "de": "sich etwas leisten können",
+      "en": "to be able to afford something",
+      "example": "Viele junge Familien können sich keine eigene Wohnung leisten."
+     },
+     {
+      "de": "an einen Ort gebunden sein",
+      "en": "to be tied to one place",
+      "example": "Mit einem Kredit ist man oft lange an einen Ort gebunden."
+     },
+     {
+      "de": "die eigenen vier Wände",
+      "en": "your own home",
+      "example": "In den eigenen vier Wänden kann man alles selbst gestalten."
+     },
+     {
+      "de": "sich lohnen",
+      "en": "to be worth it",
+      "example": "Ob sich ein Kauf lohnt, hängt stark von den Zinsen ab."
+     },
+     {
+      "de": "Es kommt darauf an, …",
+      "en": "It depends …",
+      "example": "Es kommt darauf an, wie lange man in der Stadt bleiben will."
+     }
+    ]
+   }
+  },
+  {
+   "id": "mieten.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Auf „je“ + Komparativ folgt „desto“ + Komparativ: je zentraler, desto höher.",
+    "skill": "connector",
+    "options": [
+     "desto",
+     "als",
+     "wie"
+    ],
+    "sentence": "Je zentraler eine Wohnung liegt, ___ höher ist meistens die Miete."
+   }
+  },
+  {
+   "id": "mieten.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "An die Hausverwaltung schreibt man sachlich und höflich: „Könnten Sie bitte …?“",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in eine E-Mail an die Hausverwaltung?",
+    "options": [
+     "Könnten Sie bitte jemanden schicken, der sich die defekte Heizung ansieht?",
+     "Die Heizung ist schon wieder kaputt, kümmert euch mal drum!",
+     "Schicken Sie gefälligst sofort jemanden vorbei!"
+    ],
+    "sentence": "Die Heizung ist schon wieder kaputt."
+   }
+  },
+  {
+   "id": "mieten.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Erhöhen“ hat ein Objekt (die Miete erhöhen); „steigen“ und „wachsen“ stehen ohne Objekt.",
+    "skill": "synonym",
+    "options": [
+     "erhöhen",
+     "steigen",
+     "wachsen"
+    ],
+    "sentence": "Der Vermieter möchte die Miete im Herbst ___."
+   }
+  },
+  {
+   "id": "mieten.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Die Präposition steht vor dem Relativpronomen, das Verb am Ende: von der sie … geträumt haben.",
+    "skill": "order",
+    "tiles": [
+     "von der",
+     "sie",
+     "lange",
+     "geträumt",
+     "haben"
+    ],
+    "sentence": "Das ist genau die Wohnung, ___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "mieten.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Die eigenen vier Wände“ sind die eigene Wohnung oder das eigene Haus.",
+    "skill": "idiom",
+    "options": [
+     "Wänden",
+     "Mauern",
+     "Türen"
+    ],
+    "sentence": "Viele Paare träumen von den eigenen vier ___."
+   }
+  },
+  {
+   "id": "mieten.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für das Mieten",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Daher"
+      ]
+     },
+     {
+      "view": "Für das Kaufen",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Die Kündigungsfrist für Mieter beträgt nur drei Monate.",
+      "id": "a",
+      "after": "beträgt die Kündigungsfrist für Mieter nur drei Monate."
+     },
+     {
+      "de": "Große Reparaturen bezahlt der Vermieter.",
+      "id": "b",
+      "after": "bezahlt der Vermieter große Reparaturen."
+     },
+     {
+      "de": "Man bleibt flexibel und trägt ein geringeres Risiko.",
+      "id": "c",
+      "after": "bleibt man flexibel und trägt ein geringeres Risiko."
+     },
+     {
+      "de": "Mit jeder Rate gehört einem ein größerer Teil der Wohnung.",
+      "id": "d",
+      "after": "gehört einem mit jeder Rate ein größerer Teil der Wohnung."
+     },
+     {
+      "de": "Bei festen Zinsen bleibt die Rate jahrelang gleich.",
+      "id": "e",
+      "after": "bleibt die Rate bei festen Zinsen jahrelang gleich."
+     },
+     {
+      "de": "Langfristig hat man mehr Sicherheit.",
+      "id": "f",
+      "after": "hat man langfristig mehr Sicherheit."
+     }
+    ],
+    "question": "Mieten oder kaufen?"
+   }
+  }
+ ]
+}

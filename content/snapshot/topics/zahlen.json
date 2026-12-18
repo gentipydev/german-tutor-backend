@@ -1,0 +1,314 @@
+{
+ "id": "zahlen",
+ "level": "A0",
+ "title_de": "Zahlen und Preise",
+ "title_en": "Numbers and prices",
+ "blurb_de": "Preise verstehen",
+ "blurb_en": "Understanding prices",
+ "drawing": "zahlen",
+ "minutes": 2,
+ "course": {
+  "unit": 4,
+  "mission": {
+   "role": {
+    "f": "Verkäuferin",
+    "m": "Verkäufer",
+    "en": "seller"
+   },
+   "opening": {
+    "f": "Wir spielen: Du bist auf dem Markt, ich bin die Verkäuferin.",
+    "m": "Wir spielen: Du bist auf dem Markt, ich bin der Verkäufer."
+   },
+   "phrases": [
+    {
+     "de": "Was kostet die Tasse?",
+     "en": "How much is the cup?"
+    },
+    {
+     "de": "Das ist billig!",
+     "en": "That's cheap!"
+    },
+    {
+     "de": "Ich nehme die Tasse.",
+     "en": "I'll take the cup."
+    }
+   ],
+   "situation": {
+    "de": "Du bist auf dem Markt und fragst nach Preisen.",
+    "en": "You're at the market and ask about prices."
+   }
+  }
+ },
+ "row": {
+  "position": 3,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "zahlen.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "zahlen",
+    "level": "A0",
+    "lemmas": [
+     "Zahl",
+     "Euro",
+     "Tasse",
+     "Markt",
+     "kosten",
+     "billig"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Zahl",
+      "en": "number",
+      "id": "zahl",
+      "pos": "noun",
+      "plural": "Zahlen",
+      "article": "die",
+      "drawing": "numbers"
+     },
+     {
+      "de": "Euro",
+      "en": "euro",
+      "id": "euro",
+      "pos": "noun",
+      "plural": "Euro",
+      "article": "der",
+      "drawing": "euro"
+     },
+     {
+      "de": "Tasse",
+      "en": "cup",
+      "id": "tasse",
+      "pos": "noun",
+      "plural": "Tassen",
+      "article": "die",
+      "drawing": "cup"
+     },
+     {
+      "de": "Markt",
+      "en": "market",
+      "id": "markt",
+      "pos": "noun",
+      "plural": "Märkte",
+      "article": "der",
+      "drawing": "market"
+     },
+     {
+      "de": "kosten",
+      "en": "to cost",
+      "id": "kosten",
+      "pos": "verb",
+      "drawing": "price_tag",
+      "example": {
+       "de": "Die Tasse kostet 2 Euro.",
+       "en": "The cup costs 2 euros."
+      }
+     },
+     {
+      "de": "billig",
+      "en": "cheap",
+      "id": "billig",
+      "pos": "adjective",
+      "drawing": "cheap",
+      "example": {
+       "de": "Das ist billig!",
+       "en": "That's cheap!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "zahlen.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "zahlen",
+    "level": "A0"
+   },
+   "data": {}
+  },
+  {
+   "id": "zahlen.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "zahlen",
+    "level": "A0"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Guten Tag! Die Tasse kostet 2 Euro.",
+      "en": "Hello! The cup costs 2 euros.",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Zwei Euro? Das ist billig!",
+        "en": "Two euros? That's cheap!"
+       },
+       {
+        "de": "Zehn Euro? Das ist billig!",
+        "en": "Ten euros? That's cheap!"
+       },
+       {
+        "de": "Zwölf Euro? Das ist billig!",
+        "en": "Twelve euros? That's cheap!"
+       }
+      ]
+     },
+     {
+      "de": "Ja, sehr billig!",
+      "en": "Yes, very cheap!",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "de": "Super! Ich nehme die Tasse.",
+      "en": "Great! I'll take the cup.",
+      "id": "l4",
+      "who": "learner"
+     }
+    ],
+    "partner": {
+     "de": "Verkäufer",
+     "en": "Seller"
+    }
+   }
+  },
+  {
+   "id": "zahlen.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "zahlen",
+    "level": "A0"
+   },
+   "data": {
+    "word": "zahl",
+    "options": [
+     "zahl",
+     "euro",
+     "markt"
+    ]
+   }
+  },
+  {
+   "id": "zahlen.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "lemmas": [
+     "Tasse"
+    ]
+   },
+   "data": {
+    "en": "the cup",
+    "noun": "Tasse",
+    "article": "die"
+   }
+  },
+  {
+   "id": "zahlen.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "der Euro",
+      "en": "euro",
+      "drawing": "euro"
+     },
+     {
+      "de": "die Tasse",
+      "en": "cup",
+      "drawing": "cup"
+     },
+     {
+      "de": "der Markt",
+      "en": "market",
+      "drawing": "market"
+     }
+    ],
+    "pictures": true
+   }
+  },
+  {
+   "id": "zahlen.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "en": "The cup costs two euros.",
+    "options": [
+     "kostet",
+     "kosten",
+     "koste"
+    ],
+    "sentence": "Die Tasse ___ zwei Euro."
+   }
+  },
+  {
+   "id": "zahlen.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "zahlen",
+    "level": "A0"
+   },
+   "data": {
+    "en": "Hello! The cup costs 2 euros.",
+    "line": "l1",
+    "options": [
+     "Guten Tag! Die Tasse kostet 2 Euro.",
+     "Guten Tag! Die Tasse kostet 12 Euro.",
+     "Guten Tag! Die Tasse kostet 3 Euro."
+    ]
+   }
+  }
+ ]
+}

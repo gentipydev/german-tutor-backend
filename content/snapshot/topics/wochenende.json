@@ -1,0 +1,500 @@
+{
+ "id": "wochenende",
+ "level": "A1",
+ "title_de": "Dein Wochenende",
+ "title_en": "Your weekend",
+ "blurb_de": "Pläne mit Freunden machen",
+ "blurb_en": "Making plans with friends",
+ "drawing": "weekend",
+ "minutes": 4,
+ "course": {
+  "unit": 3,
+  "mission": {
+   "role": {
+    "f": "Freundin",
+    "m": "Freund",
+    "en": "friend"
+   },
+   "opening": {
+    "f": "Wir spielen: Wir sind Freunde und machen Pläne für das Wochenende.",
+    "m": "Wir spielen: Wir sind Freunde und machen Pläne für das Wochenende."
+   },
+   "phrases": [
+    {
+     "de": "Am Samstag … ich …",
+     "en": "On Saturday I …"
+    },
+    {
+     "de": "Hast du Zeit?",
+     "en": "Do you have time?"
+    },
+    {
+     "de": "Ja, gern!",
+     "en": "Yes, I'd love to!"
+    }
+   ],
+   "situation": {
+    "de": "Du machst Pläne für das Wochenende.",
+    "en": "You make plans for the weekend."
+   }
+  }
+ },
+ "row": {
+  "position": 6,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "wochenende.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wochenende",
+    "level": "A1",
+    "lemmas": [
+     "Wochenende",
+     "Samstag",
+     "Fahrrad",
+     "Kino",
+     "Park",
+     "Wetter",
+     "Sonne",
+     "Zeit haben"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Wochenende",
+      "en": "weekend",
+      "id": "wochenende",
+      "pos": "noun",
+      "plural": "Wochenenden",
+      "article": "das",
+      "drawing": "weekend"
+     },
+     {
+      "de": "Samstag",
+      "en": "Saturday",
+      "id": "samstag",
+      "pos": "noun",
+      "plural": "Samstage",
+      "article": "der",
+      "drawing": "saturday"
+     },
+     {
+      "de": "Fahrrad",
+      "en": "bicycle",
+      "id": "fahrrad",
+      "pos": "noun",
+      "plural": "Fahrräder",
+      "article": "das",
+      "drawing": "bicycle"
+     },
+     {
+      "de": "Kino",
+      "en": "cinema",
+      "id": "kino",
+      "pos": "noun",
+      "plural": "Kinos",
+      "article": "das",
+      "drawing": "cinema"
+     },
+     {
+      "de": "Park",
+      "en": "park",
+      "id": "park",
+      "pos": "noun",
+      "plural": "Parks",
+      "article": "der",
+      "drawing": "park"
+     },
+     {
+      "de": "Wetter",
+      "en": "weather",
+      "id": "wetter",
+      "pos": "noun",
+      "article": "das",
+      "drawing": "weather"
+     },
+     {
+      "de": "Sonne",
+      "en": "sun",
+      "id": "sonne",
+      "pos": "noun",
+      "article": "die",
+      "drawing": "sun"
+     },
+     {
+      "de": "Zeit haben",
+      "en": "to have time",
+      "id": "zeit_haben",
+      "pos": "phrase",
+      "drawing": "free_time",
+      "example": {
+       "de": "Hast du am Samstag auch Zeit?",
+       "en": "Are you free on Saturday too?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wochenende.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wochenende",
+    "level": "A1"
+   },
+   "data": {}
+  },
+  {
+   "id": "wochenende.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wochenende",
+    "level": "A1"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Hallo! Was machst du am Wochenende?",
+      "en": "Hi! What are you doing at the weekend?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Am Samstag fahre ich Fahrrad. Und du?",
+        "en": "On Saturday I'm going cycling. And you?"
+       },
+       {
+        "de": "Eine Fahrkarte nach Berlin, bitte.",
+        "en": "A ticket to Berlin, please."
+       },
+       {
+        "de": "Ja, das macht 6,20 Euro.",
+        "en": "Yes, that's 6.20 euros."
+       }
+      ]
+     },
+     {
+      "de": "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+      "en": "I'm going to the cinema on Sunday. Do you want to come?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, gern! Wann beginnt der Film?",
+        "en": "Yes, I'd love to! When does the film start?"
+       },
+       {
+        "de": "Nein, ich bin Lehrerin.",
+        "en": "No, I'm a teacher."
+       },
+       {
+        "de": "Ja, zwei Brötchen, bitte.",
+        "en": "Yes, two rolls, please."
+       }
+      ]
+     },
+     {
+      "de": "Um acht. Hast du am Samstag auch Zeit? Wir können ein Picknick im Park machen.",
+      "en": "At eight. Are you free on Saturday too? We can have a picnic in the park.",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, am Nachmittag habe ich Zeit.",
+        "en": "Yes, I'm free in the afternoon."
+       },
+       {
+        "de": "Nein, das Gleis ist hier.",
+        "en": "No, the platform is here."
+       },
+       {
+        "de": "Ja, ich habe einen Hund.",
+        "en": "Yes, I have a dog."
+       }
+      ]
+     },
+     {
+      "de": "Super! Hoffentlich ist das Wetter schön.",
+      "en": "Great! Hopefully the weather will be nice.",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, ich hoffe, die Sonne scheint!",
+        "en": "Yes, I hope the sun is shining!"
+       },
+       {
+        "de": "Nein, ich brauche keine Tüte.",
+        "en": "No, I don't need a bag."
+       },
+       {
+        "de": "Ja, der Zug hat Verspätung.",
+        "en": "Yes, the train is late."
+       }
+      ]
+     },
+     {
+      "de": "Dann bis Samstag! Tschüss!",
+      "en": "See you on Saturday, then! Bye!",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "de": "Bis Samstag! Tschüss!",
+      "en": "See you on Saturday! Bye!",
+      "id": "l10",
+      "who": "learner"
+     }
+    ],
+    "partner": {
+     "de": "Lea",
+     "en": "Lea, a friend"
+    }
+   }
+  },
+  {
+   "id": "wochenende.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "lemmas": [
+     "Wochenende"
+    ]
+   },
+   "data": {
+    "en": "the weekend",
+    "noun": "Wochenende",
+    "article": "das"
+   }
+  },
+  {
+   "id": "wochenende.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "On Saturday I'm going cycling.",
+    "options": [
+     "fahre",
+     "fährst",
+     "fahren"
+    ],
+    "sentence": "Am Samstag ___ ich Fahrrad."
+   }
+  },
+  {
+   "id": "wochenende.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "das Fahrrad",
+      "en": "bicycle"
+     },
+     {
+      "de": "das Kino",
+      "en": "cinema"
+     },
+     {
+      "de": "das Wetter",
+      "en": "weather"
+     },
+     {
+      "de": "die Sonne",
+      "en": "sun"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wochenende.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wochenende",
+    "level": "A1"
+   },
+   "data": {
+    "en": "I'm going to the cinema on Sunday. Do you want to come?",
+    "line": "l3",
+    "options": [
+     "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+     "Ich gehe am Samstag ins Kino. Kommst du mit?",
+     "Ich gehe am Sonntag in den Park. Kommst du mit?"
+    ]
+   }
+  },
+  {
+   "id": "wochenende.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Are you free on Sunday?",
+    "tiles": [
+     "Hast",
+     "du",
+     "Zeit"
+    ],
+    "sentence": "___ ___ am Sonntag ___?"
+   }
+  },
+  {
+   "id": "wochenende.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "I'm going to the cinema on Sunday.",
+    "options": [
+     "ins",
+     "im",
+     "in"
+    ],
+    "sentence": "Ich gehe am Sonntag ___ Kino."
+   }
+  },
+  {
+   "id": "wochenende.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "lemmas": [
+     "Park"
+    ]
+   },
+   "data": {
+    "en": "the park",
+    "noun": "Park",
+    "article": "der"
+   }
+  },
+  {
+   "id": "wochenende.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "We're having a picnic in the park.",
+    "tiles": [
+     "machen",
+     "ein",
+     "Picknick"
+    ],
+    "sentence": "Wir ___ ___ ___ im Park."
+   }
+  },
+  {
+   "id": "wochenende.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "wochenende",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Yes, I'm free in the afternoon.",
+    "line": "l6",
+    "tiles": [
+     "am Nachmittag",
+     "habe",
+     "ich",
+     "Zeit"
+    ],
+    "sentence": "Ja, ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "wochenende.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "pattern": "word_order.verb_second"
+   }
+  }
+ ]
+}

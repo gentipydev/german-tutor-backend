@@ -4,6 +4,7 @@ a piece type's format lives), loaded once per process.
 This is the only module that reads those files. Checks (app/pieces/checks.py)
 are pure and get a type's `schema` and `meta` from here."""
 
+import gzip
 import hashlib
 import json
 from dataclasses import dataclass
@@ -99,7 +100,13 @@ class Catalog:
 
     @property
     def hash(self) -> str:
+        """The hash of what an app must agree on: the types, the
+        compositions and common.json."""
         return self.index["hash"]
+
+    @property
+    def lexicon_hash(self) -> str:
+        return self.index.get("lexicon_hash", "")
 
     def get(self, type_: str, v: int = 1) -> TypeVersion | None:
         return self.versions.get((type_, v))
@@ -134,8 +141,12 @@ class Catalog:
 
     def nouns(self) -> dict[str, frozenset[str]]:
         """The nouns of lexicon/nouns.json, each with its article(s)."""
-        raw = json.loads((self.root / "lexicon" / "nouns.json").read_text(encoding="utf-8"))
-        return {noun: frozenset(articles) for noun, articles in raw["nouns"].items()}
+        return _nouns(self.root)
+
+    def words(self) -> frozenset[str] | None:
+        """The German word forms of lexicon/words_de.txt.gz, for the
+        `spelling` warning; None when the file isn't there."""
+        return _words(self.root)
 
     # ---- Checks, with the catalog's files filled in ----
 
@@ -154,6 +165,21 @@ class Catalog:
                                   types=self.defs(), common=self.common_rules, ctx=ctx)
 
 
+@cache
+def _nouns(root: Path) -> dict[str, frozenset[str]]:
+    raw = json.loads((root / "lexicon" / "nouns.json").read_text(encoding="utf-8"))
+    return {noun: frozenset(articles) for noun, articles in raw["nouns"].items()}
+
+
+@cache
+def _words(root: Path) -> frozenset[str] | None:
+    path = root / "lexicon" / "words_de.txt.gz"
+    if not path.is_file():
+        return None
+    with gzip.open(path, "rt", encoding="utf-8") as lines:
+        return frozenset(lines.read().split())
+
+
 def folders(root: Path = ROOT) -> list[tuple[str, int, Path]]:
     """Every type version's folder: `types/<type>/v<n>/`, and the
     compositions' `<name>/v<n>/`."""
@@ -167,16 +193,17 @@ def folders(root: Path = ROOT) -> list[tuple[str, int, Path]]:
     return out
 
 
-def files_hash(root: Path = ROOT) -> str:
-    """The hash of the whole catalog: every file under types/, the
-    compositions and lexicon/, and common.json, by path and content. (Not
-    catalog.json, which holds it, and not the guides.)"""
+def files_hash(root: Path = ROOT, lexicon: bool = False) -> str:
+    """The hash of the catalog: every file under types/ and the
+    compositions, and common.json, by path and content: what an app must
+    agree on. (Not catalog.json, which holds it, and not the guides.)
+    `lexicon`: the hash of lexicon/ instead, which only the checks read."""
+    tops = ("lexicon",) if lexicon else ("types", *COMPOSITIONS)
     parts = []
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root).as_posix()
         top = rel.split("/", 1)[0]
-        if path.is_file() and (top in ("types", "lexicon", *COMPOSITIONS)
-                               or rel == "common.json"):
+        if path.is_file() and (top in tops or (rel == "common.json" and not lexicon)):
             parts.append((rel, hashlib.sha256(path.read_bytes()).hexdigest()))
     return hash_of(parts)
 

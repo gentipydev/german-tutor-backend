@@ -1,0 +1,504 @@
+{
+ "id": "familie",
+ "level": "A1",
+ "title_de": "Meine Familie",
+ "title_en": "My family",
+ "blurb_de": "Über deine Familie sprechen",
+ "blurb_en": "Talking about your family",
+ "drawing": "familie",
+ "minutes": 4,
+ "course": {
+  "unit": 4,
+  "mission": {
+   "role": {
+    "f": "Freundin",
+    "m": "Freund",
+    "en": "friend"
+   },
+   "opening": {
+    "f": "Wir spielen: Du zeigst mir ein Foto von deiner Familie.",
+    "m": "Wir spielen: Du zeigst mir ein Foto von deiner Familie."
+   },
+   "phrases": [
+    {
+     "de": "Das ist mein Bruder.",
+     "en": "This is my brother."
+    },
+    {
+     "de": "Er ist … Jahre alt.",
+     "en": "He is … years old."
+    },
+    {
+     "de": "Ich habe keine Schwester.",
+     "en": "I don't have a sister."
+    }
+   ],
+   "situation": {
+    "de": "Du zeigst ein Foto und sprichst über deine Familie.",
+    "en": "You show a photo and talk about your family."
+   }
+  }
+ },
+ "row": {
+  "position": 7,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "familie.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "familie",
+    "level": "A1",
+    "lemmas": [
+     "Familie",
+     "Mutter",
+     "Vater",
+     "Bruder",
+     "Schwester",
+     "Foto",
+     "alt",
+     "arbeiten"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Familie",
+      "en": "family",
+      "id": "familie",
+      "pos": "noun",
+      "plural": "Familien",
+      "article": "die",
+      "drawing": "family"
+     },
+     {
+      "de": "Mutter",
+      "en": "mother",
+      "id": "mutter",
+      "pos": "noun",
+      "plural": "Mütter",
+      "article": "die",
+      "drawing": "mother"
+     },
+     {
+      "de": "Vater",
+      "en": "father",
+      "id": "vater",
+      "pos": "noun",
+      "plural": "Väter",
+      "article": "der",
+      "drawing": "father"
+     },
+     {
+      "de": "Bruder",
+      "en": "brother",
+      "id": "bruder",
+      "pos": "noun",
+      "plural": "Brüder",
+      "article": "der",
+      "drawing": "brother"
+     },
+     {
+      "de": "Schwester",
+      "en": "sister",
+      "id": "schwester",
+      "pos": "noun",
+      "plural": "Schwestern",
+      "article": "die",
+      "drawing": "sister"
+     },
+     {
+      "de": "Foto",
+      "en": "photo",
+      "id": "foto",
+      "pos": "noun",
+      "plural": "Fotos",
+      "article": "das",
+      "drawing": "photo"
+     },
+     {
+      "de": "alt",
+      "en": "old",
+      "id": "alt",
+      "pos": "adjective",
+      "drawing": "old",
+      "example": {
+       "de": "Wie alt ist dein Bruder?",
+       "en": "How old is your brother?"
+      }
+     },
+     {
+      "de": "arbeiten",
+      "en": "to work",
+      "id": "arbeiten",
+      "pos": "verb",
+      "drawing": "work",
+      "example": {
+       "de": "Er arbeitet in Köln.",
+       "en": "He works in Cologne."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "familie.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "familie",
+    "level": "A1"
+   },
+   "data": {}
+  },
+  {
+   "id": "familie.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "familie",
+    "level": "A1"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Schönes Foto! Ist das deine Familie?",
+      "en": "Nice photo! Is that your family?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, das sind meine Eltern.",
+        "en": "Yes, those are my parents."
+       },
+       {
+        "de": "Ja, ich nehme einen Kaffee.",
+        "en": "Yes, I'll have a coffee."
+       },
+       {
+        "de": "Nein, ich komme aus Spanien.",
+        "en": "No, I'm from Spain."
+       }
+      ]
+     },
+     {
+      "de": "Und wer ist das? Ist das dein Bruder?",
+      "en": "And who is that? Is that your brother?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "de": "Ja, das ist mein Bruder Leo.",
+      "en": "Yes, that's my brother Leo.",
+      "id": "l4",
+      "who": "learner"
+     },
+     {
+      "de": "Wie alt ist dein Bruder?",
+      "en": "How old is your brother?",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Er ist zwölf.",
+        "en": "He's twelve."
+       },
+       {
+        "de": "Er ist in der Küche.",
+        "en": "He's in the kitchen."
+       },
+       {
+        "de": "Er kostet 12 Euro.",
+        "en": "He costs 12 euros."
+       }
+      ]
+     },
+     {
+      "de": "Hast du auch eine Schwester?",
+      "en": "Do you have a sister too?",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Nein, ich habe keine Schwester.",
+        "en": "No, I don't have a sister."
+       },
+       {
+        "de": "Nein, ich habe keinen Hunger.",
+        "en": "No, I'm not hungry."
+       },
+       {
+        "de": "Ja, um acht Uhr.",
+        "en": "Yes, at eight o'clock."
+       }
+      ]
+     },
+     {
+      "de": "Und dein Vater? Was macht er?",
+      "en": "And your father? What does he do?",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Er ist Lehrer. Er arbeitet in Köln.",
+        "en": "He's a teacher. He works in Cologne."
+       },
+       {
+        "de": "Er ist zwölf.",
+        "en": "He's twelve."
+       },
+       {
+        "de": "Er hat Fieber.",
+        "en": "He has a fever."
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Freundin",
+     "en": "Friend"
+    }
+   }
+  },
+  {
+   "id": "familie.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "That's my brother.",
+    "options": [
+     "mein",
+     "meine",
+     "meinen"
+    ],
+    "sentence": "Das ist ___ Bruder."
+   }
+  },
+  {
+   "id": "familie.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "lemmas": [
+     "Schwester"
+    ]
+   },
+   "data": {
+    "en": "the sister",
+    "noun": "Schwester",
+    "article": "die"
+   }
+  },
+  {
+   "id": "familie.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "My brother is twelve years old.",
+    "tiles": [
+     "Mein",
+     "Bruder",
+     "ist"
+    ],
+    "sentence": "___ ___ ___ zwölf Jahre alt."
+   }
+  },
+  {
+   "id": "familie.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "familie",
+    "level": "A1"
+   },
+   "data": {
+    "en": "How old is your brother?",
+    "line": "l5",
+    "options": [
+     "Wie alt ist dein Bruder?",
+     "Wie alt ist dein Vater?",
+     "Wer ist dein Bruder?"
+    ]
+   }
+  },
+  {
+   "id": "familie.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "die Mutter",
+      "en": "mother"
+     },
+     {
+      "de": "der Vater",
+      "en": "father"
+     },
+     {
+      "de": "das Foto",
+      "en": "photo"
+     },
+     {
+      "de": "alt",
+      "en": "old"
+     }
+    ]
+   }
+  },
+  {
+   "id": "familie.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "He works in Cologne.",
+    "options": [
+     "arbeitet",
+     "arbeite",
+     "arbeiten"
+    ],
+    "sentence": "Er ___ in Köln."
+   }
+  },
+  {
+   "id": "familie.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "lemmas": [
+     "Foto"
+    ]
+   },
+   "data": {
+    "en": "the photo",
+    "noun": "Foto",
+    "article": "das"
+   }
+  },
+  {
+   "id": "familie.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "en": "I don't have a sister.",
+    "tiles": [
+     "habe",
+     "keine",
+     "Schwester"
+    ],
+    "sentence": "Ich ___ ___ ___."
+   }
+  },
+  {
+   "id": "familie.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "familie",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Yes, those are my parents.",
+    "line": "l2",
+    "tiles": [
+     "das",
+     "sind",
+     "meine",
+     "Eltern"
+    ],
+    "sentence": "Ja, ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "familie.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_kein"
+   },
+   "data": {
+    "pattern": "negation.nicht_kein"
+   }
+  }
+ ]
+}

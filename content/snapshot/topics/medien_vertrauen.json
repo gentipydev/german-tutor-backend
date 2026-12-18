@@ -1,0 +1,317 @@
+{
+ "id": "medien_vertrauen",
+ "level": "C1",
+ "title_de": "Medien und Vertrauen",
+ "title_en": "Media and trust",
+ "blurb_de": "Klassische Medien und soziale Netzwerke im Vergleich",
+ "blurb_en": "Traditional media and social networks compared",
+ "drawing": "medien_vertrauen",
+ "minutes": 8,
+ "row": {
+  "position": 21,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "medien_vertrauen.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "text": "Woher beziehen Menschen heute ihre Nachrichten, und wem schenken sie dabei Glauben? Eine aktuelle Umfrage zeigt ein gespaltenes Bild: Während ein Teil der Befragten weiterhin zur Tageszeitung greift oder die Abendnachrichten einschaltet, erfährt ein anderer Teil Neuigkeiten fast ausschließlich über soziale Netzwerke. Viele nutzen allerdings auch beides nebeneinander.\n\nDie Journalistin Hanna Lindqvist sieht diese Entwicklung mit Sorge. In einer Redaktion werde jede Meldung geprüft, bevor sie erscheine, und Fehler würden öffentlich richtiggestellt. In sozialen Netzwerken dagegen verbreite sich ein Gerücht oft schneller als jede Korrektur. Sie selbst habe erlebt, wie ein gefälschtes Zitat binnen weniger Stunden tausendfach geteilt worden sei. Wer eine Meldung nur überfliege und sofort teile, trage unbewusst zur Verwirrung bei.\n\nDer Student Malik Haddad sieht das anders: Auch etablierte Zeitungen hätten schon falschgelegen, und manche Themen kämen dort kaum vor. Er folgt deshalb Fachleuten, Reporterinnen vor Ort und Initiativen aus seiner Stadt, deren Beiträge er regelmäßig mit anderen Quellen vergleicht. Als es in seinem Viertel brannte, habe er die ersten Bilder und Hinweise von Nachbarn im Netz gesehen, Stunden bevor eine Zeitung darüber berichtete.\n\nDie Medienforscherin Sophie Brandt hält beide Sichtweisen für nachvollziehbar. Vertrauen hänge weniger vom Kanal ab als davon, ob man die Herkunft einer Nachricht kenne und ihre Belege prüfen könne. Welche Quelle verlässlicher ist, darüber gehen die Meinungen jedoch weiterhin auseinander.",
+    "title": "Nachrichten aus zwei Welten",
+    "questions": [
+     {
+      "options": [
+       "Dass sich Gerüchte schneller verbreiten als Korrekturen.",
+       "Dass Redaktionen ihre Fehler nicht mehr zugeben.",
+       "Dass Zeitungen zu langsam berichten."
+      ],
+      "question": "Was befürchtet Hanna Lindqvist?"
+     },
+     {
+      "options": [
+       "Er vergleicht Beiträge aus verschiedenen Quellen.",
+       "Er liest nur noch eine einzige Tageszeitung.",
+       "Er verlässt sich ganz auf seine Nachbarn."
+      ],
+      "question": "Wie informiert sich Malik Haddad?"
+     },
+     {
+      "options": [
+       "Davon, ob man weiß, woher eine Nachricht stammt.",
+       "Davon, ob eine Nachricht gedruckt oder im Netz erscheint.",
+       "Davon, wie schnell eine Nachricht verbreitet wird."
+      ],
+      "question": "Wovon hängt Vertrauen laut Sophie Brandt vor allem ab?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "medien_vertrauen.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "einer Quelle vertrauen",
+      "en": "to trust a source",
+      "example": "Einer Quelle vertraue ich erst, wenn ich weiß, wer dahintersteht."
+     },
+     {
+      "de": "jemandem Glauben schenken",
+      "en": "to believe someone",
+      "example": "Anonymen Beiträgen im Netz schenke ich keinen Glauben."
+     },
+     {
+      "de": "eine Meldung überprüfen",
+      "en": "to check a news report",
+      "example": "Bevor ich etwas teile, überprüfe ich die Meldung bei einer zweiten Quelle."
+     },
+     {
+      "de": "etwas richtigstellen",
+      "en": "to set the record straight",
+      "example": "Die Zeitung hat den Fehler am nächsten Tag richtiggestellt."
+     },
+     {
+      "de": "auf etwas angewiesen sein",
+      "en": "to depend on something",
+      "example": "Wer mehrere Quellen nutzt, ist nicht auf eine einzige Redaktion angewiesen."
+     },
+     {
+      "de": "etwas für bare Münze nehmen",
+      "en": "to take something at face value",
+      "example": "Er nimmt jede Schlagzeile für bare Münze, ohne den Artikel zu lesen."
+     },
+     {
+      "de": "Nachricht und Meinung trennen",
+      "en": "to keep news and opinion apart",
+      "example": "Eine seriöse Zeitung trennt Nachricht und Meinung deutlich."
+     },
+     {
+      "de": "Ich gebe zu bedenken, dass …",
+      "en": "I would point out that …",
+      "example": "Ich gebe zu bedenken, dass auch Zeitungen manchmal falschliegen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "medien_vertrauen.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Wohingegen“ leitet einen Nebensatz mit dem Verb am Ende ein; „hingegen“ und „dagegen“ sind Adverbien.",
+    "skill": "connector",
+    "options": [
+     "wohingegen",
+     "hingegen",
+     "dagegen"
+    ],
+    "sentence": "In einer Redaktion prüfen mehrere Personen jede Meldung, ___ im Netz jeder sofort veröffentlichen kann."
+   }
+  },
+  {
+   "id": "medien_vertrauen.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "In einem Leserbrief spricht man die Redaktion mit „Sie“ an und bleibt sachlich.",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in einen Leserbrief an eine Zeitung?",
+    "options": [
+     "In Ihrem Artikel vom Montag ist Ihnen leider ein Fehler unterlaufen.",
+     "In eurem Artikel vom Montag habt ihr echt Mist gebaut.",
+     "In deinem Artikel vom Montag ist dir leider ein Fehler unterlaufen."
+    ]
+   }
+  },
+  {
+   "id": "medien_vertrauen.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Bei „sich verlassen auf“ steht die Präposition vor dem Relativpronomen: auf die …",
+    "skill": "order",
+    "tiles": [
+     "auf",
+     "die",
+     "wir",
+     "uns verlassen",
+     "können"
+    ],
+    "sentence": "Wir alle brauchen Quellen, ___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "medien_vertrauen.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Scheinbar“ heißt, dass es nur so aussieht; „anscheinend“ und „offenbar“ heißen, dass es wohl so ist.",
+    "skill": "synonym",
+    "options": [
+     "scheinbar",
+     "anscheinend",
+     "offenbar"
+    ],
+    "sentence": "Die Meldung stammt ___ von einer Behörde, doch das Logo ist gefälscht."
+   }
+  },
+  {
+   "id": "medien_vertrauen.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Etwas für bare Münze nehmen“ heißt, etwas ungeprüft zu glauben.",
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Nicht jede Meldung im Netz sollte man für bare Münze nehmen.",
+     "Nicht jede Meldung im Netz sollte man für bares Geld nehmen.",
+     "Wer eine Meldung für bare Münze nimmt, prüft sie besonders gründlich."
+    ]
+   }
+  },
+  {
+   "id": "medien_vertrauen.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Im Nominalstil wird aus „korrigieren“ das Nomen „die Korrektur“.",
+    "skill": "style",
+    "options": [
+     "Korrektur",
+     "Korrektheit",
+     "Korrektor"
+    ],
+    "sentence": "Die ___ des Fehlers erfolgte noch am selben Tag."
+   }
+  },
+  {
+   "id": "medien_vertrauen.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für klassische Medien",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zunächst",
+       "Darüber hinaus",
+       "Folglich"
+      ]
+     },
+     {
+      "view": "Für soziale Netzwerke",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zudem",
+       "Daher"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Redaktionen prüfen jede Meldung, bevor sie veröffentlicht wird.",
+      "id": "a",
+      "after": "prüfen Redaktionen jede Meldung, bevor sie veröffentlicht wird."
+     },
+     {
+      "de": "Für Fehler übernimmt eine Redaktion öffentlich die Verantwortung.",
+      "id": "b",
+      "after": "übernimmt eine Redaktion für Fehler öffentlich die Verantwortung."
+     },
+     {
+      "de": "Solche Meldungen verdienen einen Vertrauensvorschuss.",
+      "id": "c",
+      "after": "verdienen solche Meldungen einen Vertrauensvorschuss."
+     },
+     {
+      "de": "In sozialen Netzwerken berichten Augenzeugen oft schneller als jede Redaktion.",
+      "id": "d",
+      "after": "berichten Augenzeugen in sozialen Netzwerken oft schneller als jede Redaktion."
+     },
+     {
+      "de": "Fachleute und Betroffene kommen ohne Umweg über eine Redaktion zu Wort.",
+      "id": "e",
+      "after": "kommen Fachleute und Betroffene ohne Umweg über eine Redaktion zu Wort."
+     },
+     {
+      "de": "Man ist nicht mehr auf das Urteil einer einzigen Redaktion angewiesen.",
+      "id": "f",
+      "after": "ist man nicht mehr auf das Urteil einer einzigen Redaktion angewiesen."
+     }
+    ],
+    "question": "Klassische Medien oder soziale Netzwerke: Wem kann man vertrauen?"
+   }
+  }
+ ]
+}

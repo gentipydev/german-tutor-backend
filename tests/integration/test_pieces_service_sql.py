@@ -21,6 +21,7 @@ NOBODY = UUID("00000000-0000-4000-8000-00000000ffff")
 GAP = {"sentence": "Ich ___ aus Berlin.", "options": ["komme", "kommst", "kommt"],
        "en": "I come from Berlin."}
 MINE = "test.service."  # ids of what these tests make
+STAMP = f"{catalog().hash}.{CHECKS}.{catalog().lexicon_hash[:6]}"
 
 
 @pytest.fixture
@@ -53,16 +54,16 @@ def test_the_first_round_checks_the_moved_content_again_and_all_of_it_stays_live
     round_(store)
     assert round_(store).any is False
     assert raw_db.val("select count(*) from public.pieces where checked_with = $1 and "
-                      "owner = 'repo'", f"{catalog().hash}.{CHECKS}") == 281
+                      "owner = 'repo'", STAMP) == 281
     assert raw_db.val("select count(*) from public.pieces_live where owner = 'repo'") == 281
     assert raw_db.val("select count(*) from public.topics_live") == 28
     report = json.loads(raw_db.val(
         "select check_report from public.pieces where id = 'hallo.gap.1'"))
     assert report == {"ok": True, "errors": [], "warnings": [], "checked": True,
                       "by": "backend", "catalog": catalog().hash, "checks": CHECKS}
-    warned = raw_db.val("select count(*) from public.topics where "
-                        "jsonb_array_length(check_report -> 'warnings') > 0")
-    assert warned == 0
+    rules = raw_db.rows("select distinct w ->> 'rule' as rule from public.topics t, "
+                        "jsonb_array_elements(t.check_report -> 'warnings') w")
+    assert {r["rule"] for r in rules} <= {"spelling"}
     assert len(served(local_sessions)) == 28
 
 

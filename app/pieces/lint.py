@@ -286,7 +286,8 @@ def index_of(root: Path, versions: dict[tuple[str, int], TypeVersion],
             row |= {"category": t.meta["category"], "binding": t.meta["binding"],
                     "depth": t.meta["depth"]}
             types.append(row)
-    return {"format": FORMAT, "hash": files_hash(root), "types": types,
+    return {"format": FORMAT, "hash": files_hash(root),
+            "lexicon_hash": files_hash(root, lexicon=True), "types": types,
             "compositions": compositions}
 
 

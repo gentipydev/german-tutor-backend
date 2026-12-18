@@ -1,0 +1,344 @@
+{
+ "id": "woher",
+ "level": "A0",
+ "title_de": "Woher kommst du?",
+ "title_en": "Where are you from?",
+ "blurb_de": "Sagen, woher du kommst",
+ "blurb_en": "Saying where you're from",
+ "drawing": "woher",
+ "minutes": 2,
+ "course": {
+  "unit": 3,
+  "mission": {
+   "role": {
+    "f": "Mitschülerin",
+    "m": "Mitschüler",
+    "en": "classmate"
+   },
+   "opening": {
+    "f": "Wir spielen: Wir sind im Deutschkurs. Ich bin eine Mitschülerin.",
+    "m": "Wir spielen: Wir sind im Deutschkurs. Ich bin ein Mitschüler."
+   },
+   "phrases": [
+    {
+     "de": "Ich komme aus …",
+     "en": "I'm from …"
+    },
+    {
+     "de": "Ich wohne in …",
+     "en": "I live in …"
+    },
+    {
+     "de": "Woher kommst du?",
+     "en": "Where are you from?"
+    }
+   ],
+   "situation": {
+    "de": "Du lernst jemanden im Deutschkurs kennen und sagst, woher du kommst.",
+    "en": "You meet someone in your German class and say where you're from."
+   }
+  }
+ },
+ "row": {
+  "position": 2,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "woher.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "woher",
+    "level": "A0",
+    "lemmas": [
+     "Land",
+     "Stadt",
+     "Sprache",
+     "woher",
+     "kommen",
+     "wohnen"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Land",
+      "en": "country",
+      "id": "land",
+      "pos": "noun",
+      "plural": "Länder",
+      "article": "das",
+      "drawing": "globe"
+     },
+     {
+      "de": "Stadt",
+      "en": "city, town",
+      "id": "stadt",
+      "pos": "noun",
+      "plural": "Städte",
+      "article": "die",
+      "drawing": "city"
+     },
+     {
+      "de": "Sprache",
+      "en": "language",
+      "id": "sprache",
+      "pos": "noun",
+      "plural": "Sprachen",
+      "article": "die",
+      "drawing": "speech"
+     },
+     {
+      "de": "woher",
+      "en": "where from",
+      "id": "woher",
+      "pos": "adverb",
+      "drawing": "where_from",
+      "example": {
+       "de": "Woher kommst du?",
+       "en": "Where are you from?"
+      }
+     },
+     {
+      "de": "kommen",
+      "en": "to come",
+      "id": "kommen",
+      "pos": "verb",
+      "drawing": "come_from",
+      "example": {
+       "de": "Ich komme aus Spanien.",
+       "en": "I'm from Spain."
+      }
+     },
+     {
+      "de": "wohnen",
+      "en": "to live",
+      "id": "wohnen",
+      "pos": "verb",
+      "drawing": "house",
+      "example": {
+       "de": "Ich wohne in Berlin.",
+       "en": "I live in Berlin."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "woher.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "woher",
+    "level": "A0"
+   },
+   "data": {}
+  },
+  {
+   "id": "woher.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "woher",
+    "level": "A0"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Hallo! Woher kommst du?",
+      "en": "Hello! Where are you from?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ich komme aus Spanien.",
+        "en": "I'm from Spain."
+       },
+       {
+        "de": "Ich heiße Tom.",
+        "en": "My name is Tom."
+       },
+       {
+        "de": "Danke, gut.",
+        "en": "Fine, thanks."
+       }
+      ]
+     },
+     {
+      "de": "Toll! Und wo wohnst du?",
+      "en": "Great! And where do you live?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ich wohne in Berlin.",
+        "en": "I live in Berlin."
+       },
+       {
+        "de": "Einen Kaffee, bitte.",
+        "en": "A coffee, please."
+       },
+       {
+        "de": "Tschüss, Ana!",
+        "en": "Bye, Ana!"
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Ana",
+     "en": "Ana"
+    }
+   }
+  },
+  {
+   "id": "woher.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "woher",
+    "level": "A0"
+   },
+   "data": {
+    "word": "sprache",
+    "options": [
+     "sprache",
+     "land",
+     "stadt"
+    ]
+   }
+  },
+  {
+   "id": "woher.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "lemmas": [
+     "Stadt"
+    ]
+   },
+   "data": {
+    "en": "the city",
+    "noun": "Stadt",
+    "article": "die"
+   }
+  },
+  {
+   "id": "woher.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "das Land",
+      "en": "country",
+      "drawing": "globe"
+     },
+     {
+      "de": "die Stadt",
+      "en": "city",
+      "drawing": "city"
+     },
+     {
+      "de": "wohnen",
+      "en": "to live",
+      "drawing": "house"
+     }
+    ],
+    "pictures": true
+   }
+  },
+  {
+   "id": "woher.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "en": "I'm from Spain.",
+    "options": [
+     "komme",
+     "kommst",
+     "kommt"
+    ],
+    "sentence": "Ich ___ aus Spanien."
+   }
+  },
+  {
+   "id": "woher.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "woher",
+    "level": "A0"
+   },
+   "data": {
+    "en": "Great! And where do you live?",
+    "line": "l3",
+    "options": [
+     "Toll! Und wo wohnst du?",
+     "Hallo! Woher kommst du?",
+     "Ich wohne in Berlin."
+    ]
+   }
+  },
+  {
+   "id": "woher.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "pattern": "conjugation.ending"
+   }
+  }
+ ]
+}
