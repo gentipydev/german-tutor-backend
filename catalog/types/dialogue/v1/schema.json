@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/dialogue/v1/schema.json",
+  "title": "Dialog",
+  "description": "A short conversation between the learner and a partner; at one to four points the learner picks their reply.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "partner",
+    "lines"
+  ],
+  "properties": {
+    "partner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "en"
+      ],
+      "properties": {
+        "de": {
+          "$ref": "#/definitions/short"
+        },
+        "en": {
+          "$ref": "#/definitions/short"
+        }
+      },
+      "description": "Who the learner talks with: a name (the same in both) or a role (\"Verkäuferin\" / \"shop assistant\")."
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/definitions/a_line"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,30}$"
+    },
+    "a_reply": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "en"
+      ],
+      "properties": {
+        "de": {
+          "$ref": "#/definitions/text"
+        },
+        "en": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "a_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "who"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/clip_id",
+          "description": "The line's id within its topic. Its recording is named after it (<topic>/l_<id>), and listening exercises and review cards point at it: never change it."
+        },
+        "who": {
+          "type": "string",
+          "enum": [
+            "partner",
+            "learner"
+          ]
+        },
+        "de": {
+          "$ref": "#/definitions/text",
+          "description": "What is said. Left out where the learner picks their reply."
+        },
+        "en": {
+          "$ref": "#/definitions/text",
+          "description": "English, for the help levels (A0 and A1)."
+        },
+        "choices": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/definitions/a_reply"
+          },
+          "description": "A learner's line to pick: three replies, the right one first (the app shuffles). The right one is what the line's recording says."
+        }
+      },
+      "if": {
+        "required": [
+          "choices"
+        ]
+      },
+      "then": {
+        "properties": {
+          "who": {
+            "const": "learner"
+          }
+        },
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "de"
+              ]
+            },
+            {
+              "required": [
+                "en"
+              ]
+            }
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "de",
+          "en"
+        ]
+      }
+    }
+  }
+}

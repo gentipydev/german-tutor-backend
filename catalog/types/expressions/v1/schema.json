@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/expressions/v1/schema.json",
+  "title": "Ausdrücke",
+  "description": "Five to nine key expressions, each with its meaning and a sentence that uses it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "items": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 9,
+      "items": {
+        "$ref": "#/definitions/an_expression"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "an_expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "en",
+        "example"
+      ],
+      "properties": {
+        "de": {
+          "$ref": "#/definitions/word"
+        },
+        "en": {
+          "$ref": "#/definitions/short"
+        },
+        "example": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    }
+  }
+}

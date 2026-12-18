@@ -1,0 +1,13 @@
+{
+  "title": "An article the catalog knows to be wrong",
+  "data": {
+    "noun": "Name",
+    "article": "die",
+    "en": "the name"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "article_fits",
+    "path": "article"
+  }
+}

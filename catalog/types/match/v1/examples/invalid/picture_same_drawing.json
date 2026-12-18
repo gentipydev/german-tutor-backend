@@ -1,0 +1,27 @@
+{
+  "title": "A picture match with one drawing for two pairs",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "die Nacht",
+        "en": "night",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "der Morgen",
+        "en": "morning",
+        "drawing": "sunrise"
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_drawing_for_every_pair"
+  }
+}

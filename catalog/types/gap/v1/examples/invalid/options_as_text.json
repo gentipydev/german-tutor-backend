@@ -1,0 +1,13 @@
+{
+  "title": "The options as one text, not a list",
+  "data": {
+    "sentence": "Ich ___ Tom.",
+    "options": "heiße, heißt, heißen",
+    "en": "My name is Tom."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "is not of type",
+    "path": "options"
+  }
+}

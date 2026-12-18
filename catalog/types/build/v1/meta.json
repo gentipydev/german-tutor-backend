@@ -1,0 +1,45 @@
+{
+  "type": "build",
+  "v": 1,
+  "title": "Satz bauen",
+  "description": "The learner puts tiles into a sentence's slots in the right order.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer: the whole sentence."
+  },
+  "station": "exercises",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "reduce_motion": "Tiles appear in their slots without travelling.",
+  "screen_reader": "The tiles are buttons; each slot says what it holds.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "sentence",
+    "tiles[]"
+  ],
+  "rules": [
+    {
+      "name": "a_tile_per_slot",
+      "severity": "error",
+      "scope": "piece",
+      "text": "There is one tile for every slot (___)."
+    }
+  ]
+}

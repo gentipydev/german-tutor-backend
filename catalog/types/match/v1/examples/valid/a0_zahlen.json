@@ -1,0 +1,24 @@
+{
+  "title": "A0: numbers",
+  "level": "A0",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "der Euro",
+        "en": "euro",
+        "drawing": "euro"
+      },
+      {
+        "de": "die Tasse",
+        "en": "cup",
+        "drawing": "cup"
+      },
+      {
+        "de": "der Markt",
+        "en": "market",
+        "drawing": "market"
+      }
+    ]
+  }
+}

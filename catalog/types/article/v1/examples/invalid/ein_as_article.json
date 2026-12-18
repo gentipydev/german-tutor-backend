@@ -1,0 +1,13 @@
+{
+  "title": "ein or eine as the article",
+  "data": {
+    "noun": "Name",
+    "article": "ein",
+    "en": "the name"
+  },
+  "error": {
+    "by": "schema",
+    "contains": "is not one of",
+    "path": "article"
+  }
+}

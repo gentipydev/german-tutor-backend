@@ -1,0 +1,139 @@
+{
+  "title": "A0: in the café",
+  "level": "A0",
+  "data": {
+    "line": "l3",
+    "options": [
+      "Mit Milch?",
+      "Mit Zucker?",
+      "Mit Wasser?"
+    ],
+    "en": "With milk?"
+  },
+  "context": {
+    "topic_id": "cafe",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "kaffee",
+              "de": "Kaffee",
+              "pos": "noun",
+              "en": "coffee",
+              "drawing": "coffee",
+              "article": "der",
+              "plural": "Kaffees"
+            },
+            {
+              "id": "tee",
+              "de": "Tee",
+              "pos": "noun",
+              "en": "tea",
+              "drawing": "tea",
+              "article": "der",
+              "plural": "Tees"
+            },
+            {
+              "id": "milch",
+              "de": "Milch",
+              "pos": "noun",
+              "en": "milk",
+              "drawing": "milk",
+              "article": "die"
+            },
+            {
+              "id": "zucker",
+              "de": "Zucker",
+              "pos": "noun",
+              "en": "sugar",
+              "drawing": "sugar",
+              "article": "der"
+            },
+            {
+              "id": "wasser",
+              "de": "Wasser",
+              "pos": "noun",
+              "en": "water",
+              "drawing": "water",
+              "article": "das"
+            },
+            {
+              "id": "bitte",
+              "de": "bitte",
+              "pos": "adverb",
+              "en": "please",
+              "drawing": "please",
+              "example": {
+                "de": "Einen Kaffee, bitte.",
+                "en": "A coffee, please."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Kellner",
+            "en": "Waiter"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Hallo! Was möchten Sie?",
+              "en": "Hello! What would you like?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Einen Kaffee, bitte.",
+                  "en": "A coffee, please."
+                },
+                {
+                  "de": "Ich heiße Tom.",
+                  "en": "My name is Tom."
+                },
+                {
+                  "de": "Gute Nacht!",
+                  "en": "Good night!"
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Mit Milch?",
+              "en": "With milk?"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, bitte. Und ein Wasser.",
+                  "en": "Yes, please. And a water."
+                },
+                {
+                  "de": "Ja, ich komme aus Spanien.",
+                  "en": "Yes, I'm from Spain."
+                },
+                {
+                  "de": "Nein, ich heiße Lena.",
+                  "en": "No, my name is Lena."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

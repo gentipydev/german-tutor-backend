@@ -1,0 +1,15 @@
+{
+  "title": "B1: with the sentence it is about, a note and what it practises",
+  "level": "B1",
+  "data": {
+    "skill": "register",
+    "prompt": "Welcher Satz passt in eine E-Mail an die Chefin?",
+    "sentence": "Kannst du mir die Datei schicken?",
+    "options": [
+      "Könnten Sie mir bitte die Datei schicken?",
+      "Schick mir mal die Datei!",
+      "Kannst du mir die Datei mal schicken?"
+    ],
+    "note": "Im Beruf schreibt man „Sie“ und fragt höflich: „Könnten Sie bitte …?“"
+  }
+}

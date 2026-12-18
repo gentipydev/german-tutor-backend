@@ -1,0 +1,11 @@
+{
+  "title": "A pattern the brain's catalog doesn't have",
+  "data": {
+    "pattern": "word_order.verb_third"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_pattern_with_a_card",
+    "path": "pattern"
+  }
+}

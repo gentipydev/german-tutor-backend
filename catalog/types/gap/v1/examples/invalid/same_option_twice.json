@@ -1,0 +1,17 @@
+{
+  "title": "The same option twice",
+  "data": {
+    "sentence": "Ich ___ Tom.",
+    "options": [
+      "heiße",
+      "heißt",
+      "heißt"
+    ],
+    "en": "My name is Tom."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "non-unique",
+    "path": "options"
+  }
+}

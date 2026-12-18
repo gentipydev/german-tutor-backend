@@ -1,0 +1,214 @@
+{
+  "title": "A1: the family",
+  "level": "A1",
+  "data": {},
+  "context": {
+    "topic_id": "familie",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "familie",
+              "de": "Familie",
+              "pos": "noun",
+              "en": "family",
+              "drawing": "family",
+              "article": "die",
+              "plural": "Familien"
+            },
+            {
+              "id": "mutter",
+              "de": "Mutter",
+              "pos": "noun",
+              "en": "mother",
+              "drawing": "mother",
+              "article": "die",
+              "plural": "Mütter"
+            },
+            {
+              "id": "vater",
+              "de": "Vater",
+              "pos": "noun",
+              "en": "father",
+              "drawing": "father",
+              "article": "der",
+              "plural": "Väter"
+            },
+            {
+              "id": "bruder",
+              "de": "Bruder",
+              "pos": "noun",
+              "en": "brother",
+              "drawing": "brother",
+              "article": "der",
+              "plural": "Brüder"
+            },
+            {
+              "id": "schwester",
+              "de": "Schwester",
+              "pos": "noun",
+              "en": "sister",
+              "drawing": "sister",
+              "article": "die",
+              "plural": "Schwestern"
+            },
+            {
+              "id": "foto",
+              "de": "Foto",
+              "pos": "noun",
+              "en": "photo",
+              "drawing": "photo",
+              "article": "das",
+              "plural": "Fotos"
+            },
+            {
+              "id": "alt",
+              "de": "alt",
+              "pos": "adjective",
+              "en": "old",
+              "drawing": "old",
+              "example": {
+                "de": "Wie alt ist dein Bruder?",
+                "en": "How old is your brother?"
+              }
+            },
+            {
+              "id": "arbeiten",
+              "de": "arbeiten",
+              "pos": "verb",
+              "en": "to work",
+              "drawing": "work",
+              "example": {
+                "de": "Er arbeitet in Köln.",
+                "en": "He works in Cologne."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Freundin",
+            "en": "Friend"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Schönes Foto! Ist das deine Familie?",
+              "en": "Nice photo! Is that your family?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, das sind meine Eltern.",
+                  "en": "Yes, those are my parents."
+                },
+                {
+                  "de": "Ja, ich nehme einen Kaffee.",
+                  "en": "Yes, I'll have a coffee."
+                },
+                {
+                  "de": "Nein, ich komme aus Spanien.",
+                  "en": "No, I'm from Spain."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Und wer ist das? Ist das dein Bruder?",
+              "en": "And who is that? Is that your brother?"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "de": "Ja, das ist mein Bruder Leo.",
+              "en": "Yes, that's my brother Leo."
+            },
+            {
+              "id": "l5",
+              "who": "partner",
+              "de": "Wie alt ist dein Bruder?",
+              "en": "How old is your brother?"
+            },
+            {
+              "id": "l6",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Er ist zwölf.",
+                  "en": "He's twelve."
+                },
+                {
+                  "de": "Er ist in der Küche.",
+                  "en": "He's in the kitchen."
+                },
+                {
+                  "de": "Er kostet 12 Euro.",
+                  "en": "He costs 12 euros."
+                }
+              ]
+            },
+            {
+              "id": "l7",
+              "who": "partner",
+              "de": "Hast du auch eine Schwester?",
+              "en": "Do you have a sister too?"
+            },
+            {
+              "id": "l8",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Nein, ich habe keine Schwester.",
+                  "en": "No, I don't have a sister."
+                },
+                {
+                  "de": "Nein, ich habe keinen Hunger.",
+                  "en": "No, I'm not hungry."
+                },
+                {
+                  "de": "Ja, um acht Uhr.",
+                  "en": "Yes, at eight o'clock."
+                }
+              ]
+            },
+            {
+              "id": "l9",
+              "who": "partner",
+              "de": "Und dein Vater? Was macht er?",
+              "en": "And your father? What does he do?"
+            },
+            {
+              "id": "l10",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Er ist Lehrer. Er arbeitet in Köln.",
+                  "en": "He's a teacher. He works in Cologne."
+                },
+                {
+                  "de": "Er ist zwölf.",
+                  "en": "He's twelve."
+                },
+                {
+                  "de": "Er hat Fieber.",
+                  "en": "He has a fever."
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

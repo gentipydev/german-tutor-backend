@@ -1,0 +1,13 @@
+{
+  "title": "A2: at the doctor's",
+  "level": "A2",
+  "data": {
+    "sentence": "Ich ___ ___ ___.",
+    "tiles": [
+      "brauche",
+      "einen",
+      "Termin"
+    ],
+    "en": "I need an appointment."
+  }
+}

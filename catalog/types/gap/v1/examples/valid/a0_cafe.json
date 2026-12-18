@@ -1,0 +1,13 @@
+{
+  "title": "A0: in the café",
+  "level": "A0",
+  "data": {
+    "sentence": "Ich ___ einen Tee.",
+    "options": [
+      "nehme",
+      "nimmst",
+      "nehmen"
+    ],
+    "en": "I'll have a tea."
+  }
+}

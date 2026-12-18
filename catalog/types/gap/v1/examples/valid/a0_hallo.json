@@ -1,0 +1,13 @@
+{
+  "title": "A0: the verb's form after ich",
+  "level": "A0",
+  "data": {
+    "sentence": "Ich ___ Tom.",
+    "options": [
+      "heiße",
+      "heißt",
+      "heißen"
+    ],
+    "en": "My name is Tom."
+  }
+}

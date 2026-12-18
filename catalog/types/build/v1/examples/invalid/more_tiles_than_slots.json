@@ -1,0 +1,17 @@
+{
+  "title": "More tiles than slots",
+  "data": {
+    "sentence": "___ ___ ___ zwei Brötchen, bitte.",
+    "tiles": [
+      "Ich",
+      "hätte",
+      "gern",
+      "heute"
+    ],
+    "en": "I'd like two rolls, please."
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_tile_per_slot"
+  }
+}

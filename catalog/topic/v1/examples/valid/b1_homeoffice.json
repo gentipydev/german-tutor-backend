@@ -1,0 +1,207 @@
+{
+  "title": "B1: a preparation for a conversation",
+  "level": "B1",
+  "data": {
+    "id": "homeoffice",
+    "level": "B1",
+    "format": "prepare",
+    "title_de": "Homeoffice oder Büro?",
+    "title_en": "Working from home or at the office?",
+    "blurb_de": "Für und gegen das Arbeiten zu Hause",
+    "blurb_en": "For and against working from home",
+    "drawing": "homeoffice",
+    "minutes": 6
+  },
+  "pieces": [
+    {
+      "type": "reading",
+      "v": 1,
+      "data": {
+        "title": "Zwei Kollegen, zwei Meinungen",
+        "text": "Jana und Murat arbeiten in derselben Firma in Köln. Seit zwei Jahren dürfen alle Mitarbeiter drei Tage pro Woche zu Hause arbeiten.\n\nJana findet das super. Sie spart jeden Tag eine Stunde Fahrzeit und kann sich die Arbeit besser einteilen. Zu Hause ist es ruhig, deshalb kann sie sich gut konzentrieren.\n\nMurat geht lieber ins Büro. Er sagt, dass er zu Hause oft allein ist und die Kollegen vermisst. Im Büro kann er Fragen schnell klären, und nach der Arbeit trennt er Beruf und Freizeit besser. Außerdem lernt er viel, wenn er erfahrenen Kollegen bei der Arbeit zuschaut.\n\nDie Firma möchte nun wissen, was die Mitarbeiter denken. Am Freitag gibt es dazu eine Besprechung.",
+        "questions": [
+          {
+            "question": "Warum kann Jana zu Hause gut arbeiten?",
+            "options": [
+              "Weil es dort ruhig ist.",
+              "Weil ihre Kollegen sie oft besuchen.",
+              "Weil sie dort einen größeren Schreibtisch hat."
+            ]
+          },
+          {
+            "question": "Was fehlt Murat zu Hause?",
+            "options": [
+              "Seine Kollegen.",
+              "Die lange Fahrt zur Arbeit.",
+              "Die Ruhe in seiner Wohnung."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "expressions",
+      "v": 1,
+      "data": {
+        "items": [
+          {
+            "de": "von zu Hause aus arbeiten",
+            "en": "to work from home",
+            "example": "Ich arbeite montags und freitags von zu Hause aus."
+          },
+          {
+            "de": "sich die Arbeit einteilen",
+            "en": "to organise your own work",
+            "example": "Zu Hause kann ich mir die Arbeit selbst einteilen."
+          },
+          {
+            "de": "Zeit sparen",
+            "en": "to save time",
+            "example": "Ohne den Weg ins Büro spare ich viel Zeit."
+          },
+          {
+            "de": "sich auf etwas konzentrieren",
+            "en": "to concentrate on something",
+            "example": "Im Großraumbüro kann ich mich schlecht auf meine Aufgaben konzentrieren."
+          },
+          {
+            "de": "Beruf und Freizeit trennen",
+            "en": "to keep work and free time apart",
+            "example": "Wer zu Hause arbeitet, muss Beruf und Freizeit gut trennen."
+          },
+          {
+            "de": "Ich bin der Meinung, dass …",
+            "en": "In my opinion, …",
+            "example": "Ich bin der Meinung, dass eine Mischung am besten ist."
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "data": {
+        "skill": "connector",
+        "sentence": "Ich arbeite gern zu Hause, ___ es dort ruhig ist.",
+        "options": [
+          "weil",
+          "deshalb",
+          "trotzdem"
+        ],
+        "note": "Nach „weil“ steht das Verb am Ende: … weil es dort ruhig ist."
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "data": {
+        "skill": "register",
+        "prompt": "Welcher Satz passt in eine E-Mail an die Chefin?",
+        "sentence": "Kannst du mir die Datei schicken?",
+        "options": [
+          "Könnten Sie mir bitte die Datei schicken?",
+          "Schick mir mal die Datei!",
+          "Kannst du mir die Datei mal schicken?"
+        ],
+        "note": "Im Beruf schreibt man „Sie“ und fragt höflich: „Könnten Sie bitte …?“"
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "data": {
+        "skill": "order",
+        "sentence": "Ich finde es gut, dass ___ ___ ___.",
+        "tiles": [
+          "wir",
+          "zu Hause arbeiten",
+          "dürfen"
+        ],
+        "note": "Im „dass“-Satz steht das Verb am Ende: … arbeiten dürfen."
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "data": {
+        "skill": "opinion",
+        "prompt": "Welcher Satz ist richtig?",
+        "options": [
+          "Meiner Meinung nach ist eine Mischung am besten.",
+          "Meine Meinung nach ist eine Mischung am besten.",
+          "Meiner Meinung nach eine Mischung ist am besten."
+        ],
+        "note": "„Meiner Meinung nach“ steht am Anfang, dann kommt das Verb."
+      }
+    },
+    {
+      "type": "argue",
+      "v": 1,
+      "data": {
+        "question": "Homeoffice oder Büro?",
+        "points": [
+          {
+            "id": "a",
+            "de": "Man spart die Fahrt zur Arbeit.",
+            "after": "spart man die Fahrt zur Arbeit."
+          },
+          {
+            "id": "b",
+            "de": "Man kann sich zu Hause besser konzentrieren.",
+            "after": "kann man sich zu Hause besser konzentrieren."
+          },
+          {
+            "id": "c",
+            "de": "Man hat mehr Zeit für Familie und Freizeit.",
+            "after": "hat man mehr Zeit für Familie und Freizeit."
+          },
+          {
+            "id": "d",
+            "de": "Im Büro kann man Fragen schneller klären.",
+            "after": "kann man im Büro Fragen schneller klären."
+          },
+          {
+            "id": "e",
+            "de": "Man trifft die Kollegen persönlich.",
+            "after": "trifft man die Kollegen persönlich."
+          },
+          {
+            "id": "f",
+            "de": "Das Team arbeitet besser zusammen.",
+            "after": "arbeitet das Team besser zusammen."
+          }
+        ],
+        "sides": [
+          {
+            "view": "Für das Homeoffice",
+            "points": [
+              "a",
+              "b",
+              "c"
+            ],
+            "conclusion": "c",
+            "connectors": [
+              "Erstens",
+              "Außerdem",
+              "Deshalb"
+            ]
+          },
+          {
+            "view": "Für das Büro",
+            "points": [
+              "d",
+              "e",
+              "f"
+            ],
+            "conclusion": "f",
+            "connectors": [
+              "Zunächst",
+              "Außerdem",
+              "Darum"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

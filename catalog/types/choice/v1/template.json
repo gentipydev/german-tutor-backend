@@ -1,0 +1,9 @@
+{
+  "prompt": "Was ist richtig?",
+  "options": [
+    "Morgen fahre ich nach Berlin.",
+    "Morgen ich fahre nach Berlin.",
+    "Morgen nach Berlin ich fahre."
+  ],
+  "en": "Tomorrow I'm going to Berlin."
+}

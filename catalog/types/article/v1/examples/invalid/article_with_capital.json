@@ -1,0 +1,13 @@
+{
+  "title": "The article with a capital letter",
+  "data": {
+    "noun": "Name",
+    "article": "Der",
+    "en": "the name"
+  },
+  "error": {
+    "by": "schema",
+    "contains": "is not one of",
+    "path": "article"
+  }
+}

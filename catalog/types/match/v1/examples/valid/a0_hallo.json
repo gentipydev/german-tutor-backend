@@ -1,0 +1,24 @@
+{
+  "title": "A0: words and their drawings",
+  "level": "A0",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "die Nacht",
+        "en": "night",
+        "drawing": "moon"
+      },
+      {
+        "de": "der Morgen",
+        "en": "morning",
+        "drawing": "sunrise"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "partner": {
+    "de": "Verkäuferin",
+    "en": "shop assistant"
+  },
+  "lines": [
+    {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Tag! Was möchten Sie?",
+      "en": "Hello! What would you like?"
+    },
+    {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+        {
+          "de": "Ich möchte ein Brot, bitte.",
+          "en": "I'd like a loaf of bread, please."
+        },
+        {
+          "de": "Ich heiße Tom.",
+          "en": "My name is Tom."
+        },
+        {
+          "de": "Gute Nacht!",
+          "en": "Good night!"
+        }
+      ]
+    },
+    {
+      "id": "l3",
+      "who": "partner",
+      "de": "Gern. Das macht zwei Euro.",
+      "en": "Sure. That's two euros."
+    }
+  ]
+}

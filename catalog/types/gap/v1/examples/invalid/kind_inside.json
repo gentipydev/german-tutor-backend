@@ -1,0 +1,17 @@
+{
+  "title": "The old `kind` field inside the data (the type is the piece's own column)",
+  "data": {
+    "sentence": "Ich ___ Tom.",
+    "options": [
+      "heiße",
+      "heißt",
+      "heißen"
+    ],
+    "en": "My name is Tom.",
+    "kind": "gap"
+  },
+  "error": {
+    "by": "schema",
+    "contains": "Additional properties"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/reading/v1/schema.json",
+  "title": "Lesen",
+  "description": "A short text and two or three questions on it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "text",
+    "questions"
+  ],
+  "properties": {
+    "title": {
+      "$ref": "#/definitions/short"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 200,
+      "maxLength": 2600,
+      "description": "Paragraphs are split by a blank line."
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/definitions/a_question"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "a_question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question",
+        "options"
+      ],
+      "properties": {
+        "question": {
+          "$ref": "#/definitions/text"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/definitions/text"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  }
+}

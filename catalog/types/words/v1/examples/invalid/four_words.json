@@ -1,0 +1,50 @@
+{
+  "title": "Only four words (five to ten)",
+  "data": {
+    "words": [
+      {
+        "id": "name",
+        "de": "Name",
+        "pos": "noun",
+        "en": "name",
+        "drawing": "name_tag",
+        "article": "der",
+        "plural": "Namen"
+      },
+      {
+        "id": "morgen",
+        "de": "Morgen",
+        "pos": "noun",
+        "en": "morning",
+        "drawing": "sunrise",
+        "article": "der",
+        "plural": "Morgen"
+      },
+      {
+        "id": "nacht",
+        "de": "Nacht",
+        "pos": "noun",
+        "en": "night",
+        "drawing": "moon",
+        "article": "die",
+        "plural": "Nächte"
+      },
+      {
+        "id": "hallo",
+        "de": "Hallo",
+        "pos": "phrase",
+        "en": "hello",
+        "drawing": "wave_hello",
+        "example": {
+          "de": "Hallo, Lena! Ich heiße Tom.",
+          "en": "Hello, Lena! My name is Tom."
+        }
+      }
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too short",
+    "path": "words"
+  }
+}

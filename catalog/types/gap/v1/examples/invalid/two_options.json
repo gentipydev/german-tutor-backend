@@ -1,0 +1,16 @@
+{
+  "title": "Two options (three are needed)",
+  "data": {
+    "sentence": "Ich ___ Tom.",
+    "options": [
+      "heiße",
+      "heißt"
+    ],
+    "en": "My name is Tom."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too short",
+    "path": "options"
+  }
+}

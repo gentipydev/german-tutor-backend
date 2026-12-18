@@ -1,0 +1,87 @@
+{
+  "title": "A1: eight words, nouns with plural, a verb with its example",
+  "level": "A1",
+  "data": {
+    "words": [
+      {
+        "id": "brot",
+        "de": "Brot",
+        "article": "das",
+        "pos": "noun",
+        "plural": "Brote",
+        "en": "bread",
+        "drawing": "loaf"
+      },
+      {
+        "id": "broetchen",
+        "de": "Brötchen",
+        "article": "das",
+        "pos": "noun",
+        "plural": "Brötchen",
+        "en": "bread roll",
+        "drawing": "roll"
+      },
+      {
+        "id": "brezel",
+        "de": "Brezel",
+        "article": "die",
+        "pos": "noun",
+        "plural": "Brezeln",
+        "en": "pretzel",
+        "drawing": "pretzel"
+      },
+      {
+        "id": "kuchen",
+        "de": "Kuchen",
+        "article": "der",
+        "pos": "noun",
+        "plural": "Kuchen",
+        "en": "cake",
+        "drawing": "cake"
+      },
+      {
+        "id": "stueck",
+        "de": "Stück",
+        "article": "das",
+        "pos": "noun",
+        "plural": "Stücke",
+        "en": "piece",
+        "drawing": "piece"
+      },
+      {
+        "id": "tuete",
+        "de": "Tüte",
+        "article": "die",
+        "pos": "noun",
+        "plural": "Tüten",
+        "en": "bag",
+        "drawing": "paper_bag"
+      },
+      {
+        "id": "bezahlen",
+        "de": "bezahlen",
+        "pos": "verb",
+        "en": "to pay",
+        "drawing": "pay",
+        "example": {
+          "de": "Kann ich mit Karte bezahlen?",
+          "en": "Can I pay by card?"
+        }
+      },
+      {
+        "id": "ich_haette_gern",
+        "de": "Ich hätte gern",
+        "pos": "phrase",
+        "en": "I'd like",
+        "drawing": "order",
+        "example": {
+          "de": "Ich hätte gern vier Brötchen, bitte.",
+          "en": "I'd like four rolls, please."
+        }
+      }
+    ]
+  },
+  "context": {
+    "topic_id": "baecker"
+  }
+}

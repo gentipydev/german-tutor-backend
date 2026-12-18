@@ -1,0 +1,13 @@
+{
+  "title": "A2: from the grammar card „Die passende Zeitform“",
+  "level": "A2",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Gestern bin ich ins Kino gegangen.",
+      "Gestern gehe ich ins Kino.",
+      "Gestern werde ich ins Kino gehen."
+    ],
+    "en": "Yesterday I went to the cinema."
+  }
+}

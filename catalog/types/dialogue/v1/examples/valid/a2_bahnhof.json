@@ -1,0 +1,135 @@
+{
+  "title": "A2: twelve lines, four replies to pick",
+  "level": "A2",
+  "data": {
+    "partner": {
+      "de": "Mitarbeiter",
+      "en": "Clerk"
+    },
+    "lines": [
+      {
+        "id": "l1",
+        "who": "partner",
+        "de": "Guten Tag! Wohin möchten Sie fahren?",
+        "en": "Hello! Where would you like to go?"
+      },
+      {
+        "id": "l2",
+        "who": "learner",
+        "choices": [
+          {
+            "de": "Ich möchte nach Hamburg fahren, hin und zurück.",
+            "en": "I'd like to go to Hamburg, return."
+          },
+          {
+            "de": "Ich habe seit gestern Fieber.",
+            "en": "I've had a fever since yesterday."
+          },
+          {
+            "de": "Am Wochenende gehe ich ins Kino.",
+            "en": "At the weekend I'm going to the cinema."
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "who": "partner",
+        "de": "Gern. Wann möchten Sie losfahren, und wann kommen Sie zurück?",
+        "en": "Certainly. When would you like to leave, and when are you coming back?"
+      },
+      {
+        "id": "l4",
+        "who": "learner",
+        "de": "Heute Nachmittag, und zurück am Sonntag.",
+        "en": "This afternoon, and back on Sunday."
+      },
+      {
+        "id": "l5",
+        "who": "partner",
+        "de": "Der Zug um 15:12 Uhr fährt direkt. Sie müssen nicht umsteigen.",
+        "en": "The 15:12 train is direct. You don't have to change."
+      },
+      {
+        "id": "l6",
+        "who": "learner",
+        "choices": [
+          {
+            "de": "Wie viel kostet die Fahrkarte hin und zurück?",
+            "en": "How much is a return ticket?"
+          },
+          {
+            "de": "Mir tut der Kopf weh.",
+            "en": "My head hurts."
+          },
+          {
+            "de": "Ich hätte gern eine Brezel.",
+            "en": "I'd like a pretzel."
+          }
+        ]
+      },
+      {
+        "id": "l7",
+        "who": "partner",
+        "de": "Das macht 79 Euro. Möchten Sie auch einen Sitzplatz reservieren?",
+        "en": "That's 79 euros. Would you like to reserve a seat as well?"
+      },
+      {
+        "id": "l8",
+        "who": "learner",
+        "choices": [
+          {
+            "de": "Ja, bitte, am Fenster, wenn das geht.",
+            "en": "Yes, please, by the window, if possible."
+          },
+          {
+            "de": "Ja, ich fahre gern Fahrrad.",
+            "en": "Yes, I like cycling."
+          },
+          {
+            "de": "Nehmen Sie die Tabletten dreimal am Tag.",
+            "en": "Take the tablets three times a day."
+          }
+        ]
+      },
+      {
+        "id": "l9",
+        "who": "partner",
+        "de": "Gern. Hier ist Ihre Fahrkarte.",
+        "en": "Certainly. Here's your ticket."
+      },
+      {
+        "id": "l10",
+        "who": "learner",
+        "choices": [
+          {
+            "de": "Danke. Wissen Sie, ob der Zug heute pünktlich ist?",
+            "en": "Thanks. Do you know if the train is on time today?"
+          },
+          {
+            "de": "Danke. Ich nehme ein Stück Kuchen.",
+            "en": "Thanks. I'll have a piece of cake."
+          },
+          {
+            "de": "Danke. Mein Bruder ist zwölf.",
+            "en": "Thanks. My brother is twelve."
+          }
+        ]
+      },
+      {
+        "id": "l11",
+        "who": "partner",
+        "de": "Leider nicht. Er hat zehn Minuten Verspätung und fährt von Gleis 7.",
+        "en": "I'm afraid not. It's ten minutes late and leaves from platform 7."
+      },
+      {
+        "id": "l12",
+        "who": "learner",
+        "de": "Kein Problem, dann trinke ich noch schnell einen Kaffee.",
+        "en": "No problem, then I'll quickly have a coffee."
+      }
+    ]
+  },
+  "context": {
+    "topic_id": "bahnhof"
+  }
+}

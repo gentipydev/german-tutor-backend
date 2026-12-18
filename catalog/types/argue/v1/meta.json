@@ -1,0 +1,68 @@
+{
+  "type": "argue",
+  "v": 1,
+  "title": "Argumente",
+  "description": "The learner picks the first view's three points, orders them into a statement with its connectors, then orders the other view's.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "carried",
+  "scored": true,
+  "questions": {
+    "count": "five",
+    "text": "Five: the first side's three points picked, and each side's statement."
+  },
+  "station": "argue",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "reduce_motion": "Points settle without motion.",
+  "screen_reader": "Points are buttons; the statement is read as it grows.",
+  "items": {
+    "path": "points[]",
+    "id": "id",
+    "clip": null
+  },
+  "points_at": [],
+  "german": [],
+  "rules": [
+    {
+      "name": "after_has_the_same_words",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A point's `after` has the same words as its `de`."
+    },
+    {
+      "name": "after_goes_on_a_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A point's `after` starts in lower case and ends the sentence."
+    },
+    {
+      "name": "the_conclusion_is_a_point_of_its_side",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A side's conclusion is one of its points."
+    },
+    {
+      "name": "six_points_three_a_side",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Six different points, each on exactly one side."
+    },
+    {
+      "name": "two_different_views",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The two views are different."
+    }
+  ]
+}

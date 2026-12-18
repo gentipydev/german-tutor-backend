@@ -1,0 +1,17 @@
+{
+  "title": "The same option twice",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Morgen fahre ich nach Berlin.",
+      "Morgen ich fahre nach Berlin.",
+      "Morgen ich fahre nach Berlin."
+    ],
+    "en": "Tomorrow I'm going to Berlin."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "non-unique",
+    "path": "options"
+  }
+}

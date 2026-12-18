@@ -1,0 +1,218 @@
+{
+  "title": "A1: the weekend",
+  "level": "A1",
+  "data": {
+    "line": "l3",
+    "options": [
+      "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+      "Ich gehe am Samstag ins Kino. Kommst du mit?",
+      "Ich gehe am Sonntag in den Park. Kommst du mit?"
+    ],
+    "en": "I'm going to the cinema on Sunday. Do you want to come?"
+  },
+  "context": {
+    "topic_id": "wochenende",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "wochenende",
+              "de": "Wochenende",
+              "article": "das",
+              "pos": "noun",
+              "plural": "Wochenenden",
+              "en": "weekend",
+              "drawing": "weekend"
+            },
+            {
+              "id": "samstag",
+              "de": "Samstag",
+              "article": "der",
+              "pos": "noun",
+              "plural": "Samstage",
+              "en": "Saturday",
+              "drawing": "saturday"
+            },
+            {
+              "id": "fahrrad",
+              "de": "Fahrrad",
+              "article": "das",
+              "pos": "noun",
+              "plural": "Fahrräder",
+              "en": "bicycle",
+              "drawing": "bicycle"
+            },
+            {
+              "id": "kino",
+              "de": "Kino",
+              "article": "das",
+              "pos": "noun",
+              "plural": "Kinos",
+              "en": "cinema",
+              "drawing": "cinema"
+            },
+            {
+              "id": "park",
+              "de": "Park",
+              "article": "der",
+              "pos": "noun",
+              "plural": "Parks",
+              "en": "park",
+              "drawing": "park"
+            },
+            {
+              "id": "wetter",
+              "de": "Wetter",
+              "article": "das",
+              "pos": "noun",
+              "en": "weather",
+              "drawing": "weather"
+            },
+            {
+              "id": "sonne",
+              "de": "Sonne",
+              "article": "die",
+              "pos": "noun",
+              "en": "sun",
+              "drawing": "sun"
+            },
+            {
+              "id": "zeit_haben",
+              "de": "Zeit haben",
+              "pos": "phrase",
+              "en": "to have time",
+              "drawing": "free_time",
+              "example": {
+                "de": "Hast du am Samstag auch Zeit?",
+                "en": "Are you free on Saturday too?"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Lea",
+            "en": "Lea, a friend"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Hallo! Was machst du am Wochenende?",
+              "en": "Hi! What are you doing at the weekend?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Am Samstag fahre ich Fahrrad. Und du?",
+                  "en": "On Saturday I'm going cycling. And you?"
+                },
+                {
+                  "de": "Eine Fahrkarte nach Berlin, bitte.",
+                  "en": "A ticket to Berlin, please."
+                },
+                {
+                  "de": "Ja, das macht 6,20 Euro.",
+                  "en": "Yes, that's 6.20 euros."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Ich gehe am Sonntag ins Kino. Kommst du mit?",
+              "en": "I'm going to the cinema on Sunday. Do you want to come?"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, gern! Wann beginnt der Film?",
+                  "en": "Yes, I'd love to! When does the film start?"
+                },
+                {
+                  "de": "Nein, ich bin Lehrerin.",
+                  "en": "No, I'm a teacher."
+                },
+                {
+                  "de": "Ja, zwei Brötchen, bitte.",
+                  "en": "Yes, two rolls, please."
+                }
+              ]
+            },
+            {
+              "id": "l5",
+              "who": "partner",
+              "de": "Um acht. Hast du am Samstag auch Zeit? Wir können ein Picknick im Park machen.",
+              "en": "At eight. Are you free on Saturday too? We can have a picnic in the park."
+            },
+            {
+              "id": "l6",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, am Nachmittag habe ich Zeit.",
+                  "en": "Yes, I'm free in the afternoon."
+                },
+                {
+                  "de": "Nein, das Gleis ist hier.",
+                  "en": "No, the platform is here."
+                },
+                {
+                  "de": "Ja, ich habe einen Hund.",
+                  "en": "Yes, I have a dog."
+                }
+              ]
+            },
+            {
+              "id": "l7",
+              "who": "partner",
+              "de": "Super! Hoffentlich ist das Wetter schön.",
+              "en": "Great! Hopefully the weather will be nice."
+            },
+            {
+              "id": "l8",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, ich hoffe, die Sonne scheint!",
+                  "en": "Yes, I hope the sun is shining!"
+                },
+                {
+                  "de": "Nein, ich brauche keine Tüte.",
+                  "en": "No, I don't need a bag."
+                },
+                {
+                  "de": "Ja, der Zug hat Verspätung.",
+                  "en": "Yes, the train is late."
+                }
+              ]
+            },
+            {
+              "id": "l9",
+              "who": "partner",
+              "de": "Dann bis Samstag! Tschüss!",
+              "en": "See you on Saturday, then! Bye!"
+            },
+            {
+              "id": "l10",
+              "who": "learner",
+              "de": "Bis Samstag! Tschüss!",
+              "en": "See you on Saturday! Bye!"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

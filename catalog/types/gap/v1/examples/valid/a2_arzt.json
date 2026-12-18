@@ -1,0 +1,13 @@
+{
+  "title": "A2: at the doctor's",
+  "level": "A2",
+  "data": {
+    "sentence": "Mir ___ der Kopf weh.",
+    "options": [
+      "tut",
+      "tue",
+      "tun"
+    ],
+    "en": "My head hurts."
+  }
+}

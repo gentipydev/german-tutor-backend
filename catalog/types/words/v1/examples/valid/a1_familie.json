@@ -1,0 +1,87 @@
+{
+  "title": "A1: the family",
+  "level": "A1",
+  "data": {
+    "words": [
+      {
+        "id": "familie",
+        "de": "Familie",
+        "pos": "noun",
+        "en": "family",
+        "drawing": "family",
+        "article": "die",
+        "plural": "Familien"
+      },
+      {
+        "id": "mutter",
+        "de": "Mutter",
+        "pos": "noun",
+        "en": "mother",
+        "drawing": "mother",
+        "article": "die",
+        "plural": "Mütter"
+      },
+      {
+        "id": "vater",
+        "de": "Vater",
+        "pos": "noun",
+        "en": "father",
+        "drawing": "father",
+        "article": "der",
+        "plural": "Väter"
+      },
+      {
+        "id": "bruder",
+        "de": "Bruder",
+        "pos": "noun",
+        "en": "brother",
+        "drawing": "brother",
+        "article": "der",
+        "plural": "Brüder"
+      },
+      {
+        "id": "schwester",
+        "de": "Schwester",
+        "pos": "noun",
+        "en": "sister",
+        "drawing": "sister",
+        "article": "die",
+        "plural": "Schwestern"
+      },
+      {
+        "id": "foto",
+        "de": "Foto",
+        "pos": "noun",
+        "en": "photo",
+        "drawing": "photo",
+        "article": "das",
+        "plural": "Fotos"
+      },
+      {
+        "id": "alt",
+        "de": "alt",
+        "pos": "adjective",
+        "en": "old",
+        "drawing": "old",
+        "example": {
+          "de": "Wie alt ist dein Bruder?",
+          "en": "How old is your brother?"
+        }
+      },
+      {
+        "id": "arbeiten",
+        "de": "arbeiten",
+        "pos": "verb",
+        "en": "to work",
+        "drawing": "work",
+        "example": {
+          "de": "Er arbeitet in Köln.",
+          "en": "He works in Cologne."
+        }
+      }
+    ]
+  },
+  "context": {
+    "topic_id": "familie"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "title": "The card's content inside the step (the card is content of its own)",
+  "data": {
+    "pattern": "word_order.verb_second",
+    "rule_de": "Das Verb steht an Position 2."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "Additional properties"
+  }
+}

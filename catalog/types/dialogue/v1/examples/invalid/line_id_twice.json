@@ -1,0 +1,63 @@
+{
+  "title": "The same id on two lines",
+  "data": {
+    "partner": {
+      "de": "Lena",
+      "en": "Lena"
+    },
+    "lines": [
+      {
+        "id": "l1",
+        "who": "partner",
+        "de": "Hallo! Ich heiße Lena. Und du?",
+        "en": "Hello! My name is Lena. And you?"
+      },
+      {
+        "id": "l1",
+        "who": "learner",
+        "choices": [
+          {
+            "de": "Hallo, Lena! Ich heiße Tom.",
+            "en": "Hello, Lena! My name is Tom."
+          },
+          {
+            "de": "Gute Nacht, Lena!",
+            "en": "Good night, Lena!"
+          },
+          {
+            "de": "Tschüss, Lena!",
+            "en": "Bye, Lena!"
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "who": "partner",
+        "de": "Bis morgen, Tom! Tschüss!",
+        "en": "See you tomorrow, Tom! Bye!"
+      },
+      {
+        "id": "l4",
+        "who": "learner",
+        "choices": [
+          {
+            "de": "Tschüss, Lena!",
+            "en": "Bye, Lena!"
+          },
+          {
+            "de": "Hallo, Lena!",
+            "en": "Hello, Lena!"
+          },
+          {
+            "de": "Guten Morgen, Lena!",
+            "en": "Good morning, Lena!"
+          }
+        ]
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "line_ids_once"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "title": "Zwei Kollegen, zwei Meinungen",
+  "text": "Jana und Murat arbeiten in derselben Firma in Köln. Seit zwei Jahren dürfen alle Mitarbeiter drei Tage pro Woche zu Hause arbeiten.\n\nJana findet das super. Sie spart jeden Tag eine Stunde Fahrzeit und kann sich die Arbeit besser einteilen. Zu Hause ist es ruhig, deshalb kann sie sich gut konzentrieren.\n\nMurat geht lieber ins Büro. Er sagt, dass er zu Hause oft allein ist und die Kollegen vermisst. Im Büro kann er Fragen schnell klären, und nach der Arbeit trennt er Beruf und Freizeit besser. Außerdem lernt er viel, wenn er erfahrenen Kollegen bei der Arbeit zuschaut.\n\nDie Firma möchte nun wissen, was die Mitarbeiter denken. Am Freitag gibt es dazu eine Besprechung.",
+  "questions": [
+    {
+      "question": "Warum kann Jana zu Hause gut arbeiten?",
+      "options": [
+        "Weil es dort ruhig ist.",
+        "Weil ihre Kollegen sie oft besuchen.",
+        "Weil sie dort einen größeren Schreibtisch hat."
+      ]
+    },
+    {
+      "question": "Was fehlt Murat zu Hause?",
+      "options": [
+        "Seine Kollegen.",
+        "Die lange Fahrt zur Arbeit.",
+        "Die Ruhe in seiner Wohnung."
+      ]
+    }
+  ]
+}

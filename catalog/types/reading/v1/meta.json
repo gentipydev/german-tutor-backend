@@ -1,0 +1,33 @@
+{
+  "type": "reading",
+  "v": 1,
+  "title": "Lesen",
+  "description": "A text to read, then questions on it, each with three answers (the right one first).",
+  "category": "presentation",
+  "binding": "free",
+  "depth": "carried",
+  "scored": true,
+  "questions": {
+    "count": "each_question",
+    "text": "Each question counts once."
+  },
+  "station": "reading",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "reduce_motion": "No motion.",
+  "screen_reader": "The text is read by paragraph; the answers are buttons.",
+  "items": null,
+  "points_at": [],
+  "german": [],
+  "rules": []
+}

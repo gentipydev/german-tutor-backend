@@ -1,0 +1,27 @@
+{
+  "title": "The same word in two pairs",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "Hallo",
+        "en": "night",
+        "drawing": "moon"
+      },
+      {
+        "de": "der Morgen",
+        "en": "morning",
+        "drawing": "sunrise"
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "every_pair_once"
+  }
+}

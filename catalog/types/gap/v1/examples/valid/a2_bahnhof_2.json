@@ -1,0 +1,13 @@
+{
+  "title": "A2: at the station",
+  "level": "A2",
+  "data": {
+    "sentence": "In Köln müssen Sie ___.",
+    "options": [
+      "umsteigen",
+      "umsteigt",
+      "umsteige"
+    ],
+    "en": "You have to change trains in Cologne."
+  }
+}

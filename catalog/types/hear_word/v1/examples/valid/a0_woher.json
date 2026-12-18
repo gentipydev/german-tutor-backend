@@ -1,0 +1,145 @@
+{
+  "title": "A0: a word of „Woher kommst du?“",
+  "level": "A0",
+  "data": {
+    "word": "sprache",
+    "options": [
+      "sprache",
+      "land",
+      "stadt"
+    ]
+  },
+  "context": {
+    "topic_id": "woher",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "land",
+              "de": "Land",
+              "pos": "noun",
+              "en": "country",
+              "drawing": "globe",
+              "article": "das",
+              "plural": "Länder"
+            },
+            {
+              "id": "stadt",
+              "de": "Stadt",
+              "pos": "noun",
+              "en": "city, town",
+              "drawing": "city",
+              "article": "die",
+              "plural": "Städte"
+            },
+            {
+              "id": "sprache",
+              "de": "Sprache",
+              "pos": "noun",
+              "en": "language",
+              "drawing": "speech",
+              "article": "die",
+              "plural": "Sprachen"
+            },
+            {
+              "id": "woher",
+              "de": "woher",
+              "pos": "adverb",
+              "en": "where from",
+              "drawing": "where_from",
+              "example": {
+                "de": "Woher kommst du?",
+                "en": "Where are you from?"
+              }
+            },
+            {
+              "id": "kommen",
+              "de": "kommen",
+              "pos": "verb",
+              "en": "to come",
+              "drawing": "come_from",
+              "example": {
+                "de": "Ich komme aus Spanien.",
+                "en": "I'm from Spain."
+              }
+            },
+            {
+              "id": "wohnen",
+              "de": "wohnen",
+              "pos": "verb",
+              "en": "to live",
+              "drawing": "house",
+              "example": {
+                "de": "Ich wohne in Berlin.",
+                "en": "I live in Berlin."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Ana",
+            "en": "Ana"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Hallo! Woher kommst du?",
+              "en": "Hello! Where are you from?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ich komme aus Spanien.",
+                  "en": "I'm from Spain."
+                },
+                {
+                  "de": "Ich heiße Tom.",
+                  "en": "My name is Tom."
+                },
+                {
+                  "de": "Danke, gut.",
+                  "en": "Fine, thanks."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Toll! Und wo wohnst du?",
+              "en": "Great! And where do you live?"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ich wohne in Berlin.",
+                  "en": "I live in Berlin."
+                },
+                {
+                  "de": "Einen Kaffee, bitte.",
+                  "en": "A coffee, please."
+                },
+                {
+                  "de": "Tschüss, Ana!",
+                  "en": "Bye, Ana!"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Six pairs (three to five)",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "die Nacht",
+        "en": "night",
+        "drawing": "moon"
+      },
+      {
+        "de": "der Morgen",
+        "en": "morning",
+        "drawing": "sunrise"
+      },
+      {
+        "de": "Wort 0",
+        "en": "word 0",
+        "drawing": "drawing_0"
+      },
+      {
+        "de": "Wort 1",
+        "en": "word 1",
+        "drawing": "drawing_1"
+      },
+      {
+        "de": "Wort 2",
+        "en": "word 2",
+        "drawing": "drawing_2"
+      }
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too long",
+    "path": "pairs"
+  }
+}

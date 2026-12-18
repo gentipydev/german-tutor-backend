@@ -1,0 +1,64 @@
+{
+  "type": "dialogue",
+  "v": 1,
+  "title": "Dialog",
+  "description": "A conversation as a chat: the partner's lines on one side, the learner's on the other. Where the learner has a choice, three replies stand on their side; the right one flies into the chat.",
+  "category": "scene",
+  "binding": "bound",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "each_choice",
+    "text": "Each reply the learner picks counts once."
+  },
+  "station": "dialogue",
+  "needs": {
+    "drawings": "no",
+    "audio": "optional",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "Lines and the picked reply appear in place, without flying.",
+  "screen_reader": "Each line is read with who says it; the replies are buttons, read in the order shown.",
+  "items": {
+    "path": "lines[]",
+    "id": "id",
+    "clip": "l"
+  },
+  "points_at": [],
+  "german": [
+    "lines[].de",
+    "lines[].choices[].de"
+  ],
+  "rules": [
+    {
+      "name": "three_different_replies",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The three replies at a choice are different."
+    },
+    {
+      "name": "one_to_four_choices",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A dialogue asks for the learner's reply one to four times."
+    },
+    {
+      "name": "partner_first",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The partner speaks first."
+    },
+    {
+      "name": "line_ids_once",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Every line id is there once."
+    }
+  ]
+}

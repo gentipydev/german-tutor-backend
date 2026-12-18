@@ -1,0 +1,24 @@
+{
+  "title": "A1: words and meanings",
+  "level": "A1",
+  "data": {
+    "pairs": [
+      {
+        "de": "das Brot",
+        "en": "bread"
+      },
+      {
+        "de": "der Kuchen",
+        "en": "cake"
+      },
+      {
+        "de": "die Tüte",
+        "en": "bag"
+      },
+      {
+        "de": "bezahlen",
+        "en": "to pay"
+      }
+    ]
+  }
+}

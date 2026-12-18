@@ -1,0 +1,13 @@
+{
+  "title": "A1: at the baker's",
+  "level": "A1",
+  "data": {
+    "sentence": "___ ___ ___ zwei Brötchen, bitte.",
+    "tiles": [
+      "Ich",
+      "hätte",
+      "gern"
+    ],
+    "en": "I'd like two rolls, please."
+  }
+}

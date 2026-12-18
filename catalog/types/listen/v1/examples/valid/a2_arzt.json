@@ -1,0 +1,233 @@
+{
+  "title": "A2: at the doctor's",
+  "level": "A2",
+  "data": {},
+  "context": {
+    "topic_id": "arzt",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "termin",
+              "de": "Termin",
+              "pos": "noun",
+              "en": "appointment",
+              "drawing": "appointment",
+              "article": "der",
+              "plural": "Termine"
+            },
+            {
+              "id": "fieber",
+              "de": "Fieber",
+              "pos": "noun",
+              "en": "fever",
+              "drawing": "fever",
+              "article": "das"
+            },
+            {
+              "id": "husten",
+              "de": "Husten",
+              "pos": "noun",
+              "en": "cough",
+              "drawing": "cough",
+              "article": "der"
+            },
+            {
+              "id": "kopf",
+              "de": "Kopf",
+              "pos": "noun",
+              "en": "head",
+              "drawing": "head",
+              "article": "der",
+              "plural": "Köpfe"
+            },
+            {
+              "id": "rezept",
+              "de": "Rezept",
+              "pos": "noun",
+              "en": "prescription",
+              "drawing": "prescription",
+              "article": "das",
+              "plural": "Rezepte"
+            },
+            {
+              "id": "tablette",
+              "de": "Tablette",
+              "pos": "noun",
+              "en": "tablet",
+              "drawing": "tablet",
+              "article": "die",
+              "plural": "Tabletten"
+            },
+            {
+              "id": "apotheke",
+              "de": "Apotheke",
+              "pos": "noun",
+              "en": "pharmacy",
+              "drawing": "pharmacy",
+              "article": "die",
+              "plural": "Apotheken"
+            },
+            {
+              "id": "krank",
+              "de": "krank",
+              "pos": "adjective",
+              "en": "ill, sick",
+              "drawing": "ill",
+              "example": {
+                "de": "Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+                "en": "Please stay at home until Friday, because you're still ill."
+              }
+            },
+            {
+              "id": "wehtun",
+              "de": "wehtun",
+              "pos": "verb",
+              "en": "to hurt",
+              "drawing": "hurt",
+              "example": {
+                "de": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+                "en": "Yes, my head hurts, and I'm very tired."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Ärztin",
+            "en": "Doctor"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Guten Tag! Was fehlt Ihnen denn?",
+              "en": "Hello! What seems to be the matter?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ich habe seit gestern Fieber und starken Husten.",
+                  "en": "I've had a fever and a bad cough since yesterday."
+                },
+                {
+                  "de": "Ich hätte gern zwei Brötchen.",
+                  "en": "I'd like two rolls."
+                },
+                {
+                  "de": "Mir geht es sehr gut, danke.",
+                  "en": "I'm very well, thank you."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Das tut mir leid. Haben Sie schon etwas gegen das Fieber genommen?",
+              "en": "I'm sorry. Have you taken anything for the fever yet?"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "de": "Ja, gestern Abend habe ich eine Tablette genommen.",
+              "en": "Yes, I took a tablet last night."
+            },
+            {
+              "id": "l5",
+              "who": "partner",
+              "de": "Gut. Tut Ihnen auch etwas weh?",
+              "en": "Good. Does anything hurt as well?"
+            },
+            {
+              "id": "l6",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+                  "en": "Yes, my head hurts, and I'm very tired."
+                },
+                {
+                  "de": "Ja, ich gehe am Samstag ins Kino.",
+                  "en": "Yes, I'm going to the cinema on Saturday."
+                },
+                {
+                  "de": "Nein, ich hätte gern ein Stück Kuchen.",
+                  "en": "No, I'd like a piece of cake."
+                }
+              ]
+            },
+            {
+              "id": "l7",
+              "who": "partner",
+              "de": "Ich schreibe Ihnen ein Rezept. Nehmen Sie die Tabletten dreimal am Tag nach dem Essen.",
+              "en": "I'll write you a prescription. Take the tablets three times a day after meals."
+            },
+            {
+              "id": "l8",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Bekomme ich die Tabletten in jeder Apotheke?",
+                  "en": "Can I get the tablets at any pharmacy?"
+                },
+                {
+                  "de": "Wie viel kostet ein Stück Kuchen?",
+                  "en": "How much is a piece of cake?"
+                },
+                {
+                  "de": "Fährt der Zug von Gleis 7?",
+                  "en": "Does the train leave from platform 7?"
+                }
+              ]
+            },
+            {
+              "id": "l9",
+              "who": "partner",
+              "de": "Ja, natürlich. Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+              "en": "Yes, of course. Please stay at home until Friday, because you're still ill."
+            },
+            {
+              "id": "l10",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Gut, das mache ich. Vielen Dank!",
+                  "en": "All right, I'll do that. Thank you very much!"
+                },
+                {
+                  "de": "Nein, ich habe keinen Hunger.",
+                  "en": "No, I'm not hungry."
+                },
+                {
+                  "de": "Ja, das macht 6,20 Euro.",
+                  "en": "Yes, that comes to 6.20 euros."
+                }
+              ]
+            },
+            {
+              "id": "l11",
+              "who": "partner",
+              "de": "Gerne. Gute Besserung!",
+              "en": "You're welcome. Get well soon!"
+            },
+            {
+              "id": "l12",
+              "who": "learner",
+              "de": "Danke! Auf Wiedersehen!",
+              "en": "Thanks! Goodbye!"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

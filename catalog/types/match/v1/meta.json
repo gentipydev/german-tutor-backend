@@ -1,0 +1,47 @@
+{
+  "type": "match",
+  "v": 1,
+  "title": "Zuordnen",
+  "description": "Words on one side, their meanings (or drawings) on the other; the learner taps one of each to pair them.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "each_pair",
+    "text": "Each pair counts once."
+  },
+  "station": "exercises",
+  "needs": {
+    "drawings": "optional",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "A pair settles without motion.",
+  "screen_reader": "Both columns are buttons; a drawing is read as its meaning.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "pairs[].de"
+  ],
+  "rules": [
+    {
+      "name": "every_pair_once",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Every word and every meaning is there once."
+    },
+    {
+      "name": "a_drawing_for_every_pair",
+      "severity": "error",
+      "scope": "piece",
+      "text": "In a picture match every pair has a drawing of its own."
+    }
+  ]
+}

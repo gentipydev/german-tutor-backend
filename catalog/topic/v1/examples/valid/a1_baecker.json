@@ -1,0 +1,391 @@
+{
+  "title": "A1: a unit with its grammar card",
+  "level": "A1",
+  "data": {
+    "id": "baecker",
+    "level": "A1",
+    "format": "training",
+    "title_de": "Beim Bäcker",
+    "title_en": "At the bakery",
+    "blurb_de": "Brot und Brötchen kaufen",
+    "blurb_en": "Buying bread and rolls",
+    "drawing": "bakery",
+    "minutes": 4,
+    "course": {
+      "unit": 1,
+      "mission": {
+        "role": {
+          "m": "Verkäufer",
+          "f": "Verkäuferin",
+          "en": "shop assistant"
+        },
+        "situation": {
+          "de": "Du bist in der Bäckerei und kaufst Brot und Brötchen.",
+          "en": "You're at the bakery, buying bread and rolls."
+        },
+        "phrases": [
+          {
+            "de": "Ich hätte gern …",
+            "en": "I'd like …"
+          },
+          {
+            "de": "Kann ich mit Karte bezahlen?",
+            "en": "Can I pay by card?"
+          },
+          {
+            "de": "Danke, Ihnen auch!",
+            "en": "Thanks, you too!"
+          }
+        ],
+        "opening": {
+          "m": "Wir spielen: Du bist in der Bäckerei, ich bin der Verkäufer.",
+          "f": "Wir spielen: Du bist in der Bäckerei, ich bin die Verkäuferin."
+        }
+      }
+    }
+  },
+  "pieces": [
+    {
+      "type": "words",
+      "v": 1,
+      "data": {
+        "words": [
+          {
+            "id": "brot",
+            "de": "Brot",
+            "article": "das",
+            "pos": "noun",
+            "plural": "Brote",
+            "en": "bread",
+            "drawing": "loaf"
+          },
+          {
+            "id": "broetchen",
+            "de": "Brötchen",
+            "article": "das",
+            "pos": "noun",
+            "plural": "Brötchen",
+            "en": "bread roll",
+            "drawing": "roll"
+          },
+          {
+            "id": "brezel",
+            "de": "Brezel",
+            "article": "die",
+            "pos": "noun",
+            "plural": "Brezeln",
+            "en": "pretzel",
+            "drawing": "pretzel"
+          },
+          {
+            "id": "kuchen",
+            "de": "Kuchen",
+            "article": "der",
+            "pos": "noun",
+            "plural": "Kuchen",
+            "en": "cake",
+            "drawing": "cake"
+          },
+          {
+            "id": "stueck",
+            "de": "Stück",
+            "article": "das",
+            "pos": "noun",
+            "plural": "Stücke",
+            "en": "piece",
+            "drawing": "piece"
+          },
+          {
+            "id": "tuete",
+            "de": "Tüte",
+            "article": "die",
+            "pos": "noun",
+            "plural": "Tüten",
+            "en": "bag",
+            "drawing": "paper_bag"
+          },
+          {
+            "id": "bezahlen",
+            "de": "bezahlen",
+            "pos": "verb",
+            "en": "to pay",
+            "drawing": "pay",
+            "example": {
+              "de": "Kann ich mit Karte bezahlen?",
+              "en": "Can I pay by card?"
+            }
+          },
+          {
+            "id": "ich_haette_gern",
+            "de": "Ich hätte gern",
+            "pos": "phrase",
+            "en": "I'd like",
+            "drawing": "order",
+            "example": {
+              "de": "Ich hätte gern vier Brötchen, bitte.",
+              "en": "I'd like four rolls, please."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "listen",
+      "v": 1,
+      "data": {},
+      "optional": true
+    },
+    {
+      "type": "dialogue",
+      "v": 1,
+      "data": {
+        "partner": {
+          "de": "Verkäuferin",
+          "en": "Shop assistant"
+        },
+        "lines": [
+          {
+            "id": "l1",
+            "who": "partner",
+            "de": "Guten Morgen! Was darf es sein?",
+            "en": "Good morning! What can I get you?"
+          },
+          {
+            "id": "l2",
+            "who": "learner",
+            "choices": [
+              {
+                "de": "Guten Morgen! Ich hätte gern vier Brötchen, bitte.",
+                "en": "Good morning! I'd like four rolls, please."
+              },
+              {
+                "de": "Gute Nacht! Bis morgen.",
+                "en": "Good night! See you tomorrow."
+              },
+              {
+                "de": "Ich komme aus Spanien.",
+                "en": "I'm from Spain."
+              }
+            ]
+          },
+          {
+            "id": "l3",
+            "who": "partner",
+            "de": "Gern. Sonst noch etwas?",
+            "en": "Sure. Anything else?"
+          },
+          {
+            "id": "l4",
+            "who": "learner",
+            "choices": [
+              {
+                "de": "Ja, eine Brezel und ein Stück Kuchen, bitte.",
+                "en": "Yes, a pretzel and a piece of cake, please."
+              },
+              {
+                "de": "Ja, ich wohne hier.",
+                "en": "Yes, I live here."
+              },
+              {
+                "de": "Wie spät ist es?",
+                "en": "What time is it?"
+              }
+            ]
+          },
+          {
+            "id": "l5",
+            "who": "partner",
+            "de": "Alles klar. Das macht dann 6,20 Euro.",
+            "en": "All right. That comes to 6.20 euros."
+          },
+          {
+            "id": "l6",
+            "who": "learner",
+            "choices": [
+              {
+                "de": "Kann ich mit Karte bezahlen?",
+                "en": "Can I pay by card?"
+              },
+              {
+                "de": "Ich habe Hunger.",
+                "en": "I'm hungry."
+              },
+              {
+                "de": "Wo ist der Bahnhof?",
+                "en": "Where is the station?"
+              }
+            ]
+          },
+          {
+            "id": "l7",
+            "who": "partner",
+            "de": "Ja, natürlich. Brauchen Sie eine Tüte?",
+            "en": "Yes, of course. Do you need a bag?"
+          },
+          {
+            "id": "l8",
+            "who": "learner",
+            "choices": [
+              {
+                "de": "Nein, danke. Ich habe eine Tasche dabei.",
+                "en": "No, thanks. I've got a bag with me."
+              },
+              {
+                "de": "Ja, ich brauche einen Arzt.",
+                "en": "Yes, I need a doctor."
+              },
+              {
+                "de": "Nein, ich trinke keinen Kaffee.",
+                "en": "No, I don't drink coffee."
+              }
+            ]
+          },
+          {
+            "id": "l9",
+            "who": "partner",
+            "de": "Vielen Dank! Einen schönen Tag noch!",
+            "en": "Thank you! Have a nice day!"
+          },
+          {
+            "id": "l10",
+            "who": "learner",
+            "de": "Danke, Ihnen auch! Tschüss!",
+            "en": "Thanks, you too! Bye!"
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "data": {
+        "sentence": "Ich ___ gern ein Brot.",
+        "options": [
+          "hätte",
+          "hat",
+          "hätten"
+        ],
+        "en": "I'd like a loaf of bread."
+      }
+    },
+    {
+      "type": "article",
+      "v": 1,
+      "data": {
+        "noun": "Brezel",
+        "article": "die",
+        "en": "the pretzel"
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "data": {
+        "sentence": "___ ___ ___ zwei Brötchen, bitte.",
+        "tiles": [
+          "Ich",
+          "hätte",
+          "gern"
+        ],
+        "en": "I'd like two rolls, please."
+      }
+    },
+    {
+      "type": "hear_pick",
+      "v": 1,
+      "data": {
+        "line": "l5",
+        "options": [
+          "Alles klar. Das macht dann 6,20 Euro.",
+          "Alles klar. Das macht dann 6,12 Euro.",
+          "Alles klar. Das macht dann 16,20 Euro."
+        ],
+        "en": "All right. That comes to 6.20 euros."
+      },
+      "optional": true
+    },
+    {
+      "type": "match",
+      "v": 1,
+      "data": {
+        "pairs": [
+          {
+            "de": "das Brot",
+            "en": "bread"
+          },
+          {
+            "de": "der Kuchen",
+            "en": "cake"
+          },
+          {
+            "de": "die Tüte",
+            "en": "bag"
+          },
+          {
+            "de": "bezahlen",
+            "en": "to pay"
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "data": {
+        "sentence": "Das ___ 6,20 Euro.",
+        "options": [
+          "macht",
+          "mache",
+          "machst"
+        ],
+        "en": "That comes to 6.20 euros."
+      }
+    },
+    {
+      "type": "article",
+      "v": 1,
+      "data": {
+        "noun": "Kuchen",
+        "article": "der",
+        "en": "the cake"
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "data": {
+        "sentence": "___ ___ ___ mit Karte bezahlen?",
+        "tiles": [
+          "Kann",
+          "ich",
+          "hier"
+        ],
+        "en": "Can I pay by card here?"
+      }
+    },
+    {
+      "type": "hear_build",
+      "v": 1,
+      "data": {
+        "line": "l6",
+        "sentence": "___ ___ ___ ___?",
+        "tiles": [
+          "Kann",
+          "ich",
+          "mit Karte",
+          "bezahlen"
+        ],
+        "en": "Can I pay by card?"
+      },
+      "optional": true
+    },
+    {
+      "type": "grammar",
+      "v": 1,
+      "data": {
+        "pattern": "case.accusative"
+      },
+      "optional": true
+    }
+  ]
+}

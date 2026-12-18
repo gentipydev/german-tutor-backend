@@ -1,0 +1,18 @@
+{
+  "title": "A skill the type doesn't know",
+  "data": {
+    "sentence": "Ich ___ Tom.",
+    "options": [
+      "heiße",
+      "heißt",
+      "heißen"
+    ],
+    "en": "My name is Tom.",
+    "skill": "grammar"
+  },
+  "error": {
+    "by": "schema",
+    "contains": "is not one of",
+    "path": "skill"
+  }
+}

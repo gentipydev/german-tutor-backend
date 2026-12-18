@@ -1,0 +1,193 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/topic/v1/schema.json",
+  "title": "Thema",
+  "description": "A topic's own fields. Its steps are pieces, put in order by topic_pieces.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "level",
+    "title_de",
+    "title_en",
+    "blurb_de",
+    "blurb_en",
+    "drawing",
+    "minutes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,40}$",
+      "description": "Learners' results, recordings and review cards are named after it: it never changes."
+    },
+    "level": {
+      "type": "string",
+      "enum": [
+        "A0",
+        "A1",
+        "A2",
+        "B1",
+        "B2",
+        "C1",
+        "C2"
+      ]
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "training",
+        "prepare"
+      ],
+      "description": "training (A0 to A2): words, dialogue, exercises. prepare (B1 to C2): a text, expressions, exercises, arguments."
+    },
+    "title_de": {
+      "$ref": "#/definitions/short"
+    },
+    "title_en": {
+      "$ref": "#/definitions/short"
+    },
+    "blurb_de": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "blurb_en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "drawing": {
+      "$ref": "#/definitions/drawing_id"
+    },
+    "minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unit",
+        "mission"
+      ],
+      "properties": {
+        "unit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "mission": {
+          "$ref": "#/definitions/a_mission"
+        }
+      },
+      "description": "As a unit of the course (A0 to A2): its place in its level (1 is the first) and the mission of its Sprechzeit. Left out for a topic outside the course."
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "drawing_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,40}$"
+    },
+    "a_mission": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "situation",
+        "phrases",
+        "opening"
+      ],
+      "properties": {
+        "role": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "m",
+            "f",
+            "en"
+          ],
+          "properties": {
+            "m": {
+              "$ref": "#/definitions/short"
+            },
+            "f": {
+              "$ref": "#/definitions/short"
+            },
+            "en": {
+              "$ref": "#/definitions/short"
+            }
+          },
+          "description": "Who the tutor plays: the noun alone, as a masculine and a feminine tutor says it."
+        },
+        "situation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "de",
+            "en"
+          ],
+          "properties": {
+            "de": {
+              "$ref": "#/definitions/text"
+            },
+            "en": {
+              "$ref": "#/definitions/text"
+            }
+          },
+          "description": "The scene, as the learner reads it."
+        },
+        "phrases": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "de",
+              "en"
+            ],
+            "properties": {
+              "de": {
+                "$ref": "#/definitions/short"
+              },
+              "en": {
+                "$ref": "#/definitions/short"
+              }
+            }
+          },
+          "description": "Three things the learner should manage to say."
+        },
+        "opening": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "m",
+            "f"
+          ],
+          "properties": {
+            "m": {
+              "$ref": "#/definitions/text"
+            },
+            "f": {
+              "$ref": "#/definitions/text"
+            }
+          },
+          "description": "The one sentence the tutor sets the scene with (m, f)."
+        }
+      }
+    }
+  }
+}

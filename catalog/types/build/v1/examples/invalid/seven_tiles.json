@@ -1,0 +1,21 @@
+{
+  "title": "Seven tiles (two to six)",
+  "data": {
+    "sentence": "___ ___ ___ ___ ___ ___ ___",
+    "tiles": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e",
+      "f",
+      "g"
+    ],
+    "en": "I'd like two rolls, please."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too long",
+    "path": "tiles"
+  }
+}

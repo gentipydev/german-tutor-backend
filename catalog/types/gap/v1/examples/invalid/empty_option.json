@@ -1,0 +1,17 @@
+{
+  "title": "An empty option",
+  "data": {
+    "sentence": "Ich ___ Tom.",
+    "options": [
+      "heiße",
+      "",
+      "heißen"
+    ],
+    "en": "My name is Tom."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "",
+    "path": "options[1]"
+  }
+}

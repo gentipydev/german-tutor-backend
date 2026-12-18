@@ -1,0 +1,94 @@
+{
+  "title": "A2: nine words at the doctor's",
+  "level": "A2",
+  "data": {
+    "words": [
+      {
+        "id": "termin",
+        "de": "Termin",
+        "pos": "noun",
+        "en": "appointment",
+        "drawing": "appointment",
+        "article": "der",
+        "plural": "Termine"
+      },
+      {
+        "id": "fieber",
+        "de": "Fieber",
+        "pos": "noun",
+        "en": "fever",
+        "drawing": "fever",
+        "article": "das"
+      },
+      {
+        "id": "husten",
+        "de": "Husten",
+        "pos": "noun",
+        "en": "cough",
+        "drawing": "cough",
+        "article": "der"
+      },
+      {
+        "id": "kopf",
+        "de": "Kopf",
+        "pos": "noun",
+        "en": "head",
+        "drawing": "head",
+        "article": "der",
+        "plural": "Köpfe"
+      },
+      {
+        "id": "rezept",
+        "de": "Rezept",
+        "pos": "noun",
+        "en": "prescription",
+        "drawing": "prescription",
+        "article": "das",
+        "plural": "Rezepte"
+      },
+      {
+        "id": "tablette",
+        "de": "Tablette",
+        "pos": "noun",
+        "en": "tablet",
+        "drawing": "tablet",
+        "article": "die",
+        "plural": "Tabletten"
+      },
+      {
+        "id": "apotheke",
+        "de": "Apotheke",
+        "pos": "noun",
+        "en": "pharmacy",
+        "drawing": "pharmacy",
+        "article": "die",
+        "plural": "Apotheken"
+      },
+      {
+        "id": "krank",
+        "de": "krank",
+        "pos": "adjective",
+        "en": "ill, sick",
+        "drawing": "ill",
+        "example": {
+          "de": "Bleiben Sie bitte bis Freitag zu Hause, weil Sie noch krank sind.",
+          "en": "Please stay at home until Friday, because you're still ill."
+        }
+      },
+      {
+        "id": "wehtun",
+        "de": "wehtun",
+        "pos": "verb",
+        "en": "to hurt",
+        "drawing": "hurt",
+        "example": {
+          "de": "Ja, mir tut der Kopf weh, und ich bin sehr müde.",
+          "en": "Yes, my head hurts, and I'm very tired."
+        }
+      }
+    ]
+  },
+  "context": {
+    "topic_id": "arzt"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "words": [
+    {
+      "id": "brot",
+      "de": "Brot",
+      "article": "das",
+      "pos": "noun",
+      "plural": "Brote",
+      "en": "bread",
+      "drawing": "bread"
+    },
+    {
+      "id": "kaese",
+      "de": "Käse",
+      "article": "der",
+      "pos": "noun",
+      "en": "cheese"
+    },
+    {
+      "id": "milch",
+      "de": "Milch",
+      "article": "die",
+      "pos": "noun",
+      "en": "milk"
+    },
+    {
+      "id": "kaufen",
+      "de": "kaufen",
+      "pos": "verb",
+      "en": "to buy",
+      "example": {
+        "de": "Ich kaufe ein Brot.",
+        "en": "I'm buying a loaf of bread."
+      }
+    },
+    {
+      "id": "bitte",
+      "de": "bitte",
+      "pos": "other",
+      "en": "please"
+    }
+  ]
+}

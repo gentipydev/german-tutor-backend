@@ -1,0 +1,15 @@
+{
+  "title": "One tile (two to six)",
+  "data": {
+    "sentence": "___ Brötchen.",
+    "tiles": [
+      "Ich"
+    ],
+    "en": "I'd like two rolls, please."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too short",
+    "path": "tiles"
+  }
+}

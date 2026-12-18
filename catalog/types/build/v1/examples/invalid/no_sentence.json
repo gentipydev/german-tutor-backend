@@ -1,0 +1,15 @@
+{
+  "title": "No sentence",
+  "data": {
+    "tiles": [
+      "Ich",
+      "hätte",
+      "gern"
+    ],
+    "en": "I'd like two rolls, please."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "required"
+  }
+}

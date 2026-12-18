@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/argue/v1/schema.json",
+  "title": "Argumente",
+  "description": "Six points on a question, three for each of two views.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question",
+    "points",
+    "sides"
+  ],
+  "properties": {
+    "question": {
+      "$ref": "#/definitions/text"
+    },
+    "points": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/definitions/a_point"
+      }
+    },
+    "sides": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/definitions/a_side"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "a_point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "de",
+        "after"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]{0,7}$"
+        },
+        "de": {
+          "$ref": "#/definitions/text"
+        },
+        "after": {
+          "$ref": "#/definitions/text"
+        }
+      }
+    },
+    "a_side": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "view",
+        "points",
+        "conclusion",
+        "connectors"
+      ],
+      "properties": {
+        "view": {
+          "$ref": "#/definitions/short"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "string"
+          }
+        },
+        "conclusion": {
+          "type": "string"
+        },
+        "connectors": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "$ref": "#/definitions/short"
+          }
+        }
+      }
+    }
+  }
+}

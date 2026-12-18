@@ -1,0 +1,13 @@
+{
+  "title": "A1: from the grammar card „Verb an Position 2“",
+  "level": "A1",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Morgen fahre ich nach Berlin.",
+      "Morgen ich fahre nach Berlin.",
+      "Morgen nach Berlin ich fahre."
+    ],
+    "en": "Tomorrow I'm going to Berlin."
+  }
+}

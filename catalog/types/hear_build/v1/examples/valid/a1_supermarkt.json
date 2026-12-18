@@ -1,0 +1,222 @@
+{
+  "title": "A1: at the supermarket",
+  "level": "A1",
+  "data": {
+    "line": "l5",
+    "sentence": "___ ___ ___ ___.",
+    "tiles": [
+      "Der Käse",
+      "ist",
+      "hier",
+      "links"
+    ],
+    "en": "The cheese is here on the left."
+  },
+  "context": {
+    "topic_id": "supermarkt",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "apfel",
+              "de": "Apfel",
+              "pos": "noun",
+              "en": "apple",
+              "drawing": "apple",
+              "article": "der",
+              "plural": "Äpfel"
+            },
+            {
+              "id": "kaese",
+              "de": "Käse",
+              "pos": "noun",
+              "en": "cheese",
+              "drawing": "cheese",
+              "article": "der"
+            },
+            {
+              "id": "ei",
+              "de": "Ei",
+              "pos": "noun",
+              "en": "egg",
+              "drawing": "egg",
+              "article": "das",
+              "plural": "Eier"
+            },
+            {
+              "id": "milch",
+              "de": "Milch",
+              "pos": "noun",
+              "en": "milk",
+              "drawing": "milk",
+              "article": "die"
+            },
+            {
+              "id": "kasse",
+              "de": "Kasse",
+              "pos": "noun",
+              "en": "checkout, till",
+              "drawing": "till",
+              "article": "die",
+              "plural": "Kassen"
+            },
+            {
+              "id": "karte",
+              "de": "Karte",
+              "pos": "noun",
+              "en": "card",
+              "drawing": "card",
+              "article": "die",
+              "plural": "Karten"
+            },
+            {
+              "id": "kaufen",
+              "de": "kaufen",
+              "pos": "verb",
+              "en": "to buy",
+              "drawing": "basket",
+              "example": {
+                "de": "Ich kaufe noch Äpfel.",
+                "en": "I'll get some apples too."
+              }
+            },
+            {
+              "id": "wo_finde_ich",
+              "de": "Wo finde ich …?",
+              "pos": "phrase",
+              "en": "Where can I find …?",
+              "drawing": "search",
+              "example": {
+                "de": "Wo finde ich die Eier?",
+                "en": "Where can I find the eggs?"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Verkäufer",
+            "en": "Shop assistant"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Kann ich Ihnen helfen?",
+              "en": "Can I help you?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, bitte. Wo finde ich die Eier?",
+                  "en": "Yes, please. Where can I find the eggs?"
+                },
+                {
+                  "de": "Ja, ich komme aus Spanien.",
+                  "en": "Yes, I'm from Spain."
+                },
+                {
+                  "de": "Nein, ich habe keine Schwester.",
+                  "en": "No, I don't have a sister."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Die Eier sind dort, neben der Milch.",
+              "en": "The eggs are over there, next to the milk."
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Danke! Und wo ist der Käse?",
+                  "en": "Thanks! And where is the cheese?"
+                },
+                {
+                  "de": "Danke! Wie alt sind Sie?",
+                  "en": "Thanks! How old are you?"
+                },
+                {
+                  "de": "Danke! Gute Nacht!",
+                  "en": "Thanks! Good night!"
+                }
+              ]
+            },
+            {
+              "id": "l5",
+              "who": "partner",
+              "de": "Der Käse ist hier links.",
+              "en": "The cheese is here on the left."
+            },
+            {
+              "id": "l6",
+              "who": "learner",
+              "de": "Danke! Ich kaufe noch Äpfel.",
+              "en": "Thanks! I'll get some apples too."
+            },
+            {
+              "id": "l7",
+              "who": "partner",
+              "de": "Zahlen Sie bar oder mit Karte?",
+              "en": "Are you paying cash or by card?"
+            },
+            {
+              "id": "l8",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Mit Karte, bitte.",
+                  "en": "By card, please."
+                },
+                {
+                  "de": "Mit Milch, bitte.",
+                  "en": "With milk, please."
+                },
+                {
+                  "de": "Mit dem Zug, bitte.",
+                  "en": "By train, please."
+                }
+              ]
+            },
+            {
+              "id": "l9",
+              "who": "partner",
+              "de": "Das macht 12,40 Euro.",
+              "en": "That comes to 12.40 euros."
+            },
+            {
+              "id": "l10",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Hier, bitte. Auf Wiedersehen!",
+                  "en": "Here you are. Goodbye!"
+                },
+                {
+                  "de": "Zwölf Äpfel, bitte.",
+                  "en": "Twelve apples, please."
+                },
+                {
+                  "de": "Wo ist der Bahnhof?",
+                  "en": "Where is the station?"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

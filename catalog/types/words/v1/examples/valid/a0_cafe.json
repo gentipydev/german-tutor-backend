@@ -1,0 +1,64 @@
+{
+  "title": "A0: in the café",
+  "level": "A0",
+  "data": {
+    "words": [
+      {
+        "id": "kaffee",
+        "de": "Kaffee",
+        "pos": "noun",
+        "en": "coffee",
+        "drawing": "coffee",
+        "article": "der",
+        "plural": "Kaffees"
+      },
+      {
+        "id": "tee",
+        "de": "Tee",
+        "pos": "noun",
+        "en": "tea",
+        "drawing": "tea",
+        "article": "der",
+        "plural": "Tees"
+      },
+      {
+        "id": "milch",
+        "de": "Milch",
+        "pos": "noun",
+        "en": "milk",
+        "drawing": "milk",
+        "article": "die"
+      },
+      {
+        "id": "zucker",
+        "de": "Zucker",
+        "pos": "noun",
+        "en": "sugar",
+        "drawing": "sugar",
+        "article": "der"
+      },
+      {
+        "id": "wasser",
+        "de": "Wasser",
+        "pos": "noun",
+        "en": "water",
+        "drawing": "water",
+        "article": "das"
+      },
+      {
+        "id": "bitte",
+        "de": "bitte",
+        "pos": "adverb",
+        "en": "please",
+        "drawing": "please",
+        "example": {
+          "de": "Einen Kaffee, bitte.",
+          "en": "A coffee, please."
+        }
+      }
+    ]
+  },
+  "context": {
+    "topic_id": "cafe"
+  }
+}

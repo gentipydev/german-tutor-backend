@@ -1,0 +1,39 @@
+{
+  "title": "No point where the learner picks a reply",
+  "data": {
+    "partner": {
+      "de": "Lena",
+      "en": "Lena"
+    },
+    "lines": [
+      {
+        "id": "l1",
+        "who": "partner",
+        "de": "Hallo! Ich heiße Lena. Und du?",
+        "en": "Hello! My name is Lena. And you?"
+      },
+      {
+        "id": "l2",
+        "who": "learner",
+        "de": "Hallo, Lena! Ich heiße Tom.",
+        "en": "Hello, Lena! My name is Tom."
+      },
+      {
+        "id": "l3",
+        "who": "partner",
+        "de": "Bis morgen, Tom! Tschüss!",
+        "en": "See you tomorrow, Tom! Bye!"
+      },
+      {
+        "id": "l4",
+        "who": "learner",
+        "de": "Tschüss, Lena!",
+        "en": "Bye, Lena!"
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "one_to_four_choices"
+  }
+}

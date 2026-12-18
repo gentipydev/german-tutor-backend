@@ -1,0 +1,65 @@
+{
+  "type": "words",
+  "v": 1,
+  "title": "Wörter",
+  "description": "The key words of a topic, as tiles with their drawings. A tap opens a word's plate: its article in its colour, its plural, what it means, and for a verb or phrase the sentence that uses it. In a unit every word can be heard.",
+  "category": "presentation",
+  "binding": "bound",
+  "depth": "full",
+  "scored": false,
+  "questions": {
+    "count": "none",
+    "text": "The words are only met; nothing is scored."
+  },
+  "station": "words",
+  "needs": {
+    "drawings": "optional",
+    "audio": "optional",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "The plate appears without its opening motion.",
+  "screen_reader": "Each tile reads the word with its article, then its meaning.",
+  "items": {
+    "path": "words[]",
+    "id": "id",
+    "clip": "w"
+  },
+  "points_at": [],
+  "german": [
+    "words[].de",
+    "words[].plural",
+    "words[].example.de"
+  ],
+  "rules": [
+    {
+      "name": "every_word_once",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Every word is there once."
+    },
+    {
+      "name": "word_ids_once",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Every word id is there once."
+    },
+    {
+      "name": "article_fits",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The article is the noun's."
+    },
+    {
+      "name": "article_known",
+      "severity": "warning",
+      "scope": "piece",
+      "text": "The catalog hasn't met this noun, so its article couldn't be checked."
+    }
+  ]
+}

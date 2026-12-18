@@ -1,0 +1,46 @@
+{
+  "type": "hear_word",
+  "v": 1,
+  "title": "Welches Wort?",
+  "description": "A word plays; the learner taps its drawing, of three.",
+  "category": "exercise",
+  "binding": "bound",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer."
+  },
+  "station": "exercises",
+  "needs": {
+    "drawings": "required",
+    "audio": "required",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0"
+  ],
+  "reduce_motion": "No motion beyond the play button's state.",
+  "screen_reader": "A play button, then three drawings, each read as its English meaning.",
+  "items": null,
+  "points_at": [
+    {
+      "field": "word",
+      "to": "word"
+    },
+    {
+      "field": "options[]",
+      "to": "word"
+    }
+  ],
+  "german": [],
+  "rules": [
+    {
+      "name": "the_heard_word_first",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The first option is the word that plays."
+    }
+  ]
+}

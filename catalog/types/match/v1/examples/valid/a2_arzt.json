@@ -1,0 +1,24 @@
+{
+  "title": "A2: at the doctor's",
+  "level": "A2",
+  "data": {
+    "pairs": [
+      {
+        "de": "das Fieber",
+        "en": "fever"
+      },
+      {
+        "de": "der Husten",
+        "en": "cough"
+      },
+      {
+        "de": "die Apotheke",
+        "en": "pharmacy"
+      },
+      {
+        "de": "krank",
+        "en": "ill, sick"
+      }
+    ]
+  }
+}

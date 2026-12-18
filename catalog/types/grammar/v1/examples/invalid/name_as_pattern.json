@@ -1,0 +1,11 @@
+{
+  "title": "The card's German name where its key belongs",
+  "data": {
+    "pattern": "Verb an Position 2"
+  },
+  "error": {
+    "by": "schema",
+    "contains": "does not match",
+    "path": "pattern"
+  }
+}

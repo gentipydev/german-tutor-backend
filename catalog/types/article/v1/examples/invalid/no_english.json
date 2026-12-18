@@ -1,0 +1,11 @@
+{
+  "title": "No English meaning",
+  "data": {
+    "noun": "Name",
+    "article": "der"
+  },
+  "error": {
+    "by": "schema",
+    "contains": "required"
+  }
+}

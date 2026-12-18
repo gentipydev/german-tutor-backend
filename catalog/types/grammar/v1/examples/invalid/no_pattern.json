@@ -1,0 +1,8 @@
+{
+  "title": "No pattern",
+  "data": {},
+  "error": {
+    "by": "schema",
+    "contains": "required"
+  }
+}

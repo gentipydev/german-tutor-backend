@@ -1,0 +1,200 @@
+{
+ "about": "Nouns the catalog knows, each with the article(s) it takes. The rule `article_fits` holds a noun's article to it. A noun with two genders (der/das Joghurt) lists both. Add a noun here when the check says it hasn't met it.",
+ "nouns": {
+  "Abfahrt": [
+   "die"
+  ],
+  "Apfel": [
+   "der"
+  ],
+  "Apotheke": [
+   "die"
+  ],
+  "Aufzug": [
+   "der"
+  ],
+  "Bad": [
+   "das"
+  ],
+  "Balkon": [
+   "der"
+  ],
+  "Brezel": [
+   "die"
+  ],
+  "Brot": [
+   "das"
+  ],
+  "Bruder": [
+   "der"
+  ],
+  "Brötchen": [
+   "das"
+  ],
+  "Ei": [
+   "das"
+  ],
+  "Euro": [
+   "der"
+  ],
+  "Fahrkarte": [
+   "die"
+  ],
+  "Fahrrad": [
+   "das"
+  ],
+  "Familie": [
+   "die"
+  ],
+  "Fieber": [
+   "das"
+  ],
+  "Foto": [
+   "das"
+  ],
+  "Gleis": [
+   "das"
+  ],
+  "Husten": [
+   "der"
+  ],
+  "Kaffee": [
+   "der"
+  ],
+  "Kalender": [
+   "der"
+  ],
+  "Karte": [
+   "die"
+  ],
+  "Kasse": [
+   "die"
+  ],
+  "Kino": [
+   "das"
+  ],
+  "Kopf": [
+   "der"
+  ],
+  "Kuchen": [
+   "der"
+  ],
+  "Käse": [
+   "der"
+  ],
+  "Küche": [
+   "die"
+  ],
+  "Land": [
+   "das"
+  ],
+  "Markt": [
+   "der"
+  ],
+  "Miete": [
+   "die"
+  ],
+  "Milch": [
+   "die"
+  ],
+  "Morgen": [
+   "der"
+  ],
+  "Mutter": [
+   "die"
+  ],
+  "Nachmittag": [
+   "der"
+  ],
+  "Nacht": [
+   "die"
+  ],
+  "Name": [
+   "der"
+  ],
+  "Nummer": [
+   "die"
+  ],
+  "Park": [
+   "der"
+  ],
+  "Rezept": [
+   "das"
+  ],
+  "Samstag": [
+   "der"
+  ],
+  "Schalter": [
+   "der"
+  ],
+  "Schwester": [
+   "die"
+  ],
+  "Sonne": [
+   "die"
+  ],
+  "Sprache": [
+   "die"
+  ],
+  "Stadt": [
+   "die"
+  ],
+  "Stück": [
+   "das"
+  ],
+  "Tablette": [
+   "die"
+  ],
+  "Tasse": [
+   "die"
+  ],
+  "Tee": [
+   "der"
+  ],
+  "Telefon": [
+   "das"
+  ],
+  "Termin": [
+   "der"
+  ],
+  "Tüte": [
+   "die"
+  ],
+  "Vater": [
+   "der"
+  ],
+  "Verspätung": [
+   "die"
+  ],
+  "Vormittag": [
+   "der"
+  ],
+  "Wasser": [
+   "das"
+  ],
+  "Wetter": [
+   "das"
+  ],
+  "Woche": [
+   "die"
+  ],
+  "Wochenende": [
+   "das"
+  ],
+  "Wohnung": [
+   "die"
+  ],
+  "Zahl": [
+   "die"
+  ],
+  "Zimmer": [
+   "das"
+  ],
+  "Zucker": [
+   "der"
+  ],
+  "Zug": [
+   "der"
+  ]
+ }
+}

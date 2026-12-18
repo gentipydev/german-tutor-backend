@@ -1,0 +1,26 @@
+{
+  "title": "A picture match with a pair that has no drawing",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello"
+      },
+      {
+        "de": "die Nacht",
+        "en": "night",
+        "drawing": "moon"
+      },
+      {
+        "de": "der Morgen",
+        "en": "morning",
+        "drawing": "sunrise"
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_drawing_for_every_pair"
+  }
+}

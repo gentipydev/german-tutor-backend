@@ -1,0 +1,8 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/listen/v1/schema.json",
+  "title": "Hören",
+  "description": "The topic's dialogue as a scene to listen to. It has no data of its own: it is the dialogue's, in the recorded voice.",
+  "type": "object",
+  "additionalProperties": false
+}

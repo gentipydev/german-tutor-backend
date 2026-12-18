@@ -1,0 +1,51 @@
+{
+  "title": "A0: numbers and prices",
+  "level": "A0",
+  "data": {
+    "partner": {
+      "de": "Verkäufer",
+      "en": "Seller"
+    },
+    "lines": [
+      {
+        "id": "l1",
+        "who": "partner",
+        "de": "Guten Tag! Die Tasse kostet 2 Euro.",
+        "en": "Hello! The cup costs 2 euros."
+      },
+      {
+        "id": "l2",
+        "who": "learner",
+        "choices": [
+          {
+            "de": "Zwei Euro? Das ist billig!",
+            "en": "Two euros? That's cheap!"
+          },
+          {
+            "de": "Zehn Euro? Das ist billig!",
+            "en": "Ten euros? That's cheap!"
+          },
+          {
+            "de": "Zwölf Euro? Das ist billig!",
+            "en": "Twelve euros? That's cheap!"
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "who": "partner",
+        "de": "Ja, sehr billig!",
+        "en": "Yes, very cheap!"
+      },
+      {
+        "id": "l4",
+        "who": "learner",
+        "de": "Super! Ich nehme die Tasse.",
+        "en": "Great! I'll take the cup."
+      }
+    ]
+  },
+  "context": {
+    "topic_id": "zahlen"
+  }
+}

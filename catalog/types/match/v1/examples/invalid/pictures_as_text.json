@@ -1,0 +1,28 @@
+{
+  "title": "`pictures` as a text, not true or false",
+  "data": {
+    "pictures": "yes",
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "die Nacht",
+        "en": "night",
+        "drawing": "moon"
+      },
+      {
+        "de": "der Morgen",
+        "en": "morning",
+        "drawing": "sunrise"
+      }
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "contains": "is not of type",
+    "path": "pictures"
+  }
+}

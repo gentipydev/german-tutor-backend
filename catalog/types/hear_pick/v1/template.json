@@ -1,0 +1,9 @@
+{
+  "line": "l1",
+  "options": [
+    "Guten Tag! Was möchten Sie?",
+    "Guten Abend! Wie heißen Sie?",
+    "Gute Nacht! Bis morgen!"
+  ],
+  "en": "Hello! What would you like?"
+}

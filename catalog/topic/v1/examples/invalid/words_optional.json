@@ -1,0 +1,261 @@
+{
+  "title": "The words marked as optional",
+  "level": "A0",
+  "data": {
+    "id": "hallo",
+    "level": "A0",
+    "format": "training",
+    "title_de": "Hallo!",
+    "title_en": "Hello!",
+    "blurb_de": "Sich begrüßen und vorstellen",
+    "blurb_en": "Saying hello and your name",
+    "drawing": "hallo",
+    "minutes": 2,
+    "course": {
+      "unit": 1,
+      "mission": {
+        "role": {
+          "m": "Nachbar",
+          "f": "Nachbarin",
+          "en": "neighbour"
+        },
+        "situation": {
+          "de": "Du triffst jemanden zum ersten Mal und stellst dich vor.",
+          "en": "You meet someone for the first time and introduce yourself."
+        },
+        "phrases": [
+          {
+            "de": "Hallo!",
+            "en": "Hello!"
+          },
+          {
+            "de": "Ich heiße …",
+            "en": "My name is …"
+          },
+          {
+            "de": "Tschüss!",
+            "en": "Bye!"
+          }
+        ],
+        "opening": {
+          "m": "Wir spielen: Wir treffen uns zum ersten Mal. Ich bin dein neuer Nachbar.",
+          "f": "Wir spielen: Wir treffen uns zum ersten Mal. Ich bin deine neue Nachbarin."
+        }
+      }
+    }
+  },
+  "pieces": [
+    {
+      "type": "words",
+      "v": 1,
+      "data": {
+        "words": [
+          {
+            "id": "name",
+            "de": "Name",
+            "pos": "noun",
+            "en": "name",
+            "drawing": "name_tag",
+            "article": "der",
+            "plural": "Namen"
+          },
+          {
+            "id": "morgen",
+            "de": "Morgen",
+            "pos": "noun",
+            "en": "morning",
+            "drawing": "sunrise",
+            "article": "der",
+            "plural": "Morgen"
+          },
+          {
+            "id": "nacht",
+            "de": "Nacht",
+            "pos": "noun",
+            "en": "night",
+            "drawing": "moon",
+            "article": "die",
+            "plural": "Nächte"
+          },
+          {
+            "id": "hallo",
+            "de": "Hallo",
+            "pos": "phrase",
+            "en": "hello",
+            "drawing": "wave_hello",
+            "example": {
+              "de": "Hallo, Lena! Ich heiße Tom.",
+              "en": "Hello, Lena! My name is Tom."
+            }
+          },
+          {
+            "id": "heissen",
+            "de": "heißen",
+            "pos": "verb",
+            "en": "to be called",
+            "drawing": "say_name",
+            "example": {
+              "de": "Ich heiße Lena.",
+              "en": "My name is Lena."
+            }
+          },
+          {
+            "id": "tschuess",
+            "de": "Tschüss",
+            "pos": "phrase",
+            "en": "bye",
+            "drawing": "wave_bye",
+            "example": {
+              "de": "Tschüss, Lena!",
+              "en": "Bye, Lena!"
+            }
+          }
+        ]
+      },
+      "optional": true
+    },
+    {
+      "type": "listen",
+      "v": 1,
+      "data": {},
+      "optional": true
+    },
+    {
+      "type": "dialogue",
+      "v": 1,
+      "data": {
+        "partner": {
+          "de": "Lena",
+          "en": "Lena"
+        },
+        "lines": [
+          {
+            "id": "l1",
+            "who": "partner",
+            "de": "Hallo! Ich heiße Lena. Und du?",
+            "en": "Hello! My name is Lena. And you?"
+          },
+          {
+            "id": "l2",
+            "who": "learner",
+            "choices": [
+              {
+                "de": "Hallo, Lena! Ich heiße Tom.",
+                "en": "Hello, Lena! My name is Tom."
+              },
+              {
+                "de": "Gute Nacht, Lena!",
+                "en": "Good night, Lena!"
+              },
+              {
+                "de": "Tschüss, Lena!",
+                "en": "Bye, Lena!"
+              }
+            ]
+          },
+          {
+            "id": "l3",
+            "who": "partner",
+            "de": "Bis morgen, Tom! Tschüss!",
+            "en": "See you tomorrow, Tom! Bye!"
+          },
+          {
+            "id": "l4",
+            "who": "learner",
+            "choices": [
+              {
+                "de": "Tschüss, Lena!",
+                "en": "Bye, Lena!"
+              },
+              {
+                "de": "Hallo, Lena!",
+                "en": "Hello, Lena!"
+              },
+              {
+                "de": "Guten Morgen, Lena!",
+                "en": "Good morning, Lena!"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "hear_word",
+      "v": 1,
+      "data": {
+        "word": "nacht",
+        "options": [
+          "nacht",
+          "morgen",
+          "name"
+        ]
+      },
+      "optional": true
+    },
+    {
+      "type": "article",
+      "v": 1,
+      "data": {
+        "noun": "Name",
+        "article": "der",
+        "en": "the name"
+      }
+    },
+    {
+      "type": "match",
+      "v": 1,
+      "data": {
+        "pictures": true,
+        "pairs": [
+          {
+            "de": "Hallo",
+            "en": "hello",
+            "drawing": "wave_hello"
+          },
+          {
+            "de": "die Nacht",
+            "en": "night",
+            "drawing": "moon"
+          },
+          {
+            "de": "der Morgen",
+            "en": "morning",
+            "drawing": "sunrise"
+          }
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "data": {
+        "sentence": "Ich ___ Tom.",
+        "options": [
+          "heiße",
+          "heißt",
+          "heißen"
+        ],
+        "en": "My name is Tom."
+      }
+    },
+    {
+      "type": "hear_pick",
+      "v": 1,
+      "data": {
+        "line": "l1",
+        "options": [
+          "Hallo! Ich heiße Lena. Und du?",
+          "Hallo, Lena! Ich heiße Tom.",
+          "Bis morgen, Tom! Tschüss!"
+        ],
+        "en": "Hello! My name is Lena. And you?"
+      },
+      "optional": true
+    }
+  ],
+  "error": {
+    "by": "rule",
+    "rule": "optional_pieces_only_of_the_course"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "The same meaning in two pairs",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "die Nacht",
+        "en": "hello",
+        "drawing": "moon"
+      },
+      {
+        "de": "der Morgen",
+        "en": "morning",
+        "drawing": "sunrise"
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "every_pair_once"
+  }
+}

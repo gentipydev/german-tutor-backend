@@ -1,0 +1,39 @@
+{
+  "type": "hear_pick",
+  "v": 1,
+  "title": "Was hörst du?",
+  "description": "A line plays; the learner taps the text they heard, of three.",
+  "category": "exercise",
+  "binding": "bound",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer."
+  },
+  "station": "exercises",
+  "needs": {
+    "drawings": "no",
+    "audio": "required",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "No motion beyond the play button's state.",
+  "screen_reader": "A play button, then the three texts as buttons.",
+  "items": null,
+  "points_at": [
+    {
+      "field": "line",
+      "to": "line"
+    }
+  ],
+  "german": [
+    "options[]"
+  ],
+  "rules": []
+}

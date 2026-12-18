@@ -1,0 +1,281 @@
+{
+  "type": "topic",
+  "v": 1,
+  "title": "Thema",
+  "category": "composition",
+  "description": "A topic: its own fields, and its pieces in order. As a unit of the course (A0 to A2) it also has `course`: its place in its level and the mission of its Sprechzeit.",
+  "depth": "full",
+  "pieces": {
+    "training": "words, [listen], dialogue, exercises (gap, build, article, match, hear_pick, hear_build, hear_word), [grammar]",
+    "prepare": "reading, expressions, exercises (gap, build, choice), argue",
+    "optional": [
+      "listen",
+      "hear_pick",
+      "hear_build",
+      "hear_word",
+      "grammar"
+    ]
+  },
+  "level_spec": {
+    "A0": {
+      "format": "training",
+      "minutes": 2,
+      "words": [
+        5,
+        6
+      ],
+      "exercises": [
+        3,
+        3
+      ],
+      "lines": [
+        3,
+        4
+      ],
+      "choice_points": [
+        1,
+        2
+      ],
+      "listening": [
+        2,
+        2
+      ]
+    },
+    "A1": {
+      "format": "training",
+      "minutes": 4,
+      "words": [
+        7,
+        8
+      ],
+      "exercises": [
+        7,
+        7
+      ],
+      "lines": [
+        8,
+        10
+      ],
+      "choice_points": [
+        3,
+        4
+      ],
+      "listening": [
+        2,
+        2
+      ]
+    },
+    "A2": {
+      "format": "training",
+      "minutes": 5,
+      "words": [
+        9,
+        10
+      ],
+      "exercises": [
+        8,
+        8
+      ],
+      "lines": [
+        12,
+        12
+      ],
+      "choice_points": [
+        4,
+        4
+      ],
+      "listening": [
+        3,
+        3
+      ]
+    },
+    "B1": {
+      "format": "prepare",
+      "minutes": 6,
+      "words": [
+        6,
+        6
+      ],
+      "exercises": [
+        4,
+        4
+      ],
+      "text_words": [
+        100,
+        140
+      ],
+      "reading_questions": 2,
+      "skills": [
+        "connector",
+        "order",
+        "register"
+      ]
+    },
+    "B2": {
+      "format": "prepare",
+      "minutes": 7,
+      "words": [
+        7,
+        7
+      ],
+      "exercises": [
+        5,
+        5
+      ],
+      "text_words": [
+        150,
+        200
+      ],
+      "reading_questions": 3,
+      "skills": [
+        "connector",
+        "idiom",
+        "order",
+        "register",
+        "synonym"
+      ]
+    },
+    "C1": {
+      "format": "prepare",
+      "minutes": 8,
+      "words": [
+        8,
+        8
+      ],
+      "exercises": [
+        6,
+        6
+      ],
+      "text_words": [
+        200,
+        260
+      ],
+      "reading_questions": 3,
+      "skills": [
+        "connector",
+        "idiom",
+        "order",
+        "register",
+        "style",
+        "synonym"
+      ]
+    },
+    "C2": {
+      "format": "prepare",
+      "minutes": 9,
+      "words": [
+        8,
+        8
+      ],
+      "exercises": [
+        7,
+        7
+      ],
+      "text_words": [
+        260,
+        330
+      ],
+      "reading_questions": 3,
+      "skills": [
+        "connector",
+        "idiom",
+        "order",
+        "register",
+        "style",
+        "synonym"
+      ]
+    }
+  },
+  "rules": [
+    {
+      "name": "three_different_phrases",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A mission's three phrases are different."
+    },
+    {
+      "name": "four_to_sixteen_pieces",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A topic has four to sixteen pieces."
+    },
+    {
+      "name": "pieces_of_its_format",
+      "severity": "error",
+      "scope": "composition",
+      "text": "The pieces are in the order of the topic's format."
+    },
+    {
+      "name": "only_a_training_is_a_unit",
+      "severity": "error",
+      "scope": "composition",
+      "text": "Only a training is a unit of the course."
+    },
+    {
+      "name": "item_ids_once",
+      "severity": "error",
+      "scope": "composition",
+      "text": "Word ids and line ids are unique across the topic's pieces."
+    },
+    {
+      "name": "a_unit_has_all_its_ids",
+      "severity": "error",
+      "scope": "composition",
+      "text": "In a unit every word and every line has an id."
+    },
+    {
+      "name": "hear_pick_names_a_line",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A hear_pick names a line of the topic's dialogue, and its first text is that line's."
+    },
+    {
+      "name": "hear_build_builds_a_line",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A hear_build names a line of the topic's dialogue, and built, it is that line."
+    },
+    {
+      "name": "hear_word_names_drawn_words",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A hear_word's three options are words of the topic, each with a drawing of its own."
+    },
+    {
+      "name": "listen_needs_line_ids",
+      "severity": "error",
+      "scope": "composition",
+      "text": "Hören needs the topic's dialogue, with an id on every line."
+    },
+    {
+      "name": "grammar_needs_a_live_card",
+      "severity": "error",
+      "scope": "composition",
+      "text": "The grammar card for this pattern isn't live."
+    },
+    {
+      "name": "bound_pieces_are_its_own",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A bound piece belongs to this topic."
+    },
+    {
+      "name": "stations_together",
+      "severity": "error",
+      "scope": "composition",
+      "text": "The pieces of a station stand together."
+    },
+    {
+      "name": "optional_pieces_only_of_the_course",
+      "severity": "error",
+      "scope": "composition",
+      "text": "Only the course's pieces (listen, the listening exercises, grammar) and exercises may be optional."
+    },
+    {
+      "name": "level_numbers",
+      "severity": "warning",
+      "scope": "composition",
+      "text": "The topic leaves its level's numbers."
+    }
+  ]
+}

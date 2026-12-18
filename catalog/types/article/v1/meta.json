@@ -1,0 +1,47 @@
+{
+  "type": "article",
+  "v": 1,
+  "title": "Artikel",
+  "description": "A noun and three buttons: der, die, das, each in its colour.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer."
+  },
+  "station": "exercises",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "The answer shows without motion.",
+  "screen_reader": "The noun is read, then der, die and das as buttons.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "noun"
+  ],
+  "rules": [
+    {
+      "name": "article_fits",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The article is the noun's."
+    },
+    {
+      "name": "article_known",
+      "severity": "warning",
+      "scope": "piece",
+      "text": "The catalog hasn't met this noun, so its article couldn't be checked."
+    }
+  ]
+}

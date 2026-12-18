@@ -1,0 +1,228 @@
+{
+  "title": "More tiles than slots",
+  "data": {
+    "line": "l6",
+    "sentence": "___ ___ ___ ___?",
+    "tiles": [
+      "Kann",
+      "ich",
+      "mit Karte",
+      "bezahlen",
+      "bitte"
+    ],
+    "en": "Can I pay by card?"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_tile_per_slot"
+  },
+  "context": {
+    "topic_id": "baecker",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "brot",
+              "de": "Brot",
+              "article": "das",
+              "pos": "noun",
+              "plural": "Brote",
+              "en": "bread",
+              "drawing": "loaf"
+            },
+            {
+              "id": "broetchen",
+              "de": "Brötchen",
+              "article": "das",
+              "pos": "noun",
+              "plural": "Brötchen",
+              "en": "bread roll",
+              "drawing": "roll"
+            },
+            {
+              "id": "brezel",
+              "de": "Brezel",
+              "article": "die",
+              "pos": "noun",
+              "plural": "Brezeln",
+              "en": "pretzel",
+              "drawing": "pretzel"
+            },
+            {
+              "id": "kuchen",
+              "de": "Kuchen",
+              "article": "der",
+              "pos": "noun",
+              "plural": "Kuchen",
+              "en": "cake",
+              "drawing": "cake"
+            },
+            {
+              "id": "stueck",
+              "de": "Stück",
+              "article": "das",
+              "pos": "noun",
+              "plural": "Stücke",
+              "en": "piece",
+              "drawing": "piece"
+            },
+            {
+              "id": "tuete",
+              "de": "Tüte",
+              "article": "die",
+              "pos": "noun",
+              "plural": "Tüten",
+              "en": "bag",
+              "drawing": "paper_bag"
+            },
+            {
+              "id": "bezahlen",
+              "de": "bezahlen",
+              "pos": "verb",
+              "en": "to pay",
+              "drawing": "pay",
+              "example": {
+                "de": "Kann ich mit Karte bezahlen?",
+                "en": "Can I pay by card?"
+              }
+            },
+            {
+              "id": "ich_haette_gern",
+              "de": "Ich hätte gern",
+              "pos": "phrase",
+              "en": "I'd like",
+              "drawing": "order",
+              "example": {
+                "de": "Ich hätte gern vier Brötchen, bitte.",
+                "en": "I'd like four rolls, please."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Verkäuferin",
+            "en": "Shop assistant"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Guten Morgen! Was darf es sein?",
+              "en": "Good morning! What can I get you?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Guten Morgen! Ich hätte gern vier Brötchen, bitte.",
+                  "en": "Good morning! I'd like four rolls, please."
+                },
+                {
+                  "de": "Gute Nacht! Bis morgen.",
+                  "en": "Good night! See you tomorrow."
+                },
+                {
+                  "de": "Ich komme aus Spanien.",
+                  "en": "I'm from Spain."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Gern. Sonst noch etwas?",
+              "en": "Sure. Anything else?"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, eine Brezel und ein Stück Kuchen, bitte.",
+                  "en": "Yes, a pretzel and a piece of cake, please."
+                },
+                {
+                  "de": "Ja, ich wohne hier.",
+                  "en": "Yes, I live here."
+                },
+                {
+                  "de": "Wie spät ist es?",
+                  "en": "What time is it?"
+                }
+              ]
+            },
+            {
+              "id": "l5",
+              "who": "partner",
+              "de": "Alles klar. Das macht dann 6,20 Euro.",
+              "en": "All right. That comes to 6.20 euros."
+            },
+            {
+              "id": "l6",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Kann ich mit Karte bezahlen?",
+                  "en": "Can I pay by card?"
+                },
+                {
+                  "de": "Ich habe Hunger.",
+                  "en": "I'm hungry."
+                },
+                {
+                  "de": "Wo ist der Bahnhof?",
+                  "en": "Where is the station?"
+                }
+              ]
+            },
+            {
+              "id": "l7",
+              "who": "partner",
+              "de": "Ja, natürlich. Brauchen Sie eine Tüte?",
+              "en": "Yes, of course. Do you need a bag?"
+            },
+            {
+              "id": "l8",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Nein, danke. Ich habe eine Tasche dabei.",
+                  "en": "No, thanks. I've got a bag with me."
+                },
+                {
+                  "de": "Ja, ich brauche einen Arzt.",
+                  "en": "Yes, I need a doctor."
+                },
+                {
+                  "de": "Nein, ich trinke keinen Kaffee.",
+                  "en": "No, I don't drink coffee."
+                }
+              ]
+            },
+            {
+              "id": "l9",
+              "who": "partner",
+              "de": "Vielen Dank! Einen schönen Tag noch!",
+              "en": "Thank you! Have a nice day!"
+            },
+            {
+              "id": "l10",
+              "who": "learner",
+              "de": "Danke, Ihnen auch! Tschüss!",
+              "en": "Thanks, you too! Bye!"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

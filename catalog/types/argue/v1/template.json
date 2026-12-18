@@ -1,0 +1,65 @@
+{
+  "question": "Homeoffice oder Büro?",
+  "points": [
+    {
+      "id": "a",
+      "de": "Man spart die Fahrt zur Arbeit.",
+      "after": "spart man die Fahrt zur Arbeit."
+    },
+    {
+      "id": "b",
+      "de": "Man kann sich zu Hause besser konzentrieren.",
+      "after": "kann man sich zu Hause besser konzentrieren."
+    },
+    {
+      "id": "c",
+      "de": "Man hat mehr Zeit für Familie und Freizeit.",
+      "after": "hat man mehr Zeit für Familie und Freizeit."
+    },
+    {
+      "id": "d",
+      "de": "Im Büro kann man Fragen schneller klären.",
+      "after": "kann man im Büro Fragen schneller klären."
+    },
+    {
+      "id": "e",
+      "de": "Man trifft die Kollegen persönlich.",
+      "after": "trifft man die Kollegen persönlich."
+    },
+    {
+      "id": "f",
+      "de": "Das Team arbeitet besser zusammen.",
+      "after": "arbeitet das Team besser zusammen."
+    }
+  ],
+  "sides": [
+    {
+      "view": "Für das Homeoffice",
+      "points": [
+        "a",
+        "b",
+        "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+        "Erstens",
+        "Außerdem",
+        "Deshalb"
+      ]
+    },
+    {
+      "view": "Für das Büro",
+      "points": [
+        "d",
+        "e",
+        "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+        "Zunächst",
+        "Außerdem",
+        "Darum"
+      ]
+    }
+  ]
+}

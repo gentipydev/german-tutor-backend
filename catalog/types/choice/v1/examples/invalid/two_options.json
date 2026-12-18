@@ -1,0 +1,16 @@
+{
+  "title": "Two options (three are needed)",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Morgen fahre ich nach Berlin.",
+      "Morgen ich fahre nach Berlin."
+    ],
+    "en": "Tomorrow I'm going to Berlin."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too short",
+    "path": "options"
+  }
+}

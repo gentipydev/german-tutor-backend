@@ -1,0 +1,11 @@
+{
+  "title": "A pattern that has no card (it never counts: other.misc)",
+  "data": {
+    "pattern": "other.misc"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_pattern_with_a_card",
+    "path": "pattern"
+  }
+}

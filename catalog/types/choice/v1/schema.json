@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/choice/v1/schema.json",
+  "title": "Auswahl",
+  "description": "The right sentence of three.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prompt",
+    "options"
+  ],
+  "properties": {
+    "prompt": {
+      "$ref": "#/definitions/text",
+      "description": "The question (\"Was ist richtig?\")."
+    },
+    "sentence": {
+      "$ref": "#/definitions/text",
+      "description": "What the prompt is about, if anything."
+    },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/definitions/text"
+      },
+      "uniqueItems": true,
+      "description": "Three different sentences, the right one first (the app shuffles)."
+    },
+    "note": {
+      "$ref": "#/definitions/text",
+      "description": "Why, shown after the answer."
+    },
+    "en": {
+      "$ref": "#/definitions/text",
+      "description": "What the right sentence means. English, for the help levels (A0 and A1)."
+    },
+    "skill": {
+      "$ref": "#/definitions/skill",
+      "description": "What it practises (B1 and above)."
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "skill": {
+      "type": "string",
+      "enum": [
+        "connector",
+        "opinion",
+        "register",
+        "order",
+        "expression",
+        "synonym",
+        "idiom",
+        "style"
+      ]
+    }
+  }
+}

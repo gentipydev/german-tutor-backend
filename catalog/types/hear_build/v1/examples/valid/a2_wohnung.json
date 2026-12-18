@@ -1,0 +1,246 @@
+{
+  "title": "A2: the flat",
+  "level": "A2",
+  "data": {
+    "line": "l2",
+    "sentence": "Ja, genau. ___ ___ ___ ___ ___.",
+    "tiles": [
+      "Ich",
+      "suche",
+      "eine Wohnung",
+      "mit zwei",
+      "Zimmern"
+    ],
+    "en": "Yes, exactly. I'm looking for a flat with two rooms."
+  },
+  "context": {
+    "topic_id": "wohnung",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "wohnung",
+              "de": "Wohnung",
+              "pos": "noun",
+              "en": "flat, apartment",
+              "drawing": "flat",
+              "article": "die",
+              "plural": "Wohnungen"
+            },
+            {
+              "id": "zimmer",
+              "de": "Zimmer",
+              "pos": "noun",
+              "en": "room",
+              "drawing": "room",
+              "article": "das",
+              "plural": "Zimmer"
+            },
+            {
+              "id": "kueche",
+              "de": "Küche",
+              "pos": "noun",
+              "en": "kitchen",
+              "drawing": "kitchen",
+              "article": "die",
+              "plural": "Küchen"
+            },
+            {
+              "id": "bad",
+              "de": "Bad",
+              "pos": "noun",
+              "en": "bathroom",
+              "drawing": "bathroom",
+              "article": "das",
+              "plural": "Bäder"
+            },
+            {
+              "id": "balkon",
+              "de": "Balkon",
+              "pos": "noun",
+              "en": "balcony",
+              "drawing": "balcony",
+              "article": "der",
+              "plural": "Balkone"
+            },
+            {
+              "id": "miete",
+              "de": "Miete",
+              "pos": "noun",
+              "en": "rent",
+              "drawing": "rent",
+              "article": "die",
+              "plural": "Mieten"
+            },
+            {
+              "id": "aufzug",
+              "de": "Aufzug",
+              "pos": "noun",
+              "en": "lift, elevator",
+              "drawing": "lift",
+              "article": "der",
+              "plural": "Aufzüge"
+            },
+            {
+              "id": "hell",
+              "de": "hell",
+              "pos": "adjective",
+              "en": "bright, light",
+              "drawing": "bright",
+              "example": {
+                "de": "Die Küche ist schön hell.",
+                "en": "The kitchen is nice and bright."
+              }
+            },
+            {
+              "id": "mieten",
+              "de": "mieten",
+              "pos": "verb",
+              "en": "to rent",
+              "drawing": "key",
+              "example": {
+                "de": "Möchten Sie die Wohnung mieten?",
+                "en": "Would you like to rent the flat?"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Vermieterin",
+            "en": "Landlady"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Guten Tag! Sie kommen wegen der Anzeige, oder?",
+              "en": "Hello! You're here about the ad, aren't you?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, genau. Ich suche eine Wohnung mit zwei Zimmern.",
+                  "en": "Yes, exactly. I'm looking for a flat with two rooms."
+                },
+                {
+                  "de": "Ja, ich habe seit gestern Fieber.",
+                  "en": "Yes, I've had a fever since yesterday."
+                },
+                {
+                  "de": "Nein, ich nehme lieber einen Tee.",
+                  "en": "No, I'd rather have a tea."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Kommen Sie herein. Hier ist die Küche, und links ist das Bad.",
+              "en": "Come in. Here's the kitchen, and on the left is the bathroom."
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Die Küche ist schön hell. Gibt es auch einen Balkon?",
+                  "en": "The kitchen is nice and bright. Is there a balcony too?"
+                },
+                {
+                  "de": "Die Küche hat zehn Minuten Verspätung.",
+                  "en": "The kitchen is ten minutes late."
+                },
+                {
+                  "de": "Ich fahre am Samstag nach Hamburg.",
+                  "en": "I'm going to Hamburg on Saturday."
+                }
+              ]
+            },
+            {
+              "id": "l5",
+              "who": "partner",
+              "de": "Ja, das Wohnzimmer hat einen kleinen Balkon zum Garten.",
+              "en": "Yes, the living room has a small balcony onto the garden."
+            },
+            {
+              "id": "l6",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Wunderbar! Und wie hoch ist die Miete?",
+                  "en": "Wonderful! And how much is the rent?"
+                },
+                {
+                  "de": "Wunderbar! Wie alt ist Ihr Vater?",
+                  "en": "Wonderful! How old is your father?"
+                },
+                {
+                  "de": "Wunderbar! Wo finde ich die Eier?",
+                  "en": "Wonderful! Where can I find the eggs?"
+                }
+              ]
+            },
+            {
+              "id": "l7",
+              "who": "partner",
+              "de": "Die Miete ist 850 Euro im Monat, ohne Nebenkosten.",
+              "en": "The rent is 850 euros a month, not including bills."
+            },
+            {
+              "id": "l8",
+              "who": "learner",
+              "de": "Das ist nicht billig, aber die Wohnung gefällt mir wirklich gut.",
+              "en": "That's not cheap, but I really like the flat."
+            },
+            {
+              "id": "l9",
+              "who": "partner",
+              "de": "Möchten Sie die Wohnung mieten? Dann brauche ich noch ein paar Unterlagen von Ihnen.",
+              "en": "Would you like to rent the flat? Then I'll need a few documents from you."
+            },
+            {
+              "id": "l10",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, sehr gern. Ich kann Ihnen alles morgen schicken.",
+                  "en": "Yes, very much. I can send you everything tomorrow."
+                },
+                {
+                  "de": "Ja, ich komme aus Spanien.",
+                  "en": "Yes, I'm from Spain."
+                },
+                {
+                  "de": "Nein, mir tut der Kopf weh.",
+                  "en": "No, my head hurts."
+                }
+              ]
+            },
+            {
+              "id": "l11",
+              "who": "partner",
+              "de": "Sehr gut. Übrigens gibt es im Haus auch einen Aufzug.",
+              "en": "Very good. By the way, there's also a lift in the building."
+            },
+            {
+              "id": "l12",
+              "who": "learner",
+              "de": "Perfekt! Vielen Dank, dann melde ich mich morgen.",
+              "en": "Perfect! Thank you very much, I'll be in touch tomorrow."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

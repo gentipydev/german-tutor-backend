@@ -1,0 +1,39 @@
+{
+  "type": "choice",
+  "v": 1,
+  "title": "Auswahl",
+  "description": "A prompt and three sentences; the learner taps the right one. In grammar cards (A1, A2): the correct sentence among two with the typical mistake.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer."
+  },
+  "station": "exercises",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "reduce_motion": "The answer shows without motion.",
+  "screen_reader": "The prompt is read, then the three sentences as buttons.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "prompt",
+    "sentence",
+    "options[]"
+  ],
+  "rules": []
+}

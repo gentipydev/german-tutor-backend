@@ -1,0 +1,23 @@
+{
+  "title": "Two pairs (three to five)",
+  "data": {
+    "pictures": true,
+    "pairs": [
+      {
+        "de": "Hallo",
+        "en": "hello",
+        "drawing": "wave_hello"
+      },
+      {
+        "de": "die Nacht",
+        "en": "night",
+        "drawing": "moon"
+      }
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too short",
+    "path": "pairs"
+  }
+}

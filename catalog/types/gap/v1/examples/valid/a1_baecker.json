@@ -1,0 +1,13 @@
+{
+  "title": "A1: at the baker's",
+  "level": "A1",
+  "data": {
+    "sentence": "Ich ___ gern ein Brot.",
+    "options": [
+      "hätte",
+      "hat",
+      "hätten"
+    ],
+    "en": "I'd like a loaf of bread."
+  }
+}

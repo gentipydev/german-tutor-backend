@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/match/v1/schema.json",
+  "title": "Zuordnen",
+  "description": "Three to five words and what they mean, to put together.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pairs"
+  ],
+  "properties": {
+    "pairs": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "$ref": "#/definitions/a_pair"
+      }
+    },
+    "pictures": {
+      "type": "boolean",
+      "description": "true (A0): the meanings are the words' drawings. `en` stays, for older apps."
+    }
+  },
+  "definitions": {
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "drawing_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,40}$"
+    },
+    "a_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "en"
+      ],
+      "properties": {
+        "de": {
+          "$ref": "#/definitions/short"
+        },
+        "en": {
+          "$ref": "#/definitions/short"
+        },
+        "drawing": {
+          "$ref": "#/definitions/drawing_id",
+          "description": "For a picture match: the word's drawing."
+        }
+      }
+    }
+  }
+}

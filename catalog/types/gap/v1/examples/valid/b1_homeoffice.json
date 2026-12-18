@@ -1,0 +1,14 @@
+{
+  "title": "B1: with what it practises and a note on why",
+  "level": "B1",
+  "data": {
+    "skill": "connector",
+    "sentence": "Ich arbeite gern zu Hause, ___ es dort ruhig ist.",
+    "options": [
+      "weil",
+      "deshalb",
+      "trotzdem"
+    ],
+    "note": "Nach „weil“ steht das Verb am Ende: … weil es dort ruhig ist."
+  }
+}

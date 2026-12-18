@@ -1,0 +1,44 @@
+{
+  "type": "grammar",
+  "v": 1,
+  "title": "Grammatik",
+  "description": "A grammar card inside a unit: the rule, its two examples with their motion, and the card's own exercises. The card is content of its own.",
+  "category": "presentation",
+  "binding": "free",
+  "depth": "full",
+  "scored": false,
+  "questions": {
+    "count": "none",
+    "text": "The card's exercises are its own; the topic's score doesn't count them."
+  },
+  "station": "grammar",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "The examples show their end state: the word in place, the lit words lit.",
+  "screen_reader": "The rule is read, then each example's sentence, then the exercises.",
+  "items": null,
+  "points_at": [
+    {
+      "field": "pattern",
+      "to": "grammar_card"
+    }
+  ],
+  "german": [],
+  "rules": [
+    {
+      "name": "a_pattern_with_a_card",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The pattern is one of the brain's catalog that counts from A1 or A2."
+    }
+  ]
+}

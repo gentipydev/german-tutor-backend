@@ -1,0 +1,36 @@
+{
+  "type": "listen",
+  "v": 1,
+  "title": "Hören",
+  "description": "The topic's dialogue is heard line by line (the right reply at every choice), each line shown as it is said.",
+  "category": "scene",
+  "binding": "bound",
+  "depth": "full",
+  "scored": false,
+  "questions": {
+    "count": "none",
+    "text": "Heard to the end; nothing is scored."
+  },
+  "station": "listen",
+  "needs": {
+    "drawings": "no",
+    "audio": "required",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "Lines appear in place as they are said.",
+  "screen_reader": "Each line is read with who says it; the recording plays beside it.",
+  "items": null,
+  "points_at": [
+    {
+      "to": "dialogue"
+    }
+  ],
+  "german": [],
+  "rules": []
+}

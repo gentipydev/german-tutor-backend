@@ -1,0 +1,13 @@
+{
+  "title": "A1: from the grammar card „Wortstellung in Fragen“",
+  "level": "A1",
+  "data": {
+    "prompt": "Welche Frage ist richtig?",
+    "options": [
+      "Sprichst du Deutsch?",
+      "Du Deutsch sprichst?",
+      "Deutsch du sprichst?"
+    ],
+    "en": "Do you speak German?"
+  }
+}

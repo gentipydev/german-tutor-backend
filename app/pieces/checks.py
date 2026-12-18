@@ -1,0 +1,763 @@
+"""Checking a piece, a topic or a grammar card: one implementation.
+
+PURE: no database, no files, no network, none of the backend's models. Data
+in, a report out, so the backend's periodic check, `scripts/pieces.py`, the
+admin route, the tests and the content pipeline all run exactly this code.
+What it needs from outside is passed in: a type's `schema` and `meta` (the
+files of catalog/, read by app/pieces/catalog.py), and a `Context`.
+
+Two layers, as catalog/README.md says:
+
+- **structure**: the type's JSON Schema (draft-07), the same file the
+  database's trigger gives to pg_jsonschema;
+- **rules**: what a schema can't say. Each is named in the type's
+  `meta.json` (a plain sentence and a severity: an `error` blocks, a
+  `warning` only reports) and written here under the same name. Rules of
+  scope `piece` look at one piece; rules of scope `composition` at a topic
+  (or card) and its pieces together.
+
+Rules run only on data whose structure is right: they may trust the shape.
+"""
+
+import re
+from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from dataclasses import dataclass
+from typing import Any
+
+from jsonschema import Draft7Validator, validators
+from jsonschema.exceptions import ValidationError
+
+SLOT = "___"  # a gap in a sentence
+SCHEMA_RULE = "schema"  # the "rule" a structure error is reported under
+
+Json = dict[str, Any]
+Found = Iterable[tuple[str, str]]  # (where in the data, the detail)
+
+
+# ---- Reports --------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Issue:
+    rule: str
+    path: str  # where in the data ("words[2].article"); "" for the whole
+    message: str  # plain words
+
+    def as_dict(self) -> Json:
+        return {"rule": self.rule, "path": self.path, "message": self.message}
+
+
+@dataclass(frozen=True)
+class Report:
+    errors: tuple[Issue, ...] = ()
+    warnings: tuple[Issue, ...] = ()
+
+    @property
+    def ok(self) -> bool:
+        """Nothing that blocks (warnings may be there)."""
+        return not self.errors
+
+    def as_dict(self) -> Json:
+        """As `check_report` holds it."""
+        return {"ok": self.ok, "errors": [i.as_dict() for i in self.errors],
+                "warnings": [i.as_dict() for i in self.warnings]}
+
+    def __add__(self, other: "Report") -> "Report":
+        return Report(self.errors + other.errors, self.warnings + other.warnings)
+
+    def under(self, prefix: str) -> "Report":
+        """The same, said about a part of something larger."""
+        def moved(i: Issue) -> Issue:
+            return Issue(i.rule, f"{prefix}{'.' if i.path else ''}{i.path}", i.message)
+        return Report(tuple(map(moved, self.errors)), tuple(map(moved, self.warnings)))
+
+    def rules(self) -> set[str]:
+        """The rules that failed as errors."""
+        return {i.rule for i in self.errors}
+
+
+@dataclass(frozen=True)
+class Context:
+    """What a check may know beyond the data. Everything is optional: a rule
+    that needs something absent doesn't run."""
+
+    level: str | None = None  # the piece's or topic's level ("A1")
+    # The brain's patterns: key -> the level it counts from (None: never).
+    patterns: Mapping[str, str | None] | None = None
+    # The patterns that have a live grammar card.
+    cards: frozenset[str] | None = None
+    # Nouns the catalog knows, each with the article(s) it takes.
+    lexicon: Mapping[str, frozenset[str]] | None = None
+    # Known German words, lower case (and names as written).
+    spelling: frozenset[str] | None = None
+
+
+# ---- Structure ------------------------------------------------------------------------
+
+def _anchored(pattern: str) -> re.Pattern[str]:
+    """Python's `$` also matches before a final newline; Postgres' and
+    Dart's don't. `\\Z` makes all three agree."""
+    if pattern.endswith("$") and not pattern.endswith("\\$"):
+        pattern = pattern[:-1] + r"\Z"
+    return re.compile(pattern)
+
+
+def _pattern(validator, patrn, instance, schema):
+    if validator.is_type(instance, "string") and not _anchored(patrn).search(instance):
+        yield ValidationError(f"{instance!r} does not match {patrn!r}")
+
+
+_Validator = validators.extend(Draft7Validator, {"pattern": _pattern})
+
+
+def path_of(parts: Iterable[str | int]) -> str:
+    out = ""
+    for part in parts:
+        out += f"[{part}]" if isinstance(part, int) else f"{'.' if out else ''}{part}"
+    return out
+
+
+def structure(schema: Json, data: Any) -> list[Issue]:
+    """Where `data` leaves `schema`, in a stable order."""
+    found = sorted(_Validator(schema).iter_errors(data),
+                   key=lambda e: (path_of(e.absolute_path), e.message))
+    return [Issue(SCHEMA_RULE, path_of(e.absolute_path), e.message) for e in found]
+
+
+# ---- The rules' registry --------------------------------------------------------------
+
+Rule = Callable[[Any, Context], Found]
+PIECE_RULES: dict[tuple[str, int, str], Rule] = {}
+COMMON_RULES: dict[str, Callable[[Any, Json, Context], Found]] = {}
+TOPIC_RULES: dict[str, Callable[["Topic", Context], Found]] = {}
+
+
+def rule(name: str, *types: str, v: int = 1):
+    def register(fn: Rule) -> Rule:
+        for t in types:
+            PIECE_RULES[t, v, name] = fn
+        return fn
+    return register
+
+
+def _common(name: str):
+    def register(fn):
+        COMMON_RULES[name] = fn
+        return fn
+    return register
+
+
+def _topic(name: str):
+    def register(fn):
+        TOPIC_RULES[name] = fn
+        return fn
+    return register
+
+
+def implemented(type_: str, v: int) -> set[str]:
+    """The piece rules written for a type version."""
+    return {name for (t, tv, name) in PIECE_RULES if (t, tv) == (type_, v)}
+
+
+def _run(meta_rules: Sequence[Json], scope: str, find: Callable[[str], Found | None],
+         ) -> Report:
+    errors, warnings = [], []
+    for spec in meta_rules:
+        if spec.get("scope", "piece") != scope:
+            continue
+        found = find(spec["name"])
+        if found is None:
+            continue
+        for path, detail in found:
+            message = f"{spec['text']} ({detail})" if detail else spec["text"]
+            (errors if spec["severity"] == "error" else warnings).append(
+                Issue(spec["name"], path, message))
+    return Report(tuple(errors), tuple(warnings))
+
+
+def check_piece(type_: str, v: int, data: Any, *, schema: Json, meta: Json,
+                common: Sequence[Json] = (), ctx: Context = Context()) -> Report:
+    """One piece's data against its type: structure first; if that holds,
+    the type's piece rules and the rules common to all types."""
+    wrong = structure(schema, data)
+    if wrong:
+        return Report(tuple(wrong))
+
+    def own(name: str) -> Found | None:
+        fn = PIECE_RULES.get((type_, v, name))
+        return fn(data, ctx) if fn is not None else None
+
+    def shared(name: str) -> Found | None:
+        fn = COMMON_RULES.get(name)
+        return fn(data, meta, ctx) if fn is not None else None
+
+    return _run(meta.get("rules", ()), "piece", own) + _run(common, "piece", shared)
+
+
+# ---- Helpers --------------------------------------------------------------------------
+
+def _twice(values: Iterable[Any]) -> list[Any]:
+    """What is there more than once, in the order met."""
+    seen, out = set(), []
+    for value in values:
+        if value in seen and value not in out:
+            out.append(value)
+        seen.add(value)
+    return out
+
+
+def built(sentence: str, tiles: Sequence[str]) -> str:
+    """A build's sentence with its tiles in their slots."""
+    for tile in tiles:
+        sentence = sentence.replace(SLOT, tile, 1)
+    return sentence
+
+
+def said(line: Json) -> str:
+    """What a dialogue line says: its text, or the right reply at a choice
+    (what its recording says)."""
+    return line["de"] if "de" in line else line["choices"][0]["de"]
+
+
+def _bounds(name: str, value: int, bounds: Sequence[int] | None) -> Found:
+    if bounds is not None and not bounds[0] <= value <= bounds[1]:
+        wanted = str(bounds[0]) if bounds[0] == bounds[1] else f"{bounds[0]} to {bounds[1]}"
+        yield "", f"{name}: {value}, the level asks for {wanted}"
+
+
+# ---- Piece rules: words ---------------------------------------------------------------
+
+@rule("every_word_once", "words")
+def _words_once(data, ctx):
+    for de in _twice(w["de"] for w in data["words"]):
+        yield "words", f"„{de}“ is there twice"
+
+
+@rule("word_ids_once", "words")
+def _word_ids_once(data, ctx):
+    for i in _twice(w["id"] for w in data["words"] if "id" in w):
+        yield "words", f"id {i} is there twice"
+
+
+@rule("article_fits", "words")
+def _words_articles_fit(data, ctx):
+    if ctx.lexicon is None:
+        return
+    for n, w in enumerate(data["words"]):
+        known = ctx.lexicon.get(w["de"])
+        if "article" in w and known and w["article"] not in known:
+            yield (f"words[{n}].article",
+                   f"{w['article']} {w['de']}: the catalog knows {' / '.join(sorted(known))}")
+
+
+@rule("article_known", "words")
+def _words_articles_known(data, ctx):
+    if ctx.lexicon is None:
+        return
+    for n, w in enumerate(data["words"]):
+        if "article" in w and not ctx.lexicon.get(w["de"]):
+            yield f"words[{n}].de", f"{w['de']}: a noun the catalog hasn't met"
+
+
+# ---- dialogue -------------------------------------------------------------------------
+
+@rule("three_different_replies", "dialogue")
+def _replies(data, ctx):
+    for n, line in enumerate(data["lines"]):
+        if "choices" in line and len({c["de"] for c in line["choices"]}) != 3:
+            yield f"lines[{n}].choices", ""
+
+
+@rule("one_to_four_choices", "dialogue")
+def _choice_points(data, ctx):
+    points = sum("choices" in line for line in data["lines"])
+    if not 1 <= points <= 4:
+        yield "lines", f"it asks {points} times"
+
+
+@rule("partner_first", "dialogue")
+def _partner_first(data, ctx):
+    if data["lines"][0]["who"] != "partner":
+        yield "lines[0].who", ""
+
+
+@rule("line_ids_once", "dialogue")
+def _line_ids_once(data, ctx):
+    for i in _twice(line["id"] for line in data["lines"] if "id" in line):
+        yield "lines", f"id {i} is there twice"
+
+
+# ---- gap, build, hear_build -----------------------------------------------------------
+
+@rule("one_gap", "gap")
+def _one_gap(data, ctx):
+    gaps = data["sentence"].count(SLOT)
+    if gaps != 1:
+        yield "sentence", f"it has {gaps}"
+
+
+@rule("answer_not_given_away", "gap")
+def _answer_not_given_away(data, ctx):
+    rest = re.findall(r"[\wäöüÄÖÜß]+", data["sentence"].replace(SLOT, " "))
+    if data["options"][0] in rest:
+        yield "sentence", f"„{data['options'][0]}“ is also in the sentence"
+
+
+@rule("a_tile_per_slot", "build", "hear_build")
+def _tile_per_slot(data, ctx):
+    slots, tiles = data["sentence"].count(SLOT), len(data["tiles"])
+    if slots != tiles:
+        yield "sentence", f"{slots} slots, {tiles} tiles"
+
+
+# ---- article --------------------------------------------------------------------------
+
+@rule("article_fits", "article")
+def _article_fits(data, ctx):
+    known = ctx.lexicon.get(data["noun"]) if ctx.lexicon is not None else None
+    if known and data["article"] not in known:
+        yield "article", (f"{data['article']} {data['noun']}: the catalog knows "
+                          f"{' / '.join(sorted(known))}")
+
+
+@rule("article_known", "article")
+def _article_known(data, ctx):
+    if ctx.lexicon is not None and not ctx.lexicon.get(data["noun"]):
+        yield "noun", f"{data['noun']}: a noun the catalog hasn't met"
+
+
+# ---- match ----------------------------------------------------------------------------
+
+@rule("every_pair_once", "match")
+def _pairs_once(data, ctx):
+    for key in ("de", "en"):
+        for value in _twice(p[key] for p in data["pairs"]):
+            yield "pairs", f"„{value}“ is there twice"
+
+
+@rule("a_drawing_for_every_pair", "match")
+def _picture_pairs(data, ctx):
+    if not data.get("pictures", False):
+        return
+    drawings = [p.get("drawing") for p in data["pairs"]]
+    if None in drawings:
+        yield "pairs", "a pair has no drawing"
+    elif len(set(drawings)) != len(drawings):
+        yield "pairs", f"the drawing {_twice(drawings)[0]} is there twice"
+
+
+# ---- hear_word, grammar ---------------------------------------------------------------
+
+@rule("the_heard_word_first", "hear_word")
+def _heard_first(data, ctx):
+    if data["options"][0] != data["word"]:
+        yield "options[0]", f"{data['options'][0]}, not {data['word']}"
+
+
+@rule("a_pattern_with_a_card", "grammar")
+def _pattern_with_card(data, ctx):
+    if ctx.patterns is None:
+        return
+    if ctx.patterns.get(data["pattern"]) not in ("A1", "A2"):
+        yield "pattern", data["pattern"]
+
+
+# ---- expressions, argue (carried over) ------------------------------------------------
+
+@rule("every_expression_once", "expressions")
+def _expressions_once(data, ctx):
+    for de in _twice(e["de"] for e in data["items"]):
+        yield "items", f"„{de}“ is there twice"
+
+
+def _same_words(text: str) -> list[str]:
+    return sorted(re.findall(r"[\wäöüÄÖÜß-]+", text.lower()))
+
+
+@rule("after_has_the_same_words", "argue")
+def _argue_same_words(data, ctx):
+    for n, p in enumerate(data["points"]):
+        if _same_words(p["de"]) != _same_words(p["after"]):
+            yield f"points[{n}].after", p["id"]
+
+
+@rule("after_goes_on_a_sentence", "argue")
+def _argue_after(data, ctx):
+    for n, p in enumerate(data["points"]):
+        if not p["after"][0].islower() or p["after"][-1] not in ".!":
+            yield f"points[{n}].after", p["id"]
+
+
+@rule("the_conclusion_is_a_point_of_its_side", "argue")
+def _argue_conclusion(data, ctx):
+    for n, side in enumerate(data["sides"]):
+        if side["conclusion"] not in side["points"]:
+            yield f"sides[{n}].conclusion", side["conclusion"]
+
+
+@rule("six_points_three_a_side", "argue")
+def _argue_sides(data, ctx):
+    ids = [p["id"] for p in data["points"]]
+    if len(set(ids)) != 6:
+        yield "points", f"the id {_twice(ids)[0]} is there twice"
+    elif sorted(i for side in data["sides"] for i in side["points"]) != sorted(ids):
+        yield "sides", ""
+
+
+@rule("two_different_views", "argue")
+def _argue_views(data, ctx):
+    if data["sides"][0]["view"] == data["sides"][1]["view"]:
+        yield "sides", data["sides"][0]["view"]
+
+
+# ---- Rules common to every type -------------------------------------------------------
+
+def _strings(data: Any, path: tuple = ()) -> Iterator[tuple[tuple, str]]:
+    if isinstance(data, str):
+        yield path, data
+    elif isinstance(data, list):
+        for n, item in enumerate(data):
+            yield from _strings(item, (*path, n))
+    elif isinstance(data, dict):
+        for key, item in data.items():
+            yield from _strings(item, (*path, key))
+
+
+def _field_path(path: tuple) -> str:
+    """A path as a meta's `german` list names it: "words[].de"."""
+    out = ""
+    for part in path:
+        out += "[]" if isinstance(part, int) else f"{'.' if out else ''}{part}"
+    return out
+
+
+@_common("no_space_around")
+def _trimmed(data, meta, ctx):
+    for path, text in _strings(data):
+        if text != text.strip() or "  " in text:
+            yield path_of(path), ""
+
+
+_WORD = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+
+
+@_common("spelling")
+def _spelling(data, meta, ctx):
+    if ctx.spelling is None:
+        return
+    german = set(meta.get("german", ()))
+    for path, text in _strings(data):
+        if _field_path(path) not in german:
+            continue
+        unknown = [w for w in _WORD.findall(text.replace(SLOT, " "))
+                   if len(w) > 1 and w not in ctx.spelling and w.lower() not in ctx.spelling]
+        if unknown:
+            yield path_of(path), ", ".join(dict.fromkeys(unknown))
+
+
+# ---- Compositions: a topic and its pieces ---------------------------------------------
+
+@dataclass(frozen=True)
+class Piece:
+    """A piece as a composition holds it."""
+
+    type: str
+    data: Json
+    v: int = 1
+    id: str | None = None
+    optional: bool = False
+    topic_id: str | None = None  # the topic a bound piece belongs to
+
+    @property
+    def name(self) -> str:
+        return self.id or self.type
+
+
+@dataclass(frozen=True)
+class Topic:
+    fields: Json
+    pieces: tuple[Piece, ...]
+    # meta.json of each type version in it (for stations and binding).
+    metas: Mapping[tuple[str, int], Json]
+
+    @property
+    def kinds(self) -> list[str]:
+        return [p.type for p in self.pieces]
+
+    def of(self, type_: str) -> list[tuple[int, Piece]]:
+        return [(n, p) for n, p in enumerate(self.pieces) if p.type == type_]
+
+    @property
+    def words(self) -> list[Json]:
+        return [w for _, p in self.of("words") for w in p.data["words"]]
+
+    @property
+    def lines(self) -> list[Json]:
+        return [line for _, p in self.of("dialogue") for line in p.data["lines"]]
+
+
+TRAINING_EXERCISES = frozenset({"gap", "build", "article", "match"})
+PREPARE_EXERCISES = frozenset({"gap", "build", "choice"})
+LISTENING_EXERCISES = frozenset({"hear_pick", "hear_build", "hear_word"})
+
+
+def format_of(kinds: Sequence[str]) -> str:
+    """A topic's format, from its pieces: a text to read first is the
+    preparation for a conversation."""
+    return "prepare" if kinds and kinds[0] == "reading" else "training"
+
+
+@_topic("four_to_sixteen_pieces")
+def _piece_count(t, ctx):
+    if not 4 <= len(t.pieces) <= 16:
+        yield "pieces", f"it has {len(t.pieces)}"
+
+
+@_topic("pieces_of_its_format")
+def _its_format(t, ctx):
+    kinds = t.kinds
+    wanted = t.fields.get("format", "training")
+    if format_of(kinds) != wanted:
+        yield "pieces", f"a {wanted} topic"
+        return
+    if wanted == "training":
+        rest = kinds[1:]
+        if rest[:1] == ["listen"]:
+            rest = rest[1:]
+        if kinds[:1] != ["words"] or rest[:1] != ["dialogue"]:
+            yield "pieces", "a training starts with its words, then its dialogue (heard first, as a unit)"
+            return
+        exercises = rest[1:-1] if rest[-1:] == ["grammar"] else rest[1:]
+        if not exercises or not set(exercises) <= TRAINING_EXERCISES | LISTENING_EXERCISES:
+            yield "pieces", "after the dialogue: exercises only, then at most the grammar card"
+    else:
+        if kinds[:2] != ["reading", "expressions"] or kinds[-1] != "argue":
+            yield "pieces", "a preparation: reading, expressions, exercises, then the arguments"
+            return
+        middle = kinds[2:-1]
+        if not middle or not set(middle) <= PREPARE_EXERCISES:
+            yield "pieces", "between the expressions and the arguments: exercises only"
+
+
+@_topic("only_a_training_is_a_unit")
+def _unit_is_training(t, ctx):
+    if t.fields.get("course") is not None and format_of(t.kinds) == "prepare":
+        yield "course", ""
+
+
+@_topic("item_ids_once")
+def _item_ids_once(t, ctx):
+    for i in _twice(w["id"] for w in t.words if "id" in w):
+        yield "pieces", f"word id {i} is there twice"
+    for i in _twice(line["id"] for line in t.lines if "id" in line):
+        yield "pieces", f"line id {i} is there twice"
+
+
+@_topic("a_unit_has_all_its_ids")
+def _unit_ids(t, ctx):
+    if t.fields.get("course") is None:
+        return
+    if any("id" not in w for w in t.words):
+        yield "pieces", "a word has no id"
+    if any("id" not in line for line in t.lines):
+        yield "pieces", "a line has no id"
+
+
+@_topic("hear_pick_names_a_line")
+def _hear_pick(t, ctx):
+    lines = {line["id"]: line for line in t.lines if "id" in line}
+    for n, p in t.of("hear_pick"):
+        line = lines.get(p.data["line"])
+        if line is None:
+            yield f"pieces[{n}].line", f"no line {p.data['line']} in the topic"
+        elif p.data["options"][0] != said(line):
+            yield f"pieces[{n}].options[0]", f"the line {p.data['line']} says „{said(line)}“"
+
+
+@_topic("hear_build_builds_a_line")
+def _hear_build(t, ctx):
+    lines = {line["id"]: line for line in t.lines if "id" in line}
+    for n, p in t.of("hear_build"):
+        line = lines.get(p.data["line"])
+        if line is None:
+            yield f"pieces[{n}].line", f"no line {p.data['line']} in the topic"
+        elif built(p.data["sentence"], p.data["tiles"]) != said(line):
+            yield f"pieces[{n}].sentence", f"the line {p.data['line']} says „{said(line)}“"
+
+
+@_topic("hear_word_names_drawn_words")
+def _hear_word(t, ctx):
+    words = {w["id"]: w for w in t.words if "id" in w}
+    for n, p in t.of("hear_word"):
+        heard = [words.get(i) for i in p.data["options"]]
+        if any(w is None for w in heard):
+            missing = [i for i, w in zip(p.data["options"], heard) if w is None]
+            yield f"pieces[{n}].options", f"no word {', '.join(missing)} in the topic"
+        elif any("drawing" not in w for w in heard) or len(
+                {w["drawing"] for w in heard}) != 3:
+            yield f"pieces[{n}].options", "each needs a drawing of its own"
+
+
+@_topic("listen_needs_line_ids")
+def _listen(t, ctx):
+    for n, _ in t.of("listen"):
+        if not t.of("dialogue"):
+            yield f"pieces[{n}]", "the topic has no dialogue"
+        elif any("id" not in line for line in t.lines):
+            yield f"pieces[{n}]", "a line of the dialogue has no id"
+
+
+@_topic("grammar_needs_a_live_card")
+def _grammar_card(t, ctx):
+    if ctx.cards is None:
+        return
+    for n, p in t.of("grammar"):
+        if p.data["pattern"] not in ctx.cards:
+            yield f"pieces[{n}].pattern", p.data["pattern"]
+
+
+@_topic("bound_pieces_are_its_own")
+def _bound(t, ctx):
+    mine = t.fields.get("id")
+    for n, p in enumerate(t.pieces):
+        bound = t.metas.get((p.type, p.v), {}).get("binding") == "bound"
+        if bound and p.topic_id is not None and p.topic_id != mine:
+            yield f"pieces[{n}]", f"{p.name} belongs to {p.topic_id}"
+
+
+@_topic("stations_together")
+def _stations(t, ctx):
+    stations = [t.metas.get((p.type, p.v), {}).get("station") for p in t.pieces]
+    seen: list[str] = []
+    for n, station in enumerate(stations):
+        if station is None:
+            yield f"pieces[{n}]", f"{t.pieces[n].type} has no station"
+        elif station in seen and seen[-1] != station:
+            yield f"pieces[{n}]", f"{station} comes twice"
+        elif station not in seen:
+            seen.append(station)
+
+
+@_topic("optional_pieces_only_of_the_course")
+def _optional(t, ctx):
+    for n, p in enumerate(t.pieces):
+        if p.optional and p.type in ("words", "dialogue", "reading", "expressions",
+                                     "argue"):
+            yield f"pieces[{n}]", f"{p.type} can't be left out"
+
+
+def _spec(t: Topic, ctx: Context, level_spec: Mapping[str, Json] | None) -> Json | None:
+    level = t.fields.get("level") or ctx.level
+    return (level_spec or {}).get(level) if level else None
+
+
+def level_findings(t: Topic, spec: Json) -> Found:
+    """Where a topic leaves its level's numbers (catalog/topic/v1/meta.json
+    `level_spec`, the same numbers as app/topics/spec.py)."""
+    kinds = t.kinds
+    training = spec["format"] == "training"
+    if t.fields.get("format", "training") != spec["format"]:
+        yield "format", f"the level's topics are {spec['format']}s"
+    if t.fields.get("minutes") != spec["minutes"]:
+        yield "minutes", f"{t.fields.get('minutes')}, the level asks for {spec['minutes']}"
+    count = len(t.words) + sum(len(p.data["items"]) for _, p in t.of("expressions"))
+    yield from _bounds("words" if training else "expressions", count, spec["words"])
+    exercises = TRAINING_EXERCISES if training else PREPARE_EXERCISES
+    yield from _bounds("exercises", sum(k in exercises for k in kinds), spec["exercises"])
+    yield from _bounds("listening exercises",
+                       sum(k in LISTENING_EXERCISES for k in kinds), spec.get("listening"))
+    if training:
+        yield from _bounds("dialogue lines", len(t.lines), spec.get("lines"))
+        for _, p in t.of("dialogue"):
+            yield from _bounds("replies to pick",
+                               sum("choices" in line for line in p.data["lines"]),
+                               spec.get("choice_points"))
+    else:
+        length = sum(len(p.data["text"].split()) for _, p in t.of("reading"))
+        yield from _bounds("the text's words", length, spec.get("text_words"))
+        for _, p in t.of("reading"):
+            if len(p.data["questions"]) != spec.get("reading_questions"):
+                yield "pieces", (f"{len(p.data['questions'])} questions on the text, "
+                                 f"the level asks for {spec.get('reading_questions')}")
+        skills = {p.data["skill"] for p in t.pieces if "skill" in p.data}
+        if missing := set(spec.get("skills", ())) - skills:
+            yield "pieces", f"no exercise for {', '.join(sorted(missing))}"
+        if "choice" not in kinds:
+            yield "pieces", "no choice of sentences"
+
+
+def check_topic(fields: Json, pieces: Sequence[Piece], *, schema: Json, meta: Json,
+                types: Mapping[tuple[str, int], Json], common: Sequence[Json] = (),
+                ctx: Context = Context()) -> Report:
+    """A topic: its own fields (structure and rules), each piece (under
+    `pieces[n]`), then the composition rules, which run only when the fields
+    and every piece are right in themselves.
+
+    `types`: {(type, v): {"schema", "meta"}} for every type version in it; a
+    piece of a type the catalog doesn't have is an error."""
+    ctx = Context(level=fields.get("level") if isinstance(fields, dict) else ctx.level,
+                  patterns=ctx.patterns, cards=ctx.cards, lexicon=ctx.lexicon,
+                  spelling=ctx.spelling)
+    report = Report(tuple(structure(schema, fields)))
+    if report.ok:
+        report += _run(meta.get("rules", ()), "piece",
+                       lambda name: _FIELD_RULES[name](fields, ctx)
+                       if name in _FIELD_RULES else None)
+    for n, piece in enumerate(pieces):
+        known = types.get((piece.type, piece.v))
+        if known is None:
+            report += Report((Issue("a_type_of_the_catalog", f"pieces[{n}]",
+                                    f"{piece.type}@{piece.v} is not in the catalog"),))
+            continue
+        report += check_piece(piece.type, piece.v, piece.data, schema=known["schema"],
+                              meta=known["meta"], common=common, ctx=ctx).under(f"pieces[{n}]")
+    if not report.ok:
+        return report
+    topic = Topic(fields, tuple(pieces), {key: t["meta"] for key, t in types.items()})
+
+    def composed(name: str) -> Found | None:
+        if name == "level_numbers":
+            spec = _spec(topic, ctx, meta.get("level_spec"))
+            return level_findings(topic, spec) if spec is not None else None
+        fn = TOPIC_RULES.get(name)
+        return fn(topic, ctx) if fn is not None else None
+
+    return report + _run(meta.get("rules", ()), "composition", composed)
+
+
+# The composition rules about what a piece points at: enough to check one
+# bound piece beside the pieces it names (an example's `context`).
+POINTER_RULES = ("hear_pick_names_a_line", "hear_build_builds_a_line",
+                 "hear_word_names_drawn_words", "listen_needs_line_ids",
+                 "grammar_needs_a_live_card", "item_ids_once")
+
+
+def check_pointers(piece: Piece, beside: Sequence[Piece], *, topic_meta: Json,
+                   ctx: Context = Context()) -> Report:
+    """One piece with the pieces of its topic it points at (`beside`): only
+    the rules about pointers. Each of them must be right in itself."""
+    topic = Topic({}, (*beside, piece), {})
+    n = len(beside)
+
+    def find(name: str) -> Found | None:
+        if name not in POINTER_RULES:
+            return None
+        return [(path.replace(f"pieces[{n}].", "").replace(f"pieces[{n}]", ""), detail)
+                for path, detail in TOPIC_RULES[name](topic, ctx)]
+
+    return _run(topic_meta.get("rules", ()), "composition", find)
+
+
+def _three_phrases(fields, ctx):
+    course = fields.get("course")
+    if course is not None and len({p["de"] for p in course["mission"]["phrases"]}) != 3:
+        yield "course.mission.phrases", ""
+
+
+# Rules on a topic's own fields (scope `piece` in catalog/topic/v1/meta.json).
+_FIELD_RULES: dict[str, Callable[[Json, Context], Found]] = {
+    "three_different_phrases": _three_phrases,
+}
+
+
+def topic_rules_implemented() -> set[str]:
+    return set(TOPIC_RULES) | set(_FIELD_RULES) | {"level_numbers"}

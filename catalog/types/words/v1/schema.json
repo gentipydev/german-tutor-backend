@@ -1,0 +1,150 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/words/v1/schema.json",
+  "title": "Wörter",
+  "description": "A topic's key words, five to ten, each to be met and heard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "words"
+  ],
+  "properties": {
+    "words": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 10,
+      "items": {
+        "$ref": "#/definitions/a_word"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,30}$"
+    },
+    "drawing_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,40}$"
+    },
+    "article": {
+      "type": "string",
+      "enum": [
+        "der",
+        "die",
+        "das"
+      ]
+    },
+    "a_word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "pos",
+        "en"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/clip_id",
+          "description": "The word's id within its topic. Its recording is named after it (<topic>/w_<id>) and review cards point at it: never change it."
+        },
+        "de": {
+          "$ref": "#/definitions/word",
+          "description": "As it's written; a noun without its article."
+        },
+        "article": {
+          "$ref": "#/definitions/article",
+          "description": "For a noun, and only for a noun."
+        },
+        "pos": {
+          "type": "string",
+          "enum": [
+            "noun",
+            "verb",
+            "adjective",
+            "adverb",
+            "phrase",
+            "other"
+          ]
+        },
+        "plural": {
+          "$ref": "#/definitions/word",
+          "description": "A noun's plural, without article."
+        },
+        "en": {
+          "$ref": "#/definitions/short",
+          "description": "What it means."
+        },
+        "drawing": {
+          "$ref": "#/definitions/drawing_id",
+          "description": "A drawing the app knows; it draws nothing for one it doesn't."
+        },
+        "example": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "de",
+            "en"
+          ],
+          "properties": {
+            "de": {
+              "$ref": "#/definitions/text"
+            },
+            "en": {
+              "$ref": "#/definitions/text"
+            }
+          },
+          "description": "For a verb or a phrase: the line of the topic's dialogue that uses it."
+        }
+      },
+      "if": {
+        "properties": {
+          "pos": {
+            "const": "noun"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "article"
+        ],
+        "not": {
+          "required": [
+            "example"
+          ]
+        }
+      },
+      "else": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "article"
+              ]
+            },
+            {
+              "required": [
+                "plural"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

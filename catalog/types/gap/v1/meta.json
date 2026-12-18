@@ -1,0 +1,52 @@
+{
+  "type": "gap",
+  "v": 1,
+  "title": "Lücke",
+  "description": "A sentence with one gap; the learner taps the word that fits, of three.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer."
+  },
+  "station": "exercises",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+  ],
+  "reduce_motion": "The word appears in the gap without sliding.",
+  "screen_reader": "The sentence is read with \"Lücke\" for the gap, then the three words as buttons.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "sentence",
+    "options[]"
+  ],
+  "rules": [
+    {
+      "name": "one_gap",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The sentence has exactly one gap (___)."
+    },
+    {
+      "name": "answer_not_given_away",
+      "severity": "warning",
+      "scope": "piece",
+      "text": "The right word also stands elsewhere in the sentence."
+    }
+  ]
+}

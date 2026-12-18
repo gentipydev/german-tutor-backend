@@ -1,0 +1,13 @@
+{
+  "title": "A2: from the grammar card „Verb am Ende (weil, dass …)“",
+  "level": "A2",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Ich glaube, dass sie krank ist.",
+      "Ich glaube, dass sie ist krank.",
+      "Ich glaube, dass ist sie krank."
+    ],
+    "en": "I think she's ill."
+  }
+}

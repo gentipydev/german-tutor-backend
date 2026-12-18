@@ -1,0 +1,11 @@
+{
+  "id": "markt",
+  "level": "A1",
+  "format": "training",
+  "title_de": "Auf dem Markt",
+  "title_en": "At the market",
+  "blurb_de": "Obst und Gemüse kaufen",
+  "blurb_en": "Buying fruit and vegetables",
+  "drawing": "markt",
+  "minutes": 4
+}

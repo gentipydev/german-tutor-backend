@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/hear_word/v1/schema.json",
+  "title": "Welches Wort?",
+  "description": "A word of the topic plays; its drawing among three.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "word",
+    "options"
+  ],
+  "properties": {
+    "word": {
+      "$ref": "#/definitions/clip_id",
+      "description": "The id of the word that plays."
+    },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/definitions/clip_id"
+      },
+      "uniqueItems": true,
+      "description": "Three word ids of the topic, each with its own drawing; the first is the word that plays."
+    }
+  },
+  "definitions": {
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,30}$"
+    }
+  }
+}

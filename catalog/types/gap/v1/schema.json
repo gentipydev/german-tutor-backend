@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/gap/v1/schema.json",
+  "title": "Lücke",
+  "description": "A sentence with one gap and three words for it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "sentence",
+    "options"
+  ],
+  "properties": {
+    "sentence": {
+      "$ref": "#/definitions/text",
+      "description": "The sentence, with ___ (three underscores) where the word is missing. Review cards are keyed by this text and the right option: editing either starts every learner's schedule for it again."
+    },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/definitions/short"
+      },
+      "uniqueItems": true,
+      "description": "Three different words, the right one first (the app shuffles)."
+    },
+    "en": {
+      "$ref": "#/definitions/text",
+      "description": "What the whole sentence means. English, for the help levels (A0 and A1)."
+    },
+    "note": {
+      "$ref": "#/definitions/text",
+      "description": "Why, shown after the answer (B1 and above)."
+    },
+    "skill": {
+      "$ref": "#/definitions/skill",
+      "description": "What it practises (B1 and above)."
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "short": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "skill": {
+      "type": "string",
+      "enum": [
+        "connector",
+        "opinion",
+        "register",
+        "order",
+        "expression",
+        "synonym",
+        "idiom",
+        "style"
+      ]
+    }
+  }
+}

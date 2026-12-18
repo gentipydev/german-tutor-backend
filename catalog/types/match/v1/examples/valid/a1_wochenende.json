@@ -1,0 +1,24 @@
+{
+  "title": "A1: the weekend",
+  "level": "A1",
+  "data": {
+    "pairs": [
+      {
+        "de": "das Fahrrad",
+        "en": "bicycle"
+      },
+      {
+        "de": "das Kino",
+        "en": "cinema"
+      },
+      {
+        "de": "das Wetter",
+        "en": "weather"
+      },
+      {
+        "de": "die Sonne",
+        "en": "sun"
+      }
+    ]
+  }
+}

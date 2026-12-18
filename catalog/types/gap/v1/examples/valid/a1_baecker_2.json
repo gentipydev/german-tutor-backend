@@ -1,0 +1,13 @@
+{
+  "title": "A1: a second one from the same topic",
+  "level": "A1",
+  "data": {
+    "sentence": "Das ___ 6,20 Euro.",
+    "options": [
+      "macht",
+      "mache",
+      "machst"
+    ],
+    "en": "That comes to 6.20 euros."
+  }
+}

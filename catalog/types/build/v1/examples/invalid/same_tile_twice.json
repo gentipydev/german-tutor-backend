@@ -1,0 +1,17 @@
+{
+  "title": "The same tile twice",
+  "data": {
+    "sentence": "___ ___ ___ zwei Brötchen, bitte.",
+    "tiles": [
+      "Ich",
+      "Ich",
+      "gern"
+    ],
+    "en": "I'd like two rolls, please."
+  },
+  "error": {
+    "by": "schema",
+    "contains": "non-unique",
+    "path": "tiles"
+  }
+}

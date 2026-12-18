@@ -1,0 +1,13 @@
+{
+  "title": "A1: from the grammar card „Zweites Verb ans Ende“",
+  "level": "A1",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Er will morgen Tennis spielen.",
+      "Er will spielen morgen Tennis.",
+      "Er spielen will morgen Tennis."
+    ],
+    "en": "He wants to play tennis tomorrow."
+  }
+}

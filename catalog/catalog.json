@@ -1,0 +1,165 @@
+{
+  "format": 1,
+  "hash": "e6081252bbd9722b",
+  "types": [
+    {
+      "type": "argue",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "40cf093b70a08487",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "carried"
+    },
+    {
+      "type": "article",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "577d1777dc630219",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "1d33cbbb14c4165c",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "6ce599f6d29c8233",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "dialogue",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "d369e0a0612e59ac",
+      "category": "scene",
+      "binding": "bound",
+      "depth": "full"
+    },
+    {
+      "type": "expressions",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "b3bd24c2825ee4e9",
+      "category": "presentation",
+      "binding": "free",
+      "depth": "carried"
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "9cd174879bb8a245",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "grammar",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "0b2cc5663eec79dc",
+      "category": "presentation",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "hear_build",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "9bb7e22950346248",
+      "category": "exercise",
+      "binding": "bound",
+      "depth": "full"
+    },
+    {
+      "type": "hear_pick",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "da12aff589c7d9a3",
+      "category": "exercise",
+      "binding": "bound",
+      "depth": "full"
+    },
+    {
+      "type": "hear_word",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "87f3bd6005c5862a",
+      "category": "exercise",
+      "binding": "bound",
+      "depth": "full"
+    },
+    {
+      "type": "listen",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "2e74bf75b0ca1878",
+      "category": "scene",
+      "binding": "bound",
+      "depth": "full"
+    },
+    {
+      "type": "match",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "3e4e8078a92f0dab",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "reading",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "a22961d573187d96",
+      "category": "presentation",
+      "binding": "free",
+      "depth": "carried"
+    },
+    {
+      "type": "words",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "47be67c91e658b37",
+      "category": "presentation",
+      "binding": "bound",
+      "depth": "full"
+    }
+  ],
+  "compositions": [
+    {
+      "type": "topic",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "dfcfce759165bb3e"
+    }
+  ]
+}

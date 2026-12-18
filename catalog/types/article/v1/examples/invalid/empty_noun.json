@@ -1,0 +1,13 @@
+{
+  "title": "An empty noun",
+  "data": {
+    "noun": "",
+    "article": "der",
+    "en": "the name"
+  },
+  "error": {
+    "by": "schema",
+    "contains": "",
+    "path": "noun"
+  }
+}

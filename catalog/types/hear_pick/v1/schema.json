@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/hear_pick/v1/schema.json",
+  "title": "Was hörst du?",
+  "description": "A line of the topic's dialogue plays; its text among three.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "line",
+    "options"
+  ],
+  "properties": {
+    "line": {
+      "$ref": "#/definitions/clip_id",
+      "description": "The id of a line of the topic's dialogue."
+    },
+    "options": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/definitions/text"
+      },
+      "uniqueItems": true,
+      "description": "Three different texts; the first is exactly what the line says."
+    },
+    "en": {
+      "$ref": "#/definitions/text",
+      "description": "What the line means. English, for the help levels (A0 and A1)."
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200
+    },
+    "clip_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,30}$"
+    }
+  }
+}

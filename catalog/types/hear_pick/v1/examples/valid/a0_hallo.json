@@ -1,0 +1,146 @@
+{
+  "title": "A0: the first line",
+  "level": "A0",
+  "data": {
+    "line": "l1",
+    "options": [
+      "Hallo! Ich heiße Lena. Und du?",
+      "Hallo, Lena! Ich heiße Tom.",
+      "Bis morgen, Tom! Tschüss!"
+    ],
+    "en": "Hello! My name is Lena. And you?"
+  },
+  "context": {
+    "topic_id": "hallo",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "name",
+              "de": "Name",
+              "pos": "noun",
+              "en": "name",
+              "drawing": "name_tag",
+              "article": "der",
+              "plural": "Namen"
+            },
+            {
+              "id": "morgen",
+              "de": "Morgen",
+              "pos": "noun",
+              "en": "morning",
+              "drawing": "sunrise",
+              "article": "der",
+              "plural": "Morgen"
+            },
+            {
+              "id": "nacht",
+              "de": "Nacht",
+              "pos": "noun",
+              "en": "night",
+              "drawing": "moon",
+              "article": "die",
+              "plural": "Nächte"
+            },
+            {
+              "id": "hallo",
+              "de": "Hallo",
+              "pos": "phrase",
+              "en": "hello",
+              "drawing": "wave_hello",
+              "example": {
+                "de": "Hallo, Lena! Ich heiße Tom.",
+                "en": "Hello, Lena! My name is Tom."
+              }
+            },
+            {
+              "id": "heissen",
+              "de": "heißen",
+              "pos": "verb",
+              "en": "to be called",
+              "drawing": "say_name",
+              "example": {
+                "de": "Ich heiße Lena.",
+                "en": "My name is Lena."
+              }
+            },
+            {
+              "id": "tschuess",
+              "de": "Tschüss",
+              "pos": "phrase",
+              "en": "bye",
+              "drawing": "wave_bye",
+              "example": {
+                "de": "Tschüss, Lena!",
+                "en": "Bye, Lena!"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Lena",
+            "en": "Lena"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Hallo! Ich heiße Lena. Und du?",
+              "en": "Hello! My name is Lena. And you?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Hallo, Lena! Ich heiße Tom.",
+                  "en": "Hello, Lena! My name is Tom."
+                },
+                {
+                  "de": "Gute Nacht, Lena!",
+                  "en": "Good night, Lena!"
+                },
+                {
+                  "de": "Tschüss, Lena!",
+                  "en": "Bye, Lena!"
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Bis morgen, Tom! Tschüss!",
+              "en": "See you tomorrow, Tom! Bye!"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Tschüss, Lena!",
+                  "en": "Bye, Lena!"
+                },
+                {
+                  "de": "Hallo, Lena!",
+                  "en": "Hello, Lena!"
+                },
+                {
+                  "de": "Guten Morgen, Lena!",
+                  "en": "Good morning, Lena!"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

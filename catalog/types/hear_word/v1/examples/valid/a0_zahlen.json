@@ -1,0 +1,131 @@
+{
+  "title": "A0: a word of „Zahlen und Preise“",
+  "level": "A0",
+  "data": {
+    "word": "zahl",
+    "options": [
+      "zahl",
+      "euro",
+      "markt"
+    ]
+  },
+  "context": {
+    "topic_id": "zahlen",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "zahl",
+              "de": "Zahl",
+              "pos": "noun",
+              "en": "number",
+              "drawing": "numbers",
+              "article": "die",
+              "plural": "Zahlen"
+            },
+            {
+              "id": "euro",
+              "de": "Euro",
+              "pos": "noun",
+              "en": "euro",
+              "drawing": "euro",
+              "article": "der",
+              "plural": "Euro"
+            },
+            {
+              "id": "tasse",
+              "de": "Tasse",
+              "pos": "noun",
+              "en": "cup",
+              "drawing": "cup",
+              "article": "die",
+              "plural": "Tassen"
+            },
+            {
+              "id": "markt",
+              "de": "Markt",
+              "pos": "noun",
+              "en": "market",
+              "drawing": "market",
+              "article": "der",
+              "plural": "Märkte"
+            },
+            {
+              "id": "kosten",
+              "de": "kosten",
+              "pos": "verb",
+              "en": "to cost",
+              "drawing": "price_tag",
+              "example": {
+                "de": "Die Tasse kostet 2 Euro.",
+                "en": "The cup costs 2 euros."
+              }
+            },
+            {
+              "id": "billig",
+              "de": "billig",
+              "pos": "adjective",
+              "en": "cheap",
+              "drawing": "cheap",
+              "example": {
+                "de": "Das ist billig!",
+                "en": "That's cheap!"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Verkäufer",
+            "en": "Seller"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Guten Tag! Die Tasse kostet 2 Euro.",
+              "en": "Hello! The cup costs 2 euros."
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Zwei Euro? Das ist billig!",
+                  "en": "Two euros? That's cheap!"
+                },
+                {
+                  "de": "Zehn Euro? Das ist billig!",
+                  "en": "Ten euros? That's cheap!"
+                },
+                {
+                  "de": "Zwölf Euro? Das ist billig!",
+                  "en": "Twelve euros? That's cheap!"
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Ja, sehr billig!",
+              "en": "Yes, very cheap!"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "de": "Super! Ich nehme die Tasse.",
+              "en": "Great! I'll take the cup."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
