@@ -23,8 +23,8 @@
     "A1",
     "A2"
   ],
-  "reduce_motion": "The plate appears without its opening motion.",
-  "screen_reader": "Each tile reads the word with its article, then its meaning.",
+  "reduce_motion": "Tiles and the plate appear in place, without their motion.",
+  "screen_reader": "Each tile is a button that reads the word with its article, in German.",
   "items": {
     "path": "words[]",
     "id": "id",

@@ -26,8 +26,8 @@
     "C1",
     "C2"
   ],
-  "reduce_motion": "Tiles appear in their slots without travelling.",
-  "screen_reader": "The tiles are buttons; each slot says what it holds.",
+  "reduce_motion": "Tiles appear in their slots, without travelling.",
+  "screen_reader": "The sentence is read in German; the tiles are buttons.",
   "items": null,
   "points_at": [],
   "german": [

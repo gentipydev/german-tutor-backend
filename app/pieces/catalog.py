@@ -200,12 +200,14 @@ def files_hash(root: Path = ROOT, lexicon: bool = False) -> str:
     `lexicon`: the hash of lexicon/ instead, which only the checks read."""
     tops = ("lexicon",) if lexicon else ("types", *COMPOSITIONS)
     parts = []
-    for path in sorted(root.rglob("*")):
+    for path in root.rglob("*"):
         rel = path.relative_to(root).as_posix()
         top = rel.split("/", 1)[0]
         if path.is_file() and (top in tops or (rel == "common.json" and not lexicon)):
             parts.append((rel, hashlib.sha256(path.read_bytes()).hexdigest()))
-    return hash_of(parts)
+    # In the order of the paths as plain text, so the app's tests (Dart) take
+    # the same hash over its copy.
+    return hash_of(sorted(parts))
 
 
 def load(root: Path = ROOT) -> Catalog:

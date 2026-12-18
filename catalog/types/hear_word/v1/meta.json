@@ -21,8 +21,8 @@
   "levels": [
     "A0"
   ],
-  "reduce_motion": "No motion beyond the play button's state.",
-  "screen_reader": "A play button, then three drawings, each read as its English meaning.",
+  "reduce_motion": "The drawings appear in place; only the play button shows that it plays.",
+  "screen_reader": "A play button, then three drawings as buttons, each read as its English meaning.",
   "items": null,
   "points_at": [
     {

@@ -24,8 +24,8 @@
     "C1",
     "C2"
   ],
-  "reduce_motion": "The plate appears without its opening motion.",
-  "screen_reader": "Each tile reads the expression, then its meaning.",
+  "reduce_motion": "Tiles and the plate appear in place, without their motion.",
+  "screen_reader": "Each tile is a button that reads the expression, in German.",
   "items": null,
   "points_at": [],
   "german": [],

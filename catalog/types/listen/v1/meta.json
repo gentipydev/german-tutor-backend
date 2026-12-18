@@ -23,8 +23,8 @@
     "A1",
     "A2"
   ],
-  "reduce_motion": "Lines appear in place as they are said.",
-  "screen_reader": "Each line is read with who says it; the recording plays beside it.",
+  "reduce_motion": "Each line appears in place as it is said.",
+  "screen_reader": "The lines are read in German as they are said; hearing it again and going on are buttons.",
   "items": null,
   "points_at": [
     {

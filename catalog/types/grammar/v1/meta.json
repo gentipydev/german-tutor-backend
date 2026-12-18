@@ -23,8 +23,8 @@
     "A1",
     "A2"
   ],
-  "reduce_motion": "The examples show their end state: the word in place, the lit words lit.",
-  "screen_reader": "The rule is read, then each example's sentence, then the exercises.",
+  "reduce_motion": "The examples show their end state (the word in its place, the lit words lit) and can't be replayed.",
+  "screen_reader": "The rule is read in German (with its English for A0 and A1), then each example's sentence; the exercises follow as their own types.",
   "items": null,
   "points_at": [
     {

@@ -22,8 +22,8 @@
     "A1",
     "A2"
   ],
-  "reduce_motion": "Tiles appear in their slots without travelling.",
-  "screen_reader": "A play button; the tiles are buttons; each slot says what it holds.",
+  "reduce_motion": "Tiles appear in their slots, without travelling.",
+  "screen_reader": "A play button; the tiles are buttons, read in German.",
   "items": null,
   "points_at": [
     {

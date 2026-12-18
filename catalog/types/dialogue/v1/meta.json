@@ -24,7 +24,7 @@
     "A2"
   ],
   "reduce_motion": "Lines and the picked reply appear in place, without flying.",
-  "screen_reader": "Each line is read with who says it; the replies are buttons, read in the order shown.",
+  "screen_reader": "The lines are read in German, in order; where the learner picks, the replies are buttons.",
   "items": {
     "path": "lines[]",
     "id": "id",

@@ -24,8 +24,8 @@
     "C1",
     "C2"
   ],
-  "reduce_motion": "Points settle without motion.",
-  "screen_reader": "Points are buttons; the statement is read as it grows.",
+  "reduce_motion": "Points settle in place, without motion.",
+  "screen_reader": "The points and the connectors are buttons, read in German.",
   "items": {
     "path": "points[]",
     "id": "id",

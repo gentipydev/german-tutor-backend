@@ -340,23 +340,47 @@ async def import_file(store: SqlPieceStore, checker: Checker, lines: list[str], 
 
 # ---- the app's fixtures ---------------------------------------------------------------
 
-def app_topics(snapshot_root: Path = SNAPSHOT) -> str:
-    """The app's test fixture test/topics/topics.json: the body of
-    GET /v1/content/topics?v=3 for the repo's published topics, from the
-    snapshot."""
-    from app.content.topics import course_body_of
+def _repo_live(snapshot_root: Path):
+    """The repo's published topics of the snapshot, as served: each step
+    knowing its piece (its rev isn't in the snapshot: 1)."""
+    from app.pieces.live import LiveTopic, PieceRef, shown_source
     from app.topics.schemas import TopicContent, format_of
 
     known = snapshot.read(snapshot_root)
     topics = sorted((t for t in known.topics.values()
                      if t["row"].get("owner") == "repo" and t["row"].get("status") == "published"),
                     key=lambda t: t["row"]["position"])
-    content = []
+    out = []
     for topic in topics:
         pieces = [p for p in topic["pieces"] if p["row"].get("status") == "published"]
         fields = {k: v for k, v in topic.items() if k not in ("row", "pieces")}
-        content.append(TopicContent.model_validate(fields | {
+        content = TopicContent.model_validate(fields | {
             "format": format_of([p["type"] for p in pieces]),
-            "steps": [{**p["data"], "kind": p["type"]} for p in pieces]}))
-    body = course_body_of(content)
+            "steps": [{**p["data"], "kind": p["type"]} for p in pieces]})
+        out.append(LiveTopic(content, 1, tuple(
+            PieceRef(p["id"], p["type"], p["v"], 1, p.get("optional", False),
+                     shown_source(p["row"].get("licence"), p["row"].get("attribution")))
+            for p in pieces)))
+    return out
+
+
+def app_topics(snapshot_root: Path = SNAPSHOT) -> str:
+    """The app's test fixture test/topics/topics.json: the body of
+    GET /v1/content/topics?v=3 for the repo's published topics, from the
+    snapshot, as an app that sends no `X-Pieces` gets it."""
+    from app.content.topics import course_body_of
+
+    body = course_body_of([t.topic for t in _repo_live(snapshot_root)])
     return json.dumps(body.model_dump(mode="json"), ensure_ascii=False, indent=1) + "\n"
+
+
+def app_pieces(catalog: Catalog, snapshot_root: Path = SNAPSHOT) -> str:
+    """The app's test fixture test/pieces/topics.json: the same set as an
+    app that draws every active type version of the catalog gets it, each
+    step with its piece."""
+    from app.content.topics import served_for
+
+    can = frozenset(t.key for t in catalog.types()
+                    if catalog.status(*t.key) != "retired")
+    body = served_for(_repo_live(snapshot_root), can)
+    return json.dumps(body, ensure_ascii=False, indent=1) + "\n"

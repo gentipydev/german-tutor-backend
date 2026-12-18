@@ -8,8 +8,10 @@ Commands that only read files:
                                  change into the database (only what changed, only the
                                  repo's rows, never one edited by hand)
     seed --check                 exit 1 if content/ and the snapshot differ (a seed is owed)
-    app-data APP [--check]       write the app's test fixture test/topics/topics.json
-                                 from the snapshot (APP: the app repo's folder)
+    app-data APP [--check]       write the app's test fixtures from the snapshot (APP: the
+                                 app repo's folder): test/topics/topics.json (the course
+                                 set as an app without X-Pieces gets it) and
+                                 test/pieces/topics.json (with each step's piece)
 
 Commands that talk to a database: say which with --db local (the local
 Supabase, `supabase db start`) or --db hosted (DATABASE_URL of .env):
@@ -132,15 +134,21 @@ async def run(args) -> int:
         if not args.target:
             print("app-data: give the app repo's folder")
             return 2
-        path = Path(args.target) / "test" / "topics" / "topics.json"
-        text = tools.app_topics()
+        files = {
+            Path(args.target) / "test" / "topics" / "topics.json": tools.app_topics(),
+            Path(args.target) / "test" / "pieces" / "topics.json": tools.app_pieces(known),
+        }
         if args.check:
-            same = path.exists() and path.read_text(encoding="utf-8") == text
-            print("the app's test topics match the snapshot" if same
-                  else f"{path} is out of date: run scripts/pieces.py app-data")
-            return 0 if same else 1
-        path.write_text(text, encoding="utf-8")
-        print(f"wrote {path}")
+            stale = [p for p, text in files.items()
+                     if not p.exists() or p.read_text(encoding="utf-8") != text]
+            print("the app's test topics match the snapshot" if not stale else
+                  "out of date: " + ", ".join(map(str, stale))
+                  + ": run scripts/pieces.py app-data")
+            return 1 if stale else 0
+        for path, text in files.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(text, encoding="utf-8")
+            print(f"wrote {path}")
         return 0
     if args.db is None:
         print(f"{args.command}: say which database: --db local or --db hosted")

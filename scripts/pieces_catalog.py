@@ -5,6 +5,8 @@
     uv run python scripts/pieces_catalog.py migration            # write `piece_types` into its newest migration
     uv run python scripts/pieces_catalog.py migration --check    # exit 1 if that migration is out of date
     uv run python scripts/pieces_catalog.py migration --new NAME # a new migration with the catalog as it is now
+    uv run python scripts/pieces_catalog.py sync APP             # copy the catalog into the app repo (APP: its folder)
+    uv run python scripts/pieces_catalog.py sync APP --check     # exit 1 if the app's copy isn't this catalog
 
 `lint` exits 1 when something is wrong and says what, by type. Run `index`
 after any change to a file of the catalog, then `lint`, then `migration`.
@@ -13,7 +15,12 @@ after any change to a file of the catalog, then `lint`, then `migration`.
 migrations. Until a migration has been pushed to the hosted database,
 `migration` rewrites its block; **once it has been pushed, a change to the
 catalog needs `migration --new NAME`** (a new file: the same upsert, which
-changes only the rows that differ)."""
+changes only the rows that differ).
+
+The app keeps a read-only copy in its own `catalog/` (what its registry is
+held to, and the examples its conformance tests and gallery show): the
+types, the compositions, common.json, catalog.json and the README. Not the
+lexicon (only the checks read it), the import sample or the guides."""
 
 import argparse
 import json
@@ -114,15 +121,57 @@ def migration(check: bool = False, new: str | None = None, root: Path = ROOT,
     return 0
 
 
+def copied(root: Path = ROOT) -> dict[str, bytes]:
+    """What the app's copy holds: every file by its path in the catalog."""
+    from app.pieces.catalog import COMPOSITIONS
+
+    out = {}
+    for path in sorted(root.rglob("*")):
+        rel = path.relative_to(root).as_posix()
+        top = rel.split("/", 1)[0]
+        if path.is_file() and (top in ("types", *COMPOSITIONS)
+                               or rel in ("catalog.json", "common.json", "README.md")):
+            out[rel] = path.read_bytes()
+    return out
+
+
+def sync(app: Path, check: bool = False, root: Path = ROOT) -> int:
+    target = app / "catalog"
+    wanted = copied(root)
+    have = {p.relative_to(target).as_posix(): p.read_bytes()
+            for p in sorted(target.rglob("*")) if p.is_file()} if target.is_dir() else {}
+    if check:
+        same = have == wanted
+        print(f"the app's catalog is {'this one' if same else 'NOT this one'}"
+              + ("" if same else ": run scripts/pieces_catalog.py sync " + str(app)))
+        return 0 if same else 1
+    if target.is_dir():
+        import shutil
+
+        shutil.rmtree(target)
+    for rel, data in wanted.items():
+        path = target / rel
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+    print(f"copied {len(wanted)} files into {target} (catalog hash {load(root).hash})")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("command", choices=["lint", "index", "migration"])
+    parser.add_argument("command", choices=["lint", "index", "migration", "sync"])
+    parser.add_argument("app", nargs="?", help="sync: the app repo's folder")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--new", metavar="NAME")
     args = parser.parse_args()
     if args.command == "migration":
         return migration(check=args.check, new=args.new)
+    if args.command == "sync":
+        if not args.app:
+            print("sync: give the app repo's folder")
+            return 2
+        return sync(Path(args.app), check=args.check)
     return {"lint": lint, "index": index}[args.command]()
 
 

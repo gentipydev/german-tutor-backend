@@ -24,8 +24,8 @@
     "C1",
     "C2"
   ],
-  "reduce_motion": "No motion.",
-  "screen_reader": "The text is read by paragraph; the answers are buttons.",
+  "reduce_motion": "The text and the answers appear in place.",
+  "screen_reader": "The text and the questions are read in German; the answers are buttons.",
   "items": null,
   "points_at": [],
   "german": [],

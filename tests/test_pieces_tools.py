@@ -292,3 +292,32 @@ def test_the_template_command_prints_a_valid_piece():
     assert catalog().check_piece("gap", 1, json.loads(said[0])).ok
     assert "no type crossword" in tools.template(catalog(), "crossword")[0]
     assert "has the versions [1]" in tools.template(catalog(), "gap", 3)[0]
+
+
+# ---- What the app gets from the repo ----------------------------------------------------
+
+def test_the_apps_copy_is_the_catalog_without_the_lexicon_the_sample_and_the_guides():
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    import pieces_catalog
+
+    files = pieces_catalog.copied()
+    tops = {rel.split("/", 1)[0] for rel in files}
+    assert tops == {"types", "topic", "catalog.json", "common.json", "README.md"}
+    assert not any("lexicon" in rel or "import" in rel for rel in files)
+    assert "AUTHORING.md" not in files and "IMPORT.md" not in files
+    assert files["catalog.json"] == (catalog().root / "catalog.json").read_bytes()
+    assert sum(rel.endswith("schema.json") for rel in files) == len(catalog().versions)
+
+
+def test_the_apps_second_fixture_names_each_steps_piece():
+    from tests.test_pieces_serving import stripped
+
+    body = json.loads(tools.app_pieces(catalog()))
+    frozen = json.loads((FROZEN / "content_topics_v3.json").read_text(encoding="utf-8"))
+    assert stripped(body) == frozen["topics"]
+    steps = [s for t in body["topics"] for s in t["steps"]]
+    assert len(steps) == 281 and len({s["id"] for s in steps}) == 281
+    assert all(s["v"] == 1 and s["rev"] == 1 and s["type"] == s["kind"] for s in steps)
+    assert all(t["rev"] == 1 for t in body["topics"])
