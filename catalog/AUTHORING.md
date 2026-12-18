@@ -63,6 +63,8 @@ More are useful to look at: `pieces_problems`, `topics_problems` and
 6. **Publish**: set `status` to `published`. If the data has an error, the
    save is refused and the message says what is wrong. Otherwise the piece
    is live: at once if it was already checked, else within a minute or two.
+   (Publish rows one at a time, or with `scripts/pieces.py publish`: an
+   SQL update of several rows is refused whole if one of them has an error.)
 
 7. **See it live**: it is in `pieces_live`. To show it to learners, put it
    into a topic (below).
@@ -106,10 +108,24 @@ optionally `listen`, then `dialogue`, then the exercises, then optionally
 minute); until then it is off the air, and `topics_problems` says why if
 the check fails ("A hear_pick names a line of the topic's dialogue …").
 
-To add an exercise to an existing topic: insert the piece (above), then a
-`topic_pieces` row with the next free `position` before the grammar card.
-To move one, change positions; since a place is taken once, move the row to
-a free number first (e.g. 99), then the others, then it.
+To add an exercise to an existing topic: insert the piece (above). The
+topic's grammar card comes last, so first move its row one number on (if it
+is at 12, set its `position` to 13), then insert a `topic_pieces` row for
+your piece at the number it had (12). A topic without a grammar card simply
+takes the next number. To move a piece, change positions; since a place is
+taken once, move the row to a free number first (e.g. 99), then the others,
+then it.
+
+Adding to (or reordering) one of **the repo's** topics marks that topic
+`hand_edited`: from then on the repo's seed leaves the topic's own fields
+and order alone (it still updates the topic's own pieces) and tells you when
+it wanted to change them. To give the topic back to the repo:
+`scripts/pieces.py conflicts --db hosted --take-repo topic:<id>` (your piece
+stays in `pieces`, outside the topic).
+
+The level's numbers are only a warning: a ninth exercise in an A1 topic is
+allowed, and the topic's `check_report` says "exercises: 8, the level asks
+for 7".
 
 ## A new topic
 
@@ -131,6 +147,12 @@ order. It shows in the app under Grammatik (the menu), in a unit that names
 its pattern, in Heute and in the review.
 
 A card always has **exactly two examples, then three or four exercises**.
+
+A card needs a pattern of the brain's catalog that counts from A1 or A2
+(`app/brain/catalog.py`), and there is one card per pattern. **Today every
+such pattern already has its card**: so in the dashboard you change cards
+(a rule's wording, an example, an exercise); a card for a new pattern needs
+the pattern first, which is a change in the backend.
 
 1. **The card's row**, in `grammar_cards`:
 
@@ -217,6 +239,8 @@ one in the dashboard, e.g. to fix a typo at once. The row is then marked
 uv run python scripts/pieces.py conflicts --db hosted
 uv run python scripts/pieces.py conflicts --db hosted --keep-mine <id>   # your version goes into content/
 uv run python scripts/pieces.py conflicts --db hosted --take-repo <id>   # the repo's version comes back
+uv run python scripts/pieces.py conflicts --db hosted --take-repo topic:<id>   # a topic's fields and order
+uv run python scripts/pieces.py conflicts --db hosted --take-repo card:<pattern>
 ```
 
 ## Backing up

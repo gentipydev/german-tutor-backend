@@ -74,11 +74,16 @@ async def _problems(store: SqlPieceStore, where: str = "", **params) -> list[str
     rows = await store.rows(
         "select id, type, status, why, errors, warnings from public.pieces_problems "
         f"where status <> 'retired' {where} order by id", **params)
-    out = []
+    out, ready = [], 0
     for r in rows:
+        if r["why"].startswith("A draft with no errors"):
+            ready += 1  # said once, below
+            continue
         out.append(f"  {r['id']} ({r['type']}, {r['status']}): {r['why']}")
         for e in (r["errors"] or [])[1:]:
             out.append(f"      also: {e['message']}")
+    if ready:
+        out.append(f"  {ready} drafts have no errors: ready to publish")
     return out
 
 
@@ -280,6 +285,41 @@ async def conflicts(store: SqlPieceStore, catalog: Catalog, *, content: Path = C
     # Each piece of content/ with the file it is written in.
     wanted = {p.id: (f"topics/{t.id}.json", p) for t in topics for p in t.pieces} | {
         p.id: (f"grammar/{c.pattern_key}.json", p) for c in cards for p in c.pieces}
+    whole = take_repo or keep_mine or ""
+    if whole.startswith(("topic:", "card:")):
+        # A topic's or a card's own fields and its pieces' order.
+        if keep_mine:
+            return ["--keep-mine takes a piece. For a topic or a card, write the change "
+                    "into its file in content/ yourself, or take the repo's with --take-repo."]
+        kind, _, key = whole.partition(":")
+        found = seed.Changes()
+        if kind == "topic":
+            topic = next((t for t in topics if t.id == key), None)
+            if topic is None:
+                return [f"{key} isn't a topic of content/"]
+            found.topics.append({k: topic.fields.get(k) for k in snapshot.TOPIC_FIELDS}
+                                | {"position": topic.position})
+            found.composed.append((topic.id, topic.composition()))
+            clear = ("update public.topics set hand_edited = false where id = :key "
+                     "and owner = 'repo'")
+        else:
+            card = next((c for c in cards if c.pattern_key == key), None)
+            if card is None:
+                return [f"{key} isn't a grammar card of content/"]
+            found.cards.append({k: card.fields.get(k) for k in snapshot.CARD_FIELDS}
+                               | {"position": card.position})
+            found.card_composed.append((card.pattern_key, card.composition()))
+            clear = ("update public.grammar_cards set hand_edited = false "
+                     "where pattern_key = :key and owner = 'repo'")
+        # The mark first (as the seed, told to take the row back), then the
+        # seed's own statements for exactly this row.
+        done = await store.write([(clear, {"key": key})], as_seed=True)
+        if not done[0]:
+            return [f"no repo {kind} {key} in the database"]
+        statements = [(part, {}) for part in _statements(seed.sql(found))]
+        await store.write(statements, as_seed=True)
+        return [f"{kind} {key}: its fields and its pieces' order are back to what content/ "
+                "says (pieces of yours that were in it are still there, outside it)"]
     if take_repo or keep_mine:
         piece_id = take_repo or keep_mine
         if piece_id not in wanted:
@@ -336,7 +376,33 @@ async def conflicts(store: SqlPieceStore, catalog: Catalog, *, content: Path = C
             "by hand" for c in edited_cards]
     out.append("for a piece: --take-repo ID (the repo's version wins) or --keep-mine ID "
                "(the database's version goes into content/)")
+    if edited_topics or edited_cards:
+        out.append("for a topic or a card: --take-repo topic:ID or --take-repo card:PATTERN "
+                   "(its fields and its pieces' order as content/ says); to keep yours, "
+                   "leave it: the seed doesn't touch it")
     return out
+
+
+def _statements(block: str) -> list[str]:
+    """A seed's SQL as single statements (the store runs them one by one):
+    split at the semicolons that end a line, the `do $$ … $$;` block whole;
+    the session settings are left out (the store says it is the seed)."""
+    out, current, inside = [], [], False
+    for line in block.splitlines():
+        if line.startswith("--") or not line.strip():
+            continue
+        current.append(line)
+        if line.startswith("do $$"):
+            inside = True
+        if inside:
+            if line.startswith("end $$;"):
+                inside = False
+                out.append("\n".join(current))
+                current = []
+        elif line.rstrip().endswith(";"):
+            out.append("\n".join(current))
+            current = []
+    return [s.rstrip().rstrip(";") for s in out if "set_config(" not in s]
 
 
 # ---- import ---------------------------------------------------------------------------

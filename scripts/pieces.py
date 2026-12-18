@@ -30,7 +30,8 @@ Supabase, `supabase db start`) or --db hosted (DATABASE_URL of .env):
                                  content/snapshot/, to back up and to read changes in git
     usage                        which type versions are used, by how many pieces
     conflicts [--take-repo ID | --keep-mine ID]
-                                 repo rows edited by hand, which the seed skipped
+                                 repo rows edited by hand, which the seed skipped (ID: a
+                                 piece's id; for --take-repo also topic:ID or card:PATTERN)
 
 The backend checks what is new or changed by itself every minute; `check`
 is for not waiting, and for reading the reports in a terminal."""

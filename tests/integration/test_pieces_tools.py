@@ -38,9 +38,12 @@ def checker(store):
 def test_the_export_of_the_database_is_the_repos_snapshot(store, tmp_path):
     said = run(tools.export(store, tmp_path))
     assert "wrote 28 topics, 26 grammar cards and 437 pieces" in said[0]
+    def names(folder):  # (git keeps no empty folder: no loose pieces, no `pieces/`)
+        return sorted(p.name for p in folder.iterdir()) if folder.is_dir() else []
+
     for folder in ("topics", "grammar", "pieces"):
-        mine = sorted(p.name for p in (tmp_path / folder).iterdir())
-        assert mine == sorted(p.name for p in (tools.SNAPSHOT / folder).iterdir())
+        mine = names(tmp_path / folder)
+        assert mine == names(tools.SNAPSHOT / folder)
         for name in mine:
             assert (tmp_path / folder / name).read_bytes() == (
                 tools.SNAPSHOT / folder / name).read_bytes(), name
@@ -142,6 +145,48 @@ def test_conflicts_names_the_row_and_either_side_can_win(store, raw_db, tmp_path
         raw_db.exec("select set_config('app.pieces_seed', '', false)")
     run(tools.check(store, checker(store)))
     assert raw_db.val("select count(*) from public.topics_live") == 28
+
+
+def test_a_topic_or_a_card_reordered_by_hand_can_be_given_back_to_the_repo(store, raw_db):
+    """A piece of mine put into a repo topic marks the topic; the seed then
+    leaves its order alone. `--take-repo topic:ID` puts fields and order back."""
+    raw_db.exec("insert into public.pieces (id, type, data, status) values "
+                "('test.tools.mine', 'gap', $1::jsonb, 'published')",
+                json.dumps({"sentence": "Ich ___ Lena.", "options": ["bin", "bist", "ist"]}))
+    try:
+        raw_db.exec("update public.topic_pieces set position = 13 where topic_id = 'baecker' "
+                    "and position = 12")
+        raw_db.exec("insert into public.topic_pieces (topic_id, position, piece_id) values "
+                    "('baecker', 12, 'test.tools.mine')")
+        raw_db.exec("update public.grammar_cards set rule_en = 'By hand.' "
+                    "where pattern_key = 'case.accusative'")
+        said = run(tools.conflicts(store, catalog()))
+        assert "topic baecker: its fields or its pieces' order were edited by hand" in said
+        assert "grammar card case.accusative: its rule or its pieces' order were edited by hand" in said
+        assert "--take-repo topic:ID" in said[-1]
+        assert "takes a piece" in run(tools.conflicts(store, catalog(),
+                                                      keep_mine="topic:baecker"))[0]
+        assert run(tools.conflicts(store, catalog(), take_repo="topic:nothing")) == [
+            "nothing isn't a topic of content/"]
+        assert "are back to what content/ says" in run(
+            tools.conflicts(store, catalog(), take_repo="topic:baecker"))[0]
+        assert "are back to what content/ says" in run(
+            tools.conflicts(store, catalog(), take_repo="card:case.accusative"))[0]
+    finally:
+        run(tools.conflicts(store, catalog(), take_repo="topic:baecker"))
+        run(tools.conflicts(store, catalog(), take_repo="card:case.accusative"))
+    rows = raw_db.rows("select position, piece_id from public.topic_pieces where "
+                       "topic_id = 'baecker' order by position")
+    assert len(rows) == 13 and rows[-1]["piece_id"] == "baecker.grammar.1"
+    topic = raw_db.row("select hand_edited, checked_checksum = checksum as live from "
+                       "public.topics where id = 'baecker'")
+    assert not topic["hand_edited"] and topic["live"]
+    card = raw_db.row("select rule_en, hand_edited, checked_checksum = checksum as live from "
+                      "public.grammar_cards where pattern_key = 'case.accusative'")
+    assert card["rule_en"] != "By hand." and not card["hand_edited"] and card["live"]
+    assert run(tools.conflicts(store, catalog())) == [
+        "no conflicts: no repo row was edited by hand"]
+    assert raw_db.val("select count(*) from public.pieces where id = 'test.tools.mine'") == 1
 
 
 def test_the_sample_file_is_imported_as_drafts_and_never_published_by_itself(store, raw_db):
