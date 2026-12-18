@@ -1,0 +1,103 @@
+{
+ "pattern_key": "gender.noun",
+ "rule_de": "Jedes Nomen hat ein Genus: der, die oder das. Am besten lernt man jedes Nomen mit seinem Artikel.",
+ "rule_en": "Every noun has a gender: der, die or das. It's best to learn each noun with its article.",
+ "pieces": [
+  {
+   "id": "grammar.gender.noun.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Der Tisch, die Lampe und das Buch sind neu.",
+    "en": "The table, the lamp and the book are new.",
+    "motion": "article",
+    "focus": [
+     "Der=der",
+     "Tisch=der",
+     "die=die",
+     "Lampe=die",
+     "das=das",
+     "Buch=das"
+    ]
+   }
+  },
+  {
+   "id": "grammar.gender.noun.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Das Brot und der Käse sind lecker.",
+    "en": "The bread and the cheese are tasty.",
+    "motion": "article",
+    "focus": [
+     "Das=das",
+     "Brot=das",
+     "der=der",
+     "Käse=der"
+    ]
+   }
+  },
+  {
+   "id": "grammar.gender.noun.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ Kaffee ist heiß.",
+    "options": [
+     "Der",
+     "Die",
+     "Das"
+    ],
+    "en": "The coffee is hot."
+   }
+  },
+  {
+   "id": "grammar.gender.noun.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ Wohnung ist groß.",
+    "options": [
+     "Die",
+     "Der",
+     "Das"
+    ],
+    "en": "The flat is big."
+   }
+  },
+  {
+   "id": "grammar.gender.noun.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ Kind spielt im Garten.",
+    "options": [
+     "Das",
+     "Der",
+     "Die"
+    ],
+    "en": "The child is playing in the garden."
+   }
+  },
+  {
+   "id": "grammar.gender.noun.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ Stadt ist sehr schön.",
+    "options": [
+     "Die",
+     "Der",
+     "Das"
+    ],
+    "en": "The town is very pretty."
+   }
+  }
+ ]
+}

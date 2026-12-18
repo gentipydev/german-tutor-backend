@@ -1,39 +1,58 @@
 """The grammar cards: a versioned content set, the same for everyone.
 
-`app/grammar/content.json` is the source (written once by the course's
-authoring script, edited by hand since). A card per pattern of the brain's
-catalog (app/brain/catalog.py) that counts from A1 or A2: its German name
-(the catalog's `label_de`), the rule in one or two sentences (German, and
-English for the help levels), two examples with the motion that shows the
-rule, and three or four exercises in the topics' own kinds (gap, build,
-choice; the right answer first).
+A card per pattern of the brain's catalog (app/brain/catalog.py) that
+counts from A1 or A2: its German name (the catalog's `label_de`), the rule
+in one or two sentences (German, and English for the help levels), two
+examples with the motion that shows the rule, and three or four exercises in
+the topics' own kinds (gap, build, choice; the right answer first).
 
-Unlike the topics, the cards live in the backend's code, not the database:
-no learner row refers to a card (a pattern's key is the brain's), so a text
-fix deploys with the backend and needs no migration. Served at
-`GET /v1/content/grammar` with its version (a hash of what is served, also
-the ETag); the manifest names it as `grammar`."""
+Since the piece catalog (2026-12-18) a card is built as a topic is: a row of
+its own fields (`grammar_cards`: the pattern key, the two rules) and its
+pieces in order (`grammar_card_pieces`: two `grammar.example`, then its
+exercises), read from what is live and checked before it is served. The
+repo's 26 cards are authored in content/grammar/ and seeded
+(`scripts/pieces.py seed`); a card's level and name stay the catalog's. No
+learner row refers to a card except by its pattern key, which is the card's
+primary key and never changes.
 
+Served at `GET /v1/content/grammar` with its version (a hash of what is
+served, also the ETag); the manifest names it as `grammar`. An app that
+sends `X-Pieces` gets the cards it can draw whole, each with its `rev` and
+each example and exercise with its piece's `id`, `type`, `v` and `rev`; an
+app that sends none gets the set exactly as before, byte for byte."""
+
+import asyncio
 import hashlib
 import json
+import logging
 import re
+import time
+from collections import OrderedDict
+from collections.abc import Awaitable, Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
 from functools import cache
-from pathlib import Path
-from typing import Annotated, Literal
+from typing import Annotated, Any, ClassVar, Literal, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
+from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.catalog import CATALOG
+from app.core.db import concurrently, get_sessionmaker, read_only
 from app.learners.schemas import CefrLevel
+from app.pieces.convert import convert
+from app.pieces.live import MODELLED, PieceRef, shown_source
 from app.topics.schemas import BuildStep, ChoiceStep, GapStep
 
+log = logging.getLogger(__name__)
+
 SET = "grammar"
-SOURCE = Path(__file__).with_name("content.json")
 
 Motion = Literal["move", "light", "article"]
 _PUNCT = re.compile(r"^[„“\"'(]+|[.,!?;:…“\"')]+$")
 _LIT = re.compile(r"\[([^\[\]]+)\]")
 _Text = Annotated[str, Field(min_length=1, max_length=240)]
+Capability = frozenset[tuple[str, int]]
 
 
 def words_of(sentence: str) -> list[str]:
@@ -50,7 +69,8 @@ class Example(_Strict):
     """A sentence that shows the rule, and how: `move` (the word in `focus`
     travels into its place from above the word at `from`), `light` (the
     words in `focus` light up; a part in [brackets] lights alone), `article`
-    (each `word=der|die|das` in `focus` takes that article's colour)."""
+    (each `word=der|die|das` in `focus` takes that article's colour). As a
+    piece: the type `grammar.example`."""
 
     de: _Text
     en: _Text
@@ -85,6 +105,7 @@ class Example(_Strict):
 
 
 Exercise = Annotated[GapStep | BuildStep | ChoiceStep, Field(discriminator="kind")]
+_EXERCISE = TypeAdapter(Exercise)
 
 
 class GrammarCard(_Strict):
@@ -98,8 +119,9 @@ class GrammarCard(_Strict):
 
 
 class GrammarFile(_Strict):
-    """content.json as written: the cards without what the catalog says
-    (their level and name come from it)."""
+    """Cards as one document, without what the catalog says (their level
+    and name come from it): how they were written before they were pieces,
+    and still a handy shape to validate a card whole."""
 
     class Card(_Strict):
         key: str
@@ -140,12 +162,254 @@ def version_of(cards: list[GrammarCard]) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()[:16]
 
 
-def load(path: Path = SOURCE) -> GrammarContent:
-    cards = cards_of(GrammarFile.model_validate_json(path.read_text()))
-    return GrammarContent(version=version_of(cards), cards=cards)
+# ---- Cards as served: built from their pieces -------------------------------------------
+
+@dataclass(frozen=True)
+class LiveCard:
+    """A card as served: validated, with its `rev` and, in order, the piece
+    each example and each exercise came from."""
+
+    card: GrammarCard
+    rev: int
+    examples: tuple[PieceRef, ...]
+    exercises: tuple[PieceRef, ...]
+
+
+def build_card(fields: Mapping[str, Any],
+               pieces: Sequence[Mapping[str, Any]]) -> LiveCard | None:
+    """A card from its row (`grammar_cards_live`) and its live pieces in
+    order (each: id, type, v, rev, data, role). None: it can't be served (a
+    pattern the catalog doesn't have, a piece no model holds, a card that
+    doesn't validate whole): left out and logged, the last line of defence
+    after the checks that let it go live."""
+    key = fields["pattern_key"]
+    pattern = CATALOG.get(key)
+    if pattern is None or pattern.min_level is None:
+        log.error("grammar card %r: not a pattern of the catalog; left out", key)
+        return None
+    examples, exercises, refs = [], [], {"example": [], "exercise": []}
+    for piece in pieces:
+        held = convert(piece["type"], piece["v"], piece["data"], MODELLED)
+        if held is None:
+            log.error("grammar card %r: no model for its piece %s (%s@%s); left out", key,
+                      piece["id"], piece["type"], piece["v"])
+            return None
+        v, data = held
+        ref = PieceRef(piece["id"], piece["type"], v, piece["rev"], False,
+                       shown_source(piece.get("licence"), piece.get("attribution")))
+        if piece["role"] == "example":
+            examples.append(data)
+        else:
+            exercises.append({**data, "kind": piece["type"]})
+        refs[piece["role"]].append(ref)
+    try:
+        card = GrammarCard(key=key, level=pattern.min_level, title_de=pattern.label_de,
+                           rule_de=fields["rule_de"], rule_en=fields["rule_en"],
+                           examples=[Example.model_validate(e) for e in examples],
+                           exercises=[_EXERCISE.validate_python(e) for e in exercises])
+    except ValidationError:
+        log.exception("grammar card %r doesn't validate; left out", key)
+        return None
+    return LiveCard(card, fields.get("rev", 1), tuple(refs["example"]),
+                    tuple(refs["exercise"]))
+
+
+def build_cards(cards: Iterable[Mapping[str, Any]],
+                pieces: Iterable[Mapping[str, Any]]) -> list[LiveCard]:
+    """Every live card, in the order given; `pieces` carry their
+    `pattern_key` (the card they are in) and come in order within each."""
+    by_card: dict[str, list[Mapping[str, Any]]] = {}
+    for piece in pieces:
+        by_card.setdefault(piece["card"], []).append(piece)
+    return [c for row in cards
+            if (c := build_card(row, by_card.get(row["pattern_key"], []))) is not None]
+
+
+@cache
+def repo_live_cards() -> tuple[LiveCard, ...]:
+    """The repo's cards (content/grammar/), as served."""
+    from app.pieces.content import repo_cards
+
+    out = []
+    for card in repo_cards():
+        built = build_card(card.fields | {"rev": 1}, [
+            {"id": p.id, "type": p.type, "v": p.v, "rev": 1, "data": p.data, "role": p.role}
+            for p in card.pieces])
+        if built is None:
+            raise ValueError(f"content/grammar/{card.pattern_key}.json can't be served")
+        out.append(built)
+    return tuple(out)
 
 
 @cache
 def grammar() -> GrammarContent:
-    """The cards, read once per process."""
-    return load()
+    """The repo's cards as an app without `X-Pieces` gets them (what the
+    tests' in-memory repository serves)."""
+    return content_of([c.card for c in repo_live_cards()])
+
+
+def content_of(cards: list[GrammarCard]) -> GrammarContent:
+    return GrammarContent(version=version_of(cards), cards=cards)
+
+
+def served_for(live: Iterable[LiveCard], can: Capability) -> dict:
+    """The set as an app that draws `can` gets it: `{"version", "cards"}`,
+    only the cards it can draw whole (a card needs every one of its pieces),
+    each with its `rev`, each example and exercise with its piece's `id`,
+    `type`, `v` and `rev`."""
+    by_type: dict[str, set[int]] = {}
+    for type_, version in can:
+        by_type.setdefault(type_, set()).add(version)
+
+    def drawn(items, refs, *, kind: bool) -> list[dict] | None:
+        out = []
+        for item, ref in zip(items, refs, strict=True):
+            data = item.model_dump(mode="json", by_alias=True)
+            given = convert(ref.type, ref.v, data, by_type.get(ref.type, set()))
+            if given is None:
+                return None
+            as_v, data = given
+            out.append({**data, **({"kind": ref.type} if kind else {}), "id": ref.id,
+                        "type": ref.type, "v": as_v, "rev": ref.rev}
+                       | ({"source": dict(ref.source)} if ref.source else {}))
+        return out
+
+    cards = []
+    for item in live:
+        examples = drawn(item.card.examples, item.examples, kind=False)
+        exercises = drawn(item.card.exercises, item.exercises, kind=True)
+        if examples is None or exercises is None:
+            continue
+        card = item.card
+        cards.append({"key": card.key, "rev": item.rev, "level": card.level.value,
+                      "title_de": card.title_de, "rule_de": card.rule_de,
+                      "rule_en": card.rule_en, "examples": examples,
+                      "exercises": exercises})
+    canonical = json.dumps(cards, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return {"version": hashlib.sha256(canonical.encode()).hexdigest()[:16], "cards": cards}
+
+
+# ---- Where they are read from -----------------------------------------------------------
+
+class GrammarRepository(Protocol):
+    async def cards(self) -> list[LiveCard]:
+        """Every card that may be served, in order."""
+
+
+def live_cards_statement():
+    """The cards that may be served, in order (the view
+    `grammar_cards_live`: published, checked as they are, every piece live)."""
+    return text("select pattern_key, rule_de, rule_en, rev from public.grammar_cards_live "
+                "order by position")
+
+
+def live_card_pieces_statement():
+    """Their live pieces, in order within each card."""
+    return text(
+        "select g.pattern_key as card, g.role, p.id, p.type, p.v, p.rev, p.data, p.licence, "
+        "p.attribution from public.grammar_card_pieces g "
+        "join public.pieces_live p on p.id = g.piece_id "
+        "join public.grammar_cards_live c on c.pattern_key = g.pattern_key "
+        "order by g.pattern_key, g.position")
+
+
+class SqlGrammarRepository:
+    def __init__(self, sessions: async_sessionmaker[AsyncSession]) -> None:
+        self._reads = read_only(sessions)
+
+    async def cards(self) -> list[LiveCard]:
+        async def rows(db: AsyncSession, statement) -> list:
+            return list((await db.execute(statement)).mappings().all())
+
+        cards, pieces = await concurrently(
+            self._reads,
+            lambda db: rows(db, live_cards_statement()),
+            lambda db: rows(db, live_card_pieces_statement()),
+        )
+        return build_cards(cards, pieces)
+
+
+class InMemoryGrammar:
+    """The repo's cards (content/grammar/): what the routes are tested
+    against."""
+
+    def __init__(self, cards: Iterable[LiveCard] | None = None) -> None:
+        self.live = list(cards if cards is not None else repo_live_cards())
+        self.reads = 0
+
+    async def cards(self) -> list[LiveCard]:
+        self.reads += 1
+        return list(self.live)
+
+
+def get_grammar_repo() -> GrammarRepository:
+    return SqlGrammarRepository(get_sessionmaker())
+
+
+@dataclass(frozen=True)
+class GrammarSnapshot:
+    live: tuple[LiveCard, ...]
+    body: GrammarContent  # the set as an app without X-Pieces gets it
+    _for_apps: OrderedDict = field(default_factory=OrderedDict, compare=False, repr=False)
+
+    KEPT: ClassVar[int] = 24
+
+    @property
+    def version(self) -> str:
+        return self.body.version
+
+    @property
+    def keys(self) -> frozenset[str]:
+        """The patterns that have a live card."""
+        return frozenset(c.card.key for c in self.live)
+
+    def for_app(self, can: Capability) -> dict:
+        key = ",".join(f"{t}@{v}" for t, v in sorted(can))
+        found = self._for_apps.get(key)
+        if found is None:
+            found = self._for_apps[key] = served_for(self.live, can)
+            while len(self._for_apps) > self.KEPT:
+                self._for_apps.popitem(last=False)
+        else:
+            self._for_apps.move_to_end(key)
+        return found
+
+
+class GrammarCache:
+    """The cards, read at most once per `ttl` seconds (one read at a time);
+    cleared with the topics' cache when content changed."""
+
+    def __init__(self, ttl: float = 300.0, clock: Callable[[], float] = time.monotonic) -> None:
+        self.ttl = ttl
+        self._clock = clock
+        self._snapshot: GrammarSnapshot | None = None
+        self._read_at = 0.0
+        self._lock: asyncio.Lock | None = None
+        self._loop: asyncio.AbstractEventLoop | None = None
+
+    async def cards(self, load: Callable[[], Awaitable[list[LiveCard]]]) -> GrammarSnapshot:
+        if self._fresh():
+            return self._snapshot
+        loop = asyncio.get_running_loop()
+        if self._lock is None or self._loop is not loop:
+            self._lock, self._loop = asyncio.Lock(), loop
+        async with self._lock:
+            if self._fresh():
+                return self._snapshot
+            live = tuple(await load())
+            self._snapshot = GrammarSnapshot(live, content_of([c.card for c in live]))
+            self._read_at = self._clock()
+            return self._snapshot
+
+    def _fresh(self) -> bool:
+        return self._snapshot is not None and self._clock() - self._read_at < self.ttl
+
+    def clear(self) -> None:
+        self._snapshot = None
+
+
+_cache = GrammarCache()
+
+
+def get_grammar_cache() -> GrammarCache:
+    return _cache

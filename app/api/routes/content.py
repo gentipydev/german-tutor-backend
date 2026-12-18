@@ -19,7 +19,13 @@ from app.content.topics import (
 )
 from app.core.security import AuthUser, auth_user
 from app.grammar import cards as grammar_cards
-from app.grammar.cards import GrammarContent
+from app.grammar.cards import (
+    GrammarCache,
+    GrammarContent,
+    GrammarRepository,
+    get_grammar_cache,
+    get_grammar_repo,
+)
 from app.topics.repository import TopicRepository, get_topic_repo
 
 router = APIRouter(tags=["content"])
@@ -27,6 +33,8 @@ router = APIRouter(tags=["content"])
 User = Annotated[AuthUser, Depends(auth_user)]
 Cache = Annotated[ContentCache, Depends(get_content_cache)]
 Repo = Annotated[TopicRepository, Depends(get_topic_repo)]
+Cards = Annotated[GrammarRepository, Depends(get_grammar_repo)]
+CardCache = Annotated[GrammarCache, Depends(get_grammar_cache)]
 
 # Versioned content may be kept an hour without asking again; the app asks
 # the manifest instead.
@@ -53,21 +61,24 @@ class Manifest(BaseModel):
     sets: dict[str, str]  # each content set's version
 
 
-async def manifest_of(cache: ContentCache, repo: TopicRepository,
+async def manifest_of(cache: ContentCache, repo: TopicRepository, grammar: GrammarCache,
+                      cards: GrammarRepository,
                       can: Capability | None = None) -> dict[str, str]:
     snapshot = await cache.topics(repo.content)
     sets = snapshot.versions() if can is None else snapshot.versions_for(can)
-    return sets | {grammar_cards.SET: grammar_cards.grammar().version}
+    known = await grammar.cards(cards.cards)
+    return sets | {grammar_cards.SET: known.version if can is None
+                   else known.for_app(can)["version"]}
 
 
 @router.get("/content/manifest")
 async def manifest(_: User, response: Response, cache: Cache, repo: Repo,
-                   can: Can) -> Manifest:
+                   grammar: CardCache, cards: Cards, can: Can) -> Manifest:
     """Each content set's version: the app fetches a set only when its
     version changed. With `X-Pieces`: the versions of the sets as that app
     gets them."""
     response.headers["Vary"] = HEADER
-    return Manifest(sets=await manifest_of(cache, repo, can))
+    return Manifest(sets=await manifest_of(cache, repo, grammar, cards, can))
 
 
 @router.get("/content/topics")
@@ -95,10 +106,19 @@ async def topics_content(_: User, response: Response, cache: Cache, repo: Repo, 
 
 
 @router.get("/content/grammar")
-async def grammar_content(_: User, response: Response) -> GrammarContent:
+async def grammar_content(_: User, response: Response, grammar: CardCache, cards: Cards,
+                          can: Can) -> GrammarContent:
     """The grammar cards (the set `grammar`, the course): one per pattern of
-    the catalog that counts from A1 or A2, with the version (also the
-    ETag)."""
-    body = grammar_cards.grammar()
-    _headers(response, body.version)
-    return body
+    the catalog that counts from A1 or A2, with the version (also the ETag).
+
+    With `X-Pieces`: only the cards the app can draw whole, each with its
+    `rev` and each example and exercise with its piece's `id`, `type`, `v`
+    and `rev` (app/grammar/cards.py)."""
+    known = await grammar.cards(cards.cards)
+    if can is not None:
+        found = known.for_app(can)
+        answer = JSONResponse(found)
+        _headers(answer, found["version"])
+        return answer
+    _headers(response, known.version)
+    return known.body

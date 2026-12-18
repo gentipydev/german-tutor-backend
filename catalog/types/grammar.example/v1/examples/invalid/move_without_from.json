@@ -1,0 +1,16 @@
+{
+  "title": "A move without `from`",
+  "level": null,
+  "data": {
+    "de": "Heute gehe ich ins Kino.",
+    "en": "Today I'm going to the cinema.",
+    "motion": "move",
+    "focus": [
+      "gehe"
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "contains": "required"
+  }
+}

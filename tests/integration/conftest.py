@@ -142,6 +142,15 @@ def sql_client(client, local_sessions):
     from app.main import app
     from app.topics.repository import SqlTopicRepository, get_topic_repo
 
+    from app.grammar.cards import SqlGrammarRepository, get_grammar_repo
+
     repo = SqlTopicRepository(local_sessions)
+    cards = SqlGrammarRepository(local_sessions)
     app.dependency_overrides[get_topic_repo] = lambda: repo
+    app.dependency_overrides[get_grammar_repo] = lambda: cards
     return client
+
+
+@pytest.fixture(autouse=True)
+def _no_hosted_grammar():
+    return None

@@ -1,0 +1,142 @@
+{
+ "pattern_key": "reflexive.pronoun",
+ "rule_de": "Bei Verben wie sich freuen, sich setzen und sich treffen gehört ein Pronomen dazu: ich freue mich, du freust dich, er freut sich.",
+ "rule_en": "Verbs like sich freuen, sich setzen and sich treffen come with a pronoun: ich freue mich, du freust dich, er freut sich.",
+ "row": {
+  "position": 25,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.reflexive.pronoun.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "reflexive.pronoun"
+   },
+   "data": {
+    "de": "Ich freue mich auf das Wochenende.",
+    "en": "I'm looking forward to the weekend.",
+    "focus": [
+     "mich"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "reflexive.pronoun"
+   },
+   "data": {
+    "de": "Wir treffen uns um acht.",
+    "en": "We're meeting at eight.",
+    "focus": [
+     "uns"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "reflexive.pronoun"
+   },
+   "data": {
+    "en": "Please sit down!",
+    "options": [
+     "dich",
+     "dir",
+     "sich"
+    ],
+    "sentence": "Setz ___ bitte!"
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "reflexive.pronoun"
+   },
+   "data": {
+    "en": "He's pleased with the present.",
+    "options": [
+     "sich",
+     "ihn",
+     "ihm"
+    ],
+    "sentence": "Er freut ___ über das Geschenk."
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "reflexive.pronoun"
+   },
+   "data": {
+    "en": "We're meeting outside the cinema.",
+    "options": [
+     "uns",
+     "sich",
+     "unser"
+    ],
+    "sentence": "Wir treffen ___ vor dem Kino."
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "reflexive.pronoun"
+   },
+   "data": {
+    "en": "Are you looking forward to the holiday?",
+    "options": [
+     "dich",
+     "dir",
+     "sich"
+    ],
+    "sentence": "Freust du ___ auf den Urlaub?"
+   }
+  }
+ ]
+}

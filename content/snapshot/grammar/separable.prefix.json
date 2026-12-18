@@ -1,0 +1,143 @@
+{
+ "pattern_key": "separable.prefix",
+ "rule_de": "Bei Verben wie anrufen, einkaufen oder aufstehen geht die Vorsilbe ans Ende des Satzes: Ich rufe dich an.",
+ "rule_en": "With verbs like anrufen, einkaufen or aufstehen, the prefix goes to the end of the sentence: Ich rufe dich an.",
+ "row": {
+  "position": 3,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.separable.prefix.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "separable.prefix"
+   },
+   "data": {
+    "de": "Ich rufe dich morgen an.",
+    "en": "I'll call you tomorrow.",
+    "from": 2,
+    "focus": [
+     "an"
+    ],
+    "motion": "move"
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "separable.prefix"
+   },
+   "data": {
+    "de": "Wir kaufen am Samstag ein.",
+    "en": "We do the shopping on Saturday.",
+    "from": 2,
+    "focus": [
+     "ein"
+    ],
+    "motion": "move"
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "separable.prefix"
+   },
+   "data": {
+    "en": "I get up at seven.",
+    "tiles": [
+     "stehe",
+     "auf"
+    ],
+    "sentence": "Ich ___ um sieben Uhr ___."
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "separable.prefix"
+   },
+   "data": {
+    "en": "When do you arrive?",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Wann kommst du an?",
+     "Wann ankommst du?",
+     "Wann kommst an du?"
+    ]
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "separable.prefix"
+   },
+   "data": {
+    "en": "I'm doing the shopping today.",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich kaufe heute ein.",
+     "Ich einkaufe heute.",
+     "Ich kaufe ein heute."
+    ]
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.build.2",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "separable.prefix"
+   },
+   "data": {
+    "en": "Please call me today.",
+    "tiles": [
+     "Ruf",
+     "mich",
+     "an"
+    ],
+    "sentence": "___ ___ bitte heute ___."
+   }
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "pattern_key": "case.accusative_preposition",
+ "rule_de": "Nach für, durch, ohne, gegen und um kommt immer der Akkusativ: für den Bruder, ohne einen Schirm.",
+ "rule_en": "After für, durch, ohne, gegen and um always comes the accusative: für den Bruder, ohne einen Schirm.",
+ "pieces": [
+  {
+   "id": "grammar.case.accusative_preposition.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Das Geschenk ist für meinen Vater.",
+    "en": "The present is for my father.",
+    "motion": "light",
+    "focus": [
+     "für",
+     "mein[en]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wir gehen durch den Park.",
+    "en": "We're walking through the park.",
+    "motion": "light",
+    "focus": [
+     "durch",
+     "d[en]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich gehe nie ohne ___ Handy aus dem Haus.",
+    "options": [
+     "mein",
+     "meinem",
+     "meinen"
+    ],
+    "en": "I never leave the house without my phone."
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Danke für ___ Hilfe!",
+    "options": [
+     "deine",
+     "deiner",
+     "deinen"
+    ],
+    "en": "Thanks for your help!"
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das ist ein Brief für ___ Lehrer.",
+    "options": [
+     "den",
+     "dem",
+     "der"
+    ],
+    "en": "This is a letter for the teacher."
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Bus fährt durch ___ Stadt.",
+    "options": [
+     "die",
+     "der",
+     "den"
+    ],
+    "en": "The bus goes through the town."
+   }
+  }
+ ]
+}

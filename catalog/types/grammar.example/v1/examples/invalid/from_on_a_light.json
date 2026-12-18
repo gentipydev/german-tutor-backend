@@ -1,0 +1,17 @@
+{
+  "title": "`from` on an example that isn't a move",
+  "level": null,
+  "data": {
+    "de": "Ich habe eine Pizza gemacht.",
+    "en": "I made a pizza.",
+    "motion": "light",
+    "focus": [
+      "[ge]mach[t]"
+    ],
+    "from": 1
+  },
+  "error": {
+    "by": "schema",
+    "contains": "should not be valid"
+  }
+}

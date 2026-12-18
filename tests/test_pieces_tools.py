@@ -157,7 +157,8 @@ def test_a_piece_someone_else_owns_stops_the_seed(content):
 
 def test_the_snapshot_reads_back_what_it_wrote(tmp_path):
     known = snapshot.read(tools.SNAPSHOT)
-    assert len(known.topics) == 28 and len(known.pieces()) == 281 and not known.loose
+    assert len(known.topics) == 28 and len(known.cards) == 26 and not known.loose
+    assert len(known.pieces()) == 281 + 156
     extra = copy.deepcopy(known)
     extra.loose["m.gap.x"] = snapshot.piece_entry({
         "id": "m.gap.x", "type": "gap", "v": 1, "data": GAP, "status": "draft",
@@ -165,10 +166,21 @@ def test_the_snapshot_reads_back_what_it_wrote(tmp_path):
     extra.loose["i.b1.gap.y"] = snapshot.piece_entry({
         "id": "i.b1.gap.y", "type": "gap", "v": 1, "data": GAP, "status": "draft",
         "owner": "import", "origin": "scraped", "batch": "b1", "licence": "CC0-1.0"})
-    assert snapshot.write(tmp_path, extra) == 30
+    assert snapshot.write(tmp_path, extra) == 28 + 26 + 2
     assert sorted(p.name for p in (tmp_path / "pieces").iterdir()) == ["b1.json", "manual.json"]
     back = snapshot.read(tmp_path)
     assert back.topics == known.topics and set(back.loose) == {"m.gap.x", "i.b1.gap.y"}
+    assert back.cards == known.cards
+    card = json.loads((tmp_path / "grammar" / "word_order.verb_second.json").read_text(
+        encoding="utf-8"))
+    assert card["row"] == {"position": 0, "status": "published", "owner": "repo"}
+    assert [(p["id"], p["role"]) for p in card["pieces"]][:3] == [
+        ("grammar.word_order.verb_second.grammar.example.1", "example"),
+        ("grammar.word_order.verb_second.grammar.example.2", "example"),
+        ("grammar.word_order.verb_second.choice.1", "exercise")]
+    assert card["pieces"][0]["row"] == {"status": "published", "owner": "repo",
+                                        "origin": "authored", "level": "A1",
+                                        "pattern_key": "word_order.verb_second"}
     assert back.loose["m.gap.x"]["row"] == {"status": "draft", "owner": "manual",
                                             "origin": "manual"}
     hallo = json.loads((tmp_path / "topics" / "hallo.json").read_text(encoding="utf-8"))
@@ -304,7 +316,8 @@ def test_the_apps_copy_is_the_catalog_without_the_lexicon_the_sample_and_the_gui
 
     files = pieces_catalog.copied()
     tops = {rel.split("/", 1)[0] for rel in files}
-    assert tops == {"types", "topic", "catalog.json", "common.json", "README.md"}
+    assert tops == {"types", "topic", "grammar_card", "catalog.json", "common.json",
+                    "README.md"}
     assert not any("lexicon" in rel or "import" in rel for rel in files)
     assert "AUTHORING.md" not in files and "IMPORT.md" not in files
     assert files["catalog.json"] == (catalog().root / "catalog.json").read_bytes()

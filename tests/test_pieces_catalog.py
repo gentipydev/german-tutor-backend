@@ -34,10 +34,16 @@ def test_the_catalog_is_right():
     assert lint.problems(catalog(), CTX) == {}
 
 
+# Types that are not a step of a topic: a grammar card's example (Phase 4).
+BEYOND_STEPS = {"grammar.example"}
+
+
 def test_todays_fifteen_kinds_are_version_1_of_fifteen_types():
-    assert sorted(t.type for t in catalog().types()) == KINDS
+    assert sorted(t.type for t in catalog().types() if t.type not in BEYOND_STEPS) == KINDS
+    assert {t.type for t in catalog().types()} == set(KINDS) | BEYOND_STEPS
     assert all(t.v == 1 for t in catalog().types())
-    assert {t.type for t in catalog().types() if t.meta["depth"] == "full"} == FULL
+    assert {t.type for t in catalog().types() if t.meta["depth"] == "full"} == (
+        FULL | BEYOND_STEPS)
     assert {t.type for t in catalog().types() if t.meta["depth"] == "carried"} == CARRIED
 
 
@@ -47,8 +53,9 @@ def test_the_index_names_every_version_and_the_hash_of_the_files():
     assert index["hash"] == files_hash(ROOT) == catalog().hash
     assert index["lexicon_hash"] == files_hash(ROOT, lexicon=True) != index["hash"]
     assert [(r["type"], r["v"], r["status"]) for r in index["types"]] == [
-        (kind, 1, "active") for kind in KINDS]
-    assert [(r["type"], r["v"]) for r in index["compositions"]] == [("topic", 1)]
+        (kind, 1, "active") for kind in sorted(set(KINDS) | BEYOND_STEPS)]
+    assert sorted((r["type"], r["v"]) for r in index["compositions"]) == [
+        ("grammar_card", 1), ("topic", 1)]
     for row in index["types"]:
         assert row["schema_hash"] == catalog().get(row["type"], row["v"]).schema_hash
 
@@ -74,7 +81,10 @@ def test_an_invalid_example_is_refused_for_its_reason(t, example):
 
 
 def test_a_types_station_is_the_backends():
-    assert {t.type: t.meta["station"] for t in catalog().types()} == STATION_OF
+    assert {t.type: t.meta["station"] for t in catalog().types()
+            if t.type not in BEYOND_STEPS} == STATION_OF
+    # A card's example belongs to the station its card does.
+    assert catalog().get("grammar.example").meta["station"] == STATION_OF["grammar"]
 
 
 def test_bound_types_are_those_with_recorded_items_or_pointers():

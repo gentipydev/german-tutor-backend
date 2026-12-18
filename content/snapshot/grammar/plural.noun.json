@@ -1,0 +1,143 @@
+{
+ "pattern_key": "plural.noun",
+ "rule_de": "Im Plural heißt der Artikel immer die. Die Endung ist verschieden: -e, -en, -er, -s oder keine, oft mit Umlaut. Am besten lernt man den Plural gleich mit.",
+ "rule_en": "In the plural the article is always die. The ending varies: -e, -en, -er, -s or none, often with an umlaut. Best learn the plural with the word.",
+ "row": {
+  "position": 13,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.plural.noun.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "plural.noun"
+   },
+   "data": {
+    "de": "Wir haben zwei Kinder und drei Katzen.",
+    "en": "We have two children and three cats.",
+    "focus": [
+     "Kind[er]",
+     "Katze[n]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.plural.noun.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "plural.noun"
+   },
+   "data": {
+    "de": "Im Garten stehen zwei Bäume.",
+    "en": "There are two trees in the garden.",
+    "focus": [
+     "B[ä]um[e]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.plural.noun.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "plural.noun"
+   },
+   "data": {
+    "en": "I'm buying three apples.",
+    "options": [
+     "Äpfel",
+     "Apfels",
+     "Apfeln"
+    ],
+    "sentence": "Ich kaufe drei ___."
+   }
+  },
+  {
+   "id": "grammar.plural.noun.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "plural.noun"
+   },
+   "data": {
+    "en": "The children are playing in the park.",
+    "options": [
+     "Kinder",
+     "Kinds",
+     "Kinden"
+    ],
+    "sentence": "Die ___ spielen im Park."
+   }
+  },
+  {
+   "id": "grammar.plural.noun.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "plural.noun"
+   },
+   "data": {
+    "en": "We have two cars.",
+    "options": [
+     "Autos",
+     "Auto",
+     "Autoen"
+    ],
+    "sentence": "Wir haben zwei ___."
+   }
+  },
+  {
+   "id": "grammar.plural.noun.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "plural.noun"
+   },
+   "data": {
+    "en": "the books",
+    "prompt": "Welcher Plural ist richtig?",
+    "options": [
+     "die Bücher",
+     "die Buchs",
+     "die Bücheren"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "pattern_key": "conjugation.stem_change",
+ "rule_de": "Manche Verben ändern bei du und er/sie/es den Vokal: fahren – du fährst, lesen – er liest, essen – sie isst.",
+ "rule_en": "Some verbs change their vowel with du and er/sie/es: fahren – du fährst, lesen – er liest, essen – sie isst.",
+ "pieces": [
+  {
+   "id": "grammar.conjugation.stem_change.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Du fährst mit dem Bus.",
+    "en": "You go by bus.",
+    "motion": "light",
+    "focus": [
+     "f[ä]hrst"
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Er liest ein Buch.",
+    "en": "He's reading a book.",
+    "motion": "light",
+    "focus": [
+     "l[ie]st"
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Mein Bruder ___ gern Pizza.",
+    "options": [
+     "isst",
+     "esst",
+     "essen"
+    ],
+    "en": "My brother likes pizza."
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ du Deutsch?",
+    "options": [
+     "Sprichst",
+     "Sprechst",
+     "Spricht"
+    ],
+    "en": "Do you speak German?"
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Anna ___ jeden Tag die Zeitung.",
+    "options": [
+     "liest",
+     "lest",
+     "lese"
+    ],
+    "en": "Anna reads the paper every day."
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wohin ___ du im Sommer?",
+    "options": [
+     "fährst",
+     "fahrst",
+     "fährt"
+    ],
+    "en": "Where are you going in the summer?"
+   }
+  }
+ ]
+}

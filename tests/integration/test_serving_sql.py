@@ -1,7 +1,8 @@
 """The proof of the move: the backend, reading the pieces in a real
 database (the local Supabase, moved by the four migrations), answers an app
 that sends no `X-Pieces` with exactly the bytes main 852de83 answered with
-from `topic_steps` (tests/snapshots/frozen_2026_12_18/)."""
+from `topic_steps`, and for the grammar cards from its own code
+(tests/snapshots/frozen_2026_12_18/)."""
 
 from uuid import UUID
 
@@ -15,7 +16,7 @@ from tests.test_pieces_serving import ALL, frozen, stripped
 NOBODY = UUID("00000000-0000-4000-8000-00000000ffff")
 
 
-@pytest.mark.parametrize("name", [n for n in ROUTES if n != "content_grammar"])
+@pytest.mark.parametrize("name", list(ROUTES))
 def test_the_database_serves_the_frozen_bytes(sql_client, name):
     r = sql_client.get(ROUTES[name], headers=bearer(make_token(NOBODY)))
     assert r.status_code == 200, r.text
@@ -41,3 +42,44 @@ def test_the_database_gives_each_step_its_piece_and_each_topic_its_rev(sql_clien
                 row["id"], row["type"], row["v"], row["rev"])
             served += 1
     assert served == 281
+
+
+def test_the_database_gives_each_card_its_rev_and_each_of_its_pieces(sql_client, db):
+    plain = frozen("content_grammar")["cards"]
+    r = sql_client.get("/v1/content/grammar",
+                       headers=bearer(make_token(NOBODY)) | {"X-Pieces": ALL})
+    body = r.json()
+    assert r.headers["etag"] == f'"{body["version"]}"' and r.headers["vary"] == "X-Pieces"
+    rows = {(r["pattern_key"], r["position"]): r for r in db.rows(
+        "select g.pattern_key, g.position, g.role, p.id, p.type, p.rev "
+        "from public.grammar_card_pieces g join public.pieces p on p.id = g.piece_id")}
+    served = 0
+    for before, card in zip(plain, body["cards"], strict=True):
+        assert card["rev"] == db.val(
+            "select rev from public.grammar_cards where pattern_key = $1", card["key"])
+        position = 0
+        for role, items in (("example", card["examples"]), ("exercise", card["exercises"])):
+            for item in items:
+                row = rows[card["key"], position]
+                assert (item["id"], item["type"], item["v"], item["rev"], role) == (
+                    row["id"], row["type"], 1, row["rev"], row["role"])
+                position += 1
+                served += 1
+        # Without what X-Pieces adds, it is the card as before.
+        extra = {"id", "type", "v", "rev"}
+        assert {k: v for k, v in card.items() if k not in ("rev", "examples", "exercises")
+                } == {k: v for k, v in before.items() if k not in ("examples", "exercises")}
+        assert [{k: v for k, v in e.items() if k not in extra}
+                for e in card["examples"]] == before["examples"]
+        assert [{k: v for k, v in e.items() if k not in extra}
+                for e in card["exercises"]] == before["exercises"]
+    assert served == 156
+    # An app that can't draw a card's example gets no card; one that can't draw
+    # a build gets the cards without builds.
+    none = sql_client.get("/v1/content/grammar", headers=bearer(make_token(NOBODY)) | {
+        "X-Pieces": ALL.replace("grammar.example@1,", "")}).json()
+    assert none["cards"] == []
+    fewer = sql_client.get("/v1/content/grammar", headers=bearer(make_token(NOBODY)) | {
+        "X-Pieces": ALL.replace("build@1,", "")}).json()
+    with_build = {c["key"] for c in plain if any(e["kind"] == "build" for e in c["exercises"])}
+    assert {c["key"] for c in fewer["cards"]} == {c["key"] for c in plain} - with_build

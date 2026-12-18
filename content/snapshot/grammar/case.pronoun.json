@@ -1,0 +1,142 @@
+{
+ "pattern_key": "case.pronoun",
+ "rule_de": "Akkusativ: mich, dich, ihn. Dativ: mir, dir, ihm. Das Verb oder die Präposition entscheidet: Er sieht mich. Er hilft mir.",
+ "rule_en": "Accusative: mich, dich, ihn. Dative: mir, dir, ihm. The verb or the preposition decides: Er sieht mich. Er hilft mir.",
+ "row": {
+  "position": 23,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.case.pronoun.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.pronoun"
+   },
+   "data": {
+    "de": "Er ruft mich an.",
+    "en": "He's calling me.",
+    "focus": [
+     "mich"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.pronoun.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.pronoun"
+   },
+   "data": {
+    "de": "Er gibt mir das Buch.",
+    "en": "He's giving me the book.",
+    "focus": [
+     "mir"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.pronoun.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.pronoun"
+   },
+   "data": {
+    "en": "I'll see you tomorrow.",
+    "options": [
+     "dich",
+     "dir",
+     "du"
+    ],
+    "sentence": "Ich sehe ___ morgen."
+   }
+  },
+  {
+   "id": "grammar.case.pronoun.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.pronoun"
+   },
+   "data": {
+    "en": "Are you coming with me?",
+    "options": [
+     "mir",
+     "mich",
+     "ich"
+    ],
+    "sentence": "Kommst du mit ___?"
+   }
+  },
+  {
+   "id": "grammar.case.pronoun.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.pronoun"
+   },
+   "data": {
+    "en": "I don't know him.",
+    "options": [
+     "ihn",
+     "ihm",
+     "er"
+    ],
+    "sentence": "Ich kenne ___ nicht."
+   }
+  },
+  {
+   "id": "grammar.case.pronoun.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.pronoun"
+   },
+   "data": {
+    "en": "Can you pass me the salt?",
+    "options": [
+     "mir",
+     "mich",
+     "ich"
+    ],
+    "sentence": "Kannst du ___ das Salz geben?"
+   }
+  }
+ ]
+}

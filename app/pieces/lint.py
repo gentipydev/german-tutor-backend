@@ -120,6 +120,7 @@ def schema_problems(schema: Json) -> list[str]:
     used = set()
     for path, node in _subschemas(schema):
         where = path or "/"
+        conditional = any(part in path for part in ("/if", "/then", "/else", "/not"))
         if unknown := sorted(set(node) - KEYWORDS):
             out.append(f"{where}: keywords outside the catalog's list: {', '.join(unknown)}")
         if isinstance(node.get("items"), list):
@@ -132,8 +133,7 @@ def schema_problems(schema: Json) -> list[str]:
             if beside := sorted(set(node) - {"$ref"} - ANNOTATIONS):
                 out.append(f"{where}: {', '.join(beside)} beside `$ref` (draft-07 ignores them)")
         if "properties" in node and node.get("additionalProperties") is not False \
-                and "/if" not in path and "/then" not in path and "/else" not in path \
-                and "/not" not in path:
+                and not conditional:
             out.append(f"{where}: an object names its fields and takes no others "
                        "(`additionalProperties: false`)")
         if node.get("type") == "object" and "properties" not in node \
@@ -142,7 +142,7 @@ def schema_problems(schema: Json) -> list[str]:
         if "pattern" in node and not (node["pattern"].startswith("^")
                                       and node["pattern"].endswith("$")):
             out.append(f"{where}: a pattern covers the whole text (^…$)")
-        if required := node.get("required"):
+        if (required := node.get("required")) and not conditional:
             if "properties" in node and (extra := sorted(set(required) - set(node["properties"]))):
                 out.append(f"{where}: required but not a field: {', '.join(extra)}")
     if unused := sorted(set(defs) - used):
@@ -154,7 +154,8 @@ def schema_problems(schema: Json) -> list[str]:
 
 def _pieces(raw: list[Json] | None, topic_id: str | None = None) -> list[Piece]:
     return [Piece(type=p["type"], v=p.get("v", 1), data=p["data"],
-                  optional=p.get("optional", False), id=p.get("id")) for p in raw or []]
+                  optional=p.get("optional", False), id=p.get("id"), role=p.get("role"))
+            for p in raw or []]
 
 
 def example_report(catalog: Catalog, t: TypeVersion, example: Example,
@@ -165,6 +166,8 @@ def example_report(catalog: Catalog, t: TypeVersion, example: Example,
                   lexicon=ctx.lexicon, spelling=ctx.spelling)
     if t.type == "topic":
         return catalog.check_topic(example.data, _pieces(example.pieces), ctx)
+    if t.type == "grammar_card":
+        return catalog.check_card(example.data, _pieces(example.pieces), ctx)
     report = catalog.check_piece(t.type, t.v, example.data, ctx)
     if report.ok and example.context is not None and "pieces" in example.context:
         beside = _pieces(example.context["pieces"])
@@ -239,7 +242,8 @@ def type_problems(catalog: Catalog, t: TypeVersion, ctx: Context) -> list[str]:
     if len(set(named)) != len(named):
         out.append("meta.json: a rule is named twice")
     if t.composition:
-        written = checks.topic_rules_implemented() if t.type == "topic" else set(named)
+        written = (checks.topic_rules_implemented() if t.type == "topic"
+                   else checks.card_rules_implemented())
     else:
         out += [f"meta.json: {i.path or '/'}: {i.message}"
                 for i in checks.structure(META, t.meta)]
@@ -312,7 +316,7 @@ def problems(catalog: Catalog, ctx: Context = Context()) -> dict[str, list[str]]
     for name in licences.get("names", []):
         if checks.licence_family(name, licences.get("families", {})) is None:
             top.append(f"the licence {name} belongs to no family")
-    for name in COMPOSITIONS[:1]:
+    for name in COMPOSITIONS:
         if (name, 1) not in catalog.versions:
             top.append(f"{name}/v1 is missing")
     if top:

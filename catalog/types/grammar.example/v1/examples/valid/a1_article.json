@@ -1,0 +1,17 @@
+{
+  "title": "A1: nouns in their article's colour (gender.noun)",
+  "level": "A1",
+  "data": {
+    "de": "Der Tisch, die Lampe und das Buch sind neu.",
+    "en": "The table, the lamp and the book are new.",
+    "motion": "article",
+    "focus": [
+      "Der=der",
+      "Tisch=der",
+      "die=die",
+      "Lampe=die",
+      "das=das",
+      "Buch=das"
+    ]
+  }
+}

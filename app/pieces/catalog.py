@@ -125,6 +125,12 @@ class Catalog:
         """What checks.check_topic takes as `types`."""
         return {t.key: t.as_def() for t in self.types()}
 
+    def check_card(self, fields: Json, pieces: list[Piece],
+                   ctx: Context = Context()) -> Report:
+        card = self.versions["grammar_card", 1]
+        return checks.check_card(fields, pieces, schema=card.schema, meta=card.meta,
+                                 types=self.defs(), common=self.common_rules, ctx=ctx)
+
     @property
     def common_rules(self) -> list[Json]:
         return self.common.get("rules", [])

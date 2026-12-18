@@ -1,5 +1,6 @@
-"""The repo's own content: the files of content/ (one per topic), which
-reach the database through migrations `scripts/pieces.py seed` writes.
+"""The repo's own content: the files of content/ (one per topic, one per
+grammar card), which reach the database through migrations
+`scripts/pieces.py seed` writes.
 
 Supabase is the source of truth for what is served; these files are where
 the repo's part of it (owner `repo`) is authored. Content made in the
@@ -11,7 +12,12 @@ them) and `pieces`: each with its `id`, `type`, `v`, `data`, and `optional`
 where the topic is still shown without it. What a piece's row holds beyond
 that follows from its topic unless the file says otherwise: its level is the
 topic's, a bound type belongs to the topic, a `grammar` names its pattern,
-`words` and `article` list their lemmas."""
+`words` and `article` list their lemmas.
+
+A grammar card's file (content/grammar/<pattern key>.json) holds its
+`pattern_key`, `rule_de`, `rule_en` and `pieces`: each with its `role`
+(`example` or `exercise`). Its pieces are free, at the level its pattern
+counts from (the brain's catalog), and practise its pattern."""
 
 import json
 from dataclasses import dataclass
@@ -40,6 +46,7 @@ class RepoPiece:
     pattern_key: str | None
     lemmas: tuple[str, ...]
     tags: tuple[str, ...]
+    role: str | None = None  # in a grammar card: "example" or "exercise"
 
     def row(self) -> Json:
         """Its columns in `pieces`, as the seed writes them."""
@@ -134,6 +141,58 @@ def load(root: Path = ROOT, known: Catalog | None = None) -> tuple[RepoTopic, ..
     if len(set(ids)) != len(ids):
         raise ValueError("piece ids are unique across the repo's content")
     return tuple(out)
+
+
+@dataclass(frozen=True)
+class RepoCard:
+    pattern_key: str
+    position: int
+    fields: Json  # pattern_key, rule_de, rule_en
+    pieces: tuple[RepoPiece, ...]
+
+    def composition(self) -> list[Json]:
+        """Its rows in `grammar_card_pieces`."""
+        return [{"position": n, "piece_id": p.id, "role": p.role}
+                for n, p in enumerate(self.pieces)]
+
+
+def card_of(raw: Json, position: int) -> RepoCard:
+    from app.brain.catalog import CATALOG
+
+    key = raw["pattern_key"]
+    pattern = CATALOG.get(key)
+    level = pattern.min_level.value if pattern is not None and pattern.min_level else None
+    pieces = tuple(RepoPiece(
+        id=p["id"], type=p["type"], v=p.get("v", 1), data=p["data"], optional=False,
+        topic_id=None, level=p.get("level", level), pattern_key=p.get("pattern_key", key),
+        lemmas=tuple(p.get("lemmas", lemmas_of(p["type"], p["data"]))),
+        tags=tuple(p.get("tags", ())), role=p["role"]) for p in raw["pieces"])
+    return RepoCard(key, position, {k: v for k, v in raw.items() if k != "pieces"}, pieces)
+
+
+def load_cards(root: Path = ROOT) -> tuple[RepoCard, ...]:
+    """Every grammar card of content/grammar/, in the order of _order.json."""
+    folder = root / "grammar"
+    if not folder.is_dir():
+        return ()
+    order = json.loads((folder / ORDER).read_text(encoding="utf-8"))
+    files = {p.name.removesuffix(".json") for p in folder.glob("*.json") if p.name != ORDER}
+    if set(order) != files or len(set(order)) != len(order):
+        raise ValueError(f"grammar/{ORDER} lists every card file once: "
+                         f"{sorted(set(order) ^ files) or 'one is there twice'}")
+    out = []
+    for position, key in enumerate(order):
+        raw = json.loads((folder / f"{key}.json").read_text(encoding="utf-8"))
+        if raw.get("pattern_key") != key:
+            raise ValueError(f"grammar/{key}.json holds the card {raw.get('pattern_key')!r}")
+        out.append(card_of(raw, position))
+    return tuple(out)
+
+
+@cache
+def repo_cards() -> tuple[RepoCard, ...]:
+    """The repo's grammar cards, read once per process."""
+    return load_cards()
 
 
 @cache

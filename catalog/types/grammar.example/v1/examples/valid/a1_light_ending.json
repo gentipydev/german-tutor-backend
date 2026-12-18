@@ -1,0 +1,12 @@
+{
+  "title": "A1: an ending lights up (tense.participle)",
+  "level": "A1",
+  "data": {
+    "de": "Ich habe eine Pizza gemacht.",
+    "en": "I made a pizza.",
+    "motion": "light",
+    "focus": [
+      "[ge]mach[t]"
+    ]
+  }
+}

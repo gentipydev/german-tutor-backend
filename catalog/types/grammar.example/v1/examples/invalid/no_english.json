@@ -1,0 +1,15 @@
+{
+  "title": "No English",
+  "level": null,
+  "data": {
+    "de": "Ich habe eine Pizza gemacht.",
+    "motion": "light",
+    "focus": [
+      "[ge]mach[t]"
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "contains": "required"
+  }
+}

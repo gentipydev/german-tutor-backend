@@ -1,0 +1,95 @@
+{
+ "pattern_key": "tense.participle",
+ "rule_de": "Das Partizip hat meist ge- vorne: gemacht, gegessen. Bei trennbaren Verben steht ge- in der Mitte: eingekauft. Verben auf -ieren haben kein ge-: telefoniert.",
+ "rule_en": "The participle usually starts with ge-: gemacht, gegessen. In separable verbs ge- goes in the middle: eingekauft. Verbs in -ieren have no ge-: telefoniert.",
+ "pieces": [
+  {
+   "id": "grammar.tense.participle.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich habe eine Pizza gemacht.",
+    "en": "I made a pizza.",
+    "motion": "light",
+    "focus": [
+     "[ge]mach[t]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.participle.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wir haben im Supermarkt eingekauft.",
+    "en": "We shopped at the supermarket.",
+    "motion": "light",
+    "focus": [
+     "ein[ge]kauf[t]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.participle.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich habe gestern lange ___.",
+    "options": [
+     "geschlafen",
+     "schlafen",
+     "geschlaft"
+    ],
+    "en": "I slept in yesterday."
+   }
+  },
+  {
+   "id": "grammar.tense.participle.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Hast du schon ___?",
+    "options": [
+     "eingekauft",
+     "geeinkauft",
+     "einkauft"
+    ],
+    "en": "Have you done the shopping yet?"
+   }
+  },
+  {
+   "id": "grammar.tense.participle.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Er hat mit seiner Mutter ___.",
+    "options": [
+     "telefoniert",
+     "getelefoniert",
+     "telefonieren"
+    ],
+    "en": "He spoke to his mother on the phone."
+   }
+  },
+  {
+   "id": "grammar.tense.participle.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich habe dich angerufen.",
+     "Ich habe dich geanrufen.",
+     "Ich habe dich angeruft."
+    ],
+    "en": "I called you."
+   }
+  }
+ ]
+}

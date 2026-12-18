@@ -1,0 +1,96 @@
+{
+  "title": "A1: Wortstellung in Fragen",
+  "level": "A1",
+  "data": {
+    "pattern_key": "word_order.question",
+    "rule_de": "Eine Ja/Nein-Frage beginnt mit dem Verb. In einer W-Frage steht das Verb an Position 2, direkt nach dem Fragewort.",
+    "rule_en": "A yes/no question starts with the verb. In a W-question the verb comes second, right after the question word."
+  },
+  "pieces": [
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Kommst du morgen?",
+        "en": "Are you coming tomorrow?",
+        "motion": "move",
+        "focus": [
+          "Kommst"
+        ],
+        "from": 1
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Wo wohnst du?",
+        "en": "Where do you live?",
+        "motion": "light",
+        "focus": [
+          "Wo",
+          "wohnst"
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Welche Frage ist richtig?",
+        "options": [
+          "Sprichst du Deutsch?",
+          "Du Deutsch sprichst?",
+          "Deutsch du sprichst?"
+        ],
+        "en": "Do you speak German?"
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "___ ___ ___?",
+        "tiles": [
+          "Wann",
+          "beginnt",
+          "der Kurs"
+        ],
+        "en": "When does the course start?"
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "___ ___ ___ ___?",
+        "tiles": [
+          "Wie",
+          "heißt",
+          "deine",
+          "Schwester"
+        ],
+        "en": "What's your sister's name?"
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Welche Frage ist richtig?",
+        "options": [
+          "Woher kommen Sie?",
+          "Woher Sie kommen?",
+          "Kommen woher Sie?"
+        ],
+        "en": "Where are you from?"
+      }
+    }
+  ]
+}

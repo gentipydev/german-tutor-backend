@@ -27,6 +27,8 @@ class MemoryStore:
         self.pieces: dict[str, dict] = {}
         self.topics: dict[str, dict] = {}
         self.compositions: dict[str, list[dict]] = {}
+        self.cards_: dict[str, dict] = {}
+        self.card_pieces: dict[str, list[dict]] = {}
         self.busy = False
         self.writes = 0
         self.rounds = 0
@@ -90,6 +92,42 @@ class MemoryStore:
 
     async def nouns(self):
         return {}
+
+    async def live_cards(self):
+        """The repo's cards, and those of this store that passed their check."""
+        from app.pieces.content import repo_cards
+
+        return {c.pattern_key for c in repo_cards()} | {
+            key for key, card in self.cards_.items()
+            if card.get("check_report", {}).get("ok")}
+
+    async def unchecked_cards(self, catalog_hash, limit):
+        return [dict(c) for c in self.cards_.values() if c["status"] != "retired" and (
+            c.get("checked_checksum") != c["checksum"]
+            or c.get("checked_with") != catalog_hash)][:limit]
+
+    async def cards(self, piece_ids=None):
+        return [dict(c) for c in self.cards_.values() if c["status"] != "retired"]
+
+    async def card_composition(self, keys):
+        return {k: self.card_pieces.get(k, []) for k in keys}
+
+    async def write_card(self, pattern_key, checksum, report, catalog_hash):
+        row = self.cards_[pattern_key]
+        if row["checksum"] != checksum:
+            return False
+        row.update(checked_checksum=checksum, checked_with=catalog_hash, check_report=report)
+        self.writes += 1
+        return True
+
+    def add_card(self, card) -> None:
+        """A grammar card of the repo's content, as the seed stored it."""
+        self.cards_[card.pattern_key] = {"pattern_key": card.pattern_key,
+                                         "fields": card.fields, "checksum": "g1",
+                                         "status": "published"}
+        self.card_pieces[card.pattern_key] = [
+            {"id": p.id, "type": p.type, "v": p.v, "data": p.data, "role": p.role,
+             "home": None} for p in card.pieces]
 
     def add_topic(self, topic) -> None:
         """A topic of the repo's content, as the move stored it."""
@@ -327,3 +365,31 @@ def test_no_learner_route_asks_for_the_piece_store():
     assert len(every) > 20
     using = {route.path for route in every if depends_on_store(route.dependant)}
     assert using == {"/admin/pieces/validate"}
+
+
+def test_every_grammar_card_of_today_passes_the_backends_check():
+    from app.pieces.content import repo_cards
+
+    store = MemoryStore()
+    for card in repo_cards():
+        store.add_card(card)
+    done = asyncio.run(check_round(store, checker()))
+    assert (done.cards, done.cards_refused) == (26, 0)
+    # (A prompt that quotes an English word is all the spelling warning finds.)
+    warned = [w for c in store.cards_.values() for w in c["check_report"]["warnings"]]
+    assert {w["rule"] for w in warned} <= {"spelling"} and len(warned) <= 2
+    # A card with one example: refused, with the rule.
+    one = repo_cards()[0]
+    store.card_pieces[one.pattern_key] = store.card_pieces[one.pattern_key][1:]
+    store.cards_[one.pattern_key]["checksum"] = "g2"
+    done = asyncio.run(check_round(store, checker()))
+    assert (done.cards, done.cards_refused) == (1, 1)
+    assert [e["rule"] for e in store.cards_[one.pattern_key]["check_report"]["errors"]] == [
+        "two_examples"]
+
+
+def test_a_topic_refused_for_a_card_that_wasnt_live_is_checked_again():
+    """Nothing else would bring it back: its own content didn't change."""
+    from app.pieces.store import unchecked_topics_statement
+
+    assert "grammar_needs_a_live_card" in str(unchecked_topics_statement())

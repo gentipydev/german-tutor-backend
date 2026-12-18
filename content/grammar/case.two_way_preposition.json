@@ -1,0 +1,97 @@
+{
+ "pattern_key": "case.two_way_preposition",
+ "rule_de": "Nach in, an, auf, unter, über, vor, hinter, neben und zwischen fragt man: Wohin? Dann kommt der Akkusativ. Wo? Dann kommt der Dativ.",
+ "rule_en": "After in, an, auf, unter, über, vor, hinter, neben and zwischen, ask: where to? Then comes the accusative. Where? Then comes the dative.",
+ "pieces": [
+  {
+   "id": "grammar.case.two_way_preposition.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich gehe in die Stadt.",
+    "en": "I'm going into town.",
+    "motion": "light",
+    "focus": [
+     "in",
+     "d[ie]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich bin in der Stadt.",
+    "en": "I'm in town.",
+    "motion": "light",
+    "focus": [
+     "in",
+     "d[er]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich lege das Buch auf ___ Tisch.",
+    "options": [
+     "den",
+     "dem",
+     "der"
+    ],
+    "en": "I'm putting the book on the table."
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das Buch liegt auf ___ Tisch.",
+    "options": [
+     "dem",
+     "den",
+     "der"
+    ],
+    "en": "The book is on the table."
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir gehen heute in ___ Park.",
+    "options": [
+     "den",
+     "dem",
+     "der"
+    ],
+    "en": "We're going to the park today."
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Die Katze schläft unter ___ Bett.",
+    "options": [
+     "dem",
+     "das",
+     "den"
+    ],
+    "en": "The cat is sleeping under the bed."
+   }
+  }
+ ]
+}

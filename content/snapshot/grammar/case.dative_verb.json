@@ -1,0 +1,144 @@
+{
+ "pattern_key": "case.dative_verb",
+ "rule_de": "helfen, danken, gefallen, gehören und antworten brauchen den Dativ: Ich helfe dir. Das gefällt mir.",
+ "rule_en": "helfen, danken, gefallen, gehören and antworten take the dative: Ich helfe dir. Das gefällt mir.",
+ "row": {
+  "position": 22,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.case.dative_verb.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.dative_verb"
+   },
+   "data": {
+    "de": "Ich helfe dir gern.",
+    "en": "I'm happy to help you.",
+    "focus": [
+     "helfe",
+     "dir"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.dative_verb"
+   },
+   "data": {
+    "de": "Das Kleid gefällt meiner Schwester.",
+    "en": "My sister likes the dress.",
+    "focus": [
+     "gefällt",
+     "mein[er]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.dative_verb"
+   },
+   "data": {
+    "en": "Can you help me?",
+    "options": [
+     "mir",
+     "mich",
+     "ich"
+    ],
+    "sentence": "Kannst du ___ helfen?"
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.dative_verb"
+   },
+   "data": {
+    "en": "The car belongs to my father.",
+    "options": [
+     "meinem",
+     "meinen",
+     "mein"
+    ],
+    "sentence": "Das Auto gehört ___ Vater."
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.dative_verb"
+   },
+   "data": {
+    "en": "Thank you for the invitation.",
+    "options": [
+     "Ihnen",
+     "Sie",
+     "Ihr"
+    ],
+    "sentence": "Ich danke ___ für die Einladung."
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.dative_verb"
+   },
+   "data": {
+    "en": "How do you like the flat?",
+    "options": [
+     "dir",
+     "dich",
+     "du"
+    ],
+    "sentence": "Wie gefällt ___ die Wohnung?"
+   }
+  }
+ ]
+}

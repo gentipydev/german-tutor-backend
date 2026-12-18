@@ -1,0 +1,144 @@
+{
+ "pattern_key": "word_order.verb_second",
+ "rule_de": "Im Hauptsatz steht das Verb an Position 2. Davor steht genau ein Teil: das Subjekt, eine Zeit oder ein Ort.",
+ "rule_en": "In a main clause the verb comes second. Exactly one part comes before it: the subject, a time or a place.",
+ "row": {
+  "position": 0,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.word_order.verb_second.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "de": "Heute gehe ich ins Kino.",
+    "en": "Today I'm going to the cinema.",
+    "from": 2,
+    "focus": [
+     "gehe"
+    ],
+    "motion": "move"
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_second.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "de": "Am Samstag arbeite ich nicht.",
+    "en": "I'm not working on Saturday.",
+    "from": 3,
+    "focus": [
+     "arbeite"
+    ],
+    "motion": "move"
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_second.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "en": "Tomorrow I'm going to Berlin.",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Morgen fahre ich nach Berlin.",
+     "Morgen ich fahre nach Berlin.",
+     "Morgen nach Berlin ich fahre."
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_second.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "en": "On Sunday we play football.",
+    "tiles": [
+     "Am Sonntag",
+     "spielen",
+     "wir"
+    ],
+    "sentence": "___ ___ ___ Fußball."
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_second.build.2",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "en": "Today I'm having a coffee.",
+    "tiles": [
+     "Heute",
+     "trinke",
+     "ich"
+    ],
+    "sentence": "___ ___ ___ einen Kaffee."
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_second.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "en": "Now I have time.",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Jetzt habe ich Zeit.",
+     "Jetzt ich habe Zeit.",
+     "Jetzt Zeit ich habe."
+    ]
+   }
+  }
+ ]
+}

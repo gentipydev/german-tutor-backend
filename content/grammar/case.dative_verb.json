@@ -1,0 +1,97 @@
+{
+ "pattern_key": "case.dative_verb",
+ "rule_de": "helfen, danken, gefallen, gehören und antworten brauchen den Dativ: Ich helfe dir. Das gefällt mir.",
+ "rule_en": "helfen, danken, gefallen, gehören and antworten take the dative: Ich helfe dir. Das gefällt mir.",
+ "pieces": [
+  {
+   "id": "grammar.case.dative_verb.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich helfe dir gern.",
+    "en": "I'm happy to help you.",
+    "motion": "light",
+    "focus": [
+     "helfe",
+     "dir"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Das Kleid gefällt meiner Schwester.",
+    "en": "My sister likes the dress.",
+    "motion": "light",
+    "focus": [
+     "gefällt",
+     "mein[er]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Kannst du ___ helfen?",
+    "options": [
+     "mir",
+     "mich",
+     "ich"
+    ],
+    "en": "Can you help me?"
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das Auto gehört ___ Vater.",
+    "options": [
+     "meinem",
+     "meinen",
+     "mein"
+    ],
+    "en": "The car belongs to my father."
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich danke ___ für die Einladung.",
+    "options": [
+     "Ihnen",
+     "Sie",
+     "Ihr"
+    ],
+    "en": "Thank you for the invitation."
+   }
+  },
+  {
+   "id": "grammar.case.dative_verb.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wie gefällt ___ die Wohnung?",
+    "options": [
+     "dir",
+     "dich",
+     "du"
+    ],
+    "en": "How do you like the flat?"
+   }
+  }
+ ]
+}

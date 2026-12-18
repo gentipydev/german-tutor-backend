@@ -1,0 +1,9 @@
+{
+  "de": "Heute trinke ich einen Kaffee.",
+  "en": "Today I'm having a coffee.",
+  "motion": "move",
+  "focus": [
+    "trinke"
+  ],
+  "from": 2
+}

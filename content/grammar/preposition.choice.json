@@ -1,0 +1,98 @@
+{
+ "pattern_key": "preposition.choice",
+ "rule_de": "Manche Präpositionen lernt man am besten als feste Wendung: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
+ "rule_en": "Some prepositions are best learned as fixed phrases: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
+ "pieces": [
+  {
+   "id": "grammar.preposition.choice.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Am Montag gehe ich um acht Uhr nach Hause.",
+    "en": "On Monday I go home at eight.",
+    "motion": "light",
+    "focus": [
+     "Am",
+     "um",
+     "nach"
+    ]
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Im Mai bin ich zu Hause.",
+    "en": "In May I'm at home.",
+    "motion": "light",
+    "focus": [
+     "Im",
+     "zu"
+    ]
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Kurs beginnt ___ neun Uhr.",
+    "options": [
+     "um",
+     "am",
+     "im"
+    ],
+    "en": "The course starts at nine."
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ Sonntag schlafe ich lange.",
+    "options": [
+     "Am",
+     "Um",
+     "Im"
+    ],
+    "en": "On Sundays I sleep in."
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich gehe jetzt ___ Hause.",
+    "options": [
+     "nach",
+     "zu",
+     "in"
+    ],
+    "en": "I'm going home now."
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Mein Geburtstag ist ___ Juli.",
+    "options": [
+     "im",
+     "am",
+     "um"
+    ],
+    "en": "My birthday is in July."
+   }
+  }
+ ]
+}

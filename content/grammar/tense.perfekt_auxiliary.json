@@ -1,0 +1,97 @@
+{
+ "pattern_key": "tense.perfekt_auxiliary",
+ "rule_de": "Perfekt = haben oder sein + Partizip. Verben der Bewegung und der Veränderung (gehen, fahren, kommen) nehmen sein, fast alle anderen haben.",
+ "rule_en": "Perfekt = haben or sein + participle. Verbs of movement or change (gehen, fahren, kommen) take sein; almost all others take haben.",
+ "pieces": [
+  {
+   "id": "grammar.tense.perfekt_auxiliary.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich bin nach Hause gegangen.",
+    "en": "I went home.",
+    "motion": "light",
+    "focus": [
+     "bin",
+     "gegangen"
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich habe einen Film gesehen.",
+    "en": "I watched a film.",
+    "motion": "light",
+    "focus": [
+     "habe",
+     "gesehen"
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir ___ mit dem Zug gefahren.",
+    "options": [
+     "sind",
+     "haben",
+     "hat"
+    ],
+    "en": "We went by train."
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich ___ einen Kaffee getrunken.",
+    "options": [
+     "habe",
+     "bin",
+     "ist"
+    ],
+    "en": "I drank a coffee."
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Sie ___ gestern nach Berlin gekommen.",
+    "options": [
+     "ist",
+     "hat",
+     "haben"
+    ],
+    "en": "She came to Berlin yesterday."
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Er ist spät aufgestanden.",
+     "Er hat spät aufgestanden.",
+     "Er ist spät aufgestehen."
+    ],
+    "en": "He got up late."
+   }
+  }
+ ]
+}

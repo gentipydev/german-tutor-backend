@@ -1,0 +1,14 @@
+{
+  "title": "A2: words light up (tense.choice)",
+  "level": "A2",
+  "data": {
+    "de": "Gestern habe ich lange gearbeitet.",
+    "en": "Yesterday I worked for a long time.",
+    "motion": "light",
+    "focus": [
+      "Gestern",
+      "habe",
+      "gearbeitet"
+    ]
+  }
+}

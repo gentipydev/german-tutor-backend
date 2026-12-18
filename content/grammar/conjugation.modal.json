@@ -1,0 +1,97 @@
+{
+ "pattern_key": "conjugation.modal",
+ "rule_de": "Modalverben wie können, müssen und wollen haben bei ich und er/sie/es dieselbe Form, ohne -t: ich kann, er kann. Das zweite Verb steht als Infinitiv am Ende.",
+ "rule_en": "Modal verbs like können, müssen and wollen have the same form for ich and er/sie/es, without -t: ich kann, er kann. The second verb goes to the end, unchanged.",
+ "pieces": [
+  {
+   "id": "grammar.conjugation.modal.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Er kann gut schwimmen.",
+    "en": "He can swim well.",
+    "motion": "light",
+    "focus": [
+     "kann",
+     "schwimmen"
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich muss morgen früh aufstehen.",
+    "en": "I have to get up early tomorrow.",
+    "motion": "light",
+    "focus": [
+     "muss",
+     "aufstehen"
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Er ___ heute nicht kommen.",
+    "options": [
+     "kann",
+     "kannt",
+     "können"
+    ],
+    "en": "He can't come today."
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich möchte einen Kaffee ___.",
+    "options": [
+     "bestellen",
+     "bestelle",
+     "bestellt"
+    ],
+    "en": "I'd like to order a coffee."
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ du mir helfen?",
+    "options": [
+     "Kannst",
+     "Kann",
+     "Können"
+    ],
+    "en": "Can you help me?"
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir ___ ___ ___.",
+    "tiles": [
+     "müssen",
+     "jetzt",
+     "gehen"
+    ],
+    "en": "We have to go now."
+   }
+  }
+ ]
+}

@@ -41,6 +41,9 @@ class PieceStore(Protocol):
     async def nouns(self) -> dict[str, set[str]]:
         """The nouns of the live `words` pieces, each with its article(s)."""
 
+    async def live_cards(self) -> set[str]:
+        """The patterns that have a live grammar card."""
+
 
 class Checking(Protocol):
     """What the instance that holds the lock may do."""
@@ -55,6 +58,12 @@ class Checking(Protocol):
     async def composition(self, topic_ids: Sequence[str]) -> dict[str, list[Json]]: ...
     async def write_topic(self, topic_id: str, checksum: str, report: Json,
                           catalog_hash: str) -> bool: ...
+    async def unchecked_cards(self, catalog_hash: str, limit: int) -> list[Json]: ...
+    async def cards(self, piece_ids: Sequence[str] | None = None) -> list[Json]: ...
+    async def card_composition(self, keys: Sequence[str]) -> dict[str, list[Json]]: ...
+    async def write_card(self, pattern_key: str, checksum: str, report: Json,
+                         catalog_hash: str) -> bool: ...
+    async def live_cards(self) -> set[str]: ...
 
 
 def unchecked_pieces_statement():
@@ -75,11 +84,41 @@ def write_piece_statement():
 
 
 def unchecked_topics_statement():
+    """Topics to check: changed, checked with another stamp, or refused for
+    a grammar card that wasn't live (it may be by now: nothing else would
+    bring such a topic back to the check)."""
     return text(
         "select t.id, public.topic_fields(t) as fields, t.checksum, t.status "
         "from public.topics t where t.status <> 'retired' "
         "and (t.checked_checksum is distinct from t.checksum "
-        "or t.checked_with is distinct from :catalog) order by t.position limit :limit")
+        "or t.checked_with is distinct from :catalog "
+        "or t.check_report @> '{\"errors\": [{\"rule\": \"grammar_needs_a_live_card\"}]}') "
+        "order by t.position limit :limit")
+
+
+def unchecked_cards_statement():
+    return text(
+        "select c.pattern_key, public.grammar_card_fields(c) as fields, c.checksum, c.status "
+        "from public.grammar_cards c where c.status <> 'retired' "
+        "and (c.checked_checksum is distinct from c.checksum "
+        "or c.checked_with is distinct from :catalog) order by c.position limit :limit")
+
+
+def card_composition_statement():
+    return text(
+        "select g.pattern_key, g.role, p.id, p.type, p.v, p.data, p.topic_id as home "
+        "from public.grammar_card_pieces g join public.pieces p on p.id = g.piece_id "
+        "where g.pattern_key = any(:keys) order by g.pattern_key, g.position")
+
+
+def write_card_statement():
+    return text(
+        "update public.grammar_cards set checked_checksum = :checksum, checked_at = now(), "
+        "checked_with = :catalog, check_report = cast(:report as jsonb) "
+        "where pattern_key = :key and checksum = :checksum")
+
+
+LIVE_CARDS = "select pattern_key from public.grammar_cards_live"
 
 
 def composition_statement():
@@ -160,9 +199,50 @@ class _SqlChecking:
         return done.rowcount == 1
 
 
+    async def unchecked_cards(self, catalog_hash: str, limit: int) -> list[Json]:
+        rows = await self._db.execute(unchecked_cards_statement(),
+                                      {"catalog": catalog_hash, "limit": limit})
+        return [dict(r) for r in rows.mappings()]
+
+    async def cards(self, piece_ids: Sequence[str] | None = None) -> list[Json]:
+        """Every card that isn't retired, or those that hold one of
+        `piece_ids`."""
+        where, params = "", {}
+        if piece_ids is not None:
+            where = ("and exists (select 1 from public.grammar_card_pieces g where "
+                     "g.pattern_key = c.pattern_key and g.piece_id = any(:ids))")
+            params = {"ids": list(piece_ids)}
+        rows = await self._db.execute(text(
+            "select c.pattern_key, public.grammar_card_fields(c) as fields, c.checksum, "
+            f"c.status from public.grammar_cards c where c.status <> 'retired' {where} "
+            "order by c.position"), params)
+        return [dict(r) for r in rows.mappings()]
+
+    async def card_composition(self, keys: Sequence[str]) -> dict[str, list[Json]]:
+        rows = await self._db.execute(card_composition_statement(), {"keys": list(keys)})
+        out: dict[str, list[Json]] = {key: [] for key in keys}
+        for row in rows.mappings():
+            out[row["pattern_key"]].append(dict(row))
+        return out
+
+    async def write_card(self, pattern_key: str, checksum: str, report: Json,
+                         catalog_hash: str) -> bool:
+        done = await self._db.execute(write_card_statement(), {
+            "key": pattern_key, "checksum": checksum, "catalog": catalog_hash,
+            "report": json.dumps(report, ensure_ascii=False)})
+        return done.rowcount == 1
+
+    async def live_cards(self) -> set[str]:
+        return {r.pattern_key for r in await self._db.execute(text(LIVE_CARDS))}
+
+
 class SqlPieceStore:
     def __init__(self, sessions: async_sessionmaker[AsyncSession]) -> None:
         self._sessions = sessions
+
+    async def live_cards(self) -> set[str]:
+        async with self._sessions() as db:
+            return {r.pattern_key for r in await db.execute(text(LIVE_CARDS))}
 
     async def stamp(self) -> str:
         async with self._sessions() as db:

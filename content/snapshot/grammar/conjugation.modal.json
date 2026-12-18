@@ -1,0 +1,144 @@
+{
+ "pattern_key": "conjugation.modal",
+ "rule_de": "Modalverben wie können, müssen und wollen haben bei ich und er/sie/es dieselbe Form, ohne -t: ich kann, er kann. Das zweite Verb steht als Infinitiv am Ende.",
+ "rule_en": "Modal verbs like können, müssen and wollen have the same form for ich and er/sie/es, without -t: ich kann, er kann. The second verb goes to the end, unchanged.",
+ "row": {
+  "position": 8,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.conjugation.modal.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.modal"
+   },
+   "data": {
+    "de": "Er kann gut schwimmen.",
+    "en": "He can swim well.",
+    "focus": [
+     "kann",
+     "schwimmen"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.modal"
+   },
+   "data": {
+    "de": "Ich muss morgen früh aufstehen.",
+    "en": "I have to get up early tomorrow.",
+    "focus": [
+     "muss",
+     "aufstehen"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.modal"
+   },
+   "data": {
+    "en": "He can't come today.",
+    "options": [
+     "kann",
+     "kannt",
+     "können"
+    ],
+    "sentence": "Er ___ heute nicht kommen."
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.modal"
+   },
+   "data": {
+    "en": "I'd like to order a coffee.",
+    "options": [
+     "bestellen",
+     "bestelle",
+     "bestellt"
+    ],
+    "sentence": "Ich möchte einen Kaffee ___."
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.modal"
+   },
+   "data": {
+    "en": "Can you help me?",
+    "options": [
+     "Kannst",
+     "Kann",
+     "Können"
+    ],
+    "sentence": "___ du mir helfen?"
+   }
+  },
+  {
+   "id": "grammar.conjugation.modal.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.modal"
+   },
+   "data": {
+    "en": "We have to go now.",
+    "tiles": [
+     "müssen",
+     "jetzt",
+     "gehen"
+    ],
+    "sentence": "Wir ___ ___ ___."
+   }
+  }
+ ]
+}

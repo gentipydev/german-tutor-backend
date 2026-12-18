@@ -33,7 +33,7 @@
   "points_at": [],
   "german": [
     "sentence",
-    "options[]"
+    "options[0]"
   ],
   "rules": [
     {

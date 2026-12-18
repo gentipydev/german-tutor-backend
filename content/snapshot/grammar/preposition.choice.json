@@ -1,0 +1,145 @@
+{
+ "pattern_key": "preposition.choice",
+ "rule_de": "Manche Präpositionen lernt man am besten als feste Wendung: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
+ "rule_en": "Some prepositions are best learned as fixed phrases: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
+ "row": {
+  "position": 14,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.preposition.choice.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "de": "Am Montag gehe ich um acht Uhr nach Hause.",
+    "en": "On Monday I go home at eight.",
+    "focus": [
+     "Am",
+     "um",
+     "nach"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "de": "Im Mai bin ich zu Hause.",
+    "en": "In May I'm at home.",
+    "focus": [
+     "Im",
+     "zu"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "en": "The course starts at nine.",
+    "options": [
+     "um",
+     "am",
+     "im"
+    ],
+    "sentence": "Der Kurs beginnt ___ neun Uhr."
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "en": "On Sundays I sleep in.",
+    "options": [
+     "Am",
+     "Um",
+     "Im"
+    ],
+    "sentence": "___ Sonntag schlafe ich lange."
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "en": "I'm going home now.",
+    "options": [
+     "nach",
+     "zu",
+     "in"
+    ],
+    "sentence": "Ich gehe jetzt ___ Hause."
+   }
+  },
+  {
+   "id": "grammar.preposition.choice.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "en": "My birthday is in July.",
+    "options": [
+     "im",
+     "am",
+     "um"
+    ],
+    "sentence": "Mein Geburtstag ist ___ Juli."
+   }
+  }
+ ]
+}

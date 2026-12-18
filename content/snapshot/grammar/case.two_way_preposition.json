@@ -1,0 +1,144 @@
+{
+ "pattern_key": "case.two_way_preposition",
+ "rule_de": "Nach in, an, auf, unter, über, vor, hinter, neben und zwischen fragt man: Wohin? Dann kommt der Akkusativ. Wo? Dann kommt der Dativ.",
+ "rule_en": "After in, an, auf, unter, über, vor, hinter, neben and zwischen, ask: where to? Then comes the accusative. Where? Then comes the dative.",
+ "row": {
+  "position": 21,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.case.two_way_preposition.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.two_way_preposition"
+   },
+   "data": {
+    "de": "Ich gehe in die Stadt.",
+    "en": "I'm going into town.",
+    "focus": [
+     "in",
+     "d[ie]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.two_way_preposition"
+   },
+   "data": {
+    "de": "Ich bin in der Stadt.",
+    "en": "I'm in town.",
+    "focus": [
+     "in",
+     "d[er]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.two_way_preposition"
+   },
+   "data": {
+    "en": "I'm putting the book on the table.",
+    "options": [
+     "den",
+     "dem",
+     "der"
+    ],
+    "sentence": "Ich lege das Buch auf ___ Tisch."
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.two_way_preposition"
+   },
+   "data": {
+    "en": "The book is on the table.",
+    "options": [
+     "dem",
+     "den",
+     "der"
+    ],
+    "sentence": "Das Buch liegt auf ___ Tisch."
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.two_way_preposition"
+   },
+   "data": {
+    "en": "We're going to the park today.",
+    "options": [
+     "den",
+     "dem",
+     "der"
+    ],
+    "sentence": "Wir gehen heute in ___ Park."
+   }
+  },
+  {
+   "id": "grammar.case.two_way_preposition.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.two_way_preposition"
+   },
+   "data": {
+    "en": "The cat is sleeping under the bed.",
+    "options": [
+     "dem",
+     "das",
+     "den"
+    ],
+    "sentence": "Die Katze schläft unter ___ Bett."
+   }
+  }
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "pattern_key": "conjugation.stem_change",
+ "rule_de": "Manche Verben ändern bei du und er/sie/es den Vokal: fahren – du fährst, lesen – er liest, essen – sie isst.",
+ "rule_en": "Some verbs change their vowel with du and er/sie/es: fahren – du fährst, lesen – er liest, essen – sie isst.",
+ "row": {
+  "position": 7,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.conjugation.stem_change.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.stem_change"
+   },
+   "data": {
+    "de": "Du fährst mit dem Bus.",
+    "en": "You go by bus.",
+    "focus": [
+     "f[ä]hrst"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.stem_change"
+   },
+   "data": {
+    "de": "Er liest ein Buch.",
+    "en": "He's reading a book.",
+    "focus": [
+     "l[ie]st"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.stem_change"
+   },
+   "data": {
+    "en": "My brother likes pizza.",
+    "options": [
+     "isst",
+     "esst",
+     "essen"
+    ],
+    "sentence": "Mein Bruder ___ gern Pizza."
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.stem_change"
+   },
+   "data": {
+    "en": "Do you speak German?",
+    "options": [
+     "Sprichst",
+     "Sprechst",
+     "Spricht"
+    ],
+    "sentence": "___ du Deutsch?"
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.stem_change"
+   },
+   "data": {
+    "en": "Anna reads the paper every day.",
+    "options": [
+     "liest",
+     "lest",
+     "lese"
+    ],
+    "sentence": "Anna ___ jeden Tag die Zeitung."
+   }
+  },
+  {
+   "id": "grammar.conjugation.stem_change.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.stem_change"
+   },
+   "data": {
+    "en": "Where are you going in the summer?",
+    "options": [
+     "fährst",
+     "fahrst",
+     "fährt"
+    ],
+    "sentence": "Wohin ___ du im Sommer?"
+   }
+  }
+ ]
+}

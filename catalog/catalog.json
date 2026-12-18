@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "24a4d58e6f469ef9",
+  "hash": "fc490f26edb33630",
   "lexicon_hash": "e4186412945229fa",
   "types": [
     {
@@ -84,6 +84,16 @@
       "depth": "full"
     },
     {
+      "type": "grammar.example",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "9ced193c763db77d",
+      "category": "animation",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
       "type": "hear_build",
       "v": 1,
       "status": "active",
@@ -161,6 +171,13 @@
       "status": "active",
       "revision": 1,
       "schema_hash": "dfcfce759165bb3e"
+    },
+    {
+      "type": "grammar_card",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "d3437aa9f54fac5e"
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "title": "Two words in a move's focus",
+  "level": null,
+  "data": {
+    "de": "Heute gehe ich ins Kino.",
+    "en": "Today I'm going to the cinema.",
+    "motion": "move",
+    "focus": [
+      "gehe",
+      "Heute"
+    ],
+    "from": 2
+  },
+  "error": {
+    "by": "schema",
+    "contains": "too long",
+    "path": "focus"
+  }
+}

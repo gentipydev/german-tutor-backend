@@ -1,0 +1,95 @@
+{
+ "pattern_key": "case.accusative",
+ "rule_de": "Das Objekt nach Verben wie haben, brauchen oder sehen steht im Akkusativ. Nur bei der-Wörtern ändert sich etwas: Aus der wird den, aus ein wird einen.",
+ "rule_en": "The object after verbs like haben, brauchen or sehen is in the accusative. Only der-words change: der becomes den, ein becomes einen.",
+ "pieces": [
+  {
+   "id": "grammar.case.accusative.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich habe einen Bruder.",
+    "en": "I have a brother.",
+    "motion": "light",
+    "focus": [
+     "ein[en]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.accusative.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich kaufe den Käse und die Milch.",
+    "en": "I'm buying the cheese and the milk.",
+    "motion": "light",
+    "focus": [
+     "d[en]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich brauche ___ Löffel.",
+    "options": [
+     "einen",
+     "ein",
+     "eine"
+    ],
+    "en": "I need a spoon."
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir sehen heute ___ Film.",
+    "options": [
+     "den",
+     "der",
+     "dem"
+    ],
+    "en": "We're watching the film today."
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Hast du ___ Schwester?",
+    "options": [
+     "eine",
+     "einen",
+     "ein"
+    ],
+    "en": "Do you have a sister?"
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich nehme ___ Brot.",
+    "options": [
+     "das",
+     "den",
+     "der"
+    ],
+    "en": "I'll take the bread."
+   }
+  }
+ ]
+}

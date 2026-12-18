@@ -1,0 +1,145 @@
+{
+ "pattern_key": "word_order.question",
+ "rule_de": "Eine Ja/Nein-Frage beginnt mit dem Verb. In einer W-Frage steht das Verb an Position 2, direkt nach dem Fragewort.",
+ "rule_en": "A yes/no question starts with the verb. In a W-question the verb comes second, right after the question word.",
+ "row": {
+  "position": 2,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.word_order.question.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "de": "Kommst du morgen?",
+    "en": "Are you coming tomorrow?",
+    "from": 1,
+    "focus": [
+     "Kommst"
+    ],
+    "motion": "move"
+   }
+  },
+  {
+   "id": "grammar.word_order.question.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "de": "Wo wohnst du?",
+    "en": "Where do you live?",
+    "focus": [
+     "Wo",
+     "wohnst"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.word_order.question.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "en": "Do you speak German?",
+    "prompt": "Welche Frage ist richtig?",
+    "options": [
+     "Sprichst du Deutsch?",
+     "Du Deutsch sprichst?",
+     "Deutsch du sprichst?"
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_order.question.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "en": "When does the course start?",
+    "tiles": [
+     "Wann",
+     "beginnt",
+     "der Kurs"
+    ],
+    "sentence": "___ ___ ___?"
+   }
+  },
+  {
+   "id": "grammar.word_order.question.build.2",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "en": "What's your sister's name?",
+    "tiles": [
+     "Wie",
+     "heißt",
+     "deine",
+     "Schwester"
+    ],
+    "sentence": "___ ___ ___ ___?"
+   }
+  },
+  {
+   "id": "grammar.word_order.question.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "en": "Where are you from?",
+    "prompt": "Welche Frage ist richtig?",
+    "options": [
+     "Woher kommen Sie?",
+     "Woher Sie kommen?",
+     "Kommen woher Sie?"
+    ]
+   }
+  }
+ ]
+}

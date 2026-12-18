@@ -1,0 +1,142 @@
+{
+ "pattern_key": "adjective.ending",
+ "rule_de": "Vor dem Nomen hat das Adjektiv eine Endung. Nach der, die, das meist -e: der neue Tisch. Nach ein zeigt die Endung das Genus: ein neuer Tisch, ein neues Auto.",
+ "rule_en": "Before a noun the adjective has an ending. After der/die/das it's mostly -e: der neue Tisch. After ein the ending shows the gender: ein neuer Tisch, ein neues Auto.",
+ "row": {
+  "position": 24,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.adjective.ending.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "de": "Das ist ein neuer Tisch.",
+    "en": "This is a new table.",
+    "focus": [
+     "neu[er]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "de": "Ich wohne in einer großen Wohnung.",
+    "en": "I live in a big flat.",
+    "focus": [
+     "groß[en]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "en": "That's a new car.",
+    "options": [
+     "neues",
+     "neuer",
+     "neuen"
+    ],
+    "sentence": "Das ist ein ___ Auto."
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "en": "I like black coffee.",
+    "options": [
+     "schwarzen",
+     "schwarzer",
+     "schwarzes"
+    ],
+    "sentence": "Ich trinke gern ___ Kaffee."
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "en": "The young woman is my teacher.",
+    "options": [
+     "junge",
+     "jungen",
+     "junger"
+    ],
+    "sentence": "Die ___ Frau ist meine Lehrerin."
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "en": "He has a small dog.",
+    "options": [
+     "kleinen",
+     "kleiner",
+     "kleines"
+    ],
+    "sentence": "Er hat einen ___ Hund."
+   }
+  }
+ ]
+}

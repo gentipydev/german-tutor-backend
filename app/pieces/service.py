@@ -23,7 +23,7 @@ import hashlib
 import inspect
 import logging
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Any
 
 from app.pieces import checks
@@ -97,6 +97,13 @@ class Checker:
         return self.report(self.catalog.check_topic(fields, pieces,
                                                     self.context(fields.get("level"))))
 
+    def card(self, fields: Json, composition: Sequence[Json]) -> Json:
+        """A grammar card: its fields (`grammar_card_fields`) and its pieces
+        in order (each: id, type, v, data, role, home)."""
+        pieces = [Piece(type=p["type"], v=p["v"], data=p["data"], id=p["id"],
+                        role=p["role"], topic_id=p.get("home")) for p in composition]
+        return self.report(self.catalog.check_card(fields, pieces, self.context()))
+
 
 @dataclass(frozen=True)
 class Round:
@@ -106,38 +113,54 @@ class Round:
     pieces_refused: int = 0
     topics: int = 0
     topics_refused: int = 0
+    cards: int = 0
+    cards_refused: int = 0
 
     @property
     def any(self) -> bool:
-        return bool(self.pieces or self.topics)
+        return bool(self.pieces or self.topics or self.cards)
 
 
 async def check_rows(db: Checking, checker: Checker, pieces: Sequence[Json],
-                     topics: Sequence[Json]) -> Round:
-    """Checks these pieces, then these topics (whose check reads their
-    pieces as they are now), and writes the reports."""
-    done = Round()
+                     topics: Sequence[Json], cards: Sequence[Json] = ()) -> Round:
+    """Checks these pieces, then these grammar cards, then these topics
+    (whose check reads their pieces as they are now, and which cards are
+    live now), and writes the reports."""
     wanted = checker.stamp
+    counted = {"pieces": 0, "pieces_refused": 0, "topics": 0, "topics_refused": 0,
+               "cards": 0, "cards_refused": 0}
+
+    def count(kind: str, report: Json) -> None:
+        counted[kind] += 1
+        counted[f"{kind}_refused"] += not report["ok"]
+
     for row in pieces:
         report = checker.piece(row)
         if await db.write_piece(row["id"], row["checksum"], report, wanted):
-            done = Round(done.pieces + 1, done.pieces_refused + (not report["ok"]),
-                         done.topics, done.topics_refused)
+            count("pieces", report)
+    composed = await db.card_composition([c["pattern_key"] for c in cards]) if cards else {}
+    for card in cards:
+        report = checker.card(card["fields"], composed.get(card["pattern_key"], []))
+        if await db.write_card(card["pattern_key"], card["checksum"], report, wanted):
+            count("cards", report)
+    if topics:
+        # A card checked just now may have gone live, or off.
+        checker = replace(checker, cards=frozenset(await db.live_cards()))
     composed = await db.composition([t["id"] for t in topics]) if topics else {}
     for topic in topics:
         report = checker.topic(topic["fields"], composed.get(topic["id"], []))
         if await db.write_topic(topic["id"], topic["checksum"], report, wanted):
-            done = Round(done.pieces, done.pieces_refused, done.topics + 1,
-                         done.topics_refused + (not report["ok"]))
-    return done
+            count("topics", report)
+    return Round(**counted)
 
 
 async def check_all(db: Checking, checker: Checker, batch: int = BATCH) -> Round:
     """Checks what needs it: what is new or changed, or was last checked
     with another catalog or other rules."""
     pieces = await db.unchecked_pieces(checker.stamp, batch)
+    cards = await db.unchecked_cards(checker.stamp, batch)
     return await check_rows(db, checker, pieces,
-                            await db.unchecked_topics(checker.stamp, batch))
+                            await db.unchecked_topics(checker.stamp, batch), cards)
 
 
 async def check_round(store: PieceStore, checker: Checker) -> Round | None:
@@ -155,9 +178,8 @@ async def lexicon_of(catalog: Catalog, store: PieceStore) -> dict[str, frozenset
 
 async def checker_for(settings, store: PieceStore, catalog: Catalog | None = None) -> Checker:
     """The checker as this server is set up: the brain's patterns, the
-    grammar cards there are, the nouns known, the licences allowed."""
+    grammar cards that are live, the nouns known, the licences allowed."""
     from app.brain.catalog import CATALOG
-    from app.grammar.cards import grammar
     from app.pieces.catalog import catalog as the_catalog
 
     catalog = catalog or the_catalog()
@@ -165,7 +187,7 @@ async def checker_for(settings, store: PieceStore, catalog: Catalog | None = Non
         catalog=catalog,
         patterns={key: (p.min_level.value if p.min_level else None)
                   for key, p in CATALOG.items()},
-        cards=frozenset(card.key for card in grammar().cards),
+        cards=frozenset(await store.live_cards()),
         lexicon=await lexicon_of(catalog, store),
         allowed_licences=tuple(settings.allowed_licences) or None,
         spelling=catalog.words())
@@ -186,8 +208,9 @@ class Ticker:
         done = await check_round(self._store, await self._make_checker())
         self.rounds += 1
         if done is not None and done.any:
-            log.info("pieces: checked %d pieces (%d with errors), %d topics (%d with errors)",
-                     done.pieces, done.pieces_refused, done.topics, done.topics_refused)
+            log.info("pieces: checked %d pieces (%d with errors), %d grammar cards (%d), "
+                     "%d topics (%d)", done.pieces, done.pieces_refused, done.cards,
+                     done.cards_refused, done.topics, done.topics_refused)
         stamp = await self._store.stamp()
         if self._stamp is not None and stamp != self._stamp:
             self._forget()

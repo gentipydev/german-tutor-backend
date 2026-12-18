@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/grammar_card/v1/schema.json",
+  "title": "Grammatik-Karte",
+  "description": "A grammar card's own fields. Its examples and exercises are pieces, put in order by grammar_card_pieces. Its level and German name are the brain's catalog's.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "pattern_key",
+    "rule_de",
+    "rule_en"
+  ],
+  "properties": {
+    "pattern_key": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z0-9_]+$",
+      "description": "The brain's pattern the card explains. Learners' marks are named after it: it never changes."
+    },
+    "rule_de": {
+      "$ref": "#/definitions/text",
+      "description": "The rule in one or two German sentences."
+    },
+    "rule_en": {
+      "$ref": "#/definitions/text",
+      "description": "The same in English, for the help levels (A0 and A1)."
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    }
+  }
+}

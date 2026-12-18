@@ -28,6 +28,7 @@ from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
 from app.content.topics import get_content_cache
+from app.grammar.cards import get_grammar_cache
 from app.pieces.service import Ticker, check_forever, checker_for
 from app.pieces.store import get_piece_store
 
@@ -53,8 +54,14 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         # piece being checked is never dropped in between.
         store = app.dependency_overrides.get(get_piece_store, get_piece_store)()
         cache = app.dependency_overrides.get(get_content_cache, get_content_cache)()
-        cache.ttl = float("inf")
-        ticker = Ticker(store, lambda: checker_for(settings, store), cache.clear)
+        cards = app.dependency_overrides.get(get_grammar_cache, get_grammar_cache)()
+        cache.ttl = cards.ttl = float("inf")
+
+        def forget() -> None:
+            cache.clear()
+            cards.clear()
+
+        ticker = Ticker(store, lambda: checker_for(settings, store), forget)
         checking = asyncio.create_task(check_forever(ticker, settings.pieces_check_seconds))
     yield
     for task in (sweeper, checking):

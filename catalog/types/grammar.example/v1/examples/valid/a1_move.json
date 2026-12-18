@@ -1,0 +1,13 @@
+{
+  "title": "A1: the verb travels into second place (word_order.verb_second)",
+  "level": "A1",
+  "data": {
+    "de": "Heute gehe ich ins Kino.",
+    "en": "Today I'm going to the cinema.",
+    "motion": "move",
+    "focus": [
+      "gehe"
+    ],
+    "from": 2
+  }
+}

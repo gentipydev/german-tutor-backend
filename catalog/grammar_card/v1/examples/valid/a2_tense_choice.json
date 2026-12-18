@@ -1,0 +1,97 @@
+{
+  "title": "A2: Die passende Zeitform",
+  "level": "A2",
+  "data": {
+    "pattern_key": "tense.choice",
+    "rule_de": "Was vorbei ist, erzählt man im Gespräch meist im Perfekt: Gestern habe ich gearbeitet. Bei sein und haben nimmt man oft das Präteritum: ich war, ich hatte.",
+    "rule_en": "In conversation, what's past is mostly told in the Perfekt: Gestern habe ich gearbeitet. With sein and haben the Präteritum is common: ich war, ich hatte."
+  },
+  "pieces": [
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Gestern habe ich lange gearbeitet.",
+        "en": "Yesterday I worked for a long time.",
+        "motion": "light",
+        "focus": [
+          "Gestern",
+          "habe",
+          "gearbeitet"
+        ]
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Letztes Jahr war ich in Spanien.",
+        "en": "Last year I was in Spain.",
+        "motion": "light",
+        "focus": [
+          "Letztes",
+          "Jahr",
+          "war"
+        ]
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Gestern bin ich ins Kino gegangen.",
+          "Gestern gehe ich ins Kino.",
+          "Gestern werde ich ins Kino gehen."
+        ],
+        "en": "Yesterday I went to the cinema."
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Letzte Woche ___ ich krank.",
+        "options": [
+          "war",
+          "bin",
+          "werde"
+        ],
+        "en": "Last week I was ill."
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Am Wochenende ___ wir einen Ausflug gemacht.",
+        "options": [
+          "haben",
+          "machen",
+          "werden"
+        ],
+        "en": "At the weekend we went on a trip."
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Als Kind ___ ich einen Hund.",
+        "options": [
+          "hatte",
+          "habe",
+          "hätte"
+        ],
+        "en": "As a child I had a dog."
+      }
+    }
+  ]
+}

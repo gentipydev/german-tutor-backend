@@ -1,0 +1,95 @@
+{
+ "pattern_key": "negation.nicht_kein",
+ "rule_de": "kein verneint ein Nomen mit ein oder ohne Artikel: Ich habe kein Auto. Alles andere verneint nicht: Ich komme nicht.",
+ "rule_en": "kein negates a noun with ein or without an article: Ich habe kein Auto. Everything else is negated with nicht: Ich komme nicht.",
+ "pieces": [
+  {
+   "id": "grammar.negation.nicht_kein.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich habe kein Auto.",
+    "en": "I don't have a car.",
+    "motion": "light",
+    "focus": [
+     "kein"
+    ]
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_kein.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich komme heute nicht.",
+    "en": "I'm not coming today.",
+    "motion": "light",
+    "focus": [
+     "nicht"
+    ]
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_kein.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich habe ___ Zeit.",
+    "options": [
+     "keine",
+     "nicht",
+     "kein"
+    ],
+    "en": "I have no time."
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_kein.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das ist ___ teuer.",
+    "options": [
+     "nicht",
+     "kein",
+     "keine"
+    ],
+    "en": "That isn't expensive."
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_kein.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir haben ___ Kinder.",
+    "options": [
+     "keine",
+     "nicht",
+     "kein"
+    ],
+    "en": "We don't have any children."
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_kein.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Er arbeitet heute ___.",
+    "options": [
+     "nicht",
+     "kein",
+     "keine"
+    ],
+    "en": "He isn't working today."
+   }
+  }
+ ]
+}

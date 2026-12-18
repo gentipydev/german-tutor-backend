@@ -1,0 +1,99 @@
+{
+  "title": "An exercise before the examples",
+  "level": "A1",
+  "data": {
+    "pattern_key": "word_order.verb_second",
+    "rule_de": "Im Hauptsatz steht das Verb an Position 2. Davor steht genau ein Teil: das Subjekt, eine Zeit oder ein Ort.",
+    "rule_en": "In a main clause the verb comes second. Exactly one part comes before it: the subject, a time or a place."
+  },
+  "pieces": [
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Morgen fahre ich nach Berlin.",
+          "Morgen ich fahre nach Berlin.",
+          "Morgen nach Berlin ich fahre."
+        ],
+        "en": "Tomorrow I'm going to Berlin."
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Heute gehe ich ins Kino.",
+        "en": "Today I'm going to the cinema.",
+        "motion": "move",
+        "focus": [
+          "gehe"
+        ],
+        "from": 2
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Am Samstag arbeite ich nicht.",
+        "en": "I'm not working on Saturday.",
+        "motion": "move",
+        "focus": [
+          "arbeite"
+        ],
+        "from": 3
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "___ ___ ___ Fußball.",
+        "tiles": [
+          "Am Sonntag",
+          "spielen",
+          "wir"
+        ],
+        "en": "On Sunday we play football."
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "___ ___ ___ einen Kaffee.",
+        "tiles": [
+          "Heute",
+          "trinke",
+          "ich"
+        ],
+        "en": "Today I'm having a coffee."
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Jetzt habe ich Zeit.",
+          "Jetzt ich habe Zeit.",
+          "Jetzt Zeit ich habe."
+        ],
+        "en": "Now I have time."
+      }
+    }
+  ],
+  "error": {
+    "by": "rule",
+    "rule": "examples_then_exercises"
+  }
+}

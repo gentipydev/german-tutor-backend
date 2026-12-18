@@ -37,8 +37,8 @@ def checker(store):
 
 def test_the_export_of_the_database_is_the_repos_snapshot(store, tmp_path):
     said = run(tools.export(store, tmp_path))
-    assert "wrote 28 topics and 281 pieces" in said[0]
-    for folder in ("topics", "pieces"):
+    assert "wrote 28 topics, 26 grammar cards and 437 pieces" in said[0]
+    for folder in ("topics", "grammar", "pieces"):
         mine = sorted(p.name for p in (tmp_path / folder).iterdir())
         assert mine == sorted(p.name for p in (tools.SNAPSHOT / folder).iterdir())
         for name in mine:
@@ -168,7 +168,7 @@ def test_the_sample_file_is_imported_as_drafts_and_never_published_by_itself(sto
 
     # Check, read the report, publish: the two `words` stay drafts (bound, no topic).
     said = run(tools.check(store, checker(store), batch=BATCH))
-    assert said[0].startswith("checked 21 pieces (0 with errors)")
+    assert said[0].startswith("checked 21 pieces (0 with errors),")
     said = run(tools.publish(store, checker(store), batch=BATCH))
     assert said[-1] == "published 19; left as drafts: 2"
     assert raw_db.val("select count(*) from public.pieces_live where batch = $1", BATCH) == 19
@@ -196,17 +196,24 @@ def test_a_piece_a_topic_needs_isnt_retired_by_accident(store, raw_db):
 
 def test_usage_counts_each_type_version(store):
     said = run(tools.usage(store, catalog()))
-    rows = {line.split()[0]: line.split()[1:] for line in said[1:16]}
-    assert rows["gap@1"][:4] == ["active", "59", "59", "59"]
+    rows = {line.split()[0]: line.split()[1:] for line in said[1:17]}
+    # (The topics' gaps and the grammar cards'.)
+    assert rows["gap@1"][:4] == ["active", "131", "131", "131"]
+    assert rows["grammar.example@1"][:4] == ["active", "52", "52", "52"]
     assert rows["hear_word@1"] == ["active", "4", "4", "4", "0", "4"]
-    assert len(rows) == 15 and "retired only when no piece uses it" in said[-1]
+    assert len(rows) == 16 and "retired only when no piece uses it" in said[-1]
 
 
 def test_check_everything_rewrites_every_report(store, raw_db):
     said = run(tools.check(store, checker(store), everything=True))
-    assert said[0] == ("checked 281 pieces (0 with errors) and 28 topics (0 with errors)")
+    assert said[0] == ("checked 437 pieces (0 with errors), 26 grammar cards (0) and "
+                       "28 topics (0)")
     one = run(tools.check(store, checker(store), ids=["hallo.gap.1"]))
-    assert one[0] == "checked 1 pieces (0 with errors) and 1 topics (0 with errors)"
+    assert one[0] == "checked 1 pieces (0 with errors), 0 grammar cards (0) and 1 topics (0)"
+    card = run(tools.check(store, checker(store),
+                           ids=["grammar.word_order.verb_second.choice.1"]))
+    assert card[0] == "checked 1 pieces (0 with errors), 1 grammar cards (0) and 0 topics (0)"
+    assert raw_db.val("select count(*) from public.grammar_cards_live") == 26
     assert raw_db.val("select count(*) from public.topics_live") == 28
 
 

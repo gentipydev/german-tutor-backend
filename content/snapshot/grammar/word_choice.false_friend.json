@@ -1,0 +1,140 @@
+{
+ "pattern_key": "word_choice.false_friend",
+ "rule_de": "Manche deutschen Wörter sehen englisch aus, bedeuten aber etwas anderes: bekommen heißt „get“, nicht „become“. Chef heißt „boss“, nicht „chef“.",
+ "rule_en": "Some German words look English but mean something else: bekommen means 'get', not 'become'. Chef means 'boss', not 'chef'.",
+ "row": {
+  "position": 16,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.word_choice.false_friend.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_choice.false_friend"
+   },
+   "data": {
+    "de": "Ich bekomme ein Geschenk.",
+    "en": "I'm getting a present.",
+    "focus": [
+     "bekomme"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.word_choice.false_friend.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_choice.false_friend"
+   },
+   "data": {
+    "de": "Mein Chef ist nett.",
+    "en": "My boss is nice.",
+    "focus": [
+     "Chef"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.word_choice.false_friend.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_choice.false_friend"
+   },
+   "data": {
+    "prompt": "„Ich bekomme einen Brief.“ heißt:",
+    "options": [
+     "I'm getting a letter.",
+     "I'm becoming a letter.",
+     "I'm writing a letter."
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_choice.false_friend.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_choice.false_friend"
+   },
+   "data": {
+    "en": "Which word means 'become'?",
+    "prompt": "Was heißt „become“ auf Deutsch?",
+    "options": [
+     "werden",
+     "bekommen",
+     "kommen"
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_choice.false_friend.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_choice.false_friend"
+   },
+   "data": {
+    "en": "I'd like to become a doctor.",
+    "options": [
+     "werden",
+     "bekommen",
+     "kommen"
+    ],
+    "sentence": "Ich möchte Arzt ___."
+   }
+  },
+  {
+   "id": "grammar.word_choice.false_friend.choice.3",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_choice.false_friend"
+   },
+   "data": {
+    "prompt": "„Der Chef“ heißt:",
+    "options": [
+     "the boss",
+     "the cook",
+     "the waiter"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "pattern_key": "plural.noun",
+ "rule_de": "Im Plural heißt der Artikel immer die. Die Endung ist verschieden: -e, -en, -er, -s oder keine, oft mit Umlaut. Am besten lernt man den Plural gleich mit.",
+ "rule_en": "In the plural the article is always die. The ending varies: -e, -en, -er, -s or none, often with an umlaut. Best learn the plural with the word.",
+ "pieces": [
+  {
+   "id": "grammar.plural.noun.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wir haben zwei Kinder und drei Katzen.",
+    "en": "We have two children and three cats.",
+    "motion": "light",
+    "focus": [
+     "Kind[er]",
+     "Katze[n]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.plural.noun.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Im Garten stehen zwei Bäume.",
+    "en": "There are two trees in the garden.",
+    "motion": "light",
+    "focus": [
+     "B[ä]um[e]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.plural.noun.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich kaufe drei ___.",
+    "options": [
+     "Äpfel",
+     "Apfels",
+     "Apfeln"
+    ],
+    "en": "I'm buying three apples."
+   }
+  },
+  {
+   "id": "grammar.plural.noun.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Die ___ spielen im Park.",
+    "options": [
+     "Kinder",
+     "Kinds",
+     "Kinden"
+    ],
+    "en": "The children are playing in the park."
+   }
+  },
+  {
+   "id": "grammar.plural.noun.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir haben zwei ___.",
+    "options": [
+     "Autos",
+     "Auto",
+     "Autoen"
+    ],
+    "en": "We have two cars."
+   }
+  },
+  {
+   "id": "grammar.plural.noun.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Welcher Plural ist richtig?",
+    "options": [
+     "die Bücher",
+     "die Buchs",
+     "die Bücheren"
+    ],
+    "en": "the books"
+   }
+  }
+ ]
+}

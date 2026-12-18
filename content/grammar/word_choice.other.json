@@ -1,0 +1,95 @@
+{
+ "pattern_key": "word_choice.other",
+ "rule_de": "Für viele Dinge gibt es ein übliches deutsches Wort; ein englisches versteht nicht jeder. Nützlich: das Handy, der Termin, die Rechnung.",
+ "rule_en": "Many things have a usual German word; not everyone understands the English one. Useful: das Handy (mobile), der Termin (appointment), die Rechnung (bill).",
+ "pieces": [
+  {
+   "id": "grammar.word_choice.other.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Mein Handy ist kaputt.",
+    "en": "My phone is broken.",
+    "motion": "light",
+    "focus": [
+     "Handy"
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_choice.other.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Die Rechnung, bitte!",
+    "en": "The bill, please!",
+    "motion": "light",
+    "focus": [
+     "Rechnung"
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_choice.other.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich habe morgen einen ___ beim Arzt.",
+    "options": [
+     "Termin",
+     "Appointment",
+     "Datum"
+    ],
+    "en": "I have a doctor's appointment tomorrow."
+   }
+  },
+  {
+   "id": "grammar.word_choice.other.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Kann ich mit Karte ___?",
+    "options": [
+     "bezahlen",
+     "payen",
+     "geben"
+    ],
+    "en": "Can I pay by card?"
+   }
+  },
+  {
+   "id": "grammar.word_choice.other.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Im Sommer mache ich zwei Wochen ___.",
+    "options": [
+     "Urlaub",
+     "Holiday",
+     "Freizeit"
+    ],
+    "en": "In the summer I'm taking two weeks off."
+   }
+  },
+  {
+   "id": "grammar.word_choice.other.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was sagt man im Restaurant?",
+    "options": [
+     "Die Rechnung, bitte.",
+     "Die Bill, bitte.",
+     "Die Kasse, bitte."
+    ],
+    "en": "The bill, please."
+   }
+  }
+ ]
+}

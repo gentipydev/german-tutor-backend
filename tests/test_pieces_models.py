@@ -33,8 +33,11 @@ from app.pieces.content import course_content, step_content
 STEP = TypeAdapter(Step)
 PATTERNS = {key: (p.min_level.value if p.min_level else None) for key, p in CATALOG.items()}
 CTX = Context(patterns=PATTERNS)  # no lexicon: the models have none
-GRAMMAR = json.loads((Path(__file__).resolve().parents[1]
-                      / "app/grammar/content.json").read_text(encoding="utf-8"))
+# The grammar cards as one document, as they were written before they were
+# pieces (app/grammar/content.json until 2026-12-18): kept to hold the files
+# and the models together on the same content.
+GRAMMAR = json.loads((Path(__file__).parent / "snapshots"
+                      / "grammar_content_2026_12_18.json").read_text(encoding="utf-8"))
 # Rules of the catalog the models don't have.
 BEYOND_THE_MODELS = {"article_fits", "optional_pieces_only_of_the_course"}
 # Examples outside the normal form, where the files are stricter on purpose:
@@ -45,8 +48,15 @@ OUTSIDE_THE_NORMAL_FORM = {"gap@1/kind_inside", "match@1/pictures_as_text"}
 
 
 def model_accepts(kind: str, data) -> bool:
+    """Whether the backend's model takes it: a step's, or for a grammar
+    card's example the card's own `Example` model."""
     try:
-        STEP.validate_python({"kind": kind, **data} if isinstance(data, dict) else data)
+        if kind == "grammar.example":
+            from app.grammar.cards import Example
+
+            Example.model_validate(data)
+        else:
+            STEP.validate_python({"kind": kind, **data} if isinstance(data, dict) else data)
         return True
     except ValidationError:
         return False
@@ -69,6 +79,12 @@ def every_piece() -> list[tuple[str, str, dict]]:
     out += [(f"{card['key']}[{n}]", e["kind"], {k: v for k, v in e.items() if k != "kind"})
             for card in GRAMMAR["cards"] for n, e in enumerate(card["exercises"])]
     return out
+
+
+def every_example() -> list[tuple[str, str, dict]]:
+    """(where, type, data) for every example of every grammar card."""
+    return [(f"{card['key']} example {n}", "grammar.example", dict(e))
+            for card in GRAMMAR["cards"] for n, e in enumerate(card["examples"])]
 
 
 def test_every_step_of_todays_content_is_valid_in_both():
@@ -137,10 +153,19 @@ def mistakes(data: dict):
                 lambda parent, key: parent.__setitem__(key, not parent[key]))
 
 
+def test_every_grammar_example_of_today_is_valid_in_both():
+    examples = every_example()
+    assert len(examples) == 52
+    for where, kind, data in examples:
+        report = catalog().check_piece(kind, 1, data, CTX)
+        assert report.ok, f"{where}: {report.as_dict()}"
+        assert model_accepts(kind, data), where
+
+
 def test_one_mistake_at_a_time_both_say_the_same():
     tried = refused = 0
     apart = []
-    for where, kind, data in every_piece():
+    for where, kind, data in every_piece() + every_example():
         for what, variant in mistakes(data):
             tried += 1
             model, files = model_accepts(kind, variant), files_accept(kind, variant)
@@ -248,3 +273,51 @@ def test_one_mistake_in_a_topics_composition_both_say_the_same():
             assert _topic_model_accepts(variant, raw) == files.ok, (
                 f"{topic.id}, {what}: {files.as_dict()}")
     assert tried > 3000
+
+
+# ---- Grammar cards ----------------------------------------------------------------------
+
+def test_every_grammar_card_of_today_is_a_valid_composition():
+    from app.grammar.cards import GrammarFile
+    from app.pieces.content import repo_cards
+
+    cards = repo_cards()
+    assert len(cards) == 26
+    assert sum(len(c.pieces) for c in cards) == 52 + 104
+    GrammarFile.model_validate(GRAMMAR)  # the old file, by its own model
+    for card in cards:
+        pieces = [Piece(type=p.type, data=p.data, id=p.id, role=p.role) for p in card.pieces]
+        report = catalog().check_card(card.fields, pieces, CTX)
+        assert report.ok and not report.warnings, f"{card.pattern_key}: {report.as_dict()}"
+
+
+@pytest.mark.parametrize("kind", ["valid", "invalid"])
+def test_a_card_example_is_valid_for_the_model_when_it_is_for_the_files(kind):
+    """The model of a served card: two examples, three or four exercises of
+    the three kinds, a pattern of the catalog that counts."""
+    from app.grammar.cards import GrammarCard, GrammarFile, cards_of
+
+    def model(fields: dict, pieces: list[dict]) -> bool:
+        try:
+            exercises = [p for p in pieces if p.get("role") == "exercise"]
+            roles = [p.get("role") for p in pieces]
+            if sorted(roles, key=["example", "exercise"].index) != roles:
+                return False  # the file's two lists can't say "an exercise first"
+            raw = GrammarFile.model_validate({"cards": [{
+                "key": fields.get("pattern_key"), "rule_de": fields.get("rule_de"),
+                "rule_en": fields.get("rule_en"),
+                "examples": [p["data"] for p in pieces if p.get("role") == "example"],
+                "exercises": [{"kind": p["type"], **p["data"]} for p in exercises]}]})
+            card, = cards_of(raw)
+            return card.level.value in ("A1", "A2") and isinstance(card, GrammarCard)
+        except (ValidationError, ValueError):
+            return False
+
+    card = catalog().versions["grammar_card", 1]
+    examples = card.examples(kind)
+    assert examples
+    for example in examples:
+        pieces = [Piece(type=p["type"], data=p["data"], role=p.get("role"))
+                  for p in example.pieces]
+        files = catalog().check_card(example.data, pieces, CTX).ok
+        assert model(example.data, example.pieces) == files == (kind == "valid"), example.name

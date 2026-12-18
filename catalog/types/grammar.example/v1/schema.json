@@ -1,0 +1,80 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/grammar.example/v1/schema.json",
+  "title": "Grammatik-Beispiel",
+  "description": "A sentence that shows a grammar rule, and how: a word travels into its place, words light up, or words take their article's colour.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "de",
+    "en",
+    "motion",
+    "focus"
+  ],
+  "properties": {
+    "de": {
+      "$ref": "#/definitions/text",
+      "description": "The sentence."
+    },
+    "en": {
+      "$ref": "#/definitions/text",
+      "description": "What it means. English, for the help levels (A0 and A1)."
+    },
+    "motion": {
+      "type": "string",
+      "enum": [
+        "move",
+        "light",
+        "article"
+      ],
+      "description": "move: the word in `focus` travels into its place from above the word at `from`. light: the words in `focus` light up; a part in [brackets] lights alone (\"komm[st]\": an ending). article: each `word=der`, `word=die` or `word=das` in `focus` takes that article's colour."
+    },
+    "focus": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "description": "The words the motion is about, each as it stands in the sentence (without the punctuation around it)."
+    },
+    "from": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "For a move only: the place (from 0) of the word above which the travelling word starts."
+    }
+  },
+  "if": {
+    "properties": {
+      "motion": {
+        "const": "move"
+      }
+    }
+  },
+  "then": {
+    "required": [
+      "from"
+    ],
+    "properties": {
+      "focus": {
+        "maxItems": 1
+      }
+    }
+  },
+  "else": {
+    "not": {
+      "required": [
+        "from"
+      ]
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240
+    }
+  }
+}

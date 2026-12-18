@@ -1,0 +1,144 @@
+{
+ "pattern_key": "case.accusative_preposition",
+ "rule_de": "Nach für, durch, ohne, gegen und um kommt immer der Akkusativ: für den Bruder, ohne einen Schirm.",
+ "rule_en": "After für, durch, ohne, gegen and um always comes the accusative: für den Bruder, ohne einen Schirm.",
+ "row": {
+  "position": 20,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.case.accusative_preposition.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.accusative_preposition"
+   },
+   "data": {
+    "de": "Das Geschenk ist für meinen Vater.",
+    "en": "The present is for my father.",
+    "focus": [
+     "für",
+     "mein[en]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.accusative_preposition"
+   },
+   "data": {
+    "de": "Wir gehen durch den Park.",
+    "en": "We're walking through the park.",
+    "focus": [
+     "durch",
+     "d[en]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.accusative_preposition"
+   },
+   "data": {
+    "en": "I never leave the house without my phone.",
+    "options": [
+     "mein",
+     "meinem",
+     "meinen"
+    ],
+    "sentence": "Ich gehe nie ohne ___ Handy aus dem Haus."
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.accusative_preposition"
+   },
+   "data": {
+    "en": "Thanks for your help!",
+    "options": [
+     "deine",
+     "deiner",
+     "deinen"
+    ],
+    "sentence": "Danke für ___ Hilfe!"
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.accusative_preposition"
+   },
+   "data": {
+    "en": "This is a letter for the teacher.",
+    "options": [
+     "den",
+     "dem",
+     "der"
+    ],
+    "sentence": "Das ist ein Brief für ___ Lehrer."
+   }
+  },
+  {
+   "id": "grammar.case.accusative_preposition.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.accusative_preposition"
+   },
+   "data": {
+    "en": "The bus goes through the town.",
+    "options": [
+     "die",
+     "der",
+     "den"
+    ],
+    "sentence": "Der Bus fährt durch ___ Stadt."
+   }
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "pattern_key": "conjugation.ending",
+ "rule_de": "Die Endung des Verbs passt zur Person: ich gehe, du gehst, er geht, wir gehen, ihr geht, sie gehen.",
+ "rule_en": "The verb's ending matches the person: ich gehe, du gehst, er geht, wir gehen, ihr geht, sie gehen.",
+ "row": {
+  "position": 6,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.conjugation.ending.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "de": "Ich wohne in Köln, du wohnst in Berlin.",
+    "en": "I live in Cologne, you live in Berlin.",
+    "focus": [
+     "wohn[e]",
+     "wohn[st]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.ending.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "de": "Er spielt Gitarre, wir spielen Klavier.",
+    "en": "He plays the guitar, we play the piano.",
+    "focus": [
+     "spiel[t]",
+     "spiel[en]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.ending.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "en": "Where are you from?",
+    "options": [
+     "kommst",
+     "komme",
+     "kommt"
+    ],
+    "sentence": "Woher ___ du?"
+   }
+  },
+  {
+   "id": "grammar.conjugation.ending.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "en": "We're cooking tonight.",
+    "options": [
+     "kochen",
+     "kocht",
+     "kochst"
+    ],
+    "sentence": "Wir ___ heute Abend."
+   }
+  },
+  {
+   "id": "grammar.conjugation.ending.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "en": "My sister works in a bank.",
+    "options": [
+     "arbeitet",
+     "arbeite",
+     "arbeiten"
+    ],
+    "sentence": "Meine Schwester ___ in einer Bank."
+   }
+  },
+  {
+   "id": "grammar.conjugation.ending.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "en": "I like tea.",
+    "options": [
+     "trinke",
+     "trinkst",
+     "trinkt"
+    ],
+    "sentence": "Ich ___ gern Tee."
+   }
+  }
+ ]
+}

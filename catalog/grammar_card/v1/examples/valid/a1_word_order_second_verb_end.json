@@ -1,0 +1,96 @@
+{
+  "title": "A1: Zweites Verb ans Ende",
+  "level": "A1",
+  "data": {
+    "pattern_key": "word_order.second_verb_end",
+    "rule_de": "Mit zwei Verben steht das zweite am Ende: der Infinitiv nach können, müssen oder wollen, das Partizip im Perfekt.",
+    "rule_en": "With two verbs, the second goes to the end: the infinitive after können, müssen or wollen, the participle in the Perfekt."
+  },
+  "pieces": [
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Ich kann heute nicht kommen.",
+        "en": "I can't come today.",
+        "motion": "move",
+        "focus": [
+          "kommen"
+        ],
+        "from": 2
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Wir haben gestern Pizza gegessen.",
+        "en": "We had pizza yesterday.",
+        "motion": "move",
+        "focus": [
+          "gegessen"
+        ],
+        "from": 2
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Ich ___ ___ ___.",
+        "tiles": [
+          "muss",
+          "heute",
+          "arbeiten"
+        ],
+        "en": "I have to work today."
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Er will morgen Tennis spielen.",
+          "Er will spielen morgen Tennis.",
+          "Er spielen will morgen Tennis."
+        ],
+        "en": "He wants to play tennis tomorrow."
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Ich habe das Buch schon ___.",
+        "options": [
+          "gelesen",
+          "lesen",
+          "lese"
+        ],
+        "en": "I've already read the book."
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Wir ___ ___ ___ ___.",
+        "tiles": [
+          "können",
+          "am Abend",
+          "ins Kino",
+          "gehen"
+        ],
+        "en": "We can go to the cinema in the evening."
+      }
+    }
+  ]
+}

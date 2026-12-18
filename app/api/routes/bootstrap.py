@@ -17,7 +17,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from app.api.deps import current_learner
-from app.api.routes.content import Can, manifest_of
+from app.api.routes.content import Can, CardCache, Cards, manifest_of
 from app.api.routes.me import Me, me_of
 from app.content.topics import HEADER, ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
@@ -69,6 +69,8 @@ async def bootstrap(
     repo: Annotated[TopicRepository, Depends(get_topic_repo)],
     settings: Annotated[Settings, Depends(get_settings)],
     calls: Annotated[CallLog, Depends(get_call_log)],
+    grammar: CardCache,
+    cards: Cards,
     can: Can,
 ) -> Bootstrap:
     """The learner, their tutor, the content versions, the course's
@@ -79,7 +81,7 @@ async def bootstrap(
         log.warning("could not read the learner's allowance", exc_info=True)
         allowance = None
     body = Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
-                     content=await manifest_of(cache, repo, can),
+                     content=await manifest_of(cache, repo, grammar, cards, can),
                      course=switches_of(settings), allowance=allowance)
     if can is None:
         return body

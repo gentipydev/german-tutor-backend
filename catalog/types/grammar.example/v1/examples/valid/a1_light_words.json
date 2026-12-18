@@ -1,0 +1,13 @@
+{
+  "title": "A1: whole words light up (word_order.question)",
+  "level": "A1",
+  "data": {
+    "de": "Wo wohnst du?",
+    "en": "Where do you live?",
+    "motion": "light",
+    "focus": [
+      "Wo",
+      "wohnst"
+    ]
+  }
+}

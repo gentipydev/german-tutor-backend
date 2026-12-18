@@ -1,0 +1,144 @@
+{
+ "pattern_key": "tense.perfekt_auxiliary",
+ "rule_de": "Perfekt = haben oder sein + Partizip. Verben der Bewegung und der Veränderung (gehen, fahren, kommen) nehmen sein, fast alle anderen haben.",
+ "rule_en": "Perfekt = haben or sein + participle. Verbs of movement or change (gehen, fahren, kommen) take sein; almost all others take haben.",
+ "row": {
+  "position": 4,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.tense.perfekt_auxiliary.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "de": "Ich bin nach Hause gegangen.",
+    "en": "I went home.",
+    "focus": [
+     "bin",
+     "gegangen"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "de": "Ich habe einen Film gesehen.",
+    "en": "I watched a film.",
+    "focus": [
+     "habe",
+     "gesehen"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "en": "We went by train.",
+    "options": [
+     "sind",
+     "haben",
+     "hat"
+    ],
+    "sentence": "Wir ___ mit dem Zug gefahren."
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "en": "I drank a coffee.",
+    "options": [
+     "habe",
+     "bin",
+     "ist"
+    ],
+    "sentence": "Ich ___ einen Kaffee getrunken."
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "en": "She came to Berlin yesterday.",
+    "options": [
+     "ist",
+     "hat",
+     "haben"
+    ],
+    "sentence": "Sie ___ gestern nach Berlin gekommen."
+   }
+  },
+  {
+   "id": "grammar.tense.perfekt_auxiliary.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "en": "He got up late.",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Er ist spät aufgestanden.",
+     "Er hat spät aufgestanden.",
+     "Er ist spät aufgestehen."
+    ]
+   }
+  }
+ ]
+}

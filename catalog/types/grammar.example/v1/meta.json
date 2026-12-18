@@ -1,0 +1,58 @@
+{
+  "type": "grammar.example",
+  "v": 1,
+  "title": "Grammatik-Beispiel",
+  "description": "One example sentence of a grammar card, with the motion that shows the rule: a word that moves into its place (word order), words or endings that light up, nouns in their article's colour.",
+  "category": "animation",
+  "binding": "free",
+  "depth": "full",
+  "scored": false,
+  "questions": {
+    "count": "none",
+    "text": "An example is only shown; nothing is scored."
+  },
+  "station": "grammar",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "The example shows its end state (the word in its place, the lit words lit) and can't be replayed.",
+  "screen_reader": "The sentence is read in German, then its English for A0 and A1.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "de"
+  ],
+  "rules": [
+    {
+      "name": "focus_in_the_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Every word in `focus` is a word of the sentence."
+    },
+    {
+      "name": "a_move_starts_at_another_word",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A move's `from` is the place of another word of the sentence."
+    },
+    {
+      "name": "article_items",
+      "severity": "error",
+      "scope": "piece",
+      "text": "In an article example every `focus` item is word=der, word=die or word=das."
+    },
+    {
+      "name": "brackets_closed",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A [bracketed] part is closed, inside its word."
+    }
+  ]
+}

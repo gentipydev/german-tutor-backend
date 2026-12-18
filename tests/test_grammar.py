@@ -11,7 +11,16 @@ import pytest
 from pydantic import ValidationError
 
 from app.brain.catalog import CATALOG
-from app.grammar.cards import Example, GrammarFile, cards_of, grammar, load, version_of, words_of
+from app.grammar.cards import (
+    Example,
+    GrammarFile,
+    cards_of,
+    content_of,
+    grammar,
+    repo_live_cards,
+    version_of,
+    words_of,
+)
 from app.learners.schemas import CefrLevel
 from app.topics.content import topics
 from tests.conftest import bearer
@@ -115,18 +124,25 @@ def test_signed_out_gets_nothing(client):
     assert client.get("/v1/content/grammar").status_code == 401
 
 
-def test_the_version_is_stable_and_follows_the_content(tmp_path):
-    again = load()
-    assert again.version == grammar().version
-    raw = json.loads(Path("app/grammar/content.json").read_text())
-    raw["cards"][0]["rule_en"] += " Really."
-    other = tmp_path / "content.json"
-    other.write_text(json.dumps(raw, ensure_ascii=False))
-    assert load(other).version != grammar().version
+def test_the_version_is_stable_and_follows_the_content():
+    cards = [c.card for c in repo_live_cards()]
+    assert content_of(cards).version == grammar().version
+    changed = [cards[0].model_copy(update={"rule_en": cards[0].rule_en + " Really."}),
+               *cards[1:]]
+    assert content_of(changed).version != grammar().version
+
+
+def test_the_cards_are_what_they_were_before_they_were_pieces():
+    """content/grammar/ (a card as fields and pieces) serves exactly the
+    cards app/grammar/content.json held (kept as a test resource)."""
+    before = json.loads((Path(__file__).parent / "snapshots"
+                         / "grammar_content_2026_12_18.json").read_text(encoding="utf-8"))
+    assert cards_of(GrammarFile.model_validate(before)) == grammar().cards
 
 
 def test_the_apps_fixture_is_this_content():
-    """scripts/grammar_app_data.py writes it; run it after a change."""
+    """scripts/pieces.py app-data (or scripts/grammar_app_data.py) writes
+    it from the snapshot; run it after a seed that changed a card."""
     if not APP_FIXTURE.parent.parent.exists():
         pytest.skip("the app's checkout isn't beside this one")
     assert json.loads(APP_FIXTURE.read_text()) == grammar().model_dump(mode="json",

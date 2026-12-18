@@ -1,0 +1,142 @@
+{
+ "pattern_key": "case.accusative",
+ "rule_de": "Das Objekt nach Verben wie haben, brauchen oder sehen steht im Akkusativ. Nur bei der-Wörtern ändert sich etwas: Aus der wird den, aus ein wird einen.",
+ "rule_en": "The object after verbs like haben, brauchen or sehen is in the accusative. Only der-words change: der becomes den, ein becomes einen.",
+ "row": {
+  "position": 11,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.case.accusative.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.accusative"
+   },
+   "data": {
+    "de": "Ich habe einen Bruder.",
+    "en": "I have a brother.",
+    "focus": [
+     "ein[en]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.accusative.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.accusative"
+   },
+   "data": {
+    "de": "Ich kaufe den Käse und die Milch.",
+    "en": "I'm buying the cheese and the milk.",
+    "focus": [
+     "d[en]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.accusative"
+   },
+   "data": {
+    "en": "I need a spoon.",
+    "options": [
+     "einen",
+     "ein",
+     "eine"
+    ],
+    "sentence": "Ich brauche ___ Löffel."
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.accusative"
+   },
+   "data": {
+    "en": "We're watching the film today.",
+    "options": [
+     "den",
+     "der",
+     "dem"
+    ],
+    "sentence": "Wir sehen heute ___ Film."
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.accusative"
+   },
+   "data": {
+    "en": "Do you have a sister?",
+    "options": [
+     "eine",
+     "einen",
+     "ein"
+    ],
+    "sentence": "Hast du ___ Schwester?"
+   }
+  },
+  {
+   "id": "grammar.case.accusative.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.accusative"
+   },
+   "data": {
+    "en": "I'll take the bread.",
+    "options": [
+     "das",
+     "den",
+     "der"
+    ],
+    "sentence": "Ich nehme ___ Brot."
+   }
+  }
+ ]
+}

@@ -54,9 +54,12 @@ def test_the_first_round_checks_the_moved_content_again_and_all_of_it_stays_live
     round_(store)
     assert round_(store).any is False
     assert raw_db.val("select count(*) from public.pieces where checked_with = $1 and "
-                      "owner = 'repo'", STAMP) == 281
-    assert raw_db.val("select count(*) from public.pieces_live where owner = 'repo'") == 281
+                      "owner = 'repo'", STAMP) == 281 + 156
+    assert raw_db.val("select count(*) from public.pieces_live where owner = 'repo'") == 437
     assert raw_db.val("select count(*) from public.topics_live") == 28
+    assert raw_db.val("select count(*) from public.grammar_cards_live") == 26
+    assert raw_db.val("select count(*) from public.grammar_cards where checked_with = $1",
+                      STAMP) == 26
     report = json.loads(raw_db.val(
         "select check_report from public.pieces where id = 'hallo.gap.1'"))
     assert report == {"ok": True, "errors": [], "warnings": [], "checked": True,
@@ -199,6 +202,7 @@ def test_a_learners_requests_only_read(sql_client, local_sessions, raw_db):
 
 def test_the_frozen_bytes_after_the_backends_own_check(sql_client, store):
     round_(store)
-    for name in ("content_topics", "content_topics_v2", "content_topics_v3", "me_topics"):
+    for name in ("content_topics", "content_topics_v2", "content_topics_v3", "me_topics",
+                 "content_grammar", "content_manifest"):
         r = sql_client.get(ROUTES[name], headers=bearer(make_token(NOBODY)))
         assert r.content == (FROZEN / f"{name}.json").read_bytes(), name

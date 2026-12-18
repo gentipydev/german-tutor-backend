@@ -1,0 +1,97 @@
+{
+  "title": "A2: Verb am Ende (weil, dass …)",
+  "level": "A2",
+  "data": {
+    "pattern_key": "word_order.verb_final",
+    "rule_de": "Nach weil, dass, wenn und ob steht das Verb am Ende des Satzteils: Ich bleibe zu Hause, weil ich müde bin.",
+    "rule_en": "After weil, dass, wenn and ob the verb goes to the end of the clause: Ich bleibe zu Hause, weil ich müde bin."
+  },
+  "pieces": [
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Ich bleibe zu Hause, weil ich müde bin.",
+        "en": "I'm staying at home because I'm tired.",
+        "motion": "move",
+        "focus": [
+          "bin"
+        ],
+        "from": 6
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Ich weiß, dass er morgen kommt.",
+        "en": "I know he's coming tomorrow.",
+        "motion": "move",
+        "focus": [
+          "kommt"
+        ],
+        "from": 4
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Ich lerne Deutsch, weil ___ ___ ___ ___.",
+        "tiles": [
+          "ich",
+          "in Berlin",
+          "arbeiten",
+          "möchte"
+        ],
+        "en": "I'm learning German because I'd like to work in Berlin."
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Ich glaube, dass sie krank ist.",
+          "Ich glaube, dass sie ist krank.",
+          "Ich glaube, dass ist sie krank."
+        ],
+        "en": "I think she's ill."
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Ruf mich an, wenn du Zeit hast.",
+          "Ruf mich an, wenn du hast Zeit.",
+          "Ruf mich an, wenn hast du Zeit."
+        ],
+        "en": "Call me when you have time."
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Weißt du, ___ ___ ___ ___?",
+        "tiles": [
+          "ob",
+          "der Laden",
+          "geöffnet",
+          "ist"
+        ],
+        "en": "Do you know whether the shop is open?"
+      }
+    }
+  ]
+}

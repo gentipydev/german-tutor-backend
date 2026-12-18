@@ -1,0 +1,95 @@
+{
+ "pattern_key": "article.missing_or_extra",
+ "rule_de": "Ein Nomen im Singular braucht meist einen Artikel: Ich habe einen Hund. Ohne Artikel stehen Berufe, Sprachen und die meisten Länder: Ich bin Lehrerin. Ich spreche Deutsch.",
+ "rule_en": "A singular noun usually needs an article: Ich habe einen Hund. Jobs, languages and most countries go without: Ich bin Lehrerin. Ich spreche Deutsch.",
+ "pieces": [
+  {
+   "id": "grammar.article.missing_or_extra.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich bin Lehrerin.",
+    "en": "I'm a teacher.",
+    "motion": "light",
+    "focus": [
+     "Lehrerin"
+    ]
+   }
+  },
+  {
+   "id": "grammar.article.missing_or_extra.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich habe einen Hund.",
+    "en": "I have a dog.",
+    "motion": "light",
+    "focus": [
+     "einen"
+    ]
+   }
+  },
+  {
+   "id": "grammar.article.missing_or_extra.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich spreche Deutsch.",
+     "Ich spreche das Deutsch.",
+     "Ich spreche ein Deutsch."
+    ],
+    "en": "I speak German."
+   }
+  },
+  {
+   "id": "grammar.article.missing_or_extra.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich suche eine Wohnung.",
+     "Ich suche Wohnung.",
+     "Ich suche einen Wohnung."
+    ],
+    "en": "I'm looking for a flat."
+   }
+  },
+  {
+   "id": "grammar.article.missing_or_extra.choice.3",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich komme aus Spanien.",
+     "Ich komme aus dem Spanien.",
+     "Ich komme aus einem Spanien."
+    ],
+    "en": "I'm from Spain."
+   }
+  },
+  {
+   "id": "grammar.article.missing_or_extra.choice.4",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Hast du ein Fahrrad?",
+     "Hast du Fahrrad?",
+     "Hast du einen Fahrrad?"
+    ],
+    "en": "Do you have a bike?"
+   }
+  }
+ ]
+}

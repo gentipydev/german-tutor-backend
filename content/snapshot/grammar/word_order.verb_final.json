@@ -1,0 +1,146 @@
+{
+ "pattern_key": "word_order.verb_final",
+ "rule_de": "Nach weil, dass, wenn und ob steht das Verb am Ende des Satzteils: Ich bleibe zu Hause, weil ich müde bin.",
+ "rule_en": "After weil, dass, wenn and ob the verb goes to the end of the clause: Ich bleibe zu Hause, weil ich müde bin.",
+ "row": {
+  "position": 18,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.word_order.verb_final.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "de": "Ich bleibe zu Hause, weil ich müde bin.",
+    "en": "I'm staying at home because I'm tired.",
+    "from": 6,
+    "focus": [
+     "bin"
+    ],
+    "motion": "move"
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_final.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "de": "Ich weiß, dass er morgen kommt.",
+    "en": "I know he's coming tomorrow.",
+    "from": 4,
+    "focus": [
+     "kommt"
+    ],
+    "motion": "move"
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_final.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "en": "I'm learning German because I'd like to work in Berlin.",
+    "tiles": [
+     "ich",
+     "in Berlin",
+     "arbeiten",
+     "möchte"
+    ],
+    "sentence": "Ich lerne Deutsch, weil ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_final.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "en": "I think she's ill.",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich glaube, dass sie krank ist.",
+     "Ich glaube, dass sie ist krank.",
+     "Ich glaube, dass ist sie krank."
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_final.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "en": "Call me when you have time.",
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ruf mich an, wenn du Zeit hast.",
+     "Ruf mich an, wenn du hast Zeit.",
+     "Ruf mich an, wenn hast du Zeit."
+    ]
+   }
+  },
+  {
+   "id": "grammar.word_order.verb_final.build.2",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "en": "Do you know whether the shop is open?",
+    "tiles": [
+     "ob",
+     "der Laden",
+     "geöffnet",
+     "ist"
+    ],
+    "sentence": "Weißt du, ___ ___ ___ ___?"
+   }
+  }
+ ]
+}

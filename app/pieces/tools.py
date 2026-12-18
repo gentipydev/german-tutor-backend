@@ -14,7 +14,7 @@ from typing import Any
 from app.pieces import importer, seed, snapshot
 from app.pieces.catalog import Catalog
 from app.pieces.content import ROOT as CONTENT
-from app.pieces.content import RepoTopic, load
+from app.pieces.content import RepoCard, RepoTopic, load, load_cards
 from app.pieces.service import Checker, check_rows
 from app.pieces.store import SqlPieceStore
 
@@ -50,10 +50,10 @@ async def usage(store: SqlPieceStore, catalog: Catalog) -> list[str]:
         "left join public.topic_pieces c on c.piece_id = p.id "
         "where t.category <> 'composition' group by t.type, t.v, t.status "
         "order by t.type, t.v")
-    out = [f"{'type':<16}{'status':<12}{'pieces':>7}{'published':>10}{'live':>6}"
+    out = [f"{'type':<22}{'status':<12}{'pieces':>7}{'published':>10}{'live':>6}"
            f"{'drafts':>7}{'topics':>7}"]
     for r in rows:
-        out.append(f"{r['type'] + '@' + str(r['v']):<16}{r['status']:<12}{r['pieces']:>7}"
+        out.append(f"{r['type'] + '@' + str(r['v']):<22}{r['status']:<12}{r['pieces']:>7}"
                    f"{r['published']:>10}{r['live']:>6}{r['drafts']:>7}{r['topics']:>7}")
     unused = [f"{r['type']}@{r['v']}" for r in rows if r["pieces"] == 0]
     if unused:
@@ -91,14 +91,16 @@ async def check(store: SqlPieceStore, checker: Checker, *, ids: list[str] | None
             from app.pieces.service import check_all
             return await check_all(db, checker)
         pieces = await db.pieces(ids, batch)
-        topics = await db.topics(None if everything else [p["id"] for p in pieces])
-        return await check_rows(db, checker, pieces, topics)
+        within = None if everything else [p["id"] for p in pieces]
+        return await check_rows(db, checker, pieces, await db.topics(within),
+                                await db.cards(within))
 
     done = await store.checking(work)
     if done is None:
         return ["another instance is checking right now; try again in a moment"]
-    out = [f"checked {done.pieces} pieces ({done.pieces_refused} with errors) and "
-           f"{done.topics} topics ({done.topics_refused} with errors)"]
+    out = [f"checked {done.pieces} pieces ({done.pieces_refused} with errors), "
+           f"{done.cards} grammar cards ({done.cards_refused}) and "
+           f"{done.topics} topics ({done.topics_refused})"]
     if ids is not None:
         out += await _problems(store, "and id = any(:ids)", ids=ids)
     elif batch is not None:
@@ -108,6 +110,9 @@ async def check(store: SqlPieceStore, checker: Checker, *, ids: list[str] | None
         topics = await store.rows("select id, why from public.topics_problems "
                                   "where status = 'published' order by id")
         out += [f"  topic {t['id']}: {t['why']}" for t in topics]
+        cards = await store.rows("select pattern_key, why from public.grammar_cards_problems "
+                                 "where status = 'published' order by pattern_key")
+        out += [f"  grammar card {c['pattern_key']}: {c['why']}" for c in cards]
     return out
 
 
@@ -162,21 +167,42 @@ async def snapshot_of(store: SqlPieceStore) -> snapshot.Snapshot:
         "select id, type, v, data, topic_id, level::text as level, tags, pattern_key, lemmas, "
         "status, owner, origin, source_url, source_title, licence, attribution, sources, "
         "external_id, batch, hand_edited, notes from public.pieces order by id")
-    return snapshot.of_rows(topics, composition, pieces)
+    cards = await store.rows(
+        "select pattern_key, position, rule_de, rule_en, status, owner, hand_edited, notes "
+        "from public.grammar_cards order by pattern_key")
+    card_composition = await store.rows(
+        "select pattern_key, position, piece_id, role from public.grammar_card_pieces "
+        "order by pattern_key, position")
+    return snapshot.of_rows(topics, composition, pieces, cards, card_composition)
 
 
 async def export(store: SqlPieceStore, root: Path = SNAPSHOT) -> list[str]:
-    """Writes every piece and topic (all owners) into content/snapshot/."""
+    """Writes every piece, topic and grammar card (all owners) into
+    content/snapshot/."""
     found = await snapshot_of(store)
     files = snapshot.write(root, found)
-    return [f"wrote {len(found.topics)} topics and {len(found.pieces())} pieces "
-            f"({len(found.loose)} in no topic) into {files} files under {root}"]
+    return [f"wrote {len(found.topics)} topics, {len(found.cards)} grammar cards and "
+            f"{len(found.pieces())} pieces ({len(found.loose)} in no topic or card) into "
+            f"{files} files under {root}"]
 
 
-def validated(topics: tuple[RepoTopic, ...], checker: Checker) -> list[str]:
+def validated(topics: tuple[RepoTopic, ...], checker: Checker,
+              cards: tuple[RepoCard, ...] = ()) -> list[str]:
     """What is wrong with the repo's content, by the same checks the
-    database's rows get (errors; a topic's warnings are told too)."""
+    database's rows get (errors; warnings are told too). A unit's grammar
+    piece is held to the repo's own cards."""
+    from dataclasses import replace
+
     out = []
+    checker = replace(checker, cards=checker.cards | {c.pattern_key for c in cards})
+    for card in cards:
+        composition = [{"id": p.id, "type": p.type, "v": p.v, "data": p.data,
+                        "role": p.role, "home": p.topic_id} for p in card.pieces]
+        report = checker.card(card.fields, composition)
+        out += [f"grammar {card.pattern_key}: {e['path']}: {e['message']}"
+                for e in report["errors"]]
+        out += [f"grammar {card.pattern_key}: warning: {w['path']}: {w['message']}"
+                for w in report["warnings"]]
     for topic in topics:
         composition = [{"id": p.id, "type": p.type, "v": p.v, "data": p.data,
                         "optional": p.optional, "home": p.topic_id} for p in topic.pieces]
@@ -193,12 +219,13 @@ def seed_migration(checker: Checker, name: str, *, content: Path = CONTENT,
     """Compares content/ with the snapshot and writes what changed as a new
     migration; then notes it in the snapshot. (exit code, what to say.)"""
     topics = load(content, checker.catalog)
-    said = validated(topics, checker)
+    cards = load_cards(content)
+    said = validated(topics, checker, cards)
     if any(": warning: " not in line for line in said):
         return 1, ["content/ has errors; nothing written:", *said]
     known = snapshot.read(snapshot_root)
     try:
-        found = seed.changes(topics, known)
+        found = seed.changes(topics, known, cards)
     except ValueError as e:
         return 1, [str(e)]
     out = [] if check_only else list(said)  # the warnings, when a seed is written
@@ -214,7 +241,9 @@ def seed_migration(checker: Checker, name: str, *, content: Path = CONTENT,
     stamp = stamp or datetime.now(UTC).strftime("%Y%m%d%H%M%S")
     path = migrations / f"{stamp}_content_{name}.sql"
     changed = sorted({p["id"] for p in found.pieces} | set(found.retired)
-                     | {t["id"] for t in found.topics} | {i for i, _ in found.composed})
+                     | {t["id"] for t in found.topics} | {i for i, _ in found.composed}
+                     | {c["pattern_key"] for c in found.cards}
+                     | {k for k, _ in found.card_composed} | set(found.retired_cards))
     header = (
         f"-- Content: {name} ({datetime.now(UTC).date().isoformat()}).\n"
         f"-- {found.summary()}.\n"
@@ -234,7 +263,7 @@ def seed_migration(checker: Checker, name: str, *, content: Path = CONTENT,
         "-- is NOT needed: the undo is a migration of its own.\n\n")
     path.write_text(header + seed.sql(found, checker.stamp),
                     encoding="utf-8")
-    snapshot.write(snapshot_root, seed.noted(known, topics, found))
+    snapshot.write(snapshot_root, seed.noted(known, topics, found, cards))
     return 0, [*out, f"wrote {path.name}: {found.summary()}",
                "content/snapshot/ now says what the database will hold once it is pushed"]
 
@@ -247,12 +276,15 @@ async def conflicts(store: SqlPieceStore, catalog: Catalog, *, content: Path = C
     back to what content/ says. `keep_mine`: write the database's version
     of a piece into content/ (commit that). Either clears the mark."""
     topics = load(content, catalog)
-    wanted = {p.id: (t, p) for t in topics for p in t.pieces}
+    cards = load_cards(content)
+    # Each piece of content/ with the file it is written in.
+    wanted = {p.id: (f"topics/{t.id}.json", p) for t in topics for p in t.pieces} | {
+        p.id: (f"grammar/{c.pattern_key}.json", p) for c in cards for p in c.pieces}
     if take_repo or keep_mine:
         piece_id = take_repo or keep_mine
         if piece_id not in wanted:
             return [f"{piece_id} isn't a piece of content/"]
-        topic, piece = wanted[piece_id]
+        file, piece = wanted[piece_id]
         if take_repo:
             row = piece.row()
             done = await store.write([(
@@ -266,7 +298,7 @@ async def conflicts(store: SqlPieceStore, catalog: Catalog, *, content: Path = C
                                 id=piece_id)
         if not mine:
             return [f"no piece {piece_id} in the database"]
-        path = content / "topics" / f"{topic.id}.json"
+        path = content / file
         raw = json.loads(path.read_text(encoding="utf-8"))
         for entry in raw["pieces"]:
             if entry["id"] == piece_id:
@@ -274,14 +306,17 @@ async def conflicts(store: SqlPieceStore, catalog: Catalog, *, content: Path = C
         path.write_text(json.dumps(raw, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         await store.write([("update public.pieces set hand_edited = false where id = :id "
                             "and owner = 'repo'", {"id": piece_id})], as_seed=True)
-        return [f"{piece_id}: content/topics/{topic.id}.json now holds the database's "
+        return [f"{piece_id}: content/{file} now holds the database's "
                 "version (commit it); the mark is cleared"]
     pieces = await store.rows(
         "select id, type, v, data, status from public.pieces where owner = 'repo' "
         "and hand_edited order by id")
     edited_topics = await store.rows(
         "select id from public.topics where owner = 'repo' and hand_edited order by id")
-    if not pieces and not edited_topics:
+    edited_cards = await store.rows(
+        "select pattern_key from public.grammar_cards where owner = 'repo' and hand_edited "
+        "order by pattern_key")
+    if not pieces and not edited_topics and not edited_cards:
         return ["no conflicts: no repo row was edited by hand"]
     out = []
     for row in pieces:
@@ -297,6 +332,8 @@ async def conflicts(store: SqlPieceStore, catalog: Catalog, *, content: Path = C
         out.append(f"piece {row['id']}: edited by hand; {what}")
     out += [f"topic {t['id']}: its fields or its pieces' order were edited by hand"
             for t in edited_topics]
+    out += [f"grammar card {c['pattern_key']}: its rule or its pieces' order were edited "
+            "by hand" for c in edited_cards]
     out.append("for a piece: --take-repo ID (the repo's version wins) or --keep-mine ID "
                "(the database's version goes into content/)")
     return out
@@ -384,3 +421,46 @@ def app_pieces(catalog: Catalog, snapshot_root: Path = SNAPSHOT) -> str:
                     if catalog.status(*t.key) != "retired")
     body = served_for(_repo_live(snapshot_root), can)
     return json.dumps(body, ensure_ascii=False, indent=1) + "\n"
+
+
+def _repo_cards(snapshot_root: Path):
+    """The repo's published grammar cards of the snapshot, as served."""
+    from app.grammar.cards import build_card
+
+    known = snapshot.read(snapshot_root)
+    cards = sorted((c for c in known.cards.values()
+                    if c["row"].get("owner") == "repo" and c["row"].get("status") == "published"),
+                   key=lambda c: c["row"]["position"])
+    out = []
+    for card in cards:
+        built = build_card(
+            {"pattern_key": card["pattern_key"], "rule_de": card["rule_de"],
+             "rule_en": card["rule_en"], "rev": 1},
+            [{"id": p["id"], "type": p["type"], "v": p["v"], "rev": 1, "data": p["data"],
+              "role": p["role"], "licence": p["row"].get("licence"),
+              "attribution": p["row"].get("attribution")}
+             for p in card["pieces"] if p["row"].get("status") == "published"])
+        if built is not None:
+            out.append(built)
+    return out
+
+
+def app_grammar(snapshot_root: Path = SNAPSHOT) -> str:
+    """The app's test fixture test/grammar/grammar.json: the body of
+    GET /v1/content/grammar for the repo's published cards, from the
+    snapshot, as an app that sends no `X-Pieces` gets it."""
+    from app.grammar.cards import content_of
+
+    body = content_of([c.card for c in _repo_cards(snapshot_root)])
+    return json.dumps(body.model_dump(mode="json", by_alias=True), ensure_ascii=False,
+                      indent=1) + "\n"
+
+
+def app_grammar_pieces(catalog: Catalog, snapshot_root: Path = SNAPSHOT) -> str:
+    """test/pieces/grammar.json: the same set as an app that draws every
+    active type version gets it, each example and exercise with its piece."""
+    from app.grammar.cards import served_for
+
+    can = frozenset(t.key for t in catalog.types() if catalog.status(*t.key) != "retired")
+    return json.dumps(served_for(_repo_cards(snapshot_root), can), ensure_ascii=False,
+                      indent=1) + "\n"

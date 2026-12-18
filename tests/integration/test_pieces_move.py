@@ -81,8 +81,10 @@ def test_forward_back_and_forward_again_no_learner_row_changes(raw_db):
         assert shape.snapshot(db) == learners
         assert steps(db) == old_steps == steps(db, "topic_steps_before_pieces")
         assert topics(db) == old_topics
-        assert db.val("select count(*) from public.pieces_live") == 281
+        assert db.val("select count(*) from public.pieces_live") == 281 + 156
         assert db.val("select count(*) from public.topics_live") == 28
+        assert db.val("select count(*) from public.grammar_cards_live") == 26
+        assert [p.name[:14] for p in NEW][4:] == ["20261218110000", "20261218110100"]
         assert db.val("select relkind from pg_class where oid = 'public.topic_steps'::regclass"
                       ) == b"v"
         # Something made in the dashboard since, and an edit to a repo piece.
@@ -96,6 +98,7 @@ def test_forward_back_and_forward_again_no_learner_row_changes(raw_db):
             db.exec(way_back(path))
         assert db.val("select to_regclass('public.pieces')") is None
         assert db.val("select to_regclass('public.piece_types')") is None
+        assert db.val("select to_regclass('public.grammar_cards')") is None
         assert db.val("select relkind from pg_class where oid = 'public.topic_steps'::regclass"
                       ) == b"r"
         assert shape.snapshot(db) == learners

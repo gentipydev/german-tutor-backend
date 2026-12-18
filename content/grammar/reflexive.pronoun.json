@@ -1,0 +1,95 @@
+{
+ "pattern_key": "reflexive.pronoun",
+ "rule_de": "Bei Verben wie sich freuen, sich setzen und sich treffen gehört ein Pronomen dazu: ich freue mich, du freust dich, er freut sich.",
+ "rule_en": "Verbs like sich freuen, sich setzen and sich treffen come with a pronoun: ich freue mich, du freust dich, er freut sich.",
+ "pieces": [
+  {
+   "id": "grammar.reflexive.pronoun.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich freue mich auf das Wochenende.",
+    "en": "I'm looking forward to the weekend.",
+    "motion": "light",
+    "focus": [
+     "mich"
+    ]
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wir treffen uns um acht.",
+    "en": "We're meeting at eight.",
+    "motion": "light",
+    "focus": [
+     "uns"
+    ]
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Setz ___ bitte!",
+    "options": [
+     "dich",
+     "dir",
+     "sich"
+    ],
+    "en": "Please sit down!"
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Er freut ___ über das Geschenk.",
+    "options": [
+     "sich",
+     "ihn",
+     "ihm"
+    ],
+    "en": "He's pleased with the present."
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir treffen ___ vor dem Kino.",
+    "options": [
+     "uns",
+     "sich",
+     "unser"
+    ],
+    "en": "We're meeting outside the cinema."
+   }
+  },
+  {
+   "id": "grammar.reflexive.pronoun.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Freust du ___ auf den Urlaub?",
+    "options": [
+     "dich",
+     "dir",
+     "sich"
+    ],
+    "en": "Are you looking forward to the holiday?"
+   }
+  }
+ ]
+}

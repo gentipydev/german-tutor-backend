@@ -1,0 +1,17 @@
+{
+  "title": "A move that starts where the word already stands",
+  "level": null,
+  "data": {
+    "de": "Heute gehe ich ins Kino.",
+    "en": "Today I'm going to the cinema.",
+    "motion": "move",
+    "focus": [
+      "gehe"
+    ],
+    "from": 1
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_move_starts_at_another_word"
+  }
+}

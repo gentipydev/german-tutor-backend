@@ -16,6 +16,12 @@ from app.brain.review import get_review_spawner
 from app.brain.session import get_brain_factory
 from app.content.topics import ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
+from app.grammar.cards import (
+    GrammarCache,
+    InMemoryGrammar,
+    get_grammar_cache,
+    get_grammar_repo,
+)
 from app.core.idempotency import InMemoryKeys
 from app.core.security import TokenVerifier, get_verifier
 from app.learners.repository import InMemoryLearners, get_learner_repo
@@ -186,6 +192,29 @@ def content_cache() -> ContentCache:
 
 
 @pytest.fixture
+def grammar_cards() -> InMemoryGrammar:
+    """The repo's grammar cards (content/grammar/)."""
+    return InMemoryGrammar()
+
+
+@pytest.fixture
+def grammar_cache() -> GrammarCache:
+    return GrammarCache()
+
+
+@pytest.fixture(autouse=True)
+def _no_hosted_grammar(monkeypatch):
+    """The grammar cards' real repository reads the hosted database: a test
+    that builds one fails instead."""
+    from app.grammar import cards
+
+    def refuse(*_args, **_kwargs):
+        raise AssertionError("a test built SqlGrammarRepository")
+
+    monkeypatch.setattr(cards.SqlGrammarRepository, "__init__", refuse)
+
+
+@pytest.fixture
 def reviews() -> list:
     """Session ids whose review the route started."""
     return []
@@ -250,7 +279,8 @@ def _no_hosted_course_state(monkeypatch):
 def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
            notebook: InMemoryNotebook, topics: InMemoryTopics,
            content_cache: ContentCache, calls: InMemoryCallLog,
-           course_state: InMemoryCourseState):
+           course_state: InMemoryCourseState, grammar_cards: InMemoryGrammar,
+           grammar_cache: GrammarCache):
     MemoryRecorder.instances.clear()
     RecordingBrain.instances.clear()
     app.dependency_overrides[get_settings] = lambda: settings(live_voices="cedar,marin")
@@ -265,5 +295,7 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
     app.dependency_overrides[get_call_log] = lambda: calls
     app.dependency_overrides[get_content_cache] = lambda: content_cache
     app.dependency_overrides[get_course_state] = lambda: course_state
+    app.dependency_overrides[get_grammar_repo] = lambda: grammar_cards
+    app.dependency_overrides[get_grammar_cache] = lambda: grammar_cache
     yield TestClient(app)
     app.dependency_overrides.clear()

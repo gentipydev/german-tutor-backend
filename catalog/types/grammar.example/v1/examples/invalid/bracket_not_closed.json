@@ -1,0 +1,16 @@
+{
+  "title": "A bracket that isn't closed",
+  "level": null,
+  "data": {
+    "de": "Ich habe eine Pizza gemacht.",
+    "en": "I made a pizza.",
+    "motion": "light",
+    "focus": [
+      "[gemach[t"
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "brackets_closed"
+  }
+}

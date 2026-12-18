@@ -1,0 +1,13 @@
+{
+  "title": "A2: the verb travels to the end (word_order.verb_final)",
+  "level": "A2",
+  "data": {
+    "de": "Ich bleibe zu Hause, weil ich müde bin.",
+    "en": "I'm staying at home because I'm tired.",
+    "motion": "move",
+    "focus": [
+      "bin"
+    ],
+    "from": 6
+  }
+}

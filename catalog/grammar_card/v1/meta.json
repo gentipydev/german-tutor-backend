@@ -1,0 +1,68 @@
+{
+  "type": "grammar_card",
+  "v": 1,
+  "title": "Grammatik-Karte",
+  "category": "composition",
+  "description": "A grammar card: its rule in German and English, two examples with the motion that shows the rule, then three or four exercises (gap, build, choice). One card per pattern of the brain's catalog that counts from A1 or A2.",
+  "depth": "full",
+  "levels": [
+    "A1",
+    "A2"
+  ],
+  "pieces": {
+    "example": [
+      "grammar.example"
+    ],
+    "exercise": [
+      "gap",
+      "build",
+      "choice"
+    ],
+    "examples": [
+      2,
+      2
+    ],
+    "exercises": [
+      3,
+      4
+    ]
+  },
+  "rules": [
+    {
+      "name": "a_pattern_with_a_card",
+      "severity": "error",
+      "scope": "composition",
+      "text": "The card's pattern is one of the brain's catalog that counts from A1 or A2."
+    },
+    {
+      "name": "examples_then_exercises",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A card has its examples first, then its exercises."
+    },
+    {
+      "name": "two_examples",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A card has exactly two examples."
+    },
+    {
+      "name": "three_or_four_exercises",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A card has three or four exercises."
+    },
+    {
+      "name": "pieces_of_their_role",
+      "severity": "error",
+      "scope": "composition",
+      "text": "An example is a grammar.example; an exercise is a gap, a build or a choice."
+    },
+    {
+      "name": "free_pieces_only",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A card's pieces are free: none bound to a topic."
+    }
+  ]
+}

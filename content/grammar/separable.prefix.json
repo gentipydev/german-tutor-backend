@@ -1,0 +1,96 @@
+{
+ "pattern_key": "separable.prefix",
+ "rule_de": "Bei Verben wie anrufen, einkaufen oder aufstehen geht die Vorsilbe ans Ende des Satzes: Ich rufe dich an.",
+ "rule_en": "With verbs like anrufen, einkaufen or aufstehen, the prefix goes to the end of the sentence: Ich rufe dich an.",
+ "pieces": [
+  {
+   "id": "grammar.separable.prefix.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich rufe dich morgen an.",
+    "en": "I'll call you tomorrow.",
+    "motion": "move",
+    "focus": [
+     "an"
+    ],
+    "from": 2
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wir kaufen am Samstag ein.",
+    "en": "We do the shopping on Saturday.",
+    "motion": "move",
+    "focus": [
+     "ein"
+    ],
+    "from": 2
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich ___ um sieben Uhr ___.",
+    "tiles": [
+     "stehe",
+     "auf"
+    ],
+    "en": "I get up at seven."
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Wann kommst du an?",
+     "Wann ankommst du?",
+     "Wann kommst an du?"
+    ],
+    "en": "When do you arrive?"
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich kaufe heute ein.",
+     "Ich einkaufe heute.",
+     "Ich kaufe ein heute."
+    ],
+    "en": "I'm doing the shopping today."
+   }
+  },
+  {
+   "id": "grammar.separable.prefix.build.2",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ ___ bitte heute ___.",
+    "tiles": [
+     "Ruf",
+     "mich",
+     "an"
+    ],
+    "en": "Please call me today."
+   }
+  }
+ ]
+}

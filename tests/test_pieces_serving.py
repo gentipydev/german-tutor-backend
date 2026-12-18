@@ -132,7 +132,8 @@ def test_the_manifest_and_the_bootstrap_follow_the_app(client):
     mine = get(client, "/v1/content/manifest", ALL).json()["sets"]
     assert mine["topics.v3"] == get(client, "/v1/content/topics?v=3", ALL).json()["version"]
     assert mine["topics"] == get(client, "/v1/content/topics", ALL).json()["version"]
-    assert mine["grammar"] == plain_manifest["grammar"]
+    assert mine["grammar"] == get(client, "/v1/content/grammar", ALL).json()["version"]
+    assert mine["grammar"] != plain_manifest["grammar"]
     assert mine["topics.v3"] != plain_manifest["topics.v3"]
 
     before = get(client, "/v1/bootstrap").json()

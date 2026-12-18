@@ -1,0 +1,144 @@
+{
+ "pattern_key": "case.dative_preposition",
+ "rule_de": "Nach mit, bei, von, zu, aus, nach und seit kommt immer der Dativ: Aus der und das wird dem, aus die wird der.",
+ "rule_en": "After mit, bei, von, zu, aus, nach and seit always comes the dative: der and das become dem, die becomes der.",
+ "row": {
+  "position": 12,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.case.dative_preposition.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.dative_preposition"
+   },
+   "data": {
+    "de": "Ich fahre mit dem Bus.",
+    "en": "I'm going by bus.",
+    "focus": [
+     "mit",
+     "d[em]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.dative_preposition"
+   },
+   "data": {
+    "de": "Sie wohnt bei ihrer Mutter.",
+    "en": "She lives with her mother.",
+    "focus": [
+     "bei",
+     "ihr[er]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.dative_preposition"
+   },
+   "data": {
+    "en": "I'm from Turkey.",
+    "options": [
+     "der",
+     "die",
+     "dem"
+    ],
+    "sentence": "Ich komme aus ___ Türkei."
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.dative_preposition"
+   },
+   "data": {
+    "en": "I'm talking to the teacher.",
+    "options": [
+     "dem",
+     "den",
+     "der"
+    ],
+    "sentence": "Ich spreche mit ___ Lehrer."
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.dative_preposition"
+   },
+   "data": {
+    "en": "The present is from my friend.",
+    "options": [
+     "meiner",
+     "meine",
+     "meinen"
+    ],
+    "sentence": "Das Geschenk ist von ___ Freundin."
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.dative_preposition"
+   },
+   "data": {
+    "en": "He cycles to work.",
+    "options": [
+     "dem",
+     "das",
+     "den"
+    ],
+    "sentence": "Er fährt mit ___ Fahrrad zur Arbeit."
+   }
+  }
+ ]
+}

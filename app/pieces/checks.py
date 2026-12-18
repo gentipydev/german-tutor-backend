@@ -361,6 +361,71 @@ def _pattern_with_card(data, ctx):
         yield "pattern", data["pattern"]
 
 
+# ---- grammar.example ------------------------------------------------------------------
+
+_EDGES = re.compile(r"^[„“\"'(]+|[.,!?;:…“\"')]+$")
+_LIT = re.compile(r"\[([^\[\]]+)\]")
+
+
+def words_of(sentence: str) -> list[str]:
+    """A sentence's words as the app lays them out: split on spaces,
+    without the punctuation around each."""
+    return [_EDGES.sub("", w) for w in sentence.split()]
+
+
+def _focus_words(data: Json) -> list[tuple[int, str]]:
+    """Each focus item's word as it must stand in the sentence: an article
+    item without its `=der`, a lit one without its brackets."""
+    out = []
+    for n, item in enumerate(data["focus"]):
+        if data["motion"] == "article":
+            item = item.partition("=")[0]
+        elif data["motion"] == "light":
+            if item.count("[") != item.count("]"):
+                continue  # `brackets_closed` says it
+            item = _LIT.sub(r"\1", item)
+        out.append((n, item))
+    return out
+
+
+@rule("focus_in_the_sentence", "grammar.example")
+def _focus_in_sentence(data, ctx):
+    words = words_of(data["de"])
+    for n, word in _focus_words(data):
+        if word not in words:
+            yield f"focus[{n}]", f"„{word}“ isn't a word of „{data['de']}“"
+
+
+@rule("a_move_starts_at_another_word", "grammar.example")
+def _move_from(data, ctx):
+    if data["motion"] != "move":
+        return
+    words = words_of(data["de"])
+    start = data["from"]
+    if start >= len(words):
+        yield "from", f"{start}: the sentence has {len(words)} words (counted from 0)"
+    elif data["focus"][0] in words and start == words.index(data["focus"][0]):
+        yield "from", f"{start} is where „{data['focus'][0]}“ already stands"
+
+
+@rule("article_items", "grammar.example")
+def _article_items(data, ctx):
+    if data["motion"] != "article":
+        return
+    for n, item in enumerate(data["focus"]):
+        if item.partition("=")[2] not in ("der", "die", "das"):
+            yield f"focus[{n}]", item
+
+
+@rule("brackets_closed", "grammar.example")
+def _brackets_closed(data, ctx):
+    if data["motion"] != "light":
+        return
+    for n, item in enumerate(data["focus"]):
+        if item.count("[") != item.count("]"):
+            yield f"focus[{n}]", item
+
+
 # ---- expressions, argue (carried over) ------------------------------------------------
 
 @rule("every_expression_once", "expressions")
@@ -444,9 +509,12 @@ _WORD = re.compile(r"[A-Za-zÄÖÜäöüß]+")
 def _spelling(data, meta, ctx):
     if ctx.spelling is None:
         return
+    # A meta names its German fields by path: every item of a list
+    # ("options[]", "words[].de") or one place in it ("options[0]": the right
+    # answer; the wrong ones are wrong on purpose).
     german = set(meta.get("german", ()))
     for path, text in _strings(data):
-        if _field_path(path) not in german:
+        if _field_path(path) not in german and path_of(path) not in german:
             continue
         unknown = [w for w in _WORD.findall(text.replace(SLOT, " "))
                    if len(w) > 1 and w not in ctx.spelling and w.lower() not in ctx.spelling]
@@ -505,6 +573,7 @@ class Piece:
     id: str | None = None
     optional: bool = False
     topic_id: str | None = None  # the topic a bound piece belongs to
+    role: str | None = None  # in a grammar card: "example" or "exercise"
 
     @property
     def name(self) -> str:
@@ -798,6 +867,99 @@ def _three_phrases(fields, ctx):
 _FIELD_RULES: dict[str, Callable[[Json, Context], Found]] = {
     "three_different_phrases": _three_phrases,
 }
+
+
+# ---- Compositions: a grammar card and its pieces --------------------------------------
+
+CARD_RULES: dict[str, Callable[[Json, Sequence[Piece], Json, Context], Found]] = {}
+
+
+def _card(name: str):
+    def register(fn):
+        CARD_RULES[name] = fn
+        return fn
+    return register
+
+
+@_card("a_pattern_with_a_card")
+def _card_pattern(fields, pieces, meta, ctx):
+    if ctx.patterns is not None and ctx.patterns.get(fields["pattern_key"]) not in (
+            "A1", "A2"):
+        yield "pattern_key", fields["pattern_key"]
+
+
+@_card("examples_then_exercises")
+def _card_order(fields, pieces, meta, ctx):
+    roles = [p.role for p in pieces]
+    for n, role in enumerate(roles):
+        if role not in ("example", "exercise"):
+            yield f"pieces[{n}]", f"its role is {role!r}, not example or exercise"
+        elif role == "example" and "exercise" in roles[:n]:
+            yield f"pieces[{n}]", "an example after an exercise"
+
+
+def _card_count(role: str, key: str):
+    def count(fields, pieces, meta, ctx):
+        yield from _bounds(key, sum(p.role == role for p in pieces),
+                           meta.get("pieces", {}).get(key))
+    return count
+
+
+CARD_RULES["two_examples"] = lambda f, p, m, c: [
+    ("pieces", d.replace("the level asks for", "a card has"))
+    for _, d in _card_count("example", "examples")(f, p, m, c)]
+CARD_RULES["three_or_four_exercises"] = lambda f, p, m, c: [
+    ("pieces", d.replace("the level asks for", "a card has"))
+    for _, d in _card_count("exercise", "exercises")(f, p, m, c)]
+
+
+@_card("pieces_of_their_role")
+def _card_types(fields, pieces, meta, ctx):
+    allowed = meta.get("pieces", {})
+    for n, piece in enumerate(pieces):
+        if piece.role in ("example", "exercise") and piece.type not in allowed.get(
+                piece.role, ()):
+            yield f"pieces[{n}]", (f"{piece.type} as {piece.role}: "
+                                   f"{', '.join(allowed.get(piece.role, ()))}")
+
+
+@_card("free_pieces_only")
+def _card_free(fields, pieces, meta, ctx):
+    for n, piece in enumerate(pieces):
+        if piece.topic_id is not None:
+            yield f"pieces[{n}]", f"{piece.name} belongs to the topic {piece.topic_id}"
+
+
+def check_card(fields: Json, pieces: Sequence[Piece], *, schema: Json, meta: Json,
+               types: Mapping[tuple[str, int], Json], common: Sequence[Json] = (),
+               ctx: Context = Context()) -> Report:
+    """A grammar card: its own fields, each piece (under `pieces[n]`), then
+    the composition's rules, which run only when the fields and every piece
+    are right in themselves. `pieces` carry their `role`; the card's level
+    (for its pieces' checks) is its pattern's in `ctx.patterns`."""
+    level = ctx.level
+    if isinstance(fields, dict) and ctx.patterns is not None:
+        level = ctx.patterns.get(fields.get("pattern_key")) or level
+    ctx = Context(level=level, patterns=ctx.patterns, cards=ctx.cards, lexicon=ctx.lexicon,
+                  spelling=ctx.spelling)
+    report = Report(tuple(structure(schema, fields)))
+    for n, piece in enumerate(pieces):
+        known = types.get((piece.type, piece.v))
+        if known is None:
+            report += Report((Issue("a_type_of_the_catalog", f"pieces[{n}]",
+                                    f"{piece.type}@{piece.v} is not in the catalog"),))
+            continue
+        report += check_piece(piece.type, piece.v, piece.data, schema=known["schema"],
+                              meta=known["meta"], common=common, ctx=ctx).under(f"pieces[{n}]")
+    if not report.ok:
+        return report
+    return report + _run(meta.get("rules", ()), "composition",
+                         lambda name: CARD_RULES[name](fields, pieces, meta, ctx)
+                         if name in CARD_RULES else None)
+
+
+def card_rules_implemented() -> set[str]:
+    return set(CARD_RULES)
 
 
 def topic_rules_implemented() -> set[str]:

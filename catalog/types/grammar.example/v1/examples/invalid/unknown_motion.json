@@ -1,0 +1,17 @@
+{
+  "title": "A motion the type doesn't have",
+  "level": null,
+  "data": {
+    "de": "Ich habe eine Pizza gemacht.",
+    "en": "I made a pizza.",
+    "motion": "shake",
+    "focus": [
+      "[ge]mach[t]"
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "contains": "is not one of",
+    "path": "motion"
+  }
+}

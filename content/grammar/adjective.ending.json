@@ -1,0 +1,95 @@
+{
+ "pattern_key": "adjective.ending",
+ "rule_de": "Vor dem Nomen hat das Adjektiv eine Endung. Nach der, die, das meist -e: der neue Tisch. Nach ein zeigt die Endung das Genus: ein neuer Tisch, ein neues Auto.",
+ "rule_en": "Before a noun the adjective has an ending. After der/die/das it's mostly -e: der neue Tisch. After ein the ending shows the gender: ein neuer Tisch, ein neues Auto.",
+ "pieces": [
+  {
+   "id": "grammar.adjective.ending.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Das ist ein neuer Tisch.",
+    "en": "This is a new table.",
+    "motion": "light",
+    "focus": [
+     "neu[er]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich wohne in einer großen Wohnung.",
+    "en": "I live in a big flat.",
+    "motion": "light",
+    "focus": [
+     "groß[en]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das ist ein ___ Auto.",
+    "options": [
+     "neues",
+     "neuer",
+     "neuen"
+    ],
+    "en": "That's a new car."
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich trinke gern ___ Kaffee.",
+    "options": [
+     "schwarzen",
+     "schwarzer",
+     "schwarzes"
+    ],
+    "en": "I like black coffee."
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Die ___ Frau ist meine Lehrerin.",
+    "options": [
+     "junge",
+     "jungen",
+     "junger"
+    ],
+    "en": "The young woman is my teacher."
+   }
+  },
+  {
+   "id": "grammar.adjective.ending.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Er hat einen ___ Hund.",
+    "options": [
+     "kleinen",
+     "kleiner",
+     "kleines"
+    ],
+    "en": "He has a small dog."
+   }
+  }
+ ]
+}

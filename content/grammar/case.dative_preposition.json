@@ -1,0 +1,97 @@
+{
+ "pattern_key": "case.dative_preposition",
+ "rule_de": "Nach mit, bei, von, zu, aus, nach und seit kommt immer der Dativ: Aus der und das wird dem, aus die wird der.",
+ "rule_en": "After mit, bei, von, zu, aus, nach and seit always comes the dative: der and das become dem, die becomes der.",
+ "pieces": [
+  {
+   "id": "grammar.case.dative_preposition.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich fahre mit dem Bus.",
+    "en": "I'm going by bus.",
+    "motion": "light",
+    "focus": [
+     "mit",
+     "d[em]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Sie wohnt bei ihrer Mutter.",
+    "en": "She lives with her mother.",
+    "motion": "light",
+    "focus": [
+     "bei",
+     "ihr[er]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich komme aus ___ Türkei.",
+    "options": [
+     "der",
+     "die",
+     "dem"
+    ],
+    "en": "I'm from Turkey."
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich spreche mit ___ Lehrer.",
+    "options": [
+     "dem",
+     "den",
+     "der"
+    ],
+    "en": "I'm talking to the teacher."
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das Geschenk ist von ___ Freundin.",
+    "options": [
+     "meiner",
+     "meine",
+     "meinen"
+    ],
+    "en": "The present is from my friend."
+   }
+  },
+  {
+   "id": "grammar.case.dative_preposition.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Er fährt mit ___ Fahrrad zur Arbeit.",
+    "options": [
+     "dem",
+     "das",
+     "den"
+    ],
+    "en": "He cycles to work."
+   }
+  }
+ ]
+}

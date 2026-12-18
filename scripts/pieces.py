@@ -9,9 +9,10 @@ Commands that only read files:
                                  repo's rows, never one edited by hand)
     seed --check                 exit 1 if content/ and the snapshot differ (a seed is owed)
     app-data APP [--check]       write the app's test fixtures from the snapshot (APP: the
-                                 app repo's folder): test/topics/topics.json (the course
-                                 set as an app without X-Pieces gets it) and
-                                 test/pieces/topics.json (with each step's piece)
+                                 app repo's folder): test/topics/topics.json and
+                                 test/grammar/grammar.json (the sets as an app without
+                                 X-Pieces gets them), test/pieces/topics.json and
+                                 test/pieces/grammar.json (with each piece named)
 
 Commands that talk to a database: say which with --db local (the local
 Supabase, `supabase db start`) or --db hosted (DATABASE_URL of .env):
@@ -25,7 +26,7 @@ Supabase, `supabase db start`) or --db hosted (DATABASE_URL of .env):
     publish --batch B | --id ID …
                                  publish the drafts that pass their check
     retire --id ID [--force]     take a piece off the air for good
-    export                       write every piece and topic (all owners) into
+    export                       write every piece, topic and grammar card (all owners) into
                                  content/snapshot/, to back up and to read changes in git
     usage                        which type versions are used, by how many pieces
     conflicts [--take-repo ID | --keep-mine ID]
@@ -73,7 +74,7 @@ async def checker_of(store):
     grammar cards, the nouns known; the licences of the server's settings
     when they can be read, else the catalog's default."""
     from app.brain.catalog import CATALOG
-    from app.grammar.cards import grammar
+    from app.pieces.content import repo_cards
     from app.pieces.service import Checker, lexicon_of
 
     try:
@@ -88,7 +89,10 @@ async def checker_of(store):
     return Checker(catalog=known,
                    patterns={k: (p.min_level.value if p.min_level else None)
                              for k, p in CATALOG.items()},
-                   cards=frozenset(card.key for card in grammar().cards),
+                   # The cards that are live there; without a database (the
+                   # seed), the repo's own.
+                   cards=frozenset(await store.live_cards() if store is not None
+                                   else (c.pattern_key for c in repo_cards())),
                    lexicon=lexicon, allowed_licences=allowed, spelling=known.words())
 
 
@@ -137,6 +141,9 @@ async def run(args) -> int:
         files = {
             Path(args.target) / "test" / "topics" / "topics.json": tools.app_topics(),
             Path(args.target) / "test" / "pieces" / "topics.json": tools.app_pieces(known),
+            Path(args.target) / "test" / "grammar" / "grammar.json": tools.app_grammar(),
+            Path(args.target) / "test" / "pieces" / "grammar.json":
+                tools.app_grammar_pieces(known),
         }
         if args.check:
             stale = [p for p, text in files.items()
