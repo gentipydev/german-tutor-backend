@@ -237,6 +237,12 @@ def test_one_mistake_in_a_topics_composition_both_say_the_same():
             assert _topic_model_accepts(fields, variant) == files.ok, (
                 f"{topic.id}, {what}: {files.as_dict()}")
         for what, variant in mistakes(fields):
+            if what == "format dropped" and topic.format == "prepare":
+                # Without `format` the model takes a training; the catalog
+                # takes the pieces' format, as the database (which has no
+                # such column) does.
+                assert catalog().check_topic(variant, pieces, CTX).ok
+                continue
             tried += 1
             files = catalog().check_topic(variant, pieces, CTX)
             assert _topic_model_accepts(variant, raw) == files.ok, (

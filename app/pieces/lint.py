@@ -305,6 +305,12 @@ def problems(catalog: Catalog, ctx: Context = Context()) -> dict[str, list[str]]
     named = [r["name"] for r in catalog.common_rules]
     if set(named) != set(checks.COMMON_RULES):
         top.append("common.json's rules aren't the ones written in checks.py")
+    if {r["name"] for r in catalog.common.get("source_rules", [])} != set(checks.SOURCE_RULES):
+        top.append("common.json's source rules aren't the ones written in checks.py")
+    licences = catalog.common.get("licences", {})
+    for name in licences.get("names", []):
+        if checks.licence_family(name, licences.get("families", {})) is None:
+            top.append(f"the licence {name} belongs to no family")
     for name in COMPOSITIONS[:1]:
         if (name, 1) not in catalog.versions:
             top.append(f"{name}/v1 is missing")

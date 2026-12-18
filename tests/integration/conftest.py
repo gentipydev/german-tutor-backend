@@ -51,15 +51,19 @@ class Db:
         return self.run(self.conn.fetchval(sql, *args))
 
     def fails(self, sql: str, *args) -> str:
-        """The error a statement is refused with (inside a savepoint, so the
-        test's transaction goes on)."""
-        self.exec("savepoint refused")
+        """The error a statement is refused with (inside a savepoint when in
+        a transaction, so the test's transaction goes on)."""
+        inside = self.conn.is_in_transaction()
+        if inside:
+            self.exec("savepoint refused")
         try:
             self.exec(sql, *args)
         except asyncpg.PostgresError as e:
-            self.exec("rollback to savepoint refused")
+            if inside:
+                self.exec("rollback to savepoint refused")
             return f"{e.message}\n{getattr(e, 'hint', '') or ''}"
-        self.exec("rollback to savepoint refused")
+        if inside:
+            self.exec("rollback to savepoint refused")
         raise AssertionError(f"not refused: {sql}")
 
     def as_seed(self) -> None:
@@ -114,3 +118,30 @@ def _no_hosted_notebook():
 @pytest.fixture(autouse=True)
 def _no_hosted_course_state():
     return None
+
+
+@pytest.fixture
+def local_sessions(raw_db):
+    """A SQLAlchemy sessionmaker on the local database (no pool: the test
+    client runs the app on a loop of its own). What is written through it is
+    committed: a test that writes cleans up after itself."""
+    if raw_db.val("select to_regclass('public.pieces')") is None:
+        pytest.skip("the local database has no piece catalog yet: supabase db reset")
+    from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
+    from sqlalchemy.pool import NullPool
+
+    engine = create_async_engine(LOCAL_ASYNC, poolclass=NullPool)
+    return async_sessionmaker(engine.execution_options(isolation_level="READ COMMITTED"),
+                              expire_on_commit=False)
+
+
+@pytest.fixture
+def sql_client(client, local_sessions):
+    """The app with the topics' real repository on the local database;
+    everything else in memory, as in the unit tests."""
+    from app.main import app
+    from app.topics.repository import SqlTopicRepository, get_topic_repo
+
+    repo = SqlTopicRepository(local_sessions)
+    app.dependency_overrides[get_topic_repo] = lambda: repo
+    return client

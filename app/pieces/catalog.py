@@ -122,6 +122,21 @@ class Catalog:
     def common_rules(self) -> list[Json]:
         return self.common.get("rules", [])
 
+    @property
+    def licences(self) -> Json:
+        return self.common["licences"]
+
+    def check_source(self, origin: str | None, licence: str | None,
+                     attribution: str | None, allowed: list[str] | None = None) -> Report:
+        return checks.check_source(origin, licence, attribution, licences=self.licences,
+                                   allowed=allowed,
+                                   rules=self.common.get("source_rules", []))
+
+    def nouns(self) -> dict[str, frozenset[str]]:
+        """The nouns of lexicon/nouns.json, each with its article(s)."""
+        raw = json.loads((self.root / "lexicon" / "nouns.json").read_text(encoding="utf-8"))
+        return {noun: frozenset(articles) for noun, articles in raw["nouns"].items()}
+
     # ---- Checks, with the catalog's files filled in ----
 
     def check_piece(self, type_: str, v: int, data: Any, ctx: Context = Context()) -> Report:

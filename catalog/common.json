@@ -13,6 +13,26 @@
       "text": "Words the German word list doesn't know."
     }
   ],
+  "source_rules": [
+    {
+      "name": "licence_known",
+      "severity": "error",
+      "scope": "source",
+      "text": "A piece from outside names its licence exactly, as one of the catalog's names (common.json)."
+    },
+    {
+      "name": "licence_allowed",
+      "severity": "error",
+      "scope": "source",
+      "text": "The licence isn't of an allowed family."
+    },
+    {
+      "name": "attribution_given",
+      "severity": "error",
+      "scope": "source",
+      "text": "A piece from outside has its attribution filled in."
+    }
+  ],
   "licences": {
     "names": [
       "CC0-1.0",

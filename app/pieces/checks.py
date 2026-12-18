@@ -454,6 +454,45 @@ def _spelling(data, meta, ctx):
             yield path_of(path), ", ".join(dict.fromkeys(unknown))
 
 
+# ---- Where a piece came from ----------------------------------------------------------
+
+SOURCE_RULES = ("licence_known", "licence_allowed", "attribution_given")
+
+
+def licence_family(licence: str, families: Mapping[str, str]) -> str | None:
+    """The family a licence name belongs to ("CC-BY-SA-4.0" -> "CC-BY-SA"):
+    `families` maps each to the pattern its names match."""
+    return next((family for family, pattern in families.items()
+                 if re.search(pattern, licence)), None)
+
+
+def check_source(origin: str | None, licence: str | None, attribution: str | None, *,
+                 licences: Json, allowed: Iterable[str] | None = None,
+                 rules: Sequence[Json] = ()) -> Report:
+    """Whether a piece from outside may be published: its licence is one the
+    catalog names, of an allowed family, and its attribution is there.
+
+    `licences`: common.json's `licences` (names, families, allowed by
+    default, where attribution is shown); `allowed`: the families allowed
+    here (the server's setting), by default the catalog's. Only a `scraped`
+    piece is held to it: our own work needs no licence."""
+    if origin != "scraped":
+        return Report()
+    allowed = set(licences["allowed_by_default"] if allowed is None else allowed)
+    found: dict[str, list[tuple[str, str]]] = {name: [] for name in SOURCE_RULES}
+    if not licence:
+        found["licence_known"].append(("licence", "none is given"))
+    elif licence not in licences["names"]:
+        found["licence_known"].append(("licence", licence))
+    else:
+        family = licence_family(licence, licences["families"])
+        if family not in allowed:
+            found["licence_allowed"].append(("licence", f"{licence}: {family}"))
+    if not (attribution or "").strip():
+        found["attribution_given"].append(("attribution", ""))
+    return _run(rules, "source", lambda name: found.get(name))
+
+
 # ---- Compositions: a topic and its pieces ---------------------------------------------
 
 @dataclass(frozen=True)
@@ -515,7 +554,9 @@ def _piece_count(t, ctx):
 @_topic("pieces_of_its_format")
 def _its_format(t, ctx):
     kinds = t.kinds
-    wanted = t.fields.get("format", "training")
+    # A topic's format is its pieces' (the database has no column for it);
+    # where it is given (a content file), it must be that one.
+    wanted = t.fields.get("format") or format_of(kinds)
     if format_of(kinds) != wanted:
         yield "pieces", f"a {wanted} topic"
         return
@@ -655,7 +696,7 @@ def level_findings(t: Topic, spec: Json) -> Found:
     `level_spec`, the same numbers as app/topics/spec.py)."""
     kinds = t.kinds
     training = spec["format"] == "training"
-    if t.fields.get("format", "training") != spec["format"]:
+    if (t.fields.get("format") or format_of(kinds)) != spec["format"]:
         yield "format", f"the level's topics are {spec['format']}s"
     if t.fields.get("minutes") != spec["minutes"]:
         yield "minutes", f"{t.fields.get('minutes')}, the level asks for {spec['minutes']}"

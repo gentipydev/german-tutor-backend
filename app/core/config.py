@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from typing import Annotated
+from uuid import UUID
 
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
@@ -76,10 +77,26 @@ class Settings(BaseSettings):
     idle_end_seconds: float = Field(75.0, gt=0)
     call_closing_seconds: float = Field(20.0, ge=0)
     min_call_seconds: int = Field(45, ge=0)
+    # The piece catalog (app/pieces/, 2026-12-18). How often the backend
+    # checks pieces that are new or changed (seconds; 0: never, then only
+    # scripts/pieces.py check does). Who may validate and preview drafts
+    # through the API: Supabase user ids, a comma list. And the licence
+    # families a piece from outside may be published under (a comma list;
+    # empty: the catalog's own default, catalog/common.json).
+    pieces_check_seconds: float = Field(60.0, ge=0)
+    admin_user_ids: Annotated[list[UUID], NoDecode] = []
+    allowed_licences: Annotated[list[str], NoDecode] = []
 
     @field_validator("live_voices", mode="before")
     @classmethod
     def _split_voices(cls, v: object) -> object:
+        if isinstance(v, str):
+            return [s.strip() for s in v.split(",") if s.strip()]
+        return v
+
+    @field_validator("admin_user_ids", "allowed_licences", mode="before")
+    @classmethod
+    def _split_list(cls, v: object) -> object:
         if isinstance(v, str):
             return [s.strip() for s in v.split(",") if s.strip()]
         return v

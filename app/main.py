@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.routes import (
+    admin,
     bootstrap,
     calls,
     client_config,
@@ -26,6 +27,9 @@ from app.brain.review import get_jobs, spawner, sweep_forever
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
+from app.content.topics import get_content_cache
+from app.pieces.service import Ticker, check_forever, checker_for
+from app.pieces.store import get_piece_store
 
 log = logging.getLogger(__name__)
 
@@ -42,11 +46,22 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         repo = app.dependency_overrides.get(get_memory_repo, get_memory_repo)()
         spawn = spawner(repo, text_model_for(settings), settings)
         sweeper = asyncio.create_task(sweep_forever(repo, spawn))
+    checking = None
+    if settings.pieces_check_seconds > 0:
+        # The pieces' periodic check (app/pieces/service.py). With it running,
+        # the kept content is forgotten when content changed, not by age: a
+        # piece being checked is never dropped in between.
+        store = app.dependency_overrides.get(get_piece_store, get_piece_store)()
+        cache = app.dependency_overrides.get(get_content_cache, get_content_cache)()
+        cache.ttl = float("inf")
+        ticker = Ticker(store, lambda: checker_for(settings, store), cache.clear)
+        checking = asyncio.create_task(check_forever(ticker, settings.pieces_check_seconds))
     yield
-    if sweeper is not None:
-        sweeper.cancel()
-        with contextlib.suppress(asyncio.CancelledError):
-            await sweeper
+    for task in (sweeper, checking):
+        if task is not None:
+            task.cancel()
+            with contextlib.suppress(asyncio.CancelledError):
+                await task
     await get_jobs().drain(DRAIN_SECONDS)
     await dispose_engine()
 
@@ -74,6 +89,7 @@ def create_app() -> FastAPI:
     app.include_router(bootstrap.router, prefix="/v1")
     app.include_router(calls.router, prefix="/v1")
     app.include_router(course_state.router, prefix="/v1")
+    app.include_router(admin.router, prefix="/v1")
     return app
 
 
