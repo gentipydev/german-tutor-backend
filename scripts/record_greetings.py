@@ -81,6 +81,10 @@ Each is its own clip, built the same way, in
 ../german-tutor-mobile/audio_masters/placement/. Recording one rebuilds those
 only.
 
+The tutor page's gift (`minutes_gift`, 2026-12-18) gives the day's minutes in
+words, once. Its clip is built the same way, in
+../german-tutor-mobile/audio_masters/minutes/.
+
 The warm-up before a call (`warmup_*`, 2026-12-16) says one line as it opens
 and one of two as the learner starts, in turn. Each is its own clip, built the
 same way, in ../german-tutor-mobile/audio_masters/warmup/. Recording one
@@ -293,9 +297,18 @@ WARMUP = {
     "warmup_go_a": "Bereit? Dann los!",
     "warmup_go_b": "Gut, fangen wir an!",
 }
+# The tutor page's gift (2026-12-18, "deine 10 Minuten"): said once, the
+# first time a learner reaches the orb with the day's minutes. The words must
+# match the tutor's MinutesScript (german-tutor-mobile/lib/screens/
+# minutes_lines.dart, Emma's in lib/tutors/emma/emma_minutes.dart); the clip
+# is named after the part after "minutes_", in audio_masters/minutes/.
+MINUTES = {
+    "minutes_gift": "Ich schenke dir jeden Tag zehn Minuten mit mir. "
+    "Tipp einfach aufs Mikro!",
+}
 LINES = {
     **GREETINGS, "invite": INVITE, "willkommen": WELCOME, **ONBOARDING, **MIC,
-    **PLACEMENT, **WARMUP,
+    **PLACEMENT, **WARMUP, **MINUTES,
 }
 
 # How the replies are paced: nobody is in a hurry.
@@ -715,6 +728,13 @@ DELIVERY = {
     "talking with you, with a smile in your voice, in your usual calm speaking "
     "pitch, as one smooth phrase with no pause inside it, unhurried, each word "
     f"given its full length. {_CALM}. {_CLEAR_START}",
+    # The gift (2026-12-18): any level hears it, an A0 learner too.
+    "minutes_gift": "as a warm, glad little gift to someone you have just got to "
+    "know, happy to give it, with a smile in your voice, in your usual calm "
+    "speaking pitch: the first sentence as one smooth phrase with 'zehn Minuten' "
+    "said clearly and warmly, a short, natural pause, then 'Tipp einfach aufs "
+    "Mikro!' as a light, inviting nudge, never rushed, each word given its full "
+    f"length. {_SLOW}. {_CLEAR_START}",
 }
 
 RATE = 24000
@@ -766,6 +786,7 @@ ONBOARDING_CLIPS = MASTERS / "onboarding"
 MIC_CLIPS = MASTERS / "mic"
 PLACEMENT_CLIPS = MASTERS / "placement"
 WARMUP_CLIPS = MASTERS / "warmup"
+MINUTES_CLIPS = MASTERS / "minutes"
 # The masters this run wrote, for build_clips().
 WRITTEN: list[Path] = []
 
@@ -860,11 +881,12 @@ def use_tutor(tutor: str) -> None:
     the words and the deliveries, the voice, the anchor, and the folders. Nico
     changes nothing."""
     global TUTOR, TAKES, CANDIDATES, CLIPS, ONBOARDING_CLIPS, MIC_CLIPS
-    global PLACEMENT_CLIPS, WARMUP_CLIPS, INSTRUCTIONS
+    global PLACEMENT_CLIPS, WARMUP_CLIPS, MINUTES_CLIPS, INSTRUCTIONS
     if tutor == TUTOR.id:
         return
     before, TUTOR = TUTOR, TUTORS[tutor]
-    for words in (GREETINGS, ONBOARDING, MIC, PLACEMENT, WARMUP, LINES, DELIVERY):
+    for words in (GREETINGS, ONBOARDING, MIC, PLACEMENT, WARMUP, MINUTES, LINES,
+                  DELIVERY):
         for name, text in words.items():
             words[name] = text.replace(before.name, TUTOR.name)
     assert before.anchor in INSTRUCTIONS
@@ -875,6 +897,7 @@ def use_tutor(tutor: str) -> None:
     CLIPS, ONBOARDING_CLIPS = audio / "greetings", audio / "onboarding"
     MIC_CLIPS, PLACEMENT_CLIPS = audio / "mic", audio / "placement"
     WARMUP_CLIPS = audio / "warmup"
+    MINUTES_CLIPS = audio / "minutes"
 
 
 def session_start(model: str, voice: str, name: str) -> dict:
@@ -1485,6 +1508,20 @@ def warmup() -> None:
     )
 
 
+def minutes() -> None:
+    """Writes the tutor page's gift line's clip: its take alone, as loud as
+    every clip."""
+    MINUTES_CLIPS.mkdir(parents=True, exist_ok=True)
+    print(f"Minutes clips -> {MINUTES_CLIPS}")
+    for name in MINUTES:
+        alone(name, MINUTES_CLIPS / f"{name.removeprefix('minutes_')}.wav")
+    print(
+        "Re-time anything that moved in the tutor's MinutesScript "
+        "(german-tutor-mobile/lib/screens/minutes_lines.dart, Emma's in "
+        "lib/tutors/emma/emma_minutes.dart)."
+    )
+
+
 def alone(name: str, out: Path) -> None:
     """Writes the take [name] on its own to [out], as loud as every clip
     (LEVEL), with its seams smoothed, a fade at each end and no pause longer
@@ -1548,6 +1585,8 @@ async def main() -> None:
             placement()
         if any(n in WARMUP for n in names):
             warmup()
+        if any(n in MINUTES for n in names):
+            minutes()
         if not names or any(n in ONBOARDING for n in names):
             onboarding()
         build_clips()
@@ -1634,7 +1673,7 @@ async def main() -> None:
     # so recording onboarding lines leaves the approved greeting clips alone.
     if splice_only or any(
         n not in ONBOARDING and n not in MIC and n not in PLACEMENT
-        and n not in WARMUP for n in names
+        and n not in WARMUP and n not in MINUTES for n in names
     ):
         splice(gap)
     if splice_only or any(n in ONBOARDING for n in names):
@@ -1645,6 +1684,8 @@ async def main() -> None:
         placement()
     if any(n in WARMUP for n in names):
         warmup()
+    if any(n in MINUTES for n in names):
+        minutes()
     build_clips()
 
 
