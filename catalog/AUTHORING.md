@@ -9,8 +9,12 @@ You work in two tables (Table Editor):
 - **`pieces`**: one row per exercise, scene or animation.
 - **`topic_pieces`**: which pieces a topic shows, in which order.
 
-Three more are useful to look at: `pieces_problems` and `topics_problems`
-(what isn't live, and why, in a sentence) and `pieces_live` (what is).
+A grammar card has two of its own, built the same way: **`grammar_cards`**
+and **`grammar_card_pieces`** (below).
+
+More are useful to look at: `pieces_problems`, `topics_problems` and
+`grammar_cards_problems` (what isn't live, and why, in a sentence) and
+`pieces_live` (what is).
 
 ## Add a piece
 
@@ -24,8 +28,9 @@ Three more are useful to look at: `pieces_problems` and `topics_problems`
    The types: `gap`, `build`, `article`, `match`, `choice` (free: usable
    anywhere), `words`, `dialogue`, `listen`, `hear_pick`, `hear_build`,
    `hear_word` (bound: they belong to one topic), `grammar` (a unit's
-   grammar card). `catalog/types/<type>/v1/examples/valid/` has real ones
-   for A0, A1 and A2.
+   grammar card), `grammar.example` (a card's example sentence).
+   `catalog/types/<type>/v1/examples/valid/` has real ones for A0, A1 and
+   A2.
 
 2. **Insert a row** in `pieces`. Fill only:
 
@@ -119,6 +124,61 @@ A new topic has no recordings: leave out `listen` and the listening
 exercises, and give its words and lines no `id` until they are recorded
 (`scripts/record_units.py`).
 
+## A grammar card
+
+A grammar card is built as a topic is: a row of its own, and pieces in
+order. It shows in the app under Grammatik (the menu), in a unit that names
+its pattern, in Heute and in the review.
+
+A card always has **exactly two examples, then three or four exercises**.
+
+1. **The card's row**, in `grammar_cards`:
+
+   | column | |
+   |---|---|
+   | `pattern_key` | the pattern it explains, from the brain's catalog (`case.accusative`). One card per pattern; only patterns that count from A1 or A2 can have one. It never changes. |
+   | `position` | its place in the list, **from 1000** (the repo's cards use the numbers from 0) |
+   | `rule_de` | the rule in one or two German sentences |
+   | `rule_en` | the same in English |
+
+   Its German name and its level are the pattern's own (the brain's
+   catalog): there is no column for them.
+
+2. **Its two examples**: two rows in `pieces` with `type` =
+   `grammar.example` (template: `scripts/pieces.py template grammar.example`).
+   Each is a sentence with the motion that shows the rule:
+
+   | `motion` | `focus` | |
+   |---|---|---|
+   | `move` | one word, and `from` | the word travels into its place from above the word at `from` (the first word is 0): word order |
+   | `light` | words, or parts in [brackets] | they light up; `"komm[st]"` lights the ending alone |
+   | `article` | `"Tisch=der"`, `"Lampe=die"` | each noun takes its article's colour |
+
+   Every word in `focus` must stand in the sentence exactly as written
+   there (without the comma or full stop after it).
+
+3. **Its exercises**: three or four rows in `pieces` of type `gap`,
+   `build` or `choice`, from their templates. Set `pattern_key` on them to
+   the card's, so they can be found by it.
+
+4. **Put them in order**, in `grammar_card_pieces`: one row per piece with
+   `pattern_key`, `position` (from 0), `piece_id` and `role`: `example`
+   for the two examples (positions 0 and 1), `exercise` for the rest.
+
+5. **Publish** the pieces, then the card (`status` = `published`). The
+   backend checks the whole card (a minute); `grammar_cards_problems` says
+   why if it isn't live: "A card has exactly two examples.", "A piece of it
+   isn't live: …".
+
+**Changing an example or an exercise of an existing card**: edit the
+piece's `data` in `pieces` (its id is in `grammar_card_pieces`; the repo's
+are named `grammar.<pattern>.<type>.<n>`). The card is checked again and is
+back within a minute. To swap an exercise for another, insert the new piece,
+then change `piece_id` in the card's row of `grammar_card_pieces`.
+
+A card's pieces are free pieces: a `words` or a `dialogue` can't be put
+into a card.
+
 ## What an edit does to learners
 
 - **A gap's sentence or right answer, a build's sentence or tiles**: learners'
@@ -139,15 +199,17 @@ exercises, and give its words and lines no `id` until they are recorded
 - **`piece_types`**: the catalog. It is written only by migrations from the
   repo's `catalog/`.
 - **Ids**: a topic's `id`; the `id` of a word or a line inside `data`
-  (recordings and review cards are named after them); a grammar `pattern`.
+  (recordings and review cards are named after them); a grammar card's
+  `pattern_key` (learners' "geübt" marks are named after it).
   The database refuses to change a piece's or a topic's id.
 - **`checksum`, `checked_checksum`, `checked_at`, `check_report`, `rev`,
   `hand_edited`**: the database and the backend keep them.
 
 ## The repo's own pieces
 
-The 28 topics that came with the app are the repo's (`owner` = `repo`):
-their source is `content/topics/` in the backend repo. You can still edit
+The 28 topics and the 26 grammar cards that came with the app are the
+repo's (`owner` = `repo`): their source is `content/topics/` and
+`content/grammar/` in the backend repo. You can still edit
 one in the dashboard, e.g. to fix a typo at once. The row is then marked
 `hand_edited`, and the repo's next seed leaves it alone and tells you:
 
@@ -163,5 +225,6 @@ uv run python scripts/pieces.py conflicts --db hosted --take-repo <id>   # the r
 uv run python scripts/pieces.py export --db hosted
 ```
 
-writes every piece and topic, yours too, into `content/snapshot/`. Commit
+writes every piece, topic and grammar card, yours too, into
+`content/snapshot/`. Commit
 it: the content is then backed up, and its changes can be read in git.
