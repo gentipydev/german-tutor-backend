@@ -450,9 +450,10 @@ def test_the_station_statements_name_the_learner():
 
 # ---- The switches ------------------------------------------------------------------------------
 
-def test_the_switches_default_to_the_beginners_and_read_comma_lists():
+def test_the_switches_default_and_read_comma_lists():
+    # The course is the beginners'; the 10 minutes a day are everyone's.
     assert settings().course_levels == [CefrLevel.A0, CefrLevel.A1, CefrLevel.A2]
-    assert settings().call_limit_levels == [CefrLevel.A0, CefrLevel.A1, CefrLevel.A2]
+    assert settings().call_limit_levels == list(CefrLevel)
     s = settings(course_levels="a0, A1,A1", call_limit_levels="")
     assert s.course_levels == [CefrLevel.A0, CefrLevel.A1] and s.call_limit_levels == []
     with pytest.raises(ValidationError):

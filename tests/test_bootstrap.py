@@ -25,7 +25,7 @@ def test_one_call_has_the_profile_the_tutor_and_the_content_versions(client, lea
                                "topics.v3": version_of(served_course(topics())),
                                "grammar": grammar().version}
     assert body["course"] == {"levels": ["A0", "A1", "A2"],
-                              "limit_levels": ["A0", "A1", "A2"]}
+                              "limit_levels": ["A0", "A1", "A2", "B1", "B2", "C1", "C2"]}
     # (The server's clock comes in the `Date` header, which uvicorn adds in
     # front of the app; the test client has none.)
 

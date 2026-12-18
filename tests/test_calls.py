@@ -108,13 +108,19 @@ def test_the_allowance_says_what_is_left_and_how_long_calls_last():
     assert a.resets_at == datetime(2026, 12, 18, tzinfo=UTC) and a.can_start
     assert allowance_of(s, learner(CefrLevel.A2), 0, NOW).mission_seconds == 300
     assert allowance_of(s, learner(CefrLevel.A1), 700, NOW).left_seconds == 0
+    # Every level has the 10 minutes (2026-12-18); a narrower setting frees
+    # the levels it leaves out.
     b1 = allowance_of(s, learner(CefrLevel.B1), 9999, NOW)
-    assert not b1.limited and b1.can_start
+    assert b1.limited and not b1.can_start and b1.left_seconds == 0
+    beginners = settings(call_limit_levels="A0,A1,A2")
+    free_b1 = allowance_of(beginners, learner(CefrLevel.B1), 9999, NOW)
+    assert not free_b1.limited and free_b1.can_start
 
 
 def test_a_level_outside_the_setting_never_reads_the_log():
     log = InMemoryCallLog(fail=RuntimeError("never read"))
-    a = asyncio.run(allowance_for(settings(), log, learner(CefrLevel.B2), lambda: NOW))
+    a = asyncio.run(allowance_for(settings(call_limit_levels="A0,A1,A2"), log,
+                                  learner(CefrLevel.B2), lambda: NOW))
     assert not a.limited and a.used_seconds == 0
 
 
@@ -132,7 +138,12 @@ def test_a_calls_limit_is_the_smaller_of_its_own_and_whats_left():
         s, a1, "mission", late).ends_by) == (100, "allowance")
     assert plan_call(s, a1, "mission", allowance_of(s, a1, 560, NOW)) is None  # 40 < 45
     b1 = learner(CefrLevel.B1)
-    assert plan_call(s, b1, "free", allowance_of(s, b1, 0, NOW)) == CallPlan(mode="free")
+    assert plan_call(s, b1, "free", allowance_of(s, b1, 0, NOW)) == CallPlan(
+        mode="free", limit_seconds=600, ends_by="allowance", idle_ask=30, idle_end=75,
+        closing=20)
+    beginners = settings(call_limit_levels="A0,A1,A2")
+    assert plan_call(beginners, b1, "free",
+                     allowance_of(beginners, b1, 0, NOW)) == CallPlan(mode="free")
 
 
 def test_the_settings_read_their_lists():
@@ -236,7 +247,21 @@ def test_a_mission_needs_a_unit_of_the_course(client, fake_relay, topics):
     assert '"Homeoffice oder Büro?"' in fake_relay["start"]["session"]["instructions"]
 
 
+def test_every_level_has_the_ten_minutes(client, learners, fake_relay):
+    sub = uuid4()
+    learners.rows[sub] = Learner(id=sub, level=CefrLevel.C1)
+    got = _call(client, "", sub)
+    assert got[0]["type"] == "call.limits" and got[0]["mode"] == "free"
+    assert got[0]["limit_seconds"] == 600 and got[0]["ends_by"] == "allowance"
+    assert fake_relay["guard"] is not None
+
+
 def test_a_level_outside_the_setting_calls_as_before(client, learners, fake_relay):
+    from app.core.config import get_settings
+    from app.main import app
+
+    app.dependency_overrides[get_settings] = lambda: settings(
+        live_voices="cedar,marin", call_limit_levels="A0,A1,A2")
     sub = uuid4()
     learners.rows[sub] = Learner(id=sub, level=CefrLevel.B1)
     got = _call(client, "", sub)

@@ -33,14 +33,15 @@ _TUTOR = "session.output_transcript.delta"
 
 CLOSE_MISSION = (
     "Time is nearly up. Step out of the role play now: in one short, warm sentence "
-    "in simple German, name one thing the learner did well today, then say goodbye. "
+    "in German at the learner's level, name one thing the learner did well today, "
+    "then say goodbye. "
     "Ask nothing more.")
 CLOSE_FREE = (
     "Time for today's conversation is nearly up. Close warmly now, in one short "
-    "sentence in simple German, and say goodbye. Ask nothing more.")
+    "sentence in German at the learner's level, and say goodbye. Ask nothing more.")
 ASK_IDLE = (
-    "The learner has said nothing for a while. Ask once, kindly, in one short and "
-    "simple German question, whether they are still there. Then wait quietly.")
+    "The learner has said nothing for a while. Ask once, kindly, in one short German "
+    "question at the learner's level, whether they are still there. Then wait quietly.")
 
 
 class CallGuard:

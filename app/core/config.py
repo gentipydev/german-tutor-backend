@@ -10,6 +10,7 @@ from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 from app.learners.schemas import CefrLevel
 
 _BEGINNERS = [CefrLevel.A0, CefrLevel.A1, CefrLevel.A2]
+_EVERY_LEVEL = list(CefrLevel)
 
 
 class Settings(BaseSettings):
@@ -59,7 +60,9 @@ class Settings(BaseSettings):
     # nobody, and the app is for everyone what it was before the course (the
     # way back without a release).
     course_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
-    call_limit_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
+    # Since 2026-12-18 every level's calls have limits: each learner's 10
+    # minutes a day are the app's offer ("deine Minuten mit Emma").
+    call_limit_levels: Annotated[list[CefrLevel], NoDecode] = _EVERY_LEVEL
     # The limits of those levels' calls (phase 3): live seconds a learner may
     # use a day (in their timezone, UTC without one), counted over every call;
     # a Sprechzeit's length by level ("A0=180,A1=240,A2=300"; a level not
