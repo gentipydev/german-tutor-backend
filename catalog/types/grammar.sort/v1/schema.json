@@ -92,6 +92,12 @@
           "maxLength": 40,
           "description": "What it means, for the help levels."
         },
+        "then": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 26,
+          "description": "What it turns into once it stands in its column (\"Kind\": \"Kinder\"; \"gehen\": \"gegangen\")."
+        },
         "column": {
           "type": "integer",
           "minimum": 0,

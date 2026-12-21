@@ -1,0 +1,25 @@
+{
+  "title": "A0: a short question (word_order.question)",
+  "level": "A0",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Bist du müde?",
+      "Du müde bist?",
+      "Müde du bist?"
+    ],
+    "en": "Are you tired?",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 0,
+          "word": "Bist",
+          "tag": "1"
+        }
+      ],
+      "de": "Ja/Nein-Frage: Das Verb kommt zuerst.",
+      "en": "Yes/no question: the verb comes first."
+    }
+  }
+}

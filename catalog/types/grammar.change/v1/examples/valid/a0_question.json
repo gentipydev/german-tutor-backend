@@ -1,0 +1,50 @@
+{
+  "title": "A0: two words trade places (word_order.question)",
+  "level": "A0",
+  "data": {
+    "prompt": "Mach eine Frage: Was kommt zuerst?",
+    "prompt_en": "Make it a question: what comes first?",
+    "from": [
+      {
+        "id": "s",
+        "t": "Du"
+      },
+      {
+        "id": "v",
+        "t": "bist"
+      },
+      {
+        "id": "a",
+        "t": "müde."
+      }
+    ],
+    "to": [
+      {
+        "id": "v",
+        "t": "Bist"
+      },
+      {
+        "id": "s",
+        "t": "du"
+      },
+      {
+        "id": "a",
+        "t": "müde?"
+      }
+    ],
+    "tap": "v",
+    "en": "Are you tired?",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 0,
+          "word": "Bist",
+          "tag": "1"
+        }
+      ],
+      "de": "Ja/Nein-Frage: Das Verb kommt zuerst.",
+      "en": "Yes/no question: the verb comes first."
+    }
+  }
+}

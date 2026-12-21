@@ -2,7 +2,7 @@
   "type": "grammar.sort",
   "v": 1,
   "title": "Sortieren",
-  "description": "Words come one at a time; the learner taps the column each belongs to and it glides there. At the end the full columns stand as a small overview.",
+  "description": "Words come one at a time; the learner taps the column each belongs to and it glides there, and turns into its finished form where it has one. At the end the full columns stand as a small overview.",
   "category": "exercise",
   "binding": "free",
   "depth": "full",
@@ -31,6 +31,7 @@
     "prompt",
     "columns[].de",
     "items[].de",
+    "items[].then",
     "why.de"
   ],
   "rules": [

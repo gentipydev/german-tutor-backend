@@ -1,0 +1,57 @@
+{
+  "title": "A1: nouns by their plural ending; each shows its plural once it is there (plural.noun)",
+  "level": "A1",
+  "data": {
+    "prompt": "Welche Endung hat der Plural?",
+    "en": "Which ending does the plural take?",
+    "columns": [
+      {
+        "de": "-e"
+      },
+      {
+        "de": "-er"
+      },
+      {
+        "de": "-s"
+      }
+    ],
+    "items": [
+      {
+        "de": "Tisch",
+        "en": "table",
+        "then": "Tische",
+        "column": 0
+      },
+      {
+        "de": "Kind",
+        "en": "child",
+        "then": "Kinder",
+        "column": 1
+      },
+      {
+        "de": "Auto",
+        "en": "car",
+        "then": "Autos",
+        "column": 2
+      },
+      {
+        "de": "Brot",
+        "en": "bread",
+        "then": "Brote",
+        "column": 0
+      },
+      {
+        "de": "Bild",
+        "en": "picture",
+        "then": "Bilder",
+        "column": 1
+      },
+      {
+        "de": "Foto",
+        "en": "photo",
+        "then": "Fotos",
+        "column": 2
+      }
+    ]
+  }
+}

@@ -17,7 +17,7 @@
 
 -- seed: written by scripts/pieces.py seed from content/; edit those, not this
 select set_config('app.pieces_seed', 'on', false);
-select set_config('app.pieces_catalog', 'ec2ec852b2968b90.012e8dfc.a24336', false);
+select set_config('app.pieces_catalog', '79375087ed758554.012e8dfc.a24336', false);
 
 insert into public.pieces
   (id, type, v, data, topic_id, level, pattern_key, lemmas, tags, status, owner, origin)

@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "ec2ec852b2968b90",
+  "hash": "79375087ed758554",
   "lexicon_hash": "a24336722657abf1",
   "types": [
     {
@@ -128,7 +128,7 @@
       "v": 1,
       "status": "active",
       "revision": 1,
-      "schema_hash": "7b61795142e2e4f1",
+      "schema_hash": "c27bfa21366310d1",
       "category": "exercise",
       "binding": "free",
       "depth": "full"
