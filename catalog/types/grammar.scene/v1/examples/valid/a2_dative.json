@@ -1,0 +1,131 @@
+{
+  "title": "A2: a line from the preposition to the article (case.dative_preposition)",
+  "level": "A2",
+  "data": {
+    "frames": [
+      {
+        "chip": "der Bus",
+        "en": "I'm going by bus.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "fahre",
+            "t": "fahre"
+          },
+          {
+            "id": "mit",
+            "t": "mit"
+          },
+          {
+            "id": "art",
+            "t": "dem"
+          },
+          {
+            "id": "nomen",
+            "t": "Bus."
+          }
+        ],
+        "show": {
+          "sign": "link",
+          "words": [
+            {
+              "at": 2,
+              "word": "mit"
+            },
+            {
+              "at": 3,
+              "word": "d[em]"
+            }
+          ],
+          "de": "mit + Dativ: aus der wird dem.",
+          "en": "mit takes the dative: der becomes dem."
+        }
+      },
+      {
+        "chip": "die Bahn",
+        "en": "I'm going by train.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "fahre",
+            "t": "fahre"
+          },
+          {
+            "id": "mit",
+            "t": "mit"
+          },
+          {
+            "id": "art",
+            "t": "der"
+          },
+          {
+            "id": "nomen",
+            "t": "Bahn."
+          }
+        ],
+        "show": {
+          "sign": "link",
+          "words": [
+            {
+              "at": 2,
+              "word": "mit"
+            },
+            {
+              "at": 3,
+              "word": "d[er]"
+            }
+          ],
+          "de": "mit + Dativ: aus die wird der.",
+          "en": "mit takes the dative: die becomes der."
+        }
+      },
+      {
+        "chip": "das Auto",
+        "en": "I'm going by car.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "fahre",
+            "t": "fahre"
+          },
+          {
+            "id": "mit",
+            "t": "mit"
+          },
+          {
+            "id": "art",
+            "t": "dem"
+          },
+          {
+            "id": "nomen",
+            "t": "Auto."
+          }
+        ],
+        "show": {
+          "sign": "link",
+          "words": [
+            {
+              "at": 2,
+              "word": "mit"
+            },
+            {
+              "at": 3,
+              "word": "d[em]"
+            }
+          ],
+          "de": "mit + Dativ: aus das wird dem.",
+          "en": "mit takes the dative: das becomes dem."
+        }
+      }
+    ]
+  }
+}

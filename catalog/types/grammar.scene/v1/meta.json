@@ -1,0 +1,73 @@
+{
+  "type": "grammar.scene",
+  "v": 1,
+  "title": "Grammatik-Bühne",
+  "description": "A grammar rule as a sentence to play with: it plays once through its states, then the learner taps a chip and the sentence rearranges. Words travel to their new places, endings roll over, new words come in, and a sign shows what the rule does (a line, a bracket, a place, a colour).",
+  "category": "animation",
+  "binding": "free",
+  "depth": "full",
+  "scored": false,
+  "questions": {
+    "count": "none",
+    "text": "A scene is only played with; nothing is scored."
+  },
+  "station": "grammar",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "It doesn't play by itself; a chip shows its state at once, sign included.",
+  "screen_reader": "The sentence is read in German with why it is so, then its English for A0 and A1; the chips are buttons.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "frames[].chip",
+    "frames[].words[].t",
+    "frames[].show.de"
+  ],
+  "rules": [
+    {
+      "name": "chips_once",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Every chip says something else."
+    },
+    {
+      "name": "ids_once_in_a_frame",
+      "severity": "error",
+      "scope": "piece",
+      "text": "In one frame every word has an id of its own."
+    },
+    {
+      "name": "frames_share_a_word",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A frame keeps at least one word (id) of the frame before, or nothing would travel."
+    },
+    {
+      "name": "the_last_word_stands_alone",
+      "severity": "error",
+      "scope": "piece",
+      "text": "`join` ties a word to the one after it, so a frame's last word can't have it."
+    },
+    {
+      "name": "pin_in_every_frame",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The word that never moves is in every frame."
+    },
+    {
+      "name": "show_fits_the_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A sign names words that stand in the sentence at that place, with what its kind needs."
+    }
+  ]
+}

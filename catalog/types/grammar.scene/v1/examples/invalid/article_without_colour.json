@@ -1,0 +1,128 @@
+{
+  "title": "An article sign without whose colour it is",
+  "level": null,
+  "data": {
+    "frames": [
+      {
+        "chip": "der",
+        "en": "The table is new.",
+        "words": [
+          {
+            "id": "art",
+            "t": "Der"
+          },
+          {
+            "id": "nomen",
+            "t": "Tisch"
+          },
+          {
+            "id": "ist",
+            "t": "ist"
+          },
+          {
+            "id": "neu",
+            "t": "neu."
+          }
+        ],
+        "show": {
+          "sign": "article",
+          "words": [
+            {
+              "at": 0,
+              "word": "Der"
+            },
+            {
+              "at": 1,
+              "word": "Tisch",
+              "article": "der"
+            }
+          ],
+          "de": "der Tisch",
+          "en": "der: masculine"
+        }
+      },
+      {
+        "chip": "die",
+        "en": "The lamp is new.",
+        "words": [
+          {
+            "id": "art",
+            "t": "Die"
+          },
+          {
+            "id": "nomen",
+            "t": "Lampe"
+          },
+          {
+            "id": "ist",
+            "t": "ist"
+          },
+          {
+            "id": "neu",
+            "t": "neu."
+          }
+        ],
+        "show": {
+          "sign": "article",
+          "words": [
+            {
+              "at": 0,
+              "word": "Die",
+              "article": "die"
+            },
+            {
+              "at": 1,
+              "word": "Lampe",
+              "article": "die"
+            }
+          ],
+          "de": "die Lampe",
+          "en": "die: feminine"
+        }
+      },
+      {
+        "chip": "das",
+        "en": "The book is new.",
+        "words": [
+          {
+            "id": "art",
+            "t": "Das"
+          },
+          {
+            "id": "nomen",
+            "t": "Buch"
+          },
+          {
+            "id": "ist",
+            "t": "ist"
+          },
+          {
+            "id": "neu",
+            "t": "neu."
+          }
+        ],
+        "show": {
+          "sign": "article",
+          "words": [
+            {
+              "at": 0,
+              "word": "Das",
+              "article": "das"
+            },
+            {
+              "at": 1,
+              "word": "Buch",
+              "article": "das"
+            }
+          ],
+          "de": "das Buch",
+          "en": "das: neuter"
+        }
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "show_fits_the_sentence"
+  }
+}

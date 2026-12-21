@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/grammar.scene/v1/schema.json",
+  "title": "Grammatik-Bühne",
+  "description": "A grammar rule as a sentence to play with: the same sentence in two to six states, one per chip. Between two states the words with the same id travel, letters that change roll over, new words come in.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "frames"
+  ],
+  "properties": {
+    "frames": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/definitions/frame"
+      },
+      "description": "The states, in the order they play."
+    },
+    "pin": {
+      "$ref": "#/definitions/id",
+      "description": "The word that never moves (its id in every frame): the others change around it. Left out: the sentence starts at the left."
+    }
+  },
+  "definitions": {
+    "frame": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chip",
+        "en",
+        "words"
+      ],
+      "properties": {
+        "chip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24,
+          "description": "What the learner taps to see this state (German)."
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160,
+          "description": "What the sentence means here. English, for the help levels (A0 and A1)."
+        },
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "$ref": "#/definitions/word"
+          },
+          "description": "The sentence, word by word, punctuation with its word."
+        },
+        "show": {
+          "$ref": "#/definitions/show",
+          "description": "What the rule is doing here."
+        }
+      }
+    },
+    "word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "t"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id",
+          "description": "The same id in two frames is the same word, however it is spelt there."
+        },
+        "t": {
+          "type": "string",
+          "pattern": "^[^ ]{1,30}$",
+          "description": "The word as written there."
+        },
+        "join": {
+          "const": true,
+          "description": "It is written together with the next word, without a space (\"an\" + \"rufen\"): so a part of a word can travel by itself."
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,20}$"
+    },
+    "show": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sign",
+        "words",
+        "de",
+        "en"
+      ],
+      "properties": {
+        "sign": {
+          "type": "string",
+          "enum": [
+            "light",
+            "article",
+            "link",
+            "bracket",
+            "place"
+          ],
+          "description": "light: the words light up. article: they take their article's colour. link: a thin line runs from the first word to the others, which it decides (mit → dem). bracket: a line under the sentence from the first of two words to the second (kann … schwimmen). place: a word stands in its fixed place, named by its `tag`."
+        },
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/definitions/shown_word"
+          },
+          "description": "The words the sign is about, in the order it reads them."
+        },
+        "de": {
+          "$ref": "#/definitions/reason",
+          "description": "Why, in a few words (\"mit + Dativ\")."
+        },
+        "en": {
+          "$ref": "#/definitions/reason",
+          "description": "The same in English, for the help levels (A0 and A1)."
+        }
+      }
+    },
+    "shown_word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "word"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "The word's place in the finished sentence, from 0 (split at every space)."
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "The word itself, without the punctuation around it. A part in [brackets] is what lights (\"d[em]\"); without brackets the whole word does."
+        },
+        "article": {
+          "type": "string",
+          "enum": [
+            "der",
+            "die",
+            "das"
+          ],
+          "description": "For the sign `article` alone: whose colour the word takes."
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6,
+          "description": "For the sign `place` alone: what stands under the word (\"2\", \"Ende\")."
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[^→⇒➔]{1,80}$",
+      "description": "No arrows: the app's font has none."
+    }
+  }
+}

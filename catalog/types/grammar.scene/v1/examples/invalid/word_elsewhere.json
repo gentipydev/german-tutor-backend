@@ -1,0 +1,90 @@
+{
+  "title": "The sign names a word that stands elsewhere",
+  "level": null,
+  "data": {
+    "pin": "gehe",
+    "frames": [
+      {
+        "chip": "Ich",
+        "en": "I'm going to the cinema today.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "gehe",
+            "t": "gehe"
+          },
+          {
+            "id": "heute",
+            "t": "heute"
+          },
+          {
+            "id": "ins",
+            "t": "ins"
+          },
+          {
+            "id": "kino",
+            "t": "Kino."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 2,
+              "word": "gehe",
+              "tag": "2"
+            }
+          ],
+          "de": "Das Verb steht auf Position 2.",
+          "en": "The verb stands in second place."
+        }
+      },
+      {
+        "chip": "Heute",
+        "en": "Today I'm going to the cinema.",
+        "words": [
+          {
+            "id": "heute",
+            "t": "Heute"
+          },
+          {
+            "id": "gehe",
+            "t": "gehe"
+          },
+          {
+            "id": "ich",
+            "t": "ich"
+          },
+          {
+            "id": "ins",
+            "t": "ins"
+          },
+          {
+            "id": "kino",
+            "t": "Kino."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 1,
+              "word": "gehe",
+              "tag": "2"
+            }
+          ],
+          "de": "Das Verb steht auf Position 2.",
+          "en": "The verb stands in second place."
+        }
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "show_fits_the_sentence",
+    "path": "frames[0].show.words[0]"
+  }
+}

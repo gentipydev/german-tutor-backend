@@ -1,0 +1,76 @@
+{
+  "title": "A2: after weil the verb goes to the end (word_order.verb_final)",
+  "level": "A2",
+  "data": {
+    "frames": [
+      {
+        "chip": "Hauptsatz",
+        "en": "I'm tired.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "bin",
+            "t": "bin"
+          },
+          {
+            "id": "muede",
+            "t": "müde."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 1,
+              "word": "bin",
+              "tag": "2"
+            }
+          ],
+          "de": "Das Verb steht auf Position 2.",
+          "en": "The verb stands in second place."
+        }
+      },
+      {
+        "chip": "weil",
+        "en": "… because I'm tired.",
+        "words": [
+          {
+            "id": "punkte",
+            "t": "…,"
+          },
+          {
+            "id": "weil",
+            "t": "weil"
+          },
+          {
+            "id": "ich",
+            "t": "ich"
+          },
+          {
+            "id": "muede",
+            "t": "müde"
+          },
+          {
+            "id": "bin",
+            "t": "bin."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 4,
+              "word": "bin",
+              "tag": "Ende"
+            }
+          ],
+          "de": "Nach weil steht das Verb am Ende.",
+          "en": "After weil the verb goes to the end."
+        }
+      }
+    ]
+  }
+}

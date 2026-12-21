@@ -34,8 +34,8 @@ def test_the_catalog_is_right():
     assert lint.problems(catalog(), CTX) == {}
 
 
-# Types that are not a step of a topic: a grammar card's example (Phase 4).
-BEYOND_STEPS = {"grammar.example"}
+# Types that are not a step of a topic: a grammar card's own parts.
+BEYOND_STEPS = {"grammar.example", "grammar.scene"}
 
 
 def test_todays_fifteen_kinds_are_version_1_of_fifteen_types():
@@ -83,8 +83,9 @@ def test_an_invalid_example_is_refused_for_its_reason(t, example):
 def test_a_types_station_is_the_backends():
     assert {t.type: t.meta["station"] for t in catalog().types()
             if t.type not in BEYOND_STEPS} == STATION_OF
-    # A card's example belongs to the station its card does.
-    assert catalog().get("grammar.example").meta["station"] == STATION_OF["grammar"]
+    # A card's own parts belong to the station their card does.
+    for name in ("grammar.example", "grammar.scene"):
+        assert catalog().get(name).meta["station"] == STATION_OF["grammar"]
 
 
 def test_bound_types_are_those_with_recorded_items_or_pointers():

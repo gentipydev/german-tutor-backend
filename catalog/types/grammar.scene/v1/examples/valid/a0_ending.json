@@ -1,0 +1,207 @@
+{
+  "title": "A0: the stem stands still, the ending rolls over (conjugation.ending)",
+  "level": "A0",
+  "data": {
+    "pin": "verb",
+    "frames": [
+      {
+        "chip": "ich",
+        "en": "I'm learning German.",
+        "words": [
+          {
+            "id": "wer",
+            "t": "Ich"
+          },
+          {
+            "id": "verb",
+            "t": "lerne"
+          },
+          {
+            "id": "d",
+            "t": "Deutsch."
+          }
+        ],
+        "show": {
+          "sign": "light",
+          "words": [
+            {
+              "at": 0,
+              "word": "Ich"
+            },
+            {
+              "at": 1,
+              "word": "lern[e]"
+            }
+          ],
+          "de": "ich: -e",
+          "en": "ich takes -e"
+        }
+      },
+      {
+        "chip": "du",
+        "en": "You're learning German.",
+        "words": [
+          {
+            "id": "wer",
+            "t": "Du"
+          },
+          {
+            "id": "verb",
+            "t": "lernst"
+          },
+          {
+            "id": "d",
+            "t": "Deutsch."
+          }
+        ],
+        "show": {
+          "sign": "light",
+          "words": [
+            {
+              "at": 0,
+              "word": "Du"
+            },
+            {
+              "at": 1,
+              "word": "lern[st]"
+            }
+          ],
+          "de": "du: -st",
+          "en": "du takes -st"
+        }
+      },
+      {
+        "chip": "er",
+        "en": "He's learning German.",
+        "words": [
+          {
+            "id": "wer",
+            "t": "Er"
+          },
+          {
+            "id": "verb",
+            "t": "lernt"
+          },
+          {
+            "id": "d",
+            "t": "Deutsch."
+          }
+        ],
+        "show": {
+          "sign": "light",
+          "words": [
+            {
+              "at": 0,
+              "word": "Er"
+            },
+            {
+              "at": 1,
+              "word": "lern[t]"
+            }
+          ],
+          "de": "er, sie, es: -t",
+          "en": "er, sie, es take -t"
+        }
+      },
+      {
+        "chip": "wir",
+        "en": "We're learning German.",
+        "words": [
+          {
+            "id": "wer",
+            "t": "Wir"
+          },
+          {
+            "id": "verb",
+            "t": "lernen"
+          },
+          {
+            "id": "d",
+            "t": "Deutsch."
+          }
+        ],
+        "show": {
+          "sign": "light",
+          "words": [
+            {
+              "at": 0,
+              "word": "Wir"
+            },
+            {
+              "at": 1,
+              "word": "lern[en]"
+            }
+          ],
+          "de": "wir: -en",
+          "en": "wir takes -en"
+        }
+      },
+      {
+        "chip": "ihr",
+        "en": "You're all learning German.",
+        "words": [
+          {
+            "id": "wer",
+            "t": "Ihr"
+          },
+          {
+            "id": "verb",
+            "t": "lernt"
+          },
+          {
+            "id": "d",
+            "t": "Deutsch."
+          }
+        ],
+        "show": {
+          "sign": "light",
+          "words": [
+            {
+              "at": 0,
+              "word": "Ihr"
+            },
+            {
+              "at": 1,
+              "word": "lern[t]"
+            }
+          ],
+          "de": "ihr: -t",
+          "en": "ihr takes -t"
+        }
+      },
+      {
+        "chip": "sie",
+        "en": "They're learning German.",
+        "words": [
+          {
+            "id": "wer",
+            "t": "Sie"
+          },
+          {
+            "id": "verb",
+            "t": "lernen"
+          },
+          {
+            "id": "d",
+            "t": "Deutsch."
+          }
+        ],
+        "show": {
+          "sign": "light",
+          "words": [
+            {
+              "at": 0,
+              "word": "Sie"
+            },
+            {
+              "at": 1,
+              "word": "lern[en]"
+            }
+          ],
+          "de": "sie, Sie: -en",
+          "en": "sie and Sie take -en"
+        }
+      }
+    ]
+  }
+}

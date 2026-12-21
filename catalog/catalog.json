@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "fc490f26edb33630",
+  "hash": "a55cb0bdab3de58a",
   "lexicon_hash": "e4186412945229fa",
   "types": [
     {
@@ -89,6 +89,16 @@
       "status": "active",
       "revision": 1,
       "schema_hash": "9ced193c763db77d",
+      "category": "animation",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "grammar.scene",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "e5968e3d197ce04d",
       "category": "animation",
       "binding": "free",
       "depth": "full"

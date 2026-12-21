@@ -426,6 +426,94 @@ def _brackets_closed(data, ctx):
             yield f"focus[{n}]", item
 
 
+# ---- What a rule does in a sentence: signs (`show`) and scenes ------------------------
+
+def sign_findings(show: Json, sentence: str) -> Found:
+    """Where a `show` doesn't fit the finished sentence it is about: each of
+    its words is the word at that place (counted from 0, split at every
+    space), its [brackets] are closed, and it has what its sign needs."""
+    words = words_of(sentence)
+    sign, shown = show["sign"], show["words"]
+    seen: set[int] = set()
+    for n, item in enumerate(shown):
+        where, at, plain = f"words[{n}]", item["at"], _LIT.sub(r"\1", item["word"])
+        if "[" in plain or "]" in plain:
+            yield where, f"„{item['word']}“: a bracket isn't closed"
+        elif at >= len(words):
+            yield where, f"{at}: the sentence has {len(words)} words (counted from 0)"
+        elif words[at] != plain:
+            yield where, f"word {at} is „{words[at]}“, not „{plain}“"
+        elif at in seen:
+            yield where, f"word {at} is named twice"
+        seen.add(at)
+        for key, needs in (("article", "article"), ("tag", "place")):
+            if (key in item) != (sign == needs):
+                yield where, (f"a {needs} needs `{key}`" if sign == needs
+                              else f"`{key}` is for the sign {needs}")
+    if sign == "link" and len(shown) < 2:
+        yield "words", "a link runs from a word to at least one other"
+    if sign == "bracket" and (len(shown) != 2 or shown[0]["at"] >= shown[1]["at"]):
+        yield "words", "a bracket opens at one word and closes at a later one"
+
+
+def _under(prefix: str, found: Found) -> Found:
+    for path, detail in found:
+        yield f"{prefix}.{path}" if path else prefix, detail
+
+
+def frame_text(frame: Json) -> str:
+    """A frame's sentence, as it is read: a word that says `join` is written
+    together with the next."""
+    return "".join(w["t"] + ("" if w.get("join") else " ") for w in frame["words"]).strip()
+
+
+def _frame_ids(frame: Json) -> list[str]:
+    return [w["id"] for w in frame["words"]]
+
+
+@rule("chips_once", "grammar.scene")
+def _chips_once(data, ctx):
+    for chip in _twice(f["chip"] for f in data["frames"]):
+        yield "frames", f"„{chip}“ is there twice"
+
+
+@rule("ids_once_in_a_frame", "grammar.scene")
+def _scene_ids_once(data, ctx):
+    for n, f in enumerate(data["frames"]):
+        for i in _twice(_frame_ids(f)):
+            yield f"frames[{n}].words", f"id {i} is there twice"
+
+
+@rule("frames_share_a_word", "grammar.scene")
+def _frames_share(data, ctx):
+    ids = [set(_frame_ids(f)) for f in data["frames"]]
+    for n in range(1, len(ids)):
+        if not ids[n] & ids[n - 1]:
+            yield f"frames[{n}]", ""
+
+
+@rule("the_last_word_stands_alone", "grammar.scene")
+def _last_word(data, ctx):
+    for n, f in enumerate(data["frames"]):
+        if f["words"][-1].get("join"):
+            yield f"frames[{n}].words", ""
+
+
+@rule("pin_in_every_frame", "grammar.scene")
+def _pin(data, ctx):
+    pin = data.get("pin")
+    missing = [n for n, f in enumerate(data["frames"]) if pin not in _frame_ids(f)]
+    if pin is not None and missing:
+        yield "pin", f"{pin} isn't in frame {missing[0]}"
+
+
+@rule("show_fits_the_sentence", "grammar.scene")
+def _scene_shows(data, ctx):
+    for n, f in enumerate(data["frames"]):
+        if "show" in f:
+            yield from _under(f"frames[{n}].show", sign_findings(f["show"], frame_text(f)))
+
+
 # ---- expressions, argue (carried over) ------------------------------------------------
 
 @rule("every_expression_once", "expressions")

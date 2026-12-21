@@ -1,0 +1,67 @@
+{
+  "title": "A bracket needs two words",
+  "level": null,
+  "data": {
+    "frames": [
+      {
+        "chip": "anrufen",
+        "en": "to call you tomorrow",
+        "words": [
+          {
+            "id": "dich",
+            "t": "dich"
+          },
+          {
+            "id": "morgen",
+            "t": "morgen"
+          },
+          {
+            "id": "rufe",
+            "t": "anrufen"
+          }
+        ]
+      },
+      {
+        "chip": "ich",
+        "en": "I'll call you tomorrow.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "rufe",
+            "t": "rufe"
+          },
+          {
+            "id": "dich",
+            "t": "dich"
+          },
+          {
+            "id": "morgen",
+            "t": "morgen"
+          },
+          {
+            "id": "an",
+            "t": "an."
+          }
+        ],
+        "show": {
+          "sign": "bracket",
+          "words": [
+            {
+              "at": 1,
+              "word": "rufe"
+            }
+          ],
+          "de": "an geht ans Ende",
+          "en": "an goes to the end"
+        }
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "show_fits_the_sentence"
+  }
+}

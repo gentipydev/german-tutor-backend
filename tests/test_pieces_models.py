@@ -40,6 +40,9 @@ GRAMMAR = json.loads((Path(__file__).parent / "snapshots"
                       / "grammar_content_2026_12_18.json").read_text(encoding="utf-8"))
 # Rules of the catalog the models don't have.
 BEYOND_THE_MODELS = {"article_fits", "optional_pieces_only_of_the_course"}
+# Types the backend has no model for: a grammar card's own parts, served as the
+# data the checks let through (app/grammar/cards.py).
+WITHOUT_A_MODEL = {"grammar.scene"}
 # Examples outside the normal form, where the files are stricter on purpose:
 # `kind` is the piece's column and never a field of its data (the models
 # read it as their discriminator), and JSON's own types are taken as they
@@ -183,6 +186,8 @@ def test_one_mistake_at_a_time_both_say_the_same():
 
 def _examples():
     for t in catalog().types():
+        if t.type in WITHOUT_A_MODEL:
+            continue
         for kind in ("valid", "invalid"):
             for example in t.examples(kind):
                 yield pytest.param(t, example, id=f"{t.name}/{kind}/{example.name}")

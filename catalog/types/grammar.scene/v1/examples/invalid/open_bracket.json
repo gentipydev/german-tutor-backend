@@ -1,0 +1,123 @@
+{
+  "title": "A lit part whose bracket isn't closed",
+  "level": null,
+  "data": {
+    "frames": [
+      {
+        "chip": "der Hund",
+        "en": "I see the dog.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "sehe",
+            "t": "sehe"
+          },
+          {
+            "id": "art",
+            "t": "den"
+          },
+          {
+            "id": "nomen",
+            "t": "Hund."
+          }
+        ],
+        "show": {
+          "sign": "link",
+          "words": [
+            {
+              "at": 1,
+              "word": "sehe"
+            },
+            {
+              "at": 2,
+              "word": "de[n"
+            }
+          ],
+          "de": "Im Akkusativ wird aus der den.",
+          "en": "In the accusative der becomes den."
+        }
+      },
+      {
+        "chip": "die Katze",
+        "en": "I see the cat.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "sehe",
+            "t": "sehe"
+          },
+          {
+            "id": "art",
+            "t": "die"
+          },
+          {
+            "id": "nomen",
+            "t": "Katze."
+          }
+        ],
+        "show": {
+          "sign": "link",
+          "words": [
+            {
+              "at": 1,
+              "word": "sehe"
+            },
+            {
+              "at": 2,
+              "word": "die"
+            }
+          ],
+          "de": "Die bleibt die.",
+          "en": "Die stays die."
+        }
+      },
+      {
+        "chip": "das Kind",
+        "en": "I see the child.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "sehe",
+            "t": "sehe"
+          },
+          {
+            "id": "art",
+            "t": "das"
+          },
+          {
+            "id": "nomen",
+            "t": "Kind."
+          }
+        ],
+        "show": {
+          "sign": "link",
+          "words": [
+            {
+              "at": 1,
+              "word": "sehe"
+            },
+            {
+              "at": 2,
+              "word": "das"
+            }
+          ],
+          "de": "Das bleibt das.",
+          "en": "Das stays das."
+        }
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "show_fits_the_sentence"
+  }
+}

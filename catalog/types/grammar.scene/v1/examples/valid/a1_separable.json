@@ -1,0 +1,83 @@
+{
+  "title": "A1: the prefix comes off and goes to the end, with a bracket (separable.prefix)",
+  "level": "A1",
+  "data": {
+    "frames": [
+      {
+        "chip": "anrufen",
+        "en": "to call you tomorrow",
+        "words": [
+          {
+            "id": "dich",
+            "t": "dich"
+          },
+          {
+            "id": "morgen",
+            "t": "morgen"
+          },
+          {
+            "id": "an",
+            "t": "an",
+            "join": true
+          },
+          {
+            "id": "rufe",
+            "t": "rufen"
+          }
+        ],
+        "show": {
+          "sign": "light",
+          "words": [
+            {
+              "at": 2,
+              "word": "[an]rufen"
+            }
+          ],
+          "de": "an ist die Vorsilbe.",
+          "en": "an is the prefix."
+        }
+      },
+      {
+        "chip": "ich",
+        "en": "I'll call you tomorrow.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "rufe",
+            "t": "rufe"
+          },
+          {
+            "id": "dich",
+            "t": "dich"
+          },
+          {
+            "id": "morgen",
+            "t": "morgen"
+          },
+          {
+            "id": "an",
+            "t": "an."
+          }
+        ],
+        "show": {
+          "sign": "bracket",
+          "words": [
+            {
+              "at": 1,
+              "word": "rufe"
+            },
+            {
+              "at": 4,
+              "word": "an"
+            }
+          ],
+          "de": "Die Vorsilbe geht ans Ende.",
+          "en": "The prefix goes to the end."
+        }
+      }
+    ]
+  }
+}

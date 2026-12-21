@@ -1,0 +1,89 @@
+{
+  "title": "Two frames without a word in common",
+  "level": null,
+  "data": {
+    "frames": [
+      {
+        "chip": "Ich",
+        "en": "I'm going to the cinema today.",
+        "words": [
+          {
+            "id": "ich",
+            "t": "Ich"
+          },
+          {
+            "id": "gehe",
+            "t": "gehe"
+          },
+          {
+            "id": "heute",
+            "t": "heute"
+          },
+          {
+            "id": "ins",
+            "t": "ins"
+          },
+          {
+            "id": "kino",
+            "t": "Kino."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 1,
+              "word": "gehe",
+              "tag": "2"
+            }
+          ],
+          "de": "Das Verb steht auf Position 2.",
+          "en": "The verb stands in second place."
+        }
+      },
+      {
+        "chip": "Heute",
+        "en": "Today I'm going to the cinema.",
+        "words": [
+          {
+            "id": "x0",
+            "t": "Heute"
+          },
+          {
+            "id": "x1",
+            "t": "gehe"
+          },
+          {
+            "id": "x2",
+            "t": "ich"
+          },
+          {
+            "id": "x3",
+            "t": "ins"
+          },
+          {
+            "id": "x4",
+            "t": "Kino."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 1,
+              "word": "gehe",
+              "tag": "2"
+            }
+          ],
+          "de": "Das Verb steht auf Position 2.",
+          "en": "The verb stands in second place."
+        }
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "frames_share_a_word",
+    "path": "frames[1]"
+  }
+}
