@@ -335,7 +335,9 @@ def test_the_server_sweeps_at_startup_and_drains_on_stop():
 
     repo = InMemoryMemories()
     sid = session(repo, turns=TURNS[:2])  # ended a while ago, never reviewed, too short
-    app.dependency_overrides[get_settings] = lambda: settings(brain_enabled=True)
+    # (Without the pieces' check: it would build the real piece store.)
+    app.dependency_overrides[get_settings] = lambda: settings(brain_enabled=True,
+                                                              pieces_check_seconds=0)
     app.dependency_overrides[get_memory_repo] = lambda: repo
     try:
         with TestClient(app) as c:

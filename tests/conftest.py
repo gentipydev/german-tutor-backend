@@ -8,6 +8,16 @@ import time
 from pathlib import Path
 from uuid import UUID, uuid4
 
+# Before anything of the app is imported: whatever a test builds by mistake
+# (or a server it starts) reads these, never the real `.env`, whose database
+# is the hosted one. The environment wins over the file (app/core/config.py).
+os.environ.update(
+    OPENAI_API_KEY="sk-test",
+    SUPABASE_URL="https://test-ref.supabase.co",
+    DATABASE_URL="postgresql://nobody:nothing@127.0.0.1:1/none",
+    LIVE_ENDPOINT="ws://127.0.0.1:1/nowhere",
+)
+
 import jwt
 import pytest
 from cryptography.hazmat.primitives.asymmetric import ec

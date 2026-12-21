@@ -57,3 +57,15 @@ def test_one_learners_edit_times_never_hold_back_anothers(client):
     r = client.patch("/v1/me", headers=hb | {"Edited-At": "2026-12-16T11:00:00+00:00"},
                      json={"level": "A2"})
     assert r.json()["level"] == "A2"
+
+
+def test_nothing_a_test_builds_can_reach_the_hosted_services():
+    """The settings a test gets by mistake (a server it starts, a repository
+    built without a double) point nowhere, though the developer's `.env` holds
+    the hosted database."""
+    from app.core.config import Settings, get_settings
+
+    for found in (get_settings(), Settings()):
+        assert "127.0.0.1:1/" in found.database_url.get_secret_value()
+        assert found.openai_api_key.get_secret_value() == "sk-test"
+        assert found.live_endpoint.startswith("ws://127.0.0.1:1/")
