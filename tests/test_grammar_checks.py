@@ -83,7 +83,8 @@ def test_an_a2_units_new_rule_is_one_its_dialogue_uses():
 # ---- What the checks are for ---------------------------------------------------------------
 
 def test_a_card_without_a_place_and_a_step_without_a_card():
-    assert rules(checks.path_report(STEPS[1:], CARDS, UNITS)) == {
+    others = [s for s in STEPS if s.pattern != "conjugation.sein_haben"]
+    assert rules(checks.path_report(others, CARDS, UNITS)) == {
         "a_place_for_every_card", "needs_come_first"}
     without = checks.path_report(STEPS, CARDS - {"plural.noun"}, UNITS)
     assert rules(without) == {"a_card_for_every_step"}
@@ -100,7 +101,9 @@ def test_a_card_without_a_place_and_a_step_without_a_card():
     (lambda s: [replace(s[0], station=True), *s[1:]], "a_unit_with_grammar"),
     (lambda s: [replace(x, station=False) if x.pattern == "case.accusative" else x for x in s],
      "one_rule_for_a_units_grammar"),
-    (lambda s: [s[1], s[0], *s[2:]], "in_the_units_order"),
+    # (A step after the second unit, before those of the first.)
+    (lambda s: [*(x for x in s if x.pattern == "gender.noun"),
+                *(x for x in s if x.pattern != "gender.noun")], "in_the_units_order"),
     (lambda s: [replace(s[0], pattern="case.vocative"), *s[1:]], "a_rule_of_the_catalog")])
 def test_a_path_that_is_wrong_is_found(change, rule):
     assert rule in rules(checks.path_report(change(list(STEPS)), CARDS, UNITS))
@@ -172,9 +175,9 @@ def test_a_rule_without_a_live_card_is_left_out_and_what_needs_it_goes_on():
 
 def test_the_path_as_an_app_gets_it():
     body = path_of([], CARDS)
-    first = body["steps"][0]
-    assert first == {"pattern": "conjugation.sein_haben", "level": "A0", "after": "hallo",
-                     "needs": [], "core": True}
+    assert body["steps"][at("conjugation.sein_haben")] == {
+        "pattern": "conjugation.sein_haben", "level": "A0", "after": "hallo",
+        "needs": [], "core": True}
     assert body["steps"][at("case.accusative")] == {
         "pattern": "case.accusative", "level": "A1", "unit": "baecker",
         "needs": ["gender.noun"], "core": True}

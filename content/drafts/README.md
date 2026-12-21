@@ -29,22 +29,43 @@ uv run pytest tests/test_drafts.py
 
 ## Approve one
 
+Approve all you want in one go: the numbers in step 1 then change once.
+
 ```
 uv run python scripts/drafts.py approve phrase.es_gibt
 ```
 
 It moves the card to `content/grammar`, its exercises to `content/practice`, its
 step to `content/path.json`, and takes the mark off its pattern. That changes
-files only. Then, as it says when it is done:
+files only. Then:
 
-1. run the grammar tests: they count the cards and the patterns, so for a new
-   card four numbers go up by one (`tests/test_grammar.py`,
-   `tests/test_grammar_v2.py`, `tests/test_grammar_checks.py`,
-   `tests/test_pieces_models.py`)
-2. `scripts/pieces.py seed --name …` writes the migration for the card
-3. run that migration on the hosted database, then push the backend
-4. `scripts/pieces.py import content/practice/<pattern>.jsonl --batch … --db hosted`,
-   then `publish --batch …`: the exercises go live. The app needs no update.
+1. Renew what the tests know of the live content.
+   For a new card:
+   - the number of cards, 36: `tests/test_grammar.py` (twice, and by level),
+     `tests/test_grammar_v2.py`, `tests/test_grammar_checks.py`,
+     `tests/test_pieces_models.py` (twice; a card has 1 scene, 2 examples and 4
+     exercises), `tests/test_pieces_service.py`, `tests/test_pieces_tools.py`
+     (252 there is 7 pieces for each card; with a new card at A0 the `position`
+     further down goes up, too)
+   - one less, 35: `tests/test_grammar_path.py`
+   - patterns the tutor doesn't listen for, 10, and all patterns, 39:
+     `tests/test_brain_sql.py`
+   - core rules of a level, if its step says `core`: `tests/test_grammar_checks.py`
+
+   For a fuller version of a live card (`question.word`, `case.pronoun`):
+   - its new rule text in `tests/snapshots/grammar_content_2026_12_18.json`
+
+   For both, what the apps get, byte for byte:
+   `FREEZE=1 uv run pytest tests/test_frozen_answers.py tests/test_todays_app.py`
+2. `uv run python scripts/pieces.py seed --name grammar_…` writes the migration
+   for the cards and the snapshot. Then `uv run pytest` passes.
+3. Run that migration on the hosted database, then push the backend.
+4. `uv run python scripts/pieces.py import content/practice/<pattern>.jsonl --batch
+   <pattern> --db hosted`, then `… publish --batch <pattern> --db hosted`: the
+   exercises go live. The app needs no update.
+
+A new card reaches every app that has the Grammatik, older ones too, as new
+cards always did.
 
 A card that isn't good enough: delete its two files, its row in `path.json` and
-its pattern.
+its pattern in `app/brain/catalog.py`.

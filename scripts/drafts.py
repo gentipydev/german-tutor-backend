@@ -87,16 +87,17 @@ def approve(key: str) -> int:
     if new:
         BRAIN.write_text(drafts.without_mark(BRAIN.read_text(encoding="utf-8"), key),
                          encoding="utf-8")
-    print("\n".join(["moved to " + " and ".join(files), "", "Next:"] + [
-        f"{n}. {what}" for n, what in enumerate([
-            "uv run pytest tests/test_grammar.py tests/test_grammar_checks.py "
-            "tests/test_brain_sql.py: the numbers of cards and patterns in them go up"
-            if new else "uv run pytest tests/test_grammar.py",
-            "uv run python scripts/pieces.py seed --name grammar_" + key.replace(".", "_"),
-            "the migration that writes, then the backend",
-            f"uv run python scripts/pieces.py import content/practice/{key}.jsonl "
-            f"--batch {key} --db hosted",
-            f"uv run python scripts/pieces.py publish --batch {key} --db hosted"], 1)]))
+    name = "grammar_" + key.replace(".", "_")
+    print("\n".join([
+        "moved to " + " and ".join(files), "",
+        "Next (content/drafts/README.md has more):",
+        "1. renew what the tests know of the live content: " + (
+            "the numbers of cards and patterns, and " if new else "") + "the recorded answers",
+        f"2. uv run python scripts/pieces.py seed --name {name}, then uv run pytest",
+        "3. that migration on the hosted database, then the backend",
+        f"4. uv run python scripts/pieces.py import content/practice/{key}.jsonl "
+        f"--batch {key} --db hosted",
+        f"5. uv run python scripts/pieces.py publish --batch {key} --db hosted"]))
     return 0
 
 

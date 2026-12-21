@@ -18,6 +18,8 @@ ROOT = Path(__file__).resolve().parents[1]
 UNITS = [checks.unit_of(t) for t in repo_topics() if t.fields["level"] in ("A0", "A1", "A2")]
 ALL = drafts.drafts()
 CARDS = [c.pattern_key for c in repo_cards()]
+# (Whichever drafts are left: approving one breaks nothing here.)
+NEW = [d.key for d in ALL if d.new]
 
 
 def test_the_drafts_hold_every_rule_of_the_live_content():
@@ -25,10 +27,7 @@ def test_the_drafts_hold_every_rule_of_the_live_content():
     assert [f"{i.path}: {i.message}" for i in report.errors + report.warnings] == []
 
 
-def test_what_was_asked_for_is_there():
-    assert set(DRAFTS) == {"pronoun.subject", "phrase.polite_request", "phrase.es_gibt",
-                           "time.clock_date", "negation.nicht_position", "connector.adverb"}
-    assert {d.key for d in ALL if not d.new} == {"question.word", "case.pronoun"}
+def test_each_has_a_short_rule_and_two_rounds_of_exercises():
     for d in ALL:
         # Two rounds at the level it is learnt at (a fuller card brings them on
         # top of what is live).
@@ -36,13 +35,16 @@ def test_what_was_asked_for_is_there():
         assert len(d.card.fields["rule_de"]) <= 200, d.key
         for banned in ("falsch", "Fehler", "wrong", "mistake", "→"):
             assert banned not in d.card.fields["rule_de"] + d.card.fields["rule_en"]
-    # All persons, in both cases.
-    [pronouns] = [d for d in ALL if d.key == "case.pronoun"]
-    answers = {p["data"]["options"][0] for p in pronouns.practice if p["type"] == "gap"}
-    assert {"sie", "ihr", "es", "uns", "euch", "ihnen", "Sie", "Ihnen"} <= answers
-    [questions] = [d for d in ALL if d.key == "question.word"]
-    answers = {p["data"]["options"][0] for p in questions.practice if p["type"] == "gap"}
-    assert {"Wen", "Wem", "Warum", "Wie viel", "Wie viele", "Wie oft", "Wie lange"} <= answers
+
+
+@pytest.mark.parametrize("key,forms", [
+    ("case.pronoun", {"sie", "ihr", "es", "uns", "euch", "ihnen", "Sie", "Ihnen"}),
+    ("question.word", {"Wen", "Wem", "Warum", "Wie viel", "Wie viele", "Wie oft",
+                       "Wie lange"})])
+def test_a_fuller_card_asks_for_the_forms_that_were_missing(key, forms):
+    for d in ALL:
+        if d.key == key:
+            assert forms <= {p["data"]["options"][0] for p in d.practice if p["type"] == "gap"}
 
 
 def test_ids_that_are_there_stay():
@@ -84,7 +86,7 @@ def test_their_sentences_are_nowhere_but_in_the_drafts():
     app's fixtures are made of."""
     new = {t for d in ALL for p in d.practice for t in drafts.german(p["type"], p["data"])}
     new |= {d.card.fields["rule_de"] for d in ALL}
-    assert len(new) > 100
+    assert new or not ALL
     for folder, pattern in (("content/grammar", "*.json"), ("content/snapshot", "**/*.json"),
                             ("content/topics", "*.json"), ("supabase/migrations", "*.sql"),
                             ("catalog", "**/*.json")):
@@ -102,22 +104,24 @@ def copy(tmp_path):
     return tmp_path / "content"
 
 
-def test_an_approved_card_is_one_of_the_live_files(copy):
-    drafts.approve("phrase.es_gibt", copy)
+@pytest.mark.parametrize("key", NEW)
+def test_an_approved_card_is_one_of_the_live_files(copy, key):
+    [place] = [p for p in drafts.places(copy) if p.step.pattern == key]
+    drafts.approve(key, copy)
     cards = [c.pattern_key for c in load_cards(copy)]
-    assert len(cards) == len(CARDS) + 1 and "phrase.es_gibt" in cards
+    assert len(cards) == len(CARDS) + 1 and key in cards
     # A level's cards stand together.
     levels = [(CATALOG | DRAFTS)[k].min_level for k in cards]
     assert levels == sorted(levels, key=checks.LEVELS.index)
     steps = load(copy / "path.json")
     at = [s.pattern for s in steps]
-    assert at.index("negation.nicht_kein") < at.index("phrase.es_gibt")
-    assert at.index("phrase.es_gibt") + 1 == at.index("article.possessive")
+    assert at.index(key) + 1 == at.index(place.before)
+    assert all(at.index(need) < at.index(key) for need in place.step.needs)
     waiting = [d.key for d in drafts.drafts(copy)]
-    assert "phrase.es_gibt" not in waiting and len(waiting) == len(ALL) - 1
-    assert (copy / "practice" / "phrase.es_gibt.jsonl").is_file()
+    assert key not in waiting and len(waiting) == len(ALL) - 1
+    assert (copy / "practice" / f"{key}.jsonl").is_file()
     # The path with it, and the drafts that are left, is still right.
-    assert checks.path_report(steps, cards, UNITS, drafts=["phrase.es_gibt"]).errors == ()
+    assert checks.path_report(steps, cards, UNITS, drafts=[key]).errors == ()
 
 
 def test_all_of_them_approved_one_after_the_other(copy):
@@ -125,14 +129,15 @@ def test_all_of_them_approved_one_after_the_other(copy):
         drafts.approve(key, copy)
     assert drafts.drafts(copy) == () and drafts.places(copy) == ()
     cards = [c.pattern_key for c in load_cards(copy)]
-    assert len(cards) == len(CARDS) + len(DRAFTS)
+    assert len(cards) == len(CARDS) + len(NEW)
     steps = load(copy / "path.json")
     assert checks.path_report(steps, cards, UNITS, drafts=list(DRAFTS)).errors == ()
     assert [s.pattern for s in steps] == [
         s.pattern for s in drafts.with_drafts(repo_path(), drafts.places())]
     # A fuller card takes the place of the one that was there.
-    raw = json.loads((copy / "grammar" / "question.word.json").read_text(encoding="utf-8"))
-    assert "wie oft" in raw["rule_de"]
+    for d in ALL:
+        raw = json.loads((copy / "grammar" / f"{d.key}.json").read_text(encoding="utf-8"))
+        assert raw["rule_de"] == d.card.fields["rule_de"]
 
 
 def test_a_card_that_isnt_a_draft_cant_be_approved(copy):
@@ -140,14 +145,15 @@ def test_a_card_that_isnt_a_draft_cant_be_approved(copy):
         drafts.approve("case.accusative", copy)
 
 
-def test_the_mark_goes_from_its_pattern_alone():
+@pytest.mark.parametrize("key", NEW)
+def test_the_mark_goes_from_its_pattern_alone(key):
     source = (ROOT / "app" / "brain" / "catalog.py").read_text(encoding="utf-8")
-    out = drafts.without_mark(source, "phrase.es_gibt")
+    out = drafts.without_mark(source, key)
     assert out.count("draft=True") == source.count("draft=True") - 1
     space: dict = {}
     exec(compile(out, "catalog.py", "exec"), space)  # noqa: S102 (our own file)
-    assert "phrase.es_gibt" in space["CATALOG"] and "phrase.es_gibt" not in space["DRAFTS"]
-    assert set(space["DRAFTS"]) == set(DRAFTS) - {"phrase.es_gibt"}
+    assert key in space["CATALOG"] and key not in space["DRAFTS"]
+    assert set(space["DRAFTS"]) == set(DRAFTS) - {key}
     assert space["KEYS"] == KEYS
     with pytest.raises(ValueError, match="isn't marked"):
-        drafts.without_mark(out, "phrase.es_gibt")
+        drafts.without_mark(out, key)
