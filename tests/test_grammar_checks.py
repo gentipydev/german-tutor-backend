@@ -43,6 +43,21 @@ def test_every_card_has_its_place():
     assert sum(s.station for s in STEPS) == 9
 
 
+def test_each_level_has_its_core_rules():
+    """What the level's check asks: every one of them, one exercise each."""
+    core = {level: [s.pattern for s in STEPS if s.core and s.level == level]
+            for level in (A0, A1, A2)}
+    assert {level: len(keys) for level, keys in core.items()} == {
+        A0: 5, A1: 14, A2: 10}
+    # Every unit's Grammatik is one; words that look like English ones aren't.
+    assert all(s.core for s in STEPS if s.station)
+    assert not any(s.core for s in STEPS if s.pattern.startswith("word_choice"))
+    # A core rule never needs one that isn't, but for "und, aber, oder, denn".
+    by = {s.pattern: s for s in STEPS}
+    assert {need for s in STEPS if s.core for need in s.needs if not by[need].core} == {
+        "connector.main"}
+
+
 def test_the_a1_rules_that_first_came_in_a2_units_come_in_a1():
     """The units' own cards (what an app from before shows) had the modal verbs,
     the separable verbs and the Perfekt in A2."""
@@ -159,10 +174,11 @@ def test_the_path_as_an_app_gets_it():
     body = path_of([], CARDS)
     first = body["steps"][0]
     assert first == {"pattern": "conjugation.sein_haben", "level": "A0", "after": "hallo",
-                     "needs": []}
+                     "needs": [], "core": True}
     assert body["steps"][at("case.accusative")] == {
         "pattern": "case.accusative", "level": "A1", "unit": "baecker",
-        "needs": ["gender.noun"]}
+        "needs": ["gender.noun"], "core": True}
+    assert "core" not in body["steps"][at("word_choice.other")]
     assert path_of([], CARDS)["version"] == body["version"]
     assert path_of([], CARDS - {"gender.noun"})["version"] != body["version"]
 

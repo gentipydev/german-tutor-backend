@@ -5,7 +5,8 @@ rules beyond their cards: the content set `grammar.path`
 - `steps`: the rules in the order they are learnt (content/path.json). Each
   has its level, its place in the course, and the rules it needs first. Its
   place is either a unit whose Grammatik it is (`unit`), or a step of its own
-  after a unit (`after`).
+  after a unit (`after`). `core`: nobody leaves the level without it: the
+  level's check asks every one of them.
 - `exercises`: which rule each exercise of a unit tests, by the piece's id. So
   what a learner gets right or wrong in a unit counts for the rule on their
   phone. It isn't written on the steps of the topics themselves: those are the
@@ -45,20 +46,21 @@ class Step:
     topic: str  # the unit it goes with
     station: bool  # it is that unit's Grammatik; else a step after the unit
     needs: tuple[str, ...] = ()  # the rules before it
+    core: bool = False  # the level's check asks it
 
     def served(self) -> dict[str, Any]:
         return {"pattern": self.pattern, "level": self.level.value,
                 "unit" if self.station else "after": self.topic,
-                "needs": list(self.needs)}
+                "needs": list(self.needs)} | ({"core": True} if self.core else {})
 
 
 def step_of(raw: dict[str, Any]) -> Step:
     places = {"unit", "after"} & set(raw)
-    if len(places) != 1 or set(raw) - {"pattern", "level", "unit", "after", "needs"}:
+    if len(places) != 1 or set(raw) - {"pattern", "level", "unit", "after", "needs", "core"}:
         raise ValueError(f"a step has a pattern, a level and one place: {raw}")
     place = places.pop()
     return Step(raw["pattern"], CefrLevel(raw["level"]), raw[place], place == "unit",
-                tuple(raw.get("needs", ())))
+                tuple(raw.get("needs", ())), raw.get("core", False))
 
 
 def load(path: Path = FILE) -> tuple[Step, ...]:
@@ -86,7 +88,7 @@ def with_cards(steps: Sequence[Step], cards: Collection[str]) -> list[Step]:
                 out += needed(by_pattern[key])
         return list(dict.fromkeys(out))
 
-    return [Step(s.pattern, s.level, s.topic, s.station, tuple(needed(s)))
+    return [Step(s.pattern, s.level, s.topic, s.station, tuple(needed(s)), s.core)
             for s in steps if s.pattern in cards]
 
 
