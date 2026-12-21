@@ -35,7 +35,8 @@ def test_the_catalog_is_right():
 
 
 # Types that are not a step of a topic: a grammar card's own parts.
-BEYOND_STEPS = {"grammar.example", "grammar.scene"}
+BEYOND_STEPS = {"grammar.example", "grammar.scene", "grammar.sort", "grammar.endings",
+                "grammar.change"}
 
 
 def test_todays_fifteen_kinds_are_version_1_of_fifteen_types():
@@ -84,7 +85,7 @@ def test_a_types_station_is_the_backends():
     assert {t.type: t.meta["station"] for t in catalog().types()
             if t.type not in BEYOND_STEPS} == STATION_OF
     # A card's own parts belong to the station their card does.
-    for name in ("grammar.example", "grammar.scene"):
+    for name in BEYOND_STEPS:
         assert catalog().get(name).meta["station"] == STATION_OF["grammar"]
 
 

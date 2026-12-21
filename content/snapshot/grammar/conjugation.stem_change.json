@@ -3,11 +3,193 @@
  "rule_de": "Manche Verben ändern bei du und er/sie/es den Vokal: fahren – du fährst, lesen – er liest, essen – sie isst.",
  "rule_en": "Some verbs change their vowel with du and er/sie/es: fahren – du fährst, lesen – er liest, essen – sie isst.",
  "row": {
-  "position": 7,
+  "position": 3,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.conjugation.stem_change.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.stem_change"
+   },
+   "data": {
+    "pin": "v",
+    "frames": [
+     {
+      "en": "I go by bus.",
+      "chip": "ich",
+      "show": {
+       "de": "ich: a, wie in fahren",
+       "en": "ich: a, as in fahren",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Ich"
+        },
+        {
+         "at": 1,
+         "word": "f[a]hre"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "p"
+       },
+       {
+        "t": "fahre",
+        "id": "v"
+       },
+       {
+        "t": "mit",
+        "id": "m"
+       },
+       {
+        "t": "dem",
+        "id": "d"
+       },
+       {
+        "t": "Bus.",
+        "id": "b"
+       }
+      ]
+     },
+     {
+      "en": "You go by bus.",
+      "chip": "du",
+      "show": {
+       "de": "du: Aus a wird ä.",
+       "en": "du: a becomes ä.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Du"
+        },
+        {
+         "at": 1,
+         "word": "f[ä]hrst"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Du",
+        "id": "p"
+       },
+       {
+        "t": "fährst",
+        "id": "v"
+       },
+       {
+        "t": "mit",
+        "id": "m"
+       },
+       {
+        "t": "dem",
+        "id": "d"
+       },
+       {
+        "t": "Bus.",
+        "id": "b"
+       }
+      ]
+     },
+     {
+      "en": "He goes by bus.",
+      "chip": "er, sie",
+      "show": {
+       "de": "er, sie, es: auch ä",
+       "en": "er, sie, es: ä too",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Er"
+        },
+        {
+         "at": 1,
+         "word": "f[ä]hrt"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Er",
+        "id": "p"
+       },
+       {
+        "t": "fährt",
+        "id": "v"
+       },
+       {
+        "t": "mit",
+        "id": "m"
+       },
+       {
+        "t": "dem",
+        "id": "d"
+       },
+       {
+        "t": "Bus.",
+        "id": "b"
+       }
+      ]
+     },
+     {
+      "en": "We go by bus.",
+      "chip": "wir",
+      "show": {
+       "de": "wir, ihr, sie: wieder a",
+       "en": "wir, ihr, sie: a again",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wir"
+        },
+        {
+         "at": 1,
+         "word": "f[a]hren"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Wir",
+        "id": "p"
+       },
+       {
+        "t": "fahren",
+        "id": "v"
+       },
+       {
+        "t": "mit",
+        "id": "m"
+       },
+       {
+        "t": "dem",
+        "id": "d"
+       },
+       {
+        "t": "Bus.",
+        "id": "b"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.conjugation.stem_change.grammar.example.1",
    "type": "grammar.example",
@@ -64,6 +246,21 @@
    },
    "data": {
     "en": "My brother likes pizza.",
+    "show": {
+     "de": "essen: er isst",
+     "en": "essen: er isst",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Bruder"
+      },
+      {
+       "at": 2,
+       "word": "[i]sst"
+      }
+     ]
+    },
     "options": [
      "isst",
      "esst",
@@ -86,6 +283,21 @@
    },
    "data": {
     "en": "Do you speak German?",
+    "show": {
+     "de": "sprechen: du sprichst",
+     "en": "sprechen: du sprichst",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "du"
+      },
+      {
+       "at": 0,
+       "word": "Spr[i]chst"
+      }
+     ]
+    },
     "options": [
      "Sprichst",
      "Sprechst",
@@ -108,6 +320,21 @@
    },
    "data": {
     "en": "Anna reads the paper every day.",
+    "show": {
+     "de": "lesen: sie liest",
+     "en": "lesen: sie liest",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Anna"
+      },
+      {
+       "at": 1,
+       "word": "l[ie]st"
+      }
+     ]
+    },
     "options": [
      "liest",
      "lest",
@@ -130,6 +357,21 @@
    },
    "data": {
     "en": "Where are you going in the summer?",
+    "show": {
+     "de": "fahren: du fährst",
+     "en": "fahren: du fährst",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "du"
+      },
+      {
+       "at": 1,
+       "word": "f[ä]hrst"
+      }
+     ]
+    },
     "options": [
      "fährst",
      "fahrst",

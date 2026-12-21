@@ -3,11 +3,151 @@
  "rule_de": "Perfekt = haben oder sein + Partizip. Verben der Bewegung und der Veränderung (gehen, fahren, kommen) nehmen sein, fast alle anderen haben.",
  "rule_en": "Perfekt = haben or sein + participle. Verbs of movement or change (gehen, fahren, kommen) take sein; almost all others take haben.",
  "row": {
-  "position": 4,
+  "position": 19,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.tense.perfekt_auxiliary.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I went home.",
+      "chip": "gehen",
+      "show": {
+       "de": "Bewegung: sein",
+       "en": "Movement: sein",
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "bin"
+        },
+        {
+         "at": 4,
+         "word": "gegangen"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "bin",
+        "id": "h"
+       },
+       {
+        "t": "nach",
+        "id": "p"
+       },
+       {
+        "t": "Hause",
+        "id": "o"
+       },
+       {
+        "t": "gegangen.",
+        "id": "v"
+       }
+      ]
+     },
+     {
+      "en": "I ate at home.",
+      "chip": "essen",
+      "show": {
+       "de": "Fast alle anderen Verben: haben",
+       "en": "Almost all other verbs: haben",
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "habe"
+        },
+        {
+         "at": 4,
+         "word": "gegessen"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "habe",
+        "id": "h"
+       },
+       {
+        "t": "zu",
+        "id": "p"
+       },
+       {
+        "t": "Hause",
+        "id": "o"
+       },
+       {
+        "t": "gegessen.",
+        "id": "v"
+       }
+      ]
+     },
+     {
+      "en": "I fell asleep at home.",
+      "chip": "einschlafen",
+      "show": {
+       "de": "Veränderung: sein",
+       "en": "A change: sein",
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "bin"
+        },
+        {
+         "at": 4,
+         "word": "eingeschlafen"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "bin",
+        "id": "h"
+       },
+       {
+        "t": "zu",
+        "id": "p"
+       },
+       {
+        "t": "Hause",
+        "id": "o"
+       },
+       {
+        "t": "eingeschlafen.",
+        "id": "v"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.tense.perfekt_auxiliary.grammar.example.1",
    "type": "grammar.example",
@@ -66,6 +206,21 @@
    },
    "data": {
     "en": "We went by train.",
+    "show": {
+     "de": "fahren, eine Bewegung: sein",
+     "en": "fahren is a movement: sein",
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "sind"
+      },
+      {
+       "at": 5,
+       "word": "gefahren"
+      }
+     ]
+    },
     "options": [
      "sind",
      "haben",
@@ -88,6 +243,21 @@
    },
    "data": {
     "en": "I drank a coffee.",
+    "show": {
+     "de": "trinken, keine Bewegung: haben",
+     "en": "trinken isn't a movement: haben",
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "habe"
+      },
+      {
+       "at": 4,
+       "word": "getrunken"
+      }
+     ]
+    },
     "options": [
      "habe",
      "bin",
@@ -110,6 +280,21 @@
    },
    "data": {
     "en": "She came to Berlin yesterday.",
+    "show": {
+     "de": "kommen, eine Bewegung: sein",
+     "en": "kommen is a movement: sein",
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "ist"
+      },
+      {
+       "at": 5,
+       "word": "gekommen"
+      }
+     ]
+    },
     "options": [
      "ist",
      "hat",
@@ -132,6 +317,21 @@
    },
    "data": {
     "en": "He got up late.",
+    "show": {
+     "de": "aufstehen, eine Veränderung: sein",
+     "en": "aufstehen is a change: sein",
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "ist"
+      },
+      {
+       "at": 3,
+       "word": "aufgestanden"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Er ist spät aufgestanden.",

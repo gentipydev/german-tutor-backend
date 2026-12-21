@@ -146,9 +146,11 @@ A grammar card is built as a topic is: a row of its own, and pieces in
 order. It shows in the app under Grammatik (the menu), in a unit that names
 its pattern, in Heute and in the review.
 
-A card always has **exactly two examples, then three or four exercises**.
+A card may begin with **one scene**, then always has **exactly two examples,
+then three or four exercises**. What a round asks beyond those isn't part of
+the card ("More to practise", below).
 
-A card needs a pattern of the brain's catalog that counts from A1 or A2
+A card needs a pattern of the brain's catalog that counts from A0, A1 or A2
 (`app/brain/catalog.py`), and there is one card per pattern. **Today every
 such pattern already has its card**: so in the dashboard you change cards
 (a rule's wording, an example, an exercise); a card for a new pattern needs
@@ -158,7 +160,7 @@ the pattern first, which is a change in the backend.
 
    | column | |
    |---|---|
-   | `pattern_key` | the pattern it explains, from the brain's catalog (`case.accusative`). One card per pattern; only patterns that count from A1 or A2 can have one. It never changes. |
+   | `pattern_key` | the pattern it explains, from the brain's catalog (`case.accusative`). One card per pattern; only patterns that count from A0, A1 or A2 can have one. It never changes. |
    | `position` | its place in the list, **from 1000** (the repo's cards use the numbers from 0) |
    | `rule_de` | the rule in one or two German sentences |
    | `rule_en` | the same in English |
@@ -184,8 +186,8 @@ the pattern first, which is a change in the backend.
    the card's, so they can be found by it.
 
 4. **Put them in order**, in `grammar_card_pieces`: one row per piece with
-   `pattern_key`, `position` (from 0), `piece_id` and `role`: `example`
-   for the two examples (positions 0 and 1), `exercise` for the rest.
+   `pattern_key`, `position` (from 0), `piece_id` and `role`: `scene` for a
+   scene (first), `example` for the two examples, `exercise` for the rest.
 
 5. **Publish** the pieces, then the card (`status` = `published`). The
    backend checks the whole card (a minute); `grammar_cards_problems` says
@@ -200,6 +202,29 @@ then change `piece_id` in the card's row of `grammar_card_pieces`.
 
 A card's pieces are free pieces: a `words` or a `dialogue` can't be put
 into a card.
+
+### The scene
+
+A `grammar.scene` is the rule as a sentence to play with: the same sentence in
+two to six states (`frames`), one per chip. A word with the same `id` in two
+states is the same word: it travels to its new place, and letters that change
+roll over by themselves. `catalog/types/grammar.scene/v1/examples/valid/` has
+one of every kind of motion.
+
+- `pin`: the word that never moves (the verb, as the others trade places).
+- `join`: a word written together with the next (`"an"` + `"rufen"`), so that
+  the prefix can travel by itself.
+- `show`: what the rule does in that state, and why (IMPORT.md has the signs).
+
+### More to practise
+
+A round asks six exercises, and each time others. They come from every live
+piece that has the card's `pattern_key`, a `level` (A0, A1 or A2) and the tag
+`practice`. To add one of your own: a row in `pieces` of type `gap`, `build`,
+`choice`, `article`, `grammar.sort`, `grammar.endings` or `grammar.change`, with
+these three filled in; publish it, and it is under its rule in a minute or
+two. To take one away (yours or one of the content pipeline's), set its
+`status` to `retired`.
 
 ## What an edit does to learners
 

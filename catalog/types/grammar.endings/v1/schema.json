@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/grammar.endings/v1/schema.json",
+  "title": "Endungen",
+  "description": "A small table: the same word beside three to six others, its ending to choose in every row (ich lern-e, du lern-st).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "word",
+    "en",
+    "rows",
+    "offer"
+  ],
+  "properties": {
+    "word": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 30,
+      "description": "The word the table is about, as a dictionary has it (\"lernen\")."
+    },
+    "en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60,
+      "description": "What it means, for the help levels (A0 and A1)."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/definitions/row"
+      },
+      "description": "The rows, in the order they are asked."
+    },
+    "offer": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12
+      },
+      "description": "What there is to choose from in every row, in the order shown."
+    },
+    "why": {
+      "$ref": "#/definitions/why",
+      "description": "What decides, shown at the end."
+    }
+  },
+  "definitions": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "who",
+        "form"
+      ],
+      "properties": {
+        "who": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16,
+          "description": "What it goes with (\"ich\", \"der\")."
+        },
+        "form": {
+          "type": "string",
+          "pattern": "^[A-Za-zÄÖÜäöüß ]{0,24}\\[[A-Za-zÄÖÜäöüß]{1,12}\\][A-Za-zÄÖÜäöüß ]{0,24}$",
+          "description": "The form, the part to choose in [brackets] (\"lern[st]\", \"f[ä]hrst\", \"[bist]\")."
+        }
+      }
+    },
+    "why": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "en"
+      ],
+      "properties": {
+        "de": {
+          "$ref": "#/definitions/reason",
+          "description": "In a few German words (\"Bewegung: sein\")."
+        },
+        "en": {
+          "$ref": "#/definitions/reason",
+          "description": "The same in English, for the help levels (A0 and A1)."
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[^→⇒➔]{1,80}$",
+      "description": "No arrows: the app's font has none."
+    }
+  }
+}

@@ -96,8 +96,10 @@ The backend serves steps through its Pydantic models
   `pieces_of_its_format` in `checks.py`: the same order in both).
   `tests/test_pieces_models.py` then holds the model and the files
   together: add the type to nothing, it reads the catalog.
-- **A type that is not a step of a topic** (a grammar card's example): it
-  needs no step model. It is served by its composition's own code.
+- **A type that is not a step of a topic** (a grammar card's scene, its own
+  exercises): it needs no step model. It is served by its composition's own
+  code, as the data its checks let through; name it in
+  `tests/test_pieces_models.py` `WITHOUT_A_MODEL`.
 - **A new version**: either teach the models the new version, or write a
   converter (step 4) so that `v<n>` data can be given as the version the
   models hold (`app/pieces/live.py` `MODELLED`).

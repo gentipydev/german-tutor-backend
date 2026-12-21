@@ -1,0 +1,40 @@
+{
+  "title": "A0: the six endings (conjugation.ending)",
+  "level": "A0",
+  "data": {
+    "word": "lernen",
+    "en": "to learn",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "lern[e]"
+      },
+      {
+        "who": "du",
+        "form": "lern[st]"
+      },
+      {
+        "who": "er, sie, es",
+        "form": "lern[t]"
+      },
+      {
+        "who": "wir",
+        "form": "lern[en]"
+      },
+      {
+        "who": "ihr",
+        "form": "lern[t]"
+      },
+      {
+        "who": "sie, Sie",
+        "form": "lern[en]"
+      }
+    ],
+    "offer": [
+      "e",
+      "st",
+      "t",
+      "en"
+    ]
+  }
+}

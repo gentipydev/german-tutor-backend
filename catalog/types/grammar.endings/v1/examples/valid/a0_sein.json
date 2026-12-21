@@ -1,0 +1,32 @@
+{
+  "title": "A0: whole forms (conjugation.sein_haben)",
+  "level": "A0",
+  "data": {
+    "word": "sein",
+    "en": "to be",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "[bin]"
+      },
+      {
+        "who": "du",
+        "form": "[bist]"
+      },
+      {
+        "who": "er, sie, es",
+        "form": "[ist]"
+      },
+      {
+        "who": "wir",
+        "form": "[sind]"
+      }
+    ],
+    "offer": [
+      "bin",
+      "bist",
+      "ist",
+      "sind"
+    ]
+  }
+}

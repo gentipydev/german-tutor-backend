@@ -1,0 +1,44 @@
+{
+  "title": "The right ending isn't offered",
+  "level": null,
+  "data": {
+    "word": "lernen",
+    "en": "to learn",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "lern[e]"
+      },
+      {
+        "who": "du",
+        "form": "lern[st]"
+      },
+      {
+        "who": "er, sie, es",
+        "form": "lern[t]"
+      },
+      {
+        "who": "wir",
+        "form": "lern[en]"
+      },
+      {
+        "who": "ihr",
+        "form": "lern[t]"
+      },
+      {
+        "who": "sie, Sie",
+        "form": "lern[en]"
+      }
+    ],
+    "offer": [
+      "e",
+      "t",
+      "en"
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "the_right_one_is_offered",
+    "path": "rows[1].form"
+  }
+}

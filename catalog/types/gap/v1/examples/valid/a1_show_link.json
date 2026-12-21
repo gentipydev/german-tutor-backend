@@ -1,0 +1,28 @@
+{
+  "title": "A1: with what the rule does, shown after the answer (case.dative_preposition)",
+  "level": "A1",
+  "data": {
+    "sentence": "Ich fahre mit ___ Bus.",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ],
+    "en": "I'm going by bus.",
+    "show": {
+      "sign": "link",
+      "words": [
+        {
+          "at": 2,
+          "word": "mit"
+        },
+        {
+          "at": 3,
+          "word": "d[em]"
+        }
+      ],
+      "de": "mit + Dativ",
+      "en": "mit takes the dative"
+    }
+  }
+}

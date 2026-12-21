@@ -4,7 +4,12 @@ goes into Nico's prompt, a whisper or a delegation answer.
 
 `label_de` and `description_de` are for the learner's notebook only
 (app/notebook): German, never addressing the learner with du or Sie (example
-sentences may), German quotation marks. They never reach a prompt."""
+sentences may), German quotation marks. They never reach a prompt.
+
+A pattern can also be there for its grammar card alone (`heard=False`,
+2026-12-21): a topic of A0 to A2 that is explained and practised under
+Grammatik, but that the analyzer isn't told about, so what the tutor hears in
+a call is classified exactly as before."""
 
 import re
 from dataclasses import dataclass
@@ -28,13 +33,15 @@ class MistakePattern:
     # The notebook's German name and explanation (empty for OTHER, never shown).
     label_de: str = ""
     description_de: str = ""
+    # Whether the analyzer may pick it (KEYS). False: only a grammar card.
+    heard: bool = True
 
     @property
     def category(self) -> str:
         return self.key.split(".", 1)[0]
 
 
-A1, A2, B1 = CefrLevel.A1, CefrLevel.A2, CefrLevel.B1
+A0, A1, A2, B1 = CefrLevel.A0, CefrLevel.A1, CefrLevel.A2, CefrLevel.B1
 
 _PATTERNS = [
     MistakePattern("word_order.verb_second", "the verb comes second in a main clause: "
@@ -168,10 +175,62 @@ _PATTERNS = [
                    description_de="würde, hätte, wäre und könnte für Wünsche und höfliche "
                    "Bitten."),
     MistakePattern(OTHER, "another mistake", None),
+    # ---- For their grammar cards alone (heard=False) ----
+    MistakePattern("conjugation.sein_haben", "the forms of sein and haben: 'ich bin', "
+                   "'du hast'", A0, heard=False,
+                   label_de="sein und haben",
+                   description_de="Zwei Verben mit eigenen Formen: „ich bin“, „du bist“, "
+                   "„er ist“; „ich habe“, „du hast“, „er hat“."),
+    MistakePattern("question.word", "the question words: wer, was, wo, wohin, woher, "
+                   "wann, wie, warum", A0, heard=False,
+                   label_de="wer, was, wo, wann?",
+                   description_de="Das Fragewort fragt nach einem Teil des Satzes: „Wo“ "
+                   "nach dem Ort, „Wann“ nach der Zeit, „Wer“ nach der Person."),
+    MistakePattern("conjugation.imperative", "the imperative: 'Komm!', 'Kommt!', "
+                   "'Kommen Sie!'", A1, heard=False,
+                   label_de="Imperativ",
+                   description_de="Bitten und Aufforderungen: „Komm!“, „Kommt!“, "
+                   "„Kommen Sie!“."),
+    MistakePattern("article.possessive", "the possessive articles: mein, dein, sein, ihr, "
+                   "unser, euer", A1, heard=False,
+                   label_de="mein, dein, sein, ihr",
+                   description_de="Wem etwas gehört, zeigt der Stamm; die Endung passt "
+                   "zum Nomen: „mein Bruder“, „meine Schwester“."),
+    MistakePattern("connector.main", "und, aber, oder and denn join two main clauses: the "
+                   "verb stays second", A1, heard=False,
+                   label_de="und, aber, oder, denn",
+                   description_de="Vier Wörter verbinden zwei Hauptsätze. Das Verb bleibt "
+                   "auf Position 2: „…, denn ich bin müde.“"),
+    MistakePattern("tense.war_hatte", "the past of sein and haben: 'ich war', 'ich hatte'",
+                   A1, heard=False,
+                   label_de="war und hatte",
+                   description_de="Bei sein und haben nimmt man meist das Präteritum: "
+                   "„Ich war müde.“ „Ich hatte keine Zeit.“"),
+    MistakePattern("comparison.form", "comparison: 'größer als', 'am größten'", A2,
+                   heard=False,
+                   label_de="größer, am größten",
+                   description_de="Der Komparativ hat -er, oft mit Umlaut: „größer als“. "
+                   "Der Superlativ hat am und -sten: „am größten“."),
+    MistakePattern("tense.modal_past", "the past of modal verbs: 'konnte', 'musste', "
+                   "'wollte'", A2, heard=False,
+                   label_de="konnte, musste, wollte",
+                   description_de="Modalverben stehen in der Vergangenheit im "
+                   "Präteritum, ohne Umlaut: „Ich konnte nicht kommen.“"),
+    MistakePattern("preposition.verb", "verbs with a fixed preposition: 'warten auf', "
+                   "'denken an'", A2, heard=False,
+                   label_de="warten auf, denken an",
+                   description_de="Manche Verben haben eine feste Präposition: „Ich warte "
+                   "auf den Bus.“ „Ich denke an dich.“"),
+    MistakePattern("article.dieser", "dieser, jeder and welcher take the endings of der, "
+                   "die, das", A2, heard=False,
+                   label_de="dieser, jeder, welcher",
+                   description_de="Die drei haben die Endungen von der, die, das: „dieser "
+                   "Tisch“, „diese Lampe“, „dieses Buch“."),
 ]
 
 CATALOG: dict[str, MistakePattern] = {p.key: p for p in _PATTERNS}
-KEYS: tuple[str, ...] = tuple(CATALOG)
+# What the analyzer may pick.
+KEYS: tuple[str, ...] = tuple(p.key for p in _PATTERNS if p.heard)
 
 _LEVELS = list(CefrLevel)
 

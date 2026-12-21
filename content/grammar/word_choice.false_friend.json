@@ -4,6 +4,144 @@
  "rule_en": "Some German words look English but mean something else: bekommen means 'get', not 'become'. Chef means 'boss', not 'chef'.",
  "pieces": [
   {
+   "id": "grammar.word_choice.false_friend.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "bekommen",
+      "en": "I'm getting a letter.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "bekomme"
+       },
+       {
+        "id": "a",
+        "t": "einen"
+       },
+       {
+        "id": "n",
+        "t": "Brief."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "bekomme"
+        }
+       ],
+       "de": "bekommen heißt „get“, nicht „become“.",
+       "en": "bekommen means 'get', not 'become'."
+      }
+     },
+     {
+      "chip": "werden",
+      "en": "I'm becoming a doctor.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "werde"
+       },
+       {
+        "id": "n",
+        "t": "Arzt."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "werde"
+        }
+       ],
+       "de": "„become“ heißt werden.",
+       "en": "'become' is werden."
+      }
+     },
+     {
+      "chip": "der Chef",
+      "en": "That's my boss.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Das"
+       },
+       {
+        "id": "v",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "mein"
+       },
+       {
+        "id": "n",
+        "t": "Chef."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Chef"
+        }
+       ],
+       "de": "der Chef heißt „boss“.",
+       "en": "der Chef means 'boss'."
+      }
+     },
+     {
+      "chip": "der Koch",
+      "en": "That's the chef.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Das"
+       },
+       {
+        "id": "v",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "der"
+       },
+       {
+        "id": "n",
+        "t": "Koch."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Koch"
+        }
+       ],
+       "de": "„chef“ heißt der Koch.",
+       "en": "'chef' is der Koch."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.word_choice.false_friend.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -42,7 +180,18 @@
      "I'm getting a letter.",
      "I'm becoming a letter.",
      "I'm writing a letter."
-    ]
+    ],
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "getting"
+      }
+     ],
+     "de": "bekommen heißt „get“.",
+     "en": "bekommen means 'get'."
+    }
    }
   },
   {
@@ -57,7 +206,18 @@
      "bekommen",
      "kommen"
     ],
-    "en": "Which word means 'become'?"
+    "en": "Which word means 'become'?",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "werden"
+      }
+     ],
+     "de": "„become“ heißt werden.",
+     "en": "'become' is werden."
+    }
    }
   },
   {
@@ -72,7 +232,18 @@
      "bekommen",
      "kommen"
     ],
-    "en": "I'd like to become a doctor."
+    "en": "I'd like to become a doctor.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "werden"
+      }
+     ],
+     "de": "Arzt werden: „become a doctor“",
+     "en": "Arzt werden: 'become a doctor'"
+    }
    }
   },
   {
@@ -86,7 +257,18 @@
      "the boss",
      "the cook",
      "the waiter"
-    ]
+    ],
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "boss"
+      }
+     ],
+     "de": "der Chef heißt „boss“.",
+     "en": "der Chef means 'boss'."
+    }
    }
   }
  ]

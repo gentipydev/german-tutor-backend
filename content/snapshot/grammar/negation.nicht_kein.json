@@ -3,11 +3,142 @@
  "rule_de": "kein verneint ein Nomen mit ein oder ohne Artikel: Ich habe kein Auto. Alles andere verneint nicht: Ich komme nicht.",
  "rule_en": "kein negates a noun with ein or without an article: Ich habe kein Auto. Everything else is negated with nicht: Ich komme nicht.",
  "row": {
-  "position": 15,
+  "position": 9,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.negation.nicht_kein.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_kein"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "That's a car.",
+      "chip": "ein",
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "ein",
+        "id": "e"
+       },
+       {
+        "t": "Auto.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's not a car.",
+      "chip": "kein",
+      "show": {
+       "de": "Vor einem Nomen: Aus ein wird kein.",
+       "en": "Before a noun: ein becomes kein.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "[k]ein"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "kein",
+        "id": "e"
+       },
+       {
+        "t": "Auto.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "The car is new.",
+      "chip": "neu",
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "Auto",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "The car isn't new.",
+      "chip": "nicht neu",
+      "show": {
+       "de": "Kein Nomen danach: nicht",
+       "en": "No noun after it: nicht",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "nicht"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "Auto",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "nicht",
+        "id": "e"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.negation.nicht_kein.grammar.example.1",
    "type": "grammar.example",
@@ -64,6 +195,21 @@
    },
    "data": {
     "en": "I have no time.",
+    "show": {
+     "de": "Vor dem Nomen: keine Zeit",
+     "en": "Before the noun: keine Zeit",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "keine"
+      },
+      {
+       "at": 3,
+       "word": "Zeit"
+      }
+     ]
+    },
     "options": [
      "keine",
      "nicht",
@@ -86,6 +232,17 @@
    },
    "data": {
     "en": "That isn't expensive.",
+    "show": {
+     "de": "teuer ist kein Nomen: nicht",
+     "en": "teuer isn't a noun: nicht",
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "nicht"
+      }
+     ]
+    },
     "options": [
      "nicht",
      "kein",
@@ -108,6 +265,21 @@
    },
    "data": {
     "en": "We don't have any children.",
+    "show": {
+     "de": "Vor dem Nomen: keine Kinder",
+     "en": "Before the noun: keine Kinder",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "keine"
+      },
+      {
+       "at": 3,
+       "word": "Kinder"
+      }
+     ]
+    },
     "options": [
      "keine",
      "nicht",
@@ -130,6 +302,17 @@
    },
    "data": {
     "en": "He isn't working today.",
+    "show": {
+     "de": "Hier wird das Verb verneint: nicht",
+     "en": "Here the verb is negated: nicht",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "nicht"
+      }
+     ]
+    },
     "options": [
      "nicht",
      "kein",

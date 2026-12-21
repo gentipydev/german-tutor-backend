@@ -1,0 +1,492 @@
+{
+ "pattern_key": "conjugation.sein_haben",
+ "rule_de": "sein und haben sind besonders wichtig und haben eigene Formen: ich bin, du bist, er ist, wir sind; ich habe, du hast, er hat, wir haben.",
+ "rule_en": "sein (to be) and haben (to have) matter most and have forms of their own: ich bin, du bist, er ist, wir sind; ich habe, du hast, er hat, wir haben.",
+ "row": {
+  "position": 0,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.conjugation.sein_haben.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.sein_haben"
+   },
+   "data": {
+    "pin": "s",
+    "frames": [
+     {
+      "en": "I'm here and have time.",
+      "chip": "ich",
+      "show": {
+       "de": "ich bin, ich habe",
+       "en": "I am, I have",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "bin"
+        },
+        {
+         "at": 4,
+         "word": "habe"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "p"
+       },
+       {
+        "t": "bin",
+        "id": "s"
+       },
+       {
+        "t": "hier",
+        "id": "x"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "habe",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "You're here and have time.",
+      "chip": "du",
+      "show": {
+       "de": "du bist, du hast",
+       "en": "you are, you have",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "bist"
+        },
+        {
+         "at": 4,
+         "word": "hast"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Du",
+        "id": "p"
+       },
+       {
+        "t": "bist",
+        "id": "s"
+       },
+       {
+        "t": "hier",
+        "id": "x"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "hast",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "He's here and has time.",
+      "chip": "er, sie",
+      "show": {
+       "de": "er ist, er hat",
+       "en": "he is, he has",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "ist"
+        },
+        {
+         "at": 4,
+         "word": "hat"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Er",
+        "id": "p"
+       },
+       {
+        "t": "ist",
+        "id": "s"
+       },
+       {
+        "t": "hier",
+        "id": "x"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "hat",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "We're here and have time.",
+      "chip": "wir",
+      "show": {
+       "de": "wir sind, wir haben",
+       "en": "we are, we have",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "sind"
+        },
+        {
+         "at": 4,
+         "word": "haben"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Wir",
+        "id": "p"
+       },
+       {
+        "t": "sind",
+        "id": "s"
+       },
+       {
+        "t": "hier",
+        "id": "x"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "haben",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "You're all here and have time.",
+      "chip": "ihr",
+      "show": {
+       "de": "ihr seid, ihr habt",
+       "en": "you (all) are, you have",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "seid"
+        },
+        {
+         "at": 4,
+         "word": "habt"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ihr",
+        "id": "p"
+       },
+       {
+        "t": "seid",
+        "id": "s"
+       },
+       {
+        "t": "hier",
+        "id": "x"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "habt",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "They're here and have time.",
+      "chip": "sie, Sie",
+      "show": {
+       "de": "sie sind, sie haben. Genauso: Sie",
+       "en": "they are, they have. The same for Sie.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "sind"
+        },
+        {
+         "at": 4,
+         "word": "haben"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Sie",
+        "id": "p"
+       },
+       {
+        "t": "sind",
+        "id": "s"
+       },
+       {
+        "t": "hier",
+        "id": "x"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "haben",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.sein_haben.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.sein_haben"
+   },
+   "data": {
+    "de": "Ich bin Anna und du bist Max.",
+    "en": "I'm Anna and you're Max.",
+    "focus": [
+     "bin",
+     "bist"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.sein_haben.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.sein_haben"
+   },
+   "data": {
+    "de": "Er hat Hunger, wir haben Zeit.",
+    "en": "He's hungry, we have time.",
+    "focus": [
+     "hat",
+     "haben"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.conjugation.sein_haben.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.sein_haben"
+   },
+   "data": {
+    "en": "I'm tired.",
+    "show": {
+     "de": "ich bin",
+     "en": "ich goes with bin",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Ich"
+      },
+      {
+       "at": 1,
+       "word": "bin"
+      }
+     ]
+    },
+    "options": [
+     "bin",
+     "bist",
+     "ist"
+    ],
+    "sentence": "Ich ___ müde."
+   }
+  },
+  {
+   "id": "grammar.conjugation.sein_haben.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.sein_haben"
+   },
+   "data": {
+    "en": "Do you have time?",
+    "show": {
+     "de": "du hast",
+     "en": "du goes with hast",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "du"
+      },
+      {
+       "at": 0,
+       "word": "Hast"
+      }
+     ]
+    },
+    "options": [
+     "Hast",
+     "Habe",
+     "Hat"
+    ],
+    "sentence": "___ du Zeit?"
+   }
+  },
+  {
+   "id": "grammar.conjugation.sein_haben.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.sein_haben"
+   },
+   "data": {
+    "en": "We're from Berlin.",
+    "show": {
+     "de": "wir sind",
+     "en": "wir goes with sind",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wir"
+      },
+      {
+       "at": 1,
+       "word": "sind"
+      }
+     ]
+    },
+    "options": [
+     "sind",
+     "seid",
+     "ist"
+    ],
+    "sentence": "Wir ___ aus Berlin."
+   }
+  },
+  {
+   "id": "grammar.conjugation.sein_haben.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.sein_haben"
+   },
+   "data": {
+    "en": "My mother has a dog.",
+    "show": {
+     "de": "er, sie, es hat",
+     "en": "er, sie, es go with hat",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Mutter"
+      },
+      {
+       "at": 2,
+       "word": "hat"
+      }
+     ]
+    },
+    "options": [
+     "hat",
+     "habe",
+     "haben"
+    ],
+    "sentence": "Meine Mutter ___ einen Hund."
+   }
+  }
+ ]
+}

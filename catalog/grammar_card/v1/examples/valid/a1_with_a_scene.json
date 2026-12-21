@@ -1,0 +1,181 @@
+{
+  "title": "A1: today's card with a scene before its examples",
+  "level": "A1",
+  "data": {
+    "pattern_key": "word_order.verb_second",
+    "rule_de": "Im Hauptsatz steht das Verb an Position 2. Davor steht genau ein Teil: das Subjekt, eine Zeit oder ein Ort.",
+    "rule_en": "In a main clause the verb comes second. Exactly one part comes before it: the subject, a time or a place."
+  },
+  "pieces": [
+    {
+      "type": "grammar.scene",
+      "v": 1,
+      "role": "scene",
+      "data": {
+        "pin": "gehe",
+        "frames": [
+          {
+            "chip": "Ich",
+            "en": "I'm going to the cinema today.",
+            "words": [
+              {
+                "id": "ich",
+                "t": "Ich"
+              },
+              {
+                "id": "gehe",
+                "t": "gehe"
+              },
+              {
+                "id": "heute",
+                "t": "heute"
+              },
+              {
+                "id": "ins",
+                "t": "ins"
+              },
+              {
+                "id": "kino",
+                "t": "Kino."
+              }
+            ],
+            "show": {
+              "sign": "place",
+              "words": [
+                {
+                  "at": 1,
+                  "word": "gehe",
+                  "tag": "2"
+                }
+              ],
+              "de": "Das Verb steht auf Position 2.",
+              "en": "The verb stands in second place."
+            }
+          },
+          {
+            "chip": "Heute",
+            "en": "Today I'm going to the cinema.",
+            "words": [
+              {
+                "id": "heute",
+                "t": "Heute"
+              },
+              {
+                "id": "gehe",
+                "t": "gehe"
+              },
+              {
+                "id": "ich",
+                "t": "ich"
+              },
+              {
+                "id": "ins",
+                "t": "ins"
+              },
+              {
+                "id": "kino",
+                "t": "Kino."
+              }
+            ],
+            "show": {
+              "sign": "place",
+              "words": [
+                {
+                  "at": 1,
+                  "word": "gehe",
+                  "tag": "2"
+                }
+              ],
+              "de": "Das Verb steht auf Position 2.",
+              "en": "The verb stands in second place."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Heute gehe ich ins Kino.",
+        "en": "Today I'm going to the cinema.",
+        "motion": "move",
+        "focus": [
+          "gehe"
+        ],
+        "from": 2
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Am Samstag arbeite ich nicht.",
+        "en": "I'm not working on Saturday.",
+        "motion": "move",
+        "focus": [
+          "arbeite"
+        ],
+        "from": 3
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Morgen fahre ich nach Berlin.",
+          "Morgen ich fahre nach Berlin.",
+          "Morgen nach Berlin ich fahre."
+        ],
+        "en": "Tomorrow I'm going to Berlin."
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "___ ___ ___ Fußball.",
+        "tiles": [
+          "Am Sonntag",
+          "spielen",
+          "wir"
+        ],
+        "en": "On Sunday we play football."
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "___ ___ ___ einen Kaffee.",
+        "tiles": [
+          "Heute",
+          "trinke",
+          "ich"
+        ],
+        "en": "Today I'm having a coffee."
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Jetzt habe ich Zeit.",
+          "Jetzt ich habe Zeit.",
+          "Jetzt Zeit ich habe."
+        ],
+        "en": "Now I have time."
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Two parts asked at once",
+  "level": null,
+  "data": {
+    "word": "lernen",
+    "en": "to learn",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "[l]ern[e]"
+      },
+      {
+        "who": "du",
+        "form": "lern[st]"
+      },
+      {
+        "who": "er, sie, es",
+        "form": "lern[t]"
+      },
+      {
+        "who": "wir",
+        "form": "lern[en]"
+      },
+      {
+        "who": "ihr",
+        "form": "lern[t]"
+      },
+      {
+        "who": "sie, Sie",
+        "form": "lern[en]"
+      }
+    ],
+    "offer": [
+      "e",
+      "st",
+      "t",
+      "en"
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "path": "rows[0].form",
+    "contains": "does not match"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "title": "A2: where to, or where (case.two_way_preposition)",
+  "level": "A2",
+  "data": {
+    "prompt": "Wohin oder wo?",
+    "en": "Where to, or where?",
+    "columns": [
+      {
+        "de": "Wohin?"
+      },
+      {
+        "de": "Wo?"
+      }
+    ],
+    "items": [
+      {
+        "de": "in die Stadt",
+        "column": 0
+      },
+      {
+        "de": "in der Stadt",
+        "column": 1
+      },
+      {
+        "de": "auf den Tisch",
+        "column": 0
+      },
+      {
+        "de": "auf dem Tisch",
+        "column": 1
+      },
+      {
+        "de": "ins Bett",
+        "column": 0
+      },
+      {
+        "de": "im Bett",
+        "column": 1
+      }
+    ],
+    "why": {
+      "de": "Wohin: Akkusativ. Wo: Dativ.",
+      "en": "Where to takes the accusative, where the dative."
+    }
+  }
+}

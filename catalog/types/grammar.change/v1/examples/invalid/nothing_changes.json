@@ -1,0 +1,42 @@
+{
+  "title": "The same sentence twice",
+  "level": null,
+  "data": {
+    "prompt": "Mach eine Frage: Was kommt zuerst?",
+    "prompt_en": "Make it a question: what comes first?",
+    "from": [
+      {
+        "id": "du",
+        "t": "Du"
+      },
+      {
+        "id": "v",
+        "t": "kommst"
+      },
+      {
+        "id": "t",
+        "t": "morgen."
+      }
+    ],
+    "to": [
+      {
+        "id": "du",
+        "t": "Du"
+      },
+      {
+        "id": "v",
+        "t": "kommst"
+      },
+      {
+        "id": "t",
+        "t": "morgen."
+      }
+    ],
+    "tap": "v",
+    "en": "Are you coming tomorrow?"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "it_changes"
+  }
+}

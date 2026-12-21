@@ -1,0 +1,65 @@
+{
+  "title": "A1: with a modal verb (word_order.second_verb_end)",
+  "level": "A1",
+  "data": {
+    "prompt": "Sag es mit „kann“: Was geht ans Ende?",
+    "prompt_en": "Say it with kann: what goes to the end?",
+    "from": [
+      {
+        "id": "s",
+        "t": "Sie"
+      },
+      {
+        "id": "v",
+        "t": "spricht"
+      },
+      {
+        "id": "g",
+        "t": "gut"
+      },
+      {
+        "id": "d",
+        "t": "Deutsch."
+      }
+    ],
+    "to": [
+      {
+        "id": "s",
+        "t": "Sie"
+      },
+      {
+        "id": "k",
+        "t": "kann"
+      },
+      {
+        "id": "g",
+        "t": "gut"
+      },
+      {
+        "id": "d",
+        "t": "Deutsch"
+      },
+      {
+        "id": "v",
+        "t": "sprechen."
+      }
+    ],
+    "tap": "v",
+    "en": "She can speak German well.",
+    "show": {
+      "sign": "bracket",
+      "words": [
+        {
+          "at": 1,
+          "word": "kann"
+        },
+        {
+          "at": 4,
+          "word": "sprechen"
+        }
+      ],
+      "de": "Der Infinitiv steht am Ende.",
+      "en": "The infinitive goes to the end."
+    }
+  }
+}

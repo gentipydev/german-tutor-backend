@@ -4,6 +4,131 @@
  "rule_en": "Some prepositions are best learned as fixed phrases: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
  "pieces": [
   {
+   "id": "grammar.preposition.choice.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "Montag",
+      "en": "The course starts on Monday.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Der"
+       },
+       {
+        "id": "k",
+        "t": "Kurs"
+       },
+       {
+        "id": "v",
+        "t": "beginnt"
+       },
+       {
+        "id": "p",
+        "t": "am"
+       },
+       {
+        "id": "t",
+        "t": "Montag."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "am"
+        }
+       ],
+       "de": "Tage: am",
+       "en": "Days: am"
+      }
+     },
+     {
+      "chip": "acht Uhr",
+      "en": "The course starts at eight.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Der"
+       },
+       {
+        "id": "k",
+        "t": "Kurs"
+       },
+       {
+        "id": "v",
+        "t": "beginnt"
+       },
+       {
+        "id": "p",
+        "t": "um"
+       },
+       {
+        "id": "t",
+        "t": "acht"
+       },
+       {
+        "id": "u",
+        "t": "Uhr."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "um"
+        }
+       ],
+       "de": "Uhrzeiten: um",
+       "en": "Clock times: um"
+      }
+     },
+     {
+      "chip": "Mai",
+      "en": "The course starts in May.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Der"
+       },
+       {
+        "id": "k",
+        "t": "Kurs"
+       },
+       {
+        "id": "v",
+        "t": "beginnt"
+       },
+       {
+        "id": "p",
+        "t": "im"
+       },
+       {
+        "id": "t",
+        "t": "Mai."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "im"
+        }
+       ],
+       "de": "Monate und Jahreszeiten: im",
+       "en": "Months and seasons: im"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.preposition.choice.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -46,7 +171,26 @@
      "am",
      "im"
     ],
-    "en": "The course starts at nine."
+    "en": "The course starts at nine.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "um"
+      },
+      {
+       "at": 4,
+       "word": "neun"
+      },
+      {
+       "at": 5,
+       "word": "Uhr"
+      }
+     ],
+     "de": "Uhrzeiten: um",
+     "en": "Clock times: um"
+    }
    }
   },
   {
@@ -61,7 +205,22 @@
      "Um",
      "Im"
     ],
-    "en": "On Sundays I sleep in."
+    "en": "On Sundays I sleep in.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "Am"
+      },
+      {
+       "at": 1,
+       "word": "Sonntag"
+      }
+     ],
+     "de": "Tage: am",
+     "en": "Days: am"
+    }
    }
   },
   {
@@ -76,7 +235,22 @@
      "zu",
      "in"
     ],
-    "en": "I'm going home now."
+    "en": "I'm going home now.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "nach"
+      },
+      {
+       "at": 4,
+       "word": "Hause"
+      }
+     ],
+     "de": "Wohin? nach Hause. Wo? zu Hause.",
+     "en": "Where to? nach Hause. Where? zu Hause."
+    }
    }
   },
   {
@@ -91,7 +265,22 @@
      "am",
      "um"
     ],
-    "en": "My birthday is in July."
+    "en": "My birthday is in July.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "im"
+      },
+      {
+       "at": 4,
+       "word": "Juli"
+      }
+     ],
+     "de": "Monate: im",
+     "en": "Months: im"
+    }
    }
   }
  ]

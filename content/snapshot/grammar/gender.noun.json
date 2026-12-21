@@ -3,11 +3,145 @@
  "rule_de": "Jedes Nomen hat ein Genus: der, die oder das. Am besten lernt man jedes Nomen mit seinem Artikel.",
  "rule_en": "Every noun has a gender: der, die or das. It's best to learn each noun with its article.",
  "row": {
-  "position": 9,
+  "position": 6,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.gender.noun.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "gender.noun"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "The table is new.",
+      "chip": "der",
+      "show": {
+       "de": "der Tisch",
+       "en": "der: masculine",
+       "sign": "article",
+       "words": [
+        {
+         "at": 0,
+         "word": "Der",
+         "article": "der"
+        },
+        {
+         "at": 1,
+         "word": "Tisch",
+         "article": "der"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Der",
+        "id": "a"
+       },
+       {
+        "t": "Tisch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "The lamp is new.",
+      "chip": "die",
+      "show": {
+       "de": "die Lampe",
+       "en": "die: feminine",
+       "sign": "article",
+       "words": [
+        {
+         "at": 0,
+         "word": "Die",
+         "article": "die"
+        },
+        {
+         "at": 1,
+         "word": "Lampe",
+         "article": "die"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Die",
+        "id": "a"
+       },
+       {
+        "t": "Lampe",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "The book is new.",
+      "chip": "das",
+      "show": {
+       "de": "das Buch",
+       "en": "das: neuter",
+       "sign": "article",
+       "words": [
+        {
+         "at": 0,
+         "word": "Das",
+         "article": "das"
+        },
+        {
+         "at": 1,
+         "word": "Buch",
+         "article": "das"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "a"
+       },
+       {
+        "t": "Buch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.gender.noun.grammar.example.1",
    "type": "grammar.example",
@@ -72,6 +206,23 @@
    },
    "data": {
     "en": "The coffee is hot.",
+    "show": {
+     "de": "der Kaffee",
+     "en": "der: masculine",
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Der",
+       "article": "der"
+      },
+      {
+       "at": 1,
+       "word": "Kaffee",
+       "article": "der"
+      }
+     ]
+    },
     "options": [
      "Der",
      "Die",
@@ -94,6 +245,23 @@
    },
    "data": {
     "en": "The flat is big.",
+    "show": {
+     "de": "die Wohnung",
+     "en": "die: feminine",
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Die",
+       "article": "die"
+      },
+      {
+       "at": 1,
+       "word": "Wohnung",
+       "article": "die"
+      }
+     ]
+    },
     "options": [
      "Die",
      "Der",
@@ -116,6 +284,23 @@
    },
    "data": {
     "en": "The child is playing in the garden.",
+    "show": {
+     "de": "das Kind",
+     "en": "das: neuter",
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Das",
+       "article": "das"
+      },
+      {
+       "at": 1,
+       "word": "Kind",
+       "article": "das"
+      }
+     ]
+    },
     "options": [
      "Das",
      "Der",
@@ -138,6 +323,23 @@
    },
    "data": {
     "en": "The town is very pretty.",
+    "show": {
+     "de": "die Stadt",
+     "en": "die: feminine",
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Die",
+       "article": "die"
+      },
+      {
+       "at": 1,
+       "word": "Stadt",
+       "article": "die"
+      }
+     ]
+    },
     "options": [
      "Die",
      "Der",

@@ -4,6 +4,139 @@
  "rule_en": "After mit, bei, von, zu, aus, nach and seit always comes the dative: der and das become dem, die becomes der.",
  "pieces": [
   {
+   "id": "grammar.case.dative_preposition.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "der Bus",
+      "en": "I'm going by bus.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "fahre"
+       },
+       {
+        "id": "p",
+        "t": "mit"
+       },
+       {
+        "id": "a",
+        "t": "dem"
+       },
+       {
+        "id": "n",
+        "t": "Bus."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "mit"
+        },
+        {
+         "at": 3,
+         "word": "de[m]"
+        }
+       ],
+       "de": "mit + Dativ: Aus der wird dem.",
+       "en": "mit takes the dative: der becomes dem."
+      }
+     },
+     {
+      "chip": "die Bahn",
+      "en": "I'm going by train.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "fahre"
+       },
+       {
+        "id": "p",
+        "t": "mit"
+       },
+       {
+        "id": "a",
+        "t": "der"
+       },
+       {
+        "id": "n",
+        "t": "Bahn."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "mit"
+        },
+        {
+         "at": 3,
+         "word": "d[er]"
+        }
+       ],
+       "de": "mit + Dativ: Aus die wird der.",
+       "en": "mit takes the dative: die becomes der."
+      }
+     },
+     {
+      "chip": "das Auto",
+      "en": "I'm going by car.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "fahre"
+       },
+       {
+        "id": "p",
+        "t": "mit"
+       },
+       {
+        "id": "a",
+        "t": "dem"
+       },
+       {
+        "id": "n",
+        "t": "Auto."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "mit"
+        },
+        {
+         "at": 3,
+         "word": "d[em]"
+        }
+       ],
+       "de": "mit + Dativ: Aus das wird dem.",
+       "en": "mit takes the dative: das becomes dem."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.case.dative_preposition.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +178,22 @@
      "die",
      "dem"
     ],
-    "en": "I'm from Turkey."
+    "en": "I'm from Turkey.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "aus"
+      },
+      {
+       "at": 3,
+       "word": "d[er]"
+      }
+     ],
+     "de": "aus + Dativ: die Türkei, aus der Türkei",
+     "en": "aus takes the dative: die becomes der."
+    }
    }
   },
   {
@@ -60,7 +208,22 @@
      "den",
      "der"
     ],
-    "en": "I'm talking to the teacher."
+    "en": "I'm talking to the teacher.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "mit"
+      },
+      {
+       "at": 3,
+       "word": "de[m]"
+      }
+     ],
+     "de": "mit + Dativ: der Lehrer, mit dem Lehrer",
+     "en": "mit takes the dative: der becomes dem."
+    }
    }
   },
   {
@@ -75,7 +238,22 @@
      "meine",
      "meinen"
     ],
-    "en": "The present is from my friend."
+    "en": "The present is from my friend.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "von"
+      },
+      {
+       "at": 4,
+       "word": "mein[er]"
+      }
+     ],
+     "de": "von + Dativ: meine wird meiner.",
+     "en": "von takes the dative: meine becomes meiner."
+    }
    }
   },
   {
@@ -90,7 +268,22 @@
      "das",
      "den"
     ],
-    "en": "He cycles to work."
+    "en": "He cycles to work.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "mit"
+      },
+      {
+       "at": 3,
+       "word": "d[em]"
+      }
+     ],
+     "de": "mit + Dativ: das Fahrrad, mit dem Fahrrad",
+     "en": "mit takes the dative: das becomes dem."
+    }
    }
   }
  ]

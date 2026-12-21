@@ -4,6 +4,133 @@
  "rule_en": "Every noun has a gender: der, die or das. It's best to learn each noun with its article.",
  "pieces": [
   {
+   "id": "grammar.gender.noun.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "der",
+      "en": "The table is new.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Der"
+       },
+       {
+        "id": "n",
+        "t": "Tisch"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "x",
+        "t": "neu."
+       }
+      ],
+      "show": {
+       "sign": "article",
+       "words": [
+        {
+         "at": 0,
+         "word": "Der",
+         "article": "der"
+        },
+        {
+         "at": 1,
+         "word": "Tisch",
+         "article": "der"
+        }
+       ],
+       "de": "der Tisch",
+       "en": "der: masculine"
+      }
+     },
+     {
+      "chip": "die",
+      "en": "The lamp is new.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Die"
+       },
+       {
+        "id": "n",
+        "t": "Lampe"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "x",
+        "t": "neu."
+       }
+      ],
+      "show": {
+       "sign": "article",
+       "words": [
+        {
+         "at": 0,
+         "word": "Die",
+         "article": "die"
+        },
+        {
+         "at": 1,
+         "word": "Lampe",
+         "article": "die"
+        }
+       ],
+       "de": "die Lampe",
+       "en": "die: feminine"
+      }
+     },
+     {
+      "chip": "das",
+      "en": "The book is new.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Das"
+       },
+       {
+        "id": "n",
+        "t": "Buch"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "x",
+        "t": "neu."
+       }
+      ],
+      "show": {
+       "sign": "article",
+       "words": [
+        {
+         "at": 0,
+         "word": "Das",
+         "article": "das"
+        },
+        {
+         "at": 1,
+         "word": "Buch",
+         "article": "das"
+        }
+       ],
+       "de": "das Buch",
+       "en": "das: neuter"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.gender.noun.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -51,7 +178,24 @@
      "Die",
      "Das"
     ],
-    "en": "The coffee is hot."
+    "en": "The coffee is hot.",
+    "show": {
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Der",
+       "article": "der"
+      },
+      {
+       "at": 1,
+       "word": "Kaffee",
+       "article": "der"
+      }
+     ],
+     "de": "der Kaffee",
+     "en": "der: masculine"
+    }
    }
   },
   {
@@ -66,7 +210,24 @@
      "Der",
      "Das"
     ],
-    "en": "The flat is big."
+    "en": "The flat is big.",
+    "show": {
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Die",
+       "article": "die"
+      },
+      {
+       "at": 1,
+       "word": "Wohnung",
+       "article": "die"
+      }
+     ],
+     "de": "die Wohnung",
+     "en": "die: feminine"
+    }
    }
   },
   {
@@ -81,7 +242,24 @@
      "Der",
      "Die"
     ],
-    "en": "The child is playing in the garden."
+    "en": "The child is playing in the garden.",
+    "show": {
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Das",
+       "article": "das"
+      },
+      {
+       "at": 1,
+       "word": "Kind",
+       "article": "das"
+      }
+     ],
+     "de": "das Kind",
+     "en": "das: neuter"
+    }
    }
   },
   {
@@ -96,7 +274,24 @@
      "Der",
      "Das"
     ],
-    "en": "The town is very pretty."
+    "en": "The town is very pretty.",
+    "show": {
+     "sign": "article",
+     "words": [
+      {
+       "at": 0,
+       "word": "Die",
+       "article": "die"
+      },
+      {
+       "at": 1,
+       "word": "Stadt",
+       "article": "die"
+      }
+     ],
+     "de": "die Stadt",
+     "en": "die: feminine"
+    }
    }
   }
  ]

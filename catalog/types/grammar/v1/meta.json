@@ -38,7 +38,7 @@
       "name": "a_pattern_with_a_card",
       "severity": "error",
       "scope": "piece",
-      "text": "The pattern is one of the brain's catalog that counts from A1 or A2."
+      "text": "The pattern is one of the brain's catalog that counts from A0, A1 or A2."
     }
   ]
 }

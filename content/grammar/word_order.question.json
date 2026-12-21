@@ -4,6 +4,106 @@
  "rule_en": "A yes/no question starts with the verb. In a W-question the verb comes second, right after the question word.",
  "pieces": [
   {
+   "id": "grammar.word_order.question.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "Aussage",
+      "en": "You're coming tomorrow.",
+      "words": [
+       {
+        "id": "du",
+        "t": "Du"
+       },
+       {
+        "id": "v",
+        "t": "kommst"
+       },
+       {
+        "id": "t",
+        "t": "morgen."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "word": "kommst",
+         "tag": "2"
+        }
+       ],
+       "de": "Aussage: Das Verb steht auf Position 2.",
+       "en": "Statement: the verb stands second."
+      }
+     },
+     {
+      "chip": "Ja oder nein?",
+      "en": "Are you coming tomorrow?",
+      "words": [
+       {
+        "id": "v",
+        "t": "Kommst"
+       },
+       {
+        "id": "du",
+        "t": "du"
+       },
+       {
+        "id": "t",
+        "t": "morgen?"
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 0,
+         "word": "Kommst",
+         "tag": "1"
+        }
+       ],
+       "de": "Ja/Nein-Frage: Das Verb kommt zuerst.",
+       "en": "Yes/no question: the verb comes first."
+      }
+     },
+     {
+      "chip": "Wann?",
+      "en": "When are you coming?",
+      "words": [
+       {
+        "id": "t",
+        "t": "Wann"
+       },
+       {
+        "id": "v",
+        "t": "kommst"
+       },
+       {
+        "id": "du",
+        "t": "du?"
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "word": "kommst",
+         "tag": "2"
+        }
+       ],
+       "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+       "en": "W-question: the verb follows the question word."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.word_order.question.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +145,19 @@
      "Du Deutsch sprichst?",
      "Deutsch du sprichst?"
     ],
-    "en": "Do you speak German?"
+    "en": "Do you speak German?",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "word": "Sprichst",
+       "tag": "1"
+      }
+     ],
+     "de": "Ja/Nein-Frage: Das Verb kommt zuerst.",
+     "en": "Yes/no question: the verb comes first."
+    }
    }
   },
   {
@@ -60,7 +172,24 @@
      "beginnt",
      "der Kurs"
     ],
-    "en": "When does the course start?"
+    "en": "When does the course start?",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wann",
+       "tag": "1"
+      },
+      {
+       "at": 1,
+       "word": "beginnt",
+       "tag": "2"
+      }
+     ],
+     "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+     "en": "W-question: the verb follows the question word."
+    }
    }
   },
   {
@@ -76,7 +205,24 @@
      "deine",
      "Schwester"
     ],
-    "en": "What's your sister's name?"
+    "en": "What's your sister's name?",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wie",
+       "tag": "1"
+      },
+      {
+       "at": 1,
+       "word": "heißt",
+       "tag": "2"
+      }
+     ],
+     "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+     "en": "W-question: the verb follows the question word."
+    }
    }
   },
   {
@@ -91,7 +237,24 @@
      "Woher Sie kommen?",
      "Kommen woher Sie?"
     ],
-    "en": "Where are you from?"
+    "en": "Where are you from?",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "word": "Woher",
+       "tag": "1"
+      },
+      {
+       "at": 1,
+       "word": "kommen",
+       "tag": "2"
+      }
+     ],
+     "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+     "en": "W-question: the verb follows the question word."
+    }
    }
   }
  ]

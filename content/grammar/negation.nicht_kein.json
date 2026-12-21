@@ -4,6 +4,130 @@
  "rule_en": "kein negates a noun with ein or without an article: Ich habe kein Auto. Everything else is negated with nicht: Ich komme nicht.",
  "pieces": [
   {
+   "id": "grammar.negation.nicht_kein.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "ein",
+      "en": "That's a car.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "e",
+        "t": "ein"
+       },
+       {
+        "id": "n",
+        "t": "Auto."
+       }
+      ]
+     },
+     {
+      "chip": "kein",
+      "en": "That's not a car.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "e",
+        "t": "kein"
+       },
+       {
+        "id": "n",
+        "t": "Auto."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "[k]ein"
+        }
+       ],
+       "de": "Vor einem Nomen: Aus ein wird kein.",
+       "en": "Before a noun: ein becomes kein."
+      }
+     },
+     {
+      "chip": "neu",
+      "en": "The car is new.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "n",
+        "t": "Auto"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "x",
+        "t": "neu."
+       }
+      ]
+     },
+     {
+      "chip": "nicht neu",
+      "en": "The car isn't new.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "n",
+        "t": "Auto"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "e",
+        "t": "nicht"
+       },
+       {
+        "id": "x",
+        "t": "neu."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "nicht"
+        }
+       ],
+       "de": "Kein Nomen danach: nicht",
+       "en": "No noun after it: nicht"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.negation.nicht_kein.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -43,7 +167,22 @@
      "nicht",
      "kein"
     ],
-    "en": "I have no time."
+    "en": "I have no time.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "keine"
+      },
+      {
+       "at": 3,
+       "word": "Zeit"
+      }
+     ],
+     "de": "Vor dem Nomen: keine Zeit",
+     "en": "Before the noun: keine Zeit"
+    }
    }
   },
   {
@@ -58,7 +197,18 @@
      "kein",
      "keine"
     ],
-    "en": "That isn't expensive."
+    "en": "That isn't expensive.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "nicht"
+      }
+     ],
+     "de": "teuer ist kein Nomen: nicht",
+     "en": "teuer isn't a noun: nicht"
+    }
    }
   },
   {
@@ -73,7 +223,22 @@
      "nicht",
      "kein"
     ],
-    "en": "We don't have any children."
+    "en": "We don't have any children.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "keine"
+      },
+      {
+       "at": 3,
+       "word": "Kinder"
+      }
+     ],
+     "de": "Vor dem Nomen: keine Kinder",
+     "en": "Before the noun: keine Kinder"
+    }
    }
   },
   {
@@ -88,7 +253,18 @@
      "kein",
      "keine"
     ],
-    "en": "He isn't working today."
+    "en": "He isn't working today.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "nicht"
+      }
+     ],
+     "de": "Hier wird das Verb verneint: nicht",
+     "en": "Here the verb is negated: nicht"
+    }
    }
   }
  ]

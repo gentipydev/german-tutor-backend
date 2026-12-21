@@ -1,0 +1,58 @@
+{
+  "title": "The same word twice",
+  "level": null,
+  "data": {
+    "prompt": "der, die oder das?",
+    "en": "Which article?",
+    "columns": [
+      {
+        "de": "der",
+        "article": "der"
+      },
+      {
+        "de": "die",
+        "article": "die"
+      },
+      {
+        "de": "das",
+        "article": "das"
+      }
+    ],
+    "items": [
+      {
+        "de": "Tisch",
+        "en": "table",
+        "column": 0
+      },
+      {
+        "de": "Lampe",
+        "en": "lamp",
+        "column": 1
+      },
+      {
+        "de": "Buch",
+        "en": "book",
+        "column": 2
+      },
+      {
+        "de": "Tisch",
+        "en": "coffee",
+        "column": 0
+      },
+      {
+        "de": "Stadt",
+        "en": "town",
+        "column": 1
+      },
+      {
+        "de": "Kind",
+        "en": "child",
+        "column": 2
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "every_word_once"
+  }
+}

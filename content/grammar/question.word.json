@@ -1,0 +1,321 @@
+{
+ "pattern_key": "question.word",
+ "rule_de": "Eine W-Frage beginnt mit dem Fragewort: wer fragt nach der Person, was nach der Sache, wo nach dem Ort, wohin nach dem Ziel, wann nach der Zeit, wie nach der Art.",
+ "rule_en": "A W-question starts with its question word: wer asks for a person, was for a thing, wo for a place, wohin for a destination, wann for a time, wie for how.",
+ "pieces": [
+  {
+   "id": "grammar.question.word.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "pin": "v",
+    "frames": [
+     {
+      "chip": "Anna …",
+      "en": "Anna is going to Berlin today.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "v",
+        "t": "fährt"
+       },
+       {
+        "id": "t",
+        "t": "heute"
+       },
+       {
+        "id": "n",
+        "t": "nach"
+       },
+       {
+        "id": "o",
+        "t": "Berlin."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Anna"
+        },
+        {
+         "at": 2,
+         "word": "heute"
+        },
+        {
+         "at": 4,
+         "word": "Berlin"
+        }
+       ],
+       "de": "Eine Person, eine Zeit, ein Ziel",
+       "en": "A person, a time, a destination"
+      }
+     },
+     {
+      "chip": "Wer?",
+      "en": "Who is going to Berlin today?",
+      "words": [
+       {
+        "id": "s",
+        "t": "Wer"
+       },
+       {
+        "id": "v",
+        "t": "fährt"
+       },
+       {
+        "id": "t",
+        "t": "heute"
+       },
+       {
+        "id": "n",
+        "t": "nach"
+       },
+       {
+        "id": "o",
+        "t": "Berlin?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wer"
+        }
+       ],
+       "de": "wer: die Person",
+       "en": "wer: the person"
+      }
+     },
+     {
+      "chip": "Wann?",
+      "en": "When is Anna going to Berlin?",
+      "words": [
+       {
+        "id": "t",
+        "t": "Wann"
+       },
+       {
+        "id": "v",
+        "t": "fährt"
+       },
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "n",
+        "t": "nach"
+       },
+       {
+        "id": "o",
+        "t": "Berlin?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wann"
+        }
+       ],
+       "de": "wann: die Zeit",
+       "en": "wann: the time"
+      }
+     },
+     {
+      "chip": "Wohin?",
+      "en": "Where is Anna going today?",
+      "words": [
+       {
+        "id": "o",
+        "t": "Wohin"
+       },
+       {
+        "id": "v",
+        "t": "fährt"
+       },
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "t",
+        "t": "heute?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wohin"
+        }
+       ],
+       "de": "wohin: das Ziel",
+       "en": "wohin: where to"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.question.word.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wo wohnst du? In Berlin.",
+    "en": "Where do you live? In Berlin.",
+    "motion": "light",
+    "focus": [
+     "Wo",
+     "Berlin"
+    ]
+   }
+  },
+  {
+   "id": "grammar.question.word.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wann kommst du? Um acht Uhr.",
+    "en": "When are you coming? At eight.",
+    "motion": "light",
+    "focus": [
+     "Wann",
+     "acht",
+     "Uhr"
+    ]
+   }
+  },
+  {
+   "id": "grammar.question.word.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ ist das? Das ist Anna.",
+    "options": [
+     "Wer",
+     "Wo",
+     "Wann"
+    ],
+    "en": "Who is that? That's Anna.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 5,
+       "word": "Anna"
+      },
+      {
+       "at": 0,
+       "word": "Wer"
+      }
+     ],
+     "de": "wer: die Person",
+     "en": "wer: the person"
+    }
+   }
+  },
+  {
+   "id": "grammar.question.word.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ wohnst du? In Berlin.",
+    "options": [
+     "Wo",
+     "Wer",
+     "Wann"
+    ],
+    "en": "Where do you live? In Berlin.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "Berlin"
+      },
+      {
+       "at": 0,
+       "word": "Wo"
+      }
+     ],
+     "de": "wo: der Ort",
+     "en": "wo: the place"
+    }
+   }
+  },
+  {
+   "id": "grammar.question.word.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ beginnt der Kurs? Um neun Uhr.",
+    "options": [
+     "Wann",
+     "Wo",
+     "Was"
+    ],
+    "en": "When does the course start? At nine.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 5,
+       "word": "neun"
+      },
+      {
+       "at": 0,
+       "word": "Wann"
+      }
+     ],
+     "de": "wann: die Zeit",
+     "en": "wann: the time"
+    }
+   }
+  },
+  {
+   "id": "grammar.question.word.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ heißt du? Ich heiße Max.",
+    "options": [
+     "Wie",
+     "Wo",
+     "Wann"
+    ],
+    "en": "What's your name? My name is Max.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 5,
+       "word": "Max"
+      },
+      {
+       "at": 0,
+       "word": "Wie"
+      }
+     ],
+     "de": "Wie heißt du? So fragt man nach dem Namen.",
+     "en": "Wie heißt du? asks for a name."
+    }
+   }
+  }
+ ]
+}

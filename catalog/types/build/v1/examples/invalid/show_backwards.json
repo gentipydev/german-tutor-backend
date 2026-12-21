@@ -1,0 +1,34 @@
+{
+  "title": "A bracket that closes before it opens",
+  "level": null,
+  "data": {
+    "sentence": "Ich ___ ___ ___ ___.",
+    "tiles": [
+      "kann",
+      "heute",
+      "nicht",
+      "kommen"
+    ],
+    "en": "I can't come today.",
+    "show": {
+      "sign": "bracket",
+      "words": [
+        {
+          "at": 4,
+          "word": "kommen"
+        },
+        {
+          "at": 1,
+          "word": "kann"
+        }
+      ],
+      "de": "Der Infinitiv steht am Ende.",
+      "en": "The infinitive goes to the end."
+    }
+  },
+  "error": {
+    "by": "rule",
+    "rule": "show_fits_the_sentence",
+    "path": "show.words"
+  }
+}

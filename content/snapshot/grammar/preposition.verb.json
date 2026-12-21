@@ -1,0 +1,332 @@
+{
+ "pattern_key": "preposition.verb",
+ "rule_de": "Manche Verben haben eine feste Präposition: warten auf, denken an, sich freuen auf, sprechen mit, sich interessieren für. Am besten lernt man beide zusammen, mit dem Kasus.",
+ "rule_en": "Some verbs come with a fixed preposition: warten auf, denken an, sich freuen auf, sprechen mit, sich interessieren für. Best learn the two together, with the case.",
+ "row": {
+  "position": 31,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.preposition.verb.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "preposition.verb"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I'm waiting for you.",
+      "chip": "warten",
+      "show": {
+       "de": "warten auf + Akkusativ",
+       "en": "warten auf, with the accusative",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "warte"
+        },
+        {
+         "at": 2,
+         "word": "auf"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "warte",
+        "id": "v"
+       },
+       {
+        "t": "auf",
+        "id": "p"
+       },
+       {
+        "t": "dich.",
+        "id": "w"
+       }
+      ]
+     },
+     {
+      "en": "I'm thinking of you.",
+      "chip": "denken",
+      "show": {
+       "de": "denken an + Akkusativ",
+       "en": "denken an, with the accusative",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "denke"
+        },
+        {
+         "at": 2,
+         "word": "an"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "denke",
+        "id": "v"
+       },
+       {
+        "t": "an",
+        "id": "p"
+       },
+       {
+        "t": "dich.",
+        "id": "w"
+       }
+      ]
+     },
+     {
+      "en": "I'm talking to you.",
+      "chip": "sprechen",
+      "show": {
+       "de": "sprechen mit + Dativ",
+       "en": "sprechen mit, with the dative",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "spreche"
+        },
+        {
+         "at": 2,
+         "word": "mit"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "spreche",
+        "id": "v"
+       },
+       {
+        "t": "mit",
+        "id": "p"
+       },
+       {
+        "t": "dir.",
+        "id": "w"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.preposition.verb.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "preposition.verb"
+   },
+   "data": {
+    "de": "Ich warte auf den Bus.",
+    "en": "I'm waiting for the bus.",
+    "focus": [
+     "warte",
+     "auf"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.preposition.verb.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "preposition.verb"
+   },
+   "data": {
+    "de": "Sie interessiert sich für Musik.",
+    "en": "She's interested in music.",
+    "focus": [
+     "interessiert",
+     "für"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.preposition.verb.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "preposition.verb"
+   },
+   "data": {
+    "en": "We're waiting for the bus.",
+    "show": {
+     "de": "warten auf + Akkusativ",
+     "en": "warten auf, with the accusative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "warten"
+      },
+      {
+       "at": 2,
+       "word": "auf"
+      }
+     ]
+    },
+    "options": [
+     "auf",
+     "für",
+     "an"
+    ],
+    "sentence": "Wir warten ___ den Bus."
+   }
+  },
+  {
+   "id": "grammar.preposition.verb.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "preposition.verb"
+   },
+   "data": {
+    "en": "I often think of you.",
+    "show": {
+     "de": "denken an + Akkusativ",
+     "en": "denken an, with the accusative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "denke"
+      },
+      {
+       "at": 3,
+       "word": "an"
+      }
+     ]
+    },
+    "options": [
+     "an",
+     "auf",
+     "mit"
+    ],
+    "sentence": "Ich denke oft ___ dich."
+   }
+  },
+  {
+   "id": "grammar.preposition.verb.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "preposition.verb"
+   },
+   "data": {
+    "en": "Are you interested in art?",
+    "show": {
+     "de": "sich interessieren für + Akkusativ",
+     "en": "sich interessieren für, with the accusative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Interessierst"
+      },
+      {
+       "at": 3,
+       "word": "für"
+      }
+     ]
+    },
+    "options": [
+     "für",
+     "in",
+     "auf"
+    ],
+    "sentence": "Interessierst du dich ___ Kunst?"
+   }
+  },
+  {
+   "id": "grammar.preposition.verb.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "preposition.verb"
+   },
+   "data": {
+    "en": "He's talking to his boss.",
+    "show": {
+     "de": "sprechen mit + Dativ",
+     "en": "sprechen mit, with the dative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "spricht"
+      },
+      {
+       "at": 2,
+       "word": "mit"
+      }
+     ]
+    },
+    "options": [
+     "mit",
+     "an",
+     "auf"
+    ],
+    "sentence": "Er spricht ___ seiner Chefin."
+   }
+  }
+ ]
+}

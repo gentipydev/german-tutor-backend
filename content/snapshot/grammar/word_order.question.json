@@ -3,11 +3,118 @@
  "rule_de": "Eine Ja/Nein-Frage beginnt mit dem Verb. In einer W-Frage steht das Verb an Position 2, direkt nach dem Fragewort.",
  "rule_en": "A yes/no question starts with the verb. In a W-question the verb comes second, right after the question word.",
  "row": {
-  "position": 2,
+  "position": 5,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.word_order.question.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "You're coming tomorrow.",
+      "chip": "Aussage",
+      "show": {
+       "de": "Aussage: Das Verb steht auf Position 2.",
+       "en": "Statement: the verb stands second.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "tag": "2",
+         "word": "kommst"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Du",
+        "id": "du"
+       },
+       {
+        "t": "kommst",
+        "id": "v"
+       },
+       {
+        "t": "morgen.",
+        "id": "t"
+       }
+      ]
+     },
+     {
+      "en": "Are you coming tomorrow?",
+      "chip": "Ja oder nein?",
+      "show": {
+       "de": "Ja/Nein-Frage: Das Verb kommt zuerst.",
+       "en": "Yes/no question: the verb comes first.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 0,
+         "tag": "1",
+         "word": "Kommst"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Kommst",
+        "id": "v"
+       },
+       {
+        "t": "du",
+        "id": "du"
+       },
+       {
+        "t": "morgen?",
+        "id": "t"
+       }
+      ]
+     },
+     {
+      "en": "When are you coming?",
+      "chip": "Wann?",
+      "show": {
+       "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+       "en": "W-question: the verb follows the question word.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "tag": "2",
+         "word": "kommst"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Wann",
+        "id": "t"
+       },
+       {
+        "t": "kommst",
+        "id": "v"
+       },
+       {
+        "t": "du?",
+        "id": "du"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.word_order.question.grammar.example.1",
    "type": "grammar.example",
@@ -66,6 +173,18 @@
    },
    "data": {
     "en": "Do you speak German?",
+    "show": {
+     "de": "Ja/Nein-Frage: Das Verb kommt zuerst.",
+     "en": "Yes/no question: the verb comes first.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "tag": "1",
+       "word": "Sprichst"
+      }
+     ]
+    },
     "prompt": "Welche Frage ist richtig?",
     "options": [
      "Sprichst du Deutsch?",
@@ -88,6 +207,23 @@
    },
    "data": {
     "en": "When does the course start?",
+    "show": {
+     "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+     "en": "W-question: the verb follows the question word.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "tag": "1",
+       "word": "Wann"
+      },
+      {
+       "at": 1,
+       "tag": "2",
+       "word": "beginnt"
+      }
+     ]
+    },
     "tiles": [
      "Wann",
      "beginnt",
@@ -110,6 +246,23 @@
    },
    "data": {
     "en": "What's your sister's name?",
+    "show": {
+     "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+     "en": "W-question: the verb follows the question word.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "tag": "1",
+       "word": "Wie"
+      },
+      {
+       "at": 1,
+       "tag": "2",
+       "word": "heißt"
+      }
+     ]
+    },
     "tiles": [
      "Wie",
      "heißt",
@@ -133,6 +286,23 @@
    },
    "data": {
     "en": "Where are you from?",
+    "show": {
+     "de": "W-Frage: Das Verb steht nach dem Fragewort.",
+     "en": "W-question: the verb follows the question word.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "tag": "1",
+       "word": "Woher"
+      },
+      {
+       "at": 1,
+       "tag": "2",
+       "word": "kommen"
+      }
+     ]
+    },
     "prompt": "Welche Frage ist richtig?",
     "options": [
      "Woher kommen Sie?",

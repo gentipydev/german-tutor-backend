@@ -1,0 +1,29 @@
+{
+  "title": "A1: with the bracket shown after the answer (word_order.second_verb_end)",
+  "level": "A1",
+  "data": {
+    "sentence": "Ich ___ ___ ___ ___.",
+    "tiles": [
+      "kann",
+      "heute",
+      "nicht",
+      "kommen"
+    ],
+    "en": "I can't come today.",
+    "show": {
+      "sign": "bracket",
+      "words": [
+        {
+          "at": 1,
+          "word": "kann"
+        },
+        {
+          "at": 4,
+          "word": "kommen"
+        }
+      ],
+      "de": "Der Infinitiv steht am Ende.",
+      "en": "The infinitive goes to the end."
+    }
+  }
+}

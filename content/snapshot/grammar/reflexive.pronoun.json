@@ -3,11 +3,227 @@
  "rule_de": "Bei Verben wie sich freuen, sich setzen und sich treffen gehört ein Pronomen dazu: ich freue mich, du freust dich, er freut sich.",
  "rule_en": "Verbs like sich freuen, sich setzen and sich treffen come with a pronoun: ich freue mich, du freust dich, er freut sich.",
  "row": {
-  "position": 25,
+  "position": 32,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.reflexive.pronoun.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "reflexive.pronoun"
+   },
+   "data": {
+    "pin": "v",
+    "frames": [
+     {
+      "en": "I'm glad.",
+      "chip": "ich",
+      "show": {
+       "de": "ich … mich",
+       "en": "ich goes with mich",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Ich"
+        },
+        {
+         "at": 2,
+         "word": "mich"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "p"
+       },
+       {
+        "t": "freue",
+        "id": "v"
+       },
+       {
+        "t": "mich.",
+        "id": "r"
+       }
+      ]
+     },
+     {
+      "en": "You're glad.",
+      "chip": "du",
+      "show": {
+       "de": "du … dich",
+       "en": "du goes with dich",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Du"
+        },
+        {
+         "at": 2,
+         "word": "dich"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Du",
+        "id": "p"
+       },
+       {
+        "t": "freust",
+        "id": "v"
+       },
+       {
+        "t": "dich.",
+        "id": "r"
+       }
+      ]
+     },
+     {
+      "en": "He's glad.",
+      "chip": "er, sie",
+      "show": {
+       "de": "er … sich",
+       "en": "er, sie, es go with sich",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Er"
+        },
+        {
+         "at": 2,
+         "word": "sich"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Er",
+        "id": "p"
+       },
+       {
+        "t": "freut",
+        "id": "v"
+       },
+       {
+        "t": "sich.",
+        "id": "r"
+       }
+      ]
+     },
+     {
+      "en": "We're glad.",
+      "chip": "wir",
+      "show": {
+       "de": "wir … uns",
+       "en": "wir goes with uns",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wir"
+        },
+        {
+         "at": 2,
+         "word": "uns"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Wir",
+        "id": "p"
+       },
+       {
+        "t": "freuen",
+        "id": "v"
+       },
+       {
+        "t": "uns.",
+        "id": "r"
+       }
+      ]
+     },
+     {
+      "en": "You're all glad.",
+      "chip": "ihr",
+      "show": {
+       "de": "ihr … euch",
+       "en": "ihr goes with euch",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Ihr"
+        },
+        {
+         "at": 2,
+         "word": "euch"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ihr",
+        "id": "p"
+       },
+       {
+        "t": "freut",
+        "id": "v"
+       },
+       {
+        "t": "euch.",
+        "id": "r"
+       }
+      ]
+     },
+     {
+      "en": "They're glad.",
+      "chip": "sie, Sie",
+      "show": {
+       "de": "sie … sich",
+       "en": "sie (they) and Sie go with sich",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Sie"
+        },
+        {
+         "at": 2,
+         "word": "sich"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Sie",
+        "id": "p"
+       },
+       {
+        "t": "freuen",
+        "id": "v"
+       },
+       {
+        "t": "sich.",
+        "id": "r"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.reflexive.pronoun.grammar.example.1",
    "type": "grammar.example",
@@ -64,6 +280,21 @@
    },
    "data": {
     "en": "Please sit down!",
+    "show": {
+     "de": "sich setzen, zu du: dich",
+     "en": "sich setzen, to du: dich",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Setz"
+      },
+      {
+       "at": 1,
+       "word": "dich"
+      }
+     ]
+    },
     "options": [
      "dich",
      "dir",
@@ -86,6 +317,21 @@
    },
    "data": {
     "en": "He's pleased with the present.",
+    "show": {
+     "de": "er … sich",
+     "en": "er goes with sich",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Er"
+      },
+      {
+       "at": 2,
+       "word": "sich"
+      }
+     ]
+    },
     "options": [
      "sich",
      "ihn",
@@ -108,6 +354,21 @@
    },
    "data": {
     "en": "We're meeting outside the cinema.",
+    "show": {
+     "de": "wir … uns",
+     "en": "wir goes with uns",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wir"
+      },
+      {
+       "at": 2,
+       "word": "uns"
+      }
+     ]
+    },
     "options": [
      "uns",
      "sich",
@@ -130,6 +391,21 @@
    },
    "data": {
     "en": "Are you looking forward to the holiday?",
+    "show": {
+     "de": "du … dich",
+     "en": "du goes with dich",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "du"
+      },
+      {
+       "at": 2,
+       "word": "dich"
+      }
+     ]
+    },
     "options": [
      "dich",
      "dir",

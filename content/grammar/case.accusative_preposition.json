@@ -4,6 +4,139 @@
  "rule_en": "After für, durch, ohne, gegen and um always comes the accusative: für den Bruder, ohne einen Schirm.",
  "pieces": [
   {
+   "id": "grammar.case.accusative_preposition.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "der Vater",
+      "en": "That's for the father.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "p",
+        "t": "für"
+       },
+       {
+        "id": "a",
+        "t": "den"
+       },
+       {
+        "id": "n",
+        "t": "Vater."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "für"
+        },
+        {
+         "at": 3,
+         "word": "de[n]"
+        }
+       ],
+       "de": "für + Akkusativ: Aus der wird den.",
+       "en": "für takes the accusative: der becomes den."
+      }
+     },
+     {
+      "chip": "die Mutter",
+      "en": "That's for the mother.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "p",
+        "t": "für"
+       },
+       {
+        "id": "a",
+        "t": "die"
+       },
+       {
+        "id": "n",
+        "t": "Mutter."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "für"
+        },
+        {
+         "at": 3,
+         "word": "die"
+        }
+       ],
+       "de": "für + Akkusativ: Bei die ändert sich nichts.",
+       "en": "für takes the accusative: die doesn't change."
+      }
+     },
+     {
+      "chip": "das Kind",
+      "en": "That's for the child.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "p",
+        "t": "für"
+       },
+       {
+        "id": "a",
+        "t": "das"
+       },
+       {
+        "id": "n",
+        "t": "Kind."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "für"
+        },
+        {
+         "at": 3,
+         "word": "das"
+        }
+       ],
+       "de": "für + Akkusativ: Bei das ändert sich nichts.",
+       "en": "für takes the accusative: das doesn't change."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.case.accusative_preposition.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +178,22 @@
      "meinem",
      "meinen"
     ],
-    "en": "I never leave the house without my phone."
+    "en": "I never leave the house without my phone.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "ohne"
+      },
+      {
+       "at": 4,
+       "word": "mein"
+      }
+     ],
+     "de": "ohne + Akkusativ: das Handy, mein Handy",
+     "en": "ohne takes the accusative: mein Handy"
+    }
    }
   },
   {
@@ -60,7 +208,22 @@
      "deiner",
      "deinen"
     ],
-    "en": "Thanks for your help!"
+    "en": "Thanks for your help!",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "für"
+      },
+      {
+       "at": 2,
+       "word": "deine"
+      }
+     ],
+     "de": "für + Akkusativ: die Hilfe, deine Hilfe",
+     "en": "für takes the accusative: deine Hilfe"
+    }
    }
   },
   {
@@ -75,7 +238,22 @@
      "dem",
      "der"
     ],
-    "en": "This is a letter for the teacher."
+    "en": "This is a letter for the teacher.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "für"
+      },
+      {
+       "at": 5,
+       "word": "de[n]"
+      }
+     ],
+     "de": "für + Akkusativ: der Lehrer, für den Lehrer",
+     "en": "für takes the accusative: der becomes den."
+    }
    }
   },
   {
@@ -90,7 +268,22 @@
      "der",
      "den"
     ],
-    "en": "The bus goes through the town."
+    "en": "The bus goes through the town.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "durch"
+      },
+      {
+       "at": 4,
+       "word": "die"
+      }
+     ],
+     "de": "durch + Akkusativ: Bei die ändert sich nichts.",
+     "en": "durch takes the accusative: die doesn't change."
+    }
    }
   }
  ]

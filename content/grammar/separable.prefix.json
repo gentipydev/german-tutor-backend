@@ -4,6 +4,137 @@
  "rule_en": "With verbs like anrufen, einkaufen or aufstehen, the prefix goes to the end of the sentence: Ich rufe dich an.",
  "pieces": [
   {
+   "id": "grammar.separable.prefix.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "anrufen",
+      "en": "to call you tomorrow",
+      "words": [
+       {
+        "id": "dich",
+        "t": "dich"
+       },
+       {
+        "id": "morgen",
+        "t": "morgen"
+       },
+       {
+        "id": "an",
+        "t": "an",
+        "join": true
+       },
+       {
+        "id": "rufe",
+        "t": "rufen"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "[an]rufen"
+        }
+       ],
+       "de": "an ist die Vorsilbe.",
+       "en": "an is the prefix."
+      }
+     },
+     {
+      "chip": "ich",
+      "en": "I'll call you tomorrow.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "rufe",
+        "t": "rufe"
+       },
+       {
+        "id": "dich",
+        "t": "dich"
+       },
+       {
+        "id": "morgen",
+        "t": "morgen"
+       },
+       {
+        "id": "an",
+        "t": "an."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "rufe"
+        },
+        {
+         "at": 4,
+         "word": "an"
+        }
+       ],
+       "de": "Die Vorsilbe geht ans Ende.",
+       "en": "The prefix goes to the end."
+      }
+     },
+     {
+      "chip": "ich kann",
+      "en": "I can call you tomorrow.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "kann",
+        "t": "kann"
+       },
+       {
+        "id": "dich",
+        "t": "dich"
+       },
+       {
+        "id": "morgen",
+        "t": "morgen"
+       },
+       {
+        "id": "an",
+        "t": "an",
+        "join": true
+       },
+       {
+        "id": "rufe",
+        "t": "rufen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "kann"
+        },
+        {
+         "at": 4,
+         "word": "anrufen"
+        }
+       ],
+       "de": "Mit einem Modalverb bleibt das Verb zusammen.",
+       "en": "With a modal verb it stays in one piece."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.separable.prefix.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -44,7 +175,22 @@
      "stehe",
      "auf"
     ],
-    "en": "I get up at seven."
+    "en": "I get up at seven.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "stehe"
+      },
+      {
+       "at": 5,
+       "word": "auf"
+      }
+     ],
+     "de": "aufstehen: auf geht ans Ende.",
+     "en": "aufstehen: auf goes to the end."
+    }
    }
   },
   {
@@ -59,7 +205,22 @@
      "Wann ankommst du?",
      "Wann kommst an du?"
     ],
-    "en": "When do you arrive?"
+    "en": "When do you arrive?",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "kommst"
+      },
+      {
+       "at": 3,
+       "word": "an"
+      }
+     ],
+     "de": "ankommen: an geht ans Ende.",
+     "en": "ankommen: an goes to the end."
+    }
    }
   },
   {
@@ -74,7 +235,22 @@
      "Ich einkaufe heute.",
      "Ich kaufe ein heute."
     ],
-    "en": "I'm doing the shopping today."
+    "en": "I'm doing the shopping today.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "kaufe"
+      },
+      {
+       "at": 3,
+       "word": "ein"
+      }
+     ],
+     "de": "einkaufen: ein geht ans Ende.",
+     "en": "einkaufen: ein goes to the end."
+    }
    }
   },
   {
@@ -89,7 +265,22 @@
      "mich",
      "an"
     ],
-    "en": "Please call me today."
+    "en": "Please call me today.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 0,
+       "word": "Ruf"
+      },
+      {
+       "at": 4,
+       "word": "an"
+      }
+     ],
+     "de": "anrufen: an geht ans Ende.",
+     "en": "anrufen: an goes to the end."
+    }
    }
   }
  ]

@@ -3,11 +3,160 @@
  "rule_de": "helfen, danken, gefallen, gehören und antworten brauchen den Dativ: Ich helfe dir. Das gefällt mir.",
  "rule_en": "helfen, danken, gefallen, gehören and antworten take the dative: Ich helfe dir. Das gefällt mir.",
  "row": {
-  "position": 22,
+  "position": 28,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.case.dative_verb.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.dative_verb"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I see you.",
+      "chip": "sehen",
+      "show": {
+       "de": "sehen + Akkusativ: dich",
+       "en": "sehen takes the accusative: dich",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sehe"
+        },
+        {
+         "at": 2,
+         "word": "di[ch]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "dich.",
+        "id": "p"
+       }
+      ]
+     },
+     {
+      "en": "I'm helping you.",
+      "chip": "helfen",
+      "show": {
+       "de": "helfen + Dativ: dir",
+       "en": "helfen takes the dative: dir",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "helfe"
+        },
+        {
+         "at": 2,
+         "word": "di[r]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "helfe",
+        "id": "v"
+       },
+       {
+        "t": "dir.",
+        "id": "p"
+       }
+      ]
+     },
+     {
+      "en": "I thank you.",
+      "chip": "danken",
+      "show": {
+       "de": "danken + Dativ: dir",
+       "en": "danken takes the dative: dir",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "danke"
+        },
+        {
+         "at": 2,
+         "word": "di[r]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "danke",
+        "id": "v"
+       },
+       {
+        "t": "dir.",
+        "id": "p"
+       }
+      ]
+     },
+     {
+      "en": "That belongs to you.",
+      "chip": "gehören",
+      "show": {
+       "de": "gehören + Dativ: dir",
+       "en": "gehören takes the dative: dir",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "gehört"
+        },
+        {
+         "at": 2,
+         "word": "di[r]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "ich"
+       },
+       {
+        "t": "gehört",
+        "id": "v"
+       },
+       {
+        "t": "dir.",
+        "id": "p"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.case.dative_verb.grammar.example.1",
    "type": "grammar.example",
@@ -66,6 +215,21 @@
    },
    "data": {
     "en": "Can you help me?",
+    "show": {
+     "de": "helfen + Dativ",
+     "en": "helfen takes the dative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "helfen"
+      },
+      {
+       "at": 2,
+       "word": "mi[r]"
+      }
+     ]
+    },
     "options": [
      "mir",
      "mich",
@@ -88,6 +252,21 @@
    },
    "data": {
     "en": "The car belongs to my father.",
+    "show": {
+     "de": "gehören + Dativ",
+     "en": "gehören takes the dative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "gehört"
+      },
+      {
+       "at": 3,
+       "word": "mein[em]"
+      }
+     ]
+    },
     "options": [
      "meinem",
      "meinen",
@@ -110,6 +289,21 @@
    },
    "data": {
     "en": "Thank you for the invitation.",
+    "show": {
+     "de": "danken + Dativ",
+     "en": "danken takes the dative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "danke"
+      },
+      {
+       "at": 2,
+       "word": "Ihnen"
+      }
+     ]
+    },
     "options": [
      "Ihnen",
      "Sie",
@@ -132,6 +326,21 @@
    },
    "data": {
     "en": "How do you like the flat?",
+    "show": {
+     "de": "gefallen + Dativ",
+     "en": "gefallen takes the dative",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "gefällt"
+      },
+      {
+       "at": 2,
+       "word": "di[r]"
+      }
+     ]
+    },
     "options": [
      "dir",
      "dich",

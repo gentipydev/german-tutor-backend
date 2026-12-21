@@ -1,0 +1,36 @@
+{
+  "title": "A2: the past of a modal verb (tense.modal_past)",
+  "level": "A2",
+  "data": {
+    "word": "müssen",
+    "en": "to have to",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "muss[te]"
+      },
+      {
+        "who": "du",
+        "form": "muss[test]"
+      },
+      {
+        "who": "wir",
+        "form": "muss[ten]"
+      },
+      {
+        "who": "ihr",
+        "form": "muss[tet]"
+      }
+    ],
+    "offer": [
+      "te",
+      "test",
+      "ten",
+      "tet"
+    ],
+    "why": {
+      "de": "Präteritum: ohne Umlaut, mit -te.",
+      "en": "The past has no umlaut and takes -te."
+    }
+  }
+}

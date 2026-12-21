@@ -353,11 +353,15 @@ def _heard_first(data, ctx):
         yield "options[0]", f"{data['options'][0]}, not {data['word']}"
 
 
+# A pattern that counts from one of these levels has a grammar card.
+CARD_LEVELS = ("A0", "A1", "A2")
+
+
 @rule("a_pattern_with_a_card", "grammar")
 def _pattern_with_card(data, ctx):
     if ctx.patterns is None:
         return
-    if ctx.patterns.get(data["pattern"]) not in ("A1", "A2"):
+    if ctx.patterns.get(data["pattern"]) not in CARD_LEVELS:
         yield "pattern", data["pattern"]
 
 
@@ -514,6 +518,136 @@ def _scene_shows(data, ctx):
             yield from _under(f"frames[{n}].show", sign_findings(f["show"], frame_text(f)))
 
 
+def finished(type_: str, data: Json) -> str:
+    """An exercise's sentence once it is answered right: the gap filled, the
+    tiles in their slots, the right sentence of three, the changed one."""
+    if type_ == "gap":
+        return data["sentence"].replace(SLOT, data["options"][0], 1)
+    if type_ == "build":
+        return built(data["sentence"], data["tiles"])
+    if type_ == "choice":
+        return data["options"][0]
+    return frame_text({"words": data["to"]})  # grammar.change
+
+
+def _show_rule(type_: str) -> None:
+    @rule("show_fits_the_sentence", type_)
+    def _shown(data, ctx):
+        if "show" in data:
+            yield from _under("show", sign_findings(data["show"], finished(type_, data)))
+
+
+for _type in ("gap", "build", "choice", "grammar.change"):
+    _show_rule(_type)
+
+
+# ---- A grammar card's own exercises: grammar.sort, grammar.endings, grammar.change ------
+
+@rule("columns_once", "grammar.sort")
+def _columns_once(data, ctx):
+    for name in _twice(c["de"] for c in data["columns"]):
+        yield "columns", f"„{name}“ is there twice"
+
+
+@rule("columns_alike", "grammar.sort")
+def _columns_alike(data, ctx):
+    with_article = sum("article" in c for c in data["columns"])
+    if with_article not in (0, len(data["columns"])):
+        yield "columns", f"{with_article} of {len(data['columns'])} have an article"
+
+
+@rule("every_word_once", "grammar.sort")
+def _items_once(data, ctx):
+    for de in _twice(i["de"] for i in data["items"]):
+        yield "items", f"„{de}“ is there twice"
+
+
+@rule("a_word_for_every_column", "grammar.sort")
+def _columns_filled(data, ctx):
+    count = len(data["columns"])
+    for n, item in enumerate(data["items"]):
+        if item["column"] >= count:
+            yield f"items[{n}].column", f"{item['column']}: there are {count} columns (from 0)"
+    for n in sorted(set(range(count)) - {i["column"] for i in data["items"]}):
+        yield f"columns[{n}]", f"no word for „{data['columns'][n]['de']}“"
+
+
+def _sorted_nouns(data: Json) -> Iterator[tuple[int, str, str]]:
+    """Each word of an article's column: its place, the word, the article."""
+    for n, item in enumerate(data["items"]):
+        if item["column"] < len(data["columns"]):
+            article = data["columns"][item["column"]].get("article")
+            if article is not None:
+                yield n, item["de"], article
+
+
+@rule("article_fits", "grammar.sort")
+def _sorted_articles_fit(data, ctx):
+    for n, noun, article in _sorted_nouns(data) if ctx.lexicon is not None else ():
+        known = ctx.lexicon.get(noun)
+        if known and article not in known:
+            yield (f"items[{n}].column",
+                   f"{article} {noun}: the catalog knows {' / '.join(sorted(known))}")
+
+
+@rule("article_known", "grammar.sort")
+def _sorted_articles_known(data, ctx):
+    for n, noun, _ in _sorted_nouns(data) if ctx.lexicon is not None else ():
+        if not ctx.lexicon.get(noun):
+            yield f"items[{n}].de", f"{noun}: a noun the catalog hasn't met"
+
+
+def _asked(form: str) -> str:
+    """What a row asks for: the part of its form in brackets."""
+    return form[form.index("[") + 1:form.index("]")]
+
+
+@rule("rows_once", "grammar.endings")
+def _rows_once(data, ctx):
+    for who in _twice(r["who"] for r in data["rows"]):
+        yield "rows", f"„{who}“ is there twice"
+
+
+@rule("the_right_one_is_offered", "grammar.endings")
+def _ending_offered(data, ctx):
+    for n, row in enumerate(data["rows"]):
+        if _asked(row["form"]) not in data["offer"]:
+            yield f"rows[{n}].form", f"„{_asked(row['form'])}“ isn't offered"
+
+
+@rule("more_than_one_ending", "grammar.endings")
+def _endings_differ(data, ctx):
+    if len({_asked(r["form"]) for r in data["rows"]}) == 1:
+        yield "rows", ""
+
+
+@rule("ids_once_in_a_frame", "grammar.change")
+def _change_ids_once(data, ctx):
+    for key in ("from", "to"):
+        for i in _twice(w["id"] for w in data[key]):
+            yield key, f"id {i} is there twice"
+
+
+@rule("the_last_word_stands_alone", "grammar.change")
+def _change_last_word(data, ctx):
+    for key in ("from", "to"):
+        if data[key][-1].get("join"):
+            yield key, ""
+
+
+@rule("the_tapped_word_is_in_both", "grammar.change")
+def _tap_in_both(data, ctx):
+    for key in ("from", "to"):
+        if data["tap"] not in {w["id"] for w in data[key]}:
+            yield "tap", f"no word {data['tap']} in `{key}`"
+
+
+@rule("it_changes", "grammar.change")
+def _it_changes(data, ctx):
+    if frame_text({"words": data["from"]}) == frame_text({"words": data["to"]}):
+        yield "to", ""
+
+
 # ---- expressions, argue (carried over) ------------------------------------------------
 
 @rule("every_expression_once", "expressions")
@@ -591,6 +725,8 @@ def _trimmed(data, meta, ctx):
 
 
 _WORD = re.compile(r"[A-Za-zÄÖÜäöüß]+")
+# An ending or a prefix written by itself, as a grammar rule names it: "-st", "ge-".
+_AFFIX = re.compile(r"(?<![\w-])-\w+|\w+-(?!\w)")
 
 
 @_common("spelling")
@@ -604,7 +740,12 @@ def _spelling(data, meta, ctx):
     for path, text in _strings(data):
         if _field_path(path) not in german and path_of(path) not in german:
             continue
-        unknown = [w for w in _WORD.findall(text.replace(SLOT, " "))
+        around = data
+        for part in path[:-1]:
+            around = around[part]
+        if isinstance(around, dict) and around.get("join"):
+            continue  # half a word of a scene: "ge" of "gemacht"
+        unknown = [w for w in _WORD.findall(_AFFIX.sub(" ", text.replace(SLOT, " ")))
                    if len(w) > 1 and w not in ctx.spelling and w.lower() not in ctx.spelling]
         if unknown:
             yield path_of(path), ", ".join(dict.fromkeys(unknown))
@@ -661,7 +802,7 @@ class Piece:
     id: str | None = None
     optional: bool = False
     topic_id: str | None = None  # the topic a bound piece belongs to
-    role: str | None = None  # in a grammar card: "example" or "exercise"
+    role: str | None = None  # in a grammar card: "scene", "example" or "exercise"
 
     @property
     def name(self) -> str:
@@ -960,6 +1101,8 @@ _FIELD_RULES: dict[str, Callable[[Json, Context], Found]] = {
 # ---- Compositions: a grammar card and its pieces --------------------------------------
 
 CARD_RULES: dict[str, Callable[[Json, Sequence[Piece], Json, Context], Found]] = {}
+# The roles of a card's pieces, in their order.
+CARD_ROLES = ("scene", "example", "exercise")
 
 
 def _card(name: str):
@@ -972,18 +1115,22 @@ def _card(name: str):
 @_card("a_pattern_with_a_card")
 def _card_pattern(fields, pieces, meta, ctx):
     if ctx.patterns is not None and ctx.patterns.get(fields["pattern_key"]) not in (
-            "A1", "A2"):
+            CARD_LEVELS):
         yield "pattern_key", fields["pattern_key"]
 
 
 @_card("examples_then_exercises")
 def _card_order(fields, pieces, meta, ctx):
-    roles = [p.role for p in pieces]
-    for n, role in enumerate(roles):
-        if role not in ("example", "exercise"):
-            yield f"pieces[{n}]", f"its role is {role!r}, not example or exercise"
-        elif role == "example" and "exercise" in roles[:n]:
-            yield f"pieces[{n}]", "an example after an exercise"
+    furthest = 0
+    for n, piece in enumerate(pieces):
+        if piece.role not in CARD_ROLES:
+            yield f"pieces[{n}]", f"its role is {piece.role!r}, not {', '.join(CARD_ROLES)}"
+            continue
+        at = CARD_ROLES.index(piece.role)
+        if at < furthest:
+            article = "an" if piece.role[0] in "aeiou" else "a"
+            yield f"pieces[{n}]", f"{article} {piece.role} after an {CARD_ROLES[furthest]}"
+        furthest = max(furthest, at)
 
 
 def _card_count(role: str, key: str):
@@ -993,6 +1140,9 @@ def _card_count(role: str, key: str):
     return count
 
 
+CARD_RULES["at_most_one_scene"] = lambda f, p, m, c: [
+    ("pieces", d.replace("the level asks for", "a card has"))
+    for _, d in _card_count("scene", "scenes")(f, p, m, c)]
 CARD_RULES["two_examples"] = lambda f, p, m, c: [
     ("pieces", d.replace("the level asks for", "a card has"))
     for _, d in _card_count("example", "examples")(f, p, m, c)]
@@ -1005,8 +1155,7 @@ CARD_RULES["three_or_four_exercises"] = lambda f, p, m, c: [
 def _card_types(fields, pieces, meta, ctx):
     allowed = meta.get("pieces", {})
     for n, piece in enumerate(pieces):
-        if piece.role in ("example", "exercise") and piece.type not in allowed.get(
-                piece.role, ()):
+        if piece.role in CARD_ROLES and piece.type not in allowed.get(piece.role, ()):
             yield f"pieces[{n}]", (f"{piece.type} as {piece.role}: "
                                    f"{', '.join(allowed.get(piece.role, ()))}")
 

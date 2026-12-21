@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "hash": "a55cb0bdab3de58a",
-  "lexicon_hash": "e4186412945229fa",
+  "hash": "ec2ec852b2968b90",
+  "lexicon_hash": "a24336722657abf1",
   "types": [
     {
       "type": "argue",
@@ -27,8 +27,8 @@
       "type": "build",
       "v": 1,
       "status": "active",
-      "revision": 1,
-      "schema_hash": "1d33cbbb14c4165c",
+      "revision": 2,
+      "schema_hash": "ce454548c8262a74",
       "category": "exercise",
       "binding": "free",
       "depth": "full"
@@ -37,8 +37,8 @@
       "type": "choice",
       "v": 1,
       "status": "active",
-      "revision": 1,
-      "schema_hash": "6ce599f6d29c8233",
+      "revision": 2,
+      "schema_hash": "2919054362a7fe79",
       "category": "exercise",
       "binding": "free",
       "depth": "full"
@@ -67,8 +67,8 @@
       "type": "gap",
       "v": 1,
       "status": "active",
-      "revision": 1,
-      "schema_hash": "9cd174879bb8a245",
+      "revision": 2,
+      "schema_hash": "403ef91a3a358fb9",
       "category": "exercise",
       "binding": "free",
       "depth": "full"
@@ -77,9 +77,29 @@
       "type": "grammar",
       "v": 1,
       "status": "active",
-      "revision": 1,
+      "revision": 2,
       "schema_hash": "0b2cc5663eec79dc",
       "category": "presentation",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "grammar.change",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "dd9899012a5310dd",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "grammar.endings",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "f4549b76ea5866af",
+      "category": "exercise",
       "binding": "free",
       "depth": "full"
     },
@@ -100,6 +120,16 @@
       "revision": 1,
       "schema_hash": "e5968e3d197ce04d",
       "category": "animation",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
+      "type": "grammar.sort",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "7b61795142e2e4f1",
+      "category": "exercise",
       "binding": "free",
       "depth": "full"
     },
@@ -186,7 +216,7 @@
       "type": "grammar_card",
       "v": 1,
       "status": "active",
-      "revision": 1,
+      "revision": 2,
       "schema_hash": "d3437aa9f54fac5e"
     }
   ]

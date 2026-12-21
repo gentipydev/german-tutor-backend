@@ -9,6 +9,8 @@ What the checks know about German words, beyond a piece's own data.
 - `words_de.txt.gz`: about 180,000 German word forms in use (and first names),
   one per line. The rule `spelling` warns about a word of a German field that
   isn't among them. It never blocks: a rare or new word is simply named.
+- `words_more.txt`: words that list lacks and our content uses (grammar's own
+  words, above all), one per line. Add yours by hand.
 
 Apps don't need these files: the catalog's hash (what an app compares) doesn't
 cover them; `catalog.json` holds their own hash (`lexicon_hash`), and the

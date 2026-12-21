@@ -26,7 +26,7 @@ UTF-8, one JSON object per line (JSON Lines). Each line is one piece:
 | `v` | default 1 | the type's version. It must be one the catalog has (`gap@1`). |
 | `data` | needed | the piece's data, exactly as `catalog/types/<type>/v<n>/schema.json` says: no `kind`, no `null`, the right answer first |
 | `level` | | `A0` … `C2` |
-| `tags` | | a list of texts (`"topic:food"`, `"grammar:word_order.question"`) |
+| `tags` | | a list of texts (`"topic:food"`, `"grammar:word_order.question"`); `"practice"` offers the piece under its grammar card (below) |
 | `lemmas` | | the words it is about, for search (left out: a `words` piece's words, an `article`'s noun) |
 | `pattern_key` | | the mistake pattern it practises (`word_order.verb_second`: the brain's catalog) |
 | `external_id` | | your own id for it. The same id is never imported twice. |
@@ -92,14 +92,71 @@ or as any piece already in the database.
 To undo a delivery before publishing: `delete from pieces where batch = 'NAME'
 and status = 'draft';`
 
+## A delivery
+
+The content pipeline writes a folder: one file per batch and a
+`manifest.json` that names them. One command takes it whole:
+
+```
+uv run python scripts/pieces.py deliver FOLDER --db local --dry-run    # what would happen
+uv run python scripts/pieces.py deliver FOLDER --db hosted             # drafts, checked
+uv run python scripts/pieces.py deliver FOLDER --db hosted --publish   # and what passed goes live
+```
+
+```json
+{"name": "grammar-2026-12-21",
+ "files": [{"file": "grammar-A1.jsonl", "batch": "grammar-2026-12-21-a1", "lines": 380, "sha256": "…"}],
+ "retire": ["tatoeba-170-gap-2"]}
+```
+
+- A folder that isn't whole (a file missing, or not the one the manifest was
+  written for) writes nothing.
+- The same delivery twice changes nothing: an `external_id` that is there
+  already is left alone. If its content is another now, the command says so;
+  `--update` takes the new content (a new `rev` of the same piece).
+- `retire`: pieces delivered before that a reviewer has rejected since.
+
+`catalog/import/practice/` is a whole delivery to try: twelve exercises for
+grammar cards, one of every kind a card practises with.
+
+## Exercises for a grammar card
+
+An exercise is offered under a grammar card (Grammatik in the app) when it is
+live and has
+
+- `pattern_key`: the card's pattern (`case.accusative`);
+- `level`: `A0`, `A1` or `A2` (a learner gets their own level's);
+- the tag `practice`;
+- a type a card practises with: `gap`, `build`, `choice`, `article`,
+  `grammar.sort`, `grammar.endings`, `grammar.change`.
+
+No table puts them in order: the app draws a round of six from what is there.
+`show` (on a gap, a build, a choice, a change) is what the rule does in the
+finished sentence, and why; the app shows it after the answer. Its words are
+counted from 0, split at every space:
+
+```json
+{"sentence": "Ich fahre mit ___ Bus.", "options": ["dem", "den", "der"], "en": "I'm going by bus.",
+ "show": {"sign": "link", "words": [{"at": 2, "word": "mit"}, {"at": 3, "word": "d[em]"}],
+          "de": "mit + Dativ", "en": "mit takes the dative"}}
+```
+
+| `sign` | |
+|---|---|
+| `light` | its words light up |
+| `article` | each word takes its `article`'s colour |
+| `link` | a line runs from the first word to the others, which it decides |
+| `bracket` | a line under the sentence from one word to a later one |
+| `place` | a word stands in its place, named by its `tag` (`"2"`, `"Ende"`) |
+
 ## For the content pipeline
 
 - Write `v: 1` (the catalog's version), not the interim `0`.
 - `checks.py` is a library with no database and no files: import it, give it
   the type's `schema.json` and `meta.json`, and a line that passes there
   passes here.
-- Types the catalog doesn't have (the conjugation card) are refused with
-  "… is not in the catalog": they need a type first
-  (`catalog/ADDING_A_TYPE.md`).
+- Types the catalog doesn't have are refused with "… is not in the catalog":
+  they need a type first (`catalog/ADDING_A_TYPE.md`). A verb's forms are a
+  `grammar.endings`.
 - Endings to show in a grammar example use the `light` motion with the part
   in [brackets]: `"focus": ["komm[st]"]` (the type `grammar.example`).

@@ -1,0 +1,66 @@
+{
+  "title": "A1: another beginning, the verb stays second (word_order.verb_second)",
+  "level": "A1",
+  "data": {
+    "prompt": "Beginne mit „Heute“: Was kommt dann?",
+    "prompt_en": "Start with Heute: what comes next?",
+    "from": [
+      {
+        "id": "s",
+        "t": "Ich"
+      },
+      {
+        "id": "v",
+        "t": "trinke"
+      },
+      {
+        "id": "t",
+        "t": "heute"
+      },
+      {
+        "id": "a",
+        "t": "einen"
+      },
+      {
+        "id": "n",
+        "t": "Tee."
+      }
+    ],
+    "to": [
+      {
+        "id": "t",
+        "t": "Heute"
+      },
+      {
+        "id": "v",
+        "t": "trinke"
+      },
+      {
+        "id": "s",
+        "t": "ich"
+      },
+      {
+        "id": "a",
+        "t": "einen"
+      },
+      {
+        "id": "n",
+        "t": "Tee."
+      }
+    ],
+    "tap": "v",
+    "en": "Today I'm having a tea.",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 1,
+          "word": "trinke",
+          "tag": "2"
+        }
+      ],
+      "de": "Das Verb steht auf Position 2.",
+      "en": "The verb stands in second place."
+    }
+  }
+}

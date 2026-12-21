@@ -1,0 +1,56 @@
+{
+  "title": "The last word is tied to nothing",
+  "level": null,
+  "data": {
+    "prompt": "Mach eine Frage: Was kommt zuerst?",
+    "prompt_en": "Make it a question: what comes first?",
+    "from": [
+      {
+        "id": "du",
+        "t": "Du"
+      },
+      {
+        "id": "v",
+        "t": "kommst"
+      },
+      {
+        "id": "t",
+        "t": "morgen."
+      }
+    ],
+    "to": [
+      {
+        "id": "v",
+        "t": "Kommst"
+      },
+      {
+        "id": "du",
+        "t": "du"
+      },
+      {
+        "id": "t",
+        "t": "morgen?",
+        "join": true
+      }
+    ],
+    "tap": "v",
+    "en": "Are you coming tomorrow?",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 0,
+          "word": "Kommst",
+          "tag": "1"
+        }
+      ],
+      "de": "Eine Ja/Nein-Frage beginnt mit dem Verb.",
+      "en": "A yes/no question starts with the verb."
+    }
+  },
+  "error": {
+    "by": "rule",
+    "rule": "the_last_word_stands_alone",
+    "path": "to"
+  }
+}

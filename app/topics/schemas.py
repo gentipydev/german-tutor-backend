@@ -24,6 +24,7 @@ from typing import Annotated, ClassVar, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.learners.schemas import CefrLevel
+from app.pieces.checks import finished, sign_findings
 
 SLOT = "___"
 
@@ -54,6 +55,11 @@ _Short = Annotated[str, Field(min_length=1, max_length=80)]
 
 class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+# A field that is only there when it is set: what apps from before it are
+# served stays byte for byte the same.
+_LEFT_OUT = Field(exclude_if=lambda v: v is None)
 
 
 def _words(text: str) -> list[str]:
@@ -180,6 +186,40 @@ class DialogueStep(_Strict):
                    for line in self.lines)
 
 
+_Reason = Annotated[str, Field(min_length=1, max_length=80, pattern=r"^[^→⇒➔]+$")]
+
+
+class ShownWord(_Strict):
+    """A word a sign is about: its place in the finished sentence (from 0,
+    split at every space), itself with what lights in [brackets], and what
+    its sign needs (an article's colour, a place's tag)."""
+
+    at: Annotated[int, Field(ge=0, le=40)]
+    word: Annotated[str, Field(min_length=1, max_length=40)]
+    article: Annotated[Article | None, _LEFT_OUT] = None
+    tag: Annotated[Annotated[str, Field(min_length=1, max_length=6)] | None, _LEFT_OUT] = None
+
+
+class Show(_Strict):
+    """What a grammar rule does in the finished sentence, and why: shown
+    after the answer (the catalog's signs, `grammar.scene`)."""
+
+    sign: Literal["light", "article", "link", "bracket", "place"]
+    words: Annotated[list[ShownWord], Field(min_length=1, max_length=6)]
+    de: _Reason
+    en: _Reason
+
+
+def _fits(step: "GapStep | BuildStep | ChoiceStep") -> None:
+    """A sign fits the finished sentence of its exercise (the catalog's own
+    check: one implementation)."""
+    if step.show is None:
+        return
+    show = step.show.model_dump(mode="json")
+    for path, detail in sign_findings(show, finished(step.kind, step.model_dump(mode="json"))):
+        raise ValueError(f"show.{path}: {detail}")
+
+
 class GapStep(_Strict):
     """A sentence with one gap; three words for it, the right one first;
     what the sentence means (for the help levels) and, at B1 and above, a
@@ -192,12 +232,15 @@ class GapStep(_Strict):
     note: _Text | None = None
     skill: Skill | None = None
 
+    show: Annotated[Show | None, _LEFT_OUT] = None
+
     @model_validator(mode="after")
     def _one_gap(self) -> "GapStep":
         if self.sentence.count(SLOT) != 1:
             raise ValueError("a gap sentence has one gap")
         if len(set(self.options)) != len(self.options):
             raise ValueError("three different words")
+        _fits(self)
         return self
 
 
@@ -211,12 +254,15 @@ class BuildStep(_Strict):
     note: _Text | None = None
     skill: Skill | None = None
 
+    show: Annotated[Show | None, _LEFT_OUT] = None
+
     @model_validator(mode="after")
     def _a_tile_per_slot(self) -> "BuildStep":
         if self.sentence.count(SLOT) != len(self.tiles):
             raise ValueError("one tile per slot")
         if len(set(self.tiles)) != len(self.tiles):
             raise ValueError("different tiles")
+        _fits(self)
         return self
 
 
@@ -326,7 +372,7 @@ class HearWordStep(_Strict):
 
 class GrammarStep(_Strict):
     """Grammatik: the grammar card that fits the unit, by its pattern in
-    the brain's catalog (one that counts from A1 or A2). The card itself is
+    the brain's catalog (one that counts from A0, A1 or A2). The card itself is
     content of its own (the set `grammar`)."""
 
     kind: Literal["grammar"] = "grammar"
@@ -337,8 +383,8 @@ class GrammarStep(_Strict):
         from app.brain.catalog import CATALOG
 
         found = CATALOG.get(self.pattern)
-        if found is None or found.min_level not in (CefrLevel.A1, CefrLevel.A2):
-            raise ValueError(f"{self.pattern}: not a pattern with a card (A1 or A2)")
+        if found is None or found.min_level not in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2):
+            raise ValueError(f"{self.pattern}: not a pattern with a card (A0, A1 or A2)")
         return self
 
 
@@ -449,11 +495,13 @@ class ChoiceStep(_Strict):
     note: _Text | None = None
     en: _Text | None = None
     skill: Skill | None = None
+    show: Annotated[Show | None, _LEFT_OUT] = None
 
     @model_validator(mode="after")
     def _different(self) -> "ChoiceStep":
         if len(set(self.options)) != 3:
             raise ValueError("three different options")
+        _fits(self)
         return self
 
 

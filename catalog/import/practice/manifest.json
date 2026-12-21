@@ -1,0 +1,12 @@
+{
+ "name": "sample-practice",
+ "files": [
+  {
+   "file": "practice.jsonl",
+   "batch": "sample-practice",
+   "lines": 12,
+   "sha256": "6d2c4327453972bc99b628e6e88594ad164e3ca5293b52e3a1a3f0c2ee249a33"
+  }
+ ],
+ "retire": []
+}

@@ -46,8 +46,9 @@ uv run python scripts/pieces_catalog.py lint
 - **Version** (`v`): a positive integer per type. A type can have several at once.
 - **Piece**: one row of content: an id, its type and version, its data, where
   it came from and whether it may be shown.
-- **Composition**: what puts pieces in order: a topic, a grammar card (two
-  examples, then three or four exercises). It has a few fields of its own. **No piece holds another piece**: one more exercise is
+- **Composition**: what puts pieces in order: a topic, a grammar card (a
+  scene, two examples, then three or four exercises). It has a few fields of
+  its own. **No piece holds another piece**: one more exercise is
   one more piece and one more row, never an edit inside a larger document.
 - **Bound** piece: it belongs to exactly one topic, because its items have
   recordings named after that topic (`words`, `dialogue`) or it points at
@@ -141,8 +142,9 @@ them and rewrites the hashes.
 
 **Full depth** — the types A0 to A2 use: `words`, `dialogue`, `gap`, `build`,
 `article`, `match`, `listen`, `hear_pick`, `hear_build`, `hear_word`,
-`grammar`, `choice` (grammar cards use it) and `grammar.example` (a grammar
-card's example). Complete meta, every rule, at
+`grammar`, `choice` (grammar cards use it) and a grammar card's own:
+`grammar.scene`, `grammar.example`, `grammar.sort`, `grammar.endings`,
+`grammar.change`. Complete meta, every rule, at
 least five valid examples across the levels the type is meant for, invalid
 examples for the likely mistakes, a template a beginner's exercise can start
 from.

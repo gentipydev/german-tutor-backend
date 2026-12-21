@@ -1,0 +1,25 @@
+{
+  "title": "A1: with the verb's place shown after the answer (word_order.verb_second)",
+  "level": "A1",
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Morgen fahre ich nach Berlin.",
+      "Morgen ich fahre nach Berlin.",
+      "Morgen nach Berlin ich fahre."
+    ],
+    "en": "Tomorrow I'm going to Berlin.",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 1,
+          "word": "fahre",
+          "tag": "2"
+        }
+      ],
+      "de": "Das Verb steht auf Position 2.",
+      "en": "The verb stands in second place."
+    }
+  }
+}

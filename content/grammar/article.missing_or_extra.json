@@ -4,6 +4,140 @@
  "rule_en": "A singular noun usually needs an article: Ich habe einen Hund. Jobs, languages and most countries go without: Ich bin Lehrerin. Ich spreche Deutsch.",
  "pieces": [
   {
+   "id": "grammar.article.missing_or_extra.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "Hund",
+      "en": "I have a dog.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "habe"
+       },
+       {
+        "id": "a",
+        "t": "einen"
+       },
+       {
+        "id": "n",
+        "t": "Hund."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "einen"
+        }
+       ],
+       "de": "Ein Ding oder ein Tier: mit Artikel",
+       "en": "A thing or an animal: with an article"
+      }
+     },
+     {
+      "chip": "Deutsch",
+      "en": "I'm learning German.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "lerne"
+       },
+       {
+        "id": "n",
+        "t": "Deutsch."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "Deutsch"
+        }
+       ],
+       "de": "Sprachen: ohne Artikel",
+       "en": "Languages: no article"
+      }
+     },
+     {
+      "chip": "Lehrerin",
+      "en": "I'm a teacher.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "bin"
+       },
+       {
+        "id": "n",
+        "t": "Lehrerin."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "Lehrerin"
+        }
+       ],
+       "de": "Berufe: ohne Artikel",
+       "en": "Jobs: no article"
+      }
+     },
+     {
+      "chip": "Spanien",
+      "en": "I'm from Spain.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "komme"
+       },
+       {
+        "id": "a",
+        "t": "aus"
+       },
+       {
+        "id": "n",
+        "t": "Spanien."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Spanien"
+        }
+       ],
+       "de": "Die meisten Länder: ohne Artikel",
+       "en": "Most countries: no article"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.article.missing_or_extra.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -43,7 +177,18 @@
      "Ich spreche das Deutsch.",
      "Ich spreche ein Deutsch."
     ],
-    "en": "I speak German."
+    "en": "I speak German.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "Deutsch"
+      }
+     ],
+     "de": "Sprachen: ohne Artikel",
+     "en": "Languages: no article"
+    }
    }
   },
   {
@@ -58,7 +203,18 @@
      "Ich suche Wohnung.",
      "Ich suche einen Wohnung."
     ],
-    "en": "I'm looking for a flat."
+    "en": "I'm looking for a flat.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "eine"
+      }
+     ],
+     "de": "die Wohnung: eine Wohnung",
+     "en": "die Wohnung: eine Wohnung"
+    }
    }
   },
   {
@@ -73,7 +229,18 @@
      "Ich komme aus dem Spanien.",
      "Ich komme aus einem Spanien."
     ],
-    "en": "I'm from Spain."
+    "en": "I'm from Spain.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "Spanien"
+      }
+     ],
+     "de": "Die meisten Länder: ohne Artikel",
+     "en": "Most countries: no article"
+    }
    }
   },
   {
@@ -88,7 +255,18 @@
      "Hast du Fahrrad?",
      "Hast du einen Fahrrad?"
     ],
-    "en": "Do you have a bike?"
+    "en": "Do you have a bike?",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "ein"
+      }
+     ],
+     "de": "das Fahrrad: ein Fahrrad",
+     "en": "das Fahrrad: ein Fahrrad"
+    }
    }
   }
  ]

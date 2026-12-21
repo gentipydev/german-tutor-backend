@@ -4,6 +4,165 @@
  "rule_en": "Modal verbs like können, müssen and wollen have the same form for ich and er/sie/es, without -t: ich kann, er kann. The second verb goes to the end, unchanged.",
  "pieces": [
   {
+   "id": "grammar.conjugation.modal.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "pin": "v",
+    "frames": [
+     {
+      "chip": "ich",
+      "en": "I can swim well.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "kann"
+       },
+       {
+        "id": "g",
+        "t": "gut"
+       },
+       {
+        "id": "i",
+        "t": "schwimmen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "kann"
+        },
+        {
+         "at": 3,
+         "word": "schwimmen"
+        }
+       ],
+       "de": "ich kann: ohne Endung",
+       "en": "ich kann: no ending"
+      }
+     },
+     {
+      "chip": "du",
+      "en": "You can swim well.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Du"
+       },
+       {
+        "id": "v",
+        "t": "kannst"
+       },
+       {
+        "id": "g",
+        "t": "gut"
+       },
+       {
+        "id": "i",
+        "t": "schwimmen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "kann[st]"
+        },
+        {
+         "at": 3,
+         "word": "schwimmen"
+        }
+       ],
+       "de": "du kannst: mit -st",
+       "en": "du kannst: with -st"
+      }
+     },
+     {
+      "chip": "er, sie",
+      "en": "He can swim well.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Er"
+       },
+       {
+        "id": "v",
+        "t": "kann"
+       },
+       {
+        "id": "g",
+        "t": "gut"
+       },
+       {
+        "id": "i",
+        "t": "schwimmen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "kann"
+        },
+        {
+         "at": 3,
+         "word": "schwimmen"
+        }
+       ],
+       "de": "er kann: kein -t",
+       "en": "er kann: no -t"
+      }
+     },
+     {
+      "chip": "wir",
+      "en": "We can swim well.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Wir"
+       },
+       {
+        "id": "v",
+        "t": "können"
+       },
+       {
+        "id": "g",
+        "t": "gut"
+       },
+       {
+        "id": "i",
+        "t": "schwimmen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "k[ö]nn[en]"
+        },
+        {
+         "at": 3,
+         "word": "schwimmen"
+        }
+       ],
+       "de": "wir können: mit ö",
+       "en": "wir können: with ö"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.conjugation.modal.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +204,22 @@
      "kannt",
      "können"
     ],
-    "en": "He can't come today."
+    "en": "He can't come today.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "kann"
+      },
+      {
+       "at": 4,
+       "word": "kommen"
+      }
+     ],
+     "de": "er kann: kein -t. Der Infinitiv steht am Ende.",
+     "en": "er kann has no -t. The infinitive goes to the end."
+    }
    }
   },
   {
@@ -60,7 +234,22 @@
      "bestelle",
      "bestellt"
     ],
-    "en": "I'd like to order a coffee."
+    "en": "I'd like to order a coffee.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "möchte"
+      },
+      {
+       "at": 4,
+       "word": "bestellen"
+      }
+     ],
+     "de": "Nach möchte steht der Infinitiv am Ende.",
+     "en": "After möchte the infinitive goes to the end."
+    }
    }
   },
   {
@@ -75,7 +264,22 @@
      "Kann",
      "Können"
     ],
-    "en": "Can you help me?"
+    "en": "Can you help me?",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 0,
+       "word": "Kannst"
+      },
+      {
+       "at": 3,
+       "word": "helfen"
+      }
+     ],
+     "de": "du kannst, und der Infinitiv am Ende",
+     "en": "du kannst, and the infinitive at the end"
+    }
    }
   },
   {
@@ -90,7 +294,22 @@
      "jetzt",
      "gehen"
     ],
-    "en": "We have to go now."
+    "en": "We have to go now.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "müssen"
+      },
+      {
+       "at": 3,
+       "word": "gehen"
+      }
+     ],
+     "de": "wir müssen, und der Infinitiv am Ende",
+     "en": "wir müssen, and the infinitive at the end"
+    }
    }
   }
  ]

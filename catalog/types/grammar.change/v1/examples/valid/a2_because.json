@@ -1,0 +1,54 @@
+{
+  "title": "A2: into a weil-clause (word_order.verb_final)",
+  "level": "A2",
+  "data": {
+    "prompt": "Sag es mit „weil“: Was geht ans Ende?",
+    "prompt_en": "Say it with weil: what goes to the end?",
+    "from": [
+      {
+        "id": "s",
+        "t": "Ich"
+      },
+      {
+        "id": "v",
+        "t": "bin"
+      },
+      {
+        "id": "m",
+        "t": "müde."
+      }
+    ],
+    "to": [
+      {
+        "id": "w",
+        "t": "weil"
+      },
+      {
+        "id": "s",
+        "t": "ich"
+      },
+      {
+        "id": "m",
+        "t": "müde"
+      },
+      {
+        "id": "v",
+        "t": "bin."
+      }
+    ],
+    "tap": "v",
+    "en": "because I'm tired.",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 3,
+          "word": "bin",
+          "tag": "Ende"
+        }
+      ],
+      "de": "Nach weil steht das Verb am Ende.",
+      "en": "After weil the verb goes to the end."
+    }
+  }
+}

@@ -3,11 +3,160 @@
  "rule_de": "Das Partizip hat meist ge- vorne: gemacht, gegessen. Bei trennbaren Verben steht ge- in der Mitte: eingekauft. Verben auf -ieren haben kein ge-: telefoniert.",
  "rule_en": "The participle usually starts with ge-: gemacht, gegessen. In separable verbs ge- goes in the middle: eingekauft. Verbs in -ieren have no ge-: telefoniert.",
  "row": {
-  "position": 5,
+  "position": 20,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.tense.participle.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.participle"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I'm making pizza.",
+      "chip": "ich mache",
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "mache",
+        "id": "v"
+       },
+       {
+        "t": "Pizza.",
+        "id": "o"
+       }
+      ]
+     },
+     {
+      "en": "I made pizza.",
+      "chip": "machen",
+      "show": {
+       "de": "Vorne ge-, am Ende -t.",
+       "en": "ge- in front, -t at the end.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "[ge]mach[t]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "habe",
+        "id": "h"
+       },
+       {
+        "t": "Pizza",
+        "id": "o"
+       },
+       {
+        "t": "ge",
+        "id": "ge",
+        "join": true
+       },
+       {
+        "t": "macht.",
+        "id": "v"
+       }
+      ]
+     },
+     {
+      "en": "I did the shopping today.",
+      "chip": "einkaufen",
+      "show": {
+       "de": "Bei trennbaren Verben steht ge- in der Mitte.",
+       "en": "In separable verbs ge- goes in the middle.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "ein[ge]kauf[t]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "habe",
+        "id": "h"
+       },
+       {
+        "t": "heute",
+        "id": "o"
+       },
+       {
+        "t": "ein",
+        "id": "pre",
+        "join": true
+       },
+       {
+        "t": "ge",
+        "id": "ge",
+        "join": true
+       },
+       {
+        "t": "kauft.",
+        "id": "v"
+       }
+      ]
+     },
+     {
+      "en": "I was on the phone for a long time.",
+      "chip": "telefonieren",
+      "show": {
+       "de": "Verben auf -ieren haben kein ge-.",
+       "en": "Verbs in -ieren have no ge-.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "telefonier[t]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "habe",
+        "id": "h"
+       },
+       {
+        "t": "lange",
+        "id": "o"
+       },
+       {
+        "t": "telefoniert.",
+        "id": "v"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.tense.participle.grammar.example.1",
    "type": "grammar.example",
@@ -64,6 +213,17 @@
    },
    "data": {
     "en": "I slept in yesterday.",
+    "show": {
+     "de": "schlafen: ge- vorne, am Ende -en",
+     "en": "schlafen: ge- in front, -en at the end",
+     "sign": "light",
+     "words": [
+      {
+       "at": 4,
+       "word": "[ge]schlaf[en]"
+      }
+     ]
+    },
     "options": [
      "geschlafen",
      "schlafen",
@@ -86,6 +246,17 @@
    },
    "data": {
     "en": "Have you done the shopping yet?",
+    "show": {
+     "de": "einkaufen: ge- steht in der Mitte.",
+     "en": "einkaufen: ge- goes in the middle.",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "ein[ge]kauf[t]"
+      }
+     ]
+    },
     "options": [
      "eingekauft",
      "geeinkauft",
@@ -108,6 +279,17 @@
    },
    "data": {
     "en": "He spoke to his mother on the phone.",
+    "show": {
+     "de": "Verben auf -ieren: kein ge-",
+     "en": "Verbs in -ieren: no ge-",
+     "sign": "light",
+     "words": [
+      {
+       "at": 5,
+       "word": "telefonier[t]"
+      }
+     ]
+    },
     "options": [
      "telefoniert",
      "getelefoniert",
@@ -130,6 +312,17 @@
    },
    "data": {
     "en": "I called you.",
+    "show": {
+     "de": "anrufen: ge- steht in der Mitte.",
+     "en": "anrufen: ge- goes in the middle.",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "an[ge]ruf[en]"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Ich habe dich angerufen.",

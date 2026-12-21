@@ -1,0 +1,47 @@
+{
+  "title": "One word alone",
+  "level": null,
+  "data": {
+    "prompt": "Mach eine Frage: Was kommt zuerst?",
+    "prompt_en": "Make it a question: what comes first?",
+    "from": [
+      {
+        "id": "du",
+        "t": "Du"
+      }
+    ],
+    "to": [
+      {
+        "id": "v",
+        "t": "Kommst"
+      },
+      {
+        "id": "du",
+        "t": "du"
+      },
+      {
+        "id": "t",
+        "t": "morgen?"
+      }
+    ],
+    "tap": "v",
+    "en": "Are you coming tomorrow?",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 0,
+          "word": "Kommst",
+          "tag": "1"
+        }
+      ],
+      "de": "Eine Ja/Nein-Frage beginnt mit dem Verb.",
+      "en": "A yes/no question starts with the verb."
+    }
+  },
+  "error": {
+    "by": "schema",
+    "path": "from",
+    "contains": "too short"
+  }
+}

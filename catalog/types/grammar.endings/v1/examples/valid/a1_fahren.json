@@ -1,0 +1,34 @@
+{
+  "title": "A1: only the vowel is asked (conjugation.stem_change)",
+  "level": "A1",
+  "data": {
+    "word": "fahren",
+    "en": "to go, to drive",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "f[a]hre"
+      },
+      {
+        "who": "du",
+        "form": "f[ä]hrst"
+      },
+      {
+        "who": "er, sie, es",
+        "form": "f[ä]hrt"
+      },
+      {
+        "who": "wir",
+        "form": "f[a]hren"
+      }
+    ],
+    "offer": [
+      "a",
+      "ä"
+    ],
+    "why": {
+      "de": "Nur bei du und er, sie, es: ä.",
+      "en": "Only du and er, sie, es take ä."
+    }
+  }
+}

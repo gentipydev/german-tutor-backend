@@ -42,7 +42,7 @@ GRAMMAR = json.loads((Path(__file__).parent / "snapshots"
 BEYOND_THE_MODELS = {"article_fits", "optional_pieces_only_of_the_course"}
 # Types the backend has no model for: a grammar card's own parts, served as the
 # data the checks let through (app/grammar/cards.py).
-WITHOUT_A_MODEL = {"grammar.scene"}
+WITHOUT_A_MODEL = {"grammar.scene", "grammar.sort", "grammar.endings", "grammar.change"}
 # Examples outside the normal form, where the files are stricter on purpose:
 # `kind` is the piece's column and never a field of its data (the models
 # read it as their discriminator), and JSON's own types are taken as they
@@ -287,8 +287,9 @@ def test_every_grammar_card_of_today_is_a_valid_composition():
     from app.pieces.content import repo_cards
 
     cards = repo_cards()
-    assert len(cards) == 26
-    assert sum(len(c.pieces) for c in cards) == 52 + 104
+    assert len(cards) == 36
+    # A scene, two examples and four exercises each.
+    assert sum(len(c.pieces) for c in cards) == 36 + 72 + 144
     GrammarFile.model_validate(GRAMMAR)  # the old file, by its own model
     for card in cards:
         pieces = [Piece(type=p.type, data=p.data, id=p.id, role=p.role) for p in card.pieces]
@@ -299,14 +300,17 @@ def test_every_grammar_card_of_today_is_a_valid_composition():
 @pytest.mark.parametrize("kind", ["valid", "invalid"])
 def test_a_card_example_is_valid_for_the_model_when_it_is_for_the_files(kind):
     """The model of a served card: two examples, three or four exercises of
-    the three kinds, a pattern of the catalog that counts."""
+    the three kinds, a pattern of the catalog that counts. (A scene has no
+    model: its data is served as the checks let it through, one at most and
+    first.)"""
     from app.grammar.cards import GrammarCard, GrammarFile, cards_of
 
     def model(fields: dict, pieces: list[dict]) -> bool:
         try:
             exercises = [p for p in pieces if p.get("role") == "exercise"]
             roles = [p.get("role") for p in pieces]
-            if sorted(roles, key=["example", "exercise"].index) != roles:
+            if sorted(roles, key=["scene", "example", "exercise"].index) != roles or (
+                    roles.count("scene") > 1):
                 return False  # the file's two lists can't say "an exercise first"
             raw = GrammarFile.model_validate({"cards": [{
                 "key": fields.get("pattern_key"), "rule_de": fields.get("rule_de"),
@@ -314,7 +318,7 @@ def test_a_card_example_is_valid_for_the_model_when_it_is_for_the_files(kind):
                 "examples": [p["data"] for p in pieces if p.get("role") == "example"],
                 "exercises": [{"kind": p["type"], **p["data"]} for p in exercises]}]})
             card, = cards_of(raw)
-            return card.level.value in ("A1", "A2") and isinstance(card, GrammarCard)
+            return card.level.value in ("A0", "A1", "A2") and isinstance(card, GrammarCard)
         except (ValidationError, ValueError):
             return False
 

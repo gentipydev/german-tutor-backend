@@ -25,6 +25,10 @@ def test_catalog_keys_match_the_migration_check():
     assert all(KEY_RE.match(k) for k in KEYS)
     assert len(KEYS) == 29 and OTHER in KEYS
     assert all(p.category == k.split(".")[0] for k, p in CATALOG.items())
+    # Ten more are there for their grammar cards alone: the analyzer never
+    # hears of them.
+    beyond = {k for k, p in CATALOG.items() if not p.heard}
+    assert len(beyond) == 10 and not beyond & set(KEYS) and len(CATALOG) == 39
     # Descriptions are ours and go into prompts: no double quotes in them.
     assert not any('"' in p.description for p in CATALOG.values())
 
@@ -37,11 +41,24 @@ def test_every_pattern_has_its_german_notebook_text():
             assert p.label_de == p.description_de == ""  # never shown
             continue
         assert p.label_de and p.description_de, key
-        text = p.label_de + " " + p.description_de
+        # (A name made of the words it is about, "mein, dein, sein, ihr",
+        # speaks to nobody.)
+        names_words = key == "article.possessive"
+        text = p.description_de if names_words else p.label_de + " " + p.description_de
         assert '"' not in text and "'" not in text, key
         assert text.count("„") == text.count("“"), key
         outside = re.sub(r"„[^“]*“", "", text)
         assert not re.search(r"\b(du|Sie|dein\w*|Ihr\w*|Ihnen)\b", outside), key
+
+
+def test_a_pattern_for_a_card_alone_never_reaches_a_prompt():
+    from app.brain.analyzer import ANALYZE_PROMPT, MistakeOut
+
+    keys = MistakeOut.model_json_schema()["properties"]["pattern_key"]["enum"]
+    assert sorted(keys) == sorted(KEYS)
+    for key, p in CATALOG.items():
+        if not p.heard:
+            assert key not in ANALYZE_PROMPT and p.description not in ANALYZE_PROMPT
 
 
 def test_the_german_text_never_reaches_a_prompt():

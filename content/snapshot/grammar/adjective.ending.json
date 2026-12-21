@@ -3,11 +3,196 @@
  "rule_de": "Vor dem Nomen hat das Adjektiv eine Endung. Nach der, die, das meist -e: der neue Tisch. Nach ein zeigt die Endung das Genus: ein neuer Tisch, ein neues Auto.",
  "rule_en": "Before a noun the adjective has an ending. After der/die/das it's mostly -e: der neue Tisch. After ein the ending shows the gender: ein neuer Tisch, ein neues Auto.",
  "row": {
-  "position": 24,
+  "position": 33,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.adjective.ending.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "adjective.ending"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "The new table is pretty.",
+      "chip": "der Tisch",
+      "show": {
+       "de": "Der Artikel zeigt das Genus: neue hat nur -e.",
+       "en": "The article shows the gender: neue just takes -e.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "De[r]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "De",
+        "id": "a",
+        "join": true
+       },
+       {
+        "t": "r",
+        "id": "r"
+       },
+       {
+        "t": "neue",
+        "id": "adj"
+       },
+       {
+        "t": "Tisch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "schön.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "A new table is pretty.",
+      "chip": "ein Tisch",
+      "show": {
+       "de": "ein zeigt es nicht: Das -r geht ans Adjektiv.",
+       "en": "ein doesn't show it: the -r moves to the adjective.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "neue[r]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ein",
+        "id": "a"
+       },
+       {
+        "t": "neue",
+        "id": "adj",
+        "join": true
+       },
+       {
+        "t": "r",
+        "id": "r"
+       },
+       {
+        "t": "Tisch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "schön.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "The new car is pretty.",
+      "chip": "das Auto",
+      "show": {
+       "de": "Der Artikel zeigt das Genus: neue hat nur -e.",
+       "en": "The article shows the gender: neue just takes -e.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Da[s]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Da",
+        "id": "a",
+        "join": true
+       },
+       {
+        "t": "s",
+        "id": "r"
+       },
+       {
+        "t": "neue",
+        "id": "adj"
+       },
+       {
+        "t": "Auto",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "schön.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "A new car is pretty.",
+      "chip": "ein Auto",
+      "show": {
+       "de": "ein zeigt es nicht: Das -s geht ans Adjektiv.",
+       "en": "ein doesn't show it: the -s moves to the adjective.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "neue[s]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ein",
+        "id": "a"
+       },
+       {
+        "t": "neue",
+        "id": "adj",
+        "join": true
+       },
+       {
+        "t": "s",
+        "id": "r"
+       },
+       {
+        "t": "Auto",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "schön.",
+        "id": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.adjective.ending.grammar.example.1",
    "type": "grammar.example",
@@ -64,6 +249,21 @@
    },
    "data": {
     "en": "That's a new car.",
+    "show": {
+     "de": "das Auto: ein neues Auto",
+     "en": "das Auto: ein neues Auto",
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "Auto"
+      },
+      {
+       "at": 3,
+       "word": "neue[s]"
+      }
+     ]
+    },
     "options": [
      "neues",
      "neuer",
@@ -86,6 +286,21 @@
    },
    "data": {
     "en": "I like black coffee.",
+    "show": {
+     "de": "der Kaffee, im Akkusativ: schwarzen",
+     "en": "der Kaffee, in the accusative: schwarzen",
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "Kaffee"
+      },
+      {
+       "at": 3,
+       "word": "schwarze[n]"
+      }
+     ]
+    },
     "options": [
      "schwarzen",
      "schwarzer",
@@ -108,6 +323,21 @@
    },
    "data": {
     "en": "The young woman is my teacher.",
+    "show": {
+     "de": "Nach die nur -e: die junge Frau",
+     "en": "After die just -e: die junge Frau",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Die"
+      },
+      {
+       "at": 1,
+       "word": "jung[e]"
+      }
+     ]
+    },
     "options": [
      "junge",
      "jungen",
@@ -130,6 +360,21 @@
    },
    "data": {
     "en": "He has a small dog.",
+    "show": {
+     "de": "der Hund, im Akkusativ: einen kleinen Hund",
+     "en": "der Hund, in the accusative: einen kleinen Hund",
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "Hund"
+      },
+      {
+       "at": 3,
+       "word": "kleine[n]"
+      }
+     ]
+    },
     "options": [
      "kleinen",
      "kleiner",

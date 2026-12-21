@@ -12,7 +12,9 @@ Commands that only read files:
                                  app repo's folder): test/topics/topics.json and
                                  test/grammar/grammar.json (the sets as an app without
                                  X-Pieces gets them), test/pieces/topics.json and
-                                 test/pieces/grammar.json (with each piece named)
+                                 test/pieces/grammar.json (with each piece named), and
+                                 test/pieces/grammar_v2.json (the scenes, and the sample
+                                 delivery to practise with)
 
 Commands that talk to a database: say which with --db local (the local
 Supabase, `supabase db start`) or --db hosted (DATABASE_URL of .env):
@@ -23,6 +25,11 @@ Supabase, `supabase db start`) or --db hosted (DATABASE_URL of .env):
     import FILE.jsonl --batch NAME [--dry-run]
                                  the door for the content pipeline: validates, finds
                                  duplicates, inserts drafts. Never publishes.
+    deliver FOLDER [--dry-run] [--publish] [--update]
+                                 a whole delivery of the content pipeline (its manifest.json
+                                 and files): imports and checks every file; --publish also
+                                 publishes what passed; --update takes the new content of
+                                 pieces delivered before
     publish --batch B | --id ID …
                                  publish the drafts that pass their check
     retire --id ID [--force]     take a piece off the air for good
@@ -47,7 +54,7 @@ from app.pieces import tools  # noqa: E402
 from app.pieces.catalog import catalog  # noqa: E402
 
 LOCAL = "postgresql+asyncpg://postgres:postgres@127.0.0.1:54322/postgres"
-NEEDS_DB = {"check", "import", "publish", "retire", "export", "usage", "conflicts"}
+NEEDS_DB = {"check", "import", "deliver", "publish", "retire", "export", "usage", "conflicts"}
 
 
 def store_for(db: str):
@@ -100,17 +107,21 @@ async def checker_of(store):
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("command", choices=["template", "check", "import", "export", "usage",
-                                       "publish", "retire", "conflicts", "seed", "app-data"])
-    p.add_argument("target", nargs="?", help="template: the type; import: the file; "
-                                             "app-data: the app repo's folder")
+    p.add_argument("command", choices=["template", "check", "import", "deliver", "export",
+                                       "usage", "publish", "retire", "conflicts", "seed", "app-data"])
+    p.add_argument("target", nargs="?", help="template: the type; import: the file; deliver: "
+                                             "the folder; app-data: the app repo's folder")
     p.add_argument("--db", choices=["local", "hosted"],
                    help="which database (needed by every command that talks to one)")
     p.add_argument("--v", type=int, help="template: the version (default: the newest)")
     p.add_argument("--id", action="append", help="a piece's id (may be given several times)")
     p.add_argument("--batch", help="a batch's name")
     p.add_argument("--all", action="store_true", help="check: everything")
-    p.add_argument("--dry-run", action="store_true", help="import: write nothing")
+    p.add_argument("--dry-run", action="store_true", help="import, deliver: write nothing")
+    p.add_argument("--publish", action="store_true",
+                   help="deliver: publish what passed its check")
+    p.add_argument("--update", action="store_true",
+                   help="deliver: take the new content of pieces delivered before")
     p.add_argument("--force", action="store_true",
                    help="retire: even if a topic needs the piece")
     p.add_argument("--name", help="seed: the migration's name (content_<name>)")
@@ -145,6 +156,8 @@ async def run(args) -> int:
             Path(args.target) / "test" / "grammar" / "grammar.json": tools.app_grammar(),
             Path(args.target) / "test" / "pieces" / "grammar.json":
                 tools.app_grammar_pieces(known),
+            Path(args.target) / "test" / "pieces" / "grammar_v2.json":
+                tools.app_grammar_v2(known),
         }
         if args.check:
             stale = [p for p, text in files.items()
@@ -181,6 +194,15 @@ async def run(args) -> int:
                                      everything=args.all)
         elif args.command == "publish":
             said = await tools.publish(store, checker, batch=args.batch, ids=args.id)
+        elif args.command == "deliver":
+            if not args.target:
+                print("deliver: which folder?")
+                return 2
+            code, said = await tools.deliver(store, checker, Path(args.target),
+                                             publish_too=args.publish, update=args.update,
+                                             dry_run=args.dry_run)
+            print("\n".join(said))
+            return code
         else:  # import
             if not args.target or not args.batch:
                 print("import: FILE.jsonl --batch NAME")

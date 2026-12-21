@@ -3,11 +3,152 @@
  "rule_de": "Ein Nomen im Singular braucht meist einen Artikel: Ich habe einen Hund. Ohne Artikel stehen Berufe, Sprachen und die meisten Länder: Ich bin Lehrerin. Ich spreche Deutsch.",
  "rule_en": "A singular noun usually needs an article: Ich habe einen Hund. Jobs, languages and most countries go without: Ich bin Lehrerin. Ich spreche Deutsch.",
  "row": {
-  "position": 10,
+  "position": 7,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.article.missing_or_extra.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.missing_or_extra"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I have a dog.",
+      "chip": "Hund",
+      "show": {
+       "de": "Ein Ding oder ein Tier: mit Artikel",
+       "en": "A thing or an animal: with an article",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "einen"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "habe",
+        "id": "v"
+       },
+       {
+        "t": "einen",
+        "id": "a"
+       },
+       {
+        "t": "Hund.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I'm learning German.",
+      "chip": "Deutsch",
+      "show": {
+       "de": "Sprachen: ohne Artikel",
+       "en": "Languages: no article",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "Deutsch"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "lerne",
+        "id": "v"
+       },
+       {
+        "t": "Deutsch.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I'm a teacher.",
+      "chip": "Lehrerin",
+      "show": {
+       "de": "Berufe: ohne Artikel",
+       "en": "Jobs: no article",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "Lehrerin"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "bin",
+        "id": "v"
+       },
+       {
+        "t": "Lehrerin.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I'm from Spain.",
+      "chip": "Spanien",
+      "show": {
+       "de": "Die meisten Länder: ohne Artikel",
+       "en": "Most countries: no article",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Spanien"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "komme",
+        "id": "v"
+       },
+       {
+        "t": "aus",
+        "id": "a"
+       },
+       {
+        "t": "Spanien.",
+        "id": "n"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.article.missing_or_extra.grammar.example.1",
    "type": "grammar.example",
@@ -64,6 +205,17 @@
    },
    "data": {
     "en": "I speak German.",
+    "show": {
+     "de": "Sprachen: ohne Artikel",
+     "en": "Languages: no article",
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "Deutsch"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Ich spreche Deutsch.",
@@ -86,6 +238,17 @@
    },
    "data": {
     "en": "I'm looking for a flat.",
+    "show": {
+     "de": "die Wohnung: eine Wohnung",
+     "en": "die Wohnung: eine Wohnung",
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "eine"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Ich suche eine Wohnung.",
@@ -108,6 +271,17 @@
    },
    "data": {
     "en": "I'm from Spain.",
+    "show": {
+     "de": "Die meisten Länder: ohne Artikel",
+     "en": "Most countries: no article",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "Spanien"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Ich komme aus Spanien.",
@@ -130,6 +304,17 @@
    },
    "data": {
     "en": "Do you have a bike?",
+    "show": {
+     "de": "das Fahrrad: ein Fahrrad",
+     "en": "das Fahrrad: ein Fahrrad",
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "ein"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Hast du ein Fahrrad?",

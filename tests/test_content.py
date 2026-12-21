@@ -4,7 +4,6 @@ ETag, the cache, and the app's test fixture kept equal to the repo's content."""
 
 import asyncio
 import json
-from pathlib import Path
 
 import pytest
 
@@ -18,10 +17,9 @@ from app.content.topics import (
     version_of,
 )
 from app.topics.content import topics
-from tests.conftest import bearer
+from tests.conftest import APP_REPO, bearer
 
-APP_FIXTURE = (Path(__file__).resolve().parents[2]
-               / "german-tutor-mobile" / "test" / "topics" / "topics.json")
+APP_FIXTURE = APP_REPO / "test" / "topics" / "topics.json"
 
 
 def test_the_manifest_names_each_set_and_its_version(client):

@@ -4,6 +4,181 @@
  "rule_en": "In the plural the article is always die. The ending varies: -e, -en, -er, -s or none, often with an umlaut. Best learn the plural with the word.",
  "pieces": [
   {
+   "id": "grammar.plural.noun.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "ein Kind",
+      "en": "I see a child.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "ein"
+       },
+       {
+        "id": "n",
+        "t": "Kind."
+       }
+      ]
+     },
+     {
+      "chip": "zwei Kinder",
+      "en": "I see two children.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "zwei"
+       },
+       {
+        "id": "n",
+        "t": "Kinder."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Kind[er]"
+        }
+       ],
+       "de": "das Kind, die Kinder: -er",
+       "en": "das Kind, die Kinder: -er"
+      }
+     },
+     {
+      "chip": "ein Baum",
+      "en": "I see a tree.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "einen"
+       },
+       {
+        "id": "n",
+        "t": "Baum."
+       }
+      ]
+     },
+     {
+      "chip": "zwei Bäume",
+      "en": "I see two trees.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "zwei"
+       },
+       {
+        "id": "n",
+        "t": "Bäume."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "B[ä]um[e]"
+        }
+       ],
+       "de": "der Baum, die Bäume: Umlaut und -e",
+       "en": "der Baum, die Bäume: an umlaut and -e"
+      }
+     },
+     {
+      "chip": "ein Auto",
+      "en": "I see a car.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "ein"
+       },
+       {
+        "id": "n",
+        "t": "Auto."
+       }
+      ]
+     },
+     {
+      "chip": "zwei Autos",
+      "en": "I see two cars.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "zwei"
+       },
+       {
+        "id": "n",
+        "t": "Autos."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Auto[s]"
+        }
+       ],
+       "de": "das Auto, die Autos: -s",
+       "en": "das Auto, die Autos: -s"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.plural.noun.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -44,7 +219,18 @@
      "Apfels",
      "Apfeln"
     ],
-    "en": "I'm buying three apples."
+    "en": "I'm buying three apples.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "[Ä]pfel"
+      }
+     ],
+     "de": "der Apfel, die Äpfel: nur der Umlaut",
+     "en": "der Apfel, die Äpfel: only an umlaut"
+    }
    }
   },
   {
@@ -59,7 +245,18 @@
      "Kinds",
      "Kinden"
     ],
-    "en": "The children are playing in the park."
+    "en": "The children are playing in the park.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "Kind[er]"
+      }
+     ],
+     "de": "das Kind, die Kinder: -er",
+     "en": "das Kind, die Kinder: -er"
+    }
    }
   },
   {
@@ -74,7 +271,18 @@
      "Auto",
      "Autoen"
     ],
-    "en": "We have two cars."
+    "en": "We have two cars.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "Auto[s]"
+      }
+     ],
+     "de": "das Auto, die Autos: -s",
+     "en": "das Auto, die Autos: -s"
+    }
    }
   },
   {
@@ -89,7 +297,18 @@
      "die Buchs",
      "die Bücheren"
     ],
-    "en": "the books"
+    "en": "the books",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "B[ü]ch[er]"
+      }
+     ],
+     "de": "das Buch, die Bücher: Umlaut und -er",
+     "en": "das Buch, die Bücher: an umlaut and -er"
+    }
    }
   }
  ]

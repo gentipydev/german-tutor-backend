@@ -3,13 +3,17 @@
   "v": 1,
   "title": "Grammatik-Karte",
   "category": "composition",
-  "description": "A grammar card: its rule in German and English, two examples with the motion that shows the rule, then three or four exercises (gap, build, choice). One card per pattern of the brain's catalog that counts from A1 or A2.",
+  "description": "A grammar card: its rule in German and English, a scene to play with (if it has one), two examples with the motion that shows the rule, then three or four exercises (gap, build, choice). One card per pattern of the brain's catalog that counts from A0, A1 or A2. More exercises for a card aren't part of it: every live piece with its pattern_key and the tag `practice` is offered under it.",
   "depth": "full",
   "levels": [
+    "A0",
     "A1",
     "A2"
   ],
   "pieces": {
+    "scene": [
+      "grammar.scene"
+    ],
     "example": [
       "grammar.example"
     ],
@@ -17,6 +21,19 @@
       "gap",
       "build",
       "choice"
+    ],
+    "practice": [
+      "gap",
+      "build",
+      "choice",
+      "article",
+      "grammar.sort",
+      "grammar.endings",
+      "grammar.change"
+    ],
+    "scenes": [
+      0,
+      1
     ],
     "examples": [
       2,
@@ -32,13 +49,19 @@
       "name": "a_pattern_with_a_card",
       "severity": "error",
       "scope": "composition",
-      "text": "The card's pattern is one of the brain's catalog that counts from A1 or A2."
+      "text": "The card's pattern is one of the brain's catalog that counts from A0, A1 or A2."
     },
     {
       "name": "examples_then_exercises",
       "severity": "error",
       "scope": "composition",
-      "text": "A card has its examples first, then its exercises."
+      "text": "A card has its scene first (if it has one), then its examples, then its exercises."
+    },
+    {
+      "name": "at_most_one_scene",
+      "severity": "error",
+      "scope": "composition",
+      "text": "A card has one scene, or none."
     },
     {
       "name": "two_examples",
@@ -56,7 +79,7 @@
       "name": "pieces_of_their_role",
       "severity": "error",
       "scope": "composition",
-      "text": "An example is a grammar.example; an exercise is a gap, a build or a choice."
+      "text": "A scene is a grammar.scene; an example is a grammar.example; an exercise is a gap, a build or a choice."
     },
     {
       "name": "free_pieces_only",

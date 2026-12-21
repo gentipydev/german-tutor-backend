@@ -4,6 +4,135 @@
  "rule_en": "In conversation, what's past is mostly told in the Perfekt: Gestern habe ich gearbeitet. With sein and haben the Präteritum is common: ich war, ich hatte.",
  "pieces": [
   {
+   "id": "grammar.tense.choice.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "heute",
+      "en": "Today I'm working late.",
+      "words": [
+       {
+        "id": "t",
+        "t": "Heute"
+       },
+       {
+        "id": "v",
+        "t": "arbeite"
+       },
+       {
+        "id": "ich",
+        "t": "ich"
+       },
+       {
+        "id": "l",
+        "t": "lange."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Heute"
+        },
+        {
+         "at": 1,
+         "word": "arbeite"
+        }
+       ],
+       "de": "Heute: Präsens",
+       "en": "Today: Präsens"
+      }
+     },
+     {
+      "chip": "gestern",
+      "en": "Yesterday I worked late.",
+      "words": [
+       {
+        "id": "t",
+        "t": "Gestern"
+       },
+       {
+        "id": "h",
+        "t": "habe"
+       },
+       {
+        "id": "ich",
+        "t": "ich"
+       },
+       {
+        "id": "l",
+        "t": "lange"
+       },
+       {
+        "id": "v",
+        "t": "gearbeitet."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Gestern"
+        },
+        {
+         "at": 1,
+         "word": "habe"
+        },
+        {
+         "at": 4,
+         "word": "gearbeitet"
+        }
+       ],
+       "de": "Vorbei: Perfekt",
+       "en": "In the past: Perfekt"
+      }
+     },
+     {
+      "chip": "gestern: sein",
+      "en": "Yesterday I was tired.",
+      "words": [
+       {
+        "id": "t",
+        "t": "Gestern"
+       },
+       {
+        "id": "h",
+        "t": "war"
+       },
+       {
+        "id": "ich",
+        "t": "ich"
+       },
+       {
+        "id": "l",
+        "t": "müde."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Gestern"
+        },
+        {
+         "at": 1,
+         "word": "war"
+        }
+       ],
+       "de": "Vorbei, bei sein und haben: war, hatte",
+       "en": "In the past, for sein and haben: war, hatte"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.tense.choice.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -47,7 +176,26 @@
      "Gestern gehe ich ins Kino.",
      "Gestern werde ich ins Kino gehen."
     ],
-    "en": "Yesterday I went to the cinema."
+    "en": "Yesterday I went to the cinema.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Gestern"
+      },
+      {
+       "at": 1,
+       "word": "bin"
+      },
+      {
+       "at": 5,
+       "word": "gegangen"
+      }
+     ],
+     "de": "Gestern: Es ist vorbei. Also Perfekt.",
+     "en": "Gestern: it's in the past, so Perfekt."
+    }
    }
   },
   {
@@ -62,7 +210,22 @@
      "bin",
      "werde"
     ],
-    "en": "Last week I was ill."
+    "en": "Last week I was ill.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Woche"
+      },
+      {
+       "at": 2,
+       "word": "war"
+      }
+     ],
+     "de": "Letzte Woche ist vorbei: war",
+     "en": "Last week is in the past: war"
+    }
    }
   },
   {
@@ -77,7 +240,22 @@
      "machen",
      "werden"
     ],
-    "en": "At the weekend we went on a trip."
+    "en": "At the weekend we went on a trip.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "haben"
+      },
+      {
+       "at": 6,
+       "word": "gemacht"
+      }
+     ],
+     "de": "Das Wochenende ist vorbei: Perfekt",
+     "en": "The weekend is in the past: Perfekt"
+    }
    }
   },
   {
@@ -92,7 +270,22 @@
      "habe",
      "hätte"
     ],
-    "en": "As a child I had a dog."
+    "en": "As a child I had a dog.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Kind"
+      },
+      {
+       "at": 2,
+       "word": "hatte"
+      }
+     ],
+     "de": "Als Kind, also vorbei: hatte",
+     "en": "As a child, so in the past: hatte"
+    }
    }
   }
  ]

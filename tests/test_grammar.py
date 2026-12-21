@@ -1,5 +1,5 @@
 """The grammar cards (app/grammar/, the course's phase 4): one per catalog
-pattern that counts from A1 or A2, each checked against its catalog entry;
+pattern that counts from A0, A1 or A2, each checked against its catalog entry;
 the examples' motions point at words the sentence has; the exercises are
 the topics' own kinds; the set is served with its version as ETag and named
 in the manifest; the app's test fixture is the same content."""
@@ -23,20 +23,24 @@ from app.grammar.cards import (
 )
 from app.learners.schemas import CefrLevel
 from app.topics.content import topics
-from tests.conftest import bearer
+from tests.conftest import APP_REPO, bearer
 
-APP_FIXTURE = (Path(__file__).resolve().parents[2]
-               / "german-tutor-mobile" / "test" / "grammar" / "grammar.json")
+APP_FIXTURE = APP_REPO / "test" / "grammar" / "grammar.json"
 
 
-def test_a_card_for_every_pattern_from_a1_or_a2_and_no_other():
+LEVELS = (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2)
+
+
+def test_a_card_for_every_pattern_up_to_a2_and_no_other():
     keys = [c.key for c in grammar().cards]
-    wanted = [k for k, p in CATALOG.items() if p.min_level in (CefrLevel.A1, CefrLevel.A2)]
+    wanted = [k for k, p in CATALOG.items() if p.min_level in LEVELS]
     assert sorted(keys) == sorted(wanted)
-    assert len(keys) == len(set(keys)) == 26
-    by_level = {lvl: sum(c.level == lvl for c in grammar().cards)
-                for lvl in (CefrLevel.A1, CefrLevel.A2)}
-    assert by_level == {CefrLevel.A1: 18, CefrLevel.A2: 8}
+    assert len(keys) == len(set(keys)) == 36
+    by_level = {lvl: sum(c.level == lvl for c in grammar().cards) for lvl in LEVELS}
+    assert by_level == {CefrLevel.A0: 2, CefrLevel.A1: 22, CefrLevel.A2: 12}
+    # In the order a learner meets them: a level's cards stand together.
+    assert [c.level for c in grammar().cards] == sorted(
+        (c.level for c in grammar().cards), key=LEVELS.index)
 
 
 @pytest.mark.parametrize("card", grammar().cards, ids=lambda c: c.key)
@@ -102,7 +106,7 @@ def test_the_set_is_served_with_its_version_as_etag(client):
     r = client.get("/v1/content/grammar", headers=bearer())
     assert r.status_code == 200, r.text
     body = r.json()
-    assert len(body["cards"]) == 26
+    assert len(body["cards"]) == 36
     assert body["version"] == version_of(grammar().cards) == grammar().version
     assert r.headers["etag"] == f'"{body["version"]}"'
     assert r.headers["cache-control"] == "private, max-age=3600"
@@ -132,12 +136,16 @@ def test_the_version_is_stable_and_follows_the_content():
     assert content_of(changed).version != grammar().version
 
 
-def test_the_cards_are_what_they_were_before_they_were_pieces():
-    """content/grammar/ (a card as fields and pieces) serves exactly the
-    cards app/grammar/content.json held (kept as a test resource)."""
-    before = json.loads((Path(__file__).parent / "snapshots"
-                         / "grammar_content_2026_12_18.json").read_text(encoding="utf-8"))
-    assert cards_of(GrammarFile.model_validate(before)) == grammar().cards
+def test_the_first_cards_are_what_they_were_before_they_were_pieces():
+    """content/grammar/ (a card as fields and pieces) serves the 26 cards of
+    2026-12-18 exactly as app/grammar/content.json held them (kept as a test
+    resource): the ten that came on 2026-12-21, the scenes and the signs
+    changed nothing in them for an app that doesn't know those."""
+    before = cards_of(GrammarFile.model_validate(json.loads(
+        (Path(__file__).parent / "snapshots" / "grammar_content_2026_12_18.json")
+        .read_text(encoding="utf-8"))))
+    now = {c.key: c for c in grammar().cards}
+    assert len(before) == 26 and all(now[c.key] == c for c in before)
 
 
 def test_the_apps_fixture_is_this_content():

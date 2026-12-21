@@ -3,11 +3,156 @@
  "rule_de": "Manche deutschen Wörter sehen englisch aus, bedeuten aber etwas anderes: bekommen heißt „get“, nicht „become“. Chef heißt „boss“, nicht „chef“.",
  "rule_en": "Some German words look English but mean something else: bekommen means 'get', not 'become'. Chef means 'boss', not 'chef'.",
  "row": {
-  "position": 16,
+  "position": 22,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.word_choice.false_friend.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_choice.false_friend"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I'm getting a letter.",
+      "chip": "bekommen",
+      "show": {
+       "de": "bekommen heißt „get“, nicht „become“.",
+       "en": "bekommen means 'get', not 'become'.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "bekomme"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "bekomme",
+        "id": "v"
+       },
+       {
+        "t": "einen",
+        "id": "a"
+       },
+       {
+        "t": "Brief.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I'm becoming a doctor.",
+      "chip": "werden",
+      "show": {
+       "de": "„become“ heißt werden.",
+       "en": "'become' is werden.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "werde"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "werde",
+        "id": "v"
+       },
+       {
+        "t": "Arzt.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's my boss.",
+      "chip": "der Chef",
+      "show": {
+       "de": "der Chef heißt „boss“.",
+       "en": "der Chef means 'boss'.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Chef"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "ich"
+       },
+       {
+        "t": "ist",
+        "id": "v"
+       },
+       {
+        "t": "mein",
+        "id": "a"
+       },
+       {
+        "t": "Chef.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's the chef.",
+      "chip": "der Koch",
+      "show": {
+       "de": "„chef“ heißt der Koch.",
+       "en": "'chef' is der Koch.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Koch"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "ich"
+       },
+       {
+        "t": "ist",
+        "id": "v"
+       },
+       {
+        "t": "der",
+        "id": "a"
+       },
+       {
+        "t": "Koch.",
+        "id": "n"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.word_choice.false_friend.grammar.example.1",
    "type": "grammar.example",
@@ -63,6 +208,17 @@
     "pattern_key": "word_choice.false_friend"
    },
    "data": {
+    "show": {
+     "de": "bekommen heißt „get“.",
+     "en": "bekommen means 'get'.",
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "getting"
+      }
+     ]
+    },
     "prompt": "„Ich bekomme einen Brief.“ heißt:",
     "options": [
      "I'm getting a letter.",
@@ -85,6 +241,17 @@
    },
    "data": {
     "en": "Which word means 'become'?",
+    "show": {
+     "de": "„become“ heißt werden.",
+     "en": "'become' is werden.",
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "werden"
+      }
+     ]
+    },
     "prompt": "Was heißt „become“ auf Deutsch?",
     "options": [
      "werden",
@@ -107,6 +274,17 @@
    },
    "data": {
     "en": "I'd like to become a doctor.",
+    "show": {
+     "de": "Arzt werden: „become a doctor“",
+     "en": "Arzt werden: 'become a doctor'",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "werden"
+      }
+     ]
+    },
     "options": [
      "werden",
      "bekommen",
@@ -128,6 +306,17 @@
     "pattern_key": "word_choice.false_friend"
    },
    "data": {
+    "show": {
+     "de": "der Chef heißt „boss“.",
+     "en": "der Chef means 'boss'.",
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "boss"
+      }
+     ]
+    },
     "prompt": "„Der Chef“ heißt:",
     "options": [
      "the boss",

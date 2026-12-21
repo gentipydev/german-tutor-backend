@@ -4,6 +4,115 @@
  "rule_en": "Many things have a usual German word; not everyone understands the English one. Useful: das Handy (mobile), der Termin (appointment), die Rechnung (bill).",
  "pieces": [
   {
+   "id": "grammar.word_choice.other.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "Handy",
+      "en": "Where's my phone?",
+      "words": [
+       {
+        "id": "w",
+        "t": "Wo"
+       },
+       {
+        "id": "v",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "mein"
+       },
+       {
+        "id": "n",
+        "t": "Handy?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Handy"
+        }
+       ],
+       "de": "mobile phone: das Handy",
+       "en": "mobile phone: das Handy"
+      }
+     },
+     {
+      "chip": "Termin",
+      "en": "When is my appointment?",
+      "words": [
+       {
+        "id": "w",
+        "t": "Wann"
+       },
+       {
+        "id": "v",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "mein"
+       },
+       {
+        "id": "n",
+        "t": "Termin?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Termin"
+        }
+       ],
+       "de": "appointment: der Termin",
+       "en": "appointment: der Termin"
+      }
+     },
+     {
+      "chip": "Rechnung",
+      "en": "Where's the bill?",
+      "words": [
+       {
+        "id": "w",
+        "t": "Wo"
+       },
+       {
+        "id": "v",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "die"
+       },
+       {
+        "id": "n",
+        "t": "Rechnung?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Rechnung"
+        }
+       ],
+       "de": "bill: die Rechnung",
+       "en": "bill: die Rechnung"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.word_choice.other.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -43,7 +152,18 @@
      "Appointment",
      "Datum"
     ],
-    "en": "I have a doctor's appointment tomorrow."
+    "en": "I have a doctor's appointment tomorrow.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 4,
+       "word": "Termin"
+      }
+     ],
+     "de": "appointment: der Termin",
+     "en": "appointment: der Termin"
+    }
    }
   },
   {
@@ -58,7 +178,18 @@
      "payen",
      "geben"
     ],
-    "en": "Can I pay by card?"
+    "en": "Can I pay by card?",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 4,
+       "word": "bezahlen"
+      }
+     ],
+     "de": "to pay: bezahlen",
+     "en": "to pay: bezahlen"
+    }
    }
   },
   {
@@ -73,7 +204,18 @@
      "Holiday",
      "Freizeit"
     ],
-    "en": "In the summer I'm taking two weeks off."
+    "en": "In the summer I'm taking two weeks off.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 6,
+       "word": "Urlaub"
+      }
+     ],
+     "de": "holiday: der Urlaub",
+     "en": "holiday: der Urlaub"
+    }
    }
   },
   {
@@ -88,7 +230,18 @@
      "Die Bill, bitte.",
      "Die Kasse, bitte."
     ],
-    "en": "The bill, please."
+    "en": "The bill, please.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "Rechnung"
+      }
+     ],
+     "de": "bill: die Rechnung",
+     "en": "bill: die Rechnung"
+    }
    }
   }
  ]

@@ -1,0 +1,55 @@
+{
+  "title": "A1: times by their preposition (preposition.choice)",
+  "level": "A1",
+  "data": {
+    "prompt": "am, um oder im?",
+    "en": "Which preposition of time?",
+    "columns": [
+      {
+        "de": "am"
+      },
+      {
+        "de": "um"
+      },
+      {
+        "de": "im"
+      }
+    ],
+    "items": [
+      {
+        "de": "Montag",
+        "en": "Monday",
+        "column": 0
+      },
+      {
+        "de": "acht Uhr",
+        "en": "eight o'clock",
+        "column": 1
+      },
+      {
+        "de": "Mai",
+        "en": "May",
+        "column": 2
+      },
+      {
+        "de": "Abend",
+        "en": "evening",
+        "column": 0
+      },
+      {
+        "de": "Winter",
+        "en": "winter",
+        "column": 2
+      },
+      {
+        "de": "halb neun",
+        "en": "half past eight",
+        "column": 1
+      }
+    ],
+    "why": {
+      "de": "Tage: am. Uhrzeiten: um. Monate: im.",
+      "en": "Days take am, clock times um, months im."
+    }
+  }
+}

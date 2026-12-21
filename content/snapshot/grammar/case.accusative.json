@@ -3,11 +3,139 @@
  "rule_de": "Das Objekt nach Verben wie haben, brauchen oder sehen steht im Akkusativ. Nur bei der-Wörtern ändert sich etwas: Aus der wird den, aus ein wird einen.",
  "rule_en": "The object after verbs like haben, brauchen or sehen is in the accusative. Only der-words change: der becomes den, ein becomes einen.",
  "row": {
-  "position": 11,
+  "position": 10,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.case.accusative.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.accusative"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I see the dog.",
+      "chip": "der Hund",
+      "show": {
+       "de": "Akkusativ: Aus der wird den.",
+       "en": "Accusative: der becomes den.",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sehe"
+        },
+        {
+         "at": 2,
+         "word": "de[n]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "den",
+        "id": "a"
+       },
+       {
+        "t": "Hund.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I see the cat.",
+      "chip": "die Katze",
+      "show": {
+       "de": "Bei die-Wörtern ändert sich nichts.",
+       "en": "Die-words don't change.",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sehe"
+        },
+        {
+         "at": 2,
+         "word": "die"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "die",
+        "id": "a"
+       },
+       {
+        "t": "Katze.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I see the child.",
+      "chip": "das Kind",
+      "show": {
+       "de": "Bei das-Wörtern ändert sich nichts.",
+       "en": "Das-words don't change.",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sehe"
+        },
+        {
+         "at": 2,
+         "word": "das"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "das",
+        "id": "a"
+       },
+       {
+        "t": "Kind.",
+        "id": "n"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.case.accusative.grammar.example.1",
    "type": "grammar.example",
@@ -64,6 +192,21 @@
    },
    "data": {
     "en": "I need a spoon.",
+    "show": {
+     "de": "der Löffel, im Akkusativ: einen",
+     "en": "der Löffel, in the accusative: einen",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "brauche"
+      },
+      {
+       "at": 2,
+       "word": "ein[en]"
+      }
+     ]
+    },
     "options": [
      "einen",
      "ein",
@@ -86,6 +229,21 @@
    },
    "data": {
     "en": "We're watching the film today.",
+    "show": {
+     "de": "der Film, im Akkusativ: den",
+     "en": "der Film, in the accusative: den",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "sehen"
+      },
+      {
+       "at": 3,
+       "word": "de[n]"
+      }
+     ]
+    },
     "options": [
      "den",
      "der",
@@ -108,6 +266,21 @@
    },
    "data": {
     "en": "Do you have a sister?",
+    "show": {
+     "de": "die Schwester: Hier ändert sich nichts.",
+     "en": "die Schwester: nothing changes here.",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Hast"
+      },
+      {
+       "at": 2,
+       "word": "eine"
+      }
+     ]
+    },
     "options": [
      "eine",
      "einen",
@@ -130,6 +303,21 @@
    },
    "data": {
     "en": "I'll take the bread.",
+    "show": {
+     "de": "das Brot: Hier ändert sich nichts.",
+     "en": "das Brot: nothing changes here.",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "nehme"
+      },
+      {
+       "at": 2,
+       "word": "das"
+      }
+     ]
+    },
     "options": [
      "das",
      "den",

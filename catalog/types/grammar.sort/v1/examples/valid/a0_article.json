@@ -1,0 +1,54 @@
+{
+  "title": "A0: the first nouns by article (gender.noun)",
+  "level": "A0",
+  "data": {
+    "prompt": "der, die oder das?",
+    "en": "Which article?",
+    "columns": [
+      {
+        "de": "der",
+        "article": "der"
+      },
+      {
+        "de": "die",
+        "article": "die"
+      },
+      {
+        "de": "das",
+        "article": "das"
+      }
+    ],
+    "items": [
+      {
+        "de": "Mann",
+        "en": "man",
+        "column": 0
+      },
+      {
+        "de": "Frau",
+        "en": "woman",
+        "column": 1
+      },
+      {
+        "de": "Kind",
+        "en": "child",
+        "column": 2
+      },
+      {
+        "de": "Name",
+        "en": "name",
+        "column": 0
+      },
+      {
+        "de": "Katze",
+        "en": "cat",
+        "column": 1
+      },
+      {
+        "de": "Haus",
+        "en": "house",
+        "column": 2
+      }
+    ]
+  }
+}

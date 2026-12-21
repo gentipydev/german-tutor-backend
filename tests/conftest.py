@@ -3,7 +3,9 @@ in-memory learner store and a recorder that keeps everything in memory.
 No test here touches the network or a database (see tests/integration)."""
 
 import asyncio
+import os
 import time
+from pathlib import Path
 from uuid import UUID, uuid4
 
 import jwt
@@ -35,6 +37,11 @@ from app.sessions.allowance import InMemoryCallLog, get_call_log
 from app.sessions.recorder import get_recorder_factory
 from app.topics import repository as topic_repository
 from app.topics.repository import InMemoryTopics, get_topic_repo
+
+# The app's checkout, whose test fixtures a few tests compare with (they are
+# skipped without it): the one beside this repo, or APP_REPO (a worktree).
+APP_REPO = Path(os.environ.get("APP_REPO", "")
+                or Path(__file__).resolve().parents[2] / "german-tutor-mobile")
 
 SUPABASE_URL = "https://test-ref.supabase.co"
 ISSUER = f"{SUPABASE_URL}/auth/v1"

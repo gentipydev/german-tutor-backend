@@ -3,11 +3,184 @@
  "rule_de": "Nach weil, dass, wenn und ob steht das Verb am Ende des Satzteils: Ich bleibe zu Hause, weil ich müde bin.",
  "rule_en": "After weil, dass, wenn and ob the verb goes to the end of the clause: Ich bleibe zu Hause, weil ich müde bin.",
  "row": {
-  "position": 18,
+  "position": 24,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.word_order.verb_final.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I'm tired.",
+      "chip": "Hauptsatz",
+      "show": {
+       "de": "Hauptsatz: Das Verb steht auf Position 2.",
+       "en": "Main clause: the verb stands second.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "tag": "2",
+         "word": "bin"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "bin",
+        "id": "v"
+       },
+       {
+        "t": "müde.",
+        "id": "m"
+       }
+      ]
+     },
+     {
+      "en": "I'm sleeping because I'm tired.",
+      "chip": "weil",
+      "show": {
+       "de": "Nach weil geht das Verb ans Ende.",
+       "en": "After weil the verb goes to the end.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 5,
+         "tag": "Ende",
+         "word": "bin"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "a"
+       },
+       {
+        "t": "schlafe,",
+        "id": "b"
+       },
+       {
+        "t": "weil",
+        "id": "k"
+       },
+       {
+        "t": "ich",
+        "id": "ich"
+       },
+       {
+        "t": "müde",
+        "id": "m"
+       },
+       {
+        "t": "bin.",
+        "id": "v"
+       }
+      ]
+     },
+     {
+      "en": "I sleep when I'm tired.",
+      "chip": "wenn",
+      "show": {
+       "de": "Nach wenn auch.",
+       "en": "After wenn, too.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 5,
+         "tag": "Ende",
+         "word": "bin"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "a"
+       },
+       {
+        "t": "schlafe,",
+        "id": "b"
+       },
+       {
+        "t": "wenn",
+        "id": "k"
+       },
+       {
+        "t": "ich",
+        "id": "ich"
+       },
+       {
+        "t": "müde",
+        "id": "m"
+       },
+       {
+        "t": "bin.",
+        "id": "v"
+       }
+      ]
+     },
+     {
+      "en": "He knows that I'm tired.",
+      "chip": "dass",
+      "show": {
+       "de": "Und nach dass.",
+       "en": "And after dass.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 5,
+         "tag": "Ende",
+         "word": "bin"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Er",
+        "id": "a"
+       },
+       {
+        "t": "weiß,",
+        "id": "b"
+       },
+       {
+        "t": "dass",
+        "id": "k"
+       },
+       {
+        "t": "ich",
+        "id": "ich"
+       },
+       {
+        "t": "müde",
+        "id": "m"
+       },
+       {
+        "t": "bin.",
+        "id": "v"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.word_order.verb_final.grammar.example.1",
    "type": "grammar.example",
@@ -66,6 +239,18 @@
    },
    "data": {
     "en": "I'm learning German because I'd like to work in Berlin.",
+    "show": {
+     "de": "Nach weil steht das Verb am Ende.",
+     "en": "After weil the verb goes to the end.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 8,
+       "tag": "Ende",
+       "word": "möchte"
+      }
+     ]
+    },
     "tiles": [
      "ich",
      "in Berlin",
@@ -89,6 +274,18 @@
    },
    "data": {
     "en": "I think she's ill.",
+    "show": {
+     "de": "Nach dass steht das Verb am Ende.",
+     "en": "After dass the verb goes to the end.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 5,
+       "tag": "Ende",
+       "word": "ist"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Ich glaube, dass sie krank ist.",
@@ -111,6 +308,18 @@
    },
    "data": {
     "en": "Call me when you have time.",
+    "show": {
+     "de": "Nach wenn steht das Verb am Ende.",
+     "en": "After wenn the verb goes to the end.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 6,
+       "tag": "Ende",
+       "word": "hast"
+      }
+     ]
+    },
     "prompt": "Was ist richtig?",
     "options": [
      "Ruf mich an, wenn du Zeit hast.",
@@ -133,6 +342,18 @@
    },
    "data": {
     "en": "Do you know whether the shop is open?",
+    "show": {
+     "de": "Nach ob steht das Verb am Ende.",
+     "en": "After ob the verb goes to the end.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 6,
+       "tag": "Ende",
+       "word": "ist"
+      }
+     ]
+    },
     "tiles": [
      "ob",
      "der Laden",

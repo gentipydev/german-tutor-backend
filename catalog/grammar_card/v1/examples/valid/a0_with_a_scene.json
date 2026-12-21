@@ -1,0 +1,203 @@
+{
+  "title": "A0: with a scene to play with (conjugation.sein_haben)",
+  "level": "A0",
+  "data": {
+    "pattern_key": "conjugation.sein_haben",
+    "rule_de": "sein und haben haben eigene Formen: ich bin, du bist, er ist; ich habe, du hast, er hat.",
+    "rule_en": "sein and haben have forms of their own: ich bin, du bist, er ist; ich habe, du hast, er hat."
+  },
+  "pieces": [
+    {
+      "type": "grammar.scene",
+      "v": 1,
+      "role": "scene",
+      "data": {
+        "pin": "verb",
+        "frames": [
+          {
+            "chip": "ich",
+            "en": "I'm tired.",
+            "words": [
+              {
+                "id": "wer",
+                "t": "Ich"
+              },
+              {
+                "id": "verb",
+                "t": "bin"
+              },
+              {
+                "id": "wie",
+                "t": "müde."
+              }
+            ],
+            "show": {
+              "sign": "light",
+              "words": [
+                {
+                  "at": 0,
+                  "word": "Ich"
+                },
+                {
+                  "at": 1,
+                  "word": "bin"
+                }
+              ],
+              "de": "ich bin",
+              "en": "ich goes with bin"
+            }
+          },
+          {
+            "chip": "du",
+            "en": "You're tired.",
+            "words": [
+              {
+                "id": "wer",
+                "t": "Du"
+              },
+              {
+                "id": "verb",
+                "t": "bist"
+              },
+              {
+                "id": "wie",
+                "t": "müde."
+              }
+            ],
+            "show": {
+              "sign": "light",
+              "words": [
+                {
+                  "at": 0,
+                  "word": "Du"
+                },
+                {
+                  "at": 1,
+                  "word": "bist"
+                }
+              ],
+              "de": "du bist",
+              "en": "du goes with bist"
+            }
+          },
+          {
+            "chip": "er",
+            "en": "He's tired.",
+            "words": [
+              {
+                "id": "wer",
+                "t": "Er"
+              },
+              {
+                "id": "verb",
+                "t": "ist"
+              },
+              {
+                "id": "wie",
+                "t": "müde."
+              }
+            ],
+            "show": {
+              "sign": "light",
+              "words": [
+                {
+                  "at": 0,
+                  "word": "Er"
+                },
+                {
+                  "at": 1,
+                  "word": "ist"
+                }
+              ],
+              "de": "er ist",
+              "en": "er goes with ist"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Ich bin Anna.",
+        "en": "I'm Anna.",
+        "motion": "light",
+        "focus": [
+          "bin"
+        ]
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Du hast Zeit.",
+        "en": "You have time.",
+        "motion": "light",
+        "focus": [
+          "hast"
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Ich ___ aus Berlin.",
+        "options": [
+          "bin",
+          "bist",
+          "ist"
+        ],
+        "en": "I'm from Berlin.",
+        "show": {
+          "sign": "link",
+          "words": [
+            {
+              "at": 0,
+              "word": "Ich"
+            },
+            {
+              "at": 1,
+              "word": "bin"
+            }
+          ],
+          "de": "ich bin",
+          "en": "ich goes with bin"
+        }
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "___ du Zeit?",
+        "options": [
+          "Hast",
+          "Habe",
+          "Hat"
+        ],
+        "en": "Do you have time?"
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Wir ___ hier.",
+        "options": [
+          "sind",
+          "seid",
+          "ist"
+        ],
+        "en": "We're here."
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "title": "A2: prepositions by the case they take (case.dative_preposition)",
+  "level": "A2",
+  "data": {
+    "prompt": "Akkusativ oder Dativ?",
+    "en": "Accusative or dative after it?",
+    "columns": [
+      {
+        "de": "Akkusativ"
+      },
+      {
+        "de": "Dativ"
+      }
+    ],
+    "items": [
+      {
+        "de": "für",
+        "column": 0
+      },
+      {
+        "de": "mit",
+        "column": 1
+      },
+      {
+        "de": "ohne",
+        "column": 0
+      },
+      {
+        "de": "bei",
+        "column": 1
+      },
+      {
+        "de": "durch",
+        "column": 0
+      },
+      {
+        "de": "von",
+        "column": 1
+      }
+    ]
+  }
+}

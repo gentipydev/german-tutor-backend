@@ -1,0 +1,55 @@
+{
+  "type": "grammar.endings",
+  "v": 1,
+  "title": "Endungen",
+  "description": "One word in three to six rows: the learner picks the ending for each and it docks onto the stem. The full table stands at the end.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer: right when everything was right at the first try."
+  },
+  "station": "grammar",
+  "needs": {
+    "drawings": "no",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A0",
+    "A1",
+    "A2"
+  ],
+  "reduce_motion": "The ending stands on its stem at once.",
+  "screen_reader": "Each row is read in German with its gap; the endings are buttons.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "word",
+    "rows[].who",
+    "why.de"
+  ],
+  "rules": [
+    {
+      "name": "rows_once",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Every row goes with something else."
+    },
+    {
+      "name": "the_right_one_is_offered",
+      "severity": "error",
+      "scope": "piece",
+      "text": "What each row needs is among what is offered."
+    },
+    {
+      "name": "more_than_one_ending",
+      "severity": "warning",
+      "scope": "piece",
+      "text": "Every row takes the same ending: nothing to decide."
+    }
+  ]
+}

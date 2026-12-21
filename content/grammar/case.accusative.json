@@ -4,6 +4,127 @@
  "rule_en": "The object after verbs like haben, brauchen or sehen is in the accusative. Only der-words change: der becomes den, ein becomes einen.",
  "pieces": [
   {
+   "id": "grammar.case.accusative.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "der Hund",
+      "en": "I see the dog.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "den"
+       },
+       {
+        "id": "n",
+        "t": "Hund."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sehe"
+        },
+        {
+         "at": 2,
+         "word": "de[n]"
+        }
+       ],
+       "de": "Akkusativ: Aus der wird den.",
+       "en": "Accusative: der becomes den."
+      }
+     },
+     {
+      "chip": "die Katze",
+      "en": "I see the cat.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "die"
+       },
+       {
+        "id": "n",
+        "t": "Katze."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sehe"
+        },
+        {
+         "at": 2,
+         "word": "die"
+        }
+       ],
+       "de": "Bei die-Wörtern ändert sich nichts.",
+       "en": "Die-words don't change."
+      }
+     },
+     {
+      "chip": "das Kind",
+      "en": "I see the child.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe"
+       },
+       {
+        "id": "a",
+        "t": "das"
+       },
+       {
+        "id": "n",
+        "t": "Kind."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sehe"
+        },
+        {
+         "at": 2,
+         "word": "das"
+        }
+       ],
+       "de": "Bei das-Wörtern ändert sich nichts.",
+       "en": "Das-words don't change."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.case.accusative.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -43,7 +164,22 @@
      "ein",
      "eine"
     ],
-    "en": "I need a spoon."
+    "en": "I need a spoon.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "brauche"
+      },
+      {
+       "at": 2,
+       "word": "ein[en]"
+      }
+     ],
+     "de": "der Löffel, im Akkusativ: einen",
+     "en": "der Löffel, in the accusative: einen"
+    }
    }
   },
   {
@@ -58,7 +194,22 @@
      "der",
      "dem"
     ],
-    "en": "We're watching the film today."
+    "en": "We're watching the film today.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "sehen"
+      },
+      {
+       "at": 3,
+       "word": "de[n]"
+      }
+     ],
+     "de": "der Film, im Akkusativ: den",
+     "en": "der Film, in the accusative: den"
+    }
    }
   },
   {
@@ -73,7 +224,22 @@
      "einen",
      "ein"
     ],
-    "en": "Do you have a sister?"
+    "en": "Do you have a sister?",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Hast"
+      },
+      {
+       "at": 2,
+       "word": "eine"
+      }
+     ],
+     "de": "die Schwester: Hier ändert sich nichts.",
+     "en": "die Schwester: nothing changes here."
+    }
    }
   },
   {
@@ -88,7 +254,22 @@
      "den",
      "der"
     ],
-    "en": "I'll take the bread."
+    "en": "I'll take the bread.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "nehme"
+      },
+      {
+       "at": 2,
+       "word": "das"
+      }
+     ],
+     "de": "das Brot: Hier ändert sich nichts.",
+     "en": "das Brot: nothing changes here."
+    }
    }
   }
  ]

@@ -4,6 +4,132 @@
  "rule_en": "With two verbs, the second goes to the end: the infinitive after können, müssen or wollen, the participle in the Perfekt.",
  "pieces": [
   {
+   "id": "grammar.word_order.second_verb_end.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "lerne",
+      "en": "I'm learning German today.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "lerne"
+       },
+       {
+        "id": "heute",
+        "t": "heute"
+       },
+       {
+        "id": "d",
+        "t": "Deutsch."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "word": "lerne",
+         "tag": "2"
+        }
+       ],
+       "de": "Ein Verb: Es steht auf Position 2.",
+       "en": "One verb: it stands second."
+      }
+     },
+     {
+      "chip": "will",
+      "en": "I want to learn German today.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "h",
+        "t": "will"
+       },
+       {
+        "id": "heute",
+        "t": "heute"
+       },
+       {
+        "id": "d",
+        "t": "Deutsch"
+       },
+       {
+        "id": "v",
+        "t": "lernen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "will"
+        },
+        {
+         "at": 4,
+         "word": "lernen"
+        }
+       ],
+       "de": "Zwei Verben: Der Infinitiv geht ans Ende.",
+       "en": "Two verbs: the infinitive goes to the end."
+      }
+     },
+     {
+      "chip": "habe",
+      "en": "I've learned German today.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "h",
+        "t": "habe"
+       },
+       {
+        "id": "heute",
+        "t": "heute"
+       },
+       {
+        "id": "d",
+        "t": "Deutsch"
+       },
+       {
+        "id": "v",
+        "t": "gelernt."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "habe"
+        },
+        {
+         "at": 4,
+         "word": "gelernt"
+        }
+       ],
+       "de": "Im Perfekt geht das Partizip ans Ende.",
+       "en": "In the Perfekt the participle goes to the end."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.word_order.second_verb_end.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +171,22 @@
      "heute",
      "arbeiten"
     ],
-    "en": "I have to work today."
+    "en": "I have to work today.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "muss"
+      },
+      {
+       "at": 3,
+       "word": "arbeiten"
+      }
+     ],
+     "de": "Der Infinitiv steht am Ende.",
+     "en": "The infinitive goes to the end."
+    }
    }
   },
   {
@@ -60,7 +201,22 @@
      "Er will spielen morgen Tennis.",
      "Er spielen will morgen Tennis."
     ],
-    "en": "He wants to play tennis tomorrow."
+    "en": "He wants to play tennis tomorrow.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "will"
+      },
+      {
+       "at": 4,
+       "word": "spielen"
+      }
+     ],
+     "de": "Der Infinitiv steht am Ende.",
+     "en": "The infinitive goes to the end."
+    }
    }
   },
   {
@@ -75,7 +231,22 @@
      "lesen",
      "lese"
     ],
-    "en": "I've already read the book."
+    "en": "I've already read the book.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "habe"
+      },
+      {
+       "at": 5,
+       "word": "gelesen"
+      }
+     ],
+     "de": "Das Partizip steht am Ende.",
+     "en": "The participle goes to the end."
+    }
    }
   },
   {
@@ -91,7 +262,22 @@
      "ins Kino",
      "gehen"
     ],
-    "en": "We can go to the cinema in the evening."
+    "en": "We can go to the cinema in the evening.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "können"
+      },
+      {
+       "at": 6,
+       "word": "gehen"
+      }
+     ],
+     "de": "Der Infinitiv steht am Ende.",
+     "en": "The infinitive goes to the end."
+    }
    }
   }
  ]

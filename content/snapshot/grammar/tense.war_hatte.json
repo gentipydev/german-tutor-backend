@@ -1,0 +1,369 @@
+{
+ "pattern_key": "tense.war_hatte",
+ "rule_de": "Bei sein und haben nimmt man für die Vergangenheit meist das Präteritum: ich war, du warst, er war; ich hatte, du hattest, er hatte. ich und er haben dieselbe Form.",
+ "rule_en": "For the past of sein and haben people mostly use the Präteritum: ich war, du warst, er war; ich hatte, du hattest, er hatte. ich and er share one form.",
+ "row": {
+  "position": 18,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.tense.war_hatte.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.war_hatte"
+   },
+   "data": {
+    "pin": "v",
+    "frames": [
+     {
+      "en": "Today I'm tired.",
+      "chip": "bin",
+      "show": {
+       "de": "heute: ich bin",
+       "en": "today: ich bin",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Heute"
+        },
+        {
+         "at": 1,
+         "word": "bin"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Heute",
+        "id": "t"
+       },
+       {
+        "t": "bin",
+        "id": "v"
+       },
+       {
+        "t": "ich",
+        "id": "ich"
+       },
+       {
+        "t": "müde.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "Yesterday I was tired.",
+      "chip": "war",
+      "show": {
+       "de": "gestern: ich war",
+       "en": "yesterday: ich war",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Gestern"
+        },
+        {
+         "at": 1,
+         "word": "war"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Gestern",
+        "id": "t"
+       },
+       {
+        "t": "war",
+        "id": "v"
+       },
+       {
+        "t": "ich",
+        "id": "ich"
+       },
+       {
+        "t": "müde.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "Today I have time.",
+      "chip": "habe",
+      "show": {
+       "de": "heute: ich habe",
+       "en": "today: ich habe",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Heute"
+        },
+        {
+         "at": 1,
+         "word": "habe"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Heute",
+        "id": "t"
+       },
+       {
+        "t": "habe",
+        "id": "v"
+       },
+       {
+        "t": "ich",
+        "id": "ich"
+       },
+       {
+        "t": "Zeit.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "Yesterday I had time.",
+      "chip": "hatte",
+      "show": {
+       "de": "gestern: ich hatte",
+       "en": "yesterday: ich hatte",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Gestern"
+        },
+        {
+         "at": 1,
+         "word": "ha[tte]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Gestern",
+        "id": "t"
+       },
+       {
+        "t": "hatte",
+        "id": "v"
+       },
+       {
+        "t": "ich",
+        "id": "ich"
+       },
+       {
+        "t": "Zeit.",
+        "id": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.war_hatte.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.war_hatte"
+   },
+   "data": {
+    "de": "Gestern war ich im Kino.",
+    "en": "Yesterday I was at the cinema.",
+    "focus": [
+     "Gestern",
+     "war"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.tense.war_hatte.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.war_hatte"
+   },
+   "data": {
+    "de": "Wir hatten viel Zeit.",
+    "en": "We had a lot of time.",
+    "focus": [
+     "hatten"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.tense.war_hatte.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.war_hatte"
+   },
+   "data": {
+    "en": "Yesterday I was ill.",
+    "show": {
+     "de": "Gestern: ich war",
+     "en": "Yesterday: ich war",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Gestern"
+      },
+      {
+       "at": 1,
+       "word": "war"
+      }
+     ]
+    },
+    "options": [
+     "war",
+     "bin",
+     "warst"
+    ],
+    "sentence": "Gestern ___ ich krank."
+   }
+  },
+  {
+   "id": "grammar.tense.war_hatte.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.war_hatte"
+   },
+   "data": {
+    "en": "Did you have time yesterday?",
+    "show": {
+     "de": "gestern: du hattest",
+     "en": "yesterday: du hattest",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "gestern"
+      },
+      {
+       "at": 0,
+       "word": "Hatte[st]"
+      }
+     ]
+    },
+    "options": [
+     "Hattest",
+     "Hast",
+     "Hatte"
+    ],
+    "sentence": "___ du gestern Zeit?"
+   }
+  },
+  {
+   "id": "grammar.tense.war_hatte.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.war_hatte"
+   },
+   "data": {
+    "en": "My parents were in Italy last year.",
+    "show": {
+     "de": "die Eltern, also sie: waren",
+     "en": "die Eltern, so they: waren",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Eltern"
+      },
+      {
+       "at": 2,
+       "word": "war[en]"
+      }
+     ]
+    },
+    "options": [
+     "waren",
+     "war",
+     "sind"
+    ],
+    "sentence": "Meine Eltern ___ letztes Jahr in Italien."
+   }
+  },
+  {
+   "id": "grammar.tense.war_hatte.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "tense.war_hatte"
+   },
+   "data": {
+    "en": "We used to have a garden.",
+    "show": {
+     "de": "Früher: wir hatten",
+     "en": "In the past: wir hatten",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Früher"
+      },
+      {
+       "at": 1,
+       "word": "hatte[n]"
+      }
+     ]
+    },
+    "options": [
+     "hatten",
+     "haben",
+     "hatte"
+    ],
+    "sentence": "Früher ___ wir einen Garten."
+   }
+  }
+ ]
+}

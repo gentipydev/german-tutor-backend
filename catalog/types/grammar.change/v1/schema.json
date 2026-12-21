@@ -1,0 +1,173 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/grammar.change/v1/schema.json",
+  "title": "Satz umbauen",
+  "description": "A sentence to change into another: the learner taps the word that moves, and the sentence rearranges itself.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prompt",
+    "prompt_en",
+    "from",
+    "to",
+    "tap",
+    "en"
+  ],
+  "properties": {
+    "prompt": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80,
+      "description": "What to make of it and what to tap (\"Mach eine Frage: Was kommt zuerst?\")."
+    },
+    "prompt_en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "The same in English, for the help levels (A0 and A1)."
+    },
+    "from": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/definitions/word"
+      },
+      "description": "The sentence as it stands, word by word, punctuation with its word."
+    },
+    "to": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "$ref": "#/definitions/word"
+      },
+      "description": "The sentence it becomes. A word with the same id is the same word: it travels."
+    },
+    "tap": {
+      "$ref": "#/definitions/id",
+      "description": "The word to tap (its id in both sentences)."
+    },
+    "en": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "What the new sentence means, for the help levels."
+    },
+    "show": {
+      "$ref": "#/definitions/show",
+      "description": "What the rule does in the new sentence."
+    }
+  },
+  "definitions": {
+    "word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "t"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id",
+          "description": "The same id in two frames is the same word, however it is spelt there."
+        },
+        "t": {
+          "type": "string",
+          "pattern": "^[^ ]{1,30}$",
+          "description": "The word as written there."
+        },
+        "join": {
+          "const": true,
+          "description": "It is written together with the next word, without a space (\"an\" + \"rufen\"): so a part of a word can travel by itself."
+        }
+      }
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{0,20}$"
+    },
+    "show": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sign",
+        "words",
+        "de",
+        "en"
+      ],
+      "properties": {
+        "sign": {
+          "type": "string",
+          "enum": [
+            "light",
+            "article",
+            "link",
+            "bracket",
+            "place"
+          ],
+          "description": "light: the words light up. article: they take their article's colour. link: a thin line runs from the first word to the others, which it decides (mit → dem). bracket: a line under the sentence from the first of two words to the second (kann … schwimmen). place: a word stands in its fixed place, named by its `tag`."
+        },
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/definitions/shown_word"
+          },
+          "description": "The words the sign is about, in the order it reads them."
+        },
+        "de": {
+          "$ref": "#/definitions/reason",
+          "description": "Why, in a few words (\"mit + Dativ\")."
+        },
+        "en": {
+          "$ref": "#/definitions/reason",
+          "description": "The same in English, for the help levels (A0 and A1)."
+        }
+      }
+    },
+    "shown_word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "word"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "The word's place in the finished sentence, from 0 (split at every space)."
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "The word itself, without the punctuation around it. A part in [brackets] is what lights (\"d[em]\"); without brackets the whole word does."
+        },
+        "article": {
+          "type": "string",
+          "enum": [
+            "der",
+            "die",
+            "das"
+          ],
+          "description": "For the sign `article` alone: whose colour the word takes."
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 6,
+          "description": "For the sign `place` alone: what stands under the word (\"2\", \"Ende\")."
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[^→⇒➔]{1,80}$",
+      "description": "No arrows: the app's font has none."
+    }
+  }
+}

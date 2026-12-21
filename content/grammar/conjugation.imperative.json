@@ -1,0 +1,272 @@
+{
+ "pattern_key": "conjugation.imperative",
+ "rule_de": "Eine Bitte beginnt mit dem Verb. du: ohne du und ohne -st (Komm!). ihr: die ihr-Form ohne ihr (Kommt!). Sie: mit Sie (Kommen Sie!).",
+ "rule_en": "A request starts with the verb. du: drop du and -st (Komm!). ihr: the ihr form without ihr (Kommt!). Sie: keep Sie (Kommen Sie!).",
+ "pieces": [
+  {
+   "id": "grammar.conjugation.imperative.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "du kommst",
+      "en": "You're coming along today.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Du"
+       },
+       {
+        "id": "v",
+        "t": "kommst"
+       },
+       {
+        "id": "t",
+        "t": "heute"
+       },
+       {
+        "id": "m",
+        "t": "mit."
+       }
+      ]
+     },
+     {
+      "chip": "du!",
+      "en": "Come along today!",
+      "words": [
+       {
+        "id": "v",
+        "t": "Komm"
+       },
+       {
+        "id": "t",
+        "t": "heute"
+       },
+       {
+        "id": "m",
+        "t": "mit!"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Komm"
+        }
+       ],
+       "de": "du: ohne du und ohne -st",
+       "en": "du: no du, and no -st"
+      }
+     },
+     {
+      "chip": "ihr!",
+      "en": "Come along today, all of you!",
+      "words": [
+       {
+        "id": "v",
+        "t": "Kommt"
+       },
+       {
+        "id": "t",
+        "t": "heute"
+       },
+       {
+        "id": "m",
+        "t": "mit!"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Komm[t]"
+        }
+       ],
+       "de": "ihr: die ihr-Form, ohne ihr",
+       "en": "ihr: the ihr form, without ihr"
+      }
+     },
+     {
+      "chip": "Sie!",
+      "en": "Please come along today!",
+      "words": [
+       {
+        "id": "v",
+        "t": "Kommen"
+       },
+       {
+        "id": "p",
+        "t": "Sie"
+       },
+       {
+        "id": "t",
+        "t": "heute"
+       },
+       {
+        "id": "m",
+        "t": "mit!"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Komm[en]"
+        },
+        {
+         "at": 1,
+         "word": "Sie"
+        }
+       ],
+       "de": "Sie: Das Wort Sie bleibt.",
+       "en": "Sie: the word Sie stays."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.imperative.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Komm bitte mit!",
+    "en": "Please come along!",
+    "motion": "light",
+    "focus": [
+     "Komm"
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.imperative.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Nehmen Sie bitte Platz!",
+    "en": "Please take a seat!",
+    "motion": "light",
+    "focus": [
+     "Nehmen",
+     "Sie"
+    ]
+   }
+  },
+  {
+   "id": "grammar.conjugation.imperative.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ bitte langsam, Max!",
+    "options": [
+     "Sprich",
+     "Sprichst",
+     "Sprechen"
+    ],
+    "en": "Please speak slowly, Max!",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "Sprich"
+      }
+     ],
+     "de": "du: ohne -st",
+     "en": "du: no -st"
+    }
+   }
+  },
+  {
+   "id": "grammar.conjugation.imperative.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ Sie bitte hier!",
+    "options": [
+     "Warten",
+     "Wartet",
+     "Warte"
+    ],
+    "en": "Please wait here!",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wart[en]"
+      },
+      {
+       "at": 1,
+       "word": "Sie"
+      }
+     ],
+     "de": "Sie: mit -en und Sie",
+     "en": "Sie: with -en and Sie"
+    }
+   }
+  },
+  {
+   "id": "grammar.conjugation.imperative.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Kinder, ___ bitte!",
+    "options": [
+     "kommt",
+     "komm",
+     "kommst"
+    ],
+    "en": "Children, please come!",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "komm[t]"
+      }
+     ],
+     "de": "Zu Kindern sagt man ihr: kommt",
+     "en": "Children are ihr: kommt"
+    }
+   }
+  },
+  {
+   "id": "grammar.conjugation.imperative.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Mach bitte das Fenster auf!",
+     "Machst bitte das Fenster auf!",
+     "Bitte das Fenster mach auf!"
+    ],
+    "en": "Please open the window!",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 0,
+       "word": "Mach",
+       "tag": "1"
+      }
+     ],
+     "de": "Das Verb kommt zuerst, ohne -st.",
+     "en": "The verb comes first, without -st."
+    }
+   }
+  }
+ ]
+}

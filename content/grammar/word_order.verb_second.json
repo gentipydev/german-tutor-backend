@@ -4,6 +4,131 @@
  "rule_en": "In a main clause the verb comes second. Exactly one part comes before it: the subject, a time or a place.",
  "pieces": [
   {
+   "id": "grammar.word_order.verb_second.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "pin": "gehe",
+    "frames": [
+     {
+      "chip": "Ich",
+      "en": "I'm going to the cinema today.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "gehe",
+        "t": "gehe"
+       },
+       {
+        "id": "heute",
+        "t": "heute"
+       },
+       {
+        "id": "ins",
+        "t": "ins"
+       },
+       {
+        "id": "kino",
+        "t": "Kino."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "word": "gehe",
+         "tag": "2"
+        }
+       ],
+       "de": "Das Verb steht auf Position 2.",
+       "en": "The verb stands in second place."
+      }
+     },
+     {
+      "chip": "Heute",
+      "en": "Today I'm going to the cinema.",
+      "words": [
+       {
+        "id": "heute",
+        "t": "Heute"
+       },
+       {
+        "id": "gehe",
+        "t": "gehe"
+       },
+       {
+        "id": "ich",
+        "t": "ich"
+       },
+       {
+        "id": "ins",
+        "t": "ins"
+       },
+       {
+        "id": "kino",
+        "t": "Kino."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 1,
+         "word": "gehe",
+         "tag": "2"
+        }
+       ],
+       "de": "Das Verb steht auf Position 2.",
+       "en": "The verb stands in second place."
+      }
+     },
+     {
+      "chip": "Ins Kino",
+      "en": "It's the cinema I'm going to today.",
+      "words": [
+       {
+        "id": "ins",
+        "t": "Ins"
+       },
+       {
+        "id": "kino",
+        "t": "Kino"
+       },
+       {
+        "id": "gehe",
+        "t": "gehe"
+       },
+       {
+        "id": "ich",
+        "t": "ich"
+       },
+       {
+        "id": "heute",
+        "t": "heute."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 2,
+         "word": "gehe",
+         "tag": "2"
+        }
+       ],
+       "de": "Ins Kino ist ein Teil: Das Verb bleibt auf 2.",
+       "en": "Ins Kino is one part: the verb stays second."
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.word_order.verb_second.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +170,19 @@
      "Morgen ich fahre nach Berlin.",
      "Morgen nach Berlin ich fahre."
     ],
-    "en": "Tomorrow I'm going to Berlin."
+    "en": "Tomorrow I'm going to Berlin.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 1,
+       "word": "fahre",
+       "tag": "2"
+      }
+     ],
+     "de": "Das Verb steht auf Position 2.",
+     "en": "The verb stands in second place."
+    }
    }
   },
   {
@@ -60,7 +197,19 @@
      "spielen",
      "wir"
     ],
-    "en": "On Sunday we play football."
+    "en": "On Sunday we play football.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 2,
+       "word": "spielen",
+       "tag": "2"
+      }
+     ],
+     "de": "Das Verb steht auf Position 2.",
+     "en": "The verb stands in second place."
+    }
    }
   },
   {
@@ -75,7 +224,19 @@
      "trinke",
      "ich"
     ],
-    "en": "Today I'm having a coffee."
+    "en": "Today I'm having a coffee.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 1,
+       "word": "trinke",
+       "tag": "2"
+      }
+     ],
+     "de": "Das Verb steht auf Position 2.",
+     "en": "The verb stands in second place."
+    }
    }
   },
   {
@@ -90,7 +251,19 @@
      "Jetzt ich habe Zeit.",
      "Jetzt Zeit ich habe."
     ],
-    "en": "Now I have time."
+    "en": "Now I have time.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 1,
+       "word": "habe",
+       "tag": "2"
+      }
+     ],
+     "de": "Das Verb steht auf Position 2.",
+     "en": "The verb stands in second place."
+    }
    }
   }
  ]

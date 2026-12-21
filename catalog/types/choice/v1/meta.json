@@ -32,7 +32,15 @@
   "points_at": [],
   "german": [
     "prompt",
-    "sentence"
+    "sentence",
+    "show.de"
   ],
-  "rules": []
+  "rules": [
+    {
+      "name": "show_fits_the_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A sign names words that stand in the right sentence at that place, with what its kind needs."
+    }
+  ]
 }

@@ -1,0 +1,74 @@
+{
+  "title": "A1: the prefix comes off (separable.prefix)",
+  "level": "A1",
+  "data": {
+    "prompt": "Beginne mit „Ich“: Welcher Teil geht ans Ende?",
+    "prompt_en": "Start with Ich: which part goes to the end?",
+    "from": [
+      {
+        "id": "u",
+        "t": "um"
+      },
+      {
+        "id": "z",
+        "t": "sieben"
+      },
+      {
+        "id": "r",
+        "t": "Uhr"
+      },
+      {
+        "id": "p",
+        "t": "auf",
+        "join": true
+      },
+      {
+        "id": "v",
+        "t": "stehen"
+      }
+    ],
+    "to": [
+      {
+        "id": "s",
+        "t": "Ich"
+      },
+      {
+        "id": "v",
+        "t": "stehe"
+      },
+      {
+        "id": "u",
+        "t": "um"
+      },
+      {
+        "id": "z",
+        "t": "sieben"
+      },
+      {
+        "id": "r",
+        "t": "Uhr"
+      },
+      {
+        "id": "p",
+        "t": "auf."
+      }
+    ],
+    "tap": "p",
+    "en": "I get up at seven.",
+    "show": {
+      "sign": "bracket",
+      "words": [
+        {
+          "at": 1,
+          "word": "stehe"
+        },
+        {
+          "at": 5,
+          "word": "auf"
+        }
+      ],
+      "de": "Die Vorsilbe geht ans Ende.",
+      "en": "The prefix goes to the end."
+    }
+  }
+}

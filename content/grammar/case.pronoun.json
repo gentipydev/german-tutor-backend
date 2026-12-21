@@ -4,6 +4,156 @@
  "rule_en": "Accusative: mich, dich, ihn. Dative: mir, dir, ihm. The verb or the preposition decides: Er sieht mich. Er hilft mir.",
  "pieces": [
   {
+   "id": "grammar.case.pronoun.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "sehen",
+      "en": "He sees me.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Er"
+       },
+       {
+        "id": "v",
+        "t": "sieht"
+       },
+       {
+        "id": "p",
+        "t": "mich."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "sieht"
+        },
+        {
+         "at": 2,
+         "word": "mi[ch]"
+        }
+       ],
+       "de": "sehen + Akkusativ: mich",
+       "en": "sehen takes the accusative: mich"
+      }
+     },
+     {
+      "chip": "helfen",
+      "en": "He's helping me.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Er"
+       },
+       {
+        "id": "v",
+        "t": "hilft"
+       },
+       {
+        "id": "p",
+        "t": "mir."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "hilft"
+        },
+        {
+         "at": 2,
+         "word": "mi[r]"
+        }
+       ],
+       "de": "helfen + Dativ: mir",
+       "en": "helfen takes the dative: mir"
+      }
+     },
+     {
+      "chip": "für",
+      "en": "That's for me.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Das"
+       },
+       {
+        "id": "v",
+        "t": "ist"
+       },
+       {
+        "id": "q",
+        "t": "für"
+       },
+       {
+        "id": "p",
+        "t": "mich."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "für"
+        },
+        {
+         "at": 3,
+         "word": "mi[ch]"
+        }
+       ],
+       "de": "für + Akkusativ: mich",
+       "en": "für takes the accusative: mich"
+      }
+     },
+     {
+      "chip": "mit",
+      "en": "He's coming with me.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Er"
+       },
+       {
+        "id": "v",
+        "t": "kommt"
+       },
+       {
+        "id": "q",
+        "t": "mit"
+       },
+       {
+        "id": "p",
+        "t": "mir."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "mit"
+        },
+        {
+         "at": 3,
+         "word": "mi[r]"
+        }
+       ],
+       "de": "mit + Dativ: mir",
+       "en": "mit takes the dative: mir"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.case.pronoun.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -43,7 +193,22 @@
      "dir",
      "du"
     ],
-    "en": "I'll see you tomorrow."
+    "en": "I'll see you tomorrow.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "sehe"
+      },
+      {
+       "at": 2,
+       "word": "di[ch]"
+      }
+     ],
+     "de": "sehen + Akkusativ: dich",
+     "en": "sehen takes the accusative: dich"
+    }
    }
   },
   {
@@ -58,7 +223,22 @@
      "mich",
      "ich"
     ],
-    "en": "Are you coming with me?"
+    "en": "Are you coming with me?",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "mit"
+      },
+      {
+       "at": 3,
+       "word": "mi[r]"
+      }
+     ],
+     "de": "mit + Dativ: mir",
+     "en": "mit takes the dative: mir"
+    }
    }
   },
   {
@@ -73,7 +253,22 @@
      "ihm",
      "er"
     ],
-    "en": "I don't know him."
+    "en": "I don't know him.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "kenne"
+      },
+      {
+       "at": 2,
+       "word": "ih[n]"
+      }
+     ],
+     "de": "kennen + Akkusativ: ihn",
+     "en": "kennen takes the accusative: ihn"
+    }
    }
   },
   {
@@ -88,7 +283,22 @@
      "mich",
      "ich"
     ],
-    "en": "Can you pass me the salt?"
+    "en": "Can you pass me the salt?",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 5,
+       "word": "geben"
+      },
+      {
+       "at": 2,
+       "word": "mi[r]"
+      }
+     ],
+     "de": "Wem? Dativ: mir",
+     "en": "To whom? Dative: mir"
+    }
    }
   }
  ]

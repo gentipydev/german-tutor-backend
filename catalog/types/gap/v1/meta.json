@@ -33,7 +33,8 @@
   "points_at": [],
   "german": [
     "sentence",
-    "options[0]"
+    "options[0]",
+    "show.de"
   ],
   "rules": [
     {
@@ -47,6 +48,12 @@
       "severity": "warning",
       "scope": "piece",
       "text": "The right word also stands elsewhere in the sentence."
+    },
+    {
+      "name": "show_fits_the_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A sign names words that stand in the sentence with its gap filled at that place, with what its kind needs."
     }
   ]
 }

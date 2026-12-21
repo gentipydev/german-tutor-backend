@@ -1,0 +1,30 @@
+{
+  "title": "The sign shows the verb where the wrong sentence has it",
+  "level": null,
+  "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+      "Morgen fahre ich nach Berlin.",
+      "Morgen ich fahre nach Berlin.",
+      "Morgen nach Berlin ich fahre."
+    ],
+    "en": "Tomorrow I'm going to Berlin.",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 2,
+          "word": "fahre",
+          "tag": "2"
+        }
+      ],
+      "de": "Das Verb steht auf Position 2.",
+      "en": "The verb stands in second place."
+    }
+  },
+  "error": {
+    "by": "rule",
+    "rule": "show_fits_the_sentence",
+    "path": "show.words[0]"
+  }
+}

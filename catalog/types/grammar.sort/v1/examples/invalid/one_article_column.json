@@ -1,0 +1,57 @@
+{
+  "title": "Only one column is an article's",
+  "level": null,
+  "data": {
+    "prompt": "der, die oder das?",
+    "en": "Which article?",
+    "columns": [
+      {
+        "de": "der",
+        "article": "der"
+      },
+      {
+        "de": "die"
+      },
+      {
+        "de": "das",
+        "article": "das"
+      }
+    ],
+    "items": [
+      {
+        "de": "Tisch",
+        "en": "table",
+        "column": 0
+      },
+      {
+        "de": "Lampe",
+        "en": "lamp",
+        "column": 1
+      },
+      {
+        "de": "Buch",
+        "en": "book",
+        "column": 2
+      },
+      {
+        "de": "Kaffee",
+        "en": "coffee",
+        "column": 0
+      },
+      {
+        "de": "Stadt",
+        "en": "town",
+        "column": 1
+      },
+      {
+        "de": "Kind",
+        "en": "child",
+        "column": 2
+      }
+    ]
+  },
+  "error": {
+    "by": "rule",
+    "rule": "columns_alike"
+  }
+}

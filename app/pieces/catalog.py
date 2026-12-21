@@ -150,8 +150,9 @@ class Catalog:
         return _nouns(self.root)
 
     def words(self) -> frozenset[str] | None:
-        """The German word forms of lexicon/words_de.txt.gz, for the
-        `spelling` warning; None when the file isn't there."""
+        """The German word forms of lexicon/words_de.txt.gz (and those added
+        to words_more.txt), for the `spelling` warning; None when the file
+        isn't there."""
         return _words(self.root)
 
     # ---- Checks, with the catalog's files filled in ----
@@ -182,8 +183,10 @@ def _words(root: Path) -> frozenset[str] | None:
     path = root / "lexicon" / "words_de.txt.gz"
     if not path.is_file():
         return None
+    more = root / "lexicon" / "words_more.txt"
     with gzip.open(path, "rt", encoding="utf-8") as lines:
-        return frozenset(lines.read().split())
+        return frozenset(lines.read().split()) | frozenset(
+            more.read_text(encoding="utf-8").split() if more.is_file() else ())
 
 
 def folders(root: Path = ROOT) -> list[tuple[str, int, Path]]:

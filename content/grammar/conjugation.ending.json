@@ -4,6 +4,239 @@
  "rule_en": "The verb's ending matches the person: ich gehe, du gehst, er geht, wir gehen, ihr geht, sie gehen.",
  "pieces": [
   {
+   "id": "grammar.conjugation.ending.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "pin": "v",
+    "frames": [
+     {
+      "chip": "ich",
+      "en": "I live in Cologne.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "wohne"
+       },
+       {
+        "id": "in",
+        "t": "in"
+       },
+       {
+        "id": "o",
+        "t": "Köln."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Ich"
+        },
+        {
+         "at": 1,
+         "word": "wohn[e]"
+        }
+       ],
+       "de": "ich: -e",
+       "en": "ich takes -e"
+      }
+     },
+     {
+      "chip": "du",
+      "en": "You live in Cologne.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Du"
+       },
+       {
+        "id": "v",
+        "t": "wohnst"
+       },
+       {
+        "id": "in",
+        "t": "in"
+       },
+       {
+        "id": "o",
+        "t": "Köln."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Du"
+        },
+        {
+         "at": 1,
+         "word": "wohn[st]"
+        }
+       ],
+       "de": "du: -st",
+       "en": "du takes -st"
+      }
+     },
+     {
+      "chip": "er, sie",
+      "en": "He lives in Cologne.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Er"
+       },
+       {
+        "id": "v",
+        "t": "wohnt"
+       },
+       {
+        "id": "in",
+        "t": "in"
+       },
+       {
+        "id": "o",
+        "t": "Köln."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Er"
+        },
+        {
+         "at": 1,
+         "word": "wohn[t]"
+        }
+       ],
+       "de": "er, sie, es: -t",
+       "en": "er, sie, es take -t"
+      }
+     },
+     {
+      "chip": "wir",
+      "en": "We live in Cologne.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Wir"
+       },
+       {
+        "id": "v",
+        "t": "wohnen"
+       },
+       {
+        "id": "in",
+        "t": "in"
+       },
+       {
+        "id": "o",
+        "t": "Köln."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wir"
+        },
+        {
+         "at": 1,
+         "word": "wohn[en]"
+        }
+       ],
+       "de": "wir: -en",
+       "en": "wir takes -en"
+      }
+     },
+     {
+      "chip": "ihr",
+      "en": "You all live in Cologne.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Ihr"
+       },
+       {
+        "id": "v",
+        "t": "wohnt"
+       },
+       {
+        "id": "in",
+        "t": "in"
+       },
+       {
+        "id": "o",
+        "t": "Köln."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Ihr"
+        },
+        {
+         "at": 1,
+         "word": "wohn[t]"
+        }
+       ],
+       "de": "ihr: -t",
+       "en": "ihr takes -t"
+      }
+     },
+     {
+      "chip": "sie, Sie",
+      "en": "They live in Cologne.",
+      "words": [
+       {
+        "id": "p",
+        "t": "Sie"
+       },
+       {
+        "id": "v",
+        "t": "wohnen"
+       },
+       {
+        "id": "in",
+        "t": "in"
+       },
+       {
+        "id": "o",
+        "t": "Köln."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Sie"
+        },
+        {
+         "at": 1,
+         "word": "wohn[en]"
+        }
+       ],
+       "de": "sie, Sie: -en",
+       "en": "sie (they) and Sie take -en"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.conjugation.ending.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +278,22 @@
      "komme",
      "kommt"
     ],
-    "en": "Where are you from?"
+    "en": "Where are you from?",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "du"
+      },
+      {
+       "at": 1,
+       "word": "komm[st]"
+      }
+     ],
+     "de": "du: -st",
+     "en": "du takes -st"
+    }
    }
   },
   {
@@ -60,7 +308,22 @@
      "kocht",
      "kochst"
     ],
-    "en": "We're cooking tonight."
+    "en": "We're cooking tonight.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wir"
+      },
+      {
+       "at": 1,
+       "word": "koch[en]"
+      }
+     ],
+     "de": "wir: -en",
+     "en": "wir takes -en"
+    }
    }
   },
   {
@@ -75,7 +338,22 @@
      "arbeite",
      "arbeiten"
     ],
-    "en": "My sister works in a bank."
+    "en": "My sister works in a bank.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Schwester"
+      },
+      {
+       "at": 2,
+       "word": "arbeite[t]"
+      }
+     ],
+     "de": "er, sie, es: -t",
+     "en": "er, sie, es take -t"
+    }
    }
   },
   {
@@ -90,7 +368,22 @@
      "trinkst",
      "trinkt"
     ],
-    "en": "I like tea."
+    "en": "I like tea.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Ich"
+      },
+      {
+       "at": 1,
+       "word": "trink[e]"
+      }
+     ],
+     "de": "ich: -e",
+     "en": "ich takes -e"
+    }
    }
   }
  ]

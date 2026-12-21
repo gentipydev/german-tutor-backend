@@ -1,0 +1,417 @@
+{
+ "pattern_key": "article.dieser",
+ "rule_de": "dieser, jeder und welcher haben die Endungen von der, die, das: der Tisch – dieser Tisch, die Lampe – diese Lampe, das Buch – dieses Buch. Im Akkusativ: den Tisch – diesen Tisch.",
+ "rule_en": "dieser, jeder and welcher take the endings of der, die, das: der Tisch – dieser Tisch, die Lampe – diese Lampe, das Buch – dieses Buch. Accusative: den Tisch – diesen Tisch.",
+ "row": {
+  "position": 34,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.article.dieser.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "article.dieser"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "The table is new.",
+      "chip": "der Tisch",
+      "show": {
+       "de": "der Tisch",
+       "en": "the table",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "D[er]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Der",
+        "id": "a"
+       },
+       {
+        "t": "Tisch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "This table is new.",
+      "chip": "dieser Tisch",
+      "show": {
+       "de": "der: dieser",
+       "en": "der: dieser",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Dies[er]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Dieser",
+        "id": "a"
+       },
+       {
+        "t": "Tisch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "The lamp is new.",
+      "chip": "die Lampe",
+      "show": {
+       "de": "die Lampe",
+       "en": "the lamp",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Di[e]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Die",
+        "id": "a"
+       },
+       {
+        "t": "Lampe",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "This lamp is new.",
+      "chip": "diese Lampe",
+      "show": {
+       "de": "die: diese",
+       "en": "die: diese",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Dies[e]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Diese",
+        "id": "a"
+       },
+       {
+        "t": "Lampe",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "The book is new.",
+      "chip": "das Buch",
+      "show": {
+       "de": "das Buch",
+       "en": "the book",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Da[s]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "a"
+       },
+       {
+        "t": "Buch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "This book is new.",
+      "chip": "dieses Buch",
+      "show": {
+       "de": "das: dieses",
+       "en": "das: dieses",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Diese[s]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Dieses",
+        "id": "a"
+       },
+       {
+        "t": "Buch",
+        "id": "n"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "neu.",
+        "id": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.article.dieser.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "article.dieser"
+   },
+   "data": {
+    "de": "Dieser Zug fährt nach Berlin.",
+    "en": "This train goes to Berlin.",
+    "focus": [
+     "Dies[er]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.article.dieser.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "article.dieser"
+   },
+   "data": {
+    "de": "Ich nehme diese Jacke.",
+    "en": "I'll take this jacket.",
+    "focus": [
+     "dies[e]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.article.dieser.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "article.dieser"
+   },
+   "data": {
+    "en": "This car belongs to me.",
+    "show": {
+     "de": "das Auto: dieses",
+     "en": "das Auto: dieses",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Auto"
+      },
+      {
+       "at": 0,
+       "word": "Diese[s]"
+      }
+     ]
+    },
+    "options": [
+     "Dieses",
+     "Dieser",
+     "Diese"
+    ],
+    "sentence": "___ Auto gehört mir."
+   }
+  },
+  {
+   "id": "grammar.article.dieser.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "article.dieser"
+   },
+   "data": {
+    "en": "Which bus goes to the station?",
+    "show": {
+     "de": "der Bus: welcher",
+     "en": "der Bus: welcher",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Bus"
+      },
+      {
+       "at": 0,
+       "word": "Welch[er]"
+      }
+     ]
+    },
+    "options": [
+     "Welcher",
+     "Welches",
+     "Welche"
+    ],
+    "sentence": "___ Bus fährt zum Bahnhof?"
+   }
+  },
+  {
+   "id": "grammar.article.dieser.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "article.dieser"
+   },
+   "data": {
+    "en": "I learn German every day.",
+    "show": {
+     "de": "der Tag, im Akkusativ: jeden",
+     "en": "der Tag, in the accusative: jeden",
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "Tag"
+      },
+      {
+       "at": 2,
+       "word": "jede[n]"
+      }
+     ]
+    },
+    "options": [
+     "jeden",
+     "jeder",
+     "jedes"
+    ],
+    "sentence": "Ich lerne ___ Tag Deutsch."
+   }
+  },
+  {
+   "id": "grammar.article.dieser.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "article.dieser"
+   },
+   "data": {
+    "en": "Do you know this woman?",
+    "show": {
+     "de": "die Frau: diese",
+     "en": "die Frau: diese",
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "Frau"
+      },
+      {
+       "at": 2,
+       "word": "dies[e]"
+      }
+     ]
+    },
+    "options": [
+     "diese",
+     "dieser",
+     "dieses"
+    ],
+    "sentence": "Kennst du ___ Frau?"
+   }
+  }
+ ]
+}

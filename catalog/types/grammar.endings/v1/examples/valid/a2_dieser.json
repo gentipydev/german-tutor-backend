@@ -1,0 +1,31 @@
+{
+  "title": "A2: beside nouns, not persons (article.dieser)",
+  "level": "A2",
+  "data": {
+    "word": "dieser",
+    "en": "this",
+    "rows": [
+      {
+        "who": "der Tisch",
+        "form": "dies[er]"
+      },
+      {
+        "who": "die Lampe",
+        "form": "dies[e]"
+      },
+      {
+        "who": "das Buch",
+        "form": "dies[es]"
+      }
+    ],
+    "offer": [
+      "er",
+      "e",
+      "es"
+    ],
+    "why": {
+      "de": "Die Endungen von der, die, das.",
+      "en": "The endings of der, die, das."
+    }
+  }
+}

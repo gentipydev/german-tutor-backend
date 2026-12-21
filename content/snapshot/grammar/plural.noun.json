@@ -3,11 +3,193 @@
  "rule_de": "Im Plural heißt der Artikel immer die. Die Endung ist verschieden: -e, -en, -er, -s oder keine, oft mit Umlaut. Am besten lernt man den Plural gleich mit.",
  "rule_en": "In the plural the article is always die. The ending varies: -e, -en, -er, -s or none, often with an umlaut. Best learn the plural with the word.",
  "row": {
-  "position": 13,
+  "position": 8,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.plural.noun.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "plural.noun"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I see a child.",
+      "chip": "ein Kind",
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "ein",
+        "id": "a"
+       },
+       {
+        "t": "Kind.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I see two children.",
+      "chip": "zwei Kinder",
+      "show": {
+       "de": "das Kind, die Kinder: -er",
+       "en": "das Kind, die Kinder: -er",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Kind[er]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "zwei",
+        "id": "a"
+       },
+       {
+        "t": "Kinder.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I see a tree.",
+      "chip": "ein Baum",
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "einen",
+        "id": "a"
+       },
+       {
+        "t": "Baum.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I see two trees.",
+      "chip": "zwei Bäume",
+      "show": {
+       "de": "der Baum, die Bäume: Umlaut und -e",
+       "en": "der Baum, die Bäume: an umlaut and -e",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "B[ä]um[e]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "zwei",
+        "id": "a"
+       },
+       {
+        "t": "Bäume.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I see a car.",
+      "chip": "ein Auto",
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "ein",
+        "id": "a"
+       },
+       {
+        "t": "Auto.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I see two cars.",
+      "chip": "zwei Autos",
+      "show": {
+       "de": "das Auto, die Autos: -s",
+       "en": "das Auto, die Autos: -s",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "Auto[s]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "ich"
+       },
+       {
+        "t": "sehe",
+        "id": "v"
+       },
+       {
+        "t": "zwei",
+        "id": "a"
+       },
+       {
+        "t": "Autos.",
+        "id": "n"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.plural.noun.grammar.example.1",
    "type": "grammar.example",
@@ -65,6 +247,17 @@
    },
    "data": {
     "en": "I'm buying three apples.",
+    "show": {
+     "de": "der Apfel, die Äpfel: nur der Umlaut",
+     "en": "der Apfel, die Äpfel: only an umlaut",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "[Ä]pfel"
+      }
+     ]
+    },
     "options": [
      "Äpfel",
      "Apfels",
@@ -87,6 +280,17 @@
    },
    "data": {
     "en": "The children are playing in the park.",
+    "show": {
+     "de": "das Kind, die Kinder: -er",
+     "en": "das Kind, die Kinder: -er",
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "Kind[er]"
+      }
+     ]
+    },
     "options": [
      "Kinder",
      "Kinds",
@@ -109,6 +313,17 @@
    },
    "data": {
     "en": "We have two cars.",
+    "show": {
+     "de": "das Auto, die Autos: -s",
+     "en": "das Auto, die Autos: -s",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "Auto[s]"
+      }
+     ]
+    },
     "options": [
      "Autos",
      "Auto",
@@ -131,6 +346,17 @@
    },
    "data": {
     "en": "the books",
+    "show": {
+     "de": "das Buch, die Bücher: Umlaut und -er",
+     "en": "das Buch, die Bücher: an umlaut and -er",
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "B[ü]ch[er]"
+      }
+     ]
+    },
     "prompt": "Welcher Plural ist richtig?",
     "options": [
      "die Bücher",

@@ -32,7 +32,8 @@
   "points_at": [],
   "german": [
     "sentence",
-    "tiles[]"
+    "tiles[]",
+    "show.de"
   ],
   "rules": [
     {
@@ -40,6 +41,12 @@
       "severity": "error",
       "scope": "piece",
       "text": "There is one tile for every slot (___)."
+    },
+    {
+      "name": "show_fits_the_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A sign names words that stand in the built sentence at that place, with what its kind needs."
     }
   ]
 }

@@ -67,8 +67,10 @@ async def manifest_of(cache: ContentCache, repo: TopicRepository, grammar: Gramm
     snapshot = await cache.topics(repo.content)
     sets = snapshot.versions() if can is None else snapshot.versions_for(can)
     known = await grammar.cards(cards.cards)
-    return sets | {grammar_cards.SET: known.version if can is None
-                   else known.for_app(can)["version"]}
+    if can is None:
+        return sets | {grammar_cards.SET: known.version}
+    return sets | {grammar_cards.SET: known.for_app(can)["version"],
+                   grammar_cards.SET_V2: known.for_app(can, 2)["version"]}
 
 
 @router.get("/content/manifest")
@@ -107,16 +109,19 @@ async def topics_content(_: User, response: Response, cache: Cache, repo: Repo, 
 
 @router.get("/content/grammar")
 async def grammar_content(_: User, response: Response, grammar: CardCache, cards: Cards,
-                          can: Can) -> GrammarContent:
+                          can: Can, v: int = 1) -> GrammarContent:
     """The grammar cards (the set `grammar`, the course): one per pattern of
-    the catalog that counts from A1 or A2, with the version (also the ETag).
+    the catalog that counts from A0, A1 or A2, with the version (also the
+    ETag).
 
     With `X-Pieces`: only the cards the app can draw whole, each with its
     `rev` and each example and exercise with its piece's `id`, `type`, `v`
-    and `rev` (app/grammar/cards.py)."""
+    and `rev`; and with `?v=2` the set `grammar.v2`: each card's scene, what
+    the rule does in each exercise, and what there is to practise
+    (app/grammar/cards.py)."""
     known = await grammar.cards(cards.cards)
     if can is not None:
-        found = known.for_app(can)
+        found = known.for_app(can, v)
         answer = JSONResponse(found)
         _headers(answer, found["version"])
         return answer

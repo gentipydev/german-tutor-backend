@@ -4,6 +4,184 @@
  "rule_en": "After in, an, auf, unter, über, vor, hinter, neben and zwischen, ask: where to? Then comes the accusative. Where? Then comes the dative.",
  "pieces": [
   {
+   "id": "grammar.case.two_way_preposition.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "gehen: wohin?",
+      "en": "I'm going into town.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "gehe"
+       },
+       {
+        "id": "p",
+        "t": "in"
+       },
+       {
+        "id": "a",
+        "t": "die"
+       },
+       {
+        "id": "n",
+        "t": "Stadt."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "in"
+        },
+        {
+         "at": 3,
+         "word": "d[ie]"
+        }
+       ],
+       "de": "Wohin? Akkusativ: die",
+       "en": "Where to? Accusative: die"
+      }
+     },
+     {
+      "chip": "sein: wo?",
+      "en": "I'm in town.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "bin"
+       },
+       {
+        "id": "p",
+        "t": "in"
+       },
+       {
+        "id": "a",
+        "t": "der"
+       },
+       {
+        "id": "n",
+        "t": "Stadt."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "in"
+        },
+        {
+         "at": 3,
+         "word": "d[er]"
+        }
+       ],
+       "de": "Wo? Dativ: der",
+       "en": "Where? Dative: der"
+      }
+     },
+     {
+      "chip": "legen: wohin?",
+      "en": "I'm putting it on the table.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "lege"
+       },
+       {
+        "id": "o",
+        "t": "es"
+       },
+       {
+        "id": "p",
+        "t": "auf"
+       },
+       {
+        "id": "a",
+        "t": "den"
+       },
+       {
+        "id": "n",
+        "t": "Tisch."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 3,
+         "word": "auf"
+        },
+        {
+         "at": 4,
+         "word": "de[n]"
+        }
+       ],
+       "de": "Wohin? Akkusativ: den",
+       "en": "Where to? Accusative: den"
+      }
+     },
+     {
+      "chip": "liegen: wo?",
+      "en": "It's lying on the table.",
+      "words": [
+       {
+        "id": "o",
+        "t": "Es"
+       },
+       {
+        "id": "v",
+        "t": "liegt"
+       },
+       {
+        "id": "p",
+        "t": "auf"
+       },
+       {
+        "id": "a",
+        "t": "dem"
+       },
+       {
+        "id": "n",
+        "t": "Tisch."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 2,
+         "word": "auf"
+        },
+        {
+         "at": 3,
+         "word": "de[m]"
+        }
+       ],
+       "de": "Wo? Dativ: dem",
+       "en": "Where? Dative: dem"
+      }
+     }
+    ]
+   }
+  },
+  {
    "id": "grammar.case.two_way_preposition.grammar.example.1",
    "type": "grammar.example",
    "v": 1,
@@ -45,7 +223,22 @@
      "dem",
      "der"
     ],
-    "en": "I'm putting the book on the table."
+    "en": "I'm putting the book on the table.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "auf"
+      },
+      {
+       "at": 5,
+       "word": "de[n]"
+      }
+     ],
+     "de": "legen: wohin? Akkusativ",
+     "en": "legen: where to? Accusative"
+    }
    }
   },
   {
@@ -60,7 +253,22 @@
      "den",
      "der"
     ],
-    "en": "The book is on the table."
+    "en": "The book is on the table.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "auf"
+      },
+      {
+       "at": 4,
+       "word": "de[m]"
+      }
+     ],
+     "de": "liegen: wo? Dativ",
+     "en": "liegen: where? Dative"
+    }
    }
   },
   {
@@ -75,7 +283,22 @@
      "dem",
      "der"
     ],
-    "en": "We're going to the park today."
+    "en": "We're going to the park today.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "in"
+      },
+      {
+       "at": 4,
+       "word": "de[n]"
+      }
+     ],
+     "de": "gehen: wohin? Akkusativ",
+     "en": "gehen: where to? Accusative"
+    }
    }
   },
   {
@@ -90,7 +313,22 @@
      "das",
      "den"
     ],
-    "en": "The cat is sleeping under the bed."
+    "en": "The cat is sleeping under the bed.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "unter"
+      },
+      {
+       "at": 4,
+       "word": "d[em]"
+      }
+     ],
+     "de": "schlafen: wo? Dativ",
+     "en": "schlafen: where? Dative"
+    }
    }
   }
  ]

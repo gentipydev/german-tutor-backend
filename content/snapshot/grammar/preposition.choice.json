@@ -3,11 +3,143 @@
  "rule_de": "Manche Präpositionen lernt man am besten als feste Wendung: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
  "rule_en": "Some prepositions are best learned as fixed phrases: am Montag, um acht Uhr, im Mai, nach Hause, zu Hause.",
  "row": {
-  "position": 14,
+  "position": 17,
   "status": "published",
   "owner": "repo"
  },
  "pieces": [
+  {
+   "id": "grammar.preposition.choice.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "The course starts on Monday.",
+      "chip": "Montag",
+      "show": {
+       "de": "Tage: am",
+       "en": "Days: am",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "am"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Der",
+        "id": "d"
+       },
+       {
+        "t": "Kurs",
+        "id": "k"
+       },
+       {
+        "t": "beginnt",
+        "id": "v"
+       },
+       {
+        "t": "am",
+        "id": "p"
+       },
+       {
+        "t": "Montag.",
+        "id": "t"
+       }
+      ]
+     },
+     {
+      "en": "The course starts at eight.",
+      "chip": "acht Uhr",
+      "show": {
+       "de": "Uhrzeiten: um",
+       "en": "Clock times: um",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "um"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Der",
+        "id": "d"
+       },
+       {
+        "t": "Kurs",
+        "id": "k"
+       },
+       {
+        "t": "beginnt",
+        "id": "v"
+       },
+       {
+        "t": "um",
+        "id": "p"
+       },
+       {
+        "t": "acht",
+        "id": "t"
+       },
+       {
+        "t": "Uhr.",
+        "id": "u"
+       }
+      ]
+     },
+     {
+      "en": "The course starts in May.",
+      "chip": "Mai",
+      "show": {
+       "de": "Monate und Jahreszeiten: im",
+       "en": "Months and seasons: im",
+       "sign": "light",
+       "words": [
+        {
+         "at": 3,
+         "word": "im"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Der",
+        "id": "d"
+       },
+       {
+        "t": "Kurs",
+        "id": "k"
+       },
+       {
+        "t": "beginnt",
+        "id": "v"
+       },
+       {
+        "t": "im",
+        "id": "p"
+       },
+       {
+        "t": "Mai.",
+        "id": "t"
+       }
+      ]
+     }
+    ]
+   }
+  },
   {
    "id": "grammar.preposition.choice.grammar.example.1",
    "type": "grammar.example",
@@ -67,6 +199,25 @@
    },
    "data": {
     "en": "The course starts at nine.",
+    "show": {
+     "de": "Uhrzeiten: um",
+     "en": "Clock times: um",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "um"
+      },
+      {
+       "at": 4,
+       "word": "neun"
+      },
+      {
+       "at": 5,
+       "word": "Uhr"
+      }
+     ]
+    },
     "options": [
      "um",
      "am",
@@ -89,6 +240,21 @@
    },
    "data": {
     "en": "On Sundays I sleep in.",
+    "show": {
+     "de": "Tage: am",
+     "en": "Days: am",
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "Am"
+      },
+      {
+       "at": 1,
+       "word": "Sonntag"
+      }
+     ]
+    },
     "options": [
      "Am",
      "Um",
@@ -111,6 +277,21 @@
    },
    "data": {
     "en": "I'm going home now.",
+    "show": {
+     "de": "Wohin? nach Hause. Wo? zu Hause.",
+     "en": "Where to? nach Hause. Where? zu Hause.",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "nach"
+      },
+      {
+       "at": 4,
+       "word": "Hause"
+      }
+     ]
+    },
     "options": [
      "nach",
      "zu",
@@ -133,6 +314,21 @@
    },
    "data": {
     "en": "My birthday is in July.",
+    "show": {
+     "de": "Monate: im",
+     "en": "Months: im",
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "im"
+      },
+      {
+       "at": 4,
+       "word": "Juli"
+      }
+     ]
+    },
     "options": [
      "im",
      "am",

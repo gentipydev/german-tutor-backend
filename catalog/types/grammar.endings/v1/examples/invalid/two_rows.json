@@ -1,0 +1,29 @@
+{
+  "title": "Two rows are too few",
+  "level": null,
+  "data": {
+    "word": "lernen",
+    "en": "to learn",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "lern[e]"
+      },
+      {
+        "who": "du",
+        "form": "lern[st]"
+      }
+    ],
+    "offer": [
+      "e",
+      "st",
+      "t",
+      "en"
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "path": "rows",
+    "contains": "too short"
+  }
+}

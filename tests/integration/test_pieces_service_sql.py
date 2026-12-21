@@ -54,12 +54,12 @@ def test_the_first_round_checks_the_moved_content_again_and_all_of_it_stays_live
     round_(store)
     assert round_(store).any is False
     assert raw_db.val("select count(*) from public.pieces where checked_with = $1 and "
-                      "owner = 'repo'", STAMP) == 281 + 156
-    assert raw_db.val("select count(*) from public.pieces_live where owner = 'repo'") == 437
+                      "owner = 'repo'", STAMP) == 281 + 252
+    assert raw_db.val("select count(*) from public.pieces_live where owner = 'repo'") == 533
     assert raw_db.val("select count(*) from public.topics_live") == 28
-    assert raw_db.val("select count(*) from public.grammar_cards_live") == 26
+    assert raw_db.val("select count(*) from public.grammar_cards_live") == 36
     assert raw_db.val("select count(*) from public.grammar_cards where checked_with = $1",
-                      STAMP) == 26
+                      STAMP) == 36
     report = json.loads(raw_db.val(
         "select check_report from public.pieces where id = 'hallo.gap.1'"))
     assert report == {"ok": True, "errors": [], "warnings": [], "checked": True,

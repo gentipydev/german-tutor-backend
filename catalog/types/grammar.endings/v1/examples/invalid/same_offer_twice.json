@@ -1,0 +1,46 @@
+{
+  "title": "The same ending offered twice",
+  "level": null,
+  "data": {
+    "word": "lernen",
+    "en": "to learn",
+    "rows": [
+      {
+        "who": "ich",
+        "form": "lern[e]"
+      },
+      {
+        "who": "du",
+        "form": "lern[st]"
+      },
+      {
+        "who": "er, sie, es",
+        "form": "lern[t]"
+      },
+      {
+        "who": "wir",
+        "form": "lern[en]"
+      },
+      {
+        "who": "ihr",
+        "form": "lern[t]"
+      },
+      {
+        "who": "sie, Sie",
+        "form": "lern[en]"
+      }
+    ],
+    "offer": [
+      "e",
+      "st",
+      "t",
+      "en",
+      "e"
+    ]
+  },
+  "error": {
+    "by": "schema",
+    "path": "offer",
+    "contains": "non-unique"
+  }
+}

@@ -1,0 +1,316 @@
+{
+ "pattern_key": "tense.modal_past",
+ "rule_de": "Modalverben stehen in der Vergangenheit meist im Präteritum, mit -te und ohne Umlaut: ich konnte, ich musste, ich durfte, ich wollte. Der Infinitiv bleibt am Ende.",
+ "rule_en": "In the past modal verbs mostly take the Präteritum, with -te and no umlaut: ich konnte, ich musste, ich durfte, ich wollte. The infinitive stays at the end.",
+ "pieces": [
+  {
+   "id": "grammar.tense.modal_past.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "pin": "v",
+    "frames": [
+     {
+      "chip": "kann",
+      "en": "I can't come.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "kann"
+       },
+       {
+        "id": "n",
+        "t": "nicht"
+       },
+       {
+        "id": "i",
+        "t": "kommen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "kann"
+        },
+        {
+         "at": 3,
+         "word": "kommen"
+        }
+       ],
+       "de": "heute: ich kann",
+       "en": "today: ich kann"
+      }
+     },
+     {
+      "chip": "konnte",
+      "en": "I couldn't come.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "konnte"
+       },
+       {
+        "id": "n",
+        "t": "nicht"
+       },
+       {
+        "id": "i",
+        "t": "kommen."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "k[o]nn[te]"
+        },
+        {
+         "at": 3,
+         "word": "kommen"
+        }
+       ],
+       "de": "gestern: ich konnte, mit -te",
+       "en": "yesterday: ich konnte, with -te"
+      }
+     },
+     {
+      "chip": "muss",
+      "en": "I have to wait a long time.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "muss"
+       },
+       {
+        "id": "n",
+        "t": "lange"
+       },
+       {
+        "id": "i",
+        "t": "warten."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "muss"
+        },
+        {
+         "at": 3,
+         "word": "warten"
+        }
+       ],
+       "de": "heute: ich muss",
+       "en": "today: ich muss"
+      }
+     },
+     {
+      "chip": "musste",
+      "en": "I had to wait a long time.",
+      "words": [
+       {
+        "id": "ich",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "musste"
+       },
+       {
+        "id": "n",
+        "t": "lange"
+       },
+       {
+        "id": "i",
+        "t": "warten."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 1,
+         "word": "muss[te]"
+        },
+        {
+         "at": 3,
+         "word": "warten"
+        }
+       ],
+       "de": "gestern: ich musste, ohne Umlaut",
+       "en": "yesterday: ich musste, no umlaut"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.modal_past.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich konnte gestern nicht kommen.",
+    "en": "I couldn't come yesterday.",
+    "motion": "light",
+    "focus": [
+     "k[o]nn[te]",
+     "kommen"
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.modal_past.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wir mussten lange warten.",
+    "en": "We had to wait a long time.",
+    "motion": "light",
+    "focus": [
+     "m[u]ss[ten]",
+     "warten"
+    ]
+   }
+  },
+  {
+   "id": "grammar.tense.modal_past.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Gestern ___ ich lange arbeiten.",
+    "options": [
+     "musste",
+     "muss",
+     "musst"
+    ],
+    "en": "Yesterday I had to work late.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "muss[te]"
+      },
+      {
+       "at": 4,
+       "word": "arbeiten"
+      }
+     ],
+     "de": "gestern: ich musste",
+     "en": "yesterday: ich musste"
+    }
+   }
+  },
+  {
+   "id": "grammar.tense.modal_past.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Als Kind ___ er nicht schwimmen.",
+    "options": [
+     "konnte",
+     "kann",
+     "konnten"
+    ],
+    "en": "As a child he couldn't swim.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "konn[te]"
+      },
+      {
+       "at": 5,
+       "word": "schwimmen"
+      }
+     ],
+     "de": "Als Kind, also vorbei: er konnte",
+     "en": "As a child, so in the past: er konnte"
+    }
+   }
+  },
+  {
+   "id": "grammar.tense.modal_past.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wir ___ gestern ins Kino gehen.",
+    "options": [
+     "wollten",
+     "wollen",
+     "wollte"
+    ],
+    "en": "We wanted to go to the cinema yesterday.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 1,
+       "word": "woll[ten]"
+      },
+      {
+       "at": 5,
+       "word": "gehen"
+      }
+     ],
+     "de": "gestern: wir wollten",
+     "en": "yesterday: wir wollten"
+    }
+   }
+  },
+  {
+   "id": "grammar.tense.modal_past.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "___ ihr früher lange fernsehen?",
+    "options": [
+     "Durftet",
+     "Dürft",
+     "Durfte"
+    ],
+    "en": "Were you allowed to watch TV for long back then?",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 0,
+       "word": "Durf[tet]"
+      },
+      {
+       "at": 4,
+       "word": "fernsehen"
+      }
+     ],
+     "de": "früher: ihr durftet, ohne Umlaut",
+     "en": "back then: ihr durftet, no umlaut"
+    }
+   }
+  }
+ ]
+}

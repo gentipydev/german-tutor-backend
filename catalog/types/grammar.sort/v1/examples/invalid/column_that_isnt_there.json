@@ -1,0 +1,57 @@
+{
+  "title": "A word for a third column of two",
+  "level": null,
+  "data": {
+    "prompt": "haben oder sein?",
+    "en": "haben or sein in the Perfekt?",
+    "columns": [
+      {
+        "de": "haben"
+      },
+      {
+        "de": "sein"
+      }
+    ],
+    "items": [
+      {
+        "de": "gegessen",
+        "en": "eaten",
+        "column": 2
+      },
+      {
+        "de": "gegangen",
+        "en": "gone",
+        "column": 1
+      },
+      {
+        "de": "gelesen",
+        "en": "read",
+        "column": 0
+      },
+      {
+        "de": "gekommen",
+        "en": "come",
+        "column": 1
+      },
+      {
+        "de": "gekauft",
+        "en": "bought",
+        "column": 0
+      },
+      {
+        "de": "geblieben",
+        "en": "stayed",
+        "column": 1
+      }
+    ],
+    "why": {
+      "de": "Bewegung und Veränderung mit sein, auch bleiben.",
+      "en": "Movement and change take sein, and so does bleiben."
+    }
+  },
+  "error": {
+    "by": "rule",
+    "rule": "a_word_for_every_column",
+    "path": "items[0].column"
+  }
+}

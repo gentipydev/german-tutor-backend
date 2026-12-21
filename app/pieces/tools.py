@@ -5,8 +5,10 @@ the lines it says: the script only parses arguments and prints.
 Nothing here publishes by itself except `publish`, and nothing touches a
 row of another owner's than it says (catalog/AUTHORING.md, IMPORT.md)."""
 
+import hashlib
 import json
 import re
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -411,6 +413,44 @@ def _slug(batch: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", batch.lower()).strip("-")[:30] or "batch"
 
 
+# What an import writes of a row, and how each column is read from JSON.
+_IMPORTED = (("type", "text"), ("v", "int"), ("data", "jsonb"), ("level", "public.cefr_level"),
+             ("tags", "text[]"), ("lemmas", "text[]"), ("pattern_key", "text"),
+             ("external_id", "text"), ("origin", "text"), ("licence", "text"),
+             ("attribution", "text"), ("source_url", "text"), ("source_title", "text"),
+             ("sources", "jsonb"), ("notes", "text"), ("batch", "text"))
+_AT_ONCE = 200  # rows in one statement: a delivery of a thousand in a few round trips
+
+
+def _imported_id(row: Json, batch: str) -> str:
+    return f"i.{_slug(batch)}.{row['type']}.{importer.fingerprint(row['type'], row['data'])[:10]}"
+
+
+def _insert_drafts(rows: list[Json], batch: str) -> list[tuple[str, Json]]:
+    """The drafts of an import, as few statements as they fit in."""
+    def column(name: str, kind: str) -> str:
+        if kind == "text[]":
+            return f"array(select jsonb_array_elements_text(r.row -> '{name}'))"
+        if kind == "jsonb":
+            # (JSON's null is no value.)
+            return f"nullif(r.row -> '{name}', 'null'::jsonb)"
+        return f"(r.row ->> '{name}')::{kind}"
+
+    names = ", ".join(name for name, _ in _IMPORTED)
+    values = ", ".join(column(name, kind) for name, kind in _IMPORTED)
+    sql = (f"insert into public.pieces (id, {names}, owner, status) "
+           f"select r.row ->> 'id', {values}, 'import', 'draft' "
+           "from jsonb_array_elements(cast(:rows as jsonb)) as r (row) "
+           "on conflict (id) do nothing")
+    out = []
+    for n in range(0, len(rows), _AT_ONCE):
+        some = [{"id": _imported_id(row, batch)}
+                | {name: row.get(name) for name, _ in _IMPORTED}
+                for row in rows[n:n + _AT_ONCE]]
+        out.append((sql, {"rows": json.dumps(some, ensure_ascii=False)}))
+    return out
+
+
 async def import_file(store: SqlPieceStore, checker: Checker, lines: list[str], batch: str,
                       *, dry_run: bool = False) -> list[str]:
     """Reads a file of pieces (catalog/IMPORT.md), and inserts those that
@@ -420,25 +460,124 @@ async def import_file(store: SqlPieceStore, checker: Checker, lines: list[str], 
     out = [found.report()]
     if dry_run:
         return [*out, "dry run: nothing written"]
-    statements = []
-    for row in found.rows:
-        piece_id = f"i.{_slug(batch)}.{row['type']}.{importer.fingerprint(row['type'], row['data'])[:10]}"
-        statements.append((
-            "insert into public.pieces (id, type, v, data, level, tags, lemmas, pattern_key, "
-            "external_id, origin, licence, attribution, source_url, source_title, sources, "
-            "notes, batch, owner, status) values (:id, :type, :v, cast(:data as jsonb), "
-            "cast(:level as public.cefr_level), :tags, :lemmas, :pattern_key, :external_id, "
-            ":origin, :licence, :attribution, :source_url, :source_title, "
-            "cast(:sources as jsonb), :notes, :batch, 'import', 'draft') "
-            "on conflict (id) do nothing",
-            row | {"id": piece_id, "data": json.dumps(row["data"], ensure_ascii=False),
-                   "sources": json.dumps(row["sources"], ensure_ascii=False)
-                   if row["sources"] is not None else None}))
-    done = await store.write(statements) if statements else []
+    done = await store.write(_insert_drafts(found.rows, batch)) if found.rows else []
     out.append(f"inserted {sum(done)} drafts (batch {batch}). Next: "
                f"scripts/pieces.py check --batch {batch}, look at them, then "
                f"scripts/pieces.py publish --batch {batch}")
     return out
+
+
+# ---- a whole delivery -----------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Delivery:
+    """A folder the content pipeline wrote: `manifest.json` and the files it
+    names, each one batch (catalog/IMPORT.md, "A delivery")."""
+
+    name: str
+    files: tuple[tuple[str, tuple[str, ...]], ...]  # (batch, its lines)
+    retire: tuple[str, ...] = ()  # external ids to take off the air
+
+
+def read_delivery(folder: Path) -> Delivery:
+    """The delivery in `folder`; ValueError when it isn't whole: a file that
+    is missing, or not the one the manifest was written for."""
+    path = folder / "manifest.json"
+    if not path.is_file():
+        raise ValueError(f"no manifest.json in {folder}")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    files = []
+    for entry in raw["files"]:
+        file = folder / entry["file"]
+        if not file.is_file():
+            raise ValueError(f"{entry['file']} is missing")
+        data = file.read_bytes()
+        if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            raise ValueError(f"{entry['file']} isn't the file the manifest names (its sha256)")
+        lines = tuple(line for line in data.decode("utf-8").splitlines() if line.strip())
+        if len(lines) != entry["lines"]:
+            raise ValueError(f"{entry['file']} has {len(lines)} lines, not {entry['lines']}")
+        files.append((entry["batch"], lines))
+    return Delivery(raw["name"], tuple(files), tuple(raw.get("retire", ())))
+
+
+def changed_since(rows: list[Json], existing: list[Json]) -> list[tuple[str, Json]]:
+    """Of a delivery's lines, those delivered before whose content is another
+    now: (the piece's id, the new row). The same `external_id` is the same
+    piece."""
+    by_external = {p["external_id"]: p for p in existing if p.get("external_id")}
+    out = []
+    for row in rows:
+        old = by_external.get(row.get("external_id"))
+        if old is not None and old["owner"] == "import" and any(
+                old.get(k) != row.get(k) for k in ("data", "level", "pattern_key")):
+            out.append((old["id"], row))
+    return out
+
+
+async def deliver(store: SqlPieceStore, checker: Checker, folder: Path, *,
+                  publish_too: bool = False, update: bool = False,
+                  dry_run: bool = False) -> tuple[int, list[str]]:
+    """A whole delivery, from its folder into the database: each file
+    imported as drafts and checked; with `publish_too` those that passed go
+    live. A piece delivered before is left as it is, unless `update` says to
+    take its new content. (exit code, what to say.)"""
+    try:
+        found = read_delivery(folder)
+    except (ValueError, KeyError, json.JSONDecodeError) as e:
+        return 1, [f"the delivery isn't whole: {e}; nothing written"]
+    out, refused = [f"delivery {found.name}: {len(found.files)} files"], 0
+    for batch, lines in found.files:
+        existing = await store.rows(
+            "select id, type, data, external_id, owner, level::text as level, pattern_key "
+            "from public.pieces")
+        read = importer.read(lines, batch, checker.catalog, existing, checker.context())
+        refused += sum(bool(line.errors) for line in read.lines)
+        changed = changed_since([line.row for line in read.lines
+                                 if line.row is not None and not line.errors], existing)
+        same = sum(line.duplicate_of is not None for line in read.lines) - len(changed)
+        out.append(f"  {batch}: {len(read.lines)} lines: {len(read.rows)} new, {same} there "
+                   f"already, {len(changed)} changed since, "
+                   f"{sum(bool(line.errors) for line in read.lines)} refused")
+        out += [f"    line {line.number}: refused: " + "; ".join(line.errors)
+                for line in read.lines if line.errors]
+        if changed and not update:
+            out.append("    the changed ones stay as they are (--update takes the new content)")
+        if dry_run:
+            continue
+        await store.write(_insert_drafts(read.rows, batch))
+        if changed and update:
+            await store.write([(
+                "update public.pieces set data = cast(:data as jsonb), "
+                "level = cast(:level as public.cefr_level), pattern_key = :pattern_key, "
+                "tags = :tags, lemmas = :lemmas, licence = :licence, "
+                "attribution = :attribution, sources = cast(:sources as jsonb) where id = :id",
+                {"id": piece_id, "level": row["level"], "pattern_key": row["pattern_key"],
+                 "tags": row["tags"], "lemmas": row["lemmas"], "licence": row["licence"],
+                 "attribution": row["attribution"],
+                 "data": json.dumps(row["data"], ensure_ascii=False),
+                 "sources": json.dumps(row["sources"], ensure_ascii=False)
+                 if row["sources"] is not None else None}) for piece_id, row in changed])
+            # (A published piece is off the air until it is checked again.)
+            out += ["    " + line for line in await check(store, checker,
+                                                          ids=[i for i, _ in changed])][:1]
+        said = await (publish if publish_too else check)(store, checker, batch=batch)
+        out += ["    " + line.strip() for line in said]
+    if found.retire and not dry_run:
+        done = await store.write([(
+            "update public.pieces set status = 'retired' where external_id = any(:ids) "
+            "and owner = 'import' and status <> 'retired'", {"ids": list(found.retire)})])
+        out.append(f"  retired {done[0]} that were rejected since")
+    if dry_run:
+        return int(refused > 0), [*out, "dry run: nothing written"]
+    live = await store.rows(
+        "select level::text as level, count(*) as n, count(distinct pattern_key) as rules "
+        "from public.grammar_practice_live group by level order by level")
+    out.append("live to practise: " + (", ".join(
+        f"{r['level']} {r['n']} under {r['rules']} rules" for r in live) or "nothing yet"))
+    if not publish_too:
+        out.append("drafts only: look at them, then the same command with --publish")
+    return int(refused > 0), out
 
 
 # ---- the app's fixtures ---------------------------------------------------------------
@@ -489,8 +628,21 @@ def app_pieces(catalog: Catalog, snapshot_root: Path = SNAPSHOT) -> str:
     return json.dumps(body, ensure_ascii=False, indent=1) + "\n"
 
 
-def _repo_cards(snapshot_root: Path):
-    """The repo's published grammar cards of the snapshot, as served."""
+def _practice_of(catalog: Catalog, folder: Path) -> dict[str, list[Json]]:
+    """A delivery's exercises by the card they are offered under, as the rows
+    they would be in the database."""
+    out: dict[str, list[Json]] = {}
+    for batch, lines in read_delivery(folder).files:
+        for row in importer.read(lines, batch, catalog).rows:
+            if "practice" in row["tags"] and row["pattern_key"]:
+                out.setdefault(row["pattern_key"], []).append(
+                    row | {"id": _imported_id(row, batch), "rev": 1})
+    return out
+
+
+def _repo_cards(snapshot_root: Path, practice: dict[str, list[Json]] | None = None):
+    """The repo's published grammar cards of the snapshot, as served
+    (`practice`: what there is to practise, by card)."""
     from app.grammar.cards import build_card
 
     known = snapshot.read(snapshot_root)
@@ -505,7 +657,8 @@ def _repo_cards(snapshot_root: Path):
             [{"id": p["id"], "type": p["type"], "v": p["v"], "rev": 1, "data": p["data"],
               "role": p["role"], "licence": p["row"].get("licence"),
               "attribution": p["row"].get("attribution")}
-             for p in card["pieces"] if p["row"].get("status") == "published"])
+             for p in card["pieces"] if p["row"].get("status") == "published"],
+            (practice or {}).get(card["pattern_key"], ()))
         if built is not None:
             out.append(built)
     return out
@@ -530,3 +683,17 @@ def app_grammar_pieces(catalog: Catalog, snapshot_root: Path = SNAPSHOT) -> str:
     can = frozenset(t.key for t in catalog.types() if catalog.status(*t.key) != "retired")
     return json.dumps(served_for(_repo_cards(snapshot_root), can), ensure_ascii=False,
                       indent=1) + "\n"
+
+
+def app_grammar_v2(catalog: Catalog, delivery: Path | None = None,
+                   snapshot_root: Path = SNAPSHOT) -> str:
+    """test/pieces/grammar_v2.json: the set `grammar.v2` (GET
+    /v1/content/grammar?v=2) as an app that draws every active type version
+    gets it: with the scenes, the signs, and the exercises of a delivery to
+    practise with (the sample in catalog/import/practice/)."""
+    from app.grammar.cards import served_for
+
+    can = frozenset(t.key for t in catalog.types() if catalog.status(*t.key) != "retired")
+    practice = _practice_of(catalog, delivery or catalog.root / "import" / "practice")
+    return json.dumps(served_for(_repo_cards(snapshot_root, practice), can, 2),
+                      ensure_ascii=False, indent=1) + "\n"

@@ -1,0 +1,290 @@
+{
+ "pattern_key": "comparison.form",
+ "rule_de": "Der Komparativ hat -er und oft einen Umlaut, danach steht als: größer als. Der Superlativ hat am und -sten: am schnellsten. Eigene Formen: gut – besser, viel – mehr.",
+ "rule_en": "The comparative takes -er, often an umlaut, and then als: größer als. The superlative takes am and -sten: am schnellsten. Forms of their own: gut – besser, viel – mehr.",
+ "pieces": [
+  {
+   "id": "grammar.comparison.form.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "so groß wie",
+      "en": "Anna is as tall as Max.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "so",
+        "t": "so"
+       },
+       {
+        "id": "g",
+        "t": "groß"
+       },
+       {
+        "id": "w",
+        "t": "wie"
+       },
+       {
+        "id": "m",
+        "t": "Max."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "so"
+        },
+        {
+         "at": 4,
+         "word": "wie"
+        }
+       ],
+       "de": "Gleich: so … wie",
+       "en": "The same: so … wie"
+      }
+     },
+     {
+      "chip": "größer als",
+      "en": "Anna is taller than Max.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "g",
+        "t": "größer"
+       },
+       {
+        "id": "w",
+        "t": "als"
+       },
+       {
+        "id": "m",
+        "t": "Max."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "gr[ö]ß[er]"
+        },
+        {
+         "at": 3,
+         "word": "als"
+        }
+       ],
+       "de": "Mehr: Umlaut, -er und als",
+       "en": "More: an umlaut, -er and als"
+      }
+     },
+     {
+      "chip": "am größten",
+      "en": "Anna is the tallest.",
+      "words": [
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "so",
+        "t": "am"
+       },
+       {
+        "id": "g",
+        "t": "größten."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "am"
+        },
+        {
+         "at": 3,
+         "word": "gr[ö]ß[ten]"
+        }
+       ],
+       "de": "Am meisten: am und -sten, hier -ten",
+       "en": "The most: am and -sten, here -ten"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.comparison.form.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Mein Bruder ist größer als ich.",
+    "en": "My brother is taller than me.",
+    "motion": "light",
+    "focus": [
+     "gr[ö]ß[er]",
+     "als"
+    ]
+   }
+  },
+  {
+   "id": "grammar.comparison.form.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Im Sommer ist es am wärmsten.",
+    "en": "It's warmest in summer.",
+    "motion": "light",
+    "focus": [
+     "am",
+     "w[ä]rm[sten]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.comparison.form.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Zug ist ___ als der Bus.",
+    "options": [
+     "schneller",
+     "schnell",
+     "am schnellsten"
+    ],
+    "en": "The train is faster than the bus.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "schnell[er]"
+      },
+      {
+       "at": 4,
+       "word": "als"
+      }
+     ],
+     "de": "Mehr: -er und als",
+     "en": "More: -er and als"
+    }
+   }
+  },
+  {
+   "id": "grammar.comparison.form.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Anna ist so alt ___ ich.",
+    "options": [
+     "wie",
+     "als",
+     "dass"
+    ],
+    "en": "Anna is as old as me.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 2,
+       "word": "so"
+      },
+      {
+       "at": 4,
+       "word": "wie"
+      }
+     ],
+     "de": "Gleich: so … wie",
+     "en": "The same: so … wie"
+    }
+   }
+  },
+  {
+   "id": "grammar.comparison.form.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das Buch ist ___ als der Film.",
+    "options": [
+     "besser",
+     "guter",
+     "am besten"
+    ],
+    "en": "The book is better than the film.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "besser"
+      },
+      {
+       "at": 4,
+       "word": "als"
+      }
+     ],
+     "de": "gut, besser, am besten",
+     "en": "gut, besser, am besten"
+    }
+   }
+  },
+  {
+   "id": "grammar.comparison.form.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Im Winter ist es am ___.",
+    "options": [
+     "kältesten",
+     "kälter",
+     "kalt"
+    ],
+    "en": "It's coldest in winter.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 4,
+       "word": "am"
+      },
+      {
+       "at": 5,
+       "word": "k[ä]lt[esten]"
+      }
+     ],
+     "de": "Am meisten: am und -sten, hier -esten",
+     "en": "The most: am and -sten, here -esten"
+    }
+   }
+  }
+ ]
+}

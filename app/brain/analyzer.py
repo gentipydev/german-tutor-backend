@@ -62,7 +62,7 @@ class ExchangeAnalysis(BaseModel):
 
 
 def _catalog_lines() -> str:
-    return "\n".join(f"- {p.key}: {p.description}" for p in CATALOG.values())
+    return "\n".join(f"- {key}: {CATALOG[key].description}" for key in KEYS)
 
 
 # Nico's; `analyze_prompt` gives each tutor's.

@@ -1,0 +1,417 @@
+{
+ "pattern_key": "article.possessive",
+ "rule_de": "Wem etwas gehört, zeigt der Stamm: ich – mein, du – dein, er – sein, sie – ihr, wir – unser, ihr – euer. Die Endung passt zum Nomen: mein Bruder, meine Schwester.",
+ "rule_en": "The stem shows the owner: ich – mein, du – dein, er – sein, sie – ihr, wir – unser, ihr – euer. The ending goes with the noun: mein Bruder, meine Schwester.",
+ "row": {
+  "position": 11,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.article.possessive.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.possessive"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "That's my brother.",
+      "chip": "ich",
+      "show": {
+       "de": "ich: mein",
+       "en": "ich: my",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "mein"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "mein",
+        "id": "p"
+       },
+       {
+        "t": "Bruder.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's your brother.",
+      "chip": "du",
+      "show": {
+       "de": "du: dein",
+       "en": "du: your",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "dein"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "dein",
+        "id": "p"
+       },
+       {
+        "t": "Bruder.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's his brother.",
+      "chip": "er",
+      "show": {
+       "de": "er: sein",
+       "en": "er: his",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "sein"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "sein",
+        "id": "p"
+       },
+       {
+        "t": "Bruder.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's her brother.",
+      "chip": "sie",
+      "show": {
+       "de": "sie: ihr",
+       "en": "sie: her",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "ihr"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "ihr",
+        "id": "p"
+       },
+       {
+        "t": "Bruder.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's our brother.",
+      "chip": "wir",
+      "show": {
+       "de": "wir: unser",
+       "en": "wir: our",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "unser"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "unser",
+        "id": "p"
+       },
+       {
+        "t": "Bruder.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "That's our sister.",
+      "chip": "die Schwester",
+      "show": {
+       "de": "die Schwester: mit -e",
+       "en": "die Schwester: with -e",
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "unser[e]"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Das",
+        "id": "d"
+       },
+       {
+        "t": "ist",
+        "id": "i"
+       },
+       {
+        "t": "unsere",
+        "id": "p"
+       },
+       {
+        "t": "Schwester.",
+        "id": "n"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.article.possessive.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.possessive"
+   },
+   "data": {
+    "de": "Mein Bruder heißt Max.",
+    "en": "My brother is called Max.",
+    "focus": [
+     "Mein"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.article.possessive.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.possessive"
+   },
+   "data": {
+    "de": "Das ist meine Schwester.",
+    "en": "That's my sister.",
+    "focus": [
+     "mein[e]"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.article.possessive.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.possessive"
+   },
+   "data": {
+    "en": "I'm looking for my phone. Where is it?",
+    "show": {
+     "de": "das Handy: mein Handy, ohne Endung",
+     "en": "das Handy: mein Handy, no ending",
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "Handy"
+      },
+      {
+       "at": 2,
+       "word": "mein"
+      }
+     ]
+    },
+    "options": [
+     "mein",
+     "meine",
+     "meinen"
+    ],
+    "sentence": "Ich suche ___ Handy. Wo ist es?"
+   }
+  },
+  {
+   "id": "grammar.article.possessive.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.possessive"
+   },
+   "data": {
+    "en": "This is Anna, and this is her brother.",
+    "show": {
+     "de": "Anna, also sie: ihr Bruder",
+     "en": "Anna is a she: ihr Bruder",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "Anna"
+      },
+      {
+       "at": 6,
+       "word": "ihr"
+      }
+     ]
+    },
+    "options": [
+     "ihr",
+     "sein",
+     "ihre"
+    ],
+    "sentence": "Das ist Anna, und das ist ___ Bruder."
+   }
+  },
+  {
+   "id": "grammar.article.possessive.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.possessive"
+   },
+   "data": {
+    "en": "Max has a sister. His sister is called Lea.",
+    "show": {
+     "de": "Max, also er: sein. die Schwester: mit -e",
+     "en": "Max is a he: sein. die Schwester: with -e",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Max"
+      },
+      {
+       "at": 4,
+       "word": "Sein[e]"
+      }
+     ]
+    },
+    "options": [
+     "Seine",
+     "Ihre",
+     "Sein"
+    ],
+    "sentence": "Max hat eine Schwester. ___ Schwester heißt Lea."
+   }
+  },
+  {
+   "id": "grammar.article.possessive.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "article.possessive"
+   },
+   "data": {
+    "en": "We live here. This is our house.",
+    "show": {
+     "de": "wir: unser. das Haus: ohne Endung",
+     "en": "wir: unser. das Haus: no ending",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wir"
+      },
+      {
+       "at": 5,
+       "word": "unser"
+      }
+     ]
+    },
+    "options": [
+     "unser",
+     "unsere",
+     "unseren"
+    ],
+    "sentence": "Wir wohnen hier. Das ist ___ Haus."
+   }
+  }
+ ]
+}

@@ -57,7 +57,8 @@ def test_the_database_gives_each_card_its_rev_and_each_of_its_pieces(sql_client,
     for before, card in zip(plain, body["cards"], strict=True):
         assert card["rev"] == db.val(
             "select rev from public.grammar_cards where pattern_key = $1", card["key"])
-        position = 0
+        assert rows[card["key"], 0]["role"] == "scene"  # which this set doesn't show
+        position = 1
         for role, items in (("example", card["examples"]), ("exercise", card["exercises"])):
             for item in items:
                 row = rows[card["key"], position]
@@ -73,7 +74,7 @@ def test_the_database_gives_each_card_its_rev_and_each_of_its_pieces(sql_client,
                 for e in card["examples"]] == before["examples"]
         assert [{k: v for k, v in e.items() if k not in extra}
                 for e in card["exercises"]] == before["exercises"]
-    assert served == 156
+    assert served == 72 + 144
     # An app that can't draw a card's example gets no card; one that can't draw
     # a build gets the cards without builds.
     none = sql_client.get("/v1/content/grammar", headers=bearer(make_token(NOBODY)) | {

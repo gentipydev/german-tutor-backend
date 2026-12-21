@@ -4,7 +4,7 @@ GET /v1/content/grammar serves an app that sends no `X-Pieces`, from the
 snapshot (content/snapshot/grammar/). Run it after a seed that changed a
 card (tests/test_grammar.py checks they're equal).
 
-`scripts/pieces.py app-data APP` writes this file and the three others."""
+`scripts/pieces.py app-data APP` writes this file and the four others."""
 
 import sys
 from pathlib import Path

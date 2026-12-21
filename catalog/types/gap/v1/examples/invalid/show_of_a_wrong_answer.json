@@ -1,0 +1,33 @@
+{
+  "title": "The sign shows a word that isn't the right one",
+  "level": null,
+  "data": {
+    "sentence": "Ich fahre mit ___ Bus.",
+    "options": [
+      "dem",
+      "den",
+      "der"
+    ],
+    "en": "I'm going by bus.",
+    "show": {
+      "sign": "link",
+      "words": [
+        {
+          "at": 2,
+          "word": "mit"
+        },
+        {
+          "at": 3,
+          "word": "d[en]"
+        }
+      ],
+      "de": "mit + Dativ",
+      "en": "mit takes the dative"
+    }
+  },
+  "error": {
+    "by": "rule",
+    "rule": "show_fits_the_sentence",
+    "path": "show.words[1]"
+  }
+}
