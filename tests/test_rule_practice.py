@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 
 from app.course_state.schemas import CardIn
-from app.grammar.practice import ENOUGH_DAYS, ENOUGH_RIGHT, RulePractice, rules_of
+from app.grammar.practice import ENOUGH_DAYS, ENOUGH_RIGHT, WRITTEN, RulePractice, rules_of
 from tests.test_notebook import DAY, learner, talk
 from tests.test_rule_standing import KEY, NEW, OLD, groups
 
@@ -15,8 +15,9 @@ NOW = datetime.now(UTC)
 
 
 def state(right: int = ENOUGH_RIGHT, wrong: int = 0, days: int = ENOUGH_DAYS,
-          lately: str = "11111") -> dict:
-    return {"p": {"r": right, "w": wrong, "d": days, "on": "2026-12-20", "l": lately}}
+          lately: str = "11111", stage: int = WRITTEN) -> dict:
+    return {"p": {"r": right, "w": wrong, "d": days, "on": "2026-12-20", "l": lately,
+                  "s": stage, "m": "2026-12-20"}}
 
 
 def test_enough_is_often_right_on_several_days_and_right_lately():
@@ -26,6 +27,14 @@ def test_enough_is_often_right_on_several_days_and_right_lately():
     assert RulePractice.of(state(lately="0000011110")).enough  # one slip of the last five
     assert not RulePractice.of(state(lately="1111100")).enough
     assert not RulePractice().enough
+
+
+def test_picking_and_building_a_rule_isnt_enough_it_is_written_too():
+    assert not RulePractice.of(state(right=90, days=30, stage=2)).enough
+    assert RulePractice.of(state(stage=3)).enough
+    kept = state(right=90, days=30)
+    del kept["p"]["s"]  # an app that doesn't say so
+    assert not RulePractice.of(kept).enough
 
 
 @pytest.mark.parametrize("junk", [
@@ -115,9 +124,13 @@ def test_apps_from_before_and_b1_are_asked_nothing_of_practice(client, learners,
 
 
 def test_a_card_is_small():
-    """A few numbers for each rule: far below what a card may hold."""
+    """A few numbers for each rule, its next time in the review with them (the
+    schedule every card of the review has): far below what a card may hold, and
+    it never grows."""
     import json
 
-    CardIn(key="rule:case.two_way_preposition", state=state(right=9999, wrong=999, days=999,
-                                                            lately="1" * 10), edited_at=NOW)
-    assert len(json.dumps(state(right=9999, wrong=999, days=999, lately="1" * 10))) < 90
+    card = state(right=9999, wrong=999, days=999, lately="1" * 10) | {
+        "st": 2, "s": 365.1234, "d": 10.1234, "due": "2026-12-25T18:00:00.000Z",
+        "last": "2026-12-21T18:00:00.000Z", "n": 9999}
+    CardIn(key="rule:case.two_way_preposition", state=card, edited_at=NOW)
+    assert len(json.dumps(card, separators=(",", ":"))) < 230

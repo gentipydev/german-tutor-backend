@@ -11,8 +11,8 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** Phases 1, 2 and 3 done in all three repos.
-**Next step:** Phase 4. Plan: a rule's stage (choose, build, type, say) is kept in its practice (`rule:` card); prompts for typing and saying are made on the phone from the exercises there are; a `RuleCard` in the review with FSRS; why a wrong option is wrong, by plain code; own sentences asked in several ways.
+**Current state:** Phases 1 to 4 done.
+**Next step:** Phase 5. The new cards are drafts: outside `content/grammar`, in `content/drafts`, placed on the path but not served. Then the level check.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -55,10 +55,10 @@ How they are run:
 - [x] 3.4 The app follows the path
 
 ### Phase 4: better practice
-- [ ] 4.1 Rules in the FSRS review, a different sentence each time
-- [ ] 4.2 Choose, build, type, say aloud (no speech recognition)
-- [ ] 4.3 Why a wrong option is wrong: gender, case, person, word order
-- [ ] 4.4 "Own mistake" cards asked in different ways
+- [x] 4.1 Rules in the FSRS review, a different sentence each time
+- [x] 4.2 Choose, build, type, say aloud (no speech recognition)
+- [x] 4.3 Why a wrong option is wrong: gender, case, person, word order
+- [x] 4.4 "Own mistake" cards asked in different ways
 
 ### Phase 5: content and level check
 - [ ] 5.1 Draft cards: subject pronouns, clock times and dates, es gibt, the position of nicht, deshalb/trotzdem, "ich hätte gern"

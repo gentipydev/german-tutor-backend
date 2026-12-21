@@ -46,7 +46,7 @@ def _practised(course_state, monkeypatch):
     """Every rule is practised enough: these tests are about speaking."""
     class Enough(dict):
         def get(self, key, default=None):
-            return RulePractice(right=9, days=4, lately="11111")
+            return RulePractice(right=9, days=4, lately="11111", stage=3)
 
     async def rules(learner_id):
         return Enough()

@@ -17,11 +17,15 @@ from app.brain.catalog import KEY_RE
 
 CARD = "rule:"
 
-# Enough practice: so many right answers, on so many different days, and of the
-# last LATELY at most one wrong. Two or three short sittings a few days apart.
+# Enough practice: so many right answers, on so many different days, of the last
+# LATELY at most one wrong, and the rule written by the learner themselves, not
+# only picked and built. The phone asks a rule in four ways, each once the one
+# before went well (0 to pick, 1 to build, 2 to write, 3 to say aloud): at the
+# last, writing it has gone well. Three short sittings a few days apart.
 ENOUGH_RIGHT = 8
 ENOUGH_DAYS = 3
 LATELY = 5
+WRITTEN = 3
 
 
 @dataclass(frozen=True)
@@ -30,10 +34,11 @@ class RulePractice:
     wrong: int = 0
     days: int = 0  # on how many different days one was right
     lately: str = ""  # the last ten, the newest at the end: "1101"
+    stage: int = 0  # how the phone asks it now
 
     @classmethod
     def of(cls, state: Any) -> "RulePractice":
-        """From a card's state (`{"p": {"r", "w", "d", "on", "l"}, …}`)."""
+        """From a card's state (`{"p": {"r", "w", "d", "on", "l", "s", "m"}, …}`)."""
         kept = state.get("p") if isinstance(state, Mapping) else None
         if not isinstance(kept, Mapping):
             return cls()
@@ -44,13 +49,14 @@ class RulePractice:
 
         lately = kept.get("l")
         return cls(count("r"), count("w"), count("d"),
-                   lately if isinstance(lately, str) and set(lately) <= {"0", "1"} else "")
+                   lately if isinstance(lately, str) and set(lately) <= {"0", "1"} else "",
+                   count("s"))
 
     @property
     def enough(self) -> bool:
         """Whether practice has shown enough of the rule, and still does."""
         return (self.right >= ENOUGH_RIGHT and self.days >= ENOUGH_DAYS
-                and self.lately[-LATELY:].count("0") <= 1)
+                and self.lately[-LATELY:].count("0") <= 1 and self.stage >= WRITTEN)
 
 
 NONE = RulePractice()

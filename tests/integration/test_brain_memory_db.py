@@ -125,7 +125,8 @@ def test_a_rules_practice_is_read_from_the_learners_cards(raw_db, local_sessions
     from app.course_state.repository import SqlCourseState
     from app.course_state.schemas import CardIn
 
-    state = {"p": {"r": 9, "w": 1, "d": 3, "on": "2026-12-20", "l": "1101111111"}}
+    state = {"p": {"r": 9, "w": 1, "d": 3, "on": "2026-12-20", "l": "1101111111",
+                   "s": 3}}
     repo = SqlCourseState(local_sessions)
 
     async def go():

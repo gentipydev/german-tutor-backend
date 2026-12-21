@@ -164,3 +164,56 @@ tests and in GitHub Actions instead.
 bitte.", "Was möchten Sie?" (A0), "Ich hätte gern …", "Einen schönen Tag noch!",
 "Schönes Foto!" (A1). All are learnt or heard as a whole, so they are listed with
 why in `content/path.json` rather than rewritten; the lines are recorded.
+
+## Phase 4
+
+**D25. A rule's next time in the review is kept in its one card.** The schedule
+(the same FSRS as every review card's) stands beside the practice in
+`rule:<pattern>`: about 220 bytes for a rule, written over each time, never more
+rows. A rule comes into the review with the first finished round of its card, not
+from answers in a unit alone: nobody has explained it to the learner by then.
+Rules practised before this join two a day.
+Undo: `CourseDesk._rules` in the app returns nothing.
+
+**D26. What brings a rule back sooner:** a mistake in a conversation makes it due
+at once; a wrong answer in a unit, or in a round left half way, by tomorrow.
+
+**D27. CHECK. Four ways to ask a rule, one step a day.** Picked, built, written,
+said aloud. A step up when a review or a round went well (at most one of six
+missed), one back when it wasn't known. After one week of regular practice a rule
+is said aloud; from then on the review has it written every second time, because
+only what is written can be wrong without the learner noticing.
+Tune: `RulePractice.recalled` and `RuleAsk._rounds` in the app.
+
+**D28. "Enough practice" (D18) now also takes having written the rule.** Else
+"Geschafft" could be reached by picking alone. In `app/grammar/practice.py`,
+`WRITTEN`.
+
+**D29. Nothing new is written for the harder ways.** The phone makes them out of
+the 967 exercises: a gap becomes something to write or a sentence to build with
+the wrong form among the tiles. Only where one order of the words is possible: I
+read every sentence made so and closed the cases where two were ("Gib mir das
+Buch", "Gib das Buch mir"). New exercises get it by themselves.
+
+**D30. How strict writing is.** Capital letters and full stops don't count; "ae"
+stands for "ä", but "a" doesn't (Bucher, Bücher is what the rule is about). A word
+that isn't known to be wrong gets a second try, because it may be a slip or
+another word that fits. Right at the second try counts as "nearly".
+
+**D31. Saying aloud: the learner judges themselves,** as on the recall cards. No
+speech recognition, no recording, the microphone isn't touched.
+
+**D32. CHECK. The reasons for wrong answers are made by plain code** (tables of
+articles, pronouns, verb endings, prepositions, 250 noun genders), not written
+one by one. I read all 1,398 of the delivery. Where the code isn't certain it
+says nothing and only the rule shows, as before. 75 have none: words, prefixes,
+and "auf Italien".
+Worth a look: the wording "„Haus“ ist ein das-Wort." for a noun's gender.
+
+**D33. In the units of A0 to A2 the reasons show for whoever does the unit,**
+also a learner at B1 who goes back to one; on the grammar cards and in the review
+they go by the learner's own level.
+
+**D34. The learner's own sentences** are asked in up to four ways in turn: which
+one is right, built, written, said. It stays the same card with the same schedule.
+Above A2 it is the two-way choice it was.
