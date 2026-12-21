@@ -217,3 +217,51 @@ they go by the learner's own level.
 **D34. The learner's own sentences** are asked in up to four ways in turn: which
 one is right, built, written, said. It stays the same card with the same schedule.
 Above A2 it is the two-way choice it was.
+
+## Phase 5
+
+**D35. New German content is outside everything that serves it.** Cards and
+exercises are in `content/drafts/`, which no route, seed or delivery reads, and
+the six new patterns carry `draft=True`, which keeps them out of `CATALOG`: no
+prompt, notebook or card knows of them. `tests/test_drafts.py` looks for the
+drafts' sentences in everything that is served or seeded and finds none.
+`scripts/drafts.py approve KEY` moves one to the live files; it changes files
+only.
+
+**D36. CHECK. The drafts themselves.** Six new cards (ich, er, wir; ich hätte
+gern; es gibt; Uhrzeit und Datum; wo steht nicht; deshalb und trotzdem) and
+fuller versions of two (wer, was, wo; mich oder mir), 117 exercises. Written by
+me, not from a source: licence `own-work`. Read twice: once by me, once by a
+second reader who only got the text. What is unsure is listed in FINAL_REPORT.md.
+
+**D37. "nicht" and "gern" are never tiles.** Both have more than one place in a
+sentence ("nicht heute", "heute nicht"), so the phone makes no sentence to build
+out of a gap that asks for them. The drafted card asks for the place of nicht
+only where one is right.
+
+**D38. CHECK. The core rules of a level** are marked in `content/path.json`
+(`core`): 5 at A0, 14 at A1, 10 at A2. Not core: the two about words, articles
+missing or too many, the imperative, "und, aber, oder, denn", which past tense,
+and "dieser, jeder". My choice, one word each to change.
+
+**D39. CHECK. The Stufen-Check** asks every core rule once and eight exercises of
+words and listening (three at least of each): 13 exercises at A0, 22 at A1, 18 at
+A2, three to five minutes, instead of twelve. To pass, 70 % is right as before,
+and at least half in each area, so good grammar can't make up for understanding
+nothing. What was missed counts for its rule and is named at the end. Learners
+who passed keep it. Without the path on the phone it is the check it was.
+Undo: `CourseDesk._coreRules` in the app returns nothing.
+
+**D40. The second reading of the drafts.** The second reader found four things
+wrong and all four are changed: "Was kommt auf Position 2?" had two right answers
+(a sentence with deshalb has two verbs there), "Der Kaffee ist gut. ___ ist heiß."
+could also be the weather, "Wie viel Kinder" is everyday German beside "Wie viele
+Kinder", and "Freunden sagt man du, sonst Sie" left out family and children. Of
+its 22 weaker remarks I took all but two that were about taste. While reading the
+changed ones once more I found one of my own: "Ich hätte gern einen Tisch" can
+also begin with "Gern", so another sentence is built there.
+
+**D41. Quotation marks.** The drafted rules put a German word that is talked about
+in quotation marks („nicht“ steht am Ende); the live cards mostly don't (kein
+verneint ein Nomen). Without them "Es gibt sagt, was da ist" reads like a
+mistake. The live cards are as they were.

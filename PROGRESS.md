@@ -11,8 +11,8 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** Phases 1 to 4 done.
-**Next step:** Phase 5. The new cards are drafts: outside `content/grammar`, in `content/drafts`, placed on the path but not served. Then the level check.
+**Current state:** Phases 1 to 5 done and committed.
+**Next step:** the finish: review the whole diff of each branch, run every suite once more, write `FINAL_REPORT.md`.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -61,10 +61,10 @@ How they are run:
 - [x] 4.4 "Own mistake" cards asked in different ways
 
 ### Phase 5: content and level check
-- [ ] 5.1 Draft cards: subject pronouns, clock times and dates, es gibt, the position of nicht, deshalb/trotzdem, "ich hätte gern"
-- [ ] 5.2 The pronoun and question-word cards completed (drafts)
-- [ ] 5.3 The level check covers each core rule, with a minimum per area
-- [ ] 5.4 Every new exercise checked twice; the unsure ones listed
+- [x] 5.1 Draft cards: subject pronouns, clock times and dates, es gibt, the position of nicht, deshalb/trotzdem, "ich hätte gern"
+- [x] 5.2 The pronoun and question-word cards completed (drafts)
+- [x] 5.3 The level check covers each core rule, with a minimum per area
+- [x] 5.4 Every new exercise checked twice; the unsure ones listed
 
 ### Finish
 - [ ] Every test and lint again; the whole diff of each branch reviewed
