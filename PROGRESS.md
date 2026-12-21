@@ -11,8 +11,8 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** Phase 1 done but for the app's GitHub workflow: its steps are being run in a Linux container to see how the picture tests (made on macOS) compare there. The backend's workflow is in and was run step by step in a clean clone.
-**Next step:** the app's `.github/workflows/tests.yml`, then Phase 2, task 2.1.
+**Current state:** Phase 1 done (all four). Phase 2: 2.1 done. `tests/test_todays_app.py` holds what today's shipped app receives to fingerprints taken on main.
+**Next step:** 2.2: the content set `grammar.path` (`GET /v1/content/path`, only named to an app with `grammar_path@1`) with which rule each unit exercise tests; then in the app a card `rule:<pattern>` per rule with its practice.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -40,7 +40,7 @@ How they are run:
 - [x] 1.1 Heute gives grammar a regular turn (app)
 - [x] 1.2 The analyzer checks every active and improving pattern; the prompt's list stays short (backend)
 - [x] 1.3 "Mastered" needs more evidence over several days; mastered rules are looked at again (backend, app)
-- [ ] 1.4 GitHub Actions: backend tests, catalog lint, Flutter tests
+- [x] 1.4 GitHub Actions: backend tests, catalog lint, Flutter tests
 
 ### Phase 2: connect practice to memory
 - [x] 2.1 Every unit exercise that tests grammar has a `pattern_key`

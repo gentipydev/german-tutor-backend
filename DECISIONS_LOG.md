@@ -86,3 +86,26 @@ Undo: `RulesToday.grammarsTurn` in the app's `lib/course/today.dart`.
 dependencies cached, no secret.** Backend: tests, catalog lint, and the database
 tests on a local Supabase made in the job. The content repo is private, where
 minutes are limited, and wasn't asked for: no workflow there.
+
+**D14. The app's tests on Linux compare pictures and sound curves nearly.**
+They are made on a Mac. I ran the whole suite in a Linux container: 5,626 tests
+passed but for the pictures (letters get other edges) and the sound curves (last
+digits). There, pictures are now compared by the mean colour of 24-pixel tiles
+(worst of 386: 29 of 255; limit 40) and numbers to a millionth. On the Mac both
+stay exact. A test holds that a moved word or another colour is still caught.
+Not tested: the workflow files themselves on GitHub (nothing is pushed); they
+pass `actionlint`, and their steps were run one by one.
+Undo: `test/elsewhere.dart`.
+
+## Phase 2
+
+**D15. Which rule a unit exercise tests** was decided by what makes its wrong
+answers wrong. 57 of 60 have one; `wohnung.gap.3`, `telefon.gap.2` and
+`bahnhof.build.2` ask for a word or a phrase and are tagged `vocabulary`.
+Listening exercises and matches have none. Worth a look: "Ich gehe am Sonntag
+ins Kino" counts for "Die passende Präposition" (A1, a fixed phrase), not for
+"Wohin oder wo?" (A2).
+
+**D16. Naming the rule doesn't change what is served.** `pattern_key` is a
+column beside the piece's data: no new `rev`, no download. The new app learns
+which exercise belongs to which rule from a small set of its own.
