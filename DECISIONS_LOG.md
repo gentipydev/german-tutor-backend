@@ -81,7 +81,9 @@ Now every service a test builds points nowhere (`tests/conftest.py`), and a test
 holds that.
 Undo: nothing to undo.
 
-**D12. Heute: grammar has one turn on every day of practice.**
+**D12. Heute: grammar has one turn on every day of practice.** (Only a finished
+round ends it. The card keeps when that was, since the review writes marks into
+the same card.)
 It comes once two minutes of something else were done that day, or first of all
 when a day of practice went by without it; a finished round ends it for the day.
 Cards that are due still come first. Which rule: one that came up in a
@@ -202,10 +204,15 @@ the wrong form among the tiles. Only where one order of the words is possible: I
 read every sentence made so and closed the cases where two were ("Gib mir das
 Buch", "Gib das Buch mir"). New exercises get it by themselves.
 
-**D30. How strict writing is.** Capital letters and full stops don't count; "ae"
-stands for "ä", but "a" doesn't (Bucher, Bücher is what the rule is about). A word
-that isn't known to be wrong gets a second try, because it may be a slip or
-another word that fits. Right at the second try counts as "nearly".
+**D30. How strict writing is (changed after the review of the branch).** Capital
+letters and full stops don't count; "ae" stands for "ä", but "a" doesn't (Bucher,
+Bücher is what the rule is about). Wrong is only what is certain: one of the
+exercise's own wrong answers, or a form or an order a reason can be given for.
+Everything else gets a second try, with a hint that doesn't say it was wrong:
+"Ich fahre im Sommer nach Paris." is as right as "Im Sommer fahre ich nach
+Paris.", and "Wieso" as "Warum". If the second try isn't known either, the page
+shows the sentence that was meant and leaves theirs without a mark. That counts
+as "nearly"; right after another order counts as known.
 
 **D31. Saying aloud: the learner judges themselves,** as on the recall cards. No
 speech recognition, no recording, the microphone isn't touched.
@@ -217,9 +224,9 @@ says nothing and only the rule shows, as before. 75 have none: words, prefixes,
 and "auf Italien".
 Worth a look: the wording "„Haus“ ist ein das-Wort." for a noun's gender.
 
-**D33. In the units of A0 to A2 the reasons show for whoever does the unit,**
-also a learner at B1 who goes back to one; on the grammar cards and in the review
-they go by the learner's own level.
+**D33. In the units, too, the reasons show at A0 to A2 only** (changed after the
+review of the branch): for learners who get the course. A learner at B1 who goes
+back to a topic, or one without a level, sees what they always saw.
 
 **D34. The learner's own sentences** are asked in up to four ways in turn: which
 one is right, built, written, said. It stays the same card with the same schedule.
