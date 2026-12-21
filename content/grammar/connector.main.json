@@ -259,13 +259,13 @@
    "v": 1,
    "role": "exercise",
    "data": {
-    "sentence": "Ich bleibe zu Hause, denn ___ ___ ___.",
+    "sentence": "Ich bleibe zu Hause, denn ich ___ ___ ___.",
     "tiles": [
-     "ich",
      "bin",
+     "sehr",
      "krank"
     ],
-    "en": "I'm staying at home because I'm ill.",
+    "en": "I'm staying at home because I'm very ill.",
     "show": {
      "sign": "place",
      "words": [

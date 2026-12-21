@@ -727,6 +727,8 @@ def _trimmed(data, meta, ctx):
 _WORD = re.compile(r"[A-Za-zÄÖÜäöüß]+")
 # An ending or a prefix written by itself, as a grammar rule names it: "-st", "ge-".
 _AFFIX = re.compile(r"(?<![\w-])-\w+|\w+-(?!\w)")
+# A foreign word in a reason stands in quotation marks: „become“ heißt werden.
+_QUOTED = re.compile(r"„[^“]*“")
 
 
 @_common("spelling")
@@ -745,6 +747,8 @@ def _spelling(data, meta, ctx):
             around = around[part]
         if isinstance(around, dict) and around.get("join"):
             continue  # half a word of a scene: "ge" of "gemacht"
+        if len(path) > 1 and path[-2] in ("show", "why"):
+            text = _QUOTED.sub(" ", text)
         unknown = [w for w in _WORD.findall(_AFFIX.sub(" ", text.replace(SLOT, " ")))
                    if len(w) > 1 and w not in ctx.spelling and w.lower() not in ctx.spelling]
         if unknown:

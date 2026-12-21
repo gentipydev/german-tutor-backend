@@ -26,7 +26,7 @@
       "en": "Where's my phone?",
       "chip": "Handy",
       "show": {
-       "de": "mobile phone: das Handy",
+       "de": "„mobile phone“: das Handy",
        "en": "mobile phone: das Handy",
        "sign": "light",
        "words": [
@@ -59,7 +59,7 @@
       "en": "When is my appointment?",
       "chip": "Termin",
       "show": {
-       "de": "appointment: der Termin",
+       "de": "„appointment“: der Termin",
        "en": "appointment: der Termin",
        "sign": "light",
        "words": [
@@ -92,7 +92,7 @@
       "en": "Where's the bill?",
       "chip": "Rechnung",
       "show": {
-       "de": "bill: die Rechnung",
+       "de": "„bill“: die Rechnung",
        "en": "bill: die Rechnung",
        "sign": "light",
        "words": [
@@ -181,7 +181,7 @@
    "data": {
     "en": "I have a doctor's appointment tomorrow.",
     "show": {
-     "de": "appointment: der Termin",
+     "de": "„appointment“: der Termin",
      "en": "appointment: der Termin",
      "sign": "light",
      "words": [
@@ -214,7 +214,7 @@
    "data": {
     "en": "Can I pay by card?",
     "show": {
-     "de": "to pay: bezahlen",
+     "de": "„to pay“: bezahlen",
      "en": "to pay: bezahlen",
      "sign": "light",
      "words": [
@@ -247,7 +247,7 @@
    "data": {
     "en": "In the summer I'm taking two weeks off.",
     "show": {
-     "de": "holiday: der Urlaub",
+     "de": "„holiday“: der Urlaub",
      "en": "holiday: der Urlaub",
      "sign": "light",
      "words": [
@@ -280,7 +280,7 @@
    "data": {
     "en": "The bill, please.",
     "show": {
-     "de": "bill: die Rechnung",
+     "de": "„bill“: die Rechnung",
      "en": "bill: die Rechnung",
      "sign": "light",
      "words": [

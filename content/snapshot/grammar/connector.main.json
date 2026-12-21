@@ -306,7 +306,7 @@
     "pattern_key": "connector.main"
    },
    "data": {
-    "en": "I'm staying at home because I'm ill.",
+    "en": "I'm staying at home because I'm very ill.",
     "show": {
      "de": "denn: Das Verb steht auf 2.",
      "en": "denn: the verb stands second.",
@@ -325,11 +325,11 @@
      ]
     },
     "tiles": [
-     "ich",
      "bin",
+     "sehr",
      "krank"
     ],
-    "sentence": "Ich bleibe zu Hause, denn ___ ___ ___."
+    "sentence": "Ich bleibe zu Hause, denn ich ___ ___ ___."
    }
   },
   {

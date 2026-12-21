@@ -136,7 +136,7 @@ def test_the_route_and_the_manifest(client2):
     say = bearer() | {"X-Pieces": header(ALL)}
     r = client2.get("/v1/content/grammar?v=2", headers=say)
     assert r.status_code == 200, r.text
-    assert r.headers["etag"] == f'"{r.json()["version"]}"' and r.headers["vary"] == "X-Pieces"
+    assert r.headers["etag"] == f'"{r.json()["version"]}"' and "X-Pieces" in r.headers["vary"]
     assert len(r.json()["cards"][0]["practice"]) == 3
     sets = client2.get("/v1/content/manifest", headers=say).json()["sets"]
     assert sets["grammar.v2"] == r.json()["version"] != sets["grammar"]

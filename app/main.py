@@ -5,6 +5,7 @@ from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -86,6 +87,9 @@ def create_app() -> FastAPI:
     app.add_exception_handler(ConnectionError, _database_unavailable)
     # ETags and 304s for every GET under /v1, Server-Timing for every answer.
     app.add_middleware(ConditionalGet)
+    # Around it, so that an ETag is always that of the plain answer: a set of
+    # content is a fifth of its size on the way to a phone.
+    app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=6)
     app.include_router(health.router)
     app.include_router(client_config.router, prefix="/v1")
     app.include_router(me.router, prefix="/v1")

@@ -193,6 +193,21 @@ def test_spelling_only_warns_and_only_about_german():
         ("spelling", "sentence", "Words the German word list doesn't know. (Tomm)")]
 
 
+def test_spelling_leaves_endings_and_quoted_words_in_a_reason():
+    ctx = checks.Context(spelling=frozenset({"wird", "vorne", "ich", "heißt", "werden", "tom"}))
+
+    def said(reason: str) -> list[str]:
+        data = {"sentence": "Ich ___ Tom.", "options": ["heißt", "a", "b"],
+                "show": {"sign": "light", "words": [{"at": 0, "word": "Ich"}],
+                         "de": reason, "en": "-"}}
+        return [i.message for i in catalog().check_piece("gap", 1, data, ctx).warnings]
+
+    assert said("ge- vorne: -st, -en") == []
+    assert said("„become“ heißt werden") == []
+    assert said("become heißt werden") == [
+        "Words the German word list doesn't know. (become)"]
+
+
 def test_a_python_dollar_is_no_looser_than_postgres():
     """`$` in Python also matches before a final newline; the database's
     and Dart's don't. The checks agree with them."""

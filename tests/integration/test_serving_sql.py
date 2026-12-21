@@ -49,7 +49,7 @@ def test_the_database_gives_each_card_its_rev_and_each_of_its_pieces(sql_client,
     r = sql_client.get("/v1/content/grammar",
                        headers=bearer(make_token(NOBODY)) | {"X-Pieces": ALL})
     body = r.json()
-    assert r.headers["etag"] == f'"{body["version"]}"' and r.headers["vary"] == "X-Pieces"
+    assert r.headers["etag"] == f'"{body["version"]}"' and "X-Pieces" in r.headers["vary"]
     rows = {(r["pattern_key"], r["position"]): r for r in db.rows(
         "select g.pattern_key, g.position, g.role, p.id, p.type, p.rev "
         "from public.grammar_card_pieces g join public.pieces p on p.id = g.piece_id")}

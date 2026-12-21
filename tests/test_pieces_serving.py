@@ -60,7 +60,7 @@ def test_an_app_that_draws_everything_gets_everything_with_each_steps_piece(clie
     assert r.status_code == 200, r.text
     body = r.json()
     assert stripped(body) == frozen("content_topics_v3")["topics"]
-    assert r.headers["etag"] == f'"{body["version"]}"' and r.headers["vary"] == "X-Pieces"
+    assert r.headers["etag"] == f'"{body["version"]}"' and "X-Pieces" in r.headers["vary"]
     assert body["version"] != frozen("content_topics_v3")["version"]
     hallo = body["topics"][0]
     assert hallo["rev"] == 1

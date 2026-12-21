@@ -87,3 +87,23 @@ def test_matching_rules():
     assert matches(b"*", tag)
     assert not matches(b'"a"', tag)
     assert not matches(b"", tag)
+
+
+def test_a_big_answer_is_compressed_and_keeps_its_etag(client):
+    path, h = "/v1/content/grammar", bearer()
+    plain = client.get(path, headers=h | {"Accept-Encoding": "identity"})
+    assert "content-encoding" not in plain.headers
+    small = client.get(path, headers=h | {"Accept-Encoding": "gzip"})
+    assert small.headers["content-encoding"] == "gzip"
+    assert int(small.headers["content-length"]) < len(plain.content) / 3
+    # (The client unpacks it.)
+    assert small.content == plain.content
+    assert small.headers["etag"] == plain.headers["etag"]
+    assert "accept-encoding" in small.headers["vary"].lower()
+    # What it knows by its ETag still costs nothing.
+    again = client.get(path, headers=h | {"Accept-Encoding": "gzip",
+                                          "If-None-Match": small.headers["etag"]})
+    assert again.status_code == 304 and again.content == b""
+    # A short answer isn't worth it.
+    manifest = client.get("/v1/content/manifest", headers=h | {"Accept-Encoding": "gzip"})
+    assert "content-encoding" not in manifest.headers

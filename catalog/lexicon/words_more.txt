@@ -9,6 +9,8 @@ Hilfsverb
 Hilfsverben
 Imperativ
 Infinitiv
+Jahreszahl
+Jahreszahlen
 Komparativ
 Modalverb
 Modalverben
@@ -27,3 +29,8 @@ Umlaut
 Umlaute
 Vorsilbe
 Vorsilben
+au
+ei
+eu
+ie
+äu

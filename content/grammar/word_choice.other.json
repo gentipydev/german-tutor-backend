@@ -39,7 +39,7 @@
          "word": "Handy"
         }
        ],
-       "de": "mobile phone: das Handy",
+       "de": "„mobile phone“: das Handy",
        "en": "mobile phone: das Handy"
       }
      },
@@ -72,7 +72,7 @@
          "word": "Termin"
         }
        ],
-       "de": "appointment: der Termin",
+       "de": "„appointment“: der Termin",
        "en": "appointment: der Termin"
       }
      },
@@ -105,7 +105,7 @@
          "word": "Rechnung"
         }
        ],
-       "de": "bill: die Rechnung",
+       "de": "„bill“: die Rechnung",
        "en": "bill: die Rechnung"
       }
      }
@@ -161,7 +161,7 @@
        "word": "Termin"
       }
      ],
-     "de": "appointment: der Termin",
+     "de": "„appointment“: der Termin",
      "en": "appointment: der Termin"
     }
    }
@@ -187,7 +187,7 @@
        "word": "bezahlen"
       }
      ],
-     "de": "to pay: bezahlen",
+     "de": "„to pay“: bezahlen",
      "en": "to pay: bezahlen"
     }
    }
@@ -213,7 +213,7 @@
        "word": "Urlaub"
       }
      ],
-     "de": "holiday: der Urlaub",
+     "de": "„holiday“: der Urlaub",
      "en": "holiday: der Urlaub"
     }
    }
@@ -239,7 +239,7 @@
        "word": "Rechnung"
       }
      ],
-     "de": "bill: die Rechnung",
+     "de": "„bill“: die Rechnung",
      "en": "bill: die Rechnung"
     }
    }
