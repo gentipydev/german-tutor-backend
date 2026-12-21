@@ -11,8 +11,8 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** Phase 1 done (all four). Phase 2: 2.1 done. `tests/test_todays_app.py` holds what today's shipped app receives to fingerprints taken on main.
-**Next step:** 2.2: the content set `grammar.path` (`GET /v1/content/path`, only named to an app with `grammar_path@1`) with which rule each unit exercise tests; then in the app a card `rule:<pattern>` per rule with its practice.
+**Current state:** Phase 2. Done: 2.1, 2.2 (the app counts every answer that tests a rule into the card `rule:<pattern>`), and the backend of 2.3 (mastered = speaking and practice, for an app that follows the path).
+**Next step:** 2.3 in the app (what the notebook card says when only practice is missing), then 2.4 in `lib/course/today.dart`.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -44,7 +44,7 @@ How they are run:
 
 ### Phase 2: connect practice to memory
 - [x] 2.1 Every unit exercise that tests grammar has a `pattern_key`
-- [ ] 2.2 Practice results per rule, apart from speaking evidence
+- [x] 2.2 Practice results per rule, apart from speaking evidence
 - [ ] 2.3 Mastery needs both
 - [ ] 2.4 Practice results suggest rules at A0 and for the patterns with `heard=False`
 

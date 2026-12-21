@@ -1,7 +1,8 @@
 """What "mastered" means to whom: an app that follows the grammar path
 (`grammar_path@1` in `X-Pieces`) sees the stricter rule at A0 to A2, and how
 far each pattern is; an app from before, and every learner at B1 or above,
-sees exactly what they saw."""
+sees exactly what they saw. (That it takes practice too:
+tests/test_rule_practice.py; the rules here are practised.)"""
 
 from datetime import UTC, datetime, timedelta
 
@@ -9,6 +10,7 @@ import pytest
 
 from app.brain.mastery import OVER_DAYS
 from app.content.topics import capability, follows_path
+from app.grammar.practice import RulePractice
 from tests.test_notebook import DAY, learner, talk
 from tests.test_pieces_serving import ALL
 
@@ -37,6 +39,20 @@ def seed(notebook, who) -> None:
     notebook.add_mistake(who, "plural.noun", NOW - 3 * DAY, status="improving",
                          clean_sessions=1, clean_uses=1, clean_days=1)
     notebook.add_mistake(who, "separable.prefix", NOW - DAY, occurrences=4)
+
+
+@pytest.fixture(autouse=True)
+def _practised(course_state, monkeypatch):
+    """Every rule is practised enough: these tests are about speaking."""
+    class Enough(dict):
+        def get(self, key, default=None):
+            return RulePractice(right=9, days=4, lately="11111")
+
+    async def rules(learner_id):
+        return Enough()
+
+    monkeypatch.setattr(course_state, "rules", rules)
+    monkeypatch.setattr("app.api.routes.course_state.rules_of", lambda cards: Enough())
 
 
 def groups(body: dict) -> dict[str, list[str]]:
@@ -69,7 +85,7 @@ def test_an_app_that_follows_the_path_sees_the_stricter_rule(client, learners, n
     assert by_key[KEY]["status"] == "improving"
     assert by_key[KEY]["mastery"] == {
         "days": 1, "days_needed": OVER_DAYS.days, "uses": 3, "uses_needed": OVER_DAYS.uses,
-        "spoken": False}
+        "spoken": False, "practised": True}
     assert by_key["gender.noun"]["mastery"]["spoken"] is True
     # What is still being learnt keeps coming with the course's state.
     course = client.get("/v1/me/course", headers=h | NEW).json()

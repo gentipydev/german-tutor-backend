@@ -16,6 +16,8 @@ from app.brain.models import LearnerWordRow
 from app.core.db import get_sessionmaker, read_only
 from app.course_state.models import ActivityDayRow, CourseCardRow
 from app.course_state.schemas import Card, CardIn, Day, DayIn, ReviewWord
+from app.grammar.practice import CARD as RULE_CARD
+from app.grammar.practice import RulePractice, rules_of
 
 WORDS = 200  # the notebook's words to review, newest first
 DAYS = 400  # days of practice sent back
@@ -27,6 +29,8 @@ class CourseStateRepository(Protocol):
     async def days(self, learner_id: UUID, since: date) -> list[Day]: ...
     async def store_days(self, learner_id: UUID, days: list[DayIn]) -> int: ...
     async def words(self, learner_id: UUID) -> list[ReviewWord]: ...
+    async def rules(self, learner_id: UUID) -> dict[str, RulePractice]:
+        """What they have practised of each grammar rule."""
 
 
 # ---- Statements -------------------------------------------------------------------
@@ -35,6 +39,12 @@ def cards_statement(learner_id: UUID):
     c = CourseCardRow
     return select(c.key, c.state, c.edited_at).where(c.learner_id == learner_id) \
         .order_by(c.key)
+
+
+def rule_cards_statement(learner_id: UUID):
+    c = CourseCardRow
+    return select(c.key, c.state) \
+        .where(c.learner_id == learner_id, c.key.startswith(RULE_CARD, autoescape=True))
 
 
 def store_cards_statement(learner_id: UUID, cards: list[CardIn]):
@@ -123,6 +133,11 @@ class SqlCourseState:
         return [ReviewWord(id=r.id, lemma=r.lemma, pos=r.pos, article=r.article,
                            gloss=r.gloss, source=r.source) for r in rows]
 
+    async def rules(self, learner_id: UUID) -> dict[str, RulePractice]:
+        async with self._reads() as db:
+            rows = (await db.execute(rule_cards_statement(learner_id))).all()
+        return rules_of((r.key, r.state) for r in rows)
+
 
 @dataclass
 class InMemoryCourseState:
@@ -162,6 +177,9 @@ class InMemoryCourseState:
 
     async def words(self, learner_id: UUID) -> list[ReviewWord]:
         return self.review_words.get(learner_id, [])[:WORDS]
+
+    async def rules(self, learner_id: UUID) -> dict[str, RulePractice]:
+        return rules_of((c.key, c.state) for c in await self.cards(learner_id))
 
 
 def since_for(today: date) -> date:

@@ -109,3 +109,23 @@ ins Kino" counts for "Die passende Präposition" (A1, a fixed phrase), not for
 **D16. Naming the rule doesn't change what is served.** `pattern_key` is a
 column beside the piece's data: no new `rev`, no download. The new app learns
 which exercise belongs to which rule from a small set of its own.
+
+**D17. Practice per rule is one card of the course's state, `rule:<pattern>`.**
+Right, wrong, on how many days, the last ten answers: about 80 bytes, in the
+table the review's cards are in, sent with them in one request. No table and no
+migration of its own, and never a row for an answer. Like every card, the latest
+edit wins: a learner who practises the same rule offline on two phones keeps the
+later one's count.
+Undo: the app stops writing the cards; `delete from learner_course_cards where
+key like 'rule:%'`.
+
+**D18. CHECK. Enough practice: 8 right answers on 3 different days, and at most
+one wrong among the last five.** With speaking (D4) that is what "Geschafft"
+takes at A0 to A2. A mastered rule that then goes wrong in practice is "Wird
+besser" again until it holds.
+Tune: `app/grammar/practice.py`.
+
+**D19. Which answers count for a rule:** its card's exercises, a unit's gaps,
+builds and articles, and in the review a unit's exercise and the learner's own
+sentences. Not the review's der/die/das for single words: those are about the
+word, and come so often that "der, die oder das?" would be mastered by itself.

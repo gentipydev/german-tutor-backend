@@ -9,7 +9,10 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.api.deps import current_learner
 from app.api.routes.content import Can
+from app.brain.mastery import GRAMMAR_LEVELS
 from app.content.topics import ContentCache, follows_path, get_content_cache
+from app.course_state.repository import CourseStateRepository, get_course_state
+from app.grammar.practice import RulePractice
 from app.learners.schemas import Learner
 from app.notebook import rules
 from app.notebook.repository import NotebookRepository, get_notebook_repo
@@ -28,6 +31,19 @@ Me = Annotated[Learner, Depends(current_learner)]
 Repo = Annotated[NotebookRepository, Depends(get_notebook_repo)]
 
 
+async def practised(
+    learner: Me, can: Can, state: Annotated[CourseStateRepository, Depends(get_course_state)],
+) -> dict[str, RulePractice] | None:
+    """What they have practised of each rule, for an app that follows the
+    grammar path at A0 to A2: "mastered" takes it too. None: not asked."""
+    if not follows_path(can) or learner.level not in GRAMMAR_LEVELS:
+        return None
+    return await state.rules(learner.id)
+
+
+Practised = Annotated[dict[str, RulePractice] | None, Depends(practised)]
+
+
 def _cursor(before: str | None, id_type: type[int] | type[UUID]) -> tuple | None:
     if before is None:
         return None
@@ -38,11 +54,11 @@ def _cursor(before: str | None, id_type: type[int] | type[UUID]) -> tuple | None
 
 
 @router.get("/notebook")
-async def overview(learner: Me, repo: Repo, can: Can) -> NotebookOverview:
+async def overview(learner: Me, repo: Repo, practised: Practised) -> NotebookOverview:
     """A recap of the last conversation, a few numbers, and what's next."""
     now = datetime.now(UTC)
     return rules.overview_of(await repo.overview(learner.id, now), learner.level, now,
-                             learner.display_name, follows=follows_path(can))
+                             learner.display_name, practised)
 
 
 @router.get("/notebook/words")
@@ -67,11 +83,10 @@ async def words(
 
 
 @router.get("/notebook/practice")
-async def practice(learner: Me, repo: Repo, can: Can) -> Practice:
+async def practice(learner: Me, repo: Repo, practised: Practised) -> Practice:
     """The patterns that keep coming up, in three groups."""
     now = datetime.now(UTC)
-    return rules.practice_of(await repo.mistakes(learner.id), learner.level, now,
-                             follows=follows_path(can))
+    return rules.practice_of(await repo.mistakes(learner.id), learner.level, now, practised)
 
 
 @router.get("/notebook/conversations")

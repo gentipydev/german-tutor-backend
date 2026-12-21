@@ -90,15 +90,19 @@ class Example(BaseModel):
 
 
 class Mastery(BaseModel):
-    """How far a pattern is from "Geschafft" (A0 to A2; app/brain/mastery.py):
-    used right on `days` of the `days_needed` different days, `uses` of the
-    `uses_needed` times, both since the last slip. `spoken`: that is enough."""
+    """How far a pattern is from "Geschafft" (A0 to A2), which takes both:
+
+    - speaking (app/brain/mastery.py): used right on `days` of the
+      `days_needed` different days, `uses` of the `uses_needed` times, both
+      since the last slip. `spoken`: that is enough;
+    - practice (app/grammar/practice.py). `practised`: that is enough."""
 
     days: int
     days_needed: int
     uses: int
     uses_needed: int
     spoken: bool
+    practised: bool
 
 
 class Pattern(BaseModel):

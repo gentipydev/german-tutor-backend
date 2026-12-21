@@ -13,6 +13,7 @@ from app.course_state.repository import (
     cards_statement,
     days_statement,
     review_words_statement,
+    rule_cards_statement,
     store_cards_statement,
     store_days_statement,
 )
@@ -158,7 +159,7 @@ def sql(stmt) -> str:
 def test_every_statement_names_the_learner():
     who = uuid4()
     for stmt in (cards_statement(who), days_statement(who, date(2026, 1, 1)),
-                 review_words_statement(who)):
+                 review_words_statement(who), rule_cards_statement(who)):
         assert "learner_id = %(learner_id_1)s" in sql(stmt)
     words = sql(review_words_statement(who))
     assert "source IN" in words and "LIMIT" in words

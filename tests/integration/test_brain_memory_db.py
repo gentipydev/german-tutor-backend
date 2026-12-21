@@ -119,3 +119,22 @@ def test_the_migrations_way_back_leaves_the_table_as_it_was(db):
         "select column_name from information_schema.columns where table_name = 'learner_mistakes'")}
     assert had - left == {"clean_uses", "clean_days", "clean_since", "last_clean_at",
                           "resolved_at", "recheck_at"}
+
+
+def test_a_rules_practice_is_read_from_the_learners_cards(raw_db, local_sessions, mia):
+    from app.course_state.repository import SqlCourseState
+    from app.course_state.schemas import CardIn
+
+    state = {"p": {"r": 9, "w": 1, "d": 3, "on": "2026-12-20", "l": "1101111111"}}
+    repo = SqlCourseState(local_sessions)
+
+    async def go():
+        await repo.store_cards(mia, [
+            CardIn(key=key, state=s, edited_at=NOW) for key, s in (
+                (f"rule:{KEY}", state), ("rule:gender.noun", {"p": {"r": 1, "l": "1"}}),
+                (f"g:{KEY}", {"n": 4}), ("word:baecker/brot", {"n": 1}))])
+        return await repo.rules(mia)
+
+    rules = asyncio.run(go())
+    assert set(rules) == {KEY, "gender.noun"}
+    assert rules[KEY].enough and not rules["gender.noun"].enough
