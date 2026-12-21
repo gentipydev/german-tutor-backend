@@ -11,8 +11,8 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** Phase 1. Done: 1.2, and the backend part of 1.3 (stricter mastery, recheck, served only to an app that sends `grammar_path@1`).
-**Next step:** 1.3 in the app (the notebook's "Wird besser" card), then 1.1 (Heute), then 1.4.
+**Current state:** Phase 1 done but for the app's GitHub workflow: its steps are being run in a Linux container to see how the picture tests (made on macOS) compare there. The backend's workflow is in and was run step by step in a clean clone.
+**Next step:** the app's `.github/workflows/tests.yml`, then Phase 2, task 2.1.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -37,9 +37,9 @@ How they are run:
 ## Tasks
 
 ### Phase 1: fix the logic
-- [ ] 1.1 Heute gives grammar a regular turn (app)
+- [x] 1.1 Heute gives grammar a regular turn (app)
 - [x] 1.2 The analyzer checks every active and improving pattern; the prompt's list stays short (backend)
-- [ ] 1.3 "Mastered" needs more evidence over several days; mastered rules are looked at again (backend, app)
+- [x] 1.3 "Mastered" needs more evidence over several days; mastered rules are looked at again (backend, app)
 - [ ] 1.4 GitHub Actions: backend tests, catalog lint, Flutter tests
 
 ### Phase 2: connect practice to memory

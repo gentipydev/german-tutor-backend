@@ -62,3 +62,27 @@ name in a row that is there anyway).
 **D10. The analyzer runs exactly as often as before, with the same model.** Its
 input grows by the names of the learner's other patterns: at most about 130
 tokens, 0.0013 cents per exchange.
+
+**D11. CHECK. A backend test could reach the hosted database. Closed.**
+`test_the_server_sweeps_at_startup_and_drains_on_stop` starts the whole server,
+and since 2026-12-18 that also started the pieces' check with the settings of
+the developer's real `.env`. On this machine it began to open a connection to
+the hosted database and was cancelled a few milliseconds later, each time the
+tests ran, also in my first runs here. What it would have done is what the
+deployed backend does every minute (read a stamp; check pieces that are new).
+Now every service a test builds points nowhere (`tests/conftest.py`), and a test
+holds that.
+Undo: nothing to undo.
+
+**D12. Heute: grammar has one turn on every day of practice.**
+It comes once two minutes of something else were done that day, or first of all
+when a day of practice went by without it; a finished round ends it for the day.
+Cards that are due still come first. Which rule: one that came up in a
+conversation in the last two weeks, else the next one to learn. The count comes
+from what the phone keeps anyway (days of practice, rounds).
+Undo: `RulesToday.grammarsTurn` in the app's `lib/course/today.dart`.
+
+**D13. GitHub Actions: free standard Linux runners, actions pinned by commit,
+dependencies cached, no secret.** Backend: tests, catalog lint, and the database
+tests on a local Supabase made in the job. The content repo is private, where
+minutes are limited, and wasn't asked for: no workflow there.
