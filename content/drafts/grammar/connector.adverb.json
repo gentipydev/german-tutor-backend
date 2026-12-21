@@ -1,0 +1,374 @@
+{
+ "pattern_key": "connector.adverb",
+ "rule_de": "„deshalb“ nennt die Folge, „trotzdem“ das, was man nicht erwartet. Das Verb kommt gleich danach: Es regnet, deshalb bleibe ich hier. Es regnet, trotzdem gehe ich spazieren.",
+ "rule_en": "deshalb names the result, trotzdem what you wouldn't expect. The verb comes right after: Es regnet, deshalb bleibe ich hier. Es regnet, trotzdem gehe ich spazieren.",
+ "pieces": [
+  {
+   "id": "grammar.connector.adverb.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "deshalb",
+      "en": "It's raining, so I'm staying here.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Es"
+       },
+       {
+        "id": "b",
+        "t": "regnet,"
+       },
+       {
+        "id": "k",
+        "t": "deshalb"
+       },
+       {
+        "id": "v",
+        "t": "bleibe"
+       },
+       {
+        "id": "i",
+        "t": "ich"
+       },
+       {
+        "id": "x",
+        "t": "hier."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 2,
+         "word": "deshalb",
+         "tag": "1"
+        },
+        {
+         "at": 3,
+         "word": "bleibe",
+         "tag": "2"
+        }
+       ],
+       "de": "deshalb: die Folge",
+       "en": "deshalb: the result"
+      }
+     },
+     {
+      "chip": "trotzdem",
+      "en": "It's raining, but I'm still going for a walk.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Es"
+       },
+       {
+        "id": "b",
+        "t": "regnet,"
+       },
+       {
+        "id": "k",
+        "t": "trotzdem"
+       },
+       {
+        "id": "v",
+        "t": "gehe"
+       },
+       {
+        "id": "i",
+        "t": "ich"
+       },
+       {
+        "id": "x",
+        "t": "spazieren."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 2,
+         "word": "trotzdem",
+         "tag": "1"
+        },
+        {
+         "at": 3,
+         "word": "gehe",
+         "tag": "2"
+        }
+       ],
+       "de": "trotzdem: Das erwartet man nicht.",
+       "en": "trotzdem: not what you'd expect"
+      }
+     },
+     {
+      "chip": "aber",
+      "en": "It's raining, but I'm going for a walk.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Es"
+       },
+       {
+        "id": "b",
+        "t": "regnet,"
+       },
+       {
+        "id": "k",
+        "t": "aber"
+       },
+       {
+        "id": "i",
+        "t": "ich"
+       },
+       {
+        "id": "v",
+        "t": "gehe"
+       },
+       {
+        "id": "x",
+        "t": "spazieren."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 2,
+         "word": "aber",
+         "tag": "0"
+        },
+        {
+         "at": 3,
+         "word": "ich",
+         "tag": "1"
+        },
+        {
+         "at": 4,
+         "word": "gehe",
+         "tag": "2"
+        }
+       ],
+       "de": "Nach aber: ich gehe. Nach trotzdem: gehe ich.",
+       "en": "After aber: ich gehe. After trotzdem: gehe ich."
+      }
+     },
+     {
+      "chip": "denn",
+      "en": "I'm staying here because it's raining.",
+      "words": [
+       {
+        "id": "i",
+        "t": "Ich"
+       },
+       {
+        "id": "v",
+        "t": "bleibe"
+       },
+       {
+        "id": "x",
+        "t": "hier,"
+       },
+       {
+        "id": "k",
+        "t": "denn"
+       },
+       {
+        "id": "a",
+        "t": "es"
+       },
+       {
+        "id": "b",
+        "t": "regnet."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 3,
+         "word": "denn",
+         "tag": "0"
+        },
+        {
+         "at": 4,
+         "word": "es",
+         "tag": "1"
+        },
+        {
+         "at": 5,
+         "word": "regnet",
+         "tag": "2"
+        }
+       ],
+       "de": "„denn“ nennt den Grund, „deshalb“ die Folge.",
+       "en": "denn names the reason, deshalb the result."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.connector.adverb.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich bin müde, deshalb gehe ich ins Bett.",
+    "en": "I'm tired, so I'm going to bed.",
+    "motion": "light",
+    "focus": [
+     "deshalb",
+     "gehe"
+    ]
+   }
+  },
+  {
+   "id": "grammar.connector.adverb.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Das Auto ist alt, trotzdem fährt es gut.",
+    "en": "The car is old, but it still runs well.",
+    "motion": "light",
+    "focus": [
+     "trotzdem",
+     "fährt"
+    ]
+   }
+  },
+  {
+   "id": "grammar.connector.adverb.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich habe keine Zeit, ___ komme ich nicht.",
+    "options": [
+     "deshalb",
+     "weil",
+     "denn"
+    ],
+    "en": "I have no time, so I'm not coming.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 4,
+       "word": "deshalb",
+       "tag": "1"
+      },
+      {
+       "at": 5,
+       "word": "komme",
+       "tag": "2"
+      }
+     ],
+     "de": "deshalb: Das Verb kommt gleich danach.",
+     "en": "deshalb: the verb comes right after."
+    }
+   }
+  },
+  {
+   "id": "grammar.connector.adverb.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Film ist lang, ___ ist er gut.",
+    "options": [
+     "trotzdem",
+     "obwohl",
+     "aber"
+    ],
+    "en": "The film is long, but it's still good.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 4,
+       "word": "trotzdem",
+       "tag": "1"
+      },
+      {
+       "at": 5,
+       "word": "ist",
+       "tag": "2"
+      }
+     ],
+     "de": "trotzdem: Das Verb kommt gleich danach.",
+     "en": "trotzdem: the verb comes right after."
+    }
+   }
+  },
+  {
+   "id": "grammar.connector.adverb.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Es ist kalt, deshalb ___ ___ ___ ___.",
+    "tiles": [
+     "trage",
+     "ich",
+     "einen",
+     "Mantel"
+    ],
+    "en": "It's cold, so I'm wearing a coat.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 3,
+       "word": "deshalb",
+       "tag": "1"
+      },
+      {
+       "at": 4,
+       "word": "trage",
+       "tag": "2"
+      }
+     ],
+     "de": "deshalb: Das Verb kommt gleich danach.",
+     "en": "deshalb: the verb comes right after."
+    }
+   }
+  },
+  {
+   "id": "grammar.connector.adverb.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Er ist krank, trotzdem arbeitet er heute.",
+     "Er ist krank, trotzdem er arbeitet heute.",
+     "Er ist krank, er trotzdem arbeitet heute."
+    ],
+    "en": "He's ill, but he's working today anyway.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 3,
+       "word": "trotzdem",
+       "tag": "1"
+      },
+      {
+       "at": 4,
+       "word": "arbeitet",
+       "tag": "2"
+      }
+     ],
+     "de": "trotzdem: Das Verb kommt gleich danach.",
+     "en": "trotzdem: the verb comes right after."
+    }
+   }
+  }
+ ]
+}

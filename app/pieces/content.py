@@ -158,10 +158,10 @@ class RepoCard:
 
 
 def card_of(raw: Json, position: int) -> RepoCard:
-    from app.brain.catalog import CATALOG
+    from app.brain.catalog import CATALOG, DRAFTS
 
     key = raw["pattern_key"]
-    pattern = CATALOG.get(key)
+    pattern = CATALOG.get(key) or DRAFTS.get(key)
     level = pattern.min_level.value if pattern is not None and pattern.min_level else None
     pieces = tuple(RepoPiece(
         id=p["id"], type=p["type"], v=p.get("v", 1), data=p["data"], optional=False,

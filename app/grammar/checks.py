@@ -17,7 +17,7 @@ import re
 from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 
-from app.brain.catalog import CATALOG
+from app.brain.catalog import CATALOG, DRAFTS
 from app.grammar.path import Step
 from app.learners.schemas import CefrLevel
 from app.pieces.checks import SLOT, Issue, Report, built, said
@@ -28,8 +28,8 @@ LEVELS = list(CefrLevel)
 ENOUGH = 12
 
 
-def _above(a: CefrLevel, b: CefrLevel) -> bool:
-    return LEVELS.index(a) > LEVELS.index(b)
+def above(a: CefrLevel | str, b: CefrLevel | str) -> bool:
+    return LEVELS.index(CefrLevel(a)) > LEVELS.index(CefrLevel(b))
 
 
 def _report(errors: Iterable[Issue], warnings: Iterable[Issue] = ()) -> Report:
@@ -89,7 +89,7 @@ def path_report(steps: Sequence[Step], cards: Collection[str], units: Sequence[U
     at = (-1, 0)
     for n, step in enumerate(steps):
         key, unit = step.pattern, by_id.get(step.topic)
-        pattern = CATALOG.get(key)
+        pattern = CATALOG.get(key) or (DRAFTS.get(key) if key in drafts else None)
         if pattern is None or pattern.min_level is None:
             wrong("a_rule_of_the_catalog", key, "The brain's catalog has no such pattern.")
         if key in seen:
@@ -132,12 +132,14 @@ MARKS: dict[str, re.Pattern[str]] = {key: re.compile(rf"\b(?:{words})\b", re.IGN
                                      for key, words in {
     "word_order.verb_final": r"weil|dass|wenn|ob|obwohl|damit|bevor|nachdem",
     "tense.modal_past": r"(?:konnt|musst|wollt|durft|sollt)e(?:st|n|t)?",
-    "comparison.form": r"\w+er als|mehr als|am \w+sten|lieber|besser",
+    # ("am zwanzigsten Mai" is a date.)
+    "comparison.form": (r"\w+er als|mehr als|lieber|besser|am \w+sten(?! (?:Januar|Februar|März|"
+                        r"April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)\b)"),
     "reflexive.pronoun": (r"(?:freu|treff|meld|setz|interessier|erinner|fühl)\w* "
                           r"(?:ich |du |wir |Sie )?(?:mich|dich|sich|uns|euch)"),
     "article.dieser": r"dies(?:er|e|es|en|em)|jed(?:er|e|es|en|em)|welch(?:er|e|es|en|em)",
-    # Before a noun, but for the greetings.
-    "adjective.ending": (r"(?!guten? (?:Morgen|Tag|Abend|Nacht|Besserung))"
+    # Before a noun, but for the greetings and "Wie lange …?".
+    "adjective.ending": (r"(?<!Wie )(?!guten? (?:Morgen|Tag|Abend|Nacht|Besserung))"
                          r"(?:gut|schön|klein|groß|neu|alt|jung|lang|kurz|stark|nächst|letzt|"
                          r"billig|warm|kalt)(?:e|er|es|en|em) \w+"),
     "conjugation.modal": _MODALS,
@@ -178,14 +180,14 @@ def units_report(units: Iterable[Unit], steps: Sequence[Step],
     for unit in units:
         for piece, rule in unit.exercises:
             level = learnt.get(rule) or CATALOG[rule].min_level
-            if _above(level, unit.level):
+            if above(level, unit.level):
                 errors.append(Issue(
                     "tests_a_rule_of_its_level", piece,
                     f"It tests {rule}, learnt at {level}; {unit.id} is a unit of {unit.level}."))
         for where, text in unit.texts:
             for rule, words in marks_in(text):
                 level = learnt.get(rule) or CATALOG[rule].min_level
-                if not _above(level, unit.level):
+                if not above(level, unit.level):
                     continue
                 used.add((unit.id, rule))
                 if (unit.id, rule) not in accepted:

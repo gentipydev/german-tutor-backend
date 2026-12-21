@@ -1,0 +1,334 @@
+{
+ "pattern_key": "phrase.es_gibt",
+ "rule_de": "„Es gibt“ sagt, was da ist, immer in dieser Form: Es gibt einen Park, es gibt zwei Parks. Danach steht der Akkusativ. Verneint: Es gibt keinen Park.",
+ "rule_en": "Es gibt says what is there, always in this form: Es gibt einen Park, es gibt zwei Parks. The accusative follows. Negated: Es gibt keinen Park.",
+ "pieces": [
+  {
+   "id": "grammar.phrase.es_gibt.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "der Park",
+      "en": "There's a park here.",
+      "words": [
+       {
+        "id": "h",
+        "t": "Hier"
+       },
+       {
+        "id": "g",
+        "t": "gibt"
+       },
+       {
+        "id": "e",
+        "t": "es"
+       },
+       {
+        "id": "a",
+        "t": "einen"
+       },
+       {
+        "id": "n",
+        "t": "Park."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "gibt"
+        },
+        {
+         "at": 3,
+         "word": "ein[en]"
+        }
+       ],
+       "de": "es gibt + Akkusativ: einen Park",
+       "en": "es gibt takes the accusative: einen Park"
+      }
+     },
+     {
+      "chip": "die Bank",
+      "en": "There's a bank here.",
+      "words": [
+       {
+        "id": "h",
+        "t": "Hier"
+       },
+       {
+        "id": "g",
+        "t": "gibt"
+       },
+       {
+        "id": "e",
+        "t": "es"
+       },
+       {
+        "id": "a",
+        "t": "eine"
+       },
+       {
+        "id": "n",
+        "t": "Bank."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "gibt"
+        },
+        {
+         "at": 3,
+         "word": "ein[e]"
+        }
+       ],
+       "de": "es gibt + Akkusativ: eine Bank",
+       "en": "es gibt takes the accusative: eine Bank"
+      }
+     },
+     {
+      "chip": "zwei Parks",
+      "en": "There are two parks here.",
+      "words": [
+       {
+        "id": "h",
+        "t": "Hier"
+       },
+       {
+        "id": "g",
+        "t": "gibt"
+       },
+       {
+        "id": "e",
+        "t": "es"
+       },
+       {
+        "id": "a",
+        "t": "zwei"
+       },
+       {
+        "id": "n",
+        "t": "Parks."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "gibt"
+        },
+        {
+         "at": 2,
+         "word": "es"
+        }
+       ],
+       "de": "Auch bei zwei: es gibt",
+       "en": "With two as well: es gibt"
+      }
+     },
+     {
+      "chip": "kein Park",
+      "en": "There's no park here.",
+      "words": [
+       {
+        "id": "h",
+        "t": "Hier"
+       },
+       {
+        "id": "g",
+        "t": "gibt"
+       },
+       {
+        "id": "e",
+        "t": "es"
+       },
+       {
+        "id": "a",
+        "t": "keinen"
+       },
+       {
+        "id": "n",
+        "t": "Park."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "gibt"
+        },
+        {
+         "at": 3,
+         "word": "kein[en]"
+        }
+       ],
+       "de": "Verneint: es gibt keinen Park",
+       "en": "Negated: es gibt keinen Park"
+      }
+     }
+    ],
+    "pin": "g"
+   }
+  },
+  {
+   "id": "grammar.phrase.es_gibt.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Es gibt hier einen Supermarkt.",
+    "en": "There's a supermarket here.",
+    "motion": "light",
+    "focus": [
+     "Es",
+     "gibt",
+     "ein[en]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.phrase.es_gibt.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Gibt es heute Kuchen?",
+    "en": "Is there cake today?",
+    "motion": "light",
+    "focus": [
+     "Gibt",
+     "es"
+    ]
+   }
+  },
+  {
+   "id": "grammar.phrase.es_gibt.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "In der Stadt ___ es einen Markt.",
+    "options": [
+     "gibt",
+     "ist",
+     "geben"
+    ],
+    "en": "There's a market in town.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 3,
+       "word": "gibt"
+      },
+      {
+       "at": 4,
+       "word": "es"
+      }
+     ],
+     "de": "es gibt: immer diese Form",
+     "en": "es gibt: always this form"
+    }
+   }
+  },
+  {
+   "id": "grammar.phrase.es_gibt.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Hier gibt es ___ Bäcker.",
+    "options": [
+     "einen",
+     "ein",
+     "einem"
+    ],
+    "en": "There's a baker's here.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "gibt"
+      },
+      {
+       "at": 3,
+       "word": "ein[en]"
+      }
+     ],
+     "de": "es gibt + Akkusativ: einen Bäcker",
+     "en": "es gibt takes the accusative: einen Bäcker"
+    }
+   }
+  },
+  {
+   "id": "grammar.phrase.es_gibt.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Heute gibt es ___ Suppe.",
+    "options": [
+     "keine",
+     "nicht",
+     "keiner"
+    ],
+    "en": "There's no soup today.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "gibt"
+      },
+      {
+       "at": 3,
+       "word": "kein[e]"
+      }
+     ],
+     "de": "Verneint: es gibt keine Suppe",
+     "en": "Negated: es gibt keine Suppe"
+    }
+   }
+  },
+  {
+   "id": "grammar.phrase.es_gibt.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wo ___ ___ ___ ___?",
+    "tiles": [
+     "gibt",
+     "es",
+     "eine",
+     "Apotheke"
+    ],
+    "en": "Where is there a chemist's?",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "gibt"
+      },
+      {
+       "at": 2,
+       "word": "es"
+      }
+     ],
+     "de": "In der Frage: gibt es",
+     "en": "In a question: gibt es"
+    }
+   }
+  }
+ ]
+}

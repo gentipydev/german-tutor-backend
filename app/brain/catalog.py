@@ -35,6 +35,9 @@ class MistakePattern:
     description_de: str = ""
     # Whether the analyzer may pick it (KEYS). False: only a grammar card.
     heard: bool = True
+    # Its card isn't approved yet (content/drafts): nothing outside the drafts'
+    # own checks knows of it (DRAFTS, not CATALOG).
+    draft: bool = False
 
     @property
     def category(self) -> str:
@@ -226,11 +229,46 @@ _PATTERNS = [
                    label_de="dieser, jeder, welcher",
                    description_de="Die drei haben die Endungen von der, die, das: „dieser "
                    "Tisch“, „diese Lampe“, „dieses Buch“."),
+    # ---- Drafts: their cards wait for approval (scripts/drafts.py) ----
+    MistakePattern("pronoun.subject", "the subject pronouns: ich, du, er, sie, es, wir, "
+                   "ihr, Sie", A0, heard=False, draft=True,
+                   label_de="ich, er, wir …",
+                   description_de="Wörter für Personen und Dinge: „Das ist Tom. Er kommt "
+                   "aus Berlin.“ „Der Tisch ist neu. Er ist schön.“"),
+    MistakePattern("phrase.polite_request", "polite requests: 'ich hätte gern', 'ich "
+                   "möchte', 'könnten Sie'", A1, heard=False, draft=True,
+                   label_de="Höflich bitten: ich hätte gern",
+                   description_de="So klingt eine Bitte höflich: „Ich hätte gern einen "
+                   "Tee.“ „Könnten Sie mir helfen?“"),
+    MistakePattern("phrase.es_gibt", "'es gibt' and the accusative: 'es gibt einen "
+                   "Park'", A1, heard=False, draft=True,
+                   label_de="es gibt",
+                   description_de="„Es gibt“ sagt, was da ist, und bleibt immer gleich. "
+                   "Danach steht der Akkusativ: „Hier gibt es einen Park.“"),
+    MistakePattern("time.clock_date", "clock times and dates: 'um halb acht', 'am "
+                   "dritten Mai'", A1, heard=False, draft=True,
+                   label_de="Uhrzeit und Datum",
+                   description_de="Die Uhrzeit steht mit um: „um halb acht“. Das Datum "
+                   "steht mit am: „am dritten Mai“."),
+    MistakePattern("negation.nicht_position", "where 'nicht' stands: at the end, but "
+                   "before adjectives, prepositions and the second verb", A1, heard=False,
+                   draft=True,
+                   label_de="Wo steht „nicht“?",
+                   description_de="Meist am Ende: „Ich arbeite heute nicht.“ Aber vor "
+                   "Adjektiven, vor dem zweiten Verb und meist vor Präpositionen: „Das ist "
+                   "nicht gut.“"),
+    MistakePattern("connector.adverb", "deshalb and trotzdem: the verb comes right after "
+                   "them", A2, heard=False, draft=True,
+                   label_de="deshalb und trotzdem",
+                   description_de="Beide stehen oft auf Position 1, das Verb kommt gleich "
+                   "danach: „Es regnet, deshalb bleibe ich hier.“"),
 ]
 
-CATALOG: dict[str, MistakePattern] = {p.key: p for p in _PATTERNS}
+CATALOG: dict[str, MistakePattern] = {p.key: p for p in _PATTERNS if not p.draft}
+# Patterns whose cards are drafts: for the checks on them, and nothing else.
+DRAFTS: dict[str, MistakePattern] = {p.key: p for p in _PATTERNS if p.draft}
 # What the analyzer may pick.
-KEYS: tuple[str, ...] = tuple(p.key for p in _PATTERNS if p.heard)
+KEYS: tuple[str, ...] = tuple(p.key for p in CATALOG.values() if p.heard)
 
 _LEVELS = list(CefrLevel)
 

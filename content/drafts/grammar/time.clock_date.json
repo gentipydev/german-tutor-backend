@@ -1,0 +1,365 @@
+{
+ "pattern_key": "time.clock_date",
+ "rule_de": "7:30 Uhr: halb acht. 8:15 Uhr: Viertel nach acht. Die Uhrzeit steht mit um, das Datum mit am: um acht Uhr, am dritten Mai. Ab 20 mit -sten: am zwanzigsten Mai. Aber: Heute ist der dritte Mai.",
+ "rule_en": "7:30: halb acht. 8:15: Viertel nach acht. The time goes with um, the date with am: um acht Uhr, am dritten Mai. From 20 on with -sten: am zwanzigsten Mai. But: Heute ist der dritte Mai.",
+ "pieces": [
+  {
+   "id": "grammar.time.clock_date.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "8:00",
+      "en": "It's eight o'clock.",
+      "words": [
+       {
+        "id": "e",
+        "t": "Es"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "s",
+        "t": "acht"
+       },
+       {
+        "id": "u",
+        "t": "Uhr."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "acht"
+        },
+        {
+         "at": 3,
+         "word": "Uhr"
+        }
+       ],
+       "de": "8:00 Uhr: acht Uhr",
+       "en": "8:00: eight o'clock"
+      }
+     },
+     {
+      "chip": "8:15",
+      "en": "It's a quarter past eight.",
+      "words": [
+       {
+        "id": "e",
+        "t": "Es"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "Viertel"
+       },
+       {
+        "id": "b",
+        "t": "nach"
+       },
+       {
+        "id": "s",
+        "t": "acht."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "Viertel"
+        },
+        {
+         "at": 3,
+         "word": "nach"
+        }
+       ],
+       "de": "15 Minuten nach acht",
+       "en": "15 minutes past eight"
+      }
+     },
+     {
+      "chip": "8:30",
+      "en": "It's half past eight.",
+      "words": [
+       {
+        "id": "e",
+        "t": "Es"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "halb"
+       },
+       {
+        "id": "t",
+        "t": "neun."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "halb"
+        },
+        {
+         "at": 3,
+         "word": "neun"
+        }
+       ],
+       "de": "halb neun: 30 Minuten vor neun",
+       "en": "halb neun: 30 minutes before nine"
+      }
+     },
+     {
+      "chip": "8:45",
+      "en": "It's a quarter to nine.",
+      "words": [
+       {
+        "id": "e",
+        "t": "Es"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "a",
+        "t": "Viertel"
+       },
+       {
+        "id": "b",
+        "t": "vor"
+       },
+       {
+        "id": "t",
+        "t": "neun."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "Viertel"
+        },
+        {
+         "at": 3,
+         "word": "vor"
+        }
+       ],
+       "de": "15 Minuten vor neun",
+       "en": "15 minutes to nine"
+      }
+     },
+     {
+      "chip": "3. Mai",
+      "en": "That's on the third of May.",
+      "words": [
+       {
+        "id": "e",
+        "t": "Das"
+       },
+       {
+        "id": "i",
+        "t": "ist"
+       },
+       {
+        "id": "b",
+        "t": "am"
+       },
+       {
+        "id": "t",
+        "t": "dritten"
+       },
+       {
+        "id": "u",
+        "t": "Mai."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 2,
+         "word": "am"
+        },
+        {
+         "at": 3,
+         "word": "dritt[en]"
+        }
+       ],
+       "de": "Das Datum: am dritten Mai",
+       "en": "The date: am dritten Mai"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.time.clock_date.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Der Film beginnt um halb acht.",
+    "en": "The film starts at half past seven.",
+    "motion": "light",
+    "focus": [
+     "um",
+     "halb",
+     "acht"
+    ]
+   }
+  },
+  {
+   "id": "grammar.time.clock_date.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich habe am dritten Mai Geburtstag.",
+    "en": "My birthday is on the third of May.",
+    "motion": "light",
+    "focus": [
+     "am",
+     "dritt[en]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.time.clock_date.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "7:30 Uhr: Es ist halb ___.",
+    "options": [
+     "acht",
+     "sieben",
+     "neun"
+    ],
+    "en": "7:30: It's half past seven.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 4,
+       "word": "halb"
+      },
+      {
+       "at": 5,
+       "word": "acht"
+      }
+     ],
+     "de": "halb acht: 30 Minuten vor acht",
+     "en": "halb acht: 30 minutes before eight"
+    }
+   }
+  },
+  {
+   "id": "grammar.time.clock_date.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "8:15 Uhr: Es ist Viertel ___ acht.",
+    "options": [
+     "nach",
+     "vor",
+     "um"
+    ],
+    "en": "8:15: It's a quarter past eight.",
+    "show": {
+     "sign": "light",
+     "words": [
+      {
+       "at": 4,
+       "word": "Viertel"
+      },
+      {
+       "at": 5,
+       "word": "nach"
+      }
+     ],
+     "de": "15 Minuten nach acht",
+     "en": "15 minutes past eight"
+    }
+   }
+  },
+  {
+   "id": "grammar.time.clock_date.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Kurs beginnt ___ neun Uhr.",
+    "options": [
+     "um",
+     "am",
+     "im"
+    ],
+    "en": "The course starts at nine o'clock.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "neun"
+      },
+      {
+       "at": 3,
+       "word": "um"
+      }
+     ],
+     "de": "Die Uhrzeit steht mit um.",
+     "en": "The time goes with um."
+    }
+   }
+  },
+  {
+   "id": "grammar.time.clock_date.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Mein Geburtstag ist am ___ Mai.",
+    "options": [
+     "dritten",
+     "dritte",
+     "drei"
+    ],
+    "en": "My birthday is on the third of May.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "am"
+      },
+      {
+       "at": 4,
+       "word": "dritt[en]"
+      }
+     ],
+     "de": "Das Datum: am dritten Mai",
+     "en": "The date: am dritten Mai"
+    }
+   }
+  }
+ ]
+}
