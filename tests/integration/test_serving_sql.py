@@ -107,3 +107,13 @@ def test_naming_an_exercises_rule_changes_nothing_that_is_served(db):
     db.as_seed()
     db.exec("update public.pieces set pattern_key = null, tags = '{}' where id = any($1)", ids)
     assert state() == named  # without it, as with it
+
+
+def test_the_path_names_each_unit_exercises_rule_from_the_database(sql_client):
+    from app.pieces.content import repo_topics
+
+    body = sql_client.get("/v1/content/path", headers=bearer(make_token(NOBODY)) | {
+        "X-Pieces": f"{ALL},grammar_path@1"}).json()
+    assert body["exercises"] == {
+        p.id: p.pattern_key for t in repo_topics() for p in t.pieces
+        if p.pattern_key is not None and p.type != "grammar"}

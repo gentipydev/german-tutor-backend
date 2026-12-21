@@ -37,6 +37,9 @@ class PieceRef:
     # Where it came from, when its licence asks for that to be shown (CC BY,
     # CC BY-SA): {"attribution", "licence"}. The app shows it as "Quelle".
     source: tuple[tuple[str, str], ...] | None = None
+    # The rule it tests (`pieces.pattern_key`). Served with the grammar path
+    # alone (app/grammar/path.py), never on the step.
+    pattern: str | None = None
 
     @property
     def name(self) -> str:
@@ -104,7 +107,8 @@ def build(fields: Mapping[str, Any], pieces: Sequence[Mapping[str, Any]]) -> Liv
         v, data = held
         steps.append({**data, "kind": piece["type"]})
         refs.append(PieceRef(piece["id"], piece["type"], v, piece["rev"], piece["optional"],
-                             shown_source(piece.get("licence"), piece.get("attribution"))))
+                             shown_source(piece.get("licence"), piece.get("attribution")),
+                             piece.get("pattern_key")))
     try:
         topic = TopicContent.model_validate({
             "id": fields["id"], "level": fields["level"], "title_de": fields["title_de"],

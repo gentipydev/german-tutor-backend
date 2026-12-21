@@ -70,7 +70,8 @@ class RepoTopic:
 
     def live(self, rev: int = 1) -> LiveTopic:
         return LiveTopic(self.content(), rev, tuple(
-            PieceRef(p.id, p.type, p.v, 1, p.optional) for p in self.pieces))
+            PieceRef(p.id, p.type, p.v, 1, p.optional, pattern=p.pattern_key)
+            for p in self.pieces))
 
     def composition(self) -> list[Json]:
         """Its rows in `topic_pieces`."""

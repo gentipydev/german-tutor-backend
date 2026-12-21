@@ -15,10 +15,12 @@ from app.content.topics import (
     CourseContent,
     TopicsContent,
     capability,
+    follows_path,
     get_content_cache,
 )
 from app.core.security import AuthUser, auth_user
 from app.grammar import cards as grammar_cards
+from app.grammar import path as grammar_path
 from app.grammar.cards import (
     GrammarCache,
     GrammarContent,
@@ -69,8 +71,11 @@ async def manifest_of(cache: ContentCache, repo: TopicRepository, grammar: Gramm
     known = await grammar.cards(cards.cards)
     if can is None:
         return sets | {grammar_cards.SET: known.version}
-    return sets | {grammar_cards.SET: known.for_app(can)["version"],
-                   grammar_cards.SET_V2: known.for_app(can, 2)["version"]}
+    sets |= {grammar_cards.SET: known.for_app(can)["version"],
+             grammar_cards.SET_V2: known.for_app(can, 2)["version"]}
+    if follows_path(can):
+        sets[grammar_path.SET] = grammar_path.path_of(snapshot.live)["version"]
+    return sets
 
 
 @router.get("/content/manifest")
@@ -127,3 +132,13 @@ async def grammar_content(_: User, response: Response, grammar: CardCache, cards
         return answer
     _headers(response, known.version)
     return known.body
+
+
+@router.get("/content/path")
+async def path_content(_: User, cache: Cache, repo: Repo) -> JSONResponse:
+    """The set `grammar.path`: which rule each exercise of a unit tests
+    (app/grammar/path.py), with its version (also the ETag)."""
+    found = grammar_path.path_of((await cache.topics(repo.content)).live)
+    answer = JSONResponse(found)
+    _headers(answer, found["version"])
+    return answer

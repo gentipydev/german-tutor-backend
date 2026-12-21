@@ -100,7 +100,7 @@ def live_pieces_statement(topic_id: str | None = None):
     one topic's."""
     stmt = text(
         "select c.topic_id, c.optional, p.id, p.type, p.v, p.rev, p.data, p.licence, "
-        "p.attribution "
+        "p.attribution, p.pattern_key "
         "from public.topic_pieces c "
         "join public.pieces_live p on p.id = c.piece_id "
         "join public.topics_live t on t.id = c.topic_id "
