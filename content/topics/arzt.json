@@ -276,6 +276,7 @@
    "id": "arzt.gap.1",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.ending",
    "data": {
     "sentence": "Mir ___ der Kopf weh.",
     "options": [
@@ -290,6 +291,7 @@
    "id": "arzt.article.1",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Rezept",
     "article": "das",
@@ -300,6 +302,7 @@
    "id": "arzt.build.1",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.verb_second",
    "data": {
     "sentence": "Ich ___ ___ ___.",
     "tiles": [
@@ -354,6 +357,7 @@
    "id": "arzt.gap.2",
    "type": "gap",
    "v": 1,
+   "pattern_key": "preposition.choice",
    "data": {
     "sentence": "Ich habe ___ zwei Tagen Husten.",
     "options": [
@@ -368,6 +372,7 @@
    "id": "arzt.article.2",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Apotheke",
     "article": "die",
@@ -396,6 +401,7 @@
    "id": "arzt.build.2",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.verb_second",
    "data": {
     "sentence": "Ich ___ ___ ___ krank.",
     "tiles": [
@@ -410,6 +416,7 @@
    "id": "arzt.gap.3",
    "type": "gap",
    "v": 1,
+   "pattern_key": "tense.perfekt_auxiliary",
    "data": {
     "sentence": "Gestern ___ ich eine Tablette genommen.",
     "options": [

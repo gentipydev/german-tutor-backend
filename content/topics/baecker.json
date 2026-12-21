@@ -257,6 +257,7 @@
    "id": "baecker.gap.1",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.sein_haben",
    "data": {
     "sentence": "Ich ___ gern ein Brot.",
     "options": [
@@ -271,6 +272,7 @@
    "id": "baecker.article.1",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Brezel",
     "article": "die",
@@ -281,6 +283,7 @@
    "id": "baecker.build.1",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.verb_second",
    "data": {
     "sentence": "___ ___ ___ zwei Brötchen, bitte.",
     "tiles": [
@@ -335,6 +338,7 @@
    "id": "baecker.gap.2",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.ending",
    "data": {
     "sentence": "Das ___ 6,20 Euro.",
     "options": [
@@ -349,6 +353,7 @@
    "id": "baecker.article.2",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Kuchen",
     "article": "der",
@@ -359,6 +364,7 @@
    "id": "baecker.build.2",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.question",
    "data": {
     "sentence": "___ ___ ___ mit Karte bezahlen?",
     "tiles": [

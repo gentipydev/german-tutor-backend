@@ -297,7 +297,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "article.possessive"
    },
    "data": {
     "en": "That's my brother.",
@@ -318,6 +319,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A1",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Schwester"
     ]
@@ -336,7 +338,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "My brother is twelve years old.",
@@ -409,7 +412,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
    },
    "data": {
     "en": "He works in Cologne.",
@@ -430,6 +434,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A1",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Foto"
     ]
@@ -448,7 +453,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "I don't have a sister.",

@@ -109,7 +109,7 @@ def test_at_b1_three_conversations_are_enough_as_before(raw_db, local_sessions, 
 
 def test_the_migrations_way_back_leaves_the_table_as_it_was(db):
     text = (__import__("pathlib").Path(__file__).parents[2]
-            / "supabase/migrations/20261221180000_rule_evidence.sql").read_text()
+            / "supabase/migrations/20261221170000_rule_evidence.sql").read_text()
     back = "\n".join(line.removeprefix("--").strip() for line in
                      text.split("-- Way back")[1].split("\n\n")[0].splitlines()[1:])
     had = {r["column_name"] for r in db.rows(

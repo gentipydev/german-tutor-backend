@@ -295,7 +295,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
    },
    "data": {
     "en": "Where can I find the eggs?",
@@ -316,6 +317,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A1",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Kasse"
     ]
@@ -334,7 +336,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "I'll get some apples too.",
@@ -407,7 +410,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "preposition.choice"
    },
    "data": {
     "en": "I'm paying by card.",
@@ -428,6 +432,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A1",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Apfel"
     ]
@@ -446,7 +451,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "word_order.question"
    },
    "data": {
     "en": "Where is the cheese?",

@@ -280,6 +280,7 @@
    "id": "bahnhof.gap.1",
    "type": "gap",
    "v": 1,
+   "pattern_key": "preposition.choice",
    "data": {
     "sentence": "Der Zug fährt ___ Gleis 7.",
     "options": [
@@ -294,6 +295,7 @@
    "id": "bahnhof.article.1",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Fahrkarte",
     "article": "die",
@@ -304,6 +306,7 @@
    "id": "bahnhof.build.1",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.question",
    "data": {
     "sentence": "___ ___ ___ nächste Zug nach Hamburg?",
     "tiles": [
@@ -358,6 +361,7 @@
    "id": "bahnhof.gap.2",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.modal",
    "data": {
     "sentence": "In Köln müssen Sie ___.",
     "options": [
@@ -372,6 +376,7 @@
    "id": "bahnhof.article.2",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Gleis",
     "article": "das",
@@ -399,6 +404,9 @@
    "id": "bahnhof.build.2",
    "type": "build",
    "v": 1,
+   "tags": [
+    "vocabulary"
+   ],
    "data": {
     "sentence": "Der Zug hat ___ ___ ___.",
     "tiles": [
@@ -413,6 +421,7 @@
    "id": "bahnhof.gap.3",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.sein_haben",
    "data": {
     "sentence": "Wissen Sie, ob der Zug pünktlich ___?",
     "options": [

@@ -60,8 +60,9 @@ def test_the_first_round_checks_the_moved_content_again_and_all_of_it_stays_live
     assert raw_db.val("select count(*) from public.grammar_cards_live") == 36
     assert raw_db.val("select count(*) from public.grammar_cards where checked_with = $1",
                       STAMP) == 36
+    # (A piece no seed has written since the move.)
     report = json.loads(raw_db.val(
-        "select check_report from public.pieces where id = 'hallo.gap.1'"))
+        "select check_report from public.pieces where id = 'hallo.match.1'"))
     assert report == {"ok": True, "errors": [], "warnings": [], "checked": True,
                       "by": "backend", "catalog": catalog().hash, "checks": CHECKS}
     rules = raw_db.rows("select distinct w ->> 'rule' as rule from public.topics t, "

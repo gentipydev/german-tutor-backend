@@ -84,3 +84,26 @@ def test_the_database_gives_each_card_its_rev_and_each_of_its_pieces(sql_client,
         "X-Pieces": ALL.replace("build@1,", "")}).json()
     with_build = {c["key"] for c in plain if any(e["kind"] == "build" for e in c["exercises"])}
     assert {c["key"] for c in fewer["cards"]} == {c["key"] for c in plain} - with_build
+
+
+def test_naming_an_exercises_rule_changes_nothing_that_is_served(db):
+    """The unit exercises name their rule since 2026-12-21. That is no change
+    of a piece or its topic (no new `rev`, nothing off the air), so no phone
+    fetches anything again."""
+    def state() -> list[dict]:
+        return db.rows(
+            "select p.id, p.rev, p.checksum, t.id as topic, t.rev as topic_rev, "
+            "t.checksum as topic_checksum from public.pieces_live p "
+            "join public.topic_pieces c on c.piece_id = p.id "
+            "join public.topics_live t on t.id = c.topic_id "
+            "where p.type in ('gap', 'build', 'article') and p.level in ('A0', 'A1', 'A2') "
+            "order by p.id")
+
+    named = state()
+    assert len(named) == 60
+    ids = [r["id"] for r in named]
+    assert db.val("select count(*) from public.pieces where id = any($1) "
+                  "and pattern_key is not null", ids) == 57
+    db.as_seed()
+    db.exec("update public.pieces set pattern_key = null, tags = '{}' where id = any($1)", ids)
+    assert state() == named  # without it, as with it

@@ -188,6 +188,7 @@
    "id": "cafe.article.1",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Wasser",
     "article": "das",
@@ -223,6 +224,7 @@
    "id": "cafe.gap.1",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.ending",
    "data": {
     "sentence": "Ich ___ einen Tee.",
     "options": [

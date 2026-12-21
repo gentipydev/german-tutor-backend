@@ -255,6 +255,7 @@
    "id": "supermarkt.gap.1",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.ending",
    "data": {
     "sentence": "Wo ___ ich die Eier?",
     "options": [
@@ -269,6 +270,7 @@
    "id": "supermarkt.article.1",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Kasse",
     "article": "die",
@@ -279,6 +281,7 @@
    "id": "supermarkt.build.1",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.verb_second",
    "data": {
     "sentence": "___ ___ ___ Äpfel.",
     "tiles": [
@@ -333,6 +336,7 @@
    "id": "supermarkt.gap.2",
    "type": "gap",
    "v": 1,
+   "pattern_key": "preposition.choice",
    "data": {
     "sentence": "Ich zahle ___ Karte.",
     "options": [
@@ -347,6 +351,7 @@
    "id": "supermarkt.article.2",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Apfel",
     "article": "der",
@@ -357,6 +362,7 @@
    "id": "supermarkt.build.2",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.question",
    "data": {
     "sentence": "Wo ___ ___ ___?",
     "tiles": [

@@ -297,7 +297,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "conjugation.sein_haben"
    },
    "data": {
     "en": "I'd like a loaf of bread.",
@@ -318,6 +319,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A1",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Brezel"
     ]
@@ -336,7 +338,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "I'd like two rolls, please.",
@@ -409,7 +412,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "conjugation.ending"
    },
    "data": {
     "en": "That comes to 6.20 euros.",
@@ -430,6 +434,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A1",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Kuchen"
     ]
@@ -448,7 +453,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A1"
+    "level": "A1",
+    "pattern_key": "word_order.question"
    },
    "data": {
     "en": "Can I pay by card here?",

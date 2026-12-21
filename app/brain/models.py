@@ -1,7 +1,7 @@
 """Mirrors `learner_mistakes`, `learner_words` and `session_findings`
 (supabase/migrations/20261209120000_nicos_brain.sql; `learner_words.topic_id`
 and the source "topic": 20261217100000_course_schema.sql; the evidence of
-`learner_mistakes`: 20261221180000_rule_evidence.sql). Never creates them."""
+`learner_mistakes`: 20261221170000_rule_evidence.sql). Never creates them."""
 
 from datetime import datetime
 from typing import Any
@@ -34,7 +34,7 @@ class LearnerMistakeRow(Base):
         ForeignKey("tutor_sessions.id", ondelete="SET NULL")
     )
     # The evidence since the last slip, and when a mastered pattern is looked
-    # at again (20261221180000_rule_evidence.sql; app/brain/mastery.py).
+    # at again (20261221170000_rule_evidence.sql; app/brain/mastery.py).
     clean_uses: Mapped[int] = mapped_column(server_default="0")
     clean_days: Mapped[int] = mapped_column(server_default="0")
     clean_since: Mapped[datetime | None]

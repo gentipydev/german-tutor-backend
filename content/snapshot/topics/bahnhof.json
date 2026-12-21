@@ -321,7 +321,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "preposition.choice"
    },
    "data": {
     "en": "The train leaves from platform 7.",
@@ -342,6 +343,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Fahrkarte"
     ]
@@ -360,7 +362,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "word_order.question"
    },
    "data": {
     "en": "When does the next train to Hamburg leave?",
@@ -433,7 +436,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "conjugation.modal"
    },
    "data": {
     "en": "You have to change trains in Cologne.",
@@ -454,6 +458,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Gleis"
     ]
@@ -496,7 +501,10 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "tags": [
+     "vocabulary"
+    ]
    },
    "data": {
     "en": "The train is ten minutes late.",
@@ -516,7 +524,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "conjugation.sein_haben"
    },
    "data": {
     "en": "Do you know if the train is on time?",

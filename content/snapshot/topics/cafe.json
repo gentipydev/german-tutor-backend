@@ -234,6 +234,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A0",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Wasser"
     ]
@@ -283,7 +284,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A0"
+    "level": "A0",
+    "pattern_key": "conjugation.ending"
    },
    "data": {
     "en": "I'll have a tea.",

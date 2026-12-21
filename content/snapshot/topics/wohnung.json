@@ -319,7 +319,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "case.dative_preposition"
    },
    "data": {
     "en": "I'm looking for a flat with two rooms.",
@@ -340,6 +341,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Küche"
     ]
@@ -358,7 +360,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "I like the flat very much.",
@@ -431,7 +434,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "case.accusative"
    },
    "data": {
     "en": "Is there a balcony?",
@@ -452,6 +456,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Zimmer"
     ]
@@ -495,7 +500,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "I can send you everything tomorrow.",
@@ -515,7 +521,10 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "tags": [
+     "vocabulary"
+    ]
    },
    "data": {
     "en": "The kitchen is bright because it has two big windows.",

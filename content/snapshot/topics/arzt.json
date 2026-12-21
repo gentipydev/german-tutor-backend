@@ -317,7 +317,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "conjugation.ending"
    },
    "data": {
     "en": "My head hurts.",
@@ -338,6 +339,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Rezept"
     ]
@@ -356,7 +358,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "I need an appointment.",
@@ -429,7 +432,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "preposition.choice"
    },
    "data": {
     "en": "I've had a cough for two days.",
@@ -450,6 +454,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Apotheke"
     ]
@@ -493,7 +498,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "I've been ill since Monday.",
@@ -513,7 +519,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "tense.perfekt_auxiliary"
    },
    "data": {
     "en": "Yesterday I took a tablet.",

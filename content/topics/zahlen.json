@@ -181,6 +181,7 @@
    "id": "zahlen.article.1",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Tasse",
     "article": "die",
@@ -216,6 +217,7 @@
    "id": "zahlen.gap.1",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.ending",
    "data": {
     "sentence": "Die Tasse ___ zwei Euro.",
     "options": [

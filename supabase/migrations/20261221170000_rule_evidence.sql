@@ -24,7 +24,7 @@
 --     drop column if exists clean_uses, drop column if exists clean_days,
 --     drop column if exists clean_since, drop column if exists last_clean_at,
 --     drop column if exists resolved_at, drop column if exists recheck_at;
---   delete from supabase_migrations.schema_migrations where version = '20261221180000';
+--   delete from supabase_migrations.schema_migrations where version = '20261221170000';
 
 alter table public.learner_mistakes
   add column clean_uses int not null default 0 check (clean_uses >= 0),

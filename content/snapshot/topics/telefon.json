@@ -321,7 +321,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "conjugation.ending"
    },
    "data": {
     "en": "Does Wednesday at half past three suit you?",
@@ -342,6 +343,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Woche"
     ]
@@ -360,7 +362,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "word_order.verb_second"
    },
    "data": {
     "en": "In the morning I have to work.",
@@ -433,7 +436,10 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "tags": [
+     "vocabulary"
+    ]
    },
    "data": {
     "en": "I'd like to make an appointment.",
@@ -454,6 +460,7 @@
     "owner": "repo",
     "origin": "authored",
     "level": "A2",
+    "pattern_key": "gender.noun",
     "lemmas": [
      "Nachmittag"
     ]
@@ -497,7 +504,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "conjugation.imperative"
    },
    "data": {
     "en": "Please call a day before.",
@@ -517,7 +525,8 @@
     "status": "published",
     "owner": "repo",
     "origin": "authored",
-    "level": "A2"
+    "level": "A2",
+    "pattern_key": "conjugation.ending"
    },
    "data": {
     "en": "If I can't come, I'll cancel in good time.",

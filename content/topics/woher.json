@@ -195,6 +195,7 @@
    "id": "woher.article.1",
    "type": "article",
    "v": 1,
+   "pattern_key": "gender.noun",
    "data": {
     "noun": "Stadt",
     "article": "die",
@@ -230,6 +231,7 @@
    "id": "woher.gap.1",
    "type": "gap",
    "v": 1,
+   "pattern_key": "conjugation.ending",
    "data": {
     "sentence": "Ich ___ aus Spanien.",
     "options": [

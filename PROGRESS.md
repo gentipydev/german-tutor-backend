@@ -43,7 +43,7 @@ How they are run:
 - [ ] 1.4 GitHub Actions: backend tests, catalog lint, Flutter tests
 
 ### Phase 2: connect practice to memory
-- [ ] 2.1 Every unit exercise that tests grammar has a `pattern_key`
+- [x] 2.1 Every unit exercise that tests grammar has a `pattern_key`
 - [ ] 2.2 Practice results per rule, apart from speaking evidence
 - [ ] 2.3 Mastery needs both
 - [ ] 2.4 Practice results suggest rules at A0 and for the patterns with `heard=False`
