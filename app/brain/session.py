@@ -249,12 +249,17 @@ class LiveSessionBrain:
         """The few the prompt names."""
         return [p.key for p in (*self.memory.patterns, *self.memory.improving)]
 
+    def _asked(self) -> list[str]:
+        """What a correct use was always looked for: the tutor's few and
+        today's. The old count goes by these alone (app/brain/mastery.py)."""
+        return [*self._shown, *self.today.slips]
+
     def _known(self) -> list[str]:
-        """Patterns worth checking for a correct use: theirs and today's."""
+        """Patterns worth checking for a correct use."""
         return list(dict.fromkeys([*self._shown, *self._watched, *self.today.slips]))
 
     def _apply(self, a: Analysis) -> None:
-        today = self.today
+        today, only_watched = self.today, set(self._watched) - set(self._asked())
         today.exchanges += 1
         for m in a.sure:
             today.slip(m.key, m.example)
@@ -263,8 +268,7 @@ class LiveSessionBrain:
         for word in a.words:
             today.met(word)
         if self.session_id is not None:
-            self._pending.extend(findings_of(
-                a, only_watched=set(self._watched) - set(self._shown)))
+            self._pending.extend(findings_of(a, only_watched=only_watched))
         self.analysed.append({
             "seq": a.exchange.seq, "seqs": list(a.exchange.seqs),
             "mistakes": [(m.key, m.confidence, m.said, m.correct, m.tutor_corrected)

@@ -9,7 +9,7 @@ import pytest
 from app.course_state.schemas import CardIn
 from app.grammar.practice import ENOUGH_DAYS, ENOUGH_RIGHT, WRITTEN, RulePractice, rules_of
 from tests.test_notebook import DAY, learner, talk
-from tests.test_rule_standing import KEY, NEW, OLD, groups
+from tests.test_rule_standing import KEY, NEW, OLD, evidence, groups
 
 NOW = datetime.now(UTC)
 
@@ -45,6 +45,15 @@ def test_what_cant_be_read_is_nothing_practised(junk):
     assert RulePractice.of(junk).right == 0
 
 
+@pytest.mark.parametrize("lately", [None, 11111, "", "111", "11x11"])
+def test_without_the_last_answers_nothing_is_enough(lately):
+    """The phone keeps ten: a card that names fewer than five isn't one of its
+    own, however many right answers it claims."""
+    kept = state()
+    kept["p"]["l"] = lately
+    assert not RulePractice.of(kept).enough
+
+
 def test_the_rules_are_found_among_the_learners_cards():
     cards = {"rule:case.accusative": state(), "g:case.accusative": {"n": 9},
              "word:baecker/brot": {"n": 3}, "rule:not a rule": state()}
@@ -55,9 +64,9 @@ def test_the_rules_are_found_among_the_learners_cards():
 
 def spoken(notebook, who) -> None:
     """A pattern speaking has shown enough of, a moment ago."""
+    ago = NOW - timedelta(minutes=20)
     notebook.add_mistake(who, KEY, NOW - 20 * DAY, status="resolved", clean_sessions=4,
-                         clean_uses=8, clean_days=4, resolved_at=NOW - timedelta(minutes=20),
-                         updated_at=NOW - timedelta(minutes=20))
+                         updated_at=ago, **evidence(8, 4, resolved_at=ago))
 
 
 def practise(client, h, **kw) -> None:
@@ -92,14 +101,25 @@ def test_mastering_a_rule_takes_speaking_and_practice(client, learners, notebook
 
 def test_practice_alone_masters_nothing(client, learners, notebook):
     mia, h = learner(learners, "A1")
-    notebook.add_mistake(mia, KEY, NOW - DAY, status="improving", clean_sessions=1,
-                         clean_uses=1, clean_days=1)
+    notebook.add_mistake(mia, KEY, NOW - 2 * DAY, status="improving", clean_sessions=1,
+                         **evidence(1, 1))
     practise(client, h, right=60, days=20)
     body = client.get("/v1/notebook/practice", headers=h | NEW).json()
     assert groups(body)["improving"] == [KEY]
     assert body["improving"][0]["mastery"] == {
         "days": 1, "days_needed": 3, "uses": 1, "uses_needed": 6, "spoken": False,
         "practised": True}
+
+
+def test_what_was_mastered_before_evidence_was_kept_needs_no_practice(client, learners,
+                                                                     notebook):
+    """On the day of the update nobody has practised a rule yet: "Geschafft"
+    doesn't go from what had it."""
+    mia, h = learner(learners, "A1")
+    notebook.add_mistake(mia, KEY, NOW - 40 * DAY, status="resolved", clean_sessions=3)
+    assert groups(client.get("/v1/notebook/practice", headers=h | NEW).json()) == {
+        "practising": [], "improving": [], "mastered": [KEY]}
+    assert client.get("/v1/me/course", headers=h | NEW).json()["patterns"] == []
 
 
 def test_a_rule_that_slips_in_practice_isnt_mastered_until_it_holds(client, learners, notebook):

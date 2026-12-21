@@ -56,7 +56,8 @@ class RulePractice:
     def enough(self) -> bool:
         """Whether practice has shown enough of the rule, and still does."""
         return (self.right >= ENOUGH_RIGHT and self.days >= ENOUGH_DAYS
-                and self.lately[-LATELY:].count("0") <= 1 and self.stage >= WRITTEN)
+                and len(self.lately) >= LATELY and self.lately[-LATELY:].count("0") <= 1
+                and self.stage >= WRITTEN)
 
 
 NONE = RulePractice()

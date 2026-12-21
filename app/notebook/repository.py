@@ -85,10 +85,15 @@ class MistakeRow:
     last_seen_at: datetime
     updated_at: datetime
     examples: tuple[dict[str, Any], ...] = ()  # oldest first, as stored
-    # The evidence since the last slip (app/brain/mastery.py).
+    # The evidence since the last slip (app/brain/mastery.py), and when the old
+    # count last changed.
     clean_uses: int = 0
     clean_days: int = 0
     resolved_at: datetime | None = None
+    slipped_at: datetime | None = None
+    last_clean_at: datetime | None = None
+    clean_after: int | None = None
+    counted_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -228,7 +233,8 @@ def mistakes_statement(learner_id: UUID):
     m = LearnerMistakeRow
     return (select(m.pattern_key, m.status, m.occurrences, m.sessions_seen,
                    m.correct_uses, m.clean_sessions, m.last_seen_at, m.updated_at,
-                   m.examples, m.clean_uses, m.clean_days, m.resolved_at)
+                   m.examples, m.clean_uses, m.clean_days, m.resolved_at,
+                   m.slipped_at, m.last_clean_at, m.clean_after, m.counted_at)
             .where(m.learner_id == learner_id))
 
 
@@ -464,6 +470,8 @@ def _mistake(r) -> MistakeRow:
         clean_sessions=r.clean_sessions, last_seen_at=r.last_seen_at,
         updated_at=r.updated_at, examples=tuple(r.examples or ()),
         clean_uses=r.clean_uses, clean_days=r.clean_days, resolved_at=r.resolved_at,
+        slipped_at=r.slipped_at, last_clean_at=r.last_clean_at,
+        clean_after=r.clean_after, counted_at=r.counted_at,
     )
 
 
@@ -537,11 +545,15 @@ class InMemoryNotebook:
                     correct_uses: int = 0, clean_sessions: int = 0,
                     updated_at: datetime | None = None,
                     examples: tuple[dict[str, Any], ...] = (), clean_uses: int = 0,
-                    clean_days: int = 0, resolved_at: datetime | None = None) -> None:
+                    clean_days: int = 0, resolved_at: datetime | None = None,
+                    slipped_at: datetime | None = None,
+                    last_clean_at: datetime | None = None,
+                    clean_after: int | None = None,
+                    counted_at: datetime | None = None) -> None:
         self.mistakes_of.setdefault(learner_id, []).append(MistakeRow(
             key, status, occurrences, sessions_seen, correct_uses, clean_sessions,
             last_seen_at, updated_at or last_seen_at, examples, clean_uses, clean_days,
-            resolved_at))
+            resolved_at, slipped_at, last_clean_at, clean_after, counted_at))
 
     # Reading, as the SQL does
 

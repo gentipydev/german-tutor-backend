@@ -4,18 +4,19 @@ WebSocket never holds a pooled connection. Writes about one learner take the
 same advisory lock, so a review and a word saved mid-session never collide."""
 
 import asyncio
+from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal, Protocol
 from uuid import UUID
 
 from sqlalchemy import or_
-from sqlalchemy import and_, func, or_, select, tuple_, update
+from sqlalchemy import and_, func, not_, or_, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.catalog import OTHER
-from app.brain.mastery import rule_for
+from app.brain.mastery import OVER_DAYS, mastered, rule_for
 from app.brain.memory import (
     MAX_WORDS,
     Example,
@@ -42,9 +43,6 @@ MAX_ATTEMPTS = 3
 STUCK_AFTER = timedelta(minutes=10)  # a review "running" this long has died
 SETTLE_AFTER = timedelta(minutes=2)  # the route starts its own review first
 LOST_AFTER = timedelta(hours=3)  # a session never ended: the server died
-# A pattern mastered before that was kept (2026-12-21) is looked at again this
-# long after it last changed.
-RECHECK_AFTER = timedelta(days=28)
 
 
 @dataclass(frozen=True)
@@ -123,15 +121,23 @@ def tally(findings: list[StoredFinding]) -> tuple[
                 Example(str(p.get("said", "")), str(p.get("correct", ""))))
         elif f.kind == "correct_use" and f.pattern_key:
             right[f.pattern_key] = right.get(f.pattern_key, 0) + 1
-        elif f.kind == "exchange":  # those only watched (analyzer.findings_of)
-            for key in p.get("right") or ():
-                right[str(key)] = right.get(str(key), 0) + 1
         elif f.kind == "word" and p.get("lemma"):
             words.append(WordMemory(
                 lemma=str(p["lemma"]), pos=str(p.get("pos") or "other"),
                 article=p.get("article"), gloss=p.get("gloss"),
                 source=str(p.get("source") or "taught")))
     return slips, right, words
+
+
+def watched_uses(findings: list[StoredFinding]) -> dict[str, int]:
+    """The correct uses of the patterns that were only watched: named in the
+    exchanges' own rows (analyzer.findings_of)."""
+    out: dict[str, int] = {}
+    for f in findings:
+        if f.kind == "exchange" and not f.rejected:
+            for key in (f.payload or {}).get("right") or ():
+                out[str(key)] = out.get(str(key), 0) + 1
+    return out
 
 
 class MemoryRepository(Protocol):
@@ -243,18 +249,37 @@ def stale_statement(now: datetime, limit: int):
     )
 
 
-def due_again(now: datetime):
-    """A mastered pattern whose time to be looked at has come."""
+def _worth_watching(now: datetime):
+    """A pattern a correct use counts for: not mastered in speaking
+    (`mastery.mastered`), or due to be looked at again (`_due`)."""
     m = LearnerMistakeRow
-    return and_(m.status == "resolved",
-                func.coalesce(m.recheck_at, m.updated_at + RECHECK_AFTER) <= now)
+    by_evidence = and_(m.resolved_at.is_not(None), m.clean_after.is_not(None),
+                       m.clean_after == m.occurrences)
+    by_the_old_count = and_(m.resolved_at.is_(None), m.status == "resolved",
+                            m.slipped_at.is_(None), m.last_clean_at.is_(None))
+    due = func.coalesce(m.recheck_at, m.updated_at + OVER_DAYS.again) <= now
+    return or_(not_(or_(by_evidence, by_the_old_count)), due)
+
+
+def _due(s: PatternState, now: datetime) -> bool:
+    """A mastered one is looked at again when its time has come; one mastered
+    before that was kept, four weeks after it last changed."""
+    at = s.recheck_at or (s.updated_at and s.updated_at + OVER_DAYS.again)
+    return at is not None and at <= now
+
+
+def watched_of(states: Iterable[PatternState], now: datetime) -> tuple[str, ...]:
+    """As `watched_statement` answers: the one that slipped last first."""
+    mine = [s for s in states if s.key != OTHER and (not mastered(s) or _due(s, now))]
+    long_ago = datetime.min.replace(tzinfo=UTC)
+    return tuple(s.key for s in sorted(
+        mine, key=lambda s: s.last_seen_at or long_ago, reverse=True))
 
 
 def watched_statement(learner_id: UUID, now: datetime):
     m = LearnerMistakeRow
     return (select(m.pattern_key)
-            .where(m.learner_id == learner_id, m.pattern_key != OTHER,
-                   or_(m.status.in_(("active", "improving")), due_again(now)))
+            .where(m.learner_id == learner_id, m.pattern_key != OTHER, _worth_watching(now))
             .order_by(m.last_seen_at.desc()))
 
 
@@ -263,10 +288,11 @@ def pattern_upsert(learner_id: UUID, s: PatternState):
         "occurrences": s.occurrences, "sessions_seen": s.sessions_seen,
         "correct_uses": s.correct_uses, "clean_sessions": s.clean_sessions,
         "status": s.status, "examples": s.examples, "last_seen_at": s.last_seen_at,
-        "last_session_id": s.last_session_id, "clean_uses": s.clean_uses,
-        "clean_days": s.clean_days, "clean_since": s.clean_since,
-        "last_clean_at": s.last_clean_at, "resolved_at": s.resolved_at,
-        "recheck_at": s.recheck_at,
+        "last_session_id": s.last_session_id, "slipped_at": s.slipped_at,
+        "clean_uses": s.clean_uses, "clean_days": s.clean_days,
+        "clean_since": s.clean_since, "last_clean_at": s.last_clean_at,
+        "clean_after": s.clean_after, "resolved_at": s.resolved_at,
+        "recheck_at": s.recheck_at, "counted_at": s.counted_at,
     }
     stmt = pg_insert(LearnerMistakeRow).values(
         learner_id=learner_id, pattern_key=s.key, category=s.key.split(".", 1)[0],
@@ -318,12 +344,13 @@ class SqlMemoryRepository:
         self._sessions = sessions
 
     async def load(self, learner_id: UUID) -> LearnerMemory:
+        now = datetime.now(UTC)
         async with self._sessions() as db:
             mistakes = (await db.scalars(
                 select(LearnerMistakeRow)
                 .where(LearnerMistakeRow.learner_id == learner_id,
                        or_(LearnerMistakeRow.status.in_(("active", "improving")),
-                           due_again(datetime.now(UTC))))
+                           _worth_watching(now)))
                 .order_by(LearnerMistakeRow.last_seen_at.desc())
                 .limit(40)
             )).all()
@@ -356,7 +383,7 @@ class SqlMemoryRepository:
             seconds=float(seconds or 0),
             last_summary=last.summary if last else None,
             last_summary_at=last.started_at if last else None,
-            due_again=[r.pattern_key for r in mistakes if r.status == "resolved"],
+            watched=watched_of([state_of(r) for r in mistakes], now),
         )
 
     async def watched(self, learner_id: UUID) -> tuple[str, ...]:
@@ -472,8 +499,9 @@ class SqlMemoryRepository:
                 select(SessionFindingRow).where(SessionFindingRow.session_id == session_id,
                                                 SessionFindingRow.rejected.is_(False))
             )).all()
-            slips, right, words = tally([stored_of(r) for r in rows])
-            keys = set(slips) | set(right)
+            found = [stored_of(r) for r in rows]
+            (slips, right, words), also = tally(found), watched_uses(found)
+            keys = set(slips) | set(right) | set(also)
             if keys:
                 current = (await db.scalars(
                     select(LearnerMistakeRow).where(
@@ -483,7 +511,7 @@ class SqlMemoryRepository:
                 states = {r.pattern_key: state_of(r) for r in current}
                 fold_patterns(states, slips, right, session_id=session_id, at=at,
                               spoken_at=owned.started_at,
-                              rule=rule_for(CefrLevel(owned.level)))
+                              rule=rule_for(CefrLevel(owned.level)), also=also)
                 for s in states.values():
                     if s.changed:
                         await db.execute(pattern_upsert(learner_id, s))
@@ -519,9 +547,10 @@ def state_of(row: LearnerMistakeRow) -> PatternState:
         correct_uses=row.correct_uses, clean_sessions=row.clean_sessions, status=row.status,
         examples=list(row.examples or []), first_seen_at=row.first_seen_at,
         last_seen_at=row.last_seen_at, last_session_id=row.last_session_id,
-        clean_uses=row.clean_uses, clean_days=row.clean_days,
+        slipped_at=row.slipped_at, clean_uses=row.clean_uses, clean_days=row.clean_days,
         clean_since=row.clean_since, last_clean_at=row.last_clean_at,
-        resolved_at=row.resolved_at, recheck_at=row.recheck_at,
+        clean_after=row.clean_after, resolved_at=row.resolved_at,
+        recheck_at=row.recheck_at, counted_at=row.counted_at, updated_at=row.updated_at,
     )
 
 
@@ -586,20 +615,16 @@ class InMemoryMemories:
             word_count=len(words), sessions=count, seconds=seconds,
             last_summary=summary[0] if summary else None,
             last_summary_at=summary[1] if summary else None,
-            due_again=self._due_again(learner_id),
+            watched=self._watched(learner_id),
         )
 
-    def _due_again(self, learner_id: UUID) -> list[str]:
-        now = datetime.now(UTC)
-        return [p.key for p in self.patterns.get(learner_id, {}).values()
-                if p.status == "resolved"
-                and (due := getattr(p, "recheck_at", None)) is not None and due <= now]
+    def _watched(self, learner_id: UUID) -> tuple[str, ...]:
+        return watched_of(map(_pattern_state, self.patterns.get(learner_id, {}).values()),
+                          datetime.now(UTC))
 
     async def watched(self, learner_id: UUID) -> tuple[str, ...]:
         await self._wait()
-        mine = self.patterns.get(learner_id, {}).values()
-        return tuple(k for k in [*(p.key for p in mine if p.status != "resolved"),
-                                 *self._due_again(learner_id)] if k != OTHER)
+        return self._watched(learner_id)
 
     async def save_word(
         self, learner_id: UUID, session_id: UUID | None, word: NewWord, *,
@@ -733,7 +758,11 @@ class InMemoryMemories:
         slips, right, words = tally(rows)
         states = {k: _pattern_state(v) for k, v in self.patterns.get(learner_id, {}).items()}
         fold_patterns(states, slips, right, session_id=session_id, at=at,
-                      spoken_at=r["started_at"], rule=rule_for(r["learner"].level))
+                      spoken_at=r["started_at"], rule=rule_for(r["learner"].level),
+                      also=watched_uses(rows))
+        for s in states.values():
+            if s.changed:
+                s.updated_at, s.changed = datetime.now(UTC), False
         self.patterns[learner_id] = dict(states)
         word_states = {k: _word_state(v) for k, v in self.words.get(learner_id, {}).items()}
         fold_words(word_states, words, session_id=session_id, at=at)

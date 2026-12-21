@@ -67,5 +67,32 @@ How they are run:
 - [x] 5.4 Every new exercise checked twice; the unsure ones listed
 
 ### Finish
+- [ ] The findings of two independent reviews of the branches (22), each with a test first
+
+  Backend
+  - [x] B1 patterns mastered by the old count lose "Geschafft" in the new app
+  - [x] B2 older apps at A0 to A2 see patterns mastered faster (the wider check raises `clean_sessions`)
+  - [x] B3 evidence survives a slip that main's code folds
+  - [x] B4 talks reviewed out of order are counted wrongly
+  - [ ] B5 a learner at B1 or above gets another Grammatik in an A2 unit (app side)
+  - [x] B6 a malformed `rule:` card counts as enough practice
+  - [x] B7 old mastered patterns are looked at every 28 days for ever
+  - [x] B8 the notebook doesn't say that the week is missing; the week is exact to the second
+
+  App
+  - [ ] A1 a right sentence in another order, or a synonym, is judged wrong when written
+  - [ ] A2 one rule in the review uses up grammar's turn in Heute
+  - [ ] A3 "nicht" as the extra tile gives a second right sentence
+  - [ ] A4 the hint for the second try is behind the keyboard on small phones
+  - [ ] A5 the level check is strict without core rules
+  - [ ] A6 a reason with an empty quote
+  - [ ] A7 any other plural that is typed "gibt es nicht"
+  - [ ] A8 wrong hint for the learner's own gender mistakes
+  - [ ] A9 -kuchen, and infinitives made from a wrong form
+  - [ ] A10 untrue reasons: "im Kino", "hat gern"
+  - [ ] A11 a learner without a level (and B1+) sees the new reasons in a unit
+  - [ ] A12 the article's colour is lost after "Weiß nicht"
+  - [ ] A13 "two a day" has no daily limit
+  - [ ] A14 drafts: "Kann ich …", "ich schwimme trotzdem", "der einte Juni"
 - [ ] Every test and lint again; the whole diff of each branch reviewed
 - [ ] FINAL_REPORT.md

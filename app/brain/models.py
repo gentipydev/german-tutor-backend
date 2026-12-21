@@ -35,12 +35,17 @@ class LearnerMistakeRow(Base):
     )
     # The evidence since the last slip, and when a mastered pattern is looked
     # at again (20261221170000_rule_evidence.sql; app/brain/mastery.py).
+    slipped_at: Mapped[datetime | None]
     clean_uses: Mapped[int] = mapped_column(server_default="0")
     clean_days: Mapped[int] = mapped_column(server_default="0")
     clean_since: Mapped[datetime | None]
     last_clean_at: Mapped[datetime | None]
+    clean_after: Mapped[int | None]
     resolved_at: Mapped[datetime | None]
     recheck_at: Mapped[datetime | None]
+    # When the old count (`status`, `clean_sessions`) last changed: `updated_at`
+    # moves with the evidence, too.
+    counted_at: Mapped[datetime | None]
     updated_at: Mapped[datetime] = mapped_column(server_default=func.now())
 
 

@@ -21,7 +21,7 @@ from datetime import datetime
 from uuid import UUID
 
 from app.brain.catalog import CATALOG, OTHER, worth_pointing_out
-from app.brain.mastery import GRAMMAR_LEVELS, rule_for
+from app.brain.mastery import GRAMMAR_LEVELS, OVER_DAYS, holds, mastered, standing
 from app.brain.memory import CLEAN_TO_RESOLVE, _weight
 from app.brain.repository import MAX_ATTEMPTS, STUCK_AFTER, SURE
 from app.grammar.practice import NONE, RulePractice
@@ -125,25 +125,34 @@ Practised = Mapping[str, RulePractice] | None
 
 
 def strict(level: CefrLevel, practised: Practised) -> bool:
-    """Whether the stricter "mastered" is shown."""
+    """Whether the stricter "mastered" is shown: at A0 to A2, to an app that
+    follows the grammar path. Everyone else sees the row as it stands."""
     return practised is not None and level in GRAMMAR_LEVELS
 
 
 def as_shown(m: MistakeRow, level: CefrLevel, practised: Practised) -> MistakeRow:
-    """The row with the status it is shown with: mastered in speaking and not
-    practised enough, it is still getting better; by the old count (three
-    clean conversations), it is mastered."""
-    if strict(level, practised):
-        held = practised.get(m.key, NONE).enough
-        return m if m.status != "resolved" or held else replace(m, status="improving")
-    return replace(m, status="resolved") if m.clean_sessions >= CLEAN_TO_RESOLVE else m
+    """The row with the status it is shown with. The stricter one goes by the
+    evidence, and takes practice as well: mastered in speaking and not practised
+    enough, it is still getting better. (What was mastered before evidence was
+    kept keeps its mark.)"""
+    if not strict(level, practised):
+        return m
+    status = standing(m)
+    if status == "resolved" and m.resolved_at is not None \
+            and not practised.get(m.key, NONE).enough:
+        status = "improving"
+    return replace(m, status=status)
 
 
-def mastery_of(m: MistakeRow, level: CefrLevel, practice: RulePractice) -> Mastery:
-    rule = rule_for(level)
-    return Mastery(days=min(m.clean_days, rule.days), days_needed=rule.days,
-                   uses=min(m.clean_uses, rule.uses), uses_needed=rule.uses,
-                   spoken=m.status == "resolved", practised=practice.enough)
+def mastery_of(m: MistakeRow, practice: RulePractice) -> Mastery:
+    """How far it is, at A0 to A2."""
+    rule, spoken = OVER_DAYS, mastered(m)
+    days, uses = ((min(m.clean_days, rule.days), min(m.clean_uses, rule.uses))
+                  if holds(m) else (0, 0))
+    if not spoken and (days, uses) == (rule.days, rule.uses):
+        days -= 1  # enough of both, but within a week: one more day
+    return Mastery(days=days, days_needed=rule.days, uses=uses, uses_needed=rule.uses,
+                   spoken=spoken, practised=practice.enough)
 
 
 def pattern_of(m: MistakeRow, mastery: Mastery | None = None) -> Pattern:
@@ -171,19 +180,27 @@ def practice_of(mistakes: Iterable[MistakeRow], level: CefrLevel, now: datetime,
     def pattern(m: MistakeRow) -> Pattern:
         if not strict(level, practised):
             return pattern_of(m)
-        return pattern_of(m, mastery_of(rows[m.key], level, practised.get(m.key, NONE)))
+        return pattern_of(m, mastery_of(rows[m.key], practised.get(m.key, NONE)))
 
     practising = sorted((m for m in mine if m.status == "active"),
                         key=lambda m: (-_weight(m, now), m.key))
     improving = sorted((m for m in mine if m.status == "improving"),
                        key=lambda m: (m.last_seen_at, m.key), reverse=True)
-    mastered = sorted((m for m in mine if m.status == "resolved"),
-                      key=lambda m: (m.updated_at, m.key), reverse=True)
+    done = sorted((m for m in mine if m.status == "resolved"),
+                  key=lambda m: (since(m, level, practised), m.key), reverse=True)
     return Practice(
         practising=[pattern(m) for m in practising],
         improving=[pattern(m) for m in improving],
-        mastered=[pattern(m) for m in mastered],
+        mastered=[pattern(m) for m in done],
     )
+
+
+def since(m: MistakeRow, level: CefrLevel, practised: Practised) -> datetime:
+    """When a mastered pattern last changed, for whoever sees it: by the
+    evidence when it was mastered, by the old count its last clean conversation.
+    (`updated_at` moves with either.)"""
+    at = m.resolved_at if strict(level, practised) else m.counted_at
+    return at or m.updated_at
 
 
 def ref(key: str) -> PatternRef:
@@ -194,16 +211,17 @@ def just_mastered(mistakes: Iterable[MistakeRow], level: CefrLevel,
                   latest: SessionRow | None, practised: Practised = None) -> list[PatternRef]:
     """Patterns the latest finished review resolved (`latest`: the newest
     reviewed conversation). A pattern resolved earlier is written again by
-    every later clean session (its clean_sessions keeps counting and
-    updated_at moves): by the old count only the third clean session counts,
-    by the stricter one the row says when it was."""
+    every later clean session (its clean_sessions keeps counting): only the
+    third clean session resolves it. By the evidence the row says when it
+    was."""
     if latest is None:
         return []
 
     def now(m: MistakeRow) -> bool:
-        if strict(level, practised):
-            return m.resolved_at is not None and m.resolved_at >= latest.started_at
-        return m.clean_sessions == CLEAN_TO_RESOLVE and m.updated_at >= latest.started_at
+        if since(m, level, practised) < latest.started_at:
+            return False
+        return (m.resolved_at is not None if strict(level, practised)
+                else m.clean_sessions == CLEAN_TO_RESOLVE)
 
     done = [m for m in (as_shown(m, level, practised) for m in mistakes)
             if shown(m.key, level) and m.status == "resolved" and now(m)]

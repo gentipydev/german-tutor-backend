@@ -2,13 +2,18 @@
 session by session, what is watched, and the way back of its migration."""
 
 import asyncio
+import random
 from datetime import UTC, datetime, timedelta
+from types import SimpleNamespace
 from uuid import UUID, uuid4
 
 import pytest
 
 from app.brain.analyzer import Finding
-from app.brain.repository import ReviewResult, SqlMemoryRepository
+from app.brain.catalog import KEYS
+from app.brain.mastery import standing
+from app.brain.models import LearnerMistakeRow
+from app.brain.repository import ReviewResult, SqlMemoryRepository, state_of, watched_of
 
 KEY = "case.accusative"
 NOW = datetime.now(UTC)
@@ -50,22 +55,79 @@ EXCHANGE = Finding(1, 0, "exchange", None, {"seqs": [1], "right": [KEY]}, None, 
 USE = Finding(3, 0, "correct_use", KEY, {}, None, "m")
 
 
+def by_evidence(row) -> str:
+    return standing(SimpleNamespace(**dict(row)))
+
+
 def test_a_pattern_is_mastered_over_days_and_watched_until_then(raw_db, local_sessions, mia):
     repo = SqlMemoryRepository(local_sessions)
     row = fold(local_sessions, raw_db, mia, 20, SLIP)
     assert (row["status"], row["clean_uses"], row["clean_since"]) == ("active", 0, None)
+    assert row["slipped_at"] == NOW - timedelta(days=20)
     # Two uses in each: one named in the exchange's row, one a row of its own.
     row = fold(local_sessions, raw_db, mia, 12, EXCHANGE, USE)
-    assert (row["status"], row["clean_uses"], row["clean_days"]) == ("improving", 2, 1)
-    row = fold(local_sessions, raw_db, mia, 8, EXCHANGE, USE)
+    assert (by_evidence(row), row["clean_uses"], row["clean_days"]) == ("improving", 2, 1)
+    # The old count goes by the row of its own alone.
+    assert (row["status"], row["clean_sessions"], row["correct_uses"]) == ("improving", 1, 1)
+    row = fold(local_sessions, raw_db, mia, 8, EXCHANGE, EXCHANGE)
+    assert (row["clean_uses"], row["clean_sessions"]) == (3, 1)
     memory = asyncio.run(repo.load(mia))
     assert memory.watched == (KEY,) == asyncio.run(repo.watched(mia))
     assert [p.key for p in memory.improving] == [KEY] and memory.patterns == ()
     row = fold(local_sessions, raw_db, mia, 4, EXCHANGE, USE)
-    assert (row["status"], row["clean_uses"], row["clean_days"]) == ("resolved", 6, 3)
+    assert by_evidence(row) == "improving"  # five uses
+    row = fold(local_sessions, raw_db, mia, 4, EXCHANGE, USE)
+    assert (by_evidence(row), row["clean_uses"], row["clean_days"]) == ("resolved", 7, 3)
     assert row["clean_since"] == NOW - timedelta(days=12)
     assert row["resolved_at"] == NOW and row["recheck_at"] == NOW + timedelta(days=28)
     assert asyncio.run(repo.load(mia)).watched == () == asyncio.run(repo.watched(mia))
+
+
+def test_a_slip_folded_by_the_server_of_before_ends_the_evidence(raw_db, local_sessions, mia):
+    """It runs beside the new one until the deploy, and after going back."""
+    for days_ago, found in ((20, (SLIP,)), (12, (EXCHANGE, USE)), (8, (EXCHANGE, USE)),
+                            (4, (EXCHANGE, USE))):
+        row = fold(local_sessions, raw_db, mia, days_ago, *found)
+    assert by_evidence(row) == "resolved"
+    raw_db.exec("update public.learner_mistakes set occurrences = occurrences + 1, "
+                "sessions_seen = sessions_seen + 1, clean_sessions = 0, status = 'active', "
+                "last_seen_at = now() where learner_id = $1", mia)
+    assert asyncio.run(SqlMemoryRepository(local_sessions).watched(mia)) == (KEY,)
+    row = fold(local_sessions, raw_db, mia, 1, EXCHANGE, USE)
+    assert (by_evidence(row), row["clean_uses"], row["clean_days"]) == ("improving", 2, 1)
+
+
+def test_the_database_and_the_code_watch_the_same_patterns(raw_db, local_sessions, mia):
+    """`watched_statement` says in SQL what `mastery.mastered` says in Python."""
+    from sqlalchemy import select
+
+    rng, repo = random.Random(3), SqlMemoryRepository(local_sessions)
+    whens = [None, NOW - timedelta(days=40), NOW - timedelta(days=5), NOW + timedelta(days=9)]
+
+    async def rows():
+        async with local_sessions() as db:
+            return (await db.scalars(select(LearnerMistakeRow).where(
+                LearnerMistakeRow.learner_id == mia))).all()
+
+    seen = set()
+    for _ in range(12):
+        raw_db.exec("delete from public.learner_mistakes where learner_id = $1", mia)
+        for key in KEYS:
+            raw_db.exec(
+                "insert into public.learner_mistakes (learner_id, pattern_key, category, "
+                "occurrences, status, slipped_at, last_clean_at, clean_after, resolved_at, "
+                "recheck_at, updated_at, last_seen_at) "
+                "values ($1, $2, $3, 2, $4, $5, $6, $7, $8, $9, $10, $11)", mia, key,
+                key.split(".")[0], rng.choice(["active", "improving", "resolved"]),
+                rng.choice(whens), rng.choice(whens), rng.choice([None, 1, 2, 2]),
+                rng.choice(whens), rng.choice(whens), rng.choice(whens[1:]),
+                NOW - timedelta(minutes=rng.randrange(10**5)))
+        mine = [state_of(r) for r in asyncio.run(rows())]
+        watched = asyncio.run(repo.watched(mia))
+        assert watched == watched_of(mine, datetime.now(UTC))
+        assert asyncio.run(repo.load(mia)).watched == watched
+        seen |= {len(watched)}
+    assert len(seen) > 3  # (they aren't all alike)
 
 
 def test_a_mastered_pattern_is_watched_again_when_it_is_due(raw_db, local_sessions, mia):
@@ -97,14 +159,15 @@ def test_a_pattern_mastered_before_the_evidence_was_kept(raw_db, local_sessions,
                     "learner_mistakes_updated_at")
     assert asyncio.run(repo.watched(mia)) == (KEY,)
     row = fold(local_sessions, raw_db, mia, 0, EXCHANGE)
-    assert row["status"] == "resolved" and row["recheck_at"] > NOW
+    assert by_evidence(row) == "resolved" == row["status"] and row["recheck_at"] > NOW
+    assert row["last_clean_at"] is None  # it keeps its mark as it was
 
 
 def test_at_b1_three_conversations_are_enough_as_before(raw_db, local_sessions, mia):
     fold(local_sessions, raw_db, mia, 3, SLIP, level="B1")
     for days_ago in (0.3, 0.2, 0.1):
         row = fold(local_sessions, raw_db, mia, days_ago, USE, level="B1")
-    assert (row["status"], row["recheck_at"]) == ("resolved", None)
+    assert (row["status"], row["recheck_at"], row["last_clean_at"]) == ("resolved", None, None)
 
 
 def test_the_migrations_way_back_leaves_the_table_as_it_was(db):
@@ -117,8 +180,9 @@ def test_the_migrations_way_back_leaves_the_table_as_it_was(db):
     db.exec(back)  # (inside the test's transaction, which is rolled back)
     left = {r["column_name"] for r in db.rows(
         "select column_name from information_schema.columns where table_name = 'learner_mistakes'")}
-    assert had - left == {"clean_uses", "clean_days", "clean_since", "last_clean_at",
-                          "resolved_at", "recheck_at"}
+    assert had - left == {"slipped_at", "clean_uses", "clean_days", "clean_since",
+                          "last_clean_at", "clean_after", "resolved_at", "recheck_at",
+                          "counted_at"}
 
 
 def test_a_rules_practice_is_read_from_the_learners_cards(raw_db, local_sessions, mia):

@@ -29,10 +29,10 @@ Undo: `GRAMMAR_LEVELS` in `app/brain/mastery.py`.
 ## Phase 1
 
 **D4. CHECK. What "mastered" takes at A0 to A2.**
-Since the last slip: three conversations without one, six correct uses in them,
-on three different days, at least a week from the first to the last. Before:
-three conversations, one use each, possibly in one evening. The numbers are my
-judgement; they can be reached in about a week of ordinary use.
+Since the last slip: six correct uses on three different days, at least a week
+from the first to the last. Before: three conversations, one use each, possibly
+in one evening. The numbers are my judgement; they can be reached in about a
+week of ordinary use.
 Undo or tune: `OVER_DAYS` in `app/brain/mastery.py`.
 
 **D5. A mastered pattern is looked at again after 28 days, then after twice as
@@ -46,9 +46,16 @@ Undo: `again` in `OVER_DAYS`.
 by the old count; the migration doesn't take that away. They are due for a look
 four weeks after their last change.
 
-**D7. Older apps and learners above A2 see the old count.** Worked out from
-`clean_sessions` when an answer is made, so nothing about their answers changed
-(`app/notebook/rules.py`, `as_shown`).
+**D7. Two counts side by side (changed after the review of the branch).** The
+old columns (`status`, `clean_sessions`, `correct_uses`) are written exactly as
+before, and only from what the analyzer was always asked. Older apps, learners
+above A2 and the tutor's own list go by them. The new evidence has columns of its
+own. At first both shared `status`, and an older app would have seen patterns
+mastered faster, because many more are checked now. A test runs a copy of today's
+counting beside the new code on random conversations: the old columns stay equal.
+It also makes a release safe: today's server and the new one can write to one
+database, and going back loses nothing. A slip that today's server counts ends the
+new evidence, too (`clean_after`).
 
 **D8. The day a conversation counts for is the day it was held,** not the day
 the review ran (the server may sleep in between).
@@ -256,12 +263,23 @@ Undo: `CourseDesk._coreRules` in the app returns nothing.
 wrong and all four are changed: "Was kommt auf Position 2?" had two right answers
 (a sentence with deshalb has two verbs there), "Der Kaffee ist gut. ___ ist heiß."
 could also be the weather, "Wie viel Kinder" is everyday German beside "Wie viele
-Kinder", and "Freunden sagt man du, sonst Sie" left out family and children. Of
-its 22 weaker remarks I took all but two that were about taste. While reading the
-changed ones once more I found one of my own: "Ich hätte gern einen Tisch" can
-also begin with "Gern", so another sentence is built there.
+Kinder", and "Freunden sagt man du, sonst Sie" left out family and children. I
+took its 22 weaker remarks as well. While reading the changed ones once more I
+found one of my own: "Ich hätte gern einen Tisch" can also begin with "Gern", so
+another sentence is built there ("Könnten wir bitte zahlen?", read by me alone).
 
 **D41. Quotation marks.** The drafted rules put a German word that is talked about
 in quotation marks („nicht“ steht am Ende); the live cards mostly don't (kein
 verneint ein Nomen). Without them "Es gibt sagt, was da ist" reads like a
 mistake. The live cards are as they were.
+
+## After the reviews of the branches
+
+**D42. Two independent readers went through both branches** (the code only, not my
+reasons) and found 22 things, each shown by a small test. All are fixed; the list
+is in PROGRESS.md. The largest: a right sentence in another order was judged wrong
+when written (app), and older apps would have seen patterns mastered faster (D7).
+
+**D43. A conversation counts by when it was held.** If a review comes late, a clean
+conversation from before a slip says nothing, and a slip from before later clean
+ones leaves them.

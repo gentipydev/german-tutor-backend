@@ -253,9 +253,10 @@ def findings_of(a: Analysis, only_watched: Collection[str] = ()) -> list[Finding
     row always means the whole exchange is in.
 
     A correct use is a row of its own, but for the patterns in `only_watched`
-    (checked beyond the few the session started with): those are named in the
-    exchange's row (`right`). Most exchanges use several of them right, and a
-    row for each would make the table grow several times faster."""
+    (checked beyond the few that always were): those are named in the exchange's
+    row (`right`). So the old count goes by the rows alone, as it did
+    (app/brain/mastery.py), and the table doesn't grow several times faster:
+    most exchanges use several of them right."""
     seq, model = a.exchange.seq, a.model
     also = [key for key in a.right if key in only_watched]
     rows = [Finding(seq, 0, "exchange", None, {

@@ -3,13 +3,13 @@
 `LearnerMemory` is loaded once when a session starts. It goes into the prompt
 (app/tutor/persona.py) and is what the delegation desk answers from."""
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
 from app.brain.base import quote
 from app.brain.catalog import OTHER, describe
-from app.brain.mastery import THREE_TALKS, MasteryRule
+from app.brain.mastery import MasteryRule, holds, mastered
 
 MAX_ACTIVE = 3
 MAX_IMPROVING = 2
@@ -68,9 +68,9 @@ class LearnerMemory:
     minutes: float = 0.0  # their length in total
     last_summary: str | None = None
     last_summary_at: datetime | None = None
-    # Every pattern a correct use counts for: all that are active or getting
-    # better, and the mastered ones due to be looked at again. For the
-    # analyzer alone; the prompt keeps to the few above.
+    # Every pattern a correct use counts for at A0 to A2: all that aren't
+    # mastered yet, and those due to be looked at again (app/brain/mastery.py).
+    # For the analyzer alone; the prompt keeps to the few above.
     watched: tuple[str, ...] = ()
 
     @property
@@ -91,12 +91,10 @@ def snapshot(
     last_summary: str | None = None,
     last_summary_at: datetime | None = None,
     now: datetime | None = None,
-    due_again: Iterable[str] = (),
+    watched: Iterable[str] = (),
 ) -> LearnerMemory:
     """The memory a session starts with: the few active patterns that matter
-    most (often and lately), the ones getting better, the newest words. What
-    is only watched is all of them, and `due_again`: mastered patterns whose
-    time to be looked at has come."""
+    most (often and lately), the ones getting better, the newest words."""
     now = now or datetime.now(UTC)
     shown = [p for p in patterns if p.key != OTHER]
     active = sorted((p for p in shown if p.status == "active"),
@@ -114,9 +112,7 @@ def snapshot(
         minutes=round(seconds / 60, 1),
         last_summary=last_summary,
         last_summary_at=last_summary_at,
-        watched=tuple(dict.fromkeys(
-            [*(p.key for p in active), *(p.key for p in improving),
-             *(k for k in due_again if k != OTHER)])),
+        watched=tuple(watched),
     )
 
 
@@ -154,9 +150,7 @@ class Today:
 
 # ---- Folding a session into lasting memory (the review, app/brain/review.py) ----
 
-# Clean sessions in a row after which a pattern is resolved, for B1 and above
-# (and for an app from before 2026-12-21): app/brain/mastery.py.
-CLEAN_TO_RESOLVE = THREE_TALKS.talks
+CLEAN_TO_RESOLVE = 3  # clean sessions in a row after which a pattern is resolved
 MAX_EXAMPLES = 5
 
 
@@ -174,16 +168,27 @@ class PatternState:
     first_seen_at: datetime | None = None
     last_seen_at: datetime | None = None
     last_session_id: object = None
-    # The evidence since the last slip (app/brain/mastery.py): correct uses,
-    # the different days they were on, the first and the last conversation.
+    # The evidence, at A0 to A2 (app/brain/mastery.py): when they last slipped,
+    # and since then the correct uses, the different days they were on, the first
+    # and the last conversation; `clean_after`: `occurrences` when it began.
+    slipped_at: datetime | None = None
     clean_uses: int = 0
     clean_days: int = 0
     clean_since: datetime | None = None
     last_clean_at: datetime | None = None
+    clean_after: int | None = None
     # Mastered since, and due to be looked at again.
     resolved_at: datetime | None = None
     recheck_at: datetime | None = None
+    # When the old count (`status`, `clean_sessions`) last changed.
+    counted_at: datetime | None = None
+    updated_at: datetime | None = None
     changed: bool = False
+
+    def forget_evidence(self) -> None:
+        self.clean_uses = self.clean_days = 0
+        self.clean_since = self.last_clean_at = self.clean_after = None
+        self.resolved_at = self.recheck_at = None
 
 
 @dataclass
@@ -217,61 +222,89 @@ def fold_patterns(
     session_id: object,
     at: datetime,
     spoken_at: datetime | None = None,
-    rule: MasteryRule = THREE_TALKS,
+    rule: MasteryRule | None = None,
+    also: Mapping[str, int] | None = None,
 ) -> dict[str, PatternState]:
     """One session's sure, unrejected mistakes and correct uses, folded in:
     - a new pattern starts active;
     - a session with a slip adds its slips to occurrences and 1 to
       sessions_seen, keeps the last five examples, and makes it active again
-      with no clean sessions: the evidence starts anew;
-    - a session with correct uses and no slip is a clean session: the pattern
-      is improving, and resolved once `rule` is met (for the learner's level:
-      app/brain/mastery.py). One that is resolved stays so; used right when it
-      was due to be looked at, it is due again later.
+      with no clean sessions;
+    - a session with correct uses and no slip is a clean session: one or two
+      in a row mean improving, three mean resolved.
 
-    `at` is now; `spoken_at` when they talked (a review may come late), which
-    is what counts for the days."""
-    spoken = spoken_at or at
+    Beside that old count, at A0 to A2 (`rule`), the evidence since the last slip
+    (app/brain/mastery.py). It goes by `also`, too: the correct uses of the
+    patterns the tutor's list doesn't name. `at` is now; `spoken_at` when they
+    talked (a review may come late), which is what counts for it."""
+    spoken, also = spoken_at or at, also or {}
     for key, examples in slips.items():
         if not examples:
             continue
         s = states.get(key) or PatternState(key, first_seen_at=at)
+        if rule is not None:
+            _slip(s, len(examples), spoken)
         s.occurrences += len(examples)
         s.sessions_seen += 1
         s.examples = (s.examples + [
             {"said": e.said, "correct": e.correct, "session_id": str(session_id),
              "at": at.isoformat()} for e in examples
         ])[-MAX_EXAMPLES:]
-        s.clean_sessions = s.clean_uses = s.clean_days = 0
-        s.clean_since = s.last_clean_at = s.resolved_at = s.recheck_at = None
+        s.clean_sessions = 0
         s.status = "active"
-        s.last_seen_at = at
+        s.last_seen_at = s.counted_at = at
         s.last_session_id = session_id
         s.changed = True
         states[key] = s
-    for key, n in right.items():
+    for key in dict.fromkeys([*right, *also]):
         s = states.get(key)
-        if s is None or n <= 0 or slips.get(key):
+        if s is None or slips.get(key):
             continue  # never a problem, or not clean today
-        s.correct_uses += n
-        s.clean_sessions += 1
-        s.clean_uses += n
-        if s.last_clean_at is None or s.last_clean_at.date() != spoken.date():
-            s.clean_days += 1
-        s.clean_since = min(s.clean_since or spoken, spoken)
-        s.last_clean_at = max(s.last_clean_at or spoken, spoken)
-        if s.status == "resolved":
-            if s.recheck_at is None or spoken >= s.recheck_at:
-                s.recheck_at = rule.look_again(spoken, s.resolved_at)
-        elif rule.met(s.clean_sessions, s.clean_uses, s.clean_days, s.clean_since,
-                      s.last_clean_at):
-            s.status = "resolved"
-            s.resolved_at = at
-            s.recheck_at = rule.look_again(at, None)
-        else:
-            s.status = "improving"
-        s.changed = True
+        held, n = mastered(s), right.get(key, 0)  # (asked before the old count moves)
+        if n > 0:
+            s.correct_uses += n
+            s.clean_sessions += 1
+            s.status = "resolved" if s.clean_sessions >= CLEAN_TO_RESOLVE else "improving"
+            s.counted_at = at
+            s.changed = True
+        if rule is not None and (uses := n + also.get(key, 0)) > 0:
+            _use(s, uses, spoken, at, rule, held)
+        if s.changed and s.counted_at is None:
+            s.counted_at = s.updated_at  # (only the evidence moved)
     return states
+
+
+def _slip(s: PatternState, slips: int, spoken: datetime) -> None:
+    """The evidence after a conversation with slips: it begins anew, unless all
+    of it is from later conversations (this one is reviewed late)."""
+    if holds(s) and s.clean_since is not None and spoken < s.clean_since:
+        s.clean_after = s.occurrences + slips
+    else:
+        s.forget_evidence()
+    s.slipped_at = max(s.slipped_at or spoken, spoken)
+
+
+def _use(s: PatternState, uses: int, spoken: datetime, at: datetime,
+         rule: MasteryRule, held: bool) -> None:
+    """The evidence after a conversation in which it was used right."""
+    if held:  # mastered: used right when it was due to be looked at, it holds
+        if s.recheck_at is None or spoken >= s.recheck_at:
+            s.recheck_at = rule.look_again(spoken, s.resolved_at or s.last_seen_at)
+            s.changed = True
+        return
+    if s.slipped_at is not None and spoken < s.slipped_at:
+        return  # they slipped after it
+    if not holds(s):
+        s.forget_evidence()
+        s.clean_after = s.occurrences
+    s.clean_uses += uses
+    if s.last_clean_at is None or s.last_clean_at.date() < spoken.date():
+        s.clean_days += 1
+    s.clean_since = min(s.clean_since or spoken, spoken)
+    s.last_clean_at = max(s.last_clean_at or spoken, spoken)
+    s.changed = True
+    if rule.met(s.clean_uses, s.clean_days, s.clean_since, s.last_clean_at):
+        s.resolved_at, s.recheck_at = at, rule.look_again(at, None)
 
 
 def fold_words(
