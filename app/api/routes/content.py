@@ -74,7 +74,7 @@ async def manifest_of(cache: ContentCache, repo: TopicRepository, grammar: Gramm
     sets |= {grammar_cards.SET: known.for_app(can)["version"],
              grammar_cards.SET_V2: known.for_app(can, 2)["version"]}
     if follows_path(can):
-        sets[grammar_path.SET] = grammar_path.path_of(snapshot.live)["version"]
+        sets[grammar_path.SET] = grammar_path.path_of(snapshot.live, known.keys)["version"]
     return sets
 
 
@@ -135,10 +135,14 @@ async def grammar_content(_: User, response: Response, grammar: CardCache, cards
 
 
 @router.get("/content/path")
-async def path_content(_: User, cache: Cache, repo: Repo) -> JSONResponse:
-    """The set `grammar.path`: which rule each exercise of a unit tests
-    (app/grammar/path.py), with its version (also the ETag)."""
-    found = grammar_path.path_of((await cache.topics(repo.content)).live)
+async def path_content(_: User, cache: Cache, repo: Repo, grammar: CardCache,
+                       cards: Cards) -> JSONResponse:
+    """The set `grammar.path`: the rules of A0 to A2 in the order they are
+    learnt, each with its unit and the rules it needs first, and which rule
+    each exercise of a unit tests (app/grammar/path.py), with its version
+    (also the ETag)."""
+    known = await grammar.cards(cards.cards)
+    found = grammar_path.path_of((await cache.topics(repo.content)).live, known.keys)
     answer = JSONResponse(found)
     _headers(answer, found["version"])
     return answer

@@ -34,6 +34,8 @@ jobs:
         run: uv run --frozen pytest -q --ignore=tests/integration
       - name: The catalog is right
         run: uv run --frozen python scripts/pieces_catalog.py lint
+      - name: The grammar path and the units are right
+        run: uv run --frozen python scripts/grammar_path.py lint
       - name: content/ and its snapshot agree
         run: uv run --frozen python scripts/pieces.py seed --check
 

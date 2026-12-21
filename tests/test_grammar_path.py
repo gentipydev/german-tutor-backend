@@ -41,6 +41,22 @@ def test_each_unit_exercise_names_its_rule(live):
         assert other not in body["exercises"]
 
 
+def test_the_rules_come_in_the_order_they_are_learnt(live):
+    from app.grammar.path import repo_path
+
+    body = live.get(PATH, headers=bearer() | NEW).json()
+    assert [s["pattern"] for s in body["steps"]] == [s.pattern for s in repo_path()]
+    assert set(body) == {"version", "steps", "exercises"}
+
+
+def test_a_rule_whose_card_isnt_live_is_not_on_it(live, grammar_cards):
+    """A draft, or a card taken off the air: no app hears of it."""
+    grammar_cards.live = [c for c in grammar_cards.live if c.card.key != "gender.noun"]
+    steps = live.get(PATH, headers=bearer() | NEW).json()["steps"]
+    assert "gender.noun" not in {s["pattern"] for s in steps}
+    assert all("gender.noun" not in s["needs"] for s in steps) and len(steps) == 35
+
+
 def test_the_manifest_and_the_start_up_call_name_it_to_an_app_that_follows_it(live):
     version = live.get(PATH, headers=bearer() | NEW).json()["version"]
     assert live.get("/v1/content/manifest", headers=bearer() | NEW).json()["sets"][

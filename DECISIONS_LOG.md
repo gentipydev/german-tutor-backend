@@ -129,3 +129,38 @@ Tune: `app/grammar/practice.py`.
 builds and articles, and in the review a unit's exercise and the learner's own
 sentences. Not the review's der/die/das for single words: those are about the
 word, and come so often that "der, die oder das?" would be mastered by itself.
+
+**D20. Heute suggests a rule that goes badly in practice for every rule, not only
+at A0 and for the ones the tutor doesn't listen for.** After what came up in a
+conversation, before a new rule. "Badly": the last answer was wrong, or two of
+the last five.
+
+## Phase 3
+
+**D21. CHECK. The path itself (`content/path.json`).** 36 rules in order: nine
+are a unit's Grammatik, the others are steps after a unit. Print it with
+`uv run python scripts/grammar_path.py show`. My choices, to look at: "sein und
+haben" first; der/die/das after "Im Café"; the plural after "Zahlen"; the modal
+verbs, the second verb at the end, the dative and the imperative after "Im
+Supermarkt"; separable verbs after "Dein Wochenende"; the past after "Meine
+Familie".
+
+**D22. CHECK. Level mismatches.** Three A2 units had an A1 rule as their
+Grammatik. On the path those rules are learnt in A1, and the units get an A2 rule
+their own dialogue uses: "Beim Arzt" mich oder mir? ("mir tut der Kopf weh"),
+"Am Bahnhof" the verb at the end ("ob der Zug pünktlich ist"), "Ein Termin am
+Telefon" verbs with the dative ("passt mir gut"). The units' content isn't
+edited: apps from before keep showing the card they show today, only the new app
+follows the path. No pattern's own level (`min_level`) changed, so the tutor's
+prompt and the analyzer are untouched.
+Undo: change `unit` in `content/path.json`.
+
+**D23. The checks are a tool of their own, not rules of the piece catalog.** A
+new rule in `catalog/` changes the catalog's hash, which today's app receives at
+every start, and needs a migration. `scripts/grammar_path.py lint` runs in the
+tests and in GitHub Actions instead.
+
+**D24. Phrases above a unit's level.** The check found five: "Einen Kaffee,
+bitte.", "Was möchten Sie?" (A0), "Ich hätte gern …", "Einen schönen Tag noch!",
+"Schönes Foto!" (A1). All are learnt or heard as a whole, so they are listed with
+why in `content/path.json` rather than rewritten; the lines are recorded.
