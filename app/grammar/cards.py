@@ -382,6 +382,13 @@ def live_card_pieces_statement():
         "order by g.pattern_key, g.position")
 
 
+def practice_there_statement():
+    """Whether the database has the view of what there is to practise: a
+    backend is deployed the moment it is pushed, its migrations go in by hand,
+    and until then the cards are served without practice."""
+    return text("select to_regclass('public.grammar_practice_live') is not null")
+
+
 def live_practice_statement():
     """The live exercises to practise, with the pattern they are for (the
     view `grammar_practice_live`: free, tagged `practice`)."""
@@ -398,11 +405,17 @@ class SqlGrammarRepository:
         async def rows(db: AsyncSession, statement) -> list:
             return list((await db.execute(statement)).mappings().all())
 
+        async def practised(db: AsyncSession) -> list:
+            if not await db.scalar(practice_there_statement()):
+                log.warning("no view grammar_practice_live yet: the cards go without practice")
+                return []
+            return await rows(db, live_practice_statement())
+
         cards, pieces, practice = await concurrently(
             self._reads,
             lambda db: rows(db, live_cards_statement()),
             lambda db: rows(db, live_card_pieces_statement()),
-            lambda db: rows(db, live_practice_statement()),
+            practised,
         )
         return build_cards(cards, pieces, practice)
 

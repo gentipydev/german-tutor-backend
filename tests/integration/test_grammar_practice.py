@@ -8,7 +8,9 @@ import hashlib
 import json
 
 import pytest
+from sqlalchemy import text
 
+from app.grammar import cards as grammar_cards
 from app.grammar.cards import SqlGrammarRepository, served_for
 from app.pieces import tools
 from app.pieces.catalog import catalog
@@ -112,6 +114,20 @@ def test_a_delivery_goes_live_only_when_told_to(store, raw_db, tmp_path):
     # Once more: nothing twice.
     deliver(store, folder, publish_too=True)
     assert len(live(raw_db)) == 3
+
+
+def test_a_database_without_the_view_yet_serves_the_cards(store, monkeypatch):
+    """A push deploys the backend at once, its migrations go in by hand: until
+    then every app gets its cards, and the start-up call its versions."""
+    monkeypatch.setattr(grammar_cards, "practice_there_statement",
+                        lambda: text("select to_regclass('public.not_there') is not null"))
+    monkeypatch.setattr(grammar_cards, "live_practice_statement",
+                        lambda: text("select * from public.not_there"))
+    live = run(SqlGrammarRepository(store._sessions).cards())
+    assert len(live) == len(grammar_cards.repo_live_cards())
+    assert all(c.practice == () for c in live)
+    assert len(served_for(live, ALL, 1)["cards"]) == len(live)
+    assert all(c["practice"] == [] for c in served_for(live, ALL, 2)["cards"])
 
 
 def test_new_content_of_a_delivered_piece_waits_to_be_asked_for(store, raw_db, tmp_path):
