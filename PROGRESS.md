@@ -11,8 +11,8 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** set-up done, Phase 1 begun.
-**Next step:** Phase 1, task 1.
+**Current state:** Phase 1. Done: 1.2, and the backend part of 1.3 (stricter mastery, recheck, served only to an app that sends `grammar_path@1`).
+**Next step:** 1.3 in the app (the notebook's "Wird besser" card), then 1.1 (Heute), then 1.4.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -38,7 +38,7 @@ How they are run:
 
 ### Phase 1: fix the logic
 - [ ] 1.1 Heute gives grammar a regular turn (app)
-- [ ] 1.2 The analyzer checks every active and improving pattern; the prompt's list stays short (backend)
+- [x] 1.2 The analyzer checks every active and improving pattern; the prompt's list stays short (backend)
 - [ ] 1.3 "Mastered" needs more evidence over several days; mastered rules are looked at again (backend, app)
 - [ ] 1.4 GitHub Actions: backend tests, catalog lint, Flutter tests
 

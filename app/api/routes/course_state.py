@@ -12,6 +12,8 @@ from typing import Annotated
 from fastapi import APIRouter, Depends
 
 from app.api.deps import current_learner
+from app.api.routes.content import Can
+from app.content.topics import follows_path
 from app.course_state.repository import CourseStateRepository, get_course_state, since_for
 from app.course_state.schemas import CardsIn, CardsOut, CourseState, DaysIn, DaysOut
 from app.learners.schemas import Learner
@@ -26,12 +28,13 @@ Notebook = Annotated[NotebookRepository, Depends(get_notebook_repo)]
 
 
 @router.get("/me/course")
-async def my_course(learner: Me, repo: Repo, notebook: Notebook) -> CourseState:
+async def my_course(learner: Me, repo: Repo, notebook: Notebook, can: Can) -> CourseState:
     """Their cards and days as last sent, the notebook's words the tutor
     taught or they asked about (newest first), and the patterns being
     practised or getting better, as the notebook's Üben shows them."""
     now = datetime.now(UTC)
-    practice = practice_of(await notebook.mistakes(learner.id), learner.level, now)
+    practice = practice_of(await notebook.mistakes(learner.id), learner.level, now,
+                           follows=follows_path(can))
     return CourseState(
         cards=await repo.cards(learner.id),
         days=await repo.days(learner.id, since_for(now.date())),

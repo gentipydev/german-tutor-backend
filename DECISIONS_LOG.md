@@ -25,3 +25,40 @@ Behaviour for B1 to C2 must not change, so the stricter "mastered", the longer
 list the analyzer checks and the grammar turn in Heute are tied to the learner's
 level. A learner at B1 or above keeps the rules of before.
 Undo: `GRAMMAR_LEVELS` in `app/brain/mastery.py`.
+
+## Phase 1
+
+**D4. CHECK. What "mastered" takes at A0 to A2.**
+Since the last slip: three conversations without one, six correct uses in them,
+on three different days, at least a week from the first to the last. Before:
+three conversations, one use each, possibly in one evening. The numbers are my
+judgement; they can be reached in about a week of ordinary use.
+Undo or tune: `OVER_DAYS` in `app/brain/mastery.py`.
+
+**D5. A mastered pattern is looked at again after 28 days, then after twice as
+long each time it holds, at most 180 days.** Until it is due nothing asks for
+it. When it is due the analyzer checks for a correct use again; it stays
+"mastered" meanwhile, because losing the mark for not having talked about
+something would feel unfair. A slip makes it active at once, as before.
+Undo: `again` in `OVER_DAYS`.
+
+**D6. Patterns that were already mastered keep their mark.** They were mastered
+by the old count; the migration doesn't take that away. They are due for a look
+four weeks after their last change.
+
+**D7. Older apps and learners above A2 see the old count.** Worked out from
+`clean_sessions` when an answer is made, so nothing about their answers changed
+(`app/notebook/rules.py`, `as_shown`).
+
+**D8. The day a conversation counts for is the day it was held,** not the day
+the review ran (the server may sleep in between).
+
+**D9. Correct uses of the additional patterns are kept in the exchange's own
+row, not one row each.** Checking every pattern gives several correct uses per
+exchange. As rows of their own they would make `session_findings` the fastest
+growing table (about 270 bytes each with its indexes, against about 25 as a
+name in a row that is there anyway).
+
+**D10. The analyzer runs exactly as often as before, with the same model.** Its
+input grows by the names of the learner's other patterns: at most about 130
+tokens, 0.0013 cents per exchange.

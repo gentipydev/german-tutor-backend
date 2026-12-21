@@ -85,6 +85,10 @@ class MistakeRow:
     last_seen_at: datetime
     updated_at: datetime
     examples: tuple[dict[str, Any], ...] = ()  # oldest first, as stored
+    # The evidence since the last slip (app/brain/mastery.py).
+    clean_uses: int = 0
+    clean_days: int = 0
+    resolved_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -224,7 +228,7 @@ def mistakes_statement(learner_id: UUID):
     m = LearnerMistakeRow
     return (select(m.pattern_key, m.status, m.occurrences, m.sessions_seen,
                    m.correct_uses, m.clean_sessions, m.last_seen_at, m.updated_at,
-                   m.examples)
+                   m.examples, m.clean_uses, m.clean_days, m.resolved_at)
             .where(m.learner_id == learner_id))
 
 
@@ -459,6 +463,7 @@ def _mistake(r) -> MistakeRow:
         sessions_seen=r.sessions_seen, correct_uses=r.correct_uses,
         clean_sessions=r.clean_sessions, last_seen_at=r.last_seen_at,
         updated_at=r.updated_at, examples=tuple(r.examples or ()),
+        clean_uses=r.clean_uses, clean_days=r.clean_days, resolved_at=r.resolved_at,
     )
 
 
@@ -531,10 +536,12 @@ class InMemoryNotebook:
                     status: str = "active", occurrences: int = 1, sessions_seen: int = 1,
                     correct_uses: int = 0, clean_sessions: int = 0,
                     updated_at: datetime | None = None,
-                    examples: tuple[dict[str, Any], ...] = ()) -> None:
+                    examples: tuple[dict[str, Any], ...] = (), clean_uses: int = 0,
+                    clean_days: int = 0, resolved_at: datetime | None = None) -> None:
         self.mistakes_of.setdefault(learner_id, []).append(MistakeRow(
             key, status, occurrences, sessions_seen, correct_uses, clean_sessions,
-            last_seen_at, updated_at or last_seen_at, examples))
+            last_seen_at, updated_at or last_seen_at, examples, clean_uses, clean_days,
+            resolved_at))
 
     # Reading, as the SQL does
 

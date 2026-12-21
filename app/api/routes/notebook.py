@@ -8,7 +8,8 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 
 from app.api.deps import current_learner
-from app.content.topics import ContentCache, get_content_cache
+from app.api.routes.content import Can
+from app.content.topics import ContentCache, follows_path, get_content_cache
 from app.learners.schemas import Learner
 from app.notebook import rules
 from app.notebook.repository import NotebookRepository, get_notebook_repo
@@ -37,11 +38,11 @@ def _cursor(before: str | None, id_type: type[int] | type[UUID]) -> tuple | None
 
 
 @router.get("/notebook")
-async def overview(learner: Me, repo: Repo) -> NotebookOverview:
+async def overview(learner: Me, repo: Repo, can: Can) -> NotebookOverview:
     """A recap of the last conversation, a few numbers, and what's next."""
     now = datetime.now(UTC)
     return rules.overview_of(await repo.overview(learner.id, now), learner.level, now,
-                             learner.display_name)
+                             learner.display_name, follows=follows_path(can))
 
 
 @router.get("/notebook/words")
@@ -66,10 +67,11 @@ async def words(
 
 
 @router.get("/notebook/practice")
-async def practice(learner: Me, repo: Repo) -> Practice:
+async def practice(learner: Me, repo: Repo, can: Can) -> Practice:
     """The patterns that keep coming up, in three groups."""
     now = datetime.now(UTC)
-    return rules.practice_of(await repo.mistakes(learner.id), learner.level, now)
+    return rules.practice_of(await repo.mistakes(learner.id), learner.level, now,
+                             follows=follows_path(can))
 
 
 @router.get("/notebook/conversations")

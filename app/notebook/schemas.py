@@ -89,6 +89,18 @@ class Example(BaseModel):
     correct: str
 
 
+class Mastery(BaseModel):
+    """How far a pattern is from "Geschafft" (A0 to A2; app/brain/mastery.py):
+    used right on `days` of the `days_needed` different days, `uses` of the
+    `uses_needed` times, both since the last slip. `spoken`: that is enough."""
+
+    days: int
+    days_needed: int
+    uses: int
+    uses_needed: int
+    spoken: bool
+
+
 class Pattern(BaseModel):
     key: str
     label_de: str
@@ -101,6 +113,8 @@ class Pattern(BaseModel):
     clean_sessions: int
     last_seen_at: datetime
     examples: list[Example]  # newest first
+    # For an app that follows the grammar path; left out for any other.
+    mastery: Annotated[Mastery | None, Field(exclude_if=lambda v: v is None)] = None
 
 
 class Practice(BaseModel):

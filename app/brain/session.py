@@ -38,6 +38,7 @@ from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper
 from app.brain.desk import DelegationDesk, DeskTiming
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
+from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.memory import UNLOADED, LearnerMemory, Today
 from app.brain.repository import MemoryRepository, get_memory_repo
 from app.core.config import Settings, get_settings
@@ -229,7 +230,7 @@ class LiveSessionBrain:
             ex = await self._queue.get()
             try:
                 result = await analyze(self.model, self.settings, self.learner, ex,
-                                       self._known())
+                                       self._known(), watched=self._watched)
             except Exception as e:
                 # Only this exchange's findings are lost; the review retries it.
                 log.warning("analysis of turn %s failed: %r", ex.seq, e)
@@ -237,11 +238,20 @@ class LiveSessionBrain:
                 continue
             self._apply(result)
 
+    @property
+    def _watched(self) -> tuple[str, ...]:
+        """At A0 to A2, every pattern of theirs, not only the few the prompt
+        names: a rule can only be mastered if its correct uses are seen."""
+        return self.memory.watched if self.learner.level in GRAMMAR_LEVELS else ()
+
+    @property
+    def _shown(self) -> list[str]:
+        """The few the prompt names."""
+        return [p.key for p in (*self.memory.patterns, *self.memory.improving)]
+
     def _known(self) -> list[str]:
         """Patterns worth checking for a correct use: theirs and today's."""
-        keys = [p.key for p in (*self.memory.patterns, *self.memory.improving)]
-        keys += [k for k in self.today.slips if k not in keys]
-        return keys
+        return list(dict.fromkeys([*self._shown, *self._watched, *self.today.slips]))
 
     def _apply(self, a: Analysis) -> None:
         today = self.today
@@ -253,7 +263,8 @@ class LiveSessionBrain:
         for word in a.words:
             today.met(word)
         if self.session_id is not None:
-            self._pending.extend(findings_of(a))
+            self._pending.extend(findings_of(
+                a, only_watched=set(self._watched) - set(self._shown)))
         self.analysed.append({
             "seq": a.exchange.seq, "seqs": list(a.exchange.seqs),
             "mistakes": [(m.key, m.confidence, m.said, m.correct, m.tutor_corrected)

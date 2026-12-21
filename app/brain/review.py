@@ -27,6 +27,7 @@ from app.brain.base import one_line
 from app.brain.catalog import CATALOG, describe
 from app.brain.exchanges import exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
+from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.repository import (
     MemoryRepository,
     ReviewResult,
@@ -207,14 +208,20 @@ async def _analyse_leftovers(session_id: UUID, claim, data, repo, model, setting
                     if f.kind == "mistake" and f.pattern_key in CATALOG})
     parts = [uncovered_part(ex, covered) for ex in exchanges(data.turns)]
     todo = [p for p in parts if p is not None and p.worth_analysing]
+    # At A0 to A2 every pattern of theirs is checked, as it is live.
+    watched = (await repo.watched(claim.learner_id)
+               if todo and data.learner.level in GRAMMAR_LEVELS else ())
+    only_watched = set(watched) - set(known)
+    known = list(dict.fromkeys([*known, *watched]))
     for ex in todo[:MAX_LEFTOVERS]:
         await repo.touch(session_id, claim.attempts)
         try:
-            a = await analyze(model, settings, data.learner, ex, known, data.tutor)
+            a = await analyze(model, settings, data.learner, ex, known, data.tutor,
+                              watched=watched)
         except Exception:
             log.warning("review: turn %s not analysed", ex.seq, exc_info=True)
             continue
-        await repo.add_findings(session_id, claim.learner_id, findings_of(a))
+        await repo.add_findings(session_id, claim.learner_id, findings_of(a, only_watched))
 
 
 # ---- Jobs and the sweep -----------------------------------------------------------

@@ -156,6 +156,17 @@ def capability(header: str | None) -> Capability | None:
     return frozenset((m[1], int(m[2])) for m in found if m is not None)
 
 
+# What an app says beside the pieces it draws, in the same header: that it
+# follows the grammar path (2026-12-21). It gets the path, the stricter meaning
+# of "mastered" and how far each rule is; an app that doesn't say so gets what
+# it always got. (A backend that doesn't know the entry passes over it.)
+PATH = ("grammar_path", 1)
+
+
+def follows_path(can: Capability | None) -> bool:
+    return can is not None and PATH in can
+
+
 def name_of(can: Capability) -> str:
     """A capability, spelled one way: sorted `type@v`."""
     return ",".join(f"{t}@{v}" for t, v in sorted(can))

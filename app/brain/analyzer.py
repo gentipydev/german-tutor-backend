@@ -3,6 +3,7 @@
 returns is cleaned and capped here before anyone uses it."""
 
 import re
+from collections.abc import Collection
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
@@ -164,9 +165,11 @@ class Analysis:
         return [m for m in self.mistakes if m.confidence >= SURE]
 
 
-def clean(raw: ExchangeAnalysis, ex: Exchange) -> Analysis:
+def clean(raw: ExchangeAnalysis, ex: Exchange, watched: Collection[str] = ()) -> Analysis:
     """The model's answer, made safe: catalog keys only, learner quotes that
-    can't carry instructions, real words, everything capped."""
+    can't carry instructions, real words, everything capped. `watched`: the
+    patterns asked about, when that is all of a learner's: each may be right
+    in one exchange, so none of them is cut."""
     out = Analysis(exchange=ex, level=raw.level, asr_doubt=raw.asr_doubt)
     for m in raw.mistakes:
         if len(out.mistakes) == MAX_MISTAKES:
@@ -186,7 +189,7 @@ def clean(raw: ExchangeAnalysis, ex: Exchange) -> Analysis:
     for key in raw.got_right:
         if key in CATALOG and key != OTHER and key not in slipped and key not in out.right:
             out.right.append(key)
-    out.right = out.right[:MAX_RIGHT]
+    out.right = out.right[:max(MAX_RIGHT, len(watched))]
     for w in raw.words:
         if len(out.words) == MAX_WORDS:
             break
@@ -205,9 +208,11 @@ def _same(a: str, b: str) -> bool:
 async def analyze(
     model: TextModel, settings: Settings, learner: Learner, ex: Exchange,
     known: list[str], tutor: Tutor | None = None, *, timeout: float = 20.0,
-    tries: int = 2,
+    tries: int = 2, watched: Collection[str] = (),
 ) -> Analysis:
-    """`tutor`: whose conversation it is (default: the one the learner chose)."""
+    """`known`: the patterns to look for a correct use of; `watched`: those of
+    them that are all of the learner's (app/brain/mastery.py); `tutor`: whose
+    conversation it is (default: the one the learner chose)."""
     tutor = tutor or learner.tutor
     last: Exception | None = None
     for _ in range(tries):
@@ -224,7 +229,7 @@ async def analyze(
         except Exception as e:
             last = e
             continue
-        out = clean(r.value, ex)
+        out = clean(r.value, ex, watched)
         out.seconds, out.usage, out.model = r.seconds, r.usage, settings.brain_model
         return out
     raise last if last else RuntimeError("no analysis")
@@ -243,17 +248,23 @@ class Finding:
     model: str | None
 
 
-def findings_of(a: Analysis) -> list[Finding]:
+def findings_of(a: Analysis, only_watched: Collection[str] = ()) -> list[Finding]:
     """All rows for one analysed exchange; written together, so an `exchange`
-    row always means the whole exchange is in."""
+    row always means the whole exchange is in.
+
+    A correct use is a row of its own, but for the patterns in `only_watched`
+    (checked beyond the few the session started with): those are named in the
+    exchange's row (`right`). Most exchanges use several of them right, and a
+    row for each would make the table grow several times faster."""
     seq, model = a.exchange.seq, a.model
+    also = [key for key in a.right if key in only_watched]
     rows = [Finding(seq, 0, "exchange", None, {
         "seqs": list(a.exchange.seqs), "level": a.level, "asr_doubt": a.asr_doubt,
         "seconds": round(a.seconds, 3),
         "tokens": ({"input": a.usage.input_tokens, "cached": a.usage.cached_tokens,
                     "output": a.usage.output_tokens} if a.usage else None),
         "cost_usd": round(a.usage.cost_usd, 6) if a.usage else None,
-    }, None, model)]
+    } | ({"right": also} if also else {}), None, model)]
     rows += [Finding(seq, i, "mistake", m.key, {
         "said": m.said, "correct": m.correct, "detail": m.detail,
         "tutor_corrected": m.tutor_corrected, "blocks_meaning": m.blocks_meaning,
@@ -263,5 +274,5 @@ def findings_of(a: Analysis) -> list[Finding]:
         "source": w.source,
     }, None, model) for i, w in enumerate(a.words)]
     rows += [Finding(seq, i, "correct_use", key, {}, None, model)
-             for i, key in enumerate(a.right)]
+             for i, key in enumerate(k for k in a.right if k not in also)]
     return rows

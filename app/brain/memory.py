@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 
 from app.brain.base import quote
 from app.brain.catalog import OTHER, describe
+from app.brain.mastery import THREE_TALKS, MasteryRule
 
 MAX_ACTIVE = 3
 MAX_IMPROVING = 2
@@ -67,6 +68,10 @@ class LearnerMemory:
     minutes: float = 0.0  # their length in total
     last_summary: str | None = None
     last_summary_at: datetime | None = None
+    # Every pattern a correct use counts for: all that are active or getting
+    # better, and the mastered ones due to be looked at again. For the
+    # analyzer alone; the prompt keeps to the few above.
+    watched: tuple[str, ...] = ()
 
     @property
     def empty(self) -> bool:
@@ -86,9 +91,12 @@ def snapshot(
     last_summary: str | None = None,
     last_summary_at: datetime | None = None,
     now: datetime | None = None,
+    due_again: Iterable[str] = (),
 ) -> LearnerMemory:
     """The memory a session starts with: the few active patterns that matter
-    most (often and lately), the ones getting better, the newest words."""
+    most (often and lately), the ones getting better, the newest words. What
+    is only watched is all of them, and `due_again`: mastered patterns whose
+    time to be looked at has come."""
     now = now or datetime.now(UTC)
     shown = [p for p in patterns if p.key != OTHER]
     active = sorted((p for p in shown if p.status == "active"),
@@ -106,6 +114,9 @@ def snapshot(
         minutes=round(seconds / 60, 1),
         last_summary=last_summary,
         last_summary_at=last_summary_at,
+        watched=tuple(dict.fromkeys(
+            [*(p.key for p in active), *(p.key for p in improving),
+             *(k for k in due_again if k != OTHER)])),
     )
 
 
@@ -143,7 +154,9 @@ class Today:
 
 # ---- Folding a session into lasting memory (the review, app/brain/review.py) ----
 
-CLEAN_TO_RESOLVE = 3  # clean sessions in a row after which a pattern is resolved
+# Clean sessions in a row after which a pattern is resolved, for B1 and above
+# (and for an app from before 2026-12-21): app/brain/mastery.py.
+CLEAN_TO_RESOLVE = THREE_TALKS.talks
 MAX_EXAMPLES = 5
 
 
@@ -161,6 +174,15 @@ class PatternState:
     first_seen_at: datetime | None = None
     last_seen_at: datetime | None = None
     last_session_id: object = None
+    # The evidence since the last slip (app/brain/mastery.py): correct uses,
+    # the different days they were on, the first and the last conversation.
+    clean_uses: int = 0
+    clean_days: int = 0
+    clean_since: datetime | None = None
+    last_clean_at: datetime | None = None
+    # Mastered since, and due to be looked at again.
+    resolved_at: datetime | None = None
+    recheck_at: datetime | None = None
     changed: bool = False
 
 
@@ -194,14 +216,22 @@ def fold_patterns(
     *,
     session_id: object,
     at: datetime,
+    spoken_at: datetime | None = None,
+    rule: MasteryRule = THREE_TALKS,
 ) -> dict[str, PatternState]:
     """One session's sure, unrejected mistakes and correct uses, folded in:
     - a new pattern starts active;
     - a session with a slip adds its slips to occurrences and 1 to
       sessions_seen, keeps the last five examples, and makes it active again
-      with no clean sessions;
-    - a session with correct uses and no slip is a clean session: one or two
-      in a row mean improving, three mean resolved."""
+      with no clean sessions: the evidence starts anew;
+    - a session with correct uses and no slip is a clean session: the pattern
+      is improving, and resolved once `rule` is met (for the learner's level:
+      app/brain/mastery.py). One that is resolved stays so; used right when it
+      was due to be looked at, it is due again later.
+
+    `at` is now; `spoken_at` when they talked (a review may come late), which
+    is what counts for the days."""
+    spoken = spoken_at or at
     for key, examples in slips.items():
         if not examples:
             continue
@@ -212,7 +242,8 @@ def fold_patterns(
             {"said": e.said, "correct": e.correct, "session_id": str(session_id),
              "at": at.isoformat()} for e in examples
         ])[-MAX_EXAMPLES:]
-        s.clean_sessions = 0
+        s.clean_sessions = s.clean_uses = s.clean_days = 0
+        s.clean_since = s.last_clean_at = s.resolved_at = s.recheck_at = None
         s.status = "active"
         s.last_seen_at = at
         s.last_session_id = session_id
@@ -224,7 +255,21 @@ def fold_patterns(
             continue  # never a problem, or not clean today
         s.correct_uses += n
         s.clean_sessions += 1
-        s.status = "resolved" if s.clean_sessions >= CLEAN_TO_RESOLVE else "improving"
+        s.clean_uses += n
+        if s.last_clean_at is None or s.last_clean_at.date() != spoken.date():
+            s.clean_days += 1
+        s.clean_since = min(s.clean_since or spoken, spoken)
+        s.last_clean_at = max(s.last_clean_at or spoken, spoken)
+        if s.status == "resolved":
+            if s.recheck_at is None or spoken >= s.recheck_at:
+                s.recheck_at = rule.look_again(spoken, s.resolved_at)
+        elif rule.met(s.clean_sessions, s.clean_uses, s.clean_days, s.clean_since,
+                      s.last_clean_at):
+            s.status = "resolved"
+            s.resolved_at = at
+            s.recheck_at = rule.look_again(at, None)
+        else:
+            s.status = "improving"
         s.changed = True
     return states
 
