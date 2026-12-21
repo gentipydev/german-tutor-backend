@@ -16,9 +16,10 @@ migrations **before** the backend goes live.
   and the level check always came first and grammar was never the suggestion.
 - **Correct use** is checked for every active and improving pattern of an A0 to
   A2 learner. The tutor's own list in the prompt stays as short as it was.
-- **"Geschafft"** now takes six correct uses in three conversations on three
-  days, at least a week apart. A mastered pattern is looked at again after four
-  weeks, then after eight, up to half a year. The notebook says what is missing.
+- **"Geschafft"** now takes six correct uses on three different days, at least a
+  week from the first to the last. A mastered pattern is looked at again after
+  four weeks, then less and less often. The notebook says what is missing. What
+  was "Geschafft" before stays so until it goes wrong.
 - **GitHub Actions** for both public repos: backend tests, catalog lint, database
   tests, and the app's analyzer and tests.
 
@@ -52,6 +53,9 @@ migrations **before** the backend goes live.
   there is no speech recognition.
 - A wrong answer is told why: gender, case, person, tense or word order, for
   example "„Haus“ ist ein das-Wort." Where the app isn't certain it says nothing.
+- What a learner writes is called wrong only where that is certain. "Ich fahre im
+  Sommer nach Paris." gets a friendly hint, not a mark, where the exercise has "Im
+  Sommer fahre ich nach Paris." in mind.
 - The learner's own mistakes are asked in up to four ways instead of the same
   two-way choice.
 
@@ -67,26 +71,34 @@ migrations **before** the backend goes live.
 by a test), the GPT-Live model, session and audio, the tutor's prompt, and every
 existing id.
 
+**A second pair of eyes.** Two independent reviews read both branches without
+knowing my reasons. They found 22 things, among them that a right sentence in
+another order was judged wrong, and that older apps would have seen patterns
+mastered faster than today. All are fixed, each with a test (list in
+`PROGRESS.md`).
+
 ## 2. Tests
 
 | | Before | Now |
 |---|---|---|
-| Backend, unit | 1,466 passed | @@UNIT@@ |
-| Backend, real database | 77 passed, 1 skipped | @@INTEGRATION@@ |
+| Backend, unit | 1,466 passed | 1,667 passed |
+| Backend, real database | 77 passed, 1 skipped | 87 passed, 1 skipped |
 | Catalog lint | right, hash 79375087ed758554 | the same |
 | App, analyzer | no issues | no issues |
-| App, tests | 5,620 passed, 3 skipped | @@APP@@ |
-| App on Linux (container) | – | @@LINUX@@ |
+| App, tests | 5,620 passed, 3 skipped | 5,822 passed, 3 skipped |
+| App on Linux (container) | – | 5,789 passed, 20 skipped |
+| Backend, unit, on Linux (container) | – | 1,663 passed, 4 skipped |
 | Content repo, tests and ruff | all passed | all passed |
 
-I also ran the branch's server over HTTP on a throwaway database, once as today's
-app and once as the new one, and today's server (main) on the migrated database:
-all of it answers as it should.
+I also ran the branch's server over HTTP on a throwaway database, as today's app
+and as the new one; today's server (main) on the migrated database; and both
+servers in turn on one database. All of it answers as it should.
 
 **Not tested**
 
 - The GitHub workflows on GitHub: nothing is pushed. Their steps ran here one by
-  one, the app's in a Linux container.
+  one, the tests also in Linux containers. Only the job with the real database has
+  never run on Linux.
 - The app on a real phone, and a real conversation with the tutor. No paid API was
   called. The writing exercise ran once in an iPhone simulator.
 - The migrations on the hosted database. They ran on a local one with every
@@ -96,21 +108,21 @@ all of it answers as it should.
 
 The reasons, and how to undo each, are in `DECISIONS_LOG.md`.
 
-1. **How much "Geschafft" takes** (D4, D18, D28): the numbers above, and in
+1. **How much "Geschafft" takes** (D4, D7, D18, D28): the numbers above, and in
    practice eight right answers on three days, at most one wrong among the last
    five, and the rule written at least once.
 2. **The order of the path** (D21): `uv run python scripts/grammar_path.py show`.
 3. **Three units have another Grammatik in the new app** (D22): "Beim Arzt" mich
    oder mir?, "Am Bahnhof" the verb at the end, "Ein Termin am Telefon" verbs
    with the dative.
-4. **The four ways and their pace** (D27).
+4. **The four ways and their pace** (D27), and how strict writing is (D30).
 5. **The wording of the reasons** (D32) and of the new screens (section 4).
 6. **Which rules are core** (D38): 5 at A0, 14 at A1, 10 at A2.
 7. **The Stufen-Check is longer** (D39): 13, 22 and 18 exercises instead of 12.
 8. **A test of the backend could reach the hosted database** (D11). Since
    2026-12-18, each test run on this Mac began to open a connection to it and was
-   cut off a moment later, also in my first runs. Nothing was written. No test can
-   do that any more.
+   cut off a few milliseconds later, also in my first runs. As far as I can see it
+   never got to read or write anything. No test can do that any more.
 
 **Skipped or left out**
 
@@ -143,7 +155,11 @@ copy with all eight, and every test passed at the end.
 | `case.pronoun` | mich oder mir? (fuller) | A2 | 14 |
 
 Every exercise was read twice, by me and by a second reader who didn't know my
-reasons. The second reading found four mistakes; they are corrected.
+reasons. The second reading found four mistakes; they are corrected. One sentence
+came later and was read by me alone: "Könnten wir bitte zahlen?"
+
+The backend repo is public, so anyone can read the drafts on GitHub once you push.
+Learners still can't see them in the app.
 
 **The ones I am unsure about**
 
@@ -165,8 +181,9 @@ reasons. The second reading found four mistakes; they are corrected.
   "noch an einem Tag richtig benutzen" · "noch ein paarmal richtig benutzen" ·
   "beim Sprechen klappt es, jetzt noch die Regel üben"
 - Writing: "Das fehlende Wort schreiben" · "Den Satz zu Ende schreiben" · "Den Satz
-  richtig schreiben" · "Prüfen" · "Noch nicht ganz. Schau noch einmal hin." ·
-  "Noch nicht ganz. Das Wort beginnt mit „e“."
+  richtig schreiben" · "Prüfen" · "Gesucht ist ein Wort mit „e“ am Anfang." · "Hier
+  beginnt der Satz so: „Im …“" · "Schau noch einmal hin." · "Gesucht war" ·
+  "Manchmal geht auch eine andere Reihenfolge. Hier üben wir diese."
 - Saying: "Den ganzen Satz laut sagen" · "Laut sagen: …" · "Den Satz laut und
   richtig sagen" · "Zeigen" · "Noch nicht", "Fast", "Richtig"
 - After a round: "Nächstes Mal: Sätze bauen." · "… selbst schreiben." · "… laut
@@ -222,8 +239,8 @@ Set `BACKEND_URL=ws://localhost:8000` in the app's `.env`, then `flutter run`.
 ## 6. Merging, migrating, releasing
 
 The order matters: Render deploys every push to `main`, and the new server needs
-the new columns. Today's server works on the migrated database (I tried it), so
-there is no hurry between steps 2 and 3.
+the new columns. Today's server works on the migrated database, and beside the new
+one (I tried both), so there is no hurry between steps 2 and 3.
 
 1. Push the branch in the backend and the app and open a pull request in each. That
    deploys nothing, and it runs the new workflows for the first time.
@@ -270,8 +287,8 @@ These are upper ends: a learner who talks for ten minutes every single day. I
 measured the sizes on a local database with 1,000 made-up learners.
 
 - **Database.** One card per rule, written over each time: 36 rules take 16 KB,
-  and up to 33 KB after much rewriting, once and not per month. The six new columns
-  take under 1 KB. The rest is the names of rules used right, about 1.4 KB per
+  and up to 33 KB after much rewriting, once and not per month. The new columns
+  take under 1.5 KB. The rest is the names of rules used right, about 1.4 KB per
   conversation, in a row that was written anyway.
 - **AI.** The same calls, as often as before, with the same models. The analyzer
   reads up to 130 tokens more per exchange. Practice, schedule, reasons and level

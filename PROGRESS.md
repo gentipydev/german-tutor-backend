@@ -11,8 +11,9 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** Phases 1 to 5 done and committed.
-**Next step:** the finish: review the whole diff of each branch, run every suite once more, write `FINAL_REPORT.md`.
+**Current state:** everything is done and committed. `FINAL_REPORT.md` has the
+results, what to check first, and the order for releasing.
+**Next step:** the owner's: read the report, then section 6 of it.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -95,5 +96,5 @@ How they are run:
   - [x] A12 the article's colour is lost after "Weiß nicht"
   - [x] A13 "two a day" has no daily limit
   - [x] A14 drafts: "Kann ich …", "ich schwimme trotzdem", "der einte Juni"
-- [ ] Every test and lint again; the whole diff of each branch reviewed
-- [ ] FINAL_REPORT.md
+- [x] Every test and lint again; the whole diff of each branch reviewed
+- [x] FINAL_REPORT.md
