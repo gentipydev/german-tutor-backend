@@ -697,3 +697,13 @@ def app_grammar_v2(catalog: Catalog, delivery: Path | None = None,
     practice = _practice_of(catalog, delivery or catalog.root / "import" / "practice")
     return json.dumps(served_for(_repo_cards(snapshot_root, practice), can, 2),
                       ensure_ascii=False, indent=1) + "\n"
+
+
+def app_path() -> str:
+    """test/grammar/path.json: the set `grammar.path` of the repo's own content,
+    every card of it live."""
+    from app.grammar.path import path_of
+    from app.pieces.content import repo_cards, repo_topics
+
+    body = path_of([t.live() for t in repo_topics()], {c.pattern_key for c in repo_cards()})
+    return json.dumps(body, ensure_ascii=False, indent=1) + "\n"

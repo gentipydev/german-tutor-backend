@@ -11,8 +11,8 @@ then go on at **Next step**.
 
 ## Where things stand
 
-**Current state:** Phase 2 done. Phase 3: the path (`content/path.json`, `scripts/grammar_path.py show`), served in `grammar.path`, and its checks (`lint`, also in GitHub Actions) are in the backend.
-**Next step:** 3.2 and 3.4 in the app: `GrammarPath.steps`; a unit's Grammatik shows the path's rule; Heute's next rule and the Grammatik list follow the path; a weak rule that another needs comes first. Then the same check in the content repo's pipeline.
+**Current state:** Phases 1, 2 and 3 done in all three repos.
+**Next step:** Phase 4. Plan: a rule's stage (choose, build, type, say) is kept in its practice (`rule:` card); prompts for typing and saying are made on the phone from the exercises there are; a `RuleCard` in the review with FSRS; why a wrong option is wrong, by plain code; own sentences asked in several ways.
 
 ## Baseline (2026-12-21, before any change)
 
@@ -50,9 +50,9 @@ How they are run:
 
 ### Phase 3: build the grammar path
 - [x] 3.1 The ordered A0 to A2 path with prerequisites; every card linked to a unit or a step
-- [ ] 3.2 Level mismatches fixed (A1 modal and separable verbs in A2 units, and others found)
+- [x] 3.2 Level mismatches fixed (A1 modal and separable verbs in A2 units, and others found)
 - [x] 3.3 Content checks: material above a unit's level, cards without a place, rules with too few exercises
-- [ ] 3.4 The app follows the path
+- [x] 3.4 The app follows the path
 
 ### Phase 4: better practice
 - [ ] 4.1 Rules in the FSRS review, a different sentence each time

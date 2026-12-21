@@ -14,7 +14,8 @@ Commands that only read files:
                                  X-Pieces gets them), test/pieces/topics.json and
                                  test/pieces/grammar.json (with each piece named), and
                                  test/pieces/grammar_v2.json (the scenes, and the sample
-                                 delivery to practise with)
+                                 delivery to practise with), and test/grammar/path.json
+                                 (the grammar path)
 
 Commands that talk to a database: say which with --db local (the local
 Supabase, `supabase db start`) or --db hosted (DATABASE_URL of .env):
@@ -158,6 +159,7 @@ async def run(args) -> int:
                 tools.app_grammar_pieces(known),
             Path(args.target) / "test" / "pieces" / "grammar_v2.json":
                 tools.app_grammar_v2(known),
+            Path(args.target) / "test" / "grammar" / "path.json": tools.app_path(),
         }
         if args.check:
             stale = [p for p, text in files.items()

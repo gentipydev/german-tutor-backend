@@ -173,3 +173,14 @@ def test_the_path_as_an_app_gets_it():
 def test_a_step_that_isnt_one_is_refused(raw):
     with pytest.raises(ValueError, match="one place"):
         step_of(raw)
+
+
+def test_the_apps_fixture_is_the_path_as_it_is_served():
+    """The app is tested against the real path (scripts/pieces.py app-data)."""
+    from app.pieces.tools import app_path
+    from tests.conftest import APP_REPO
+
+    file = APP_REPO / "test" / "grammar" / "path.json"
+    if not file.exists():
+        pytest.skip("the app's checkout isn't beside this one, or has no path yet")
+    assert file.read_text(encoding="utf-8") == app_path()
