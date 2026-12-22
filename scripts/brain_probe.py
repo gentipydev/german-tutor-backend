@@ -69,11 +69,14 @@ from app.brain.memory import UNLOADED, Example, LearnerMemory, PatternMemory, Wo
 from app.brain.repository import InMemoryMemories, SqlMemoryRepository  # noqa: E402
 from app.brain.review import Jobs, spawner  # noqa: E402
 from app.brain.session import LiveSessionBrain  # noqa: E402
+from app.content.topics import ContentCache  # noqa: E402
 from app.core.config import get_settings  # noqa: E402
 from app.core.db import get_sessionmaker  # noqa: E402
 from app.learners.repository import SqlLearnerRepository  # noqa: E402
 from app.learners.schemas import CefrLevel, History, Learner, LevelSource  # noqa: E402
+from app.sessions.allowance import InMemoryCallLog  # noqa: E402
 from app.sessions.recorder import NullRecorder, get_recorder_factory  # noqa: E402
+from app.topics.repository import InMemoryTopics  # noqa: E402
 
 RATE = 24000
 CHUNK_MS = 100
@@ -339,7 +342,8 @@ class ProbeSocket:
         self.t.to_app(raw)
 
     async def send_json(self, data: dict) -> None:
-        self.t.route_error = data
+        if data.get("type") == "error":  # call.limits and the like are no errors
+            self.t.route_error = data
 
     async def close(self, code: int = 1000) -> None:
         pass
@@ -567,7 +571,7 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
         memories, history = (seeded(learner.id) if args.memory == "mem"
                              else (InMemoryMemories(), History()))
         learners = FixedHistory(history)
-        recorders = lambda learner, start: NullRecorder()  # noqa: E731
+        recorders = lambda learner, start, call=None: NullRecorder()  # noqa: E731
         reviews = None
     made: list = []
 
@@ -596,6 +600,8 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
             live_route.live(
                 websocket=sock, learner=learner, settings=settings, learners=learners,
                 recorders=recorders, brains=brains, memories=memories, reviews=reviews,
+                content=ContentCache(), topics=InMemoryTopics(InMemoryMemories()),
+                calls=InMemoryCallLog(),
             ),
             RUN_CAP_S,
         )
