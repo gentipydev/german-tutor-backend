@@ -14,7 +14,8 @@ watches the clock and the learner's words, and ends the call calmly.
   after `idle_end` seconds the call ends with "idle". That question doesn't
   begin the time again, and nor does a tutor who goes on talking to nobody
   for longer than `idle_end`. Words from the learner do, and then the
-  question may come again.
+  question may come again. While the learner's phone has lost its connection
+  (app/live/line.py) nobody is asked, and once it is back it begins again.
 
 It also keeps the learner's turns, for the mission's result
 (app/live/mission.py). A call without limits has no guard: the relay runs
@@ -65,6 +66,7 @@ class CallGuard:
         self._last_tutor: float | None = None
         self._quiet_since = self.started  # the learner's time to think runs from here
         self._asked = False
+        self._away = False
         self.nudged = False
         self.ended: str | None = None
         self.sent: list[str] = []  # what it told the tutor, in order (tests, the log)
@@ -92,6 +94,15 @@ class CallGuard:
                 most = self.plan.idle_end
                 self._quiet_since = now if most is None else min(now, self._last_learner + most)
             self._turns.add("tutor", delta)
+
+    def away(self) -> None:
+        """The learner's phone has lost its connection: nobody to ask."""
+        self._away = True
+
+    def back(self) -> None:
+        """It is back, and their time to think begins again."""
+        self._away = self._asked = False
+        self._last_learner = self._quiet_since = self._clock()
 
     @property
     def elapsed(self) -> float:
@@ -128,6 +139,8 @@ class CallGuard:
                 if t >= plan.limit_seconds:
                     reason = plan.ends_by or "limit"
                     break
+            if self._away:
+                continue
             quiet = now - self._quiet_since
             if plan.idle_end is not None and quiet >= plan.idle_end:
                 reason = "idle"

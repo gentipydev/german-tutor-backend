@@ -13,6 +13,7 @@ from app.api.routes import live as live_route
 from app.core.security import AuthUnavailable, get_verifier
 from app.learners.schemas import CefrLevel
 from app.live.relay import session_start
+from app.live.line import Lines
 from app.main import app
 from app.sessions.recorder import SessionRecorder, get_recorder_factory
 from tests.conftest import MemoryRecorder, bearer, settings
@@ -79,7 +80,7 @@ def test_a_recorder_that_was_given_up_on_writes_nothing():
         """A database that takes the row and then never commits."""
         def __call__(self): return self
         async def __aenter__(self): return self
-        async def __aexit__(self, *_): await asyncio.sleep(5)
+        async def __aexit__(self, *_): await asyncio.sleep(0.5)
         def begin(self): return self
         async def scalar(self, _): return "row-1"
 
@@ -106,9 +107,10 @@ def test_a_phone_that_hung_up_first_is_no_error(client, monkeypatch, fails):
 
     class Gone:
         async def accept(self) -> None: ...
-        async def send_json(self, data) -> None:
-            if data["type"] == "error":
-                raise WebSocketDisconnect(1006)
+        async def receive_text(self) -> str:
+            await asyncio.Event().wait()
+        async def send_text(self, raw) -> None:
+            raise WebSocketDisconnect(1006)
         async def close(self, code=1000) -> None:
             raise WebSocketDisconnect(1006)
 
@@ -119,6 +121,7 @@ def test_a_phone_that_hung_up_first_is_no_error(client, monkeypatch, fails):
         "memories": live_route.get_memory_repo, "reviews": live_route.get_review_spawner,
         "content": live_route.get_content_cache, "topics": live_route.get_topic_repo,
         "calls": live_route.get_call_log}.items()}
+    given["lines"] = Lines()
     asyncio.run(live_route.live(websocket=Gone(), learner=learner(), **given))
     assert MemoryRecorder.instances[-1].finished == ("error" if fails else "client")
 

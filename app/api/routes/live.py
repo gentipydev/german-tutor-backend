@@ -1,11 +1,20 @@
 import asyncio
+import json
 import logging
 from collections.abc import Awaitable
 from contextlib import suppress
 from datetime import UTC, datetime
 from typing import Annotated, TypeVar
 
-from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect, status
+from fastapi import (
+    APIRouter,
+    Depends,
+    Query,
+    Response,
+    WebSocket,
+    WebSocketDisconnect,
+    status,
+)
 
 from app.api.deps import current_learner_ws
 from app.brain.base import FallbackBrain, LiveBrain
@@ -18,6 +27,7 @@ from app.core.config import Settings, get_settings
 from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import History, Learner
 from app.live.guard import CallGuard
+from app.live.line import GONE, Line, Lines, get_lines
 from app.live.mission import result_of
 from app.live.relay import relay, session_start, stop_brain
 from app.sessions.allowance import (
@@ -39,9 +49,6 @@ router = APIRouter(tags=["live"])
 log = logging.getLogger(__name__)
 
 T = TypeVar("T")
-
-# What a send or a close raises once the phone has hung up: no error of ours.
-_GONE = (WebSocketDisconnect, RuntimeError)
 
 # How long a session waits for the learner's records, and for its own row in
 # the database, before starting without.
@@ -65,9 +72,13 @@ async def live(
     content: Annotated[ContentCache, Depends(get_content_cache)],
     topics: Annotated[TopicRepository, Depends(get_topic_repo)],
     calls: Annotated[CallLog, Depends(get_call_log)],
+    lines: Annotated[Lines, Depends(get_lines)],
     tutor: str | None = None,
     topic: str | None = None,
     mode: str | None = None,
+    can_resume: bool = False,
+    resume: str | None = None,
+    away: Annotated[float, Query(ge=0)] = 0,
 ) -> None:
     """`?tutor=emma`: who the app shows. It counts for this conversation over
     the saved choice, so the face and the voice are always the same person's,
@@ -87,7 +98,17 @@ async def live(
     calmly (`call.refused`, then closed; nothing starts, nothing is billed);
     any other gets its limit and the idle guard (app/live/guard.py), and the
     app is told them first (`call.limits`, with the session's id; a mission
-    too). Other levels' free calls have none and run exactly as before."""
+    too). Other levels' free calls have none and run exactly as before.
+
+    **A connection that breaks** (app/live/line.py): an app that asks with
+    `?can_resume=1` is told an id first (`call.line`). If its connection
+    breaks, the call goes on for RESUME_WITHIN_SECONDS, and the app comes back
+    to it with `?resume=<id>&away=<seconds without a word from us>`; a 410
+    says that the call is over. A learner has one call at a time: a new one
+    ends the other."""
+    if resume is not None:
+        await _come_back(websocket, lines.find(learner.id, resume), away)
+        return
     on_screen = tutor_named(tutor)
     if on_screen is not None and on_screen != learner.tutor:
         learner = learner.model_copy(update={
@@ -114,6 +135,9 @@ async def live(
         limit_seconds=plan.limit_seconds))
 
     await websocket.accept()
+    line = Line(settings.resume_within_seconds if can_resume else 0)
+    lines.began(learner.id, line)
+    carrying = asyncio.create_task(line.carry(websocket))
     try:
         await asyncio.wait_for(recorder.start(), LOAD_TIMEOUT)
     except Exception:
@@ -123,23 +147,33 @@ async def live(
     guard = CallGuard(plan) if plan.limited or mission else None
     reason = "error"
     try:
+        if line.within:
+            await _tell(line, {"type": "call.line", "id": line.id, "within": line.within})
         if plan.limited or mission:
-            await _tell_limits(websocket, plan, allowance, recorder, on_topic)
-        reason = await relay(websocket, settings, start, recorder.observe, brain=brain,
+            await _tell_limits(line, plan, allowance, recorder, on_topic)
+        reason = await relay(line, settings, start, recorder.observe, brain=brain,
                              guard=guard)
-    except WebSocketDisconnect:  # the phone hung up before the call began
-        reason = "client"
     except Exception:  # upstream refused, network, ...
         log.exception("live session failed")
-        with suppress(*_GONE):
-            await websocket.send_json(CALL_FAILED)
+        await _tell(line, CALL_FAILED)
     finally:
+        lines.ended(learner.id, line)
         result = _result(on_topic, guard) if mission else None
         # Shielded so the session is closed off, and its review started, even
         # if this task is cancelled.
         await asyncio.shield(_close_off(brain, recorder, reason, reviews, result,
                                         topics, learner, on_topic))
-        await _hang_up(websocket)
+        await line.close()
+        await carrying
+
+
+async def _come_back(websocket: WebSocket, line: Line | None, away: float) -> None:
+    """The phone's next connection takes its place in the running call."""
+    if line is None:
+        await websocket.send_denial_response(Response(status_code=status.HTTP_410_GONE))
+        return
+    await websocket.accept()
+    await line.carry(websocket, away)
 
 
 async def _load(what: str, loading: Awaitable[T], fallback: T) -> T:
@@ -175,15 +209,19 @@ async def _refuse(websocket: WebSocket, allowance: Allowance) -> None:
 
 
 async def _hang_up(websocket: WebSocket) -> None:
-    with suppress(*_GONE):
+    with suppress(*GONE):
         await websocket.close(status.WS_1000_NORMAL_CLOSURE)
 
 
-async def _tell_limits(websocket: WebSocket, plan: CallPlan, allowance: Allowance,
+async def _tell(line: Line, event: dict) -> None:
+    await line.send_text(json.dumps(event, ensure_ascii=False))
+
+
+async def _tell_limits(line: Line, plan: CallPlan, allowance: Allowance,
                        recorder: Recorder, topic: TopicContent | None) -> None:
     """What the app needs for the ring of time and the recap: the session's
     id, the call's mode and limit (null: none), and which limit it is."""
-    await websocket.send_json({
+    await _tell(line, {
         "type": "call.limits",
         "session_id": str(recorder.session_id) if recorder.session_id else None,
         "mode": plan.mode,

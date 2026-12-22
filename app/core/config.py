@@ -80,6 +80,9 @@ class Settings(BaseSettings):
     idle_end_seconds: float = Field(75.0, gt=0)
     call_closing_seconds: float = Field(20.0, ge=0)
     min_call_seconds: int = Field(45, ge=0)
+    # How long a call waits for a phone that lost its connection
+    # (app/live/line.py); 0: it ends with the connection.
+    resume_within_seconds: float = Field(30.0, ge=0)
     # The piece catalog (app/pieces/, 2026-12-18). How often the backend
     # checks pieces that are new or changed (seconds; 0: never, then only
     # scripts/pieces.py check does). Who may validate and preview drafts

@@ -15,20 +15,32 @@ sees our mistakes in red under the orb. Only the brain answers delegations;
 the app can't."""
 
 import asyncio
+import base64
 import itertools
 import json
 import logging
+import time
+from collections import deque
 from collections.abc import Callable
+from contextlib import suppress
 from typing import Any
 
 import websockets
 from fastapi import WebSocket, WebSocketDisconnect
 
-from app.brain.base import OUR_PREFIX, FallbackBrain, LiveBrain, parse, refused_event_id
+from app.brain.base import (
+    OUR_PREFIX,
+    FallbackBrain,
+    LiveBrain,
+    instructions,
+    parse,
+    refused_event_id,
+)
 from app.core.config import Settings
 from app.learners.schemas import History, Learner
 from app.live.debug_log import LiveDebugLog
 from app.live.guard import CallGuard
+from app.live.line import Line
 from app.topics.schemas import TopicContent
 from app.tutor.persona import (
     UP_TO_B1,
@@ -50,6 +62,8 @@ _CLIENT_EVENTS = {
     "session.instructions.append",
     "session.close",
 }
+
+_TUTOR_TEXT = "session.output_transcript.delta"
 
 # How long the relay waits for a brain to stop (it writes its last findings).
 _DETACH_TIMEOUT = 3.0
@@ -125,8 +139,33 @@ def session_start(
     return {"type": "session.start", "session": session}
 
 
+# His words reach the phone this long before they are heard there.
+_AHEAD = 0.7
+
+# What GPT-Live hears while the learner's phone is away, a tenth of a second at
+# a time: its input has to keep running (OpenAI's guide).
+_SILENCE_SECONDS = 0.1
+_SILENCE = json.dumps({
+    "type": "session.input_audio.append",
+    "audio": base64.b64encode(bytes(2 * int(SAMPLE_RATE * _SILENCE_SECONDS))).decode(),
+})
+
+
+def back_again(away: float, unheard: str) -> str:
+    """What the tutor is told when the learner's phone has lost its connection
+    for `away` seconds and is back in the call: `unheard` is what he said
+    meanwhile."""
+    gone = (f"The learner's connection was gone for about {max(1, round(away))} seconds "
+            "and is back. Don't greet them. In one short, light German sentence at their "
+            "level, say that they are back, then ")
+    if unheard:
+        return gone + ("say again, in the same simple words, what they couldn't hear: "
+                       f'"{unheard[-300:]}"')
+    return gone + "ask them to say their last sentence again: you may have missed what they said."
+
+
 async def relay(
-    app_ws: WebSocket,
+    app_ws: WebSocket | Line,
     settings: Settings,
     start: dict,
     on_event: Callable[[str], None] = lambda raw: None,
@@ -173,7 +212,7 @@ async def stop_brain(brain: LiveBrain, note: Callable[[str], None] = lambda s: N
 
 
 async def _pass_on(
-    app_ws: WebSocket,
+    app_ws: WebSocket | Line,
     upstream: websockets.ClientConnection,
     start: dict,
     on_event: Callable[[str], None],
@@ -227,6 +266,36 @@ async def _pass_on(
                 log.warning("brain failed to observe: %r", e, exc_info=True)
                 debug.note(f"BRAIN OBSERVE FAILED {e!r}")
 
+    said: deque[tuple[float, str]] = deque(maxlen=200)  # by him: when, what
+    silence: asyncio.Task | None = None
+
+    async def keep_silent() -> None:
+        with suppress(websockets.ConnectionClosed):
+            while True:
+                await upstream.send(_SILENCE)
+                await asyncio.sleep(_SILENCE_SECONDS)
+
+    def phone_gone() -> None:
+        nonlocal silence
+        debug.note("THE PHONE'S CONNECTION BROKE; he hears silence until it is back")
+        silence = asyncio.create_task(keep_silent())
+        if guard is not None:
+            guard.away()
+
+    async def phone_back(away: float) -> None:
+        if silence is not None:
+            silence.cancel()
+        since = time.monotonic() - away - _AHEAD
+        unheard = "".join(text for at, text in said if at >= since).strip()
+        log.info("the learner's phone is back in the call after %.1f s", away)
+        debug.note(f"THE PHONE IS BACK after {away:.1f} s; unheard: {unheard!r}")
+        if guard is not None:
+            guard.back()
+        await send_event(instructions(None, back_again(away, unheard)))
+
+    if isinstance(app_ws, Line):
+        app_ws.on_break, app_ws.on_return = phone_gone, phone_back
+
     async def app_to_openai() -> None:
         try:
             while True:
@@ -260,6 +329,8 @@ async def _pass_on(
             observe(raw)
             if guard is not None:
                 guard.observe(raw)
+            if _TUTOR_TEXT in raw and (event := parse(raw)) and event["type"] == _TUTOR_TEXT:
+                said.append((time.monotonic(), str(event.get("delta") or "")))
             if ours := _refusal_of_ours(raw):
                 log.warning("GPT-Live refused the brain's event %s", ours)
                 debug.note(f"KEPT FROM THE APP: the error about {ours}")
@@ -276,7 +347,7 @@ async def _pass_on(
         watch = asyncio.create_task(guard.run(send_event, send_app))
         tasks.append(watch)
     done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
-    for t in pending:
+    for t in (*pending, *([silence] if silence is not None else [])):
         t.cancel()
     if active is not brain:  # the relay stops the brain it was given
         await stop_brain(active, debug.note)
