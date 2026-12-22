@@ -117,6 +117,8 @@ def auth_user_ws(
     try:
         return verifier.verify(token)
     except AuthUnavailable:
-        raise WebSocketException(status.WS_1011_INTERNAL_ERROR, "sign-in check unavailable") from None
+        # As an HTTP answer: a socket closed before it is accepted reaches the
+        # phone as a 403, which means "sign in again" there.
+        raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, "sign-in check unavailable") from None
     except PermissionError:
         raise WebSocketException(status.WS_1008_POLICY_VIOLATION, "invalid token") from None

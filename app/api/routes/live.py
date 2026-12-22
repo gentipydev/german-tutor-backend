@@ -1,10 +1,11 @@
 import asyncio
 import logging
 from collections.abc import Awaitable
+from contextlib import suppress
 from datetime import UTC, datetime
 from typing import Annotated, TypeVar
 
-from fastapi import APIRouter, Depends, WebSocket, status
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect, status
 
 from app.api.deps import current_learner_ws
 from app.brain.base import FallbackBrain, LiveBrain
@@ -39,8 +40,16 @@ log = logging.getLogger(__name__)
 
 T = TypeVar("T")
 
-# How long a session waits for the learner's records before starting without.
+# What a send or a close raises once the phone has hung up: no error of ours.
+_GONE = (WebSocketDisconnect, RuntimeError)
+
+# How long a session waits for the learner's records, and for its own row in
+# the database, before starting without.
 LOAD_TIMEOUT = 2.0
+
+# What the app hears when a call fails. Why it failed is only in the log.
+CALL_FAILED = {"type": "error", "error": {
+    "code": "upstream", "message": "The conversation could not be started or was cut off."}}
 
 
 @router.websocket("/live")
@@ -105,31 +114,32 @@ async def live(
         limit_seconds=plan.limit_seconds))
 
     await websocket.accept()
-    await recorder.start()
-    if plan.limited or mission:
-        await _tell_limits(websocket, plan, allowance, recorder, on_topic)
+    try:
+        await asyncio.wait_for(recorder.start(), LOAD_TIMEOUT)
+    except Exception:
+        log.warning("could not record the session in time; going on without", exc_info=True)
     brain = _brain_for(brains, learner, history, memory, recorder, mission)
     # A call with limits has its guard; a mission has one too, for its result.
     guard = CallGuard(plan) if plan.limited or mission else None
     reason = "error"
     try:
+        if plan.limited or mission:
+            await _tell_limits(websocket, plan, allowance, recorder, on_topic)
         reason = await relay(websocket, settings, start, recorder.observe, brain=brain,
                              guard=guard)
-    except Exception as e:  # upstream refused, network, ...
+    except WebSocketDisconnect:  # the phone hung up before the call began
+        reason = "client"
+    except Exception:  # upstream refused, network, ...
         log.exception("live session failed")
-        await websocket.send_json(
-            {"type": "error", "error": {"code": "upstream", "message": str(e)}}
-        )
+        with suppress(*_GONE):
+            await websocket.send_json(CALL_FAILED)
     finally:
         result = _result(on_topic, guard) if mission else None
         # Shielded so the session is closed off, and its review started, even
         # if this task is cancelled.
         await asyncio.shield(_close_off(brain, recorder, reason, reviews, result,
                                         topics, learner, on_topic))
-        try:
-            await websocket.close(status.WS_1000_NORMAL_CLOSURE)
-        except RuntimeError:
-            pass
+        await _hang_up(websocket)
 
 
 async def _load(what: str, loading: Awaitable[T], fallback: T) -> T:
@@ -161,10 +171,12 @@ async def _refuse(websocket: WebSocket, allowance: Allowance) -> None:
     await websocket.accept()
     await websocket.send_json({"type": "call.refused", "reason": "allowance",
                                "allowance": allowance.model_dump(mode="json")})
-    try:
+    await _hang_up(websocket)
+
+
+async def _hang_up(websocket: WebSocket) -> None:
+    with suppress(*_GONE):
         await websocket.close(status.WS_1000_NORMAL_CLOSURE)
-    except RuntimeError:
-        pass
 
 
 async def _tell_limits(websocket: WebSocket, plan: CallPlan, allowance: Allowance,

@@ -285,7 +285,11 @@ async def _pass_on(
         return watch.result()
     ended = "client" if client in done else "upstream"
     for t in done:
-        if (exc := t.exception()) and not isinstance(exc, websockets.ConnectionClosed):
+        exc = t.exception()
+        if isinstance(exc, WebSocketDisconnect):  # noticed while sending to the phone
+            debug.note(f"APP GONE code={exc.code}")
+            ended = "client"
+        elif exc and not isinstance(exc, websockets.ConnectionClosed):
             log.warning("live relay ended: %r", exc)
             debug.note(f"RELAY FAILED {exc!r}")
             ended = "error"

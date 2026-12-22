@@ -106,12 +106,13 @@ class SessionRecorder:
     async def start(self) -> None:
         try:
             async with self._sessions() as db, db.begin():
-                self._id = await db.scalar(
+                made = await db.scalar(
                     insert(TutorSessionRow).values(**self._row).returning(TutorSessionRow.id)
                 )
         except Exception:
             log.exception("could not record the session; continuing without")
             return
+        self._id = made  # only now: given up on before this, there may be no row
         self._task = asyncio.create_task(self._flush_loop())
 
     def observe(self, raw: str) -> None:
