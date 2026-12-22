@@ -74,7 +74,7 @@ def test_the_database_gives_each_card_its_rev_and_each_of_its_pieces(sql_client,
                 for e in card["examples"]] == before["examples"]
         assert [{k: v for k, v in e.items() if k not in extra}
                 for e in card["exercises"]] == before["exercises"]
-    assert served == 72 + 144
+    assert served == 84 + 168
     # An app that can't draw a card's example gets no card; one that can't draw
     # a build gets the cards without builds.
     none = sql_client.get("/v1/content/grammar", headers=bearer(make_token(NOBODY)) | {

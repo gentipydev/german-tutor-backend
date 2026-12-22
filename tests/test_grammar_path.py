@@ -54,7 +54,7 @@ def test_a_rule_whose_card_isnt_live_is_not_on_it(live, grammar_cards):
     grammar_cards.live = [c for c in grammar_cards.live if c.card.key != "gender.noun"]
     steps = live.get(PATH, headers=bearer() | NEW).json()["steps"]
     assert "gender.noun" not in {s["pattern"] for s in steps}
-    assert all("gender.noun" not in s["needs"] for s in steps) and len(steps) == 35
+    assert all("gender.noun" not in s["needs"] for s in steps) and len(steps) == 41
 
 
 def test_the_manifest_and_the_start_up_call_name_it_to_an_app_that_follows_it(live):

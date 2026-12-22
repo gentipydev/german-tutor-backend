@@ -1538,8 +1538,8 @@
     },
     {
       "key": "case.pronoun",
-      "rule_de": "Akkusativ: mich, dich, ihn. Dativ: mir, dir, ihm. Das Verb oder die Präposition entscheidet: Er sieht mich. Er hilft mir.",
-      "rule_en": "Accusative: mich, dich, ihn. Dative: mir, dir, ihm. The verb or the preposition decides: Er sieht mich. Er hilft mir.",
+      "rule_de": "Akkusativ (wen? was?): mich, dich, ihn, sie, es, uns, euch, sie. Dativ (wem?): mir, dir, ihm, ihr, ihm, uns, euch, ihnen. Höflich: Sie, Ihnen. Das Verb oder die Präposition entscheidet.",
+      "rule_en": "Accusative: mich, dich, ihn, sie, es, uns, euch, sie. Dative: mir, dir, ihm, ihr, ihm, uns, euch, ihnen. Polite: Sie, Ihnen. The verb or the preposition decides.",
       "examples": [
         {
           "de": "Er ruft mich an.",

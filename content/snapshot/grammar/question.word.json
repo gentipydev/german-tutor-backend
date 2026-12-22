@@ -1,7 +1,7 @@
 {
  "pattern_key": "question.word",
- "rule_de": "Eine W-Frage beginnt mit dem Fragewort: wer fragt nach der Person, was nach der Sache, wo nach dem Ort, wohin nach dem Ziel, wann nach der Zeit, wie nach der Art.",
- "rule_en": "A W-question starts with its question word: wer asks for a person, was for a thing, wo for a place, wohin for a destination, wann for a time, wie for how.",
+ "rule_de": "Das Fragewort steht am Anfang. Person: wer, wen, wem. Sache: was. Ort: wo, wohin, woher. Zeit: wann, wie lange, wie oft. Grund: warum. Menge: wie viel, wie viele. Name, Alter, Art und Weise: wie.",
+ "rule_en": "The question word comes first. Person: wer, wen, wem. Thing: was. Place: wo, wohin, woher. Time: wann, wie lange, wie oft. Reason: warum. Amount: wie viel, wie viele. Name, age, manner: wie.",
  "row": {
   "position": 1,
   "status": "published",
@@ -172,6 +172,92 @@
        {
         "t": "heute?",
         "id": "t"
+       }
+      ]
+     },
+     {
+      "en": "Why is Anna going to Berlin today?",
+      "chip": "Warum?",
+      "show": {
+       "de": "warum: der Grund",
+       "en": "warum: the reason",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Warum"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Warum",
+        "id": "w"
+       },
+       {
+        "t": "fährt",
+        "id": "v"
+       },
+       {
+        "t": "Anna",
+        "id": "s"
+       },
+       {
+        "t": "heute",
+        "id": "t"
+       },
+       {
+        "t": "nach",
+        "id": "n"
+       },
+       {
+        "t": "Berlin?",
+        "id": "o"
+       }
+      ]
+     },
+     {
+      "en": "How often does Anna go to Berlin?",
+      "chip": "Wie oft?",
+      "show": {
+       "de": "wie oft: einmal, zweimal …",
+       "en": "wie oft: once, twice …",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wie"
+        },
+        {
+         "at": 1,
+         "word": "oft"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Wie",
+        "id": "w"
+       },
+       {
+        "t": "oft",
+        "id": "f"
+       },
+       {
+        "t": "fährt",
+        "id": "v"
+       },
+       {
+        "t": "Anna",
+        "id": "s"
+       },
+       {
+        "t": "nach",
+        "id": "n"
+       },
+       {
+        "t": "Berlin?",
+        "id": "o"
        }
       ]
      }

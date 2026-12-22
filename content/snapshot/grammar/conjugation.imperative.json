@@ -3,7 +3,7 @@
  "rule_de": "Eine Bitte beginnt mit dem Verb. du: ohne du und ohne -st (Komm!). ihr: die ihr-Form ohne ihr (Kommt!). Sie: mit Sie (Kommen Sie!).",
  "rule_en": "A request starts with the verb. du: drop du and -st (Komm!). ihr: the ihr form without ihr (Kommt!). Sie: keep Sie (Kommen Sie!).",
  "row": {
-  "position": 15,
+  "position": 16,
   "status": "published",
   "owner": "repo"
  },

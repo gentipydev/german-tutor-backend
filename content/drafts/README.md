@@ -6,9 +6,10 @@ the new patterns are marked `draft=True` in `app/brain/catalog.py`, which keeps
 them out of everything but the checks on the drafts (`tests/test_drafts.py`
 holds all of that).
 
-- `grammar/<pattern>.json`: a card. Six are new; `question.word` and
-  `case.pronoun` are fuller versions of cards that are live (the same pieces and
-  ids, a rule that names every form, two more states in one scene).
+Nothing waits at the moment: the first eight were approved on 2026-12-22.
+
+- `grammar/<pattern>.json`: a card, new or a fuller version of one that is live
+  (then with the same pieces and ids).
 - `practice/<pattern>.jsonl`: its exercises, one to a line, as an import reads
   them (`catalog/IMPORT.md`).
 - `path.json`: where each new rule goes on the grammar path.
@@ -41,19 +42,21 @@ files only. Then:
 
 1. Renew what the tests know of the live content.
    For a new card:
-   - the number of cards, 36: `tests/test_grammar.py` (twice, and by level),
+   - the number of cards, 42: `tests/test_grammar.py` (twice, and by level),
      `tests/test_grammar_v2.py`, `tests/test_grammar_checks.py`,
      `tests/test_pieces_models.py` (twice; a card has 1 scene, 2 examples and 4
      exercises), `tests/test_pieces_service.py`, `tests/test_pieces_tools.py`
-     (252 there is 7 pieces for each card; with a new card at A0 the `position`
+     (294 there is 7 pieces for each card; with a new card at A0 the `position`
      further down goes up, too)
-   - one less, 35: `tests/test_grammar_path.py`
-   - patterns the tutor doesn't listen for, 10, and all patterns, 39:
+   - one less, 41: `tests/test_grammar_path.py`
+   - patterns the tutor doesn't listen for, 16, and all patterns, 45:
      `tests/test_brain_sql.py`
+   - the same numbers on a real database: `tests/integration/test_pieces_tools.py`,
+     `test_pieces_service_sql.py`, `test_serving_sql.py`
    - core rules of a level, if its step says `core`: `tests/test_grammar_checks.py`
 
-   For a fuller version of a live card (`question.word`, `case.pronoun`):
-   - its new rule text in `tests/snapshots/grammar_content_2026_12_18.json`
+   For a fuller version of a live card:
+   - its new rule text, if it is one of the first 26, in `tests/snapshots/grammar_content_2026_12_18.json`
 
    For both, what the apps get, byte for byte:
    `FREEZE=1 uv run pytest tests/test_frozen_answers.py tests/test_todays_app.py`

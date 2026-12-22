@@ -25,10 +25,10 @@ def test_catalog_keys_match_the_migration_check():
     assert all(KEY_RE.match(k) for k in KEYS)
     assert len(KEYS) == 29 and OTHER in KEYS
     assert all(p.category == k.split(".")[0] for k, p in CATALOG.items())
-    # Ten more are there for their grammar cards alone: the analyzer never
+    # Sixteen more are there for their grammar cards alone: the analyzer never
     # hears of them.
     beyond = {k for k, p in CATALOG.items() if not p.heard}
-    assert len(beyond) == 10 and not beyond & set(KEYS) and len(CATALOG) == 39
+    assert len(beyond) == 16 and not beyond & set(KEYS) and len(CATALOG) == 45
     # Descriptions are ours and go into prompts: no double quotes in them.
     assert not any('"' in p.description for p in CATALOG.values())
 

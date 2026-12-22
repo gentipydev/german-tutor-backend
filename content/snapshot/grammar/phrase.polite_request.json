@@ -1,0 +1,373 @@
+{
+ "pattern_key": "phrase.polite_request",
+ "rule_de": "So bittet man höflich: Ich hätte gern einen Tee. Ich möchte zahlen. Könnten Sie mir helfen? „Ich will“ klingt nicht höflich. Nach „hätte gern“ steht der Akkusativ.",
+ "rule_en": "To ask politely: Ich hätte gern einen Tee. Ich möchte zahlen. Könnten Sie mir helfen? Ich will doesn't sound polite. After hätte gern comes the accusative.",
+ "row": {
+  "position": 27,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.phrase.polite_request.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "I want a coffee.",
+      "chip": "ich will",
+      "show": {
+       "de": "Das klingt nicht höflich.",
+       "en": "That doesn't sound polite.",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "will"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "i"
+       },
+       {
+        "t": "will",
+        "id": "v"
+       },
+       {
+        "t": "einen",
+        "id": "e"
+       },
+       {
+        "t": "Kaffee.",
+        "id": "k"
+       }
+      ]
+     },
+     {
+      "en": "I'd like a coffee.",
+      "chip": "ich hätte gern",
+      "show": {
+       "de": "Höflich: ich hätte gern",
+       "en": "Polite: ich hätte gern",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "hätte"
+        },
+        {
+         "at": 2,
+         "word": "gern"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "i"
+       },
+       {
+        "t": "hätte",
+        "id": "v"
+       },
+       {
+        "t": "gern",
+        "id": "g"
+       },
+       {
+        "t": "einen",
+        "id": "e"
+       },
+       {
+        "t": "Kaffee.",
+        "id": "k"
+       }
+      ]
+     },
+     {
+      "en": "I'd like a coffee.",
+      "chip": "ich möchte",
+      "show": {
+       "de": "Auch höflich: ich möchte",
+       "en": "Polite too: ich möchte",
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "möchte"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "i"
+       },
+       {
+        "t": "möchte",
+        "id": "v"
+       },
+       {
+        "t": "einen",
+        "id": "e"
+       },
+       {
+        "t": "Kaffee.",
+        "id": "k"
+       }
+      ]
+     },
+     {
+      "en": "Could I have a coffee, please?",
+      "chip": "könnte ich",
+      "show": {
+       "de": "Sehr höflich: Könnte ich bitte …?",
+       "en": "Very polite: Könnte ich bitte …?",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Könnte"
+        },
+        {
+         "at": 2,
+         "word": "bitte"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Könnte",
+        "id": "v"
+       },
+       {
+        "t": "ich",
+        "id": "i"
+       },
+       {
+        "t": "bitte",
+        "id": "b"
+       },
+       {
+        "t": "einen",
+        "id": "e"
+       },
+       {
+        "t": "Kaffee",
+        "id": "k"
+       },
+       {
+        "t": "haben?",
+        "id": "h"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.phrase.polite_request.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "de": "Ich hätte gern zwei Brötchen.",
+    "en": "I'd like two rolls.",
+    "focus": [
+     "hätte",
+     "gern"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.phrase.polite_request.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "de": "Könnten Sie mir bitte helfen?",
+    "en": "Could you help me, please?",
+    "focus": [
+     "Könnten",
+     "bitte"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.phrase.polite_request.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "en": "I'd like a loaf of bread, please.",
+    "show": {
+     "de": "Höflich: ich hätte gern",
+     "en": "Polite: ich hätte gern",
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "hätte"
+      },
+      {
+       "at": 2,
+       "word": "gern"
+      }
+     ]
+    },
+    "options": [
+     "hätte",
+     "habe",
+     "hatte"
+    ],
+    "sentence": "Ich ___ gern ein Brot, bitte."
+   }
+  },
+  {
+   "id": "grammar.phrase.polite_request.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "en": "Could you help me, please?",
+    "show": {
+     "de": "Höflich: Könnten Sie …?",
+     "en": "Polite: Könnten Sie …?",
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Sie"
+      },
+      {
+       "at": 0,
+       "word": "Könnten"
+      }
+     ]
+    },
+    "options": [
+     "Könnten",
+     "Konnten",
+     "Könnte"
+    ],
+    "sentence": "___ Sie mir bitte helfen?"
+   }
+  },
+  {
+   "id": "grammar.phrase.polite_request.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "en": "I'd like a tea.",
+    "show": {
+     "de": "Höflich: ich hätte gern",
+     "en": "Polite: ich hätte gern",
+     "sign": "light",
+     "words": [
+      {
+       "at": 1,
+       "word": "hätte"
+      },
+      {
+       "at": 2,
+       "word": "gern"
+      }
+     ]
+    },
+    "prompt": "Was klingt höflich?",
+    "options": [
+     "Ich hätte gern einen Tee.",
+     "Ich will einen Tee.",
+     "Einen Tee!"
+    ]
+   }
+  },
+  {
+   "id": "grammar.phrase.polite_request.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "en": "Could you help me?",
+    "show": {
+     "de": "Könnten Sie …? Das zweite Verb steht am Ende.",
+     "en": "Könnten Sie …? The second verb is at the end.",
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "Könnten"
+      },
+      {
+       "at": 3,
+       "word": "helfen"
+      }
+     ]
+    },
+    "tiles": [
+     "Sie",
+     "mir",
+     "helfen"
+    ],
+    "sentence": "Könnten ___ ___ ___?"
+   }
+  }
+ ]
+}

@@ -1,0 +1,380 @@
+{
+ "pattern_key": "negation.nicht_position",
+ "rule_de": "„nicht“ steht meist am Ende: Ich arbeite heute nicht. Es steht aber vor Adjektiven, vor dem zweiten Verb und meist vor Präpositionen: Das ist nicht gut. Ich kann nicht kommen. Er ist nicht in Wien.",
+ "rule_en": "nicht usually comes at the end: Ich arbeite heute nicht. But it goes before adjectives, before the second verb and usually before prepositions: Das ist nicht gut. Ich kann nicht kommen. Er ist nicht in Wien.",
+ "row": {
+  "position": 25,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.negation.nicht_position.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_position"
+   },
+   "data": {
+    "pin": "n",
+    "frames": [
+     {
+      "en": "I'm not working today.",
+      "chip": "arbeiten",
+      "show": {
+       "de": "„nicht“ steht am Ende.",
+       "en": "nicht is at the end.",
+       "sign": "place",
+       "words": [
+        {
+         "at": 3,
+         "tag": "Ende",
+         "word": "nicht"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "i"
+       },
+       {
+        "t": "arbeite",
+        "id": "v"
+       },
+       {
+        "t": "heute",
+        "id": "h"
+       },
+       {
+        "t": "nicht.",
+        "id": "n"
+       }
+      ]
+     },
+     {
+      "en": "I'm not tired today.",
+      "chip": "müde",
+      "show": {
+       "de": "Vor dem Adjektiv: nicht müde",
+       "en": "Before the adjective: nicht müde",
+       "sign": "link",
+       "words": [
+        {
+         "at": 3,
+         "word": "nicht"
+        },
+        {
+         "at": 4,
+         "word": "müde"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "i"
+       },
+       {
+        "t": "bin",
+        "id": "v"
+       },
+       {
+        "t": "heute",
+        "id": "h"
+       },
+       {
+        "t": "nicht",
+        "id": "n"
+       },
+       {
+        "t": "müde.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "I'm not going to Cologne today.",
+      "chip": "nach Köln",
+      "show": {
+       "de": "Vor der Präposition: nicht nach Köln",
+       "en": "Before the preposition: nicht nach Köln",
+       "sign": "link",
+       "words": [
+        {
+         "at": 3,
+         "word": "nicht"
+        },
+        {
+         "at": 4,
+         "word": "nach"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "i"
+       },
+       {
+        "t": "fahre",
+        "id": "v"
+       },
+       {
+        "t": "heute",
+        "id": "h"
+       },
+       {
+        "t": "nicht",
+        "id": "n"
+       },
+       {
+        "t": "nach",
+        "id": "p"
+       },
+       {
+        "t": "Köln.",
+        "id": "x"
+       }
+      ]
+     },
+     {
+      "en": "I can't come today.",
+      "chip": "kommen",
+      "show": {
+       "de": "Vor dem zweiten Verb: nicht kommen",
+       "en": "Before the second verb: nicht kommen",
+       "sign": "link",
+       "words": [
+        {
+         "at": 3,
+         "word": "nicht"
+        },
+        {
+         "at": 4,
+         "word": "kommen"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Ich",
+        "id": "i"
+       },
+       {
+        "t": "kann",
+        "id": "v"
+       },
+       {
+        "t": "heute",
+        "id": "h"
+       },
+       {
+        "t": "nicht",
+        "id": "n"
+       },
+       {
+        "t": "kommen.",
+        "id": "x"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_position.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_position"
+   },
+   "data": {
+    "de": "Ich verstehe das nicht.",
+    "en": "I don't understand that.",
+    "focus": [
+     "nicht"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_position.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_position"
+   },
+   "data": {
+    "de": "Das Essen ist nicht teuer.",
+    "en": "The food isn't expensive.",
+    "focus": [
+     "nicht",
+     "teuer"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_position.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_position"
+   },
+   "data": {
+    "en": "I'm not coming today.",
+    "show": {
+     "de": "„nicht“ steht am Ende.",
+     "en": "nicht is at the end.",
+     "sign": "place",
+     "words": [
+      {
+       "at": 3,
+       "tag": "Ende",
+       "word": "nicht"
+      }
+     ]
+    },
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Ich komme heute nicht.",
+     "Ich nicht komme heute.",
+     "Ich heute nicht komme."
+    ]
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_position.choice.2",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_position"
+   },
+   "data": {
+    "en": "The room isn't big.",
+    "show": {
+     "de": "Vor dem Adjektiv: nicht groß",
+     "en": "Before the adjective: nicht groß",
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "nicht"
+      },
+      {
+       "at": 4,
+       "word": "groß"
+      }
+     ]
+    },
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Das Zimmer ist nicht groß.",
+     "Das Zimmer ist groß nicht.",
+     "Das Zimmer nicht ist groß."
+    ]
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_position.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_position"
+   },
+   "data": {
+    "en": "He can't swim.",
+    "show": {
+     "de": "Vor dem zweiten Verb: nicht schwimmen",
+     "en": "Before the second verb: nicht schwimmen",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "nicht"
+      },
+      {
+       "at": 3,
+       "word": "schwimmen"
+      }
+     ]
+    },
+    "tiles": [
+     "kann",
+     "nicht",
+     "schwimmen"
+    ],
+    "sentence": "Er ___ ___ ___."
+   }
+  },
+  {
+   "id": "grammar.negation.nicht_position.build.2",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "negation.nicht_position"
+   },
+   "data": {
+    "en": "We're not going to Berlin.",
+    "show": {
+     "de": "Vor der Präposition: nicht nach Berlin",
+     "en": "Before the preposition: nicht nach Berlin",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "nicht"
+      },
+      {
+       "at": 3,
+       "word": "nach"
+      }
+     ]
+    },
+    "tiles": [
+     "fahren",
+     "nicht",
+     "nach",
+     "Berlin"
+    ],
+    "sentence": "Wir ___ ___ ___ ___."
+   }
+  }
+ ]
+}

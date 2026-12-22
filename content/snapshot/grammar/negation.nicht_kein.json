@@ -3,7 +3,7 @@
  "rule_de": "kein verneint ein Nomen mit ein oder ohne Artikel: Ich habe kein Auto. Alles andere verneint nicht: Ich komme nicht.",
  "rule_en": "kein negates a noun with ein or without an article: Ich habe kein Auto. Everything else is negated with nicht: Ich komme nicht.",
  "row": {
-  "position": 9,
+  "position": 10,
   "status": "published",
   "owner": "repo"
  },
