@@ -3,7 +3,7 @@ release, and so it is personalised per learner: who they are, their level
 and goals, how they like to be taught, and what happened last time."""
 
 from collections.abc import Iterable
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime, timedelta
 
 from app.brain.base import quote
 from app.brain.catalog import worth_pointing_out
@@ -13,6 +13,7 @@ from app.learners.schemas import (
     Address,
     CefrLevel,
     Corrections,
+    Exam,
     ExplanationAmount,
     Goal,
     History,
@@ -124,9 +125,15 @@ _STYLES = {
 }
 
 _EXAMS = {
-    "goethe": "Goethe-Zertifikat", "telc": "telc", "testdaf": "TestDaF",
-    "oesd": "ÖSD", "dsh": "DSH", "other": "a German exam",
+    Exam.DTZ: "the DTZ (Deutsch-Test für Zuwanderer, A2 to B1)",
+    Exam.GOETHE: "the Goethe-Zertifikat exam", Exam.TELC: "the telc exam",
+    Exam.TESTDAF: "the TestDaF exam", Exam.OESD: "the ÖSD exam",
+    Exam.DSH: "the DSH exam", Exam.OTHER: "a German exam",
 }
+
+# An exam this close is on their mind: the app's daily plan turns to it then
+# too (german-tutor-mobile/lib/course/personal_order.dart, examSoon).
+EXAM_SOON = timedelta(weeks=8)
 
 _PACE = {
     Pace.SLOW: "Speak slowly and clearly, with short pauses between phrases.",
@@ -209,7 +216,7 @@ def instructions_for(
     sections = [
         _who(tutor),
         _BASE.format(german="mostly simple" if learner.level in UP_TO_B1 else "natural"),
-        _about(learner),
+        _about(learner, now, is_mission(topic, mission)),
         _teaching(learner, is_mission(topic, mission)),
         _memory(memory, learner),
         _continuity(history, now, tutor),
@@ -438,7 +445,7 @@ def greeting_for(
     )
 
 
-def _about(learner: Learner) -> str:
+def _about(learner: Learner, now: datetime | None = None, mission: bool = False) -> str:
     lines = ["About the learner:"]
     formal = learner.address == Address.SIE
     if learner.display_name:
@@ -467,8 +474,12 @@ def _about(learner: Learner) -> str:
         )
     if hint := _placement_hint(learner):
         lines.append(f"- {hint}")
-    if aim := _aim(learner):
+    today = (now or datetime.now(UTC)).date()
+    if aim := _aim(learner, today):
         lines.append(f"- {aim}")
+    # (Not within a role play: there the tutor is someone else.)
+    if not mission and (soon := _exam_soon(learner, today)):
+        lines.append(f"- {soon}")
     if learner.goals:
         goals = [_GOALS[g] for g in learner.goals]
         text = goals[0] + (f" (also {', '.join(goals[1:])})" if goals[1:] else "")
@@ -502,16 +513,41 @@ def _placement_hint(learner: Learner) -> str | None:
     )
 
 
-def _aim(learner: Learner) -> str | None:
+def _aim(learner: Learner, today: date) -> str | None:
     parts = []
     if learner.target_level:
         parts.append(f"reach {learner.target_level}")
     if learner.exam:
-        parts.append(f"pass the {_EXAMS[learner.exam]} exam")
+        parts.append(f"pass {_EXAMS[learner.exam]}")
     if not parts:
         return None
-    when = f" by {learner.target_date:%B %Y}" if learner.target_date else ""
+    # A date that has passed says nothing about when any more.
+    ahead = learner.target_date is not None and learner.target_date >= today
+    when = f" by {learner.target_date:%B %Y}" if ahead else ""
     return f"Their aim: {' and '.join(parts)}{when}."
+
+
+def _exam_soon(learner: Learner, today: date) -> str | None:
+    """Their exam within the next weeks: the tutor may bring it up, once."""
+    if not learner.exam or not learner.target_date:
+        return None
+    left = learner.target_date - today
+    if not timedelta(0) <= left <= EXAM_SOON:
+        return None
+    return (
+        f"Their exam is {_until(left.days)}. Mention it once in this conversation, "
+        "naturally, where it fits, and then leave it unless they come back to it. "
+        "If your notes from last time already mention it, wait until they bring it "
+        "up. Never promise that they will pass."
+    )
+
+
+def _until(days: int) -> str:
+    if days == 0:
+        return "today"
+    if days == 1:
+        return "tomorrow"
+    return f"in {days} days" if days < 14 else f"in about {round(days / 7)} weeks"
 
 
 def _corrections(learner: Learner, mission: bool) -> str:

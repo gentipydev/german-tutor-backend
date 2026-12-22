@@ -20,12 +20,13 @@ from app.brain.memory import UNLOADED, Today
 from app.learners.schemas import (
     Address,
     CefrLevel,
+    Exam,
     ExplanationAmount,
     Learner,
     Preferences,
 )
 from app.live.guard import ASK_IDLE, CLOSE_FREE, CLOSE_MISSION, CallGuard
-from app.live.mission import result_of, uses, phrase_words
+from app.live.mission import phrase_words, result_of, uses
 from app.live.relay import SPEAK_FIRST, relay, session_start
 from app.sessions.allowance import (
     CallPlan,
@@ -550,6 +551,13 @@ def test_the_mission_block_for_each_level_and_tutor(level, tutor):
     # The topic's one line of "Diskutier es live" is not there: the block is.
     assert "start a short role play on it" not in text
     assert text.startswith(f"You are {tutor.name},")
+
+
+def test_a_role_play_leaves_the_exam_out():
+    mia = learner().model_copy(update={
+        "exam": Exam.DTZ, "target_date": datetime.now(UTC).date() + timedelta(days=30)})
+    assert "Their exam is" in instructions_for(mia, topic=BAECKER)
+    assert "Their exam is" not in instructions_for(mia, topic=BAECKER, mission=True)
 
 
 @pytest.mark.parametrize("amount,expected", [
