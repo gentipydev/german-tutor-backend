@@ -1,13 +1,10 @@
 {
- "line": "Ich schenke dir jeden Tag zehn Minuten mit mir. Tipp einfach aufs Mikro!",
- "said": "Ich schenke dir jeden Tag zehn Minuten mit mir. Tipp einfach aufs Mikro!",
- "trimmed_ms": 880.8,
- "phase": 20,
- "raw_ms": 8800.0,
+ "line": "Ich schenke dir jede Woche zehn Minuten mit mir. Tipp einfach aufs Mikro!",
+ "said": "Ich schenke dir jede Woche zehn Minuten mit mir. Tipp einfach aufs Mikro!",
+ "trimmed_ms": 687.1,
+ "phase": 170,
+ "raw_ms": 8500.0,
  "chunks": [
-  2400,
-  2400,
-  2400,
   2400,
   2400,
   2400,
@@ -103,88 +100,88 @@
  "delivery": "as a warm, glad little gift to someone you have just got to know, happy to give it, with a smile in your voice, in your usual calm speaking pitch: the first sentence as one smooth phrase with 'zehn Minuten' said clearly and warmly, a short, natural pause, then 'Tipp einfach aufs Mikro!' as a light, inviting nudge, never rushed, each word given its full length. Speak slowly, about 100 words a minute, unhurried and relaxed, as if you had all the time in the world, pronouncing every word clearly. Start the first word clearly and fully voiced, with no soft or breathy onset",
  "deltas": [
   {
-   "text": " Ich schen",
-   "start_ms": -480.8,
-   "end_ms": -280.8,
-   "audio_ms": 800
+   "text": " Ich",
+   "start_ms": -687.1,
+   "end_ms": -487.1,
+   "audio_ms": 600
   },
   {
-   "text": "ke",
-   "start_ms": -280.8,
-   "end_ms": -80.8,
-   "audio_ms": 1000
+   "text": " schenke",
+   "start_ms": -487.1,
+   "end_ms": -287.1,
+   "audio_ms": 700
   },
   {
    "text": " dir",
-   "start_ms": -80.8,
-   "end_ms": 119.2,
-   "audio_ms": 1200
+   "start_ms": -87.1,
+   "end_ms": 112.9,
+   "audio_ms": 1100
   },
   {
-   "text": " jeden",
-   "start_ms": 119.2,
-   "end_ms": 319.2,
-   "audio_ms": 1500
+   "text": " jede",
+   "start_ms": 112.9,
+   "end_ms": 312.9,
+   "audio_ms": 1300
   },
   {
-   "text": " Tag",
-   "start_ms": 319.2,
-   "end_ms": 519.2,
-   "audio_ms": 1700
+   "text": " Woche",
+   "start_ms": 712.9,
+   "end_ms": 912.9,
+   "audio_ms": 1800
   },
   {
    "text": " zehn",
-   "start_ms": 719.2,
-   "end_ms": 919.2,
+   "start_ms": 1112.9,
+   "end_ms": 1312.9,
    "audio_ms": 2200
   },
   {
    "text": " Minuten",
-   "start_ms": 1119.2,
-   "end_ms": 1319.2,
-   "audio_ms": 2500
+   "start_ms": 1712.9,
+   "end_ms": 1912.9,
+   "audio_ms": 2800
   },
   {
    "text": " mit",
-   "start_ms": 1519.2,
-   "end_ms": 1719.2,
-   "audio_ms": 2900
+   "start_ms": 2112.9,
+   "end_ms": 2312.9,
+   "audio_ms": 3200
   },
   {
    "text": " mir.",
-   "start_ms": 2119.2,
-   "end_ms": 2319.2,
-   "audio_ms": 3300
+   "start_ms": 2512.9,
+   "end_ms": 2712.9,
+   "audio_ms": 3500
   },
   {
    "text": " Tipp",
-   "start_ms": 4319.2,
-   "end_ms": 4519.2,
-   "audio_ms": 5200
+   "start_ms": 4112.9,
+   "end_ms": 4312.9,
+   "audio_ms": 4300
   },
   {
    "text": " einfach",
-   "start_ms": 4719.2,
-   "end_ms": 4919.2,
-   "audio_ms": 5400
+   "start_ms": 4512.9,
+   "end_ms": 4712.9,
+   "audio_ms": 4400
   },
   {
    "text": " aufs",
-   "start_ms": 5519.2,
-   "end_ms": 5719.2,
-   "audio_ms": 6000
+   "start_ms": 5112.9,
+   "end_ms": 5312.9,
+   "audio_ms": 5000
   },
   {
    "text": " Mikro",
-   "start_ms": 5719.2,
-   "end_ms": 5919.2,
-   "audio_ms": 6200
+   "start_ms": 5512.9,
+   "end_ms": 5712.9,
+   "audio_ms": 5300
   },
   {
    "text": "!",
-   "start_ms": 6319.2,
-   "end_ms": 6519.2,
-   "audio_ms": 6600
+   "start_ms": 5912.9,
+   "end_ms": 6112.9,
+   "audio_ms": 5800
   }
  ]
 }
