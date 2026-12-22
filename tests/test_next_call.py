@@ -1,0 +1,299 @@
+"""The tutor's next call: the time a learner means, what is kept and sent to
+the app, the question in the notification, and how the next call opens."""
+
+import asyncio
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+from zoneinfo import ZoneInfo
+
+import pytest
+
+from app.brain import next_call
+from app.brain.desk import CallRequest, DelegationRequest, DeskTiming
+from app.brain.next_call import CallQuestion, CallTime, about_a_call, question_of, time_of
+from app.brain.repository import InMemoryMemories
+from app.brain.session import LiveSessionBrain, NextCalls
+from app.learners.repository import happened
+from app.learners.schemas import CefrLevel, History, Learner
+from app.live.guard import OFFER_CALL, CallGuard
+from app.live.relay import session_start
+from app.core.config import get_settings
+from app.main import app
+from app.sessions.allowance import CallPlan
+from app.tutor.persona import greeting_for, instructions_for
+from tests.conftest import FakeTextModel, RecordingBrain, settings
+from tests.test_calls import _call, fake_relay  # noqa: F401
+from tests.test_brain_desk import RECORDS, Upstream, delegation, said, settled
+
+BERLIN = ZoneInfo("Europe/Berlin")
+# A Tuesday, 15:00 in Berlin.
+NOW = datetime(2026, 12, 22, 14, 0, tzinfo=UTC)
+MIA = Learner(id=uuid4(), display_name="Mia", level=CefrLevel.A2, timezone="Europe/Berlin")
+FAST = DeskTiming(settle=0.01, classify=0.2, deadline=0.4, busy_after=0.3, repeat_window=2.0,
+                  save_grace=0.1)
+
+
+def wish(**kw) -> CallTime:
+    return CallTime(**{k: kw.get(k) for k in CallTime.model_fields})
+
+
+def local(w: CallTime, now: datetime = NOW, zone: ZoneInfo = BERLIN) -> str:
+    at = time_of(w, now, zone)
+    return at if isinstance(at, str) else f"{at.astimezone(zone):%a %d %H:%M}"
+
+
+# ---- The time they mean ------------------------------------------------------
+
+@pytest.mark.parametrize(("said_so", "at"), [
+    (wish(in_days=1, hour=6), "Wed 23 18:00"),  # "morgen um sechs"
+    (wish(in_days=1, hour=6, half_of_day="am"), "Wed 23 06:00"),
+    (wish(in_days=1, hour=9), "Wed 23 09:00"),
+    (wish(in_days=1, hour=9, half_of_day="pm"), "Wed 23 21:00"),
+    (wish(in_days=1, hour=18, minute=30), "Wed 23 18:30"),
+    (wish(in_days=0, hour=8), "Tue 22 20:00"),  # eight this morning is over
+    (wish(hour=6), "Tue 22 18:00"),
+    (wish(hour=14), "Wed 23 14:00"),  # over today: tomorrow
+    (wish(in_minutes=60), "Tue 22 16:00"),
+    (wish(weekday="friday", hour=12), "Fri 25 12:00"),
+    (wish(weekday="tuesday", hour=18), "Tue 22 18:00"),
+    (wish(weekday="tuesday", hour=13), "Tue 29 13:00"),  # today's is over: next week
+    (wish(in_days=1, hour=24), "Wed 23 00:00"),
+    (wish(in_days=1, hour=12), "Wed 23 12:00"),
+])
+def test_the_time_they_mean(said_so, at):
+    assert local(said_so) == at
+
+
+@pytest.mark.parametrize(("said_so", "answer"), [
+    (None, "time of day is missing"),
+    (wish(in_days=1), "time of day is missing"),
+    (wish(in_days=1, hour=31), "time of day is missing"),
+    (wish(in_days=0, hour=14), "already passed"),
+    (wish(in_minutes=1), "already passed"),
+    (wish(in_days=40, hour=9), "two weeks"),
+    (wish(in_minutes=60 * 24 * 60), "two weeks"),
+])
+def test_no_call_without_a_time_that_can_be(said_so, answer):
+    assert answer in time_of(said_so, NOW, BERLIN)
+
+
+def test_the_clock_time_stays_when_the_clocks_change():
+    saturday = datetime(2026, 3, 28, 14, 0, tzinfo=UTC)  # summer time begins that night
+    at = time_of(wish(in_days=1, hour=18), saturday, BERLIN)
+    assert at == datetime(2026, 3, 29, 16, 0, tzinfo=UTC)
+
+
+def test_what_is_about_a_call():
+    for text in ("Ruf mich morgen um sechs an!", "Kannst du mich anrufen?", "Call me tomorrow",
+                 "Soll ich mich morgen wieder melden, dich anrufen?", "Melde dich morgen"):
+        assert about_a_call(text), text
+    for text in ("Welche Fehler mache ich?", "Ich rufe.", "Was heißt Meldung?"):
+        assert not about_a_call(text), text
+
+
+# ---- In a conversation ---------------------------------------------------------
+
+def a_brain(model: FakeTextModel, memories: InMemoryMemories | None = None, *,
+            learner: Learner = MIA, calls: NextCalls | None = NextCalls()):
+    b = LiveSessionBrain(
+        learner=learner, history=History(sessions=1), memory=RECORDS,
+        session_id=uuid4(), repo=memories or InMemoryMemories(), model=model,
+        settings=settings(brain_enabled=True), timing=FAST, calls=calls, now=lambda: NOW)
+    return b, Upstream()
+
+
+def ask(b: LiveSessionBrain, up: Upstream, *questions: str) -> None:
+    async def go() -> None:
+        b.attach(up.send, up.send_app, up.note)
+        for i, question in enumerate(questions):
+            b.observe(said("tutor", "Das war schön. Soll ich dich wieder anrufen?"))
+            b.observe(said("learner", question))
+            b.observe(delegation(f"d{i}"))
+            await settled(b, 0.6)
+        await asyncio.sleep(0.05)
+        await b.detach()
+
+    asyncio.run(go())
+
+
+def request(intent: str, call: CallTime | None = None) -> CallRequest:
+    return CallRequest(intent=intent, word=None, call=call)
+
+
+def test_ruf_mich_morgen_um_sechs_an():
+    model = (FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=6)))
+             .reply(CallQuestion(question_de="Wie war das Kino?",
+                                 question_en="How was the cinema?")))
+    memories = InMemoryMemories()
+    b, up = a_brain(model, memories)
+    ask(b, up, "Ich gehe heute ins Kino. Ruf mich morgen um sechs an!")
+    at = datetime(2026, 12, 23, 17, 0, tzinfo=UTC)
+    [answer] = up.answers()
+    assert "tomorrow at 18:00" in answer and "Monday" not in answer
+    # The time at once, the question as soon as it is written.
+    assert up.app == [
+        {"type": "tutor.call", "at": at.isoformat(), "question_de": None, "question_en": None},
+        {"type": "tutor.call", "at": at.isoformat(), "question_de": "Wie war das Kino?",
+         "question_en": "How was the cinema?"}]
+    assert memories.calls[MIA.id] == (at, "Wie war das Kino?")
+    writes = model.calls[1]
+    assert "tomorrow at 18:00" in writes["instructions"] and "Kino" in writes["input"]
+
+
+def test_yes_to_the_offer_never_reads_as_a_question_about_mistakes():
+    """"üben" alone means the learner's mistakes; not when they agree on a call."""
+    model = FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=18)))
+    b, up = a_brain(model)
+    ask(b, up, "Ja, morgen um 18 Uhr, dann üben wir weiter.")
+    assert "is set for tomorrow at 18:00" in up.answers()[0]
+
+
+def test_without_a_time_he_asks_and_nothing_is_set():
+    b, up = a_brain(FakeTextModel().reply(request("plan_call", wish(in_days=1))),
+                    memories := InMemoryMemories())
+    ask(b, up, "Ruf mich morgen an!")
+    assert "time of day is missing" in up.answers()[0]
+    assert up.app == [] and memories.calls == {}
+
+
+def test_a_call_is_cancelled():
+    memories = InMemoryMemories()
+    memories.calls[MIA.id] = (NOW + timedelta(days=1), None)
+    b, up = a_brain(FakeTextModel().reply(request("cancel_call")), memories)
+    ask(b, up, "Ruf mich doch nicht an.")
+    assert up.answers() == [next_call.CANCELLED]
+    assert up.app == [{"type": "tutor.call", "at": None, "question_de": None,
+                       "question_en": None}]
+    assert memories.calls == {}
+
+
+def test_nothing_is_promised_that_isnt_kept():
+    memories = InMemoryMemories()
+    memories.fail = RuntimeError("away")
+    b, up = a_brain(FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=6))),
+                    memories)
+    ask(b, up, "Ruf mich morgen um sechs an!")
+    assert up.answers() == [next_call.NOT_KEPT] and up.app == []
+
+
+def test_no_model_no_promise():
+    b, up = a_brain(FakeTextModel())
+    ask(b, up, "Ruf mich morgen um sechs an!")
+    assert up.answers() == [next_call.NOT_KEPT] and up.app == []
+
+
+def test_without_a_time_zone_no_call():
+    b, up = a_brain(FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=6))),
+                    learner=MIA.model_copy(update={"timezone": None}))
+    ask(b, up, "Ruf mich morgen um sechs an!")
+    assert up.answers() == [next_call.NO_CLOCK] and up.app == []
+
+
+def test_he_says_so_when_the_minutes_may_be_gone_by_then():
+    monday = datetime(2026, 12, 27, 23, 0, tzinfo=UTC)
+    for days, moved in ((1, True), (7, False)):
+        model = FakeTextModel().reply(request("plan_call", wish(in_days=days, hour=18)))
+        b, up = a_brain(model, calls=NextCalls(minutes_back=monday))
+        ask(b, up, "Ruf mich dann an!")
+        assert ("the app moves the call to Monday" in up.answers()[0]) is moved
+
+
+def test_an_app_that_cant_call_gets_what_it_always_got():
+    model = FakeTextModel().reply(DelegationRequest(intent="other", word=None))
+    b, up = a_brain(model, calls=None)
+    ask(b, up, "Ruf mich morgen um sechs an!")
+    assert model.calls[0]["schema"] is DelegationRequest
+    assert "plan_call" not in model.calls[0]["instructions"]
+    assert up.app == []
+
+
+# ---- The question ---------------------------------------------------------------
+
+@pytest.mark.parametrize("de", [
+    None, "", "Das Kino war gut.", "Wie war dein Termin beim Arzt?",
+    "Wie geht es mit den Schulden?", "Hast du das Visum?", "Wie war es in der Kirche?",
+    "Wie war das und das und das und das und das und das und das?",
+])
+def test_what_never_stands_on_a_locked_phone(de):
+    assert question_of(CallQuestion(question_de=de, question_en="x")) is None
+
+
+def test_a_question_keeps_its_english_if_it_has_one():
+    assert question_of(CallQuestion(question_de=" Wie war  das Kino? ", question_en=None)) == (
+        "Wie war das Kino?", None)
+
+
+# ---- The prompt, and how the next call opens ----------------------------------------
+
+def test_only_an_app_that_can_call_hears_an_offer():
+    without = instructions_for(MIA, backend=True)
+    with_calls = instructions_for(MIA, backend=True, calls=True)
+    assert "Next call" not in without
+    assert with_calls.count("Next call:") == 2 and "offer once to call" in with_calls
+    assert "Next call" not in instructions_for(MIA, backend=False, calls=True)
+    start = session_start(settings(brain_enabled=True), MIA, calls=True)
+    assert "Next call" in start["session"]["instructions"]
+
+
+def test_the_agreed_call_opens_with_its_question():
+    h = History(sessions=2, call_at=NOW, call_question="Wie war das Kino?",
+                last_notes="Mia talked about films.")
+    for later in (timedelta(minutes=-20), timedelta(0), timedelta(days=5)):
+        text = greeting_for(MIA, h, now=NOW + later)
+        assert "agreed on last time" in text and "Wie war das Kino?" in text
+    for later in (timedelta(hours=-5), timedelta(days=9)):
+        assert "Willkommen zurück" in greeting_for(MIA, h, now=NOW + later)
+
+
+def test_an_agreed_call_happens_once():
+    agreed_in = NOW - timedelta(days=1)
+    assert not happened(NOW, agreed_in, agreed_in)
+    assert not happened(NOW, agreed_in, NOW - timedelta(hours=3))  # another one before it
+    assert happened(NOW, agreed_in, NOW - timedelta(minutes=10))
+    assert happened(NOW, agreed_in, NOW + timedelta(days=1))
+    # Agreed for in twenty minutes: the conversation it was agreed in isn't it.
+    assert not happened(NOW, NOW - timedelta(minutes=20), NOW - timedelta(minutes=20))
+
+
+# ---- The route and the guard ---------------------------------------------------------
+
+@pytest.mark.parametrize(("query", "can"), [
+    ("?can_call=1", True), ("", False), ("?can_call=1&topic=baecker&mode=mission", False)])
+def test_the_route_asks_the_app(client, fake_relay, query, can):  # noqa: F811
+    app.dependency_overrides[get_settings] = lambda: settings(brain_enabled=True)
+    _call(client, query)
+    instructions = fake_relay["start"]["session"]["instructions"]
+    assert ("Next call:" in instructions) is can
+    calls = RecordingBrain.instances[-1].built_with.get("calls")
+    assert (calls is not None) is can
+    if can:  # a free call can use up the week's ten minutes
+        assert calls.minutes_back is not None
+
+
+@pytest.mark.parametrize(("limit", "mode", "offer", "told"), [
+    (240, "free", True, True), (240, "free", False, False), (240, "mission", True, False),
+    (120, "free", True, False)])
+def test_near_the_end_he_hears_that_he_may_offer(limit, mode, offer, told):
+    clock = [0.0]
+    guard = CallGuard(CallPlan(mode=mode, limit_seconds=limit, ends_by="limit", closing=20),
+                      clock=lambda: clock[0], tick=0.001, tail=0.0, offer_call=offer)
+    sent = []
+
+    async def send(event):
+        sent.append(event)
+        return "nb_1"
+
+    async def to_app(event):
+        pass
+
+    async def go():
+        run = asyncio.create_task(guard.run(send, to_app))
+        for t in (limit - 100, limit - 80, limit - 50, limit + 1):
+            clock[0] = t
+            await asyncio.sleep(0.01)
+        await run
+
+    asyncio.run(go())
+    offers = [e for e in sent if e["content"] == OFFER_CALL]
+    assert len(offers) == (1 if told else 0)
+    assert all(e["type"] == "session.thinking.append" for e in offers)

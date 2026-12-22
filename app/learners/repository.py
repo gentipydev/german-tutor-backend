@@ -15,7 +15,7 @@ from app.core.db import get_sessionmaker, read_only
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.core.security import AuthUser
 from app.learners.models import LearnerRow
-from app.learners.schemas import History, Learner, LearnerPatch, first_name
+from app.learners.schemas import CALL_EARLY, History, Learner, LearnerPatch, first_name
 from app.sessions.models import TutorSessionRow, session_tutor
 from app.tutor.registry import TutorId
 
@@ -95,6 +95,9 @@ class SqlLearnerRepository:
             counts = (await db.execute(sessions_by_tutor_statement(learner_id))).all()
             last = (await db.execute(last_session_statement(learner_id))).first()
             notes = (await db.execute(last_notes_statement(learner_id))).first()
+            call = (await db.execute(agreed_call_statement(learner_id))).first()
+        if call and last and happened(call.next_call_at, call.started_at, last.started_at):
+            call = None
         by_tutor = {TutorId(r.tutor): r.sessions for r in counts}
         return History(
             sessions=sum(by_tutor.values()),
@@ -103,6 +106,8 @@ class SqlLearnerRepository:
             last_tutor=TutorId(last.tutor) if last else None,
             notes_tutor=TutorId(notes.tutor) if notes else None,
             by_tutor=by_tutor,
+            call_at=call.next_call_at if call else None,
+            call_question=call.next_question if call else None,
         )
 
     async def delete(self, learner_id: UUID) -> None:
@@ -130,6 +135,20 @@ def last_session_statement(learner_id: UUID):
             .where(s.learner_id == learner_id)
             .order_by(s.started_at.desc())
             .limit(1))
+
+
+def agreed_call_statement(learner_id: UUID):
+    s = TutorSessionRow
+    return (select(s.next_call_at, s.next_question, s.started_at)
+            .where(s.learner_id == learner_id, s.next_call_at.is_not(None))
+            .order_by(s.started_at.desc())
+            .limit(1))
+
+
+def happened(call_at: datetime, agreed_in: datetime, last: datetime) -> bool:
+    """Whether the learner's `last` conversation was the call agreed for
+    `call_at` in the one that started at `agreed_in`."""
+    return last > agreed_in and last >= call_at - CALL_EARLY
 
 
 def last_notes_statement(learner_id: UUID):

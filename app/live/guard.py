@@ -26,7 +26,7 @@ import asyncio
 import time
 from collections.abc import Awaitable, Callable
 
-from app.brain.base import instructions, parse
+from app.brain.base import instructions, parse, thinking
 from app.sessions.allowance import CallPlan
 from app.sessions.transcript import TranscriptAssembler
 
@@ -44,6 +44,13 @@ CLOSE_MISSION = (
 CLOSE_FREE = (
     "Time for today's conversation is nearly up. Close warmly now, in one short "
     "sentence in German at the learner's level, and say goodbye. Ask nothing more.")
+# So long before the end he hears that it is near: he can't see the clock, and
+# at the end there is no time left to agree on anything.
+OFFER_CALL_BEFORE = 90.0
+OFFER_CALL_FROM = 240.0  # no shorter call
+OFFER_CALL = (
+    "About a minute and a half is left. If the conversation is going well and you haven't "
+    "agreed on your next call yet, offer it once at the next natural pause.")
 ASK_IDLE = (
     "The learner has said nothing for a while. Ask once, kindly, in one short German "
     "question at the learner's level, whether they are still there and would like help. "
@@ -53,8 +60,10 @@ ASK_IDLE = (
 class CallGuard:
     def __init__(self, plan: CallPlan, *, clock: Callable[[], float] = time.monotonic,
                  tick: float = 0.25, quiet: float = 1.5, grace: float = 6.0,
-                 tail: float = 0.8) -> None:
+                 tail: float = 0.8, offer_call: bool = False) -> None:
         self.plan = plan
+        self._offer_call = (offer_call and plan.mode == "free"
+                            and (plan.limit_seconds or 0) >= OFFER_CALL_FROM)
         self._clock = clock
         self._tick = tick
         self._quiet = quiet  # his words quiet this long: he has finished
@@ -137,6 +146,10 @@ class CallGuard:
             now = self._clock()
             t = now - self.started
             if plan.limit_seconds is not None:
+                if self._offer_call and t >= plan.limit_seconds - OFFER_CALL_BEFORE:
+                    self._offer_call = False
+                    self.sent.append(OFFER_CALL)
+                    await send_event(thinking(None, OFFER_CALL))
                 if not self.nudged and t >= plan.limit_seconds - plan.closing:
                     self.nudged = True
                     await self._tell(send_event,

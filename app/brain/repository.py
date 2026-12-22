@@ -155,6 +155,14 @@ class MemoryRepository(Protocol):
         topics' "Merken"). With `idem`, done once: the same key answers with
         the same result."""
 
+    async def plan_call(self, learner_id: UUID, session_id: UUID | None,
+                        at: datetime | None, now: datetime) -> None:
+        """The learner's next call, agreed in this session (None: cancelled).
+        There is only one: any other still to come goes."""
+
+    async def call_question(self, session_id: UUID | None, question: str) -> None:
+        """What the tutor asks in the call agreed in this session."""
+
     async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
         """Findings (app/brain/analyzer.py `Finding`); a row already there is kept."""
 
@@ -339,6 +347,12 @@ def save_word_statement(learner_id: UUID, session_id: UUID | None, word: NewWord
     )
 
 
+def drop_calls_statement(learner_id: UUID, now: datetime):
+    s = TutorSessionRow
+    return (update(s).where(s.learner_id == learner_id, s.next_call_at > now)
+            .values(next_call_at=None, next_question=None))
+
+
 class SqlMemoryRepository:
     def __init__(self, sessions: async_sessionmaker[AsyncSession]) -> None:
         self._sessions = sessions
@@ -415,6 +429,22 @@ class SqlMemoryRepository:
             await remember(db, idem, stored_word(result))
         return result
 
+    async def plan_call(self, learner_id: UUID, session_id: UUID | None,
+                        at: datetime | None, now: datetime) -> None:
+        s = TutorSessionRow
+        async with self._sessions() as db, db.begin():
+            await db.execute(drop_calls_statement(learner_id, now))
+            if at is not None and session_id is not None:
+                await db.execute(
+                    update(s).where(s.id == session_id, s.learner_id == learner_id)
+                    .values(next_call_at=at, next_question=None))
+
+    async def call_question(self, session_id: UUID | None, question: str) -> None:
+        s = TutorSessionRow
+        async with self._sessions() as db, db.begin():
+            await db.execute(update(s)
+                             .where(s.id == session_id, s.next_call_at.is_not(None))
+                             .values(next_question=question))
 
     async def add_findings(self, session_id: UUID, learner_id: UUID, rows: list) -> None:
         if not rows:
@@ -595,6 +625,7 @@ class InMemoryMemories:
         self.saved: list[tuple[UUID, UUID | None, NewWord]] = []
         self.findings: dict[UUID, list[StoredFinding]] = {}  # session id -> rows
         self.reviews: dict[UUID, dict[str, Any]] = {}  # session id -> its review state
+        self.calls: dict[UUID, tuple[datetime, str | None]] = {}  # learner -> next call
         self._ids = 0
         self.keys = InMemoryKeys()
 
@@ -621,6 +652,18 @@ class InMemoryMemories:
     def _watched(self, learner_id: UUID) -> tuple[str, ...]:
         return watched_of(map(_pattern_state, self.patterns.get(learner_id, {}).values()),
                           datetime.now(UTC))
+
+    async def plan_call(self, learner_id: UUID, session_id: UUID | None,
+                        at: datetime | None, now: datetime) -> None:
+        await self._wait()
+        self.calls.pop(learner_id, None)
+        if at is not None:
+            self.calls[learner_id] = (at, None)
+
+    async def call_question(self, session_id: UUID | None, question: str) -> None:
+        await self._wait()
+        for learner_id, (at, _) in self.calls.items():
+            self.calls[learner_id] = (at, question)
 
     async def watched(self, learner_id: UUID) -> tuple[str, ...]:
         await self._wait()

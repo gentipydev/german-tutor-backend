@@ -21,7 +21,7 @@ from app.brain.base import FallbackBrain, LiveBrain
 from app.brain.memory import UNLOADED, LearnerMemory
 from app.brain.repository import MemoryRepository, get_memory_repo
 from app.brain.review import ReviewSpawner, get_review_spawner
-from app.brain.session import BrainFactory, get_brain_factory
+from app.brain.session import BrainFactory, NextCalls, get_brain_factory
 from app.content.topics import ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
 from app.learners.repository import LearnerRepository, get_learner_repo
@@ -87,6 +87,7 @@ async def live(
     can_resume: bool = False,
     resume: str | None = None,
     away: Annotated[float, Query(allow_inf_nan=False)] = 0,
+    can_call: bool = False,
 ) -> None:
     """`?tutor=emma`: who the app shows. It counts for this conversation over
     the saved choice, so the face and the voice are always the same person's,
@@ -115,7 +116,11 @@ async def live(
     `?can_resume=1` is told an id first (`call.line`). If its connection
     breaks, the call goes on for RESUME_WITHIN_SECONDS, and the app comes back
     to it with `?resume=<id>&away=<seconds without a word from us>`; a 410
-    says that the call is over."""
+    says that the call is over.
+
+    **The next call** (app/brain/next_call.py): with `?can_call=1` the app can
+    set a notification for the time the two agree on (`tutor.call`). Not in a
+    Sprechzeit, where the tutor plays a role."""
     if resume is not None:
         await _come_back(websocket, running.find(learner.id, resume), away)
         return
@@ -132,8 +137,9 @@ async def live(
     )
     mission = is_mission(on_topic, mode == "mission")
     kind: Mode = "mission" if mission else "free"
+    can_call = can_call and settings.brain_enabled and not mission
     start = session_start(settings, learner, history, memory, topic=on_topic,
-                          mission=mission)
+                          mission=mission, calls=can_call)
     topic_id = on_topic.id if on_topic else None
     row = session_row(learner, start, topic_id=topic_id, mode=kind,
                       review=settings.brain_enabled)
@@ -169,9 +175,12 @@ async def live(
             await _tell(line, {"type": "call.line", "id": line.id, "within": line.within})
         if plan.limited or mission:
             await _tell_limits(line, plan, allowance, recorder, on_topic)
-        brain = _brain_for(brains, learner, history, memory, recorder, mission)
+        calls = NextCalls(minutes_back=allowance.renews_at
+                          if plan.ends_by == "allowance" else None) if can_call else None
+        brain = _brain_for(brains, learner, history, memory, recorder, mission, calls)
         # A call with limits has its guard; a mission has one too, for its result.
-        guard = CallGuard(plan) if plan.limited or mission else None
+        guard = (CallGuard(plan, offer_call=can_call)
+                 if plan.limited or mission else None)
         reason = await relay(line, settings, start, recorder.observe, brain=brain,
                              guard=guard, replaced=replaced)
     except WebSocketDisconnect:  # the phone hung up before we answered it
@@ -269,7 +278,7 @@ def _result(topic: TopicContent | None, guard: CallGuard | None) -> dict | None:
 
 def _brain_for(
     brains: BrainFactory, learner: Learner, history: History, memory: object,
-    recorder: Recorder, mission: bool = False,
+    recorder: Recorder, mission: bool = False, calls: NextCalls | None = None,
 ) -> LiveBrain:
     """This session's brain; one that can't be built is replaced by the
     fallback, which still answers every delegation."""
@@ -277,6 +286,9 @@ def _brain_for(
         if mission:  # its whispers keep to the role play
             return brains(learner=learner, history=history, memory=memory,
                           session_id=recorder.session_id, mission=True)
+        if calls is not None:
+            return brains(learner=learner, history=history, memory=memory,
+                          session_id=recorder.session_id, calls=calls)
         return brains(
             learner=learner, history=history, memory=memory,
             session_id=recorder.session_id,
