@@ -8,10 +8,13 @@ watches the clock and the learner's words, and ends the call calmly.
   ours, so it shows a calm ending, never an error) and the call is closed.
   Its reason is the plan's `ends_by`: "limit" (the call's own) or
   "allowance" (what was left of the day).
-- **Idle:** with no words from the learner for `idle_ask` seconds the tutor
-  asks once whether they are still there (when they aren't speaking
-  themselves); after `idle_end` seconds the call ends with "idle". Words
-  from the learner start the count again, and the question may come again.
+- **Idle:** the learner's time to think begins with their own last word or
+  the tutor's, whichever is later: an explanation never uses it up. After
+  `idle_ask` seconds of it the tutor asks once whether they are still there;
+  after `idle_end` seconds the call ends with "idle". That question doesn't
+  begin the time again, and nor does a tutor who goes on talking to nobody
+  for longer than `idle_end`. Words from the learner do, and then the
+  question may come again.
 
 It also keeps the learner's turns, for the mission's result
 (app/live/mission.py). A call without limits has no guard: the relay runs
@@ -41,7 +44,8 @@ CLOSE_FREE = (
     "sentence in German at the learner's level, and say goodbye. Ask nothing more.")
 ASK_IDLE = (
     "The learner has said nothing for a while. Ask once, kindly, in one short German "
-    "question at the learner's level, whether they are still there. Then wait quietly.")
+    "question at the learner's level, whether they are still there and would like help. "
+    "Then wait quietly.")
 
 
 class CallGuard:
@@ -59,6 +63,7 @@ class CallGuard:
         self.started = clock()
         self._last_learner = self.started
         self._last_tutor: float | None = None
+        self._quiet_since = self.started  # the learner's time to think runs from here
         self._asked = False
         self.nudged = False
         self.ended: str | None = None
@@ -78,11 +83,14 @@ class CallGuard:
             return
         now = self._clock()
         if event.get("type") == _LEARNER:
-            self._last_learner = now
+            self._last_learner = self._quiet_since = now
             self._asked = False
             self._turns.add("learner", delta)
         elif event.get("type") == _TUTOR:
             self._last_tutor = now
+            if not self._asked:  # their "Bist du noch da?" gives no new time
+                most = self.plan.idle_end
+                self._quiet_since = now if most is None else min(now, self._last_learner + most)
             self._turns.add("tutor", delta)
 
     @property
@@ -120,7 +128,7 @@ class CallGuard:
                 if t >= plan.limit_seconds:
                     reason = plan.ends_by or "limit"
                     break
-            quiet = now - self._last_learner
+            quiet = now - self._quiet_since
             if plan.idle_end is not None and quiet >= plan.idle_end:
                 reason = "idle"
                 break

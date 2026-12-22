@@ -400,6 +400,115 @@ def test_the_learners_words_start_the_idle_count_again():
     assert _relay(Chatty([]), App(patience=5), guard) == "limit"  # never idle
 
 
+# ---- Time to think (the audit of 2026-12-22, item 6) -----------------------------------
+
+def _on_its_own_clock(monkeypatch, says, plan=None):
+    """The guard alone, with the seconds it really uses, on a clock that jumps:
+    `says(t)` gives the words of that quarter of a second, as (who, word). Returns
+    why and when the call ended, and when the tutor was told what."""
+    now = 0.0
+    told: list[tuple[float, str]] = []
+    guard = CallGuard(plan or CallPlan(mode="free", limit_seconds=600, ends_by="limit",
+                                       closing=20, idle_ask=30, idle_end=75),
+                      clock=lambda: now)
+
+    async def sleep(seconds: float) -> None:
+        nonlocal now
+        now += seconds
+        for who, word in says(now, told):
+            kind = "input" if who == "learner" else "output"
+            guard.observe(json.dumps({"type": f"session.{kind}_transcript.delta", "delta": word}))
+
+    async def send_event(event: dict) -> str:
+        told.append((now, event["content"]))
+        return "nb_1"
+
+    ended_at = 0.0
+
+    async def send_app(event: dict) -> None:
+        nonlocal ended_at
+        ended_at = now
+
+    monkeypatch.setattr("app.live.guard.asyncio.sleep", sleep)
+    reason = asyncio.run(guard.run(send_event, send_app))
+    return reason, ended_at, told
+
+
+def test_the_tutors_own_talking_does_not_use_up_their_time_to_think(monkeypatch):
+    """The learner asks something, the tutor explains for 20 seconds: the 30
+    seconds to think begin when the tutor has finished, and so do the 75."""
+    def says(t, told):
+        if t <= 1:
+            yield "learner", "Warum? "
+        elif 2 <= t <= 22:
+            yield "tutor", "weil "
+
+    reason, ended_at, told = _on_its_own_clock(monkeypatch, says)
+    assert [text for _, text in told] == [ASK_IDLE]
+    assert told[0][0] == pytest.approx(22 + 30, abs=0.5)
+    assert reason == "idle" and ended_at == pytest.approx(22 + 75, abs=0.5)
+
+
+def test_the_question_waits_for_the_tutor_in_a_call_without_an_idle_end(monkeypatch):
+    def says(t, told):
+        if 2 <= t <= 22:
+            yield "tutor", "weil "
+
+    plan = CallPlan(mode="free", limit_seconds=60, ends_by="limit", closing=0, idle_ask=30)
+    reason, _, told = _on_its_own_clock(monkeypatch, says, plan)
+    assert reason == "limit"
+    assert [round(at) for at, text in told if text == ASK_IDLE] == [52]
+
+
+def test_the_question_after_a_long_silence_offers_help():
+    """The tutor doesn't step into their silence by himself any more
+    (persona.py), so this question is also for a learner who is stuck."""
+    assert "whether they are still there" in ASK_IDLE and "would like help" in ASK_IDLE
+
+
+def test_asking_whether_they_are_there_does_not_keep_the_call_open(monkeypatch):
+    """The tutor's "Bist du noch da?" is no turn of theirs to wait after."""
+    def says(t, told):
+        if t <= 1:
+            yield "learner", "Hallo. "
+        elif told and told[0][0] + 1 <= t <= told[0][0] + 4:
+            yield "tutor", "Bist du noch da? "
+
+    reason, ended_at, told = _on_its_own_clock(monkeypatch, says)
+    assert [text for _, text in told] == [ASK_IDLE]
+    assert reason == "idle" and ended_at == pytest.approx(1 + 75, abs=0.5)
+
+
+def test_a_learner_who_answers_gets_the_whole_time_again(monkeypatch):
+    def says(t, told):
+        if t <= 1:
+            yield "learner", "Hallo. "
+        elif told and told[0][0] + 1 <= t <= told[0][0] + 3:
+            yield "tutor", "Bist du noch da? "
+        elif 40 <= t <= 41:
+            yield "learner", "Ja, Moment. "
+        elif 42 <= t <= 50:
+            yield "tutor", "Kein Problem. "
+
+    reason, ended_at, told = _on_its_own_clock(monkeypatch, says)
+    assert [round(at) for at, _ in told] == [31, 80]
+    assert reason == "idle" and ended_at == pytest.approx(50 + 75, abs=0.5)
+
+
+def test_a_tutor_talking_to_nobody_does_not_keep_the_call_open(monkeypatch):
+    """Whatever he goes on saying, two and a half minutes after the learner's
+    last word the call ends."""
+    def says(t, told):
+        if t <= 1:
+            yield "learner", "Hallo. "
+        elif t % 10 < 3:
+            yield "tutor", "Nimm dir Zeit. "
+
+    reason, ended_at, told = _on_its_own_clock(monkeypatch, says)
+    assert [text for _, text in told] == [ASK_IDLE]
+    assert reason == "idle" and ended_at <= 1 + 2 * 75 + 7
+
+
 def test_the_learner_hanging_up_ends_it_as_before():
     guard = _quick(CallPlan(mode="mission", limit_seconds=30, ends_by="limit",
                             closing=20))
