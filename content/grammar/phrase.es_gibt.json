@@ -1,7 +1,7 @@
 {
  "pattern_key": "phrase.es_gibt",
- "rule_de": "„Es gibt“ sagt, was da ist, immer in dieser Form: Es gibt einen Park, es gibt zwei Parks. Danach steht der Akkusativ. Verneint: Es gibt keinen Park.",
- "rule_en": "Es gibt says what is there, always in this form: Es gibt einen Park, es gibt zwei Parks. The accusative follows. Negated: Es gibt keinen Park.",
+ "rule_de": "„Es gibt“ sagt, was da ist. Die Form bleibt auch im Plural gleich: Es gibt einen Park, es gibt zwei Parks. Danach steht der Akkusativ. Verneint: Es gibt keinen Park.",
+ "rule_en": "Es gibt says what is there. It stays the same in the plural: Es gibt einen Park, es gibt zwei Parks. The accusative follows. Negated: Es gibt keinen Park.",
  "pieces": [
   {
    "id": "grammar.phrase.es_gibt.grammar.scene.1",
@@ -234,8 +234,8 @@
        "word": "es"
       }
      ],
-     "de": "es gibt: immer diese Form",
-     "en": "es gibt: always this form"
+     "de": "Einer oder viele: es gibt",
+     "en": "One or many: es gibt"
     }
    }
   },
@@ -312,7 +312,7 @@
      "eine",
      "Apotheke"
     ],
-    "en": "Where is there a chemist's?",
+    "en": "Where can I find a chemist's?",
     "show": {
      "sign": "light",
      "words": [

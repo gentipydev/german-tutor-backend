@@ -1,6 +1,7 @@
 [
  "conjugation.sein_haben",
  "question.word",
+ "pronoun.subject",
  "conjugation.ending",
  "conjugation.stem_change",
  "word_order.verb_second",
@@ -23,6 +24,10 @@
  "connector.main",
  "word_choice.false_friend",
  "word_choice.other",
+ "negation.nicht_position",
+ "phrase.es_gibt",
+ "phrase.polite_request",
+ "time.clock_date",
  "word_order.verb_final",
  "tense.choice",
  "tense.modal_past",
@@ -34,5 +39,6 @@
  "reflexive.pronoun",
  "adjective.ending",
  "article.dieser",
- "comparison.form"
+ "comparison.form",
+ "connector.adverb"
 ]

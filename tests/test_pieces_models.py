@@ -287,9 +287,9 @@ def test_every_grammar_card_of_today_is_a_valid_composition():
     from app.pieces.content import repo_cards
 
     cards = repo_cards()
-    assert len(cards) == 36
+    assert len(cards) == 42
     # A scene, two examples and four exercises each.
-    assert sum(len(c.pieces) for c in cards) == 36 + 72 + 144
+    assert sum(len(c.pieces) for c in cards) == 42 + 84 + 168
     GrammarFile.model_validate(GRAMMAR)  # the old file, by its own model
     for card in cards:
         pieces = [Piece(type=p.type, data=p.data, id=p.id, role=p.role) for p in card.pieces]

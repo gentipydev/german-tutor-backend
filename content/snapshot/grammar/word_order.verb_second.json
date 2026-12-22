@@ -3,7 +3,7 @@
  "rule_de": "Im Hauptsatz steht das Verb an Position 2. Davor steht genau ein Teil: das Subjekt, eine Zeit oder ein Ort.",
  "rule_en": "In a main clause the verb comes second. Exactly one part comes before it: the subject, a time or a place.",
  "row": {
-  "position": 4,
+  "position": 5,
   "status": "published",
   "owner": "repo"
  },

@@ -157,8 +157,8 @@ def test_a_piece_someone_else_owns_stops_the_seed(content):
 
 def test_the_snapshot_reads_back_what_it_wrote(tmp_path):
     known = snapshot.read(tools.SNAPSHOT)
-    assert len(known.topics) == 28 and len(known.cards) == 36 and not known.loose
-    assert len(known.pieces()) == 281 + 252
+    assert len(known.topics) == 28 and len(known.cards) == 42 and not known.loose
+    assert len(known.pieces()) == 281 + 294
     extra = copy.deepcopy(known)
     extra.loose["m.gap.x"] = snapshot.piece_entry({
         "id": "m.gap.x", "type": "gap", "v": 1, "data": GAP, "status": "draft",
@@ -166,14 +166,14 @@ def test_the_snapshot_reads_back_what_it_wrote(tmp_path):
     extra.loose["i.b1.gap.y"] = snapshot.piece_entry({
         "id": "i.b1.gap.y", "type": "gap", "v": 1, "data": GAP, "status": "draft",
         "owner": "import", "origin": "scraped", "batch": "b1", "licence": "CC0-1.0"})
-    assert snapshot.write(tmp_path, extra) == 28 + 36 + 2
+    assert snapshot.write(tmp_path, extra) == 28 + 42 + 2
     assert sorted(p.name for p in (tmp_path / "pieces").iterdir()) == ["b1.json", "manual.json"]
     back = snapshot.read(tmp_path)
     assert back.topics == known.topics and set(back.loose) == {"m.gap.x", "i.b1.gap.y"}
     assert back.cards == known.cards
     card = json.loads((tmp_path / "grammar" / "word_order.verb_second.json").read_text(
         encoding="utf-8"))
-    assert card["row"] == {"position": 4, "status": "published", "owner": "repo"}
+    assert card["row"] == {"position": 5, "status": "published", "owner": "repo"}
     assert [(p["id"], p["role"]) for p in card["pieces"]][:4] == [
         ("grammar.word_order.verb_second.grammar.scene.1", "scene"),
         ("grammar.word_order.verb_second.grammar.example.1", "example"),

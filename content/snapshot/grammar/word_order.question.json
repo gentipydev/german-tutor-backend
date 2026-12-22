@@ -3,7 +3,7 @@
  "rule_de": "Eine Ja/Nein-Frage beginnt mit dem Verb. In einer W-Frage steht das Verb an Position 2, direkt nach dem Fragewort.",
  "rule_en": "A yes/no question starts with the verb. In a W-question the verb comes second, right after the question word.",
  "row": {
-  "position": 5,
+  "position": 6,
   "status": "published",
   "owner": "repo"
  },

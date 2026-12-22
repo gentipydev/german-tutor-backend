@@ -1,0 +1,479 @@
+{
+ "pattern_key": "pronoun.subject",
+ "rule_de": "Pronomen stehen für Personen und Dinge. Aus „der“ wird „er“, aus „die“ wird „sie“, aus „das“ wird „es“. Zu Freunden, Familie und Kindern sagt man du und ihr, sonst Sie: Kommen Sie?",
+ "rule_en": "Pronouns stand for people and things. der becomes er, die becomes sie, das becomes es. Use du and ihr for friends, family and children, Sie for everybody else: Kommen Sie?",
+ "row": {
+  "position": 2,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "grammar.pronoun.subject.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "pronoun.subject"
+   },
+   "data": {
+    "frames": [
+     {
+      "en": "Max is here. He has time.",
+      "chip": "Max",
+      "show": {
+       "de": "Max: er",
+       "en": "Max: he",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Max"
+        },
+        {
+         "at": 3,
+         "word": "Er"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Max",
+        "id": "a"
+       },
+       {
+        "t": "ist",
+        "id": "v"
+       },
+       {
+        "t": "hier.",
+        "id": "x"
+       },
+       {
+        "t": "Er",
+        "id": "p"
+       },
+       {
+        "t": "hat",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "Anna is here. She has time.",
+      "chip": "Anna",
+      "show": {
+       "de": "Anna: sie",
+       "en": "Anna: she",
+       "sign": "link",
+       "words": [
+        {
+         "at": 0,
+         "word": "Anna"
+        },
+        {
+         "at": 3,
+         "word": "Sie"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Anna",
+        "id": "b"
+       },
+       {
+        "t": "ist",
+        "id": "v"
+       },
+       {
+        "t": "hier.",
+        "id": "x"
+       },
+       {
+        "t": "Sie",
+        "id": "p"
+       },
+       {
+        "t": "hat",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "Max and Anna are here. They have time.",
+      "chip": "Max und Anna",
+      "show": {
+       "de": "Max und Anna: sie",
+       "en": "Max and Anna: they",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Max"
+        },
+        {
+         "at": 2,
+         "word": "Anna"
+        },
+        {
+         "at": 5,
+         "word": "Sie"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Max",
+        "id": "a"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "Anna",
+        "id": "b"
+       },
+       {
+        "t": "sind",
+        "id": "v"
+       },
+       {
+        "t": "hier.",
+        "id": "x"
+       },
+       {
+        "t": "Sie",
+        "id": "p"
+       },
+       {
+        "t": "haben",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "Max and I are here. We have time.",
+      "chip": "Max und ich",
+      "show": {
+       "de": "Max und ich: wir",
+       "en": "Max and I: we",
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Max"
+        },
+        {
+         "at": 2,
+         "word": "ich"
+        },
+        {
+         "at": 5,
+         "word": "Wir"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Max",
+        "id": "a"
+       },
+       {
+        "t": "und",
+        "id": "u"
+       },
+       {
+        "t": "ich",
+        "id": "c"
+       },
+       {
+        "t": "sind",
+        "id": "v"
+       },
+       {
+        "t": "hier.",
+        "id": "x"
+       },
+       {
+        "t": "Wir",
+        "id": "p"
+       },
+       {
+        "t": "haben",
+        "id": "h"
+       },
+       {
+        "t": "Zeit.",
+        "id": "z"
+       }
+      ]
+     },
+     {
+      "en": "The table is here. It's new.",
+      "chip": "der Tisch",
+      "show": {
+       "de": "der Tisch: er",
+       "en": "der Tisch: er (it)",
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "Tisch"
+        },
+        {
+         "at": 4,
+         "word": "Er"
+        }
+       ]
+      },
+      "words": [
+       {
+        "t": "Der",
+        "id": "d"
+       },
+       {
+        "t": "Tisch",
+        "id": "t"
+       },
+       {
+        "t": "ist",
+        "id": "v"
+       },
+       {
+        "t": "hier.",
+        "id": "x"
+       },
+       {
+        "t": "Er",
+        "id": "p"
+       },
+       {
+        "t": "ist",
+        "id": "h"
+       },
+       {
+        "t": "neu.",
+        "id": "n"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.pronoun.subject.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "pronoun.subject"
+   },
+   "data": {
+    "de": "Das ist Anna. Sie kommt aus Wien.",
+    "en": "This is Anna. She's from Vienna.",
+    "focus": [
+     "Anna",
+     "Sie"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.pronoun.subject.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "pronoun.subject"
+   },
+   "data": {
+    "de": "Max und ich sind Freunde. Wir lernen Deutsch.",
+    "en": "Max and I are friends. We're learning German.",
+    "focus": [
+     "Max",
+     "ich",
+     "Wir"
+    ],
+    "motion": "light"
+   }
+  },
+  {
+   "id": "grammar.pronoun.subject.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "pronoun.subject"
+   },
+   "data": {
+    "en": "This is Tom. He's from Berlin.",
+    "show": {
+     "de": "Tom: er",
+     "en": "Tom: he",
+     "sign": "link",
+     "words": [
+      {
+       "at": 2,
+       "word": "Tom"
+      },
+      {
+       "at": 3,
+       "word": "Er"
+      }
+     ]
+    },
+    "options": [
+     "Er",
+     "Sie",
+     "Es"
+    ],
+    "sentence": "Das ist Tom. ___ kommt aus Berlin."
+   }
+  },
+  {
+   "id": "grammar.pronoun.subject.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "pronoun.subject"
+   },
+   "data": {
+    "en": "Anna and Tom are here. They have time.",
+    "show": {
+     "de": "Anna und Tom: sie",
+     "en": "Anna and Tom: they",
+     "sign": "light",
+     "words": [
+      {
+       "at": 0,
+       "word": "Anna"
+      },
+      {
+       "at": 2,
+       "word": "Tom"
+      },
+      {
+       "at": 5,
+       "word": "Sie"
+      }
+     ]
+    },
+    "options": [
+     "Sie",
+     "Er",
+     "Ihr"
+    ],
+    "sentence": "Anna und Tom sind hier. ___ haben Zeit."
+   }
+  },
+  {
+   "id": "grammar.pronoun.subject.gap.3",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "pronoun.subject"
+   },
+   "data": {
+    "en": "I'm tired.",
+    "show": {
+     "de": "ich bin",
+     "en": "ich goes with bin",
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Ich"
+      },
+      {
+       "at": 1,
+       "word": "bin"
+      }
+     ]
+    },
+    "options": [
+     "Ich",
+     "Du",
+     "Er"
+    ],
+    "sentence": "___ bin müde."
+   }
+  },
+  {
+   "id": "grammar.pronoun.subject.gap.4",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "pronoun.subject"
+   },
+   "data": {
+    "en": "Where's the key? It's here.",
+    "show": {
+     "de": "der Schlüssel: er",
+     "en": "der Schlüssel: er (it)",
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "Schlüssel"
+      },
+      {
+       "at": 4,
+       "word": "Er"
+      }
+     ]
+    },
+    "options": [
+     "Er",
+     "Sie",
+     "Es"
+    ],
+    "sentence": "Wo ist der Schlüssel? ___ ist hier."
+   }
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "pattern_key": "question.word",
- "rule_de": "Eine W-Frage beginnt mit dem Fragewort: wer fragt nach der Person, was nach der Sache, wo nach dem Ort, wohin nach dem Ziel, wann nach der Zeit, wie nach der Art.",
- "rule_en": "A W-question starts with its question word: wer asks for a person, was for a thing, wo for a place, wohin for a destination, wann for a time, wie for how.",
+ "rule_de": "Das Fragewort steht am Anfang. Person: wer, wen, wem. Sache: was. Ort: wo, wohin, woher. Zeit: wann, wie lange, wie oft. Grund: warum. Menge: wie viel, wie viele. Name, Alter, Art und Weise: wie.",
+ "rule_en": "The question word comes first. Person: wer, wen, wem. Thing: was. Place: wo, wohin, woher. Time: wann, wie lange, wie oft. Reason: warum. Amount: wie viel, wie viele. Name, age, manner: wie.",
  "pieces": [
   {
    "id": "grammar.question.word.grammar.scene.1",
@@ -161,6 +161,92 @@
        ],
        "de": "wohin: das Ziel",
        "en": "wohin: where to"
+      }
+     },
+     {
+      "chip": "Warum?",
+      "en": "Why is Anna going to Berlin today?",
+      "words": [
+       {
+        "id": "w",
+        "t": "Warum"
+       },
+       {
+        "id": "v",
+        "t": "fährt"
+       },
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "t",
+        "t": "heute"
+       },
+       {
+        "id": "n",
+        "t": "nach"
+       },
+       {
+        "id": "o",
+        "t": "Berlin?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Warum"
+        }
+       ],
+       "de": "warum: der Grund",
+       "en": "warum: the reason"
+      }
+     },
+     {
+      "chip": "Wie oft?",
+      "en": "How often does Anna go to Berlin?",
+      "words": [
+       {
+        "id": "w",
+        "t": "Wie"
+       },
+       {
+        "id": "f",
+        "t": "oft"
+       },
+       {
+        "id": "v",
+        "t": "fährt"
+       },
+       {
+        "id": "s",
+        "t": "Anna"
+       },
+       {
+        "id": "n",
+        "t": "nach"
+       },
+       {
+        "id": "o",
+        "t": "Berlin?"
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Wie"
+        },
+        {
+         "at": 1,
+         "word": "oft"
+        }
+       ],
+       "de": "wie oft: einmal, zweimal …",
+       "en": "wie oft: once, twice …"
       }
      }
     ]

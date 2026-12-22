@@ -156,7 +156,7 @@ def test_the_route_and_the_manifest(client2):
 
 def test_every_card_of_the_repo_is_served_with_its_scene_and_its_signs():
     body = json.loads(tools.app_grammar_v2(catalog()))
-    assert len(body["cards"]) == 36
+    assert len(body["cards"]) == 42
     for card in body["cards"]:
         frames = card["scene"]["frames"]
         assert 2 <= len(frames) <= 6, card["key"]

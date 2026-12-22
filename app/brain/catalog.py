@@ -231,34 +231,33 @@ _PATTERNS = [
                    "Tisch“, „diese Lampe“, „dieses Buch“."),
     # ---- Drafts: their cards wait for approval (scripts/drafts.py) ----
     MistakePattern("pronoun.subject", "the subject pronouns: ich, du, er, sie, es, wir, "
-                   "ihr, Sie", A0, heard=False, draft=True,
+                   "ihr, Sie", A0, heard=False,
                    label_de="ich, er, wir …",
                    description_de="Wörter für Personen und Dinge: „Das ist Tom. Er kommt "
                    "aus Berlin.“ „Der Tisch ist neu. Er ist schön.“"),
     MistakePattern("phrase.polite_request", "polite requests: 'ich hätte gern', 'ich "
-                   "möchte', 'könnten Sie'", A1, heard=False, draft=True,
+                   "möchte', 'könnten Sie'", A1, heard=False,
                    label_de="Höflich bitten: ich hätte gern",
                    description_de="So klingt eine Bitte höflich: „Ich hätte gern einen "
                    "Tee.“ „Könnten Sie mir helfen?“"),
     MistakePattern("phrase.es_gibt", "'es gibt' and the accusative: 'es gibt einen "
-                   "Park'", A1, heard=False, draft=True,
+                   "Park'", A1, heard=False,
                    label_de="es gibt",
                    description_de="„Es gibt“ sagt, was da ist, und bleibt immer gleich. "
                    "Danach steht der Akkusativ: „Hier gibt es einen Park.“"),
     MistakePattern("time.clock_date", "clock times and dates: 'um halb acht', 'am "
-                   "dritten Mai'", A1, heard=False, draft=True,
+                   "dritten Mai'", A1, heard=False,
                    label_de="Uhrzeit und Datum",
                    description_de="Die Uhrzeit steht mit um: „um halb acht“. Das Datum "
                    "steht mit am: „am dritten Mai“."),
     MistakePattern("negation.nicht_position", "where 'nicht' stands: at the end, but "
                    "before adjectives, prepositions and the second verb", A1, heard=False,
-                   draft=True,
                    label_de="Wo steht „nicht“?",
                    description_de="Meist am Ende: „Ich arbeite heute nicht.“ Aber vor "
                    "Adjektiven, vor dem zweiten Verb und meist vor Präpositionen: „Das ist "
                    "nicht gut.“"),
     MistakePattern("connector.adverb", "deshalb and trotzdem: the verb comes right after "
-                   "them", A2, heard=False, draft=True,
+                   "them", A2, heard=False,
                    label_de="deshalb und trotzdem",
                    description_de="Beide stehen oft auf Position 1, das Verb kommt gleich "
                    "danach: „Es regnet, deshalb bleibe ich hier.“"),

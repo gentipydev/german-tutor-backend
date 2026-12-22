@@ -374,7 +374,7 @@ def test_every_grammar_card_of_today_passes_the_backends_check():
     for card in repo_cards():
         store.add_card(card)
     done = asyncio.run(check_round(store, checker()))
-    assert (done.cards, done.cards_refused) == (36, 0)
+    assert (done.cards, done.cards_refused) == (42, 0)
     # (A prompt that quotes an English word is all the spelling warning finds.)
     warned = {key: {w["rule"] for w in c["check_report"]["warnings"]}
               for key, c in store.cards_.items() if c["check_report"]["warnings"]}

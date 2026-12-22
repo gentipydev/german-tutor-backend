@@ -3,7 +3,7 @@
  "rule_de": "und, aber, oder und denn verbinden zwei Hauptsätze. Sie zählen nicht mit, das Verb steht auf Position 2: Ich bleibe hier, denn ich bin müde.",
  "rule_en": "und, aber, oder and denn join two main clauses. They don't count as a place, so the verb stands second: Ich bleibe hier, denn ich bin müde.",
  "row": {
-  "position": 21,
+  "position": 22,
   "status": "published",
   "owner": "repo"
  },

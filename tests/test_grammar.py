@@ -35,9 +35,9 @@ def test_a_card_for_every_pattern_up_to_a2_and_no_other():
     keys = [c.key for c in grammar().cards]
     wanted = [k for k, p in CATALOG.items() if p.min_level in LEVELS]
     assert sorted(keys) == sorted(wanted)
-    assert len(keys) == len(set(keys)) == 36
+    assert len(keys) == len(set(keys)) == 42
     by_level = {lvl: sum(c.level == lvl for c in grammar().cards) for lvl in LEVELS}
-    assert by_level == {CefrLevel.A0: 2, CefrLevel.A1: 22, CefrLevel.A2: 12}
+    assert by_level == {CefrLevel.A0: 3, CefrLevel.A1: 26, CefrLevel.A2: 13}
     # In the order a learner meets them: a level's cards stand together.
     assert [c.level for c in grammar().cards] == sorted(
         (c.level for c in grammar().cards), key=LEVELS.index)
@@ -106,7 +106,7 @@ def test_the_set_is_served_with_its_version_as_etag(client):
     r = client.get("/v1/content/grammar", headers=bearer())
     assert r.status_code == 200, r.text
     body = r.json()
-    assert len(body["cards"]) == 36
+    assert len(body["cards"]) == 42
     assert body["version"] == version_of(grammar().cards) == grammar().version
     assert r.headers["etag"] == f'"{body["version"]}"'
     assert r.headers["cache-control"] == "private, max-age=3600"
