@@ -17,7 +17,7 @@ from app.brain.memory import (
     fold_words,
 )
 from app.brain.repository import InMemoryMemories, ReviewResult, StoredFinding
-from app.brain.review import Jobs, SessionReview, review_session, sweep
+from app.brain.review import Jobs, SentenceToSay, SessionReview, review_session, sweep
 from app.learners.schemas import CefrLevel, Learner
 from app.sessions.transcript import Turn
 from tests.conftest import FakeTextModel, settings
@@ -106,14 +106,16 @@ def finding(id_, seq, kind, key=None, confidence=None, **payload) -> StoredFindi
     return StoredFinding(id_, seq, 0, kind, key, payload, confidence)
 
 
-def verdict(rejected=(), level="A2", notes="Ask about her new job. Practise verb second.",
+def verdict(rejected=(), say_again=(), level="A2", notes="Ask about her new job. Practise verb second.",
             summary="Mia talked about pizza and books.",
             recap_de="Wir haben über Pizza und Bücher gesprochen. Nächstes Mal üben wir "
                      "das Verb an Position 2.",
             recap_en="We talked about pizza and books. Next time we'll practise the verb "
                      "in second place.") -> SessionReview:
     return SessionReview(summary=summary, notes_for_next_time=notes, recap_de=recap_de,
-                         recap_en=recap_en, rejected_findings=list(rejected), level=level)
+                         recap_en=recap_en, rejected_findings=list(rejected),
+                         say_again=[SentenceToSay(finding=i, sentence=s) for i, s in say_again],
+                         level=level)
 
 
 def analysis(*keys: str) -> ExchangeAnalysis:

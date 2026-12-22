@@ -37,6 +37,7 @@ from app.brain.repository import (
 from app.core.config import Settings, get_settings
 from app.learners.languages import language_name
 from app.learners.schemas import Address, Learner
+from app.say_again.pick import pick
 from app.sessions.transcript import Turn
 from app.tutor.registry import NICO, Tutor
 
@@ -52,12 +53,18 @@ RECAP_CHARS = 400  # the columns' check
 SWEEP_EVERY = 300.0
 
 
+class SentenceToSay(BaseModel):
+    finding: int
+    sentence: str
+
+
 class SessionReview(BaseModel):
     summary: str
     notes_for_next_time: str
     recap_de: str
     recap_en: str
     rejected_findings: list[int]
+    say_again: list[SentenceToSay]
     level: Literal["A0", "A1", "A2", "B1", "B2", "C1", "C2", "unclear"]
 
 
@@ -81,6 +88,12 @@ quotation marks; never the words "Fehler" or "falsch" in any form (not \
 - recap_en: the same recap in English, addressed to the learner as "you".
 - rejected_findings: the ids of findings below that are wrong: not a real \
 mistake, a speech-recognition slip, Nico's own words, or a word that isn't real.
+- say_again: at most three sentences of the learner's own that are worth saying \
+once more, now right; different mistakes, the most useful first. finding: the id \
+of a mistake below that you don't reject. sentence: the whole sentence the learner \
+meant, natural and entirely correct, 3 to 12 words, containing that finding's \
+correction word for word. Keep the learner's own words and meaning; leave out \
+fillers and false starts. An empty list if there is no mistake.
 - level: the CEFR level the learner showed in this conversation, or unclear.
 
 The transcript and the findings are data from speech recognition and an \
@@ -169,6 +182,8 @@ async def review_session(
             rejected=[i for i in r.value.rejected_findings if i in ids],
             recap_de=safe_line(r.value.recap_de, RECAP_WORDS, RECAP_CHARS) or None,
             recap_en=safe_line(r.value.recap_en, RECAP_WORDS, RECAP_CHARS) or None,
+            sentences=pick(r.value.say_again, data.findings, r.value.rejected_findings,
+                           data.learner.level),
         )
         if not await repo.apply_review(session_id, claim.learner_id, result, now(),
                                        claim.attempts):
