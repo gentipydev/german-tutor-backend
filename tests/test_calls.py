@@ -1,6 +1,7 @@
-"""Live calls with a purpose and a limit (the course, phase 3): the daily
-allowance, each call's limit, the idle guard, a unit's Sprechzeit (its
-instructions and its result), and the calm way a call ends or is refused.
+"""Live calls with a purpose and a limit (the course, phase 3): the
+allowance (its week: tests/test_weekly_minutes.py), each call's limit, the
+idle guard, a unit's Sprechzeit (its instructions and its result), and the
+calm way a call ends or is refused.
 Against stand-ins only: no model is ever called."""
 
 import asyncio
@@ -31,12 +32,12 @@ from app.sessions.allowance import (
     CallRecord,
     InMemoryCallLog,
     LoggedCall,
+    Used,
     allowance_for,
     allowance_of,
     call_statement,
-    day_of,
     plan_call,
-    used_statement,
+    week_of,
 )
 from app.topics.content import topics as authored
 from app.tutor.persona import instructions_for, mission_greeting
@@ -59,17 +60,12 @@ def sql(statement) -> str:
     return str(statement.compile(dialect=postgresql.dialect()))
 
 
-# ---- The day and its allowance ---------------------------------------------------
+def used(seconds: float) -> Used:
+    """So much of the week, all of it today."""
+    return Used(period=seconds, today=seconds)
 
-def test_the_day_is_the_learners_own_and_utc_without_a_timezone():
-    berlin = learner(timezone="Europe/Berlin")
-    start, end = day_of(berlin, datetime(2026, 12, 17, 23, 30, tzinfo=UTC))
-    # 23:30 UTC is already the 18th in Berlin.
-    assert start == datetime(2026, 12, 17, 23, 0, tzinfo=UTC)
-    assert end == datetime(2026, 12, 18, 23, 0, tzinfo=UTC)
-    start, _ = day_of(learner(), NOW)
-    assert start == datetime(2026, 12, 17, tzinfo=UTC)
 
+# ---- The allowance ---------------------------------------------------------------
 
 def test_what_a_call_used_counts_billed_seconds_then_the_wall_clock():
     who = uuid4()
@@ -81,39 +77,32 @@ def test_what_a_call_used_counts_billed_seconds_then_the_wall_clock():
         LoggedCall(who, NOW - timedelta(seconds=40), None, 30.0),
         # cut off long ago without a count: a minute
         LoggedCall(who, NOW - timedelta(hours=1), None, None),
-        # yesterday, and someone else's: not counted
-        LoggedCall(who, NOW - timedelta(days=1), NOW - timedelta(days=1) + timedelta(minutes=5), 300.0),
+        # last week, and someone else's: not counted
+        LoggedCall(who, NOW - timedelta(days=7), NOW - timedelta(days=7) + timedelta(minutes=5), 300.0),
         LoggedCall(uuid4(), NOW - timedelta(minutes=5), NOW, 300.0),
     ])
-    since, _ = day_of(learner(), NOW)
-    assert asyncio.run(log.used_seconds(who, since, NOW)) == 312 + 60 + 40 + 60
+    assert asyncio.run(log.used(who, week_of(learner(), NOW), NOW)) == used(312 + 60 + 40 + 60)
 
 
-def test_the_used_seconds_read_names_the_learner_and_the_day():
-    who = uuid4()
-    text = sql(used_statement(who, NOW, NOW, 900))
-    where = text.split("WHERE", 1)[1]
-    assert "tutor_sessions.learner_id = %(learner_id_1)s::UUID" in where
-    assert "tutor_sessions.started_at >= " in where
-    assert "billed_seconds" in text and "INSERT" not in text and "UPDATE" not in text
-    one = sql(call_statement(who, uuid4()))
+def test_a_call_is_read_only_with_its_learner():
+    one = sql(call_statement(uuid4(), uuid4()))
     assert "tutor_sessions.learner_id = %(learner_id_1)s::UUID" in one.split("WHERE", 1)[1]
 
 
 def test_the_allowance_says_what_is_left_and_how_long_calls_last():
     s = settings()
-    a = allowance_of(s, learner(CefrLevel.A0), 250.4, NOW)
+    a = allowance_of(s, learner(CefrLevel.A0), used(250.4), NOW)
     assert a.limited and a.daily_seconds == 600 and a.used_seconds == 250
     assert a.left_seconds == 350 and a.mission_seconds == 180 and a.free_seconds == 900
-    assert a.resets_at == datetime(2026, 12, 18, tzinfo=UTC) and a.can_start
-    assert allowance_of(s, learner(CefrLevel.A2), 0, NOW).mission_seconds == 300
-    assert allowance_of(s, learner(CefrLevel.A1), 700, NOW).left_seconds == 0
+    assert a.can_start
+    assert allowance_of(s, learner(CefrLevel.A2), used(0), NOW).mission_seconds == 300
+    assert allowance_of(s, learner(CefrLevel.A1), used(700), NOW).left_seconds == 0
     # Every level has the 10 minutes (2026-12-18); a narrower setting frees
     # the levels it leaves out.
-    b1 = allowance_of(s, learner(CefrLevel.B1), 9999, NOW)
+    b1 = allowance_of(s, learner(CefrLevel.B1), used(9999), NOW)
     assert b1.limited and not b1.can_start and b1.left_seconds == 0
     beginners = settings(call_limit_levels="A0,A1,A2")
-    free_b1 = allowance_of(beginners, learner(CefrLevel.B1), 9999, NOW)
+    free_b1 = allowance_of(beginners, learner(CefrLevel.B1), used(9999), NOW)
     assert not free_b1.limited and free_b1.can_start
 
 
@@ -127,27 +116,27 @@ def test_a_level_outside_the_setting_never_reads_the_log():
 def test_a_calls_limit_is_the_smaller_of_its_own_and_whats_left():
     s = settings()
     a1 = learner(CefrLevel.A1)
-    full = allowance_of(s, a1, 0, NOW)
+    full = allowance_of(s, a1, used(0), NOW)
     assert plan_call(s, a1, "mission", full) == CallPlan(
         mode="mission", limit_seconds=240, ends_by="limit", idle_ask=30, idle_end=75,
         closing=20)
-    assert plan_call(s, a1, "free", full).limit_seconds == 600  # the day's 600 < 900
+    assert plan_call(s, a1, "free", full).limit_seconds == 600  # the week's 600 < 900
     assert plan_call(s, a1, "free", full).ends_by == "allowance"
-    late = allowance_of(s, a1, 500, NOW)  # 100 s left
+    late = allowance_of(s, a1, used(500), NOW)  # 100 s left
     assert (plan_call(s, a1, "mission", late).limit_seconds, plan_call(
         s, a1, "mission", late).ends_by) == (100, "allowance")
-    assert plan_call(s, a1, "mission", allowance_of(s, a1, 560, NOW)) is None  # 40 < 45
+    assert plan_call(s, a1, "mission", allowance_of(s, a1, used(560), NOW)) is None  # 40 < 45
     b1 = learner(CefrLevel.B1)
-    assert plan_call(s, b1, "free", allowance_of(s, b1, 0, NOW)) == CallPlan(
+    assert plan_call(s, b1, "free", allowance_of(s, b1, used(0), NOW)) == CallPlan(
         mode="free", limit_seconds=600, ends_by="allowance", idle_ask=30, idle_end=75,
         closing=20)
     beginners = settings(call_limit_levels="A0,A1,A2")
     assert plan_call(beginners, b1, "free",
-                     allowance_of(beginners, b1, 0, NOW)) == CallPlan(mode="free")
+                     allowance_of(beginners, b1, used(0), NOW)) == CallPlan(mode="free")
 
 
 def test_the_settings_read_their_lists():
-    s = settings(mission_seconds="A0=120, a1=200", daily_live_seconds=900)
+    s = settings(mission_seconds="A0=120, a1=200")
     assert s.mission_seconds_for(CefrLevel.A0) == 120
     assert s.mission_seconds_for(CefrLevel.A1) == 200
     assert s.mission_seconds_for(CefrLevel.A2) == 300  # not named: the other
@@ -197,7 +186,8 @@ def test_a_call_is_read_by_its_learner_alone(client, calls):
 def fake_relay(monkeypatch):
     seen: dict = {}
 
-    async def relay(websocket, settings, start, on_event, brain=None, guard=None):
+    async def relay(websocket, settings, start, on_event, brain=None, guard=None,
+                    replaced=None):
         seen.update(start=start, guard=guard, brain=brain)
         if (feed := seen.get("feed")) is not None:
             feed(guard)
@@ -270,7 +260,7 @@ def test_a_level_outside_the_setting_calls_as_before(client, learners, fake_rela
     assert MemoryRecorder.instances[0].call.limit_seconds is None
 
 
-def test_with_the_day_used_up_a_call_is_refused_calmly(client, calls, fake_relay):
+def test_with_the_week_used_up_a_call_is_refused_calmly(client, calls, fake_relay):
     sub = uuid4()
     calls.calls.append(LoggedCall(sub, datetime.now(UTC) - timedelta(minutes=20),
                                   datetime.now(UTC) - timedelta(minutes=9), 590.0))
@@ -280,7 +270,7 @@ def test_with_the_day_used_up_a_call_is_refused_calmly(client, calls, fake_relay
     assert MemoryRecorder.instances == [] and "start" not in fake_relay  # nothing ran
 
 
-def test_an_unreadable_day_never_stops_a_call(client, calls, fake_relay):
+def test_an_unreadable_week_never_stops_a_call(client, calls, fake_relay):
     calls.fail = RuntimeError("database away")
     got = _call(client, "?topic=baecker&mode=mission")
     assert got[0]["type"] == "call.limits" and got[0]["limit_seconds"] == 240
@@ -346,7 +336,7 @@ def test_a_call_ends_calmly_at_its_limit():
     assert "error" not in app.kinds()
 
 
-def test_a_call_that_uses_up_the_day_ends_with_that_reason():
+def test_a_call_that_uses_up_the_week_ends_with_that_reason():
     guard = _quick(CallPlan(mode="free", limit_seconds=1, ends_by="allowance",
                             closing=0.4))
     live = Live([STARTED])

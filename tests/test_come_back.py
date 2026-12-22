@@ -20,7 +20,8 @@ from fastapi import WebSocketDisconnect
 from app.core.config import get_settings
 from app.live import line as line_module
 from app.live.guard import ASK_IDLE, CallGuard
-from app.live.line import Line, Lines, get_lines
+from app.live.line import Line
+from app.live.running import RunningCalls, get_running_calls
 from app.main import app, lifespan
 from app.sessions.allowance import CallPlan
 from tests.conftest import MemoryRecorder, bearer, make_token, settings
@@ -78,8 +79,8 @@ class Gpt:
 
 
 class World:
-    def __init__(self, port: int, gpt: Gpt, lines: Lines) -> None:
-        self.url, self.gpt, self.lines = f"ws://127.0.0.1:{port}/v1/live", gpt, lines
+    def __init__(self, port: int, gpt: Gpt, running: RunningCalls) -> None:
+        self.url, self.gpt, self.running = f"ws://127.0.0.1:{port}/v1/live", gpt, running
         self.token = make_token()
 
     async def phone(self, query: str = "can_resume=1", token: str | None = None):
@@ -115,15 +116,15 @@ def call(client):
 
     def run(scenario, within: float = 5.0, **others) -> None:
         async def main() -> None:
-            gpt, lines = Gpt(), Lines()
+            gpt, running = Gpt(), RunningCalls()
             async with websockets.serve(gpt, "127.0.0.1", 0) as live, _served() as port:
                 there = live.sockets[0].getsockname()[1]
                 app.dependency_overrides[get_settings] = lambda: settings(
                     live_endpoint=f"ws://127.0.0.1:{there}", resume_within_seconds=within,
                     **others)
-                app.dependency_overrides[get_lines] = lambda: lines
+                app.dependency_overrides[get_running_calls] = lambda: running
                 async with asyncio.timeout(15):
-                    await scenario(World(port, gpt, lines))
+                    await scenario(World(port, gpt, running))
 
         asyncio.run(main())
 
@@ -337,7 +338,9 @@ def test_a_learner_has_one_call_at_a_time(call):
         await until(first, "session.started")
         second = await world.phone()
         await until(second, "session.started")
+        await until(first, "call.end")
         await asyncio.wait_for(first.wait_closed(), 2)
+        assert first.close_code == 1000  # nothing to come back to
         [one, two] = MemoryRecorder.instances
         assert one.finished == "client" and two.finished is None
         other = await world.phone(token=make_token())  # another learner's is untouched
@@ -346,6 +349,34 @@ def test_a_learner_has_one_call_at_a_time(call):
         await hang_up(second, other)
 
     call(scenario)
+
+
+def test_a_new_call_ends_one_that_waits_for_its_phone(call):
+    """The learner didn't wait, and called again. The old one is over at once,
+    also for a phone that still comes back to it; the new one can be come back
+    to like any other."""
+    async def scenario(world: World) -> None:
+        phone = await world.phone()
+        line = await until(phone, "call.line")
+        await until(phone, "session.started")
+        phone.transport.abort()
+        await asyncio.sleep(0.15)
+        assert recorder().finished is None and world.gpt.open == 1
+        again = await world.phone()
+        newer = await until(again, "call.line")
+        await until(again, "session.started")
+        [one, two] = MemoryRecorder.instances
+        await eventually(lambda: one.finished == "client" and world.gpt.open == 1)
+        with pytest.raises(websockets.InvalidStatus) as refused:
+            await world.phone(f"can_resume=1&resume={line['id']}&away=2")
+        assert refused.value.response.status_code == 410
+        again.transport.abort()
+        back = await world.phone(f"can_resume=1&resume={newer['id']}&away=0.1")
+        await until(back, "session.output_audio.delta")
+        assert two.finished is None
+        await hang_up(back)
+
+    call(scenario, within=60)
 
 
 def test_a_deleted_account_has_no_call(call, learners):
@@ -524,13 +555,13 @@ def test_a_flood_waits_at_the_phone():
 def test_a_server_that_stops_waits_for_nobody(away):
     """The phone would come back to the next one, which knows no such call."""
     async def main() -> None:
-        lines, line = Lines(), Line(within=60)
-        lines.began(uuid4(), line)
+        running, line = RunningCalls(), Line(within=60)
+        running.began(uuid4(), line)
         phone = Phone(says=("breaks",), every=0.02 if away else 0.2)
         carrying = asyncio.create_task(line.carry(phone))
         await line.send_text(STARTED)
         await asyncio.sleep(0.1)
-        lines.stop()
+        running.stop()
         with pytest.raises(WebSocketDisconnect):
             await asyncio.wait_for(line.receive_text(), 1)
         await asyncio.wait_for(carrying, 1)
@@ -538,18 +569,18 @@ def test_a_server_that_stops_waits_for_nobody(away):
     asyncio.run(main())
 
 
-def test_the_lines_hear_at_once_that_the_server_stops(client, monkeypatch):
+def test_the_running_calls_hear_at_once_that_the_server_stops(client, monkeypatch):
     """uvicorn waits for every route before the lifespan ends: too late to tell
     one that waits for a phone."""
     heard: list[str] = []
-    monkeypatch.setattr(Lines, "stop", lambda self: heard.append("the lines"))
+    monkeypatch.setattr(RunningCalls, "stop", lambda self: heard.append("the calls"))
     before = signal.signal(signal.SIGTERM, lambda *_: heard.append("uvicorn"))
 
     async def main() -> None:
         async with lifespan(app):
             os.kill(os.getpid(), signal.SIGTERM)
             await asyncio.sleep(0.05)
-            assert sorted(heard) == ["the lines", "uvicorn"]
+            assert sorted(heard) == ["the calls", "uvicorn"]
 
     try:
         asyncio.run(main())
@@ -559,9 +590,9 @@ def test_the_lines_hear_at_once_that_the_server_stops(client, monkeypatch):
 
 def test_a_call_that_begins_as_the_account_goes_ends_at_once():
     async def main() -> None:
-        lines, line, mia = Lines(), Line(within=60), uuid4()
-        lines.hang_up(mia)
-        lines.began(mia, line)
+        running, line, mia = RunningCalls(), Line(within=60), uuid4()
+        running.hang_up(mia)
+        running.began(mia, line)
         with pytest.raises(WebSocketDisconnect):
             await asyncio.wait_for(line.receive_text(), 1)
 

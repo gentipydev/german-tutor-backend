@@ -81,7 +81,7 @@ Each is its own clip, built the same way, in
 ../german-tutor-mobile/audio_masters/placement/. Recording one rebuilds those
 only.
 
-The tutor page's gift (`minutes_gift`, 2026-12-18) gives the day's minutes in
+The tutor page's gift (`minutes_gift`, 2026-12-18) gives the week's minutes in
 words, once. Its clip is built the same way, in
 ../german-tutor-mobile/audio_masters/minutes/.
 
@@ -298,12 +298,15 @@ WARMUP = {
     "warmup_go_b": "Gut, fangen wir an!",
 }
 # The tutor page's gift (2026-12-18, "deine 10 Minuten"): said once, the
-# first time a learner reaches the orb with the day's minutes. The words must
+# first time a learner reaches the orb with the week's minutes. The takes and
+# the app's clips still say "jeden Tag" (from before 2026-12-22, when the
+# minutes became a week's), so the app leaves the line out until both tutors
+# are recorded with these words. The words must
 # match the tutor's MinutesScript (german-tutor-mobile/lib/screens/
 # minutes_lines.dart, Emma's in lib/tutors/emma/emma_minutes.dart); the clip
 # is named after the part after "minutes_", in audio_masters/minutes/.
 MINUTES = {
-    "minutes_gift": "Ich schenke dir jeden Tag zehn Minuten mit mir. "
+    "minutes_gift": "Ich schenke dir jede Woche zehn Minuten mit mir. "
     "Tipp einfach aufs Mikro!",
 }
 LINES = {

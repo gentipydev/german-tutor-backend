@@ -33,7 +33,7 @@ from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
 from app.content.topics import get_content_cache
 from app.grammar.cards import get_grammar_cache
-from app.live.line import get_lines
+from app.live.running import get_running_calls
 from app.pieces.service import Ticker, check_forever, checker_for
 from app.pieces.store import get_piece_store
 from app.sessions.forget import forget_forever, get_transcripts
@@ -64,7 +64,7 @@ def _when_told_to_stop(do: Callable[[], None]) -> None:
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = app.dependency_overrides.get(get_settings, get_settings)()
-    _when_told_to_stop(app.dependency_overrides.get(get_lines, get_lines)().stop)
+    _when_told_to_stop(app.dependency_overrides.get(get_running_calls, get_running_calls)().stop)
     sweeper = None
     if settings.brain_enabled:
         repo = app.dependency_overrides.get(get_memory_repo, get_memory_repo)()

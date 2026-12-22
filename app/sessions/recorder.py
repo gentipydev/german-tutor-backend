@@ -1,9 +1,13 @@
 """Saves one live session and its transcript while it runs.
 
+Its row is written as the call starts (`CallLog.open`, with `session_row`).
 The relay hands every upstream event to `observe()`, which only parses the
 few events worth keeping. A background task writes finished turns every
 few seconds, so a crash loses at most the turn being spoken. A database
-problem is logged and the conversation carries on, unrecorded."""
+problem is logged and the conversation carries on, unrecorded.
+
+The same task sees when a newer call of the learner's has ended this one in
+the database (from another server process), and says so."""
 
 import asyncio
 import contextlib
@@ -17,12 +21,12 @@ from uuid import UUID, uuid4
 
 from fastapi import Depends
 
-from sqlalchemy import insert, update
+from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import Settings, get_settings
-from app.core.db import get_sessionmaker
+from app.core.db import get_sessionmaker, read_only
 from app.learners.schemas import Learner
 from app.sessions.models import SessionTurnRow, TutorSessionRow
 from app.sessions.transcript import SessionLog, Turn
@@ -36,20 +40,44 @@ END_REASONS = frozenset({"client", "upstream", "error", "limit", "idle", "allowa
 @dataclass(frozen=True)
 class CallMeta:
     """What a call is (the course, phase 3): the topic it is about, "free"
-    or "mission", and how long it may run (None: no limit)."""
+    or "mission", how long it may run (None: no limit), its row (None: it
+    isn't recorded), and the `open_call` that row is still waiting for, if the
+    call didn't."""
 
     topic_id: str | None = None
     mode: str = "free"
     limit_seconds: int | None = None
+    session_id: UUID | None = None
+    opening: asyncio.Task | None = None
+
+
+def session_row(learner: Learner, start_event: dict, *, topic_id: str | None,
+                mode: str, review: bool) -> dict:
+    """What `tutor_sessions` keeps of a call as it starts; whose it is and its
+    limit are added there (`CallLog.open`). With `review` the brain reviews
+    it when it ends (app/brain/review.py)."""
+    s = start_event["session"]
+    row = {
+        "id": uuid4(),  # chosen here: known before the database has answered
+        "model": s["model"],
+        "voice": s["audio"]["output"]["voice"],
+        "level": str(learner.level),
+        "instructions": s.get("instructions"),
+        "topic_id": topic_id,
+        "mode": mode,
+    }
+    return row | {"analysis_status": "pending"} if review else row
 
 
 class Recorder(Protocol):
     @property
     def session_id(self) -> UUID | None:
-        """The id of its `tutor_sessions` row, which may still be on its way;
-        None: this conversation isn't recorded."""
+        """The call's `tutor_sessions` row, which may still be on its way; None:
+        it isn't recorded."""
 
-    async def start(self) -> None: ...
+    async def start(self, on_replaced: Callable[[], None]) -> None:
+        """The call runs. `on_replaced`: a newer one has taken its place."""
+
     def observe(self, raw: str) -> None: ...
     async def finish(self, reason: EndReason, result: dict | None = None) -> None:
         """The call has ended; `result` is a mission's (app/live/mission.py)."""
@@ -58,7 +86,7 @@ class Recorder(Protocol):
 class NullRecorder:
     session_id: UUID | None = None
 
-    async def start(self) -> None:
+    async def start(self, on_replaced: Callable[[], None]) -> None:
         pass
 
     def observe(self, raw: str) -> None:
@@ -76,80 +104,39 @@ class SessionRecorder:
     def __init__(
         self,
         sessions: async_sessionmaker[AsyncSession],
-        learner: Learner,
-        start_event: dict,
+        session_id: UUID | None,
         flush_every: float = 5.0,
-        review: bool = False,
-        call: CallMeta | None = None,
+        opening: asyncio.Task | None = None,
     ) -> None:
-        s = start_event["session"]
-        call = call or CallMeta()
-        self._row = {
-            "id": uuid4(),  # chosen here: known before the database has answered
-            "learner_id": learner.id,
-            "model": s["model"],
-            "voice": s["audio"]["output"]["voice"],
-            "level": str(learner.level),
-            "instructions": s.get("instructions"),
-            "topic_id": call.topic_id,
-            "mode": call.mode,
-            "limit_seconds": call.limit_seconds,
-        }
-        if review:  # the brain reviews it when it ends (app/brain/review.py)
-            self._row["analysis_status"] = "pending"
         self._sessions = sessions
+        self._reads = read_only(sessions)
         self._every = flush_every
         self._log = SessionLog()
         self._pending: list[Turn] = []
         self._written: tuple[str | None, float | None] = (None, None)
-        self._making: asyncio.Task | None = None
-        self._lost = False  # the row could not be made
+        self._id = session_id
+        self._opening = opening
         self._task: asyncio.Task | None = None
 
     @property
-    def _id(self) -> UUID:
-        return self._row["id"]
-
-    @property
     def session_id(self) -> UUID | None:
-        """None: there is no record of this conversation."""
-        return None if self._lost else self._id
+        return self._id
 
-    async def start(self) -> None:
-        """Makes the conversation's row. Who doesn't wait that long goes on
-        without it: it is still made, and what is said meanwhile is kept."""
-        self._making = asyncio.create_task(self._make())
-        await asyncio.shield(self._making)
-
-    async def _make(self) -> None:
-        try:
-            async with self._sessions() as db, db.begin():
-                await db.execute(insert(TutorSessionRow).values(**self._row))
-        except Exception:
-            log.exception("could not record the session; continuing without")
-            self._lost = True
-            return
-        self._task = asyncio.create_task(self._flush_loop())
+    async def start(self, on_replaced: Callable[[], None]) -> None:
+        if self._id is not None:
+            self._task = asyncio.create_task(self._flush_loop(on_replaced))
 
     def observe(self, raw: str) -> None:
-        if self._making is not None and not self._lost:
+        if self._id is not None:
             self._log.observe(raw)
 
     async def finish(self, reason: EndReason, result: dict | None = None) -> None:
-        if self._making is None:
-            return
-        # (Not `wait_for`: that would wait for a hanging database to give up.)
-        await asyncio.wait({self._making}, timeout=_ROW_WITHIN)
-        if not self._making.done():
-            log.warning("session %s: its row never came; nothing is recorded", self._id)
-            self._making.cancel()
-            self._lost = True
-        if self._lost:
-            return
         if self._task is not None:
             self._task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
                 await self._task
+        if not await self._has_row(_ROW_WITHIN):
+            return
         self._pending += self._log.transcript.take_all()
         try:
             end: dict = {"ended_at": datetime.now(UTC),
@@ -160,13 +147,42 @@ class SessionRecorder:
         except Exception:
             log.exception("could not save the end of session %s", self._id)
 
-    async def _flush_loop(self) -> None:
+    async def _has_row(self, within: float | None = None) -> bool:
+        """Waits for a row that is still on its way. What is said meanwhile is
+        kept; without a row there is no record of this conversation."""
+        if self._opening is not None:
+            # (Not `wait_for`: that would wait for a hanging database to give up.)
+            await asyncio.wait({self._opening}, timeout=within)
+            try:
+                self._id = self._opening.result().session_id
+            except (Exception, asyncio.CancelledError):  # it failed, or takes too long
+                log.warning("session %s: its row never came; nothing is recorded",
+                            self._id, exc_info=True)
+                self._opening.cancel()
+                self._id = None
+            self._opening = None
+        return self._id is not None
+
+    async def _flush_loop(self, on_replaced: Callable[[], None]) -> None:
+        if not await self._has_row():
+            return
+        replaced = False
         while True:
             await asyncio.sleep(self._every)
             try:
                 await self._flush()
+                if not replaced and await self._has_ended():
+                    replaced = True
+                    on_replaced()
             except Exception:
                 log.warning("session %s: flush failed, will retry", self._id, exc_info=True)
+
+    async def _has_ended(self) -> bool:
+        """Whether its row has an end while it runs: only a newer call of the
+        learner's writes one (`CallLog.open`)."""
+        async with self._reads() as db:
+            return await db.scalar(select(TutorSessionRow.ended_at)
+                                   .where(TutorSessionRow.id == self._id)) is not None
 
     async def _flush(self, **end: object) -> None:
         self._pending += self._log.transcript.take_completed()
@@ -213,7 +229,5 @@ def get_recorder_factory(
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> RecorderFactory:
     sessions = get_sessionmaker()
-    review = settings.brain_enabled
-    return lambda learner, start_event, call=None: SessionRecorder(
-        sessions, learner, start_event, review=review, call=call
-    )
+    return lambda learner, start_event, call=CallMeta(): SessionRecorder(
+        sessions, call.session_id, opening=call.opening)

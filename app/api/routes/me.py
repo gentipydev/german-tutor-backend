@@ -10,7 +10,7 @@ from app.core.idempotency import Idem, KeyProblem, fingerprint, idempotency_key
 from app.core.security import AuthUser, auth_user
 from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import Automatic, Learner, LearnerPatch
-from app.live.line import Lines, get_lines
+from app.live.running import RunningCalls, get_running_calls
 
 log = logging.getLogger(__name__)
 
@@ -91,7 +91,7 @@ async def update_me(
 async def delete_me(
     user: Annotated[AuthUser, Depends(auth_user)],
     learners: Annotated[LearnerRepository, Depends(get_learner_repo)],
-    lines: Annotated[Lines, Depends(get_lines)],
+    running: Annotated[RunningCalls, Depends(get_running_calls)],
 ) -> None:
     """Deletes the account and everything we keep about the learner: profile,
     conversations, notebook, progress, and their sign-in. There is no way back.
@@ -100,5 +100,5 @@ async def delete_me(
     Asked again, it answers the same: the app does so when the answer got
     lost. The account's tokens are refused from now on (401)."""
     await learners.delete(user.id)
-    lines.hang_up(user.id)
+    running.hang_up(user.id)
     log.info("an account was deleted")

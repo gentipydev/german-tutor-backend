@@ -7,7 +7,7 @@ watches the clock and the learner's words, and ends the call calmly.
   seconds more), the app is told why the call ends (`call.end`, a message of
   ours, so it shows a calm ending, never an error) and the call is closed.
   Its reason is the plan's `ends_by`: "limit" (the call's own) or
-  "allowance" (what was left of the day).
+  "allowance" (what was left of the week).
 - **Idle:** the learner's time to think begins with their own last word or
   the tutor's, whichever is later: an explanation never uses it up. After
   `idle_ask` seconds of it the tutor asks once whether they are still there;
@@ -15,7 +15,8 @@ watches the clock and the learner's words, and ends the call calmly.
   begin the time again, and nor does a tutor who goes on talking to nobody
   for longer than `idle_end`. Words from the learner do, and then the
   question may come again. While the learner's phone has lost its connection
-  (app/live/line.py) nobody is asked, and once it is back it begins again.
+  (app/live/line.py) nobody is asked, and after a gap they noticed it begins
+  again.
 
 It also keeps the learner's turns, for the mission's result
 (app/live/mission.py). A call without limits has no guard: the relay runs

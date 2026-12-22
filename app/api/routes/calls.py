@@ -1,6 +1,6 @@
 """The learner's live minutes and calls (the course, phase 3).
 
-`GET /v1/me/allowance`: what is left of today's live minutes (also in
+`GET /v1/me/allowance`: what is left of the week's live minutes (also in
 `/v1/bootstrap`); the app asks again after each call. `GET /v1/me/calls/{id}`:
 one of their calls, for the recap card after a Sprechzeit (its id comes with
 `call.limits` as the call starts)."""
@@ -24,7 +24,7 @@ async def my_allowance(
     settings: Annotated[Settings, Depends(get_settings)],
     calls: Annotated[CallLog, Depends(get_call_log)],
 ) -> Allowance:
-    """Whether their calls are limited, and how much of today is left."""
+    """Whether their calls are limited, and how much of the week is left."""
     return await allowance_for(settings, calls, learner)
 
 

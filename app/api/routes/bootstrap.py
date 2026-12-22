@@ -40,7 +40,7 @@ class CourseSwitches(BaseModel):
     # The levels whose learners get Themen as a course and the tutor page
     # that opens on today's plan.
     levels: list[CefrLevel]
-    # The levels whose live calls have a time limit and a daily allowance.
+    # The levels whose live calls have a time limit and a weekly allowance.
     limit_levels: list[CefrLevel]
 
 
@@ -51,7 +51,7 @@ class Bootstrap(BaseModel):
     # Each content set's version (as GET /v1/content/manifest).
     content: dict[str, str]
     course: CourseSwitches
-    # Today's live minutes (app/sessions/allowance.py): known before the
+    # The week's live minutes (app/sessions/allowance.py): known before the
     # learner taps a Sprechzeit. Null when they couldn't be read.
     allowance: Allowance | None = None
 
@@ -74,7 +74,7 @@ async def bootstrap(
     can: Can,
 ) -> Bootstrap:
     """The learner, their tutor, the content versions, the course's
-    switches and today's live minutes; with `X-Pieces`, the catalog too."""
+    switches and the week's live minutes; with `X-Pieces`, the catalog too."""
     try:
         allowance = await allowance_for(settings, calls, learner)
     except Exception:  # the app then asks GET /v1/me/allowance later

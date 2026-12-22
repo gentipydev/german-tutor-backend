@@ -61,17 +61,19 @@ class Settings(BaseSettings):
     # way back without a release).
     course_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
     # Since 2026-12-18 every level's calls have limits: each learner's 10
-    # minutes a day are the app's offer ("deine Minuten mit Emma").
+    # minutes are the app's offer ("deine Minuten mit Emma"), a day's at
+    # first, a week's since 2026-12-22.
     call_limit_levels: Annotated[list[CefrLevel], NoDecode] = _EVERY_LEVEL
-    # The limits of those levels' calls (phase 3): live seconds a learner may
-    # use a day (in their timezone, UTC without one), counted over every call;
+    # The limits of those levels' calls (phase 3): live seconds a learner
+    # without a paid plan may use a week (from Monday 00:00 in their timezone,
+    # UTC without one), counted over every call (app/sessions/allowance.py);
     # a Sprechzeit's length by level ("A0=180,A1=240,A2=300"; a level not
     # named gets MISSION_SECONDS_OTHER); a free conversation's longest; and
     # the idle guard (the tutor asks once after IDLE_ASK_SECONDS without a
     # word from the learner, the call ends after IDLE_END_SECONDS). A call
     # is closed warmly CALL_CLOSING_SECONDS before its end, and none starts
-    # with less than MIN_CALL_SECONDS left of the day.
-    daily_live_seconds: int = Field(600, ge=0)
+    # with less than MIN_CALL_SECONDS left of the week.
+    free_weekly_live_seconds: int = Field(600, ge=0)
     mission_seconds: Annotated[dict[CefrLevel, int], NoDecode] = {
         CefrLevel.A0: 180, CefrLevel.A1: 240, CefrLevel.A2: 300}
     mission_seconds_other: int = Field(300, ge=30)
