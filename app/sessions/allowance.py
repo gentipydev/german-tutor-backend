@@ -223,9 +223,10 @@ def plan_call(settings: Settings, learner: Learner, mode: Mode,
 # ---- What a learner's calls used (tests/test_calls.py) -------------------------
 
 def _running(now: datetime, longest: float):
-    """A call without an end that started no longer ago than a call can last."""
+    """A call without an end that started no longer ago than a call can last.
+    (A written conversation is none: it uses no live time, and no call ends it.)"""
     t = TutorSessionRow
-    return and_(t.ended_at.is_(None),
+    return and_(t.ended_at.is_(None), t.mode != "text",
                 t.started_at > literal(now) - timedelta(seconds=longest) - _GRACE)
 
 
@@ -269,7 +270,7 @@ def call_statement(learner_id: UUID, session_id: UUID):
     return (select(t.id, t.topic_id, t.mode, t.started_at, t.ended_at, t.end_reason,
                    t.limit_seconds, t.mission_result.label("mission"), t.recap_de,
                    t.recap_en)
-            .where(t.id == session_id, t.learner_id == learner_id))
+            .where(t.id == session_id, t.learner_id == learner_id, t.mode != "text"))
 
 
 # What a call that asks to start gets, once what the week has used is known.

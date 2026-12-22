@@ -54,6 +54,12 @@ class Settings(BaseSettings):
     brain_app_events: bool = True
     brain_model: str = "gpt-6-luna"
     brain_review_model: str = "gpt-6-sol"
+    # Text talk (app/chat/): how many messages a learner may write a day (their
+    # own; 0: no text talk, the app then hides it), who answers them, and after
+    # how long without one a written conversation is over and gets its review.
+    chat_daily_messages: int = Field(100, ge=0)
+    chat_model: str = "gpt-6-luna"
+    chat_quiet_hours: float = Field(3.0, gt=0)
     # The course (Themen as a course, 2026-12-17). The levels whose learners
     # get it in the app, and the levels whose live calls are limited: comma
     # lists ("A0,A1,A2"), told to the app with GET /v1/bootstrap. Empty:

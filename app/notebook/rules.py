@@ -67,10 +67,13 @@ MAX_EXAMPLES = 5
 # ---- Conversations ----------------------------------------------------------------
 
 def status_of(s: SessionRow, now: datetime) -> Status:
-    """`reviewing` while the review is under way or will be tried again (the
+    """`none` while they still write (its review comes once it is over);
+    `reviewing` while the review is under way or will be tried again (the
     sweep retries up to MAX_ATTEMPTS, app/brain/repository.py)."""
     if s.status == "done":
         return "done"
+    if s.written and s.ended_at is None:
+        return "none"
     if s.status == "pending":  # left pending by a review cut off on its last try
         return "reviewing" if s.attempts < MAX_ATTEMPTS else "none"
     if s.status == "running":
@@ -246,7 +249,7 @@ def overview_of(data: Overview, level: CefrLevel, now: datetime,
         recap_de, recap_en = recap_of(s, status)
         latest = Latest(id=s.id, started_at=s.started_at, minutes=minutes_of(s),
                         status=status, recap_de=recap_de, recap_en=recap_en,
-                        tutor=whose(s.tutor))
+                        tutor=whose(s.tutor), written=s.written)
     return NotebookOverview(
         name=name,
         level=level,
@@ -346,7 +349,7 @@ def conversations_page(data: Conversations, level: CefrLevel, limit: int,
             recap_de=recap_de, recap_en=recap_en,
             corrections=len(shown_mistakes(mine, level, status)),
             words=len(conversation_words(mine, saved, status)),
-            tutor=whose(s.tutor),
+            tutor=whose(s.tutor), written=s.written,
         ))
     more = len(data.rows) > limit
     return ConversationPage(

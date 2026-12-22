@@ -20,6 +20,9 @@ Status = Literal["done", "reviewing", "none"]
 # it was before there was a choice.
 Whose = Annotated[TutorId | None, Field(exclude_if=lambda v: v is None)]
 
+# In writing, not in a call; left out for a call, as above.
+Written = Annotated[bool, Field(exclude_if=lambda v: not v)]
+
 
 class Stats(BaseModel):
     conversations: int
@@ -39,6 +42,7 @@ class Latest(BaseModel):
     recap_de: str | None = None
     recap_en: str | None = None
     tutor: Whose = None
+    written: Written = False
 
 
 class PatternRef(BaseModel):
@@ -137,6 +141,7 @@ class ConversationItem(BaseModel):
     corrections: int
     words: int
     tutor: Whose = None
+    written: Written = False
 
 
 class ConversationPage(BaseModel):
