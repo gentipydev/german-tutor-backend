@@ -7,14 +7,16 @@ import time
 
 import pytest
 from fastapi import WebSocketDisconnect
+from sqlalchemy.dialects import postgresql
 from starlette.testclient import WebSocketDenialResponse
 
 from app.api.routes import live as live_route
 from app.core.security import AuthUnavailable, get_verifier
 from app.learners.schemas import CefrLevel
-from app.live.relay import session_start
 from app.live.line import Lines
+from app.live.relay import session_start
 from app.main import app
+from app.sessions import recorder as recorder_module
 from app.sessions.recorder import SessionRecorder, get_recorder_factory
 from tests.conftest import MemoryRecorder, bearer, settings
 from tests.test_live_delegation import App, Live, run
@@ -74,26 +76,73 @@ def test_a_slow_database_does_not_hold_up_the_call(client, broken_relay, monkeyp
     assert time.monotonic() - before < 2
 
 
-def test_a_recorder_that_was_given_up_on_writes_nothing():
-    """Its row may be half made: no id, no turns, no end."""
-    class Hanging:
-        """A database that takes the row and then never commits."""
-        def __call__(self): return self
-        async def __aenter__(self): return self
-        async def __aexit__(self, *_): await asyncio.sleep(0.5)
-        def begin(self): return self
-        async def scalar(self, _): return "row-1"
+class SlowDatabase:
+    """Takes its time to commit the conversation's row, or can't. When the
+    waiting is given up, it hangs."""
+
+    def __init__(self, seconds: float = 0.0, fails: bool = False) -> None:
+        self.seconds, self.fails = seconds, fails
+        self.written: list[dict] = []
+        self.made = asyncio.Event()
+
+    def __call__(self) -> "SlowDatabase":
+        return self
+
+    begin = __call__
+
+    async def __aenter__(self) -> "SlowDatabase":
+        return self
+
+    async def __aexit__(self, error, *_) -> None:
+        if error is asyncio.CancelledError:
+            await asyncio.sleep(5)
+        if self.made.is_set():
+            return
+        await asyncio.sleep(self.seconds)
+        self.made.set()
+        if self.fails:
+            raise ConnectionError("the database has gone")
+
+    async def execute(self, statement) -> None:
+        self.written.append({"table": statement.table.name,
+                             **statement.compile(dialect=postgresql.dialect()).params})
+
+
+def _recorded(database: SlowDatabase, monkeypatch) -> SessionRecorder:
+    """A conversation whose call didn't wait for its row."""
+    monkeypatch.setattr(recorder_module, "_ROW_WITHIN", 0.3)
 
     async def main() -> SessionRecorder:
         mia = learner(level=CefrLevel.A2)
-        rec = SessionRecorder(Hanging(), mia, session_start(settings(), mia))
+        rec = SessionRecorder(database, mia, session_start(settings(), mia))
         with pytest.raises(TimeoutError):
             await asyncio.wait_for(rec.start(), 0.05)
-        rec.observe('{"type": "session.started", "session": {"id": "s"}}')
+        assert rec.session_id is not None  # the app asks for its recap with it
+        rec.observe(json.dumps({"type": "session.input_transcript.delta",
+                                "delta": "Ich heiße Mia.", "start_ms": 0, "end_ms": 900}))
         await asyncio.wait_for(rec.finish("client"), 1)
         return rec
 
-    assert asyncio.run(main()).session_id is None
+    return asyncio.run(main())
+
+
+def test_a_slow_database_loses_nothing_of_the_conversation(monkeypatch):
+    """The call begins without waiting any longer; its record comes later, and
+    has an end: a row without one counts as a call that is still running."""
+    database = SlowDatabase(seconds=0.2)
+    rec = _recorded(database, monkeypatch)
+    row, turn, end = database.written
+    assert row["table"] == "tutor_sessions" and row["id"] == rec.session_id
+    assert "Ich heiße Mia." in turn.values() and rec.session_id in turn.values()
+    assert end["table"] == "tutor_sessions" and end["end_reason"] == "client"
+
+
+@pytest.mark.parametrize("database", [SlowDatabase(seconds=0.1, fails=True),
+                                      SlowDatabase(seconds=5)])
+def test_without_its_row_nothing_is_written(monkeypatch, database):
+    """It couldn't be made, or never came: there is nothing to review."""
+    rec = _recorded(database, monkeypatch)
+    assert len(database.written) == 1 and rec.session_id is None
 
 
 @pytest.mark.parametrize("fails", [True, False])

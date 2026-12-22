@@ -13,7 +13,7 @@ from collections.abc import Callable
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Annotated, Protocol
-from uuid import UUID
+from uuid import UUID, uuid4
 
 from fastapi import Depends
 
@@ -46,7 +46,8 @@ class CallMeta:
 class Recorder(Protocol):
     @property
     def session_id(self) -> UUID | None:
-        """The `tutor_sessions` row, once `start()` has made it."""
+        """The id of its `tutor_sessions` row, which may still be on its way;
+        None: this conversation isn't recorded."""
 
     async def start(self) -> None: ...
     def observe(self, raw: str) -> None: ...
@@ -67,6 +68,10 @@ class NullRecorder:
         pass
 
 
+# How long the end of a call waits for a row that still isn't there.
+_ROW_WITHIN = 5.0
+
+
 class SessionRecorder:
     def __init__(
         self,
@@ -80,6 +85,7 @@ class SessionRecorder:
         s = start_event["session"]
         call = call or CallMeta()
         self._row = {
+            "id": uuid4(),  # chosen here: known before the database has answered
             "learner_id": learner.id,
             "model": s["model"],
             "voice": s["audio"]["output"]["voice"],
@@ -96,31 +102,49 @@ class SessionRecorder:
         self._log = SessionLog()
         self._pending: list[Turn] = []
         self._written: tuple[str | None, float | None] = (None, None)
-        self._id: UUID | None = None
+        self._making: asyncio.Task | None = None
+        self._lost = False  # the row could not be made
         self._task: asyncio.Task | None = None
 
     @property
+    def _id(self) -> UUID:
+        return self._row["id"]
+
+    @property
     def session_id(self) -> UUID | None:
-        return self._id
+        """None: there is no record of this conversation."""
+        return None if self._lost else self._id
 
     async def start(self) -> None:
+        """Makes the conversation's row. Who doesn't wait that long goes on
+        without it: it is still made, and what is said meanwhile is kept."""
+        self._making = asyncio.create_task(self._make())
+        await asyncio.shield(self._making)
+
+    async def _make(self) -> None:
         try:
             async with self._sessions() as db, db.begin():
-                made = await db.scalar(
-                    insert(TutorSessionRow).values(**self._row).returning(TutorSessionRow.id)
-                )
+                await db.execute(insert(TutorSessionRow).values(**self._row))
         except Exception:
             log.exception("could not record the session; continuing without")
+            self._lost = True
             return
-        self._id = made  # only now: given up on before this, there may be no row
         self._task = asyncio.create_task(self._flush_loop())
 
     def observe(self, raw: str) -> None:
-        if self._id is not None:
+        if self._making is not None and not self._lost:
             self._log.observe(raw)
 
     async def finish(self, reason: EndReason, result: dict | None = None) -> None:
-        if self._id is None:
+        if self._making is None:
+            return
+        # (Not `wait_for`: that would wait for a hanging database to give up.)
+        await asyncio.wait({self._making}, timeout=_ROW_WITHIN)
+        if not self._making.done():
+            log.warning("session %s: its row never came; nothing is recorded", self._id)
+            self._making.cancel()
+            self._lost = True
+        if self._lost:
             return
         if self._task is not None:
             self._task.cancel()
