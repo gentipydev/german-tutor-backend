@@ -243,8 +243,8 @@ def test_usage_counts_each_type_version(store):
     said = run(tools.usage(store, catalog()))
     rows = {line.split()[0]: line.split()[1:] for line in said[1:21]}
     # (The topics' gaps and the grammar cards'.)
-    assert rows["gap@1"][:4] == ["active", "168", "168", "168"]
-    assert rows["grammar.example@1"][:4] == ["active", "72", "72", "72"]
+    assert rows["gap@1"][:4] == ["active", "183", "183", "183"]
+    assert rows["grammar.example@1"][:4] == ["active", "84", "84", "84"]
     assert rows["grammar.scene@1"][:4] == ["active", "42", "42", "42"]
     assert rows["hear_word@1"] == ["active", "4", "4", "4", "0", "4"]
     assert len(rows) == 20 and "retired only when no piece uses it" in said[-1]
