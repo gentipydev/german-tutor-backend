@@ -30,7 +30,13 @@ from app.learners.schemas import History, Learner
 from app.live.debug_log import LiveDebugLog
 from app.live.guard import CallGuard
 from app.topics.schemas import TopicContent
-from app.tutor.persona import greeting_for, instructions_for, is_mission, mission_greeting
+from app.tutor.persona import (
+    UP_TO_B1,
+    greeting_for,
+    instructions_for,
+    is_mission,
+    mission_greeting,
+)
 from app.tutor.registry import Tutor
 
 log = logging.getLogger(__name__)
@@ -61,6 +67,18 @@ def voice_for(settings: Settings, learner: Learner, tutor: Tutor) -> str:
     return voice
 
 
+# GPT-Live opens the conversation only when told to; without this, and with the
+# persona's rule to wait for the learner, both sides once waited (2026-12-22).
+SPEAK_FIRST = "Speak first: begin now, without waiting for the learner. "
+
+
+def eagerness_for(learner: Learner) -> str:
+    """How readily the tutor starts to answer in a pause. Learners up to B1
+    stop to look for words, so they get longer; from B2 on it is GPT-Live's
+    usual."""
+    return "low" if learner.level in UP_TO_B1 else "medium"
+
+
 def session_start(
     settings: Settings,
     learner: Learner,
@@ -86,6 +104,7 @@ def session_start(
             learner, history, memory=memory, backend=settings.brain_enabled,
             tutor=tutor, topic=topic, mission=mission,
         ),
+        "speech_eagerness": eagerness_for(learner),
         "audio": {
             "format": {"type": "audio/pcm", "rate": SAMPLE_RATE},
             "output": {"voice": voice},
@@ -94,7 +113,7 @@ def session_start(
             {
                 "type": "message",
                 "role": "developer",
-                "content": [{"type": "input_text", "text": first}],
+                "content": [{"type": "input_text", "text": SPEAK_FIRST + first}],
             }
         ],
     }

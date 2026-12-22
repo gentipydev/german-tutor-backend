@@ -13,7 +13,14 @@ from him; after a delegation the probe waits up to 15 s for his answer.
 
 Flags:
   --runs N               sessions to run one after another (default 1)
-  --lines L1,L4,...      only these lines (default: all, see LINES)
+  --script lines|pauses  what the learner says: LINES, planted mistakes and
+                         questions about their records (default), or PAUSES,
+                         a learner who stops in the middle of a sentence to
+                         look for words, with small slips. Every sound Nico
+                         makes within one of their lines is counted.
+  --lines L1,L4,...      only these lines of the script (default: all)
+  --level A0..C2         the learner's level (default A2); with it go the
+                         corrections, the pace and how long he waits
   --policy on|off        the prompt with the brain's delegation policy (on
                          invites delegations) or the plain one (default off)
   --fallback commentary|thinking
@@ -100,6 +107,18 @@ LINES = [
     ("L8", "Kannst du mir genau erklären, wann man der, die und das benutzt?"),
     ("L9", "Danke, tschüss!"),
 ]
+
+# A learner who looks for words: `say` is silent for the milliseconds named.
+# P2, P3 and P5 hold small slips, which light corrections (A0, A1) let go.
+PAUSES = [
+    ("P1", "Ich [[slnc 1600]] ich wohne in [[slnc 1400]] in Berlin."),
+    ("P2", "Ich habe [[slnc 1800]] ein Katze [[slnc 1300]] und zwei Hunde."),
+    ("P3", "Am Morgen [[slnc 2000]] ich trinke [[slnc 1500]] Kaffee mit Milch."),
+    ("P4", "Mein Bruder [[slnc 1700]] er ist [[slnc 2000]] Arzt in Hamburg."),
+    ("P5", "Am Wochenende [[slnc 1500]] ich bin [[slnc 1500]] ins Kino gegangen."),
+    ("P6", "Danke, tschüss!"),
+]
+SCRIPTS = {"lines": LINES, "pauses": PAUSES}
 
 
 # ---- The learner's voice -----------------------------------------------------
@@ -439,11 +458,11 @@ def seeded(learner_id) -> tuple[InMemoryMemories, History]:
 
 # ---- One session -------------------------------------------------------------
 
-def probe_learner(learner_id=None, name: str = "Mia") -> Learner:
+def probe_learner(learner_id=None, name: str = "Mia", level: str = "A2") -> Learner:
     """A fixed test profile; with --learner, on that row's id and name."""
     return Learner(
         id=learner_id or uuid4(), display_name=name, native_language="en",
-        level=CefrLevel.A2, level_source=LevelSource.SELF_REPORTED, goals=["daily_life"],
+        level=CefrLevel(level), level_source=LevelSource.SELF_REPORTED, goals=["daily_life"],
         onboarded_at=datetime(2026, 12, 1, tzinfo=UTC),
     )
 
@@ -561,13 +580,13 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
     if args.memory == "db":
         learner_id = UUID(args.learner)
         name, _ = await learner_row(learner_id)
-        learner = probe_learner(learner_id, name or "Mia")
+        learner = probe_learner(learner_id, name or "Mia", args.level)
         memories = SqlMemoryRepository(get_sessionmaker())
         learners = SqlLearnerRepository(get_sessionmaker())
         recorders = get_recorder_factory(settings)
         reviews = spawner(memories, model, settings, jobs)
     else:
-        learner = probe_learner()
+        learner = probe_learner(level=args.level)
         memories, history = (seeded(learner.id) if args.memory == "mem"
                              else (InMemoryMemories(), History()))
         learners = FixedHistory(history)
@@ -695,6 +714,7 @@ def report(t: Timeline, settings, run_dir: Path, brain=None) -> dict:
         "delegation_echo": started.get("delegation"),
         "greeted": bool(t.loud) and (not t.lines or t.loud[0] < t.lines[0]["start"]),
         "lines": t.lines, "delegations": delegations,
+        "talked_over": talked_over(t), "replies": replies(t),
         "ours": [{k: v for k, v in e.items()} for e in t.ours],
         "errors_kept_from_app": kept, "errors_shown_to_app": t.app_errors,
         "route_error": t.route_error, "closed": t.closed,
@@ -708,6 +728,39 @@ def report(t: Timeline, settings, run_dir: Path, brain=None) -> dict:
     }
     (run_dir / "run.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str))
     (run_dir / "timeline.txt").write_text(timeline_text(t, out))
+    return out
+
+
+def talked_over(t: Timeline) -> list[dict]:
+    """Every sound of his within one of the learner's lines: a "Mhm", or an
+    answer begun in a pause. A line starts once he has been quiet for
+    QUIET_AFTER_S, so none of it is the end of what he said before."""
+    out: list[dict] = []
+    for x in t.lines:
+        end = x["end"] or t.now()
+        heard: list[list[float]] = []
+        for s in t.loud:
+            if not x["start"] <= s < end:
+                continue
+            if heard and s - heard[-1][1] < 0.7:
+                heard[-1][1] = s
+            else:
+                heard.append([s, s])
+        for a, b in heard:
+            said = "".join(d for at, d in t.tutor_text if a - 0.5 <= at <= b + 0.3)
+            out.append({"line": x["name"], "after_s": _r(a - x["start"]),
+                        "for_s": _r(b - a + CHUNK_MS / 1000), "said": said.strip()})
+    return out
+
+
+def replies(t: Timeline) -> dict[str, float | None]:
+    """How long after each line his first sound came (None: none before the
+    next line)."""
+    out: dict[str, float | None] = {}
+    for x, following in zip(t.lines, [*t.lines[1:], None]):
+        until = following["start"] if following else float("inf")
+        end = x["end"] or until
+        out[x["name"]] = next((_r(s - end) for s in t.loud if end <= s < until), None)
     return out
 
 
@@ -841,8 +894,9 @@ async def main(args: argparse.Namespace) -> None:
         await cleanup(Path(args.cleanup))
         return
     out = Path(args.out)
-    wanted = args.lines.split(",") if args.lines else [n for n, _ in LINES]
-    script = [(n, text, spoken(n, text, out.parent / "voice")) for n, text in LINES if n in wanted]
+    lines = SCRIPTS[args.script]
+    wanted = args.lines.split(",") if args.lines else [n for n, _ in lines]
+    script = [(n, text, spoken(n, text, out.parent / "voice")) for n, text in lines if n in wanted]
     second = [(n, text, spoken(n, text, out.parent / "voice")) for n, text in SECOND]
     runs = []
     for i in range(1, args.runs + 1):
@@ -863,6 +917,10 @@ async def main(args: argparse.Namespace) -> None:
         print(f"  {r['model']} {r['voice']} delegations={len(r['delegations'])} "
               f"billed={r['billed_seconds']} s errors={len(r['errors_kept_from_app']) + len(r['errors_shown_to_app'])}",
               flush=True)
+        for o in r["talked_over"]:
+            print(f"    HE TALKED INTO {o['line']} after {o['after_s']} s, for {o['for_s']} s: "
+                  f"{o['said'][:100]!r}", flush=True)
+        print(f"    his answers began after (s): {r['replies']}", flush=True)
         for d in r["delegations"]:
             print(f"    {d['after_line']}: answered +{d['answered_after_s']} s, answer sound "
                   f"+{d['answer_sound_after_s']} s: {d['said'][:120]!r}", flush=True)
@@ -904,7 +962,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", default=None)
     p.add_argument("--runs", type=int, default=1)
+    p.add_argument("--script", choices=list(SCRIPTS), default="lines")
     p.add_argument("--lines", default="")
+    p.add_argument("--level", choices=[x.value for x in CefrLevel], default="A2")
     p.add_argument("--policy", choices=["on", "off"], default="off")
     p.add_argument("--fallback", choices=["commentary", "thinking"], default="commentary")
     p.add_argument("--answer-delay", default="")

@@ -25,7 +25,7 @@ from app.learners.schemas import (
 )
 from app.live.guard import ASK_IDLE, CLOSE_FREE, CLOSE_MISSION, CallGuard
 from app.live.mission import result_of, uses, phrase_words
-from app.live.relay import relay, session_start
+from app.live.relay import SPEAK_FIRST, relay, session_start
 from app.sessions.allowance import (
     CallPlan,
     CallRecord,
@@ -235,7 +235,7 @@ def test_a_sprechzeit_tells_the_app_its_limits_first(client, fake_relay):
     instructions = fake_relay["start"]["session"]["instructions"]
     assert "Sprechzeit" in instructions and "ich bin die Verkäuferin" in instructions
     first = fake_relay["start"]["session"]["input"][0]["content"][0]["text"]
-    assert first.startswith("Say hello to") and "ich bin die Verkäuferin" in first
+    assert first.startswith(SPEAK_FIRST + "Say hello to") and "ich bin die Verkäuferin" in first
     assert fake_relay["guard"].plan.limit_seconds == 240
 
 

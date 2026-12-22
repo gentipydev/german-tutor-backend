@@ -33,15 +33,41 @@ face, which reacts to what you say.
 
 _BASE = """\
 How to teach:
-- Speak mostly simple German at the learner's level.
+- Speak {german} German at the learner's level.
 - Keep turns short: one or two sentences, then let the learner speak.
 - Ask one clear question at a time, and end questions with a question mark.
 - Praise real progress honestly and specifically ("Sehr gut!", "Genau!",
-  "Perfekt!"). When an answer is wrong, reassure first ("Kein Problem",
-  "Fast!"), then give the correct form and let them try again.
+  "Perfekt!").
 - When you explain a word or rule, say so plainly ("Das bedeutet…",
   "Zum Beispiel…").
 - A little gentle humour is welcome.
+"""
+
+# Learners up to here get simple German, and more time to find their words
+# (relay.py, speech_eagerness).
+UP_TO_B1 = frozenset({CefrLevel.A0, CefrLevel.A1, CefrLevel.A2, CefrLevel.B1})
+
+# How the tutor listens. GPT-Live 1.1 asks for these policies under these
+# headings. Learners stop in the middle of a sentence to find a word, so a
+# pause is not the end of their turn.
+_LISTENING = """\
+Backchannel policy: Do not produce any backchannel interjections while the learner
+is speaking: no "Mhm", no "Ja", no "Genau". Stay silent until it is your turn to
+respond.
+
+Interruption policy:
+- The learner is looking for German words. When they pause in the middle of a
+  sentence, stay silent and wait. Never finish the sentence for them, and don't
+  start answering early.
+- After you finish speaking, the learner has the next turn. Silence means they are
+  thinking: do not repeat, rephrase, reassure, add a hint or change the topic. Wait
+  until they speak, or until the app gives you a result to say or asks you to check
+  in.
+- They are stuck only when they say so, ask for help, or ask how to say something.
+  Then help at once.
+- When the learner interrupts you, stop speaking right away, even in the middle of
+  a sentence, and listen until they finish. Then answer what they said; don't go
+  back to what you were saying.
 """
 
 _LEVEL_SOURCE = {
@@ -74,7 +100,7 @@ _PLAN = {
     CefrLevel.A2: "work in whole sentences from the start: simple ones, then a little "
     "longer.",
     CefrLevel.B1: "bring more flow into their conversations: keep them talking, and "
-    "help them link sentences and get over pauses.",
+    "help them link sentences and win time to think (\"Moment, wie sagt man…\").",
     CefrLevel.B2: "polish expression, pace and nuance: offer a more precise or more "
     "idiomatic way to say things.",
     CefrLevel.C1: "talk as equals and go into detail: register, idiom, fine "
@@ -86,7 +112,7 @@ _PLAN = {
 # How they said they like to learn (onboarding), as teaching instructions.
 _STYLES = {
     LearningStyle.FREE_SPEAKING: "They want to speak freely: ask open questions, "
-    "let them talk, and save corrections for natural pauses.",
+    "let them talk, and correct only once they have finished.",
     LearningStyle.EVERYDAY_SITUATIONS: "They like everyday situations: practise "
     "through short role-plays (at the bakery, at the doctor's, at work).",
     LearningStyle.GENTLE_CORRECTIONS: "They asked for gentle corrections: say their "
@@ -108,14 +134,25 @@ _PACE = {
     Pace.NATURAL: "Speak at a natural native pace.",
 }
 
+# One rule each: whether a mistake is corrected, and whether they try again.
+# Light names what to let go: told only to say the sentence back, he did so for
+# every line of a learner at A1 (simulated, 2026-12-22).
 _CORRECTIONS = {
-    Corrections.LIGHT: "Correct only mistakes that change the meaning; let small "
-    "slips go so they keep talking.",
-    Corrections.NORMAL: "Correct important mistakes by recasting: say their "
-    "sentence back correctly, then carry on.",
-    Corrections.THOROUGH: "Correct every mistake briefly: give the correct form "
-    "and have them say it again.",
+    Corrections.LIGHT: "Correct only mistakes that change the meaning: say the right "
+    "sentence once, then carry on. Let small slips go so they keep talking: wrong "
+    "articles, endings or word order. After those, just answer what they said, "
+    "without \"Fast\" or \"Besser\" and without repeating their sentence.",
+    Corrections.NORMAL: "Correct important mistakes: reassure first (\"Kein "
+    "Problem\", \"Fast!\"), say their sentence back correctly, and let them try "
+    "it again. Let small slips go.",
+    Corrections.THOROUGH: "Correct every mistake briefly: reassure first (\"Kein "
+    "Problem\", \"Fast!\"), then give the correct form and have them say it again.",
 }
+# For those who asked for gentle corrections, and within a role play.
+_RECAST = ("Correct important mistakes by recasting: say their sentence back "
+           "correctly, then carry on.")
+_STUMBLING = ("A word said twice or a sentence begun again is the learner thinking, "
+              "not a mistake: never correct it.")
 
 
 # With the brain (app/brain/): what to hand to the backend, and how to use what
@@ -171,12 +208,13 @@ def instructions_for(
     tutor = tutor or learner.tutor
     sections = [
         _who(tutor),
-        _BASE,
+        _BASE.format(german="mostly simple" if learner.level in UP_TO_B1 else "natural"),
         _about(learner),
-        _teaching(learner),
+        _teaching(learner, is_mission(topic, mission)),
         _memory(memory, learner),
         _continuity(history, now, tutor),
         _mission(topic, learner, tutor) if is_mission(topic, mission) else _topic(topic),
+        _LISTENING,
         _delegation(backend),
     ]
     return "\n".join(s for s in sections if s)
@@ -476,7 +514,19 @@ def _aim(learner: Learner) -> str | None:
     return f"Their aim: {' and '.join(parts)}{when}."
 
 
-def _teaching(learner: Learner) -> str:
+def _corrections(learner: Learner, mission: bool) -> str:
+    """The one rule for their mistakes. Within a role play, and for those who
+    asked for gentle corrections, a sentence is said back and that's it."""
+    chosen = learner.corrections
+    gentle = LearningStyle.GENTLE_CORRECTIONS in learner.learning_styles
+    if chosen != Corrections.LIGHT and (
+        mission or (gentle and chosen == Corrections.NORMAL)
+    ):
+        return _RECAST
+    return _CORRECTIONS[chosen]
+
+
+def _teaching(learner: Learner, mission: bool = False) -> str:
     lang = language_name(learner.explanation_language)
     amount = {
         ExplanationAmount.OFTEN: f"Explain new words and rules briefly in {lang}, "
@@ -494,9 +544,18 @@ def _teaching(learner: Learner) -> str:
         f"- {plan}",
         f"- {_PACE[learner.pace]}",
         f"- {amount}",
-        f"- {_CORRECTIONS[learner.corrections]}",
-        *(f"- {_STYLES[s]}" for s in learner.learning_styles),
+        f"- {_corrections(learner, mission)}",
+        f"- {_STUMBLING}",
+        *(f"- {_STYLES[s]}" for s in _styles(learner)),
     ]) + "\n"
+
+
+def _styles(learner: Learner) -> list[LearningStyle]:
+    """How they like to learn. "Gentle corrections" (onboarding) doesn't hold
+    any more once they have asked for thorough ones in the settings."""
+    if learner.corrections != Corrections.THOROUGH:
+        return list(learner.learning_styles)
+    return [s for s in learner.learning_styles if s != LearningStyle.GENTLE_CORRECTIONS]
 
 
 def _and(items: Iterable[str]) -> str:

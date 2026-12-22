@@ -1,6 +1,8 @@
 from datetime import UTC, date, datetime, timedelta
 from uuid import uuid4
 
+import pytest
+
 from app.learners.schemas import (
     CefrLevel,
     Corrections,
@@ -15,6 +17,7 @@ from app.learners.schemas import (
     Preferences,
 )
 from app.live.relay import session_start
+from app.topics.content import topics as authored
 from app.tutor.persona import greeting_for, instructions_for
 from tests.conftest import settings
 
@@ -167,7 +170,7 @@ def test_level_and_styles_set_the_corrections():
     # A learner who only gave their level gets its defaults.
     b2 = learner(level=CefrLevel.B2)
     assert "Correct every mistake briefly" in instructions_for(b2)
-    assert "let small slips go" in instructions_for(learner(level=CefrLevel.A0))
+    assert "Let small slips go" in instructions_for(learner(level=CefrLevel.A0))
 
 
 def test_the_plan_is_what_he_told_them():
@@ -361,3 +364,119 @@ def test_placement_hint_while_it_matches_their_level():
     ):
         text = instructions_for(learner(level=CefrLevel.A1, preferences=prefs))
         assert "placement check" not in text
+
+
+# ---- Rules that don't contradict each other (the audit of 2026-12-22, item 5) ----
+
+ALL_LEVELS = list(CefrLevel)
+TRY_AGAIN = ("try again", "try it again", "say it again")
+
+
+def unit_of(level: CefrLevel):
+    return next(t for t in authored() if t.course is not None and t.level == level)
+
+
+@pytest.mark.parametrize("level", ALL_LEVELS)
+def test_light_corrections_are_the_only_rule_they_get(level):
+    """Learners at A0 and A1 were told both: let small slips go, and correct
+    every wrong answer and let them try again."""
+    light = instructions_for(learner(level=level, preferences=Preferences(corrections="light")))
+    assert "Let small slips go" in light
+    assert "When an answer is wrong" not in light
+    assert not any(words in light for words in TRY_AGAIN)
+    # Measured (2026-12-22): "say their sentence back" alone had him correct
+    # every line at A1. What to let go is named.
+    assert "wrong articles, endings or word order" in light
+    assert "without repeating their sentence" in light
+
+
+@pytest.mark.parametrize("corrections", ["normal", "thorough"])
+def test_the_other_settings_reassure_and_let_them_try_again(corrections):
+    text = instructions_for(learner(
+        level=CefrLevel.B1, preferences=Preferences(corrections=corrections)))
+    assert '"Kein Problem"' in text and '"Fast!"' in text
+    assert any(words in text for words in TRY_AGAIN)
+
+
+def test_gentle_corrections_keep_the_conversation_going():
+    """Chosen in onboarding: the sentence said back, and on. Never a second
+    try as well."""
+    asked = [LearningStyle.GENTLE_CORRECTIONS]
+    gentle = learner(level=CefrLevel.B1, preferences=Preferences(learning_styles=asked))
+    text = instructions_for(gentle)
+    assert "keep the conversation going" in text
+    assert not any(words in text for words in TRY_AGAIN)
+    # Thorough, chosen in the settings later, is the newer wish.
+    thorough = instructions_for(gentle.model_copy(
+        update={"preferences": Preferences(learning_styles=asked, corrections="thorough")}))
+    assert "Correct every mistake briefly" in thorough
+    assert "keep the conversation going" not in thorough
+
+
+@pytest.mark.parametrize("corrections", ["normal", "thorough"])
+def test_in_a_sprechzeit_a_sentence_is_said_back_once(corrections):
+    """The mission says how to correct within the role; nothing else may."""
+    mia = learner(level=CefrLevel.A2, preferences=Preferences(corrections=corrections))
+    text = instructions_for(mia, topic=unit_of(CefrLevel.A2), mission=True)
+    assert "say it back right once, within your role, and go on" in " ".join(text.split())
+    assert not any(words in text for words in TRY_AGAIN)
+
+
+def test_advanced_learners_are_not_spoken_to_in_simple_german():
+    for level in ALL_LEVELS:
+        simple = "simple German at the learner's level" in instructions_for(learner(level=level))
+        assert simple == (level in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2, CefrLevel.B1)), level
+
+
+@pytest.mark.parametrize("level", ALL_LEVELS)
+def test_the_tutor_leaves_the_learner_their_pauses(level):
+    """GPT-Live 1.1 asks for these policies by name. A learner stops in the
+    middle of a sentence to find a word: he stays silent, without a "Mhm"."""
+    for style in (None, *LearningStyle):
+        text = " ".join(instructions_for(learner(
+            level=level, preferences=Preferences(learning_styles=[style] if style else []),
+        )).split())
+        assert text.count("Backchannel policy:") == 1
+        assert text.count("Interruption policy:") == 1
+        assert 'no "Mhm"' in text
+        assert "When they pause in the middle of a sentence, stay silent and wait" in text
+        # Nothing else sends him into their pauses.
+        assert "natural pauses" not in text and "get over pauses" not in text
+
+
+def test_a_sprechzeit_leaves_them_their_pauses_too():
+    text = instructions_for(learner(level=CefrLevel.A1), topic=unit_of(CefrLevel.A1), mission=True)
+    assert "Backchannel policy:" in text and "Interruption policy:" in text
+
+
+def test_gpt_live_waits_longer_for_learners_who_look_for_words():
+    """`speech_eagerness`: how readily GPT-Live starts to answer in a pause."""
+    def eagerness(level):
+        return session_start(settings(), learner(level=level))["session"]["speech_eagerness"]
+    assert [eagerness(level) for level in ALL_LEVELS] == ["low"] * 4 + ["medium"] * 3
+
+
+@pytest.mark.parametrize("corrections", ["light", "normal", "thorough"])
+def test_stumbling_is_not_a_mistake(corrections):
+    """"Ich wohne in… in Berlin": the tutor told a learner to leave out the
+    first "in" (2026-12-22)."""
+    text = instructions_for(learner(preferences=Preferences(corrections=corrections)))
+    assert "A word said twice or a sentence begun again is the learner thinking" in text
+
+
+@pytest.mark.parametrize("level", [CefrLevel.A1, CefrLevel.C1])
+def test_the_tutor_opens_the_conversation(level):
+    """OpenAI's guide: say in the first message that he speaks first. Without
+    it, and told to leave them their pauses, he waited for the learner."""
+    def first(**kw) -> str:
+        return session_start(settings(), learner(level=level), **kw)["session"]["input"][0][
+            "content"][0]["text"]
+    assert first().startswith("Speak first: begin now, without waiting for the learner. ")
+    assert first(topic=unit_of(CefrLevel.A1), mission=True).startswith("Speak first: begin now")
+
+
+def test_he_still_speaks_up_when_the_app_asks_him_to():
+    """The brain's answers can come seconds later, the guard's question after
+    half a minute of silence."""
+    text = " ".join(instructions_for(learner()).split())
+    assert "until the app gives you a result to say or asks you to check in" in text
