@@ -3,8 +3,8 @@
 The app never sees the OpenAI key or chooses model, voice or prompt: the
 server sends `session.start` itself, then passes audio through. Only the
 client events in `_CLIENT_EVENTS` go upstream, none with words in it: all the
-app can tell the tutor is that the learner interrupts him, and the wording is
-ours (`INTERRUPTED`). Everything from OpenAI goes down unchanged, so the app
+app can tell the tutor is that the learner interrupts him, or which help they
+want (`call.help`, app/brain/help.py), and the wording is ours. Everything from OpenAI goes down unchanged, so the app
 parses the same events it always did. Each upstream event is also shown to
 `on_event` (the session recorder) and to the session's brain (app/brain/), and
 with `LIVE_DEBUG_LOG` set, everything either way is written down
@@ -68,6 +68,9 @@ _CLIENT_EVENTS = {
 # own event with the words in it: it means the same, and the words are dropped.)
 _INTERRUPTS = {"call.interrupt", "session.instructions.append"}
 INTERRUPTED = "The learner interrupted you. Stop talking now and listen."
+
+# The learner is stuck and wants help, or the app says that it can show some.
+_HELP = "call.help"
 
 _TUTOR_TEXT = "session.output_transcript.delta"
 
@@ -290,6 +293,13 @@ async def _pass_on(
                 log.warning("brain failed to observe: %r", e, exc_info=True)
                 debug.note(f"BRAIN OBSERVE FAILED {e!r}")
 
+    def ask_brain(event: dict) -> None:
+        try:
+            active.on_app(event)
+        except Exception as e:
+            log.warning("brain failed to help: %r", e, exc_info=True)
+            debug.note(f"BRAIN HELP FAILED {e!r}")
+
     said: deque[tuple[float, str]] = deque(maxlen=200)  # by him: when, what
     silence: asyncio.Task | None = None
 
@@ -337,6 +347,10 @@ async def _pass_on(
                     await upstream.send(raw)
                 elif kind in _INTERRUPTS:
                     await send_event(instructions(None, INTERRUPTED))
+                elif kind == _HELP:
+                    if guard is not None and event.get("want") != "ready":
+                        guard.asked_for_help()
+                    ask_brain(event)
         except WebSocketDisconnect as e:
             debug.note(f"APP DISCONNECTED code={e.code} reason={e.reason!r}")
 

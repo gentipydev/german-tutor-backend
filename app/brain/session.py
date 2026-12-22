@@ -13,7 +13,7 @@ import asyncio
 import logging
 import time
 from collections.abc import Callable
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Annotated, Any, Protocol
 from uuid import UUID
 
@@ -37,6 +37,7 @@ from app.brain.catalog import OTHER, describe
 from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper
 from app.brain.desk import DelegationDesk, DeskTiming
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
+from app.brain.help import HelpDesk, HelpTiming
 from app.brain.llm import TextModel, text_model_for
 from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.memory import UNLOADED, LearnerMemory, Today
@@ -76,6 +77,7 @@ class LiveSessionBrain:
         coach: CoachRules = CoachRules(),
         clock: Callable[[], float] = time.monotonic,
         mission: bool = False,
+        help_timing: HelpTiming = HelpTiming(),
     ) -> None:
         self.learner = learner
         # A unit's Sprechzeit (the course): its whispers keep to the role play.
@@ -102,6 +104,8 @@ class LiveSessionBrain:
         self.whispers: list[dict] = []  # what was whispered, for the probe and logs
         self.tasks = Tasks("brain")
         self.desk: DelegationDesk | None = None
+        self.help_timing = help_timing
+        self.help: HelpDesk | None = None  # for a learner who is stuck
         self.usage_ratio: float | None = None
         self._send: SendEvent | None = None
         self._send_app: SendApp | None = None
@@ -119,6 +123,11 @@ class LiveSessionBrain:
             session_id=self.session_id, context=self.question, send=send,
             send_app=self.to_app, timing=self.timing, clock=self.clock,
         )
+        self.help = HelpDesk(
+            learner=self.learner, model=self.model, settings=self.settings,
+            recent=self.recent, send=send, send_app=self.to_app, spawn=self.tasks.spawn,
+            timing=self.help_timing, clock=self.clock,
+        )
         self._queue = asyncio.Queue()
         self.tasks.spawn(self._track(), "exchange tracker")
         self.tasks.spawn(self._analyse(), "analyzer")
@@ -132,6 +141,8 @@ class LiveSessionBrain:
         if self.desk is None:
             return
         self._take()
+        if self.help is not None and '_transcript.delta"' in raw:
+            self.help.heard(learner='"session.input_transcript.delta"' in raw)
         if '"session.delegation.created"' in raw:
             event = parse(raw)
             did = client_delegation(event) if event else None
@@ -145,6 +156,10 @@ class LiveSessionBrain:
                 self.tasks.spawn(self.desk.on_refusal(ours), "follow-up")
         elif '"session.usage.updated"' in raw:
             self._usage(raw)
+
+    def on_app(self, event: dict) -> None:
+        if self.help is not None and self.settings.brain_app_events:
+            self.help.on_app(event)
 
     async def detach(self) -> None:
         """Stops the brain's work, then writes the findings it already has
@@ -181,6 +196,12 @@ class LiveSessionBrain:
         if not parts:
             return "", turns[-5:], None
         return " ".join(p.text for p in parts), turns[-5:], parts[-1].seq
+
+    def recent(self) -> list[Turn]:
+        """The last few turns, with the one being spoken."""
+        self._take()
+        current = self.log.transcript.peek()
+        return [*self.turns[-10:], *([current] if current else [])]
 
     async def to_app(self, event: dict) -> None:
         if self.settings.brain_app_events and self._send_app is not None:
@@ -259,6 +280,8 @@ class LiveSessionBrain:
         return list(dict.fromkeys([*self._shown, *self._watched, *self.today.slips]))
 
     def _apply(self, a: Analysis) -> None:
+        if a.right and self.help is not None and self.help.read_out(a.exchange.learner):
+            a = replace(a, right=[])
         today, only_watched = self.today, set(self._watched) - set(self._asked())
         today.exchanges += 1
         for m in a.sure:

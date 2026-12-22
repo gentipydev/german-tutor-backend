@@ -35,6 +35,10 @@ class LiveBrain(Protocol):
     def observe(self, raw: str) -> None:
         """Every text frame GPT-Live sends, as is. Must be cheap and never block."""
 
+    def on_app(self, event: dict) -> None:
+        """The learner asks for help in the app (`call.help`, app/brain/help.py).
+        Cheap, and never blocks."""
+
     async def detach(self) -> None:
         """Stops all of the brain's work. Safe to call more than once."""
 
@@ -229,6 +233,9 @@ class FallbackBrain:
                 self._tasks.spawn(
                     self._send(instructions(None, ANSWER_YOURSELF_NOW)), "follow-up"
                 )
+
+    def on_app(self, event: dict) -> None:
+        """No help without a brain: the app, told nothing, offers none."""
 
     async def _answer(self, delegation_id: str) -> None:
         assert self._send is not None
