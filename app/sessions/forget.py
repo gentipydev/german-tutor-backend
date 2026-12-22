@@ -1,9 +1,10 @@
 """Forgets what was said in conversations older than KEEP_TRANSCRIPTS_DAYS.
 
 The wording goes: the text of every turn, and the prompt the conversation
-started with, which held the tutor's notes on the learner. What was learnt
-stays until the account is deleted: the recap, the corrections with the
-sentence each is about, the words, and how long it was.
+started with, which repeated what the tutor had noted before. What the review
+made of the conversation stays until the account is deleted: its recap,
+summary and notes for the next time, the corrections with the sentence each is
+about, and the words. So does how long it was.
 
 The turns themselves stay, empty: a session is a conversation, and counts as
 one in the notebook, because the learner said something in it.
