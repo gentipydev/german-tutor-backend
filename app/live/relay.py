@@ -2,11 +2,13 @@
 
 The app never sees the OpenAI key or chooses model, voice or prompt: the
 server sends `session.start` itself, then passes audio through. Only the
-client events in `_CLIENT_EVENTS` go upstream; everything from OpenAI goes
-down unchanged, so the app parses the same events it always did. Each
-upstream event is also shown to `on_event` (the session recorder) and to the
-session's brain (app/brain/), and with `LIVE_DEBUG_LOG` set, everything either
-way is written down (`LiveDebugLog`).
+client events in `_CLIENT_EVENTS` go upstream, none with words in it: all the
+app can tell the tutor is that the learner interrupts him, and the wording is
+ours (`INTERRUPTED`). Everything from OpenAI goes down unchanged, so the app
+parses the same events it always did. Each upstream event is also shown to
+`on_event` (the session recorder) and to the session's brain (app/brain/), and
+with `LIVE_DEBUG_LOG` set, everything either way is written down
+(`LiveDebugLog`).
 
 The brain answers GPT-Live's delegations and may send its own events. They go
 out through one function that marks them as ours (`nb_<n>`), and an error
@@ -59,9 +61,13 @@ _CLIENT_EVENTS = {
     "session.input_audio.append",
     "session.input_audio.mute",
     "session.input_audio.unmute",
-    "session.instructions.append",
     "session.close",
 }
+
+# The learner taps the orb while he speaks. (Builds up to 9 send GPT-Live's
+# own event with the words in it: it means the same, and the words are dropped.)
+_INTERRUPTS = {"call.interrupt", "session.instructions.append"}
+INTERRUPTED = "The learner interrupted you. Stop talking now and listen."
 
 _TUTOR_TEXT = "session.output_transcript.delta"
 
@@ -306,17 +312,11 @@ async def _pass_on(
                     continue
                 kind = event.get("type")
                 forward = kind in _CLIENT_EVENTS
-                if kind == "session.instructions.append" and (
-                    event.get("delegation_id", "") is not None
-                ):
-                    # Only the brain answers delegations: a delegation id the
-                    # app sends becomes null, and so does a missing one
-                    # (GPT-Live requires the field). A null passes untouched.
-                    event["delegation_id"] = None
-                    raw = json.dumps(event, ensure_ascii=False)
                 debug.from_app(raw, forwarded=forward)
                 if forward:
                     await upstream.send(raw)
+                elif kind in _INTERRUPTS:
+                    await send_event(instructions(None, INTERRUPTED))
         except WebSocketDisconnect as e:
             debug.note(f"APP DISCONNECTED code={e.code} reason={e.reason!r}")
 
