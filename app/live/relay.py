@@ -145,8 +145,13 @@ def session_start(
     return {"type": "session.start", "session": session}
 
 
-# His words reach the phone this long before they are heard there.
+# His words reach the phone this long before they are heard there, and the
+# phone counts how long it was gone from before it dials.
 _AHEAD = 0.7
+_DIALING = 1.0
+
+# A gap this short, from one network to another, isn't worth interrupting him.
+_HARDLY_A_GAP = 1.5
 
 # What GPT-Live hears while the learner's phone is away, a tenth of a second at
 # a time: its input has to keep running (OpenAI's guide).
@@ -291,13 +296,14 @@ async def _pass_on(
     async def phone_back(away: float) -> None:
         if silence is not None:
             silence.cancel()
-        since = time.monotonic() - away - _AHEAD
+        since = time.monotonic() - away - _AHEAD - _DIALING
         unheard = "".join(text for at, text in said if at >= since).strip()
         log.info("the learner's phone is back in the call after %.1f s", away)
         debug.note(f"THE PHONE IS BACK after {away:.1f} s; unheard: {unheard!r}")
         if guard is not None:
             guard.back()
-        await send_event(instructions(None, back_again(away, unheard)))
+        if away >= _HARDLY_A_GAP:
+            await send_event(instructions(None, back_again(away, unheard)))
 
     if isinstance(app_ws, Line):
         app_ws.on_break, app_ws.on_return = phone_gone, phone_back

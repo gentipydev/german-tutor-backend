@@ -78,7 +78,7 @@ async def live(
     mode: str | None = None,
     can_resume: bool = False,
     resume: str | None = None,
-    away: Annotated[float, Query(ge=0)] = 0,
+    away: Annotated[float, Query(allow_inf_nan=False)] = 0,
 ) -> None:
     """`?tutor=emma`: who the app shows. It counts for this conversation over
     the saved choice, so the face and the voice are always the same person's,

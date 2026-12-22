@@ -5,6 +5,8 @@ it runs, a stand-in for GPT-Live, and phones whose connection is cut."""
 import asyncio
 import base64
 import json
+import os
+import signal
 import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
@@ -19,7 +21,7 @@ from app.core.config import get_settings
 from app.live import line as line_module
 from app.live.guard import ASK_IDLE, CallGuard
 from app.live.line import Line, Lines, get_lines
-from app.main import app
+from app.main import app, lifespan
 from app.sessions.allowance import CallPlan
 from tests.conftest import MemoryRecorder, bearer, make_token, settings
 
@@ -29,6 +31,7 @@ class Gpt:
     says what it is told to say, and keeps what it gets."""
 
     def __init__(self) -> None:
+        self.slow = 0.0  # how long it takes to come on the line
         self.sessions = 0
         self.open = 0
         self.got: list[dict] = []
@@ -41,9 +44,7 @@ class Gpt:
         self.sessions += 1
         self.open += 1
         self.got.append(json.loads(await ws.recv()))
-        await ws.send(json.dumps({"type": "session.started",
-                                  "session": {"id": f"live_{self.sessions}"}}))
-        talking = asyncio.create_task(self._talk(ws))
+        talking = asyncio.create_task(self._talk(ws, self.sessions))
         try:
             async for raw in ws:
                 event = json.loads(raw)
@@ -55,7 +56,10 @@ class Gpt:
             talking.cancel()
             self.open -= 1
 
-    async def _talk(self, ws) -> None:
+    async def _talk(self, ws, number: int) -> None:
+        await asyncio.sleep(self.slow)
+        await ws.send(json.dumps({"type": "session.started",
+                                  "session": {"id": f"live_{number}"}}))
         while True:
             await ws.send(json.dumps({"type": "session.output_audio.delta", "delta": "AAAA"}))
             while not self._says.empty():
@@ -150,12 +154,14 @@ def test_a_call_goes_on_when_the_phone_comes_back(call):
         line = await until(phone, "call.line")
         world.gpt.say("Hallo Mia! ")
         await until(phone, "session.output_transcript.delta", "Hallo")
-        await asyncio.sleep(0.9)  # and it is heard
+        await asyncio.sleep(1.1)  # and it is heard
+        world.gpt.say("Schön, dass du da bist. ")  # perhaps this isn't
+        await asyncio.sleep(2.4)
         phone.transport.abort()  # the Wi-Fi is gone
         world.gpt.say("Was machst du gern? ")
         await asyncio.sleep(0.4)
 
-        phone = await world.phone(f"can_resume=1&resume={line['id']}&away=0.4")
+        phone = await world.phone(f"can_resume=1&resume={line['id']}&away=1.6")
         await until(phone, "session.output_audio.delta")
         await eventually(world.gpt.told)
         assert world.gpt.sessions == 1  # the same conversation: nothing began again
@@ -164,7 +170,9 @@ def test_a_call_goes_on_when_the_phone_comes_back(call):
         await asyncio.sleep(0.3)
         assert world.gpt.silent() == silent
         [told] = world.gpt.told()
-        assert "Was machst du gern?" in told and "Hallo Mia" not in told
+        # The phone counts from before it dials, and that takes a while, too.
+        assert "Schön, dass du da bist. Was machst du gern?" in told
+        assert "Hallo Mia" not in told
         assert recorder().finished is None
 
         await phone.send(json.dumps({"type": "session.close"}))
@@ -172,6 +180,25 @@ def test_a_call_goes_on_when_the_phone_comes_back(call):
         assert world.gpt.open == 0 and len(MemoryRecorder.instances) == 1
         said = "".join(recorder().events)
         assert "Hallo Mia" in said and "Was machst du gern?" in said  # one transcript
+
+    call(scenario)
+
+
+def test_a_gap_that_was_hardly_one_is_not_talked_about(call):
+    """From the Wi-Fi to the mobile network in under a second: he goes on, and
+    doesn't stop for a "da bist du ja wieder"."""
+    async def scenario(world: World) -> None:
+        phone = await world.phone()
+        line = await until(phone, "call.line")
+        await until(phone, "session.started")
+        for away in (0.6, -0.4):  # (its clock was set back meanwhile)
+            world.gpt.say("Und was hast du dann gemacht? ")
+            phone.transport.abort()
+            phone = await world.phone(f"can_resume=1&resume={line['id']}&away={away}")
+            await until(phone, "session.output_audio.delta")
+        await asyncio.sleep(0.2)
+        assert world.gpt.told() == [] and world.gpt.sessions == 1
+        await hang_up(phone)
 
     call(scenario)
 
@@ -222,6 +249,21 @@ def test_nobody_comes_back(call):
         assert recorder().finished == "client" and world.gpt.open == 0
 
     call(scenario, within=0.3)
+
+
+def test_nobody_waits_for_a_phone_that_never_heard_him(call):
+    """To the app that is a start that failed, and it doesn't come back: he
+    would talk to nobody."""
+    async def scenario(world: World) -> None:
+        world.gpt.slow = 0.3
+        phone = await world.phone()
+        await until(phone, "call.line")
+        before = time.monotonic()
+        phone.transport.abort()
+        await eventually(lambda: recorder().finished and world.gpt.open == 0)
+        assert time.monotonic() - before < 1.5
+
+    call(scenario, within=10)
 
 
 @pytest.mark.parametrize("hangs_up, query", [
@@ -308,19 +350,25 @@ def test_a_deleted_account_has_no_call(call, learners):
 
 # ---- The line itself ----------------------------------------------------------
 
+STARTED = json.dumps({"type": "session.started"})
+
+
 class Phone:
     """A connection that takes what it is sent, or doesn't, and breaks after
-    the things it `says`."""
+    the things it `says`, one `every` so many seconds."""
 
-    def __init__(self, stuck: bool = False, says: tuple[str, ...] = ()) -> None:
-        self.stuck = stuck
+    def __init__(self, stuck: bool = False, says: tuple[str, ...] = (),
+                 every: float = 0.0) -> None:
+        self.stuck, self.every = stuck, every
         self.says = list(says)
         self.got: list[str] = []
-        self.closed = False
+        self.closed = 0  # the code it is closed with
 
     async def receive_text(self) -> str:
         if not self.says:
             await asyncio.Event().wait()
+        if self.every:
+            await asyncio.sleep(self.every)
         said = self.says.pop(0)
         if said == "breaks":
             raise WebSocketDisconnect(1006)
@@ -332,7 +380,7 @@ class Phone:
         self.got.append(raw)
 
     async def close(self, code: int = 1000) -> None:
-        self.closed = True
+        self.closed = code
 
 
 def test_a_phone_that_takes_nothing_has_gone():
@@ -342,19 +390,157 @@ def test_a_phone_that_takes_nothing_has_gone():
         line, stuck, breaks = Line(within=1), Phone(stuck=True), []
         line.on_break = lambda: breaks.append(1)
         carrying = asyncio.create_task(line.carry(stuck))
+        await line.send_text(STARTED)
         await asyncio.sleep(0)
         for i in range(60):
             await line.send_text(f"{i}")
             await asyncio.sleep(0)
         await asyncio.wait_for(carrying, 1)
-        assert breaks == [1] and stuck.closed
+        # Not 1000: that means that the call is over, and it would stay away.
+        assert breaks == [1] and stuck.closed not in (0, 1000)
         back = Phone()
         carrying = asyncio.create_task(line.carry(back, away=1.0))
         await asyncio.sleep(0)
         await line.send_text("now")
         await line.close()
         await asyncio.wait_for(carrying, 1)
-        assert back.got == ["now"] and back.closed
+        assert back.got == ["now"] and back.closed == 1000
+
+    asyncio.run(main())
+
+
+def test_what_never_left_counts_as_unheard():
+    """A slow phone is behind: when the last of what did arrive is through, it
+    takes itself for hardly gone. What it missed is known here."""
+    async def main() -> None:
+        line, slow, gone = Line(within=5), Phone(), []
+
+        async def back(away: float) -> None:
+            gone.append(away)
+
+        line.on_return = back
+        carrying = asyncio.create_task(line.carry(slow))
+        await line.send_text(STARTED)  # the last thing it got
+        await asyncio.sleep(0.05)
+        slow.stuck = True
+        for i in range(60):
+            await line.send_text(f"{i}")
+            await asyncio.sleep(0.005)
+        await asyncio.wait_for(carrying, 1)
+        for away in (0.01, 9.0):  # and a phone that knows of more is believed
+            carrying = asyncio.create_task(line.carry(Phone(), away=away))
+            await asyncio.sleep(0.02)
+        await line.close()
+        await asyncio.wait_for(carrying, 1)
+        assert 0.3 < gone[0] < 1.5 and gone[1] == 9.0, gone
+
+    asyncio.run(main())
+
+
+def test_many_messages_at_once_are_no_slow_phone():
+    """After a stall at OpenAI's end, or here, they come like that."""
+    async def main() -> None:
+        line, phone, breaks = Line(within=5), Phone(), []
+        line.on_break = lambda: breaks.append(1)
+        carrying = asyncio.create_task(line.carry(phone))
+        await asyncio.sleep(0)
+        sent = [STARTED, *(f"{i}" for i in range(200))]
+        for raw in sent:
+            await line.send_text(raw)
+        await asyncio.sleep(0.05)
+        assert breaks == [] and phone.got == sent and not phone.closed
+        await line.close()
+        await asyncio.wait_for(carrying, 1)
+
+    asyncio.run(main())
+
+
+@pytest.mark.parametrize("within, muted, gone", [
+    (5, False, True),
+    (5, True, False),  # the app says that it is alive
+    (0, False, False),  # an app from before doesn't: nobody expects it to
+])
+def test_a_phone_that_says_nothing_has_gone(monkeypatch, within, muted, gone):
+    """The learner went to another app: iOS stops ours, and nobody closes the
+    connection."""
+    monkeypatch.setattr(line_module, "_QUIET_MOST", 0.2)
+
+    async def main() -> None:
+        line, breaks = Line(within=within), []
+        line.on_break = lambda: breaks.append(1)
+        phone = Phone(says=('{"type":"call.alive"}',) * 12, every=0.05) if muted else Phone()
+        carrying = asyncio.create_task(line.carry(phone))
+        await line.send_text(STARTED)
+        await asyncio.sleep(0.5)
+        assert breaks == ([1] if gone else [])
+        assert line._said.empty()  # and nobody is bothered with it
+        assert phone.closed == (1013 if gone else 0)
+        await line.close()
+        await asyncio.wait_for(carrying, 1)
+
+    asyncio.run(main())
+
+
+def test_a_flood_waits_at_the_phone():
+    """However much a phone sends, only so much of it is kept here."""
+    async def main() -> None:
+        line, phone = Line(), Phone(says=("x" * 100_000,) * 100)
+        carrying = asyncio.create_task(line.carry(phone))
+        await asyncio.sleep(0.05)
+        assert 5 <= 100 - len(phone.says) <= 15
+        async with asyncio.timeout(2):  # and it all comes, as it is taken
+            for _ in range(100):
+                assert len(await line.receive_text()) == 100_000
+        await line.close()
+        await asyncio.wait_for(carrying, 1)
+
+    asyncio.run(main())
+
+
+@pytest.mark.parametrize("away", [True, False])
+def test_a_server_that_stops_waits_for_nobody(away):
+    """The phone would come back to the next one, which knows no such call."""
+    async def main() -> None:
+        lines, line = Lines(), Line(within=60)
+        lines.began(uuid4(), line)
+        phone = Phone(says=("breaks",), every=0.02 if away else 0.2)
+        carrying = asyncio.create_task(line.carry(phone))
+        await line.send_text(STARTED)
+        await asyncio.sleep(0.1)
+        lines.stop()
+        with pytest.raises(WebSocketDisconnect):
+            await asyncio.wait_for(line.receive_text(), 1)
+        await asyncio.wait_for(carrying, 1)
+
+    asyncio.run(main())
+
+
+def test_the_lines_hear_at_once_that_the_server_stops(client, monkeypatch):
+    """uvicorn waits for every route before the lifespan ends: too late to tell
+    one that waits for a phone."""
+    heard: list[str] = []
+    monkeypatch.setattr(Lines, "stop", lambda self: heard.append("the lines"))
+    before = signal.signal(signal.SIGTERM, lambda *_: heard.append("uvicorn"))
+
+    async def main() -> None:
+        async with lifespan(app):
+            os.kill(os.getpid(), signal.SIGTERM)
+            await asyncio.sleep(0.05)
+            assert sorted(heard) == ["the lines", "uvicorn"]
+
+    try:
+        asyncio.run(main())
+    finally:
+        signal.signal(signal.SIGTERM, before)
+
+
+def test_a_call_that_begins_as_the_account_goes_ends_at_once():
+    async def main() -> None:
+        lines, line, mia = Lines(), Line(within=60), uuid4()
+        lines.hang_up(mia)
+        lines.began(mia, line)
+        with pytest.raises(WebSocketDisconnect):
+            await asyncio.wait_for(line.receive_text(), 1)
 
     asyncio.run(main())
 
@@ -385,7 +571,7 @@ def test_what_is_said_last_still_goes_out():
             await line.send_text(raw)
         await line.close()
         await asyncio.wait_for(carrying, 1)
-        assert phone.got == ["call.end", "his last word"] and phone.closed
+        assert phone.got == ["call.end", "his last word"] and phone.closed == 1000
 
     asyncio.run(main())
 

@@ -6,10 +6,13 @@ instead: when one connection breaks, the phone comes back with the next one
 (`/v1/live?resume=<id>`) to the same GPT-Live session, guard and recorder.
 
 Only an app that said it can come back (`?can_resume=1`) is waited for, and
-only when it didn't hang up itself (`session.close`)."""
+only when the tutor was on the line and it didn't hang up itself
+(`session.close`). Such an app and the line each say something at least every
+second (`call.alive`, if there is nothing else): an end that is quiet has gone."""
 
 import asyncio
 import logging
+import time
 from collections.abc import Awaitable, Callable, Coroutine
 from contextlib import suppress
 from typing import Any
@@ -26,10 +29,18 @@ GONE = (WebSocketDisconnect, RuntimeError)
 # connection is dead, or too slow for a conversation.
 _TOO_MANY = 50
 
+# So many characters from a phone that the relay hasn't taken yet (a quarter of
+# a minute of a learner's voice): the rest waits at the phone.
+_UNREAD_MOST = 1_000_000
+
 # A phone that hears nothing takes its connection for dead, so while GPT-Live
 # has nothing to say (it hardly ever does), the line itself does.
 _ALIVE_EVERY = 1.0
 _ALIVE = '{"type": "call.alive"}'
+
+# The same the other way round: a phone this quiet has gone, though nobody has
+# closed its connection. The learner went to another app, or into a tunnel.
+_QUIET_MOST = 8.0
 
 # How long the last messages, and then the closing itself, may take.
 _CLOSE_TIMEOUT = 2.0
@@ -56,7 +67,11 @@ class Line:
         self.on_return: Callable[[float], Awaitable[None]] = _nothing
         self._now: _Connection | None = None
         self._said: asyncio.Queue[str | WebSocketDisconnect] = asyncio.Queue()
+        self._unread = 0  # characters
+        self._room = asyncio.Event()  # for more of them
         self._waiting: asyncio.TimerHandle | None = None
+        self._taken_at = time.monotonic()  # when the phone last took a message
+        self._begun = False  # the phone has been told that the tutor is there
         self._hung_up = False
         self._over = False
 
@@ -68,16 +83,22 @@ class Line:
         said = await self._said.get()
         if isinstance(said, WebSocketDisconnect):
             raise said
+        self._unread -= len(said)
+        if self._unread <= _UNREAD_MOST:
+            self._room.set()
         return said
 
     async def send_text(self, raw: str) -> None:
         """To the phone; lost while it is away."""
+        self._begun = self._begun or '"session.started"' in raw
         now = self._now
         if now is None:
             return
         now.to_send.put_nowait(raw)
         if self.within and now.to_send.qsize() > _TOO_MANY:
-            now.dropped.set()
+            await asyncio.sleep(0)  # many at once: that isn't the phone's fault
+            if now.to_send.qsize() > _TOO_MANY:
+                now.dropped.set()
 
     async def close(self) -> None:
         """The call is over: what was still to be sent goes out, then the
@@ -106,6 +127,9 @@ class Line:
 
     async def _run(self, mine: _Connection, away: float | None) -> None:
         if away is not None:
+            # A slow phone takes itself for hardly gone: it has only just read
+            # the last of what arrived. What never left is known here.
+            away = max(away, time.monotonic() - self._taken_at)
             try:
                 await self.on_return(away)
             except Exception:
@@ -125,17 +149,29 @@ class Line:
             if self._now is mine:
                 self._now = None
                 self._broke()
+            # 1000 says that the call is over: a phone that was only too slow
+            # wouldn't come back to it.
+            code = status.WS_1000_NORMAL_CLOSURE if self._over else status.WS_1013_TRY_AGAIN_LATER
             with suppress(*GONE, TimeoutError):
                 async with asyncio.timeout(_CLOSE_TIMEOUT):
-                    await mine.socket.close(status.WS_1000_NORMAL_CLOSURE)
+                    await mine.socket.close(code)
 
     async def _listen(self, mine: _Connection) -> None:
         try:
             while True:
-                raw = await mine.socket.receive_text()
+                async with asyncio.timeout(_QUIET_MOST if self.within else None):
+                    raw = await mine.socket.receive_text()
+                if '"call.alive"' in raw:
+                    continue
                 if '"session.close"' in raw:
                     self._hung_up = True
                 self._said.put_nowait(raw)
+                self._unread += len(raw)
+                if self._unread > _UNREAD_MOST:
+                    self._room.clear()
+                    await self._room.wait()
+        except TimeoutError:
+            log.info("the learner's phone has gone quiet")
         except WebSocketDisconnect as e:
             if e.code == status.WS_1012_SERVICE_RESTART:  # this server is stopping
                 self._hung_up = True
@@ -150,11 +186,12 @@ class Line:
                 raw = _ALIVE
             if raw is not None:
                 await mine.socket.send_text(raw)
+                self._taken_at = time.monotonic()
 
     def _broke(self) -> None:
         if self._over:
             return
-        if self._hung_up or not self.within:
+        if self._hung_up or not self._begun or not self.within:
             self.hang_up()
             return
         self.on_break()
@@ -169,12 +206,19 @@ class Line:
         """Ends the call from the phone's side."""
         self._said.put_nowait(WebSocketDisconnect(status.WS_1000_NORMAL_CLOSURE))
 
+    def stop(self) -> None:
+        """This server stops: the phone would come back to another one."""
+        self.within = 0
+        if self._waiting is not None:
+            self.hang_up()
+
 
 class Lines:
     """The calls running in this process: one for each learner at most."""
 
     def __init__(self) -> None:
         self._running: dict[UUID, Line] = {}
+        self._deleted: set[UUID] = set()
 
     def began(self, learner_id: UUID, line: Line) -> None:
         """A learner who calls again has put the other phone down, or it has
@@ -183,15 +227,23 @@ class Lines:
         self._running[learner_id] = line
         if other is not None:
             other.hang_up()
+        if learner_id in self._deleted:  # while this call was being set up
+            line.hang_up()
 
     def ended(self, learner_id: UUID, line: Line) -> None:
         if self._running.get(learner_id) is line:
             del self._running[learner_id]
 
     def hang_up(self, learner_id: UUID) -> None:
-        """Ends their call, if one is running (they deleted their account)."""
+        """They deleted their account: ends their call, if one is running."""
+        self._deleted.add(learner_id)
         if (line := self._running.get(learner_id)) is not None:
             line.hang_up()
+
+    def stop(self) -> None:
+        """This server stops: no call waits for a phone any more."""
+        for line in self._running.values():
+            line.stop()
 
     def find(self, learner_id: UUID, line_id: str) -> Line | None:
         line = self._running.get(learner_id)

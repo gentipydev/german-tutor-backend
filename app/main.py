@@ -1,9 +1,11 @@
 import asyncio
 import contextlib
 import logging
-from collections.abc import AsyncIterator
+import signal
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import timedelta
+from types import FrameType
 
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.gzip import GZipMiddleware
@@ -31,6 +33,7 @@ from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
 from app.content.topics import get_content_cache
 from app.grammar.cards import get_grammar_cache
+from app.live.line import get_lines
 from app.pieces.service import Ticker, check_forever, checker_for
 from app.pieces.store import get_piece_store
 from app.sessions.forget import forget_forever, get_transcripts
@@ -42,9 +45,26 @@ log = logging.getLogger(__name__)
 DRAIN_SECONDS = 20
 
 
+def _when_told_to_stop(do: Callable[[], None]) -> None:
+    """Calls `do` as soon as the server is told to stop (a deploy). The end of
+    the lifespan is too late: it only comes when every route is through."""
+    uvicorns = signal.getsignal(signal.SIGTERM)
+    if not callable(uvicorns):
+        return
+    loop = asyncio.get_running_loop()
+
+    def stop(number: int, frame: FrameType | None) -> None:
+        loop.call_soon_threadsafe(do)
+        uvicorns(number, frame)
+
+    with contextlib.suppress(ValueError):  # not in the main thread: a test
+        signal.signal(signal.SIGTERM, stop)
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = app.dependency_overrides.get(get_settings, get_settings)()
+    _when_told_to_stop(app.dependency_overrides.get(get_lines, get_lines)().stop)
     sweeper = None
     if settings.brain_enabled:
         repo = app.dependency_overrides.get(get_memory_repo, get_memory_repo)()
