@@ -203,6 +203,29 @@ def test_a_gap_that_was_hardly_one_is_not_talked_about(call):
     call(scenario)
 
 
+@pytest.mark.parametrize("away, noticed", [(0.1, False), (2, True)])
+def test_only_a_gap_they_noticed_gives_the_learner_new_time(call, away, noticed):
+    """A line that breaks for a moment now and then keeps no call going that the
+    learner has left: it ends when it would have. After a real gap their time to
+    think begins again, and he may ask again."""
+    async def scenario(world: World) -> None:
+        def asked() -> int:
+            return world.gpt.told().count(ASK_IDLE)
+
+        phone = await world.phone()
+        line = await until(phone, "call.line")
+        await eventually(lambda: asked() == 1)
+        for _ in range(2):
+            await asyncio.sleep(0.2)
+            phone.transport.abort()
+            phone = await world.phone(f"can_resume=1&resume={line['id']}&away={away}")
+        back = time.monotonic()
+        assert (await until(phone, "call.end"))["reason"] == "idle"
+        assert (time.monotonic() - back > 1.2, asked()) == ((True, 2) if noticed else (False, 1))
+
+    call(scenario, idle_ask_seconds=0.3, idle_end_seconds=1.5)
+
+
 def test_the_phone_comes_back_before_the_server_has_noticed(call):
     """A connection that died without a word looks alive for a while: the new
     one takes its place at once."""
@@ -638,7 +661,7 @@ def test_the_learners_time_to_think_begins_again_when_they_are_back():
         guard.away()
         await at(48)  # nobody to ask
         assert told == [] and not running.done()
-        guard.back()
+        guard.back(noticed=True)
         await at(77)
         assert told == []
         await at(79)

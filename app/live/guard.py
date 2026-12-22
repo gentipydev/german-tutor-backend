@@ -99,10 +99,14 @@ class CallGuard:
         """The learner's phone has lost its connection: nobody to ask."""
         self._away = True
 
-    def back(self) -> None:
-        """It is back, and their time to think begins again."""
-        self._away = self._asked = False
-        self._last_learner = self._quiet_since = self._clock()
+    def back(self, noticed: bool) -> None:
+        """It is back, and their time to think begins again; not after a gap
+        nobody `noticed`, or a line that breaks now and then would keep a call
+        going that the learner has long left."""
+        self._away = False
+        if noticed:
+            self._asked = False
+            self._last_learner = self._quiet_since = self._clock()
 
     @property
     def elapsed(self) -> float:
