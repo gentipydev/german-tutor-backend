@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from typing import Protocol
 from uuid import UUID
 
-from sqlalchemy import func, select
+from sqlalchemy import func, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
@@ -36,6 +36,8 @@ class LearnerRepository(Protocol):
         learner made it). With `idem`, done once: the same key answers with
         the stored result (app/core/idempotency.py)."""
     async def history(self, learner_id: UUID) -> History: ...
+    async def delete(self, learner_id: UUID) -> None:
+        """The account and all that is theirs; nothing if it is gone already."""
 
 
 class SqlLearnerRepository:
@@ -103,6 +105,15 @@ class SqlLearnerRepository:
             by_tutor=by_tutor,
         )
 
+    async def delete(self, learner_id: UUID) -> None:
+        # Supabase's own row: the sign-in and every table of ours hang on it
+        # with "on delete cascade" (tests/test_me.py watches over that).
+        async with self._sessions() as db, db.begin():
+            await db.execute(_DELETE_ACCOUNT, {"id": learner_id})
+
+
+_DELETE_ACCOUNT = text("delete from auth.users where id = :id")
+
 
 def sessions_by_tutor_statement(learner_id: UUID):
     """How many conversations the learner has had with each tutor."""
@@ -136,9 +147,12 @@ class InMemoryLearners:
     def __init__(self, keys: InMemoryKeys | None = None) -> None:
         self.rows: dict[UUID, Learner] = {}
         self.histories: dict[UUID, History] = {}
+        self.deleted: set[UUID] = set()
         self.keys = keys or InMemoryKeys()
 
     async def get_or_create(self, user: AuthUser) -> Learner:
+        if user.id in self.deleted:
+            raise PermissionError("unknown user")
         if user.id not in self.rows:
             self.rows[user.id] = Learner(id=user.id, display_name=first_name(user.full_name))
         return self.rows[user.id]
@@ -159,6 +173,11 @@ class InMemoryLearners:
 
     async def history(self, learner_id: UUID) -> History:
         return self.histories.get(learner_id, History())
+
+    async def delete(self, learner_id: UUID) -> None:
+        self.deleted.add(learner_id)
+        self.rows.pop(learner_id, None)
+        self.histories.pop(learner_id, None)
 
 
 def get_learner_repo() -> LearnerRepository:

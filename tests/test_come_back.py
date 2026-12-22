@@ -9,6 +9,7 @@ import time
 from contextlib import asynccontextmanager
 from uuid import uuid4
 
+import httpx
 import pytest
 import uvicorn
 import websockets
@@ -278,6 +279,29 @@ def test_a_learner_has_one_call_at_a_time(call):
         await until(other, "session.started")
         await until(second, "session.output_audio.delta")
         await hang_up(second, other)
+
+    call(scenario)
+
+
+def test_a_deleted_account_has_no_call(call, learners):
+    """It ends on the other phone too, and nobody comes back to it."""
+    async def scenario(world: World) -> None:
+        phone = await world.phone()
+        line = await until(phone, "call.line")
+        await until(phone, "session.started")
+        other = await world.phone(token=make_token())
+        await until(other, "session.started")
+        async with httpx.AsyncClient() as http:
+            r = await http.delete(world.url.replace("ws:", "http:").replace("live", "me"),
+                                  headers=bearer(world.token))
+        assert r.status_code == 204
+        await asyncio.wait_for(phone.wait_closed(), 2)
+        await eventually(lambda: world.gpt.open == 1)
+        for query in ("can_resume=1", f"can_resume=1&resume={line['id']}&away=1"):
+            with pytest.raises(websockets.InvalidStatus):
+                await world.phone(query)
+        await until(other, "session.output_audio.delta")
+        await hang_up(other)
 
     call(scenario)
 

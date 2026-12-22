@@ -188,6 +188,11 @@ class Lines:
         if self._running.get(learner_id) is line:
             del self._running[learner_id]
 
+    def hang_up(self, learner_id: UUID) -> None:
+        """Ends their call, if one is running (they deleted their account)."""
+        if (line := self._running.get(learner_id)) is not None:
+            line.hang_up()
+
     def find(self, learner_id: UUID, line_id: str) -> Line | None:
         line = self._running.get(learner_id)
         return line if line is not None and line.id == line_id else None

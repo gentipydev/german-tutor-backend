@@ -10,6 +10,7 @@ from app.core.idempotency import Idem, KeyProblem, fingerprint, idempotency_key
 from app.core.security import AuthUser, auth_user
 from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import Automatic, Learner, LearnerPatch
+from app.live.line import Lines, get_lines
 
 log = logging.getLogger(__name__)
 
@@ -84,3 +85,20 @@ async def update_me(
     except KeyProblem as e:
         raise e.http() from None
     return me_of(updated, user)
+
+
+@router.delete("/me", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_me(
+    user: Annotated[AuthUser, Depends(auth_user)],
+    learners: Annotated[LearnerRepository, Depends(get_learner_repo)],
+    lines: Annotated[Lines, Depends(get_lines)],
+) -> None:
+    """Deletes the account and everything we keep about the learner: profile,
+    conversations, notebook, progress, and their sign-in. There is no way back.
+    A call that is running, on another phone, ends.
+
+    Asked again, it answers the same: the app does so when the answer got
+    lost. The account's tokens are refused from now on (401)."""
+    await learners.delete(user.id)
+    lines.hang_up(user.id)
+    log.info("an account was deleted")

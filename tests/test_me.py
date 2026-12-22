@@ -1,8 +1,12 @@
+import re
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
 
 from tests.conftest import bearer, make_token
+
+MIGRATIONS = Path(__file__).resolve().parents[1] / "supabase" / "migrations"
 
 
 def test_first_get_creates_profile_named_after_google_account(client, learners):
@@ -285,3 +289,39 @@ def test_automatic_follows_the_level():
 def test_me_needs_a_token(client):
     assert client.get("/v1/me").status_code == 401
     assert client.patch("/v1/me", json={}).status_code == 401
+
+
+# ---- Deleting the account --------------------------------------------------------
+
+def test_delete_removes_the_account(client, learners):
+    """App Store guideline 5.1.1(v): who can sign up in the app can leave in it."""
+    sub, someone_else = uuid4(), uuid4()
+    h = bearer(make_token(sub))
+    for who in (h, bearer(make_token(someone_else))):
+        assert client.get("/v1/me", headers=who).status_code == 200
+    r = client.delete("/v1/me", headers=h)
+    assert r.status_code == 204 and r.content == b""
+    assert set(learners.rows) == {someone_else}
+    # The app asks again when the answer got lost.
+    assert client.delete("/v1/me", headers=h).status_code == 204
+    # Their token is good for an hour more; the account doesn't come back with it.
+    assert client.get("/v1/me", headers=h).status_code == 401
+    assert client.patch("/v1/me", headers=h, json={"level": "A2"}).status_code == 401
+    assert set(learners.rows) == {someone_else}
+
+
+def test_only_who_is_signed_in_can_delete_an_account(client):
+    assert client.delete("/v1/me").status_code == 401
+
+
+def test_everything_about_a_learner_goes_with_the_account():
+    """The database takes it along ("on delete cascade"), so a new table that
+    forgets it would keep what belongs to someone who has left, or refuse to
+    let them go."""
+    sql = "\n".join(re.sub(r"--[^\n]*", "", f.read_text()) for f in sorted(MIGRATIONS.glob("*.sql")))
+    refer = re.findall(r"references\s+(?:public\.learners|auth\.users)\s*\(id\)([^,;)]*)", sql, re.I)
+    assert len(refer) >= 10
+    assert all("on delete cascade" in " ".join(how.lower().split()) for how in refer), refer
+    columns = re.findall(r"^\s*(?:learner_id|user_id)\s+uuid([^,]*)", sql, re.I | re.M)
+    assert len(columns) == len(refer) - 1  # all but learners.id itself
+    assert all("references public.learners" in c for c in columns), columns
