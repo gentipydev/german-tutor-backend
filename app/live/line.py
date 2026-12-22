@@ -119,7 +119,9 @@ class Line:
         finally:
             for task in tasks:
                 task.cancel()
-            await asyncio.gather(*tasks, return_exceptions=True)
+            # (Not `gather`: a cancel of ours that comes now would leave it as a
+            # new one, which whoever sent it doesn't know.)
+            await asyncio.wait(tasks)
             if self._now is mine:
                 self._now = None
                 self._broke()

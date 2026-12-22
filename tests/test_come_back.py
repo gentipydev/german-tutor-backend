@@ -366,6 +366,30 @@ def test_what_is_said_last_still_goes_out():
     asyncio.run(main())
 
 
+def test_a_cancel_leaves_as_it_came():
+    """Whoever stops the route knows their own cancel by its message (starlette's
+    test client does); one that came while the connection was being closed had
+    lost it, and a test failed now and then."""
+    async def stopped(steps: int) -> tuple:
+        line = Line(within=5)
+        route = asyncio.create_task(line.carry(Phone(says=("breaks",))))
+        for _ in range(steps):
+            await asyncio.sleep(0)
+        route.cancel("the server stops")
+        try:
+            await route
+        except asyncio.CancelledError as e:
+            return e.args
+        return ("it was over",)
+
+    async def main() -> None:
+        ends = [await stopped(steps) for steps in range(1, 20)]
+        assert ends[0] == ("the server stops",) and ends[-1] == ("it was over",)
+        assert set(ends) == {ends[0], ends[-1]}, ends
+
+    asyncio.run(main())
+
+
 def test_nobody_waits_for_a_learner_who_has_hung_up():
     """Not even when GPT-Live is slow to close the call."""
     async def main() -> None:
