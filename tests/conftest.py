@@ -121,7 +121,7 @@ class MemoryRecorder:
         self.result: dict | None = None
         MemoryRecorder.instances.append(self)
 
-    async def start(self) -> None:
+    async def start(self, on_replaced) -> None:
         self.started = True
 
     def observe(self, raw: str) -> None:

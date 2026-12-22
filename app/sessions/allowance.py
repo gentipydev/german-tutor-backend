@@ -1,11 +1,16 @@
-"""A learner's live minutes (the course, phase 3, 2026-12-17).
+"""A learner's live minutes (the course, phase 3; a week's since 2026-12-22).
 
 The live model costs money by the second, so the calls of the levels in
-CALL_LIMIT_LEVELS have limits: a daily allowance per learner, counted over
-every call of their day (in their timezone, UTC without one), a length per
-call (a unit's Sprechzeit by level, a free conversation's longest), and the
-idle guard (app/live/guard.py). A call's limit is the smaller of its own and
-what is left of the day; with less than MIN_CALL_SECONDS left, none starts.
+CALL_LIMIT_LEVELS have limits: an allowance per learner, counted over every
+call of their week (from Monday 00:00 in their timezone, UTC without one), a
+length per call (a unit's Sprechzeit by level, a free conversation's longest),
+and the idle guard (app/live/guard.py). A call's limit is the smaller of its
+own and what is left of the week; with less than MIN_CALL_SECONDS left, none
+starts. How much a week has is the learner's plan (`live_plan_of`).
+
+A learner has one running call: `CallLog.open` counts, decides, ends the call
+before and writes the new one in one step per learner, so calls started
+together share one allowance.
 
 What a call used is GPT-Live's own count (`billed_seconds`, written while it
 runs). A call without one counts by the wall clock: from its start to its
@@ -13,47 +18,68 @@ end, or, while it has no end, to now (a call running now, before its first
 count). One without an end that started longer ago than any call can last
 was cut off (the server stopped): it counts what was billed, or a minute."""
 
+import logging
 from collections.abc import Callable
-from dataclasses import dataclass, field
-from datetime import UTC, datetime, time, timedelta
+from dataclasses import dataclass, field, replace
+from datetime import UTC, date, datetime, time, timedelta
 from typing import Annotated, Literal, Protocol
-from uuid import UUID
+from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import Depends
 from pydantic import BaseModel
-from sqlalchemy import Float, and_, case, cast, func, literal, select
+from sqlalchemy import Float, and_, case, cast, func, insert, literal, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import Settings, get_settings
 from app.core.db import get_sessionmaker, read_only
+from app.learners.models import LearnerRow
 from app.learners.schemas import Learner
 from app.sessions.models import TutorSessionRow
 
+log = logging.getLogger(__name__)
+
 Mode = Literal["free", "mission"]
 EndsBy = Literal["limit", "allowance"]
+Period = Literal["week"]
 
 # A call without an end or a count of its own, started longer ago than this
 # beyond the longest call, was cut off: it counts this much.
 CUT_OFF_SECONDS = 60.0
 _GRACE = timedelta(minutes=2)
 
+# An app from before the week reminds the learner at `resets_at` at the
+# earliest, which would be midnight: it is told this hour of the Monday.
+_OLDER_APPS_RESET = time(8)
+
 
 class Allowance(BaseModel):
     """What the app needs to know before the learner taps: whether their
-    calls are limited, how much of today is left, and how long the two
+    calls are limited, how much of the week is left, and how long the two
     kinds of call last at their level."""
 
     limited: bool
-    daily_seconds: int
-    used_seconds: int
+    # What their plan gives them ("free"), and per what.
+    plan: str
+    period: Period
+    period_seconds: int
     left_seconds: int
-    # No call starts with less than this left of the day.
+    # This week's Monday and the next one's, 00:00 in their timezone.
+    period_starts_at: datetime
+    renews_at: datetime
+    # Their date today, and the live seconds of that day (the daily goal).
+    today: date
+    today_seconds: int
+    # No call starts with less than this left of the week.
     min_call_seconds: int
     # A unit's Sprechzeit at their level, and a free conversation's longest.
     mission_seconds: int
     free_seconds: int
-    # When the day's minutes start again (midnight in their timezone).
+    # For apps from before the week, which need all three: the plan's seconds,
+    # today's use (they add it to the daily goal and the days in a row) and
+    # when the minutes are back (_OLDER_APPS_RESET).
+    daily_seconds: int
+    used_seconds: int
     resets_at: datetime
 
     @property
@@ -65,7 +91,7 @@ class Allowance(BaseModel):
 class CallPlan:
     """One call's limits. `limit_seconds` None: no limit (a level outside
     CALL_LIMIT_LEVELS, as before the course). `ends_by` says which limit it
-    is: the call's own ("limit") or the day's ("allowance")."""
+    is: the call's own ("limit") or the week's ("allowance")."""
 
     mode: Mode
     limit_seconds: int | None = None
@@ -79,6 +105,51 @@ class CallPlan:
         return self.limit_seconds is not None
 
 
+@dataclass(frozen=True)
+class LivePlan:
+    """What a learner's plan gives them: `seconds` of live time per `period`."""
+
+    name: str
+    seconds: int
+    period: Period = "week"
+
+
+@dataclass(frozen=True)
+class Week:
+    """A learner's week and day around a moment: times in UTC, `today` as
+    their calendar says it."""
+
+    starts: datetime
+    renews: datetime
+    day_starts: datetime
+    today: date
+    zone: ZoneInfo
+
+
+@dataclass(frozen=True)
+class Used:
+    """The live seconds of the learner's calls this week, and of those today."""
+
+    period: float = 0.0
+    today: float = 0.0
+
+
+@dataclass(frozen=True)
+class OpenedCall:
+    """A call the learner asked for: its limits, or None when it may not
+    start. `session_id` is its row; None: it runs unrecorded."""
+
+    allowance: Allowance
+    plan: CallPlan | None
+    session_id: UUID | None = None
+
+
+def live_plan_of(settings: Settings, learner: Learner) -> LivePlan:
+    """The one place that knows what a learner has. Everyone has the free
+    plan today; a paid one is decided here."""
+    return LivePlan("free", settings.free_weekly_live_seconds)
+
+
 def limited(settings: Settings, learner: Learner) -> bool:
     return learner.level in settings.call_limit_levels
 
@@ -90,34 +161,48 @@ def zone_of(learner: Learner) -> ZoneInfo:
         return ZoneInfo("UTC")
 
 
-def day_of(learner: Learner, now: datetime) -> tuple[datetime, datetime]:
-    """The start of the learner's day and of the next, in UTC."""
+def week_of(learner: Learner, now: datetime) -> Week:
+    """The learner's week, from Monday 00:00 on their clock to the next, also
+    when the clocks change in it."""
     zone = zone_of(learner)
-    local = now.astimezone(zone)
-    start = datetime.combine(local.date(), time(), zone)
-    following = datetime.combine(local.date() + timedelta(days=1), time(), zone)
-    return start.astimezone(UTC), following.astimezone(UTC)
+    today = now.astimezone(zone).date()
+    monday = today - timedelta(days=today.weekday())
+
+    def midnight(day: date) -> datetime:
+        return datetime.combine(day, time(), zone).astimezone(UTC)
+
+    return Week(starts=midnight(monday), renews=midnight(monday + timedelta(days=7)),
+                day_starts=midnight(today), today=today, zone=zone)
 
 
-def allowance_of(settings: Settings, learner: Learner, used: float,
+def allowance_of(settings: Settings, learner: Learner, used: Used,
                  now: datetime) -> Allowance:
-    _, resets = day_of(learner, now)
-    used_s = max(0, round(used))
+    plan, week = live_plan_of(settings, learner), week_of(learner, now)
+    today = max(0, round(used.today))
+    back = datetime.combine(week.renews.astimezone(week.zone).date(), _OLDER_APPS_RESET,
+                            week.zone)
     return Allowance(
         limited=limited(settings, learner),
-        daily_seconds=settings.daily_live_seconds,
-        used_seconds=used_s,
-        left_seconds=max(0, settings.daily_live_seconds - used_s),
+        plan=plan.name,
+        period=plan.period,
+        period_seconds=plan.seconds,
+        left_seconds=max(0, plan.seconds - max(0, round(used.period))),
+        period_starts_at=week.starts,
+        renews_at=week.renews,
+        today=week.today,
+        today_seconds=today,
         min_call_seconds=settings.min_call_seconds,
         mission_seconds=settings.mission_seconds_for(learner.level),
         free_seconds=settings.free_call_seconds,
-        resets_at=resets,
+        daily_seconds=plan.seconds,
+        used_seconds=today,
+        resets_at=back.astimezone(UTC),
     )
 
 
 def plan_call(settings: Settings, learner: Learner, mode: Mode,
               allowance: Allowance) -> CallPlan | None:
-    """This call's limits, or None when it may not start (the day's minutes
+    """This call's limits, or None when it may not start (the week's minutes
     are used up)."""
     if not allowance.limited:
         return CallPlan(mode=mode)
@@ -137,22 +222,28 @@ def plan_call(settings: Settings, learner: Learner, mode: Mode,
 
 # ---- What a learner's calls used (tests/test_calls.py) -------------------------
 
-def used_statement(learner_id: UUID, since: datetime, now: datetime,
-                   longest: float):
-    """The seconds the learner's calls since `since` used, as one number."""
+def _running(now: datetime, longest: float):
+    """A call without an end that started no longer ago than a call can last."""
+    t = TutorSessionRow
+    return and_(t.ended_at.is_(None),
+                t.started_at > literal(now) - timedelta(seconds=longest) - _GRACE)
+
+
+def used_statement(learner_id: UUID, week: Week, now: datetime, longest: float):
+    """The seconds the learner's calls of that week used, and those of today."""
     t = TutorSessionRow
     wall_to_now = func.extract("epoch", literal(now) - t.started_at)
-    running = and_(t.ended_at.is_(None),
-                   t.started_at > literal(now) - timedelta(seconds=longest) - _GRACE)
     seconds = case(
-        (running, func.greatest(func.coalesce(cast(t.billed_seconds, Float), 0.0),
-                                wall_to_now)),
+        (_running(now, longest),
+         func.greatest(func.coalesce(cast(t.billed_seconds, Float), 0.0), wall_to_now)),
         (t.billed_seconds.is_not(None), cast(t.billed_seconds, Float)),
         (t.ended_at.is_not(None), func.extract("epoch", t.ended_at - t.started_at)),
         else_=CUT_OFF_SECONDS,
     )
-    return (select(func.coalesce(func.sum(seconds), 0.0))
-            .where(t.learner_id == learner_id, t.started_at >= since))
+    today = func.sum(seconds).filter(t.started_at >= week.day_starts)
+    return (select(func.coalesce(func.sum(seconds), 0.0).label("period"),
+                   func.coalesce(today, 0.0).label("today"))
+            .where(t.learner_id == learner_id, t.started_at >= week.starts))
 
 
 class CallRecord(BaseModel):
@@ -181,29 +272,72 @@ def call_statement(learner_id: UUID, session_id: UUID):
             .where(t.id == session_id, t.learner_id == learner_id))
 
 
+# What a call that asks to start gets, once what the week has used is known.
+Decide = Callable[[Used], OpenedCall]
+
+
 class CallLog(Protocol):
-    async def used_seconds(self, learner_id: UUID, since: datetime,
-                           now: datetime) -> float:
-        """The live seconds the learner's calls since `since` used."""
+    async def used(self, learner_id: UUID, week: Week, now: datetime) -> Used:
+        """The live seconds of the learner's calls that week and today."""
+
+    async def open(self, learner_id: UUID, week: Week, now: datetime, decide: Decide,
+                   row: dict) -> OpenedCall:
+        """Counts, decides and, if the call may start, ends the learner's
+        running one and writes `row` for the new one: one step, for one of the
+        learner's calls after the other."""
 
     async def call(self, learner_id: UUID, session_id: UUID) -> CallRecord | None:
         """One of the learner's calls; None if there is none of theirs."""
 
 
 class SqlCallLog:
+    """`sessions` with transactions; what only reads does without."""
+
     def __init__(self, sessions: async_sessionmaker[AsyncSession],
                  longest: float) -> None:
         self._sessions = sessions
+        self._reads = read_only(sessions)
         self._longest = longest
 
-    async def used_seconds(self, learner_id: UUID, since: datetime,
-                           now: datetime) -> float:
-        async with self._sessions() as db:
-            used = await db.scalar(used_statement(learner_id, since, now, self._longest))
-        return float(used or 0.0)
+    async def _count(self, db: AsyncSession, learner_id: UUID, week: Week,
+                     now: datetime) -> Used:
+        found = (await db.execute(used_statement(learner_id, week, now, self._longest))).one()
+        return Used(period=float(found.period), today=float(found.today))
+
+    async def used(self, learner_id: UUID, week: Week, now: datetime) -> Used:
+        async with self._reads() as db:
+            return await self._count(db, learner_id, week, now)
+
+    async def open(self, learner_id: UUID, week: Week, now: datetime, decide: Decide,
+                   row: dict) -> OpenedCall:
+        t = TutorSessionRow
+        opened: OpenedCall | None = None
+        try:
+            async with self._sessions() as db, db.begin():
+                # The learner's own row is the lock (FOR NO KEY UPDATE: what
+                # refers to it can still be written). The statements after it
+                # see what the call before wrote.
+                await db.execute(select(LearnerRow.id).where(LearnerRow.id == learner_id)
+                                 .with_for_update(key_share=True))
+                opened = decide(await self._count(db, learner_id, week, now))
+                if opened.plan is None:
+                    return opened
+                await db.execute(
+                    update(t).where(t.learner_id == learner_id, _running(now, self._longest))
+                    .values(ended_at=func.clock_timestamp(), end_reason="client"))
+                made = await db.scalar(
+                    insert(t).values(**row, learner_id=learner_id,
+                                     limit_seconds=opened.plan.limit_seconds)
+                    .returning(t.id))
+        except Exception:
+            if opened is None:
+                raise
+            log.exception("could not record the call; it starts unrecorded")
+            return opened
+        return replace(opened, session_id=made)
 
     async def call(self, learner_id: UUID, session_id: UUID) -> CallRecord | None:
-        async with self._sessions() as db:
+        async with self._reads() as db:
             row = (await db.execute(call_statement(learner_id, session_id))).first()
         return None if row is None else CallRecord.model_validate(row._asdict())
 
@@ -220,7 +354,7 @@ class LoggedCall:
 
 @dataclass
 class InMemoryCallLog:
-    """The same counting rules over a list (tests, and the server without a
+    """The same rules over a list (tests, and the server without a
     database)."""
 
     calls: list[LoggedCall] = field(default_factory=list)
@@ -234,38 +368,68 @@ class InMemoryCallLog:
         found = self.records.get(session_id)
         return found[1] if found and found[0] == learner_id else None
 
-    async def used_seconds(self, learner_id: UUID, since: datetime,
-                           now: datetime) -> float:
+    def _running(self, c: LoggedCall, now: datetime) -> bool:
+        return c.ended_at is None and c.started_at > now - timedelta(
+            seconds=self.longest) - _GRACE
+
+    def _seconds(self, c: LoggedCall, now: datetime) -> float:
+        if self._running(c, now):
+            return max(c.billed_seconds or 0.0, (now - c.started_at).total_seconds())
+        if c.billed_seconds is not None:
+            return c.billed_seconds
+        if c.ended_at is not None:
+            return (c.ended_at - c.started_at).total_seconds()
+        return CUT_OFF_SECONDS
+
+    async def used(self, learner_id: UUID, week: Week, now: datetime) -> Used:
         if self.fail is not None:
             raise self.fail
-        total = 0.0
+        theirs = [c for c in self.calls
+                  if c.learner_id == learner_id and c.started_at >= week.starts]
+        return Used(
+            period=sum(self._seconds(c, now) for c in theirs),
+            today=sum(self._seconds(c, now) for c in theirs
+                      if c.started_at >= week.day_starts))
+
+    async def open(self, learner_id: UUID, week: Week, now: datetime, decide: Decide,
+                   row: dict) -> OpenedCall:
+        opened = decide(await self.used(learner_id, week, now))
+        if opened.plan is None:
+            return opened
         for c in self.calls:
-            if c.learner_id != learner_id or c.started_at < since:
-                continue
-            wall = (now - c.started_at).total_seconds()
-            if c.ended_at is None and c.started_at > now - timedelta(
-                    seconds=self.longest) - _GRACE:
-                total += max(c.billed_seconds or 0.0, wall)
-            elif c.billed_seconds is not None:
-                total += c.billed_seconds
-            elif c.ended_at is not None:
-                total += (c.ended_at - c.started_at).total_seconds()
-            else:
-                total += CUT_OFF_SECONDS
-        return total
+            if c.learner_id == learner_id and self._running(c, now):
+                c.ended_at = now
+        self.calls.append(LoggedCall(learner_id, now))
+        return replace(opened, session_id=uuid4())
+
+
+def _now() -> datetime:
+    return datetime.now(UTC)
 
 
 async def allowance_for(settings: Settings, log: CallLog, learner: Learner,
-                        now: Callable[[], datetime] = lambda: datetime.now(UTC),
-                        ) -> Allowance:
+                        now: Callable[[], datetime] = _now) -> Allowance:
     """The learner's allowance now. A level without limits never reads the
     log."""
     at = now()
-    if not limited(settings, learner):
-        return allowance_of(settings, learner, 0, at)
-    since, _ = day_of(learner, at)
-    return allowance_of(settings, learner,
-                        await log.used_seconds(learner.id, since, at), at)
+    used = (await log.used(learner.id, week_of(learner, at), at)
+            if limited(settings, learner) else Used())
+    return allowance_of(settings, learner, used, at)
+
+
+def decide_call(settings: Settings, learner: Learner, mode: Mode, used: Used,
+                now: datetime) -> OpenedCall:
+    allowance = allowance_of(settings, learner, used, now)
+    return OpenedCall(allowance, plan_call(settings, learner, mode, allowance))
+
+
+async def open_call(settings: Settings, log: CallLog, learner: Learner, mode: Mode,
+                    row: dict, now: Callable[[], datetime] = _now) -> OpenedCall:
+    """Starts a call of the learner's, if their week still has one; `row` is
+    what `tutor_sessions` keeps of it (app/sessions/recorder.py)."""
+    at = now()
+    return await log.open(learner.id, week_of(learner, at), at,
+                          lambda used: decide_call(settings, learner, mode, used, at), row)
 
 
 def longest_call(settings: Settings) -> float:
@@ -274,4 +438,4 @@ def longest_call(settings: Settings) -> float:
 
 
 def get_call_log(settings: Annotated[Settings, Depends(get_settings)]) -> CallLog:
-    return SqlCallLog(read_only(get_sessionmaker()), longest_call(settings))
+    return SqlCallLog(get_sessionmaker(), longest_call(settings))

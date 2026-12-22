@@ -15,6 +15,7 @@ sees our mistakes in red under the orb. Only the brain answers delegations;
 the app can't."""
 
 import asyncio
+import contextlib
 import itertools
 import json
 import logging
@@ -47,6 +48,14 @@ _CLIENT_EVENTS = {
 
 # How long the relay waits for a brain to stop (it writes its last findings).
 _DETACH_TIMEOUT = 3.0
+
+# And for a phone to take the word that a newer call has replaced this one: it
+# may have lost its connection.
+_HANG_UP_TIMEOUT = 1.0
+
+# What the app hears then. "idle" is the one reason for which every version of
+# it says just "Das Gespräch ist zu Ende."
+_REPLACED = {"type": "call.end", "reason": "idle"}
 
 
 def voice_for(settings: Settings, learner: Learner, tutor: Tutor) -> str:
@@ -113,11 +122,14 @@ async def relay(
     on_event: Callable[[str], None] = lambda raw: None,
     brain: LiveBrain | None = None,
     guard: CallGuard | None = None,
+    replaced: asyncio.Event | None = None,
 ) -> str:
     """Runs until either side goes. Returns who ended it: "client",
     "upstream", or "error" if a side failed; with a `guard` (a call with
     limits, app/live/guard.py) also "limit", "allowance" or "idle" when the
-    guard ended it. Without a brain, a `FallbackBrain` answers delegations."""
+    guard ended it. Once `replaced` is set the learner has started another
+    call (app/live/running.py): this one is hung up for them ("client").
+    Without a brain, a `FallbackBrain` answers delegations."""
     brain = brain if brain is not None else FallbackBrain()
     key = settings.openai_api_key.get_secret_value()
     debug = LiveDebugLog.for_session(settings)
@@ -131,7 +143,7 @@ async def relay(
         ) as upstream:
             debug.connected(upstream)
             ended = await _pass_on(app_ws, upstream, start, on_event, debug, brain,
-                                   guard)
+                                   guard, replaced)
         debug.closed(upstream, ended)
         return ended
     except Exception as e:
@@ -161,6 +173,7 @@ async def _pass_on(
     debug: LiveDebugLog,
     brain: LiveBrain,
     guard: CallGuard | None = None,
+    replaced: asyncio.Event | None = None,
 ) -> str:
     debug.sent(json.dumps(start))
     await upstream.send(json.dumps(start))
@@ -247,6 +260,13 @@ async def _pass_on(
                 continue
             await app_ws.send_text(raw)
 
+    async def hang_up(replaced: asyncio.Event) -> None:
+        await replaced.wait()
+        debug.note("REPLACED by a newer call of the learner's")
+        with contextlib.suppress(TimeoutError):
+            async with asyncio.timeout(_HANG_UP_TIMEOUT):
+                await send_app(_REPLACED)
+
     client = asyncio.create_task(app_to_openai())
     server = asyncio.create_task(openai_to_app())
     tasks = [client, server]
@@ -256,6 +276,10 @@ async def _pass_on(
     if guard is not None:
         watch = asyncio.create_task(guard.run(send_event, send_app))
         tasks.append(watch)
+    newer = None
+    if replaced is not None:
+        newer = asyncio.create_task(hang_up(replaced))
+        tasks.append(newer)
     done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
     for t in pending:
         t.cancel()
@@ -264,7 +288,7 @@ async def _pass_on(
     if watch is not None and watch in done and watch.exception() is None:
         debug.note(f"CALL ENDED BY THE SERVER: {watch.result()}")
         return watch.result()
-    ended = "client" if client in done else "upstream"
+    ended = "client" if client in done or newer in done else "upstream"
     for t in done:
         if (exc := t.exception()) and not isinstance(exc, websockets.ConnectionClosed):
             log.warning("live relay ended: %r", exc)

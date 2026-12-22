@@ -60,7 +60,8 @@ def test_log_keeps_transcript_id_and_usage_and_ignores_audio():
 def fake_relay(monkeypatch):
     calls = {}
 
-    async def relay(websocket, settings, start, on_event, brain=None, guard=None):
+    async def relay(websocket, settings, start, on_event, brain=None, guard=None,
+                    replaced=None):
         calls["brain"] = brain
         calls["guard"] = guard
         calls["start"] = start

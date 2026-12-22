@@ -19,16 +19,24 @@ from app.learners.schemas import History, Learner
 from app.live.guard import CallGuard
 from app.live.mission import result_of
 from app.live.relay import relay, session_start, stop_brain
+from app.live.running import RunningCalls, get_running_calls
 from app.sessions.allowance import (
     Allowance,
     CallLog,
     CallPlan,
-    allowance_for,
-    allowance_of,
+    Mode,
+    Used,
+    decide_call,
     get_call_log,
-    plan_call,
+    open_call,
 )
-from app.sessions.recorder import CallMeta, Recorder, RecorderFactory, get_recorder_factory
+from app.sessions.recorder import (
+    CallMeta,
+    Recorder,
+    RecorderFactory,
+    get_recorder_factory,
+    session_row,
+)
 from app.topics.repository import TopicRepository, get_topic_repo
 from app.topics.schemas import TOPIC_ID, TopicContent
 from app.tutor.persona import is_mission
@@ -56,6 +64,7 @@ async def live(
     content: Annotated[ContentCache, Depends(get_content_cache)],
     topics: Annotated[TopicRepository, Depends(get_topic_repo)],
     calls: Annotated[CallLog, Depends(get_call_log)],
+    running: Annotated[RunningCalls, Depends(get_running_calls)],
     tutor: str | None = None,
     topic: str | None = None,
     mode: str | None = None,
@@ -74,53 +83,66 @@ async def live(
     else is a free conversation.
 
     **Limits** (the levels in CALL_LIMIT_LEVELS, app/sessions/allowance.py):
-    a call that would start with the day's live minutes used up is refused
+    a call that would start with the week's live minutes used up is refused
     calmly (`call.refused`, then closed; nothing starts, nothing is billed);
     any other gets its limit and the idle guard (app/live/guard.py), and the
     app is told them first (`call.limits`, with the session's id; a mission
-    too). Other levels' free calls have none and run exactly as before."""
+    too). Other levels' free calls have none and run exactly as before.
+
+    **One running call per learner** (app/live/running.py): a call that starts
+    ends the one before it, also when several are started together."""
     on_screen = tutor_named(tutor)
     if on_screen is not None and on_screen != learner.tutor:
         learner = learner.model_copy(update={
             "preferences": learner.preferences.model_copy(update={"tutor": on_screen.id}),
         })
-    history, memory, on_topic, allowance = await asyncio.gather(
+    history, memory, on_topic = await asyncio.gather(
         _load("session history", learners.history(learner.id), History(loaded=False)),
         _load("memory", memories.load(learner.id), UNLOADED)
         if settings.brain_enabled else _nothing(),
         _load("topic", _topic_named(topic, content, topics), None),
-        # Unreadable: the day counts as unused (the call's own limit stays).
-        _load("allowance", allowance_for(settings, calls, learner),
-              allowance_of(settings, learner, 0, datetime.now(UTC))),
     )
     mission = is_mission(on_topic, mode == "mission")
-    plan = plan_call(settings, learner, "mission" if mission else "free", allowance)
+    kind: Mode = "mission" if mission else "free"
+    start = session_start(settings, learner, history, memory, topic=on_topic,
+                          mission=mission)
+    topic_id = on_topic.id if on_topic else None
+    row = session_row(learner, start, topic_id=topic_id, mode=kind,
+                      review=settings.brain_enabled)
+    async with running.turn(learner.id):
+        opened = await _load(
+            "allowance", open_call(settings, calls, learner, kind, row),
+            # Unreadable: the week counts as unused (the call's own limit stays).
+            decide_call(settings, learner, kind, Used(), datetime.now(UTC)))
+        plan, allowance = opened.plan, opened.allowance
+        if plan is not None:
+            replaced = running.began(learner.id)
     if plan is None:
         await _refuse(websocket, allowance)
         return
-    start = session_start(settings, learner, history, memory, topic=on_topic,
-                          mission=mission)
     recorder = recorders(learner, start, call=CallMeta(
-        topic_id=on_topic.id if on_topic else None, mode=plan.mode,
-        limit_seconds=plan.limit_seconds))
-
-    await websocket.accept()
-    await recorder.start()
-    if plan.limited or mission:
-        await _tell_limits(websocket, plan, allowance, recorder, on_topic)
-    brain = _brain_for(brains, learner, history, memory, recorder, mission)
-    # A call with limits has its guard; a mission has one too, for its result.
-    guard = CallGuard(plan) if plan.limited or mission else None
+        topic_id=topic_id, mode=kind, limit_seconds=plan.limit_seconds,
+        session_id=opened.session_id))
     reason = "error"
+    guard: CallGuard | None = None
+    brain: LiveBrain = FallbackBrain()
     try:
+        await websocket.accept()
+        await recorder.start(replaced.set)
+        if plan.limited or mission:
+            await _tell_limits(websocket, plan, allowance, recorder, on_topic)
+        brain = _brain_for(brains, learner, history, memory, recorder, mission)
+        # A call with limits has its guard; a mission has one too, for its result.
+        guard = CallGuard(plan) if plan.limited or mission else None
         reason = await relay(websocket, settings, start, recorder.observe, brain=brain,
-                             guard=guard)
+                             guard=guard, replaced=replaced)
     except Exception as e:  # upstream refused, network, ...
         log.exception("live session failed")
         await websocket.send_json(
             {"type": "error", "error": {"code": "upstream", "message": str(e)}}
         )
     finally:
+        running.ended(learner.id, replaced)
         result = _result(on_topic, guard) if mission else None
         # Shielded so the session is closed off, and its review started, even
         # if this task is cancelled.
@@ -156,7 +178,7 @@ async def _topic_named(topic: str | None, content: ContentCache,
 
 
 async def _refuse(websocket: WebSocket, allowance: Allowance) -> None:
-    """The day's live minutes are used up: said calmly, as a message the app
+    """The week's live minutes are used up: said calmly, as a message the app
     knows (never an error), and closed."""
     await websocket.accept()
     await websocket.send_json({"type": "call.refused", "reason": "allowance",

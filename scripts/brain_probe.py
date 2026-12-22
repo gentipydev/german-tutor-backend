@@ -74,7 +74,8 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.db import get_sessionmaker  # noqa: E402
 from app.learners.repository import SqlLearnerRepository  # noqa: E402
 from app.learners.schemas import CefrLevel, History, Learner, LevelSource  # noqa: E402
-from app.sessions.allowance import InMemoryCallLog  # noqa: E402
+from app.live.running import RunningCalls  # noqa: E402
+from app.sessions.allowance import InMemoryCallLog, get_call_log  # noqa: E402
 from app.sessions.recorder import NullRecorder, get_recorder_factory  # noqa: E402
 from app.topics.repository import InMemoryTopics  # noqa: E402
 
@@ -552,6 +553,8 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
     if args.brain == "on":
         update["brain_enabled"] = True
     update["brain_whispers"] = args.whispers == "on"
+    # A probe is never refused, whatever its learner has used this week.
+    update["free_weekly_live_seconds"] = 7 * 24 * 3600
     settings = get_settings().model_copy(update=update)
     timeline = Timeline()
     sock = ProbeSocket(script, timeline)
@@ -564,7 +567,7 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
         learner = probe_learner(learner_id, name or "Mia")
         memories = SqlMemoryRepository(get_sessionmaker())
         learners = SqlLearnerRepository(get_sessionmaker())
-        recorders = get_recorder_factory(settings)
+        recorders, calls = get_recorder_factory(settings), get_call_log(settings)
         reviews = spawner(memories, model, settings, jobs)
     else:
         learner = probe_learner()
@@ -572,6 +575,7 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
                              else (InMemoryMemories(), History()))
         learners = FixedHistory(history)
         recorders = lambda learner, start, call=None: NullRecorder()  # noqa: E731
+        calls = InMemoryCallLog()
         reviews = None
     made: list = []
 
@@ -601,7 +605,7 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
                 websocket=sock, learner=learner, settings=settings, learners=learners,
                 recorders=recorders, brains=brains, memories=memories, reviews=reviews,
                 content=ContentCache(), topics=InMemoryTopics(InMemoryMemories()),
-                calls=InMemoryCallLog(),
+                calls=calls, running=RunningCalls(),
             ),
             RUN_CAP_S,
         )

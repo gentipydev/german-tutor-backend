@@ -7,7 +7,7 @@ watches the clock and the learner's words, and ends the call calmly.
   seconds more), the app is told why the call ends (`call.end`, a message of
   ours, so it shows a calm ending, never an error) and the call is closed.
   Its reason is the plan's `ends_by`: "limit" (the call's own) or
-  "allowance" (what was left of the day).
+  "allowance" (what was left of the week).
 - **Idle:** with no words from the learner for `idle_ask` seconds the tutor
   asks once whether they are still there (when they aren't speaking
   themselves); after `idle_end` seconds the call ends with "idle". Words
