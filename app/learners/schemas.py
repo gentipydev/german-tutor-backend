@@ -172,10 +172,28 @@ class PlacementPatch(Placement):
     answers: Annotated[list[PlacementAnswerPatch], Field(max_length=10)] = []
 
 
+class VoiceConsent(BaseModel):
+    """Whether the learner's voice may go to OpenAI in a conversation, as the
+    app asked them before the first one, and the settings since: to which
+    wording (`version`), and when (`at`, the server's to say). The app starts
+    no conversation without it."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    given: bool
+    version: Annotated[int, Field(ge=1, le=99)]
+    at: datetime | None = None
+
+
+class VoiceConsentPatch(VoiceConsent):
+    model_config = ConfigDict(extra="forbid")
+
+
 class Preferences(BaseModel):
     """How they like to be taught. `None` everywhere means "automatic": a
     default chosen from their level, resolved by the `Learner` properties.
-    Also the outcome of the app's placement check (`placement`)."""
+    Also the outcome of the app's placement check (`placement`), and what they
+    said to their voice going to OpenAI (`voice_consent`)."""
 
     # Ignore stored keys a later version removed (writes use the patch).
     model_config = ConfigDict(extra="ignore")
@@ -194,6 +212,8 @@ class Preferences(BaseModel):
     # Who teaches them; None is Nico, as for everyone before there was a choice
     # (and then it is left out of what the app reads, as before).
     tutor: TutorId | None = Field(None, exclude_if=lambda v: v is None)
+    # None: not asked yet (left out of what the app reads, too).
+    voice_consent: VoiceConsent | None = Field(None, exclude_if=lambda v: v is None)
 
     @field_validator("learning_styles")
     @classmethod
@@ -215,6 +235,7 @@ class PreferencesPatch(Preferences):
 
     placement: PlacementPatch | None = None
     tutor: TutorId | None = None
+    voice_consent: VoiceConsentPatch | None = None
 
     @field_validator("tutor", mode="before")
     @classmethod
@@ -414,9 +435,10 @@ class LearnerPatch(BaseModel):
             merged = learner.preferences.model_dump(exclude_none=True) | (
                 patch.preferences.model_dump(exclude_unset=True)
             )
-            if merged.get("placement") and "placement" in patch.preferences.model_fields_set:
-                # When it was taken is the server's to say.
-                merged["placement"] = merged["placement"] | {"at": now}
+            for name in ("placement", "voice_consent"):
+                if merged.get(name) and name in patch.preferences.model_fields_set:
+                    # When it was taken, or said, is the server's to say.
+                    merged[name] = merged[name] | {"at": now}
             changes["preferences"] = Preferences.model_validate(merged)
         if patch.onboarded is True and learner.onboarded_at is None:
             changes["onboarded_at"] = now

@@ -142,6 +142,29 @@ def test_patch_saves_the_placement_check(client):
     assert declined["answers"] == [] and declined["at"]
 
 
+def test_patch_saves_whether_their_voice_may_go_to_openai(client):
+    """The app asks before the first conversation (App Store guideline
+    5.1.2(i)), and the settings can take it back."""
+    h = bearer()
+    assert "voice_consent" not in client.get("/v1/me", headers=h).json()["preferences"]
+
+    def says(given: bool) -> dict:
+        r = client.patch("/v1/me", headers=h, json={"preferences": {"voice_consent": {
+            "given": given, "version": 1, "at": "2000-01-01T00:00:00Z",  # the server says when
+        }}})
+        assert r.status_code == 200, r.text
+        return r.json()["preferences"]["voice_consent"]
+
+    yes = says(True)
+    assert yes["given"] is True and yes["version"] == 1
+    assert yes["at"] and not yes["at"].startswith("2000")
+    me = client.patch("/v1/me", headers=h, json={"preferences": {"address": "sie"}}).json()
+    assert me["preferences"]["voice_consent"] == yes  # another preference leaves it alone
+    assert client.get("/v1/me", headers=h).json() == me
+    no = says(False)
+    assert no["given"] is False and no["at"] >= yes["at"]
+
+
 def test_onboarded_false_resets(client):
     h = bearer()
     client.patch("/v1/me", headers=h, json={"onboarded": True})
@@ -168,6 +191,11 @@ def test_onboarded_false_resets(client):
         {"preferences": {"learning_styles": ["quizzes"]}},
         {"preferences": {"learning_styles": "free_speaking"}},
         {"email": "x@example.com"},
+        {"preferences": {"voice_consent": True}},
+        {"preferences": {"voice_consent": {"version": 1}}},  # yes or no?
+        {"preferences": {"voice_consent": {"given": True}}},  # to which wording?
+        {"preferences": {"voice_consent": {"given": True, "version": 0}}},
+        {"preferences": {"voice_consent": {"given": True, "version": 1, "to": "all"}}},
         {"level_source": "tutor"},
         {"preferences": {"placement": {"status": "done"}}},  # no estimate
         {"preferences": {"placement": {"status": "maybe"}}},
