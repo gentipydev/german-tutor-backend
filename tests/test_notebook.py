@@ -396,6 +396,26 @@ def test_marks_sit_where_the_words_were_said(client, learners, notebook):
                               "source": "asked", "turn_seq": 1}]
 
 
+def test_a_conversation_whose_wording_is_forgotten_keeps_what_was_learnt(
+        client, learners, notebook):
+    """KEEP_TRANSCRIPTS_DAYS: only the lines go. It still counts, with its
+    recap, its corrections (each on its own) and its words."""
+    mia, h = learner(learners, "A2")
+    sid = conversation_with_marks(notebook, mia)
+    path = f"/v1/notebook/conversations/{sid}"
+    before, all_before = client.get(path, headers=h).json(), client.get(
+        "/v1/notebook", headers=h).json()
+    notebook.forget(sid)
+    after = client.get(path, headers=h).json()
+    assert after["turns"] == []
+    assert [(m["said"], m["correct"]) for m in after["marks"]] == [
+        (m["said"], m["correct"]) for m in before["marks"]]
+    assert {(m["start"], m["end"]) for m in after["marks"]} == {(None, None)}
+    for same in ("words", "recap_de", "recap_en", "minutes", "status"):
+        assert after[same] == before[same]
+    assert client.get("/v1/notebook", headers=h).json() == all_before
+
+
 def test_internal_fields_never_leave(client, learners, notebook):
     mia, h = learner(learners, "A2")
     sid = conversation_with_marks(notebook, mia)

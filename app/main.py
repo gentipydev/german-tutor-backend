@@ -3,6 +3,7 @@ import contextlib
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import timedelta
 
 from fastapi import FastAPI, Request, status
 from fastapi.middleware.gzip import GZipMiddleware
@@ -32,6 +33,7 @@ from app.content.topics import get_content_cache
 from app.grammar.cards import get_grammar_cache
 from app.pieces.service import Ticker, check_forever, checker_for
 from app.pieces.store import get_piece_store
+from app.sessions.forget import forget_forever, get_transcripts
 
 log = logging.getLogger(__name__)
 
@@ -64,8 +66,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
         ticker = Ticker(store, lambda: checker_for(settings, store), forget)
         checking = asyncio.create_task(check_forever(ticker, settings.pieces_check_seconds))
+    forgetting = None
+    if settings.keep_transcripts_days is not None:
+        transcripts = app.dependency_overrides.get(get_transcripts, get_transcripts)()
+        forgetting = asyncio.create_task(forget_forever(
+            transcripts, timedelta(days=settings.keep_transcripts_days)))
     yield
-    for task in (sweeper, checking):
+    for task in (sweeper, checking, forgetting):
         if task is not None:
             task.cancel()
             with contextlib.suppress(asyncio.CancelledError):

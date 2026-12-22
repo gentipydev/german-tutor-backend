@@ -301,10 +301,12 @@ def session_statement(learner_id: UUID, session_id: UUID):
 
 
 def turns_statement(learner_id: UUID, session_id: UUID):
+    """The lines of a conversation: none once they are forgotten
+    (app/sessions/forget.py)."""
     t, s = SessionTurnRow, TutorSessionRow
     return (select(t.seq, t.speaker, t.text)
             .join(s, s.id == t.session_id)
-            .where(t.session_id == session_id, s.learner_id == learner_id)
+            .where(t.session_id == session_id, s.learner_id == learner_id, t.text != "")
             .order_by(t.seq))
 
 
@@ -520,6 +522,11 @@ class InMemoryNotebook:
         stored = self.sessions[session_id]
         stored.row = replace(stored.row, **changes)
 
+    def forget(self, session_id: UUID) -> None:
+        """What app/sessions/forget.py leaves of a conversation's lines."""
+        stored = self.sessions[session_id]
+        stored.turns = [replace(t, text="") for t in stored.turns]
+
     def add_finding(self, session_id: UUID, turn_seq: int, kind: str,
                     pattern_key: str | None = None, *, ord: int = 0,
                     confidence: float | None = None, rejected: bool = False,
@@ -629,7 +636,7 @@ class InMemoryNotebook:
             return None
         return Conversation(
             session=stored.row,
-            turns=list(stored.turns),
+            turns=[t for t in stored.turns if t.text],
             findings=sorted(stored.findings, key=lambda f: (f.turn_seq, f.kind, f.ord)),
             saved=self._saved_during(learner_id, stored),
         )

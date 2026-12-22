@@ -83,6 +83,10 @@ class Settings(BaseSettings):
     # How long a call waits for a phone that lost its connection
     # (app/live/line.py); 0: it ends with the connection.
     resume_within_seconds: float = Field(30.0, ge=0)
+    # After how many days what was said in a conversation is forgotten
+    # (app/sessions/forget.py); its recap, corrections and words stay. Empty:
+    # it is kept until the account is deleted.
+    keep_transcripts_days: int | None = Field(None, ge=1)
     # The piece catalog (app/pieces/, 2026-12-18). How often the backend
     # checks pieces that are new or changed (seconds; 0: never, then only
     # scripts/pieces.py check does). Who may validate and preview drafts
@@ -129,7 +133,7 @@ class Settings(BaseSettings):
             raise ValueError("a Sprechzeit lasts at least 30 seconds")
         return v
 
-    @field_validator("live_ack_delay_ms", mode="before")
+    @field_validator("live_ack_delay_ms", "keep_transcripts_days", mode="before")
     @classmethod
     def _empty_is_none(cls, v: object) -> object:
         if isinstance(v, str) and not v.strip():
