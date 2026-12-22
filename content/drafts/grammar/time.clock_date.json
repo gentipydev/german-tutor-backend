@@ -1,7 +1,7 @@
 {
  "pattern_key": "time.clock_date",
- "rule_de": "7:30 Uhr: halb acht. 8:15 Uhr: Viertel nach acht. Die Uhrzeit steht mit um, das Datum mit am: um acht Uhr, am dritten Mai. Ab 20 mit -sten: am zwanzigsten Mai. Aber: Heute ist der dritte Mai.",
- "rule_en": "7:30: halb acht. 8:15: Viertel nach acht. The time goes with um, the date with am: um acht Uhr, am dritten Mai. From 20 on with -sten: am zwanzigsten Mai. But: Heute ist der dritte Mai.",
+ "rule_de": "7:30 Uhr: halb acht. 8:15 Uhr: Viertel nach acht. Uhrzeit mit um: um acht Uhr. Datum mit am: am dritten Mai. Bis 19 mit -ten, ab 20 mit -sten: am zwanzigsten Mai. Aber: Heute ist der dritte Mai.",
+ "rule_en": "7:30: halb acht. 8:15: Viertel nach acht. Times take um: um acht Uhr. Dates take am: am dritten Mai. Up to 19 with -ten, from 20 on with -sten: am zwanzigsten Mai. But: Heute ist der dritte Mai.",
  "pieces": [
   {
    "id": "grammar.time.clock_date.grammar.scene.1",

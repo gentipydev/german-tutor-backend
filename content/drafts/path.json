@@ -1,7 +1,7 @@
 {
  "steps": [
   {"pattern": "pronoun.subject", "level": "A0", "core": true, "after": "hallo", "before": "conjugation.sein_haben"},
-  {"pattern": "phrase.polite_request", "level": "A1", "after": "baecker", "needs": ["case.accusative"], "before": "word_order.question"},
+  {"pattern": "phrase.polite_request", "level": "A1", "after": "supermarkt", "needs": ["case.accusative", "word_order.second_verb_end"], "before": "case.dative_preposition"},
   {"pattern": "time.clock_date", "level": "A1", "core": true, "after": "wochenende", "needs": ["preposition.choice"], "before": "separable.prefix"},
   {"pattern": "negation.nicht_position", "level": "A1", "core": true, "after": "familie", "needs": ["negation.nicht_kein", "word_order.second_verb_end"], "before": "article.possessive"},
   {"pattern": "phrase.es_gibt", "level": "A1", "after": "familie", "needs": ["case.accusative", "negation.nicht_kein"], "before": "article.possessive"},

@@ -1,7 +1,7 @@
 {
  "pattern_key": "question.word",
- "rule_de": "Person: wer, wen, wem. Sache: was. Ort: wo, wohin, woher. Zeit: wann, wie lange, wie oft. Grund: warum. Menge: wie viel, wie viele. Name, Alter, Art und Weise: wie. Das Fragewort steht am Anfang.",
- "rule_en": "Person: wer, wen, wem. Thing: was. Place: wo, wohin, woher. Time: wann, wie lange, wie oft. Reason: warum. Amount: wie viel, wie viele. Name, age, manner: wie. The question word comes first.",
+ "rule_de": "Das Fragewort steht am Anfang. Person: wer, wen, wem. Sache: was. Ort: wo, wohin, woher. Zeit: wann, wie lange, wie oft. Grund: warum. Menge: wie viel, wie viele. Name, Alter, Art und Weise: wie.",
+ "rule_en": "The question word comes first. Person: wer, wen, wem. Thing: was. Place: wo, wohin, woher. Time: wann, wie lange, wie oft. Reason: warum. Amount: wie viel, wie viele. Name, age, manner: wie.",
  "pieces": [
   {
    "id": "grammar.question.word.grammar.scene.1",
