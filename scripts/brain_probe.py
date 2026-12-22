@@ -13,11 +13,14 @@ from him; after a delegation the probe waits up to 15 s for his answer.
 
 Flags:
   --runs N               sessions to run one after another (default 1)
-  --script lines|pauses  what the learner says: LINES, planted mistakes and
-                         questions about their records (default), or PAUSES,
-                         a learner who stops in the middle of a sentence to
-                         look for words, with small slips. Every sound Nico
-                         makes within one of their lines is counted.
+  --script lines|pauses|slips
+                         what the learner says: LINES, planted mistakes and
+                         questions about their records (default); PAUSES, a
+                         learner who stops in the middle of a sentence to look
+                         for words, with small slips; or SLIPS, mistakes with
+                         articles, cases and endings and their answer key
+                         (scripts/brain_slips.py scores them). Every sound
+                         Nico makes within one of their lines is counted.
   --lines L1,L4,...      only these lines of the script (default: all)
   --level A0..C2         the learner's level (default A2); with it go the
                          corrections, the pace and how long he waits
@@ -42,6 +45,9 @@ Flags:
                          quiet 1.2 s, send the coach's own whisper wording and
                          hold the learner 4 s: does he read it out, or start
                          talking because of it? (needs --brain on)
+  --again DIR            the analyzer alone, as it is now, on what was said in
+                         the runs in DIR; writes them to OUT. No voice: about a
+                         cent for each run
   --cleanup DIR          deletes everything the db runs in DIR wrote: their
                          sessions (turns and findings go with them) and the
                          learner's mistakes and words; then checks
@@ -70,7 +76,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from fastapi import WebSocketDisconnect  # noqa: E402
 
 from app.api.routes import live as live_route  # noqa: E402
+from app.brain.analyzer import analyze  # noqa: E402
 from app.brain.base import FallbackBrain, parse  # noqa: E402
+from app.brain.exchanges import exchanges  # noqa: E402
 from app.brain.llm import text_model_for  # noqa: E402
 from app.brain.memory import UNLOADED, Example, LearnerMemory, PatternMemory, WordMemory  # noqa: E402
 from app.brain.repository import InMemoryMemories, SqlMemoryRepository  # noqa: E402
@@ -81,9 +89,14 @@ from app.core.config import get_settings  # noqa: E402
 from app.core.db import get_sessionmaker  # noqa: E402
 from app.learners.repository import SqlLearnerRepository  # noqa: E402
 from app.learners.schemas import CefrLevel, History, Learner, LevelSource  # noqa: E402
+from app.live.line import Lines  # noqa: E402
 from app.sessions.allowance import InMemoryCallLog  # noqa: E402
 from app.sessions.recorder import NullRecorder, get_recorder_factory  # noqa: E402
+from app.sessions.transcript import Turn  # noqa: E402
 from app.topics.repository import InMemoryTopics  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import brain_slips  # noqa: E402
 
 RATE = 24000
 CHUNK_MS = 100
@@ -118,7 +131,7 @@ PAUSES = [
     ("P5", "Am Wochenende [[slnc 1500]] ich bin [[slnc 1500]] ins Kino gegangen."),
     ("P6", "Danke, tschüss!"),
 ]
-SCRIPTS = {"lines": LINES, "pauses": PAUSES}
+SCRIPTS = {"lines": LINES, "pauses": PAUSES, "slips": brain_slips.SCRIPT}
 
 
 # ---- The learner's voice -----------------------------------------------------
@@ -425,8 +438,9 @@ class FixedHistory:
         return self._history
 
 
-def seeded(learner_id) -> tuple[InMemoryMemories, History]:
-    """Records of three earlier conversations, for --memory mem."""
+def seeded(learner_id, also: tuple[str, ...] = ()) -> tuple[InMemoryMemories, History]:
+    """Records of three earlier conversations, for --memory mem. `also`: more
+    patterns they slipped on, so that a right use of them counts."""
     now = datetime.now(UTC)
     m = InMemoryMemories()
     m.patterns[learner_id] = {
@@ -441,6 +455,9 @@ def seeded(learner_id) -> tuple[InMemoryMemories, History]:
         "conjugation.ending": PatternMemory("conjugation.ending", 4, 3, status="improving",
                                             last_seen_at=now),
     }
+    for key in also:
+        m.patterns[learner_id].setdefault(key, PatternMemory(
+            key, 2, 1, last_seen_at=now - timedelta(days=7)))
     m.words[learner_id] = {
         ("feierabend", "noun"): WordMemory("Feierabend", "noun", "der",
                                            "end of the working day", last_seen_at=now),
@@ -587,7 +604,8 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
         reviews = spawner(memories, model, settings, jobs)
     else:
         learner = probe_learner(level=args.level)
-        memories, history = (seeded(learner.id) if args.memory == "mem"
+        also = brain_slips.KEYS if args.script == "slips" else ()
+        memories, history = (seeded(learner.id, also) if args.memory == "mem"
                              else (InMemoryMemories(), History()))
         learners = FixedHistory(history)
         recorders = lambda learner, start, call=None: NullRecorder()  # noqa: E731
@@ -620,7 +638,7 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
                 websocket=sock, learner=learner, settings=settings, learners=learners,
                 recorders=recorders, brains=brains, memories=memories, reviews=reviews,
                 content=ContentCache(), topics=InMemoryTopics(InMemoryMemories()),
-                calls=InMemoryCallLog(),
+                calls=InMemoryCallLog(), lines=Lines(),
             ),
             RUN_CAP_S,
         )
@@ -647,6 +665,26 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
                           "cost_usd": {k: round(v, 5) for k, v in model.cost.items()}}
     (run_dir / "run.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str))
     return out
+
+
+async def again(folder: Path, out: Path, level: str) -> None:
+    """The runs of `folder` as the analyzer reads their transcripts now."""
+    settings = get_settings()
+    model = CountingModel(text_model_for(settings))
+    for path in sorted(folder.glob("run_*/run.json")):
+        run, seen = json.loads(path.read_text()), []
+        for ex in exchanges([Turn(*x) for x in run["turns"]]):
+            if not ex.worth_analysing:
+                continue
+            a = await analyze(model, settings, probe_learner(level=level), ex, run["known"],
+                              watched=run["known"])
+            seen.append({"seq": ex.seq, "seqs": list(ex.seqs), "learner": ex.learner,
+                         "mistakes": [(m.key, m.confidence, m.said, m.correct, m.tutor_corrected)
+                                      for m in a.mistakes], "right": a.right})
+        (out / path.parent.name).mkdir(parents=True, exist_ok=True)
+        (out / path.parent.name / "run.json").write_text(
+            json.dumps(run | {"analysed": seen}, indent=2, ensure_ascii=False))
+    print(f"read again into {out}: {model.calls}, ${sum(model.cost.values()):.4f}")
 
 
 async def cleanup(folder: Path) -> None:
@@ -714,7 +752,7 @@ def report(t: Timeline, settings, run_dir: Path, brain=None) -> dict:
         "delegation_echo": started.get("delegation"),
         "greeted": bool(t.loud) and (not t.lines or t.loud[0] < t.lines[0]["start"]),
         "lines": t.lines, "delegations": delegations,
-        "talked_over": talked_over(t), "replies": replies(t),
+        "heard": heard(t), "talked_over": talked_over(t), "replies": replies(t),
         "ours": [{k: v for k, v in e.items()} for e in t.ours],
         "errors_kept_from_app": kept, "errors_shown_to_app": t.app_errors,
         "route_error": t.route_error, "closed": t.closed,
@@ -723,11 +761,22 @@ def report(t: Timeline, settings, run_dir: Path, brain=None) -> dict:
         "tutor_text": "".join(x for _, x in t.tutor_text),
         "desk": getattr(getattr(brain, "desk", None), "log", None),
         "analysed": _analysed(brain),
+        "turns": [(x.seq, x.speaker, x.text) for x in getattr(brain, "turns", [])],
+        "known": brain._known() if hasattr(brain, "_known") else [],
         "whisper_checks": whisper_checks(t),
         "prompt": (settings.brain_enabled, "Delegation policy" if settings.brain_enabled else ""),
     }
     (run_dir / "run.json").write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str))
     (run_dir / "timeline.txt").write_text(timeline_text(t, out))
+    return out
+
+
+def heard(t: Timeline) -> dict[str, str]:
+    """What speech recognition made of each line."""
+    out = {x["name"]: "" for x in t.lines}
+    for at, delta in t.learner_text:
+        if name := t.line_at(at):
+            out[name] += delta
     return out
 
 
@@ -894,6 +943,9 @@ async def main(args: argparse.Namespace) -> None:
         await cleanup(Path(args.cleanup))
         return
     out = Path(args.out)
+    if args.again:
+        await again(Path(args.again), out, args.level)
+        return
     lines = SCRIPTS[args.script]
     wanted = args.lines.split(",") if args.lines else [n for n, _ in lines]
     script = [(n, text, spoken(n, text, out.parent / "voice")) for n, text in lines if n in wanted]
@@ -958,7 +1010,7 @@ async def main(args: argparse.Namespace) -> None:
     print(json.dumps(s, indent=2))
 
 
-if __name__ == "__main__":
+def arguments() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--out", default=None)
     p.add_argument("--runs", type=int, default=1)
@@ -975,5 +1027,10 @@ if __name__ == "__main__":
     p.add_argument("--whispers", choices=["on", "off"], default="off")
     p.add_argument("--second-session", action="store_true")
     p.add_argument("--force-whispers", default="")
+    p.add_argument("--again", default=None)
     p.add_argument("--cleanup", default=None)
-    asyncio.run(main(p.parse_args()))
+    return p
+
+
+if __name__ == "__main__":
+    asyncio.run(main(arguments().parse_args()))
