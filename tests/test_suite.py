@@ -9,6 +9,7 @@ import json
 import sys
 from array import array
 from dataclasses import asdict
+from functools import partial
 from pathlib import Path
 
 import pytest
@@ -18,6 +19,7 @@ from app.brain.analyzer import ExchangeAnalysis, MistakeOut
 from app.brain.desk import CallRequest
 from app.brain.llm import Parsed
 from app.brain.next_call import CallTime
+from app.brain.session import AnalysisTiming, LiveSessionBrain
 from tests.conftest import settings
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -328,6 +330,8 @@ def fast(monkeypatch):
     monkeypatch.setattr("app.live.relay._HARDLY_A_GAP", 0.05)
     monkeypatch.setattr(suite_run, "GAP_AFTER_S", 0.0)
     monkeypatch.setattr(suite_run, "CUT_IN_AFTER_S", 0.001)
+    monkeypatch.setattr(suite_run, "LiveSessionBrain", partial(
+        LiveSessionBrain, analysis=AnalysisTiming(tick=0.005)))
 
 
 def played(talk: talks.Talk, folder: Path, replies: dict[str, str] | None = None
