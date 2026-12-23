@@ -202,3 +202,25 @@ def test_after_the_review_each_by_itself():
 
     assert reviewed(**ON) == [(5, "Mia talked about pizza and books.")]
     assert reviewed() == []  # switched off
+
+
+def test_a_shutdown_while_an_extra_works_leaves_the_review_done():
+    class Slow(Appointment):
+        async def after(self, session, result):
+            self.reviewed.append("begun")
+            await asyncio.sleep(60)
+
+    async def stopped() -> str:
+        repo, sid, e = InMemoryMemories(), uuid4(), Slow()
+        repo.add_session(sid, MIA, TURNS)
+        model = FakeTextModel().reply(analysis()).reply(analysis()).reply(verdict())
+        work = asyncio.create_task(review_session(
+            sid, repo=repo, model=model, settings=settings(**ON), extras=[e]))
+        while not e.reviewed:
+            await asyncio.sleep(0)
+        work.cancel()
+        with pytest.raises(asyncio.CancelledError):
+            await work
+        return repo.reviews[sid]["status"]
+
+    assert asyncio.run(asyncio.wait_for(stopped(), 10)) == "done"

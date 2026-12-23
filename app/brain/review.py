@@ -195,14 +195,6 @@ async def review_session(
         log.info("session %s reviewed: %d findings, %d rejected, $%.4f", session_id,
                  len(data.findings), len(result.rejected),
                  r.usage.cost_usd if r.usage else 0.0)
-        for extra in extras:  # each by itself: none of them undoes the review
-            if not is_on(extra.name, settings, data.learner):
-                continue
-            try:
-                await extra.after(data, result)
-            except Exception:
-                log.warning("%s after session %s failed", extra.name, session_id, exc_info=True)
-        return "done"
     except asyncio.CancelledError:
         # Shutting down: give it back, so the next start picks it up at once.
         await asyncio.shield(_set(repo, session_id, "pending"))
@@ -211,6 +203,16 @@ async def review_session(
         log.warning("review of session %s failed", session_id, exc_info=True)
         await _set(repo, session_id, "failed")
         return "failed"
+    # Outside of the above: the review is written, so whatever happens here, a
+    # shutdown too, never gives the session back to be folded a second time.
+    for extra in extras:
+        if not is_on(extra.name, settings, data.learner):
+            continue
+        try:
+            await extra.after(data, result)
+        except Exception:  # each by itself
+            log.warning("%s after session %s failed", extra.name, session_id, exc_info=True)
+    return "done"
 
 
 async def _set(repo: MemoryRepository, session_id: UUID, status: str) -> None:
