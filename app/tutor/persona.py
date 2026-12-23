@@ -3,13 +3,14 @@ release, and so it is personalised per learner: who they are, their level
 and goals, how they like to be taught, and what happened last time."""
 
 from collections.abc import Iterable
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from app.brain.base import quote
 from app.brain.catalog import worth_pointing_out
 from app.brain.memory import LearnerMemory
 from app.learners.languages import language_name
 from app.learners.schemas import (
+    CALL_EARLY,
     Address,
     CefrLevel,
     Corrections,
@@ -184,6 +185,22 @@ never read them out or mention them, and use them later, only when they fit
 naturally.
 """
 
+# With an app that can set the tutor's next call (app/brain/next_call.py).
+_CALLS_TOOL = """\
+- Next call: sets the time of your next conversation. The app then shows the
+  learner a notification from you, and one tap starts it.
+"""
+_CALLS_WHEN = """\
+- The learner asks you to call them or to talk again at some time, says yes when
+  you offer it, or wants to move or cancel the call you agreed on.
+"""
+_CALLS_RULES = """\
+Next call: when a good conversation comes to its natural end, offer once to call the
+learner again, and ask which day and time suits them. If they don't want to, say
+goodbye warmly and don't ask again. Never say that a call is set before the backend
+has confirmed it.
+"""
+
 _NO_DELEGATION = "Never delegate to a backend; answer everything yourself.\n"
 
 
@@ -197,6 +214,7 @@ def instructions_for(
     tutor: Tutor | None = None,
     topic: TopicContent | None = None,
     mission: bool = False,
+    calls: bool = False,
 ) -> str:
     """The whole prompt. `memory` is the learner's LearnerMemory
     (app/brain/memory.py); `backend` says whether the brain answers
@@ -204,7 +222,8 @@ def instructions_for(
     learner chose); `topic` the one they come from in the app's Themen
     ("Diskutier es live"), which adds one line and nothing else. With
     `mission` and a unit of the course, the call is the unit's Sprechzeit:
-    its mission block takes that line's place."""
+    its mission block takes that line's place. `calls`: the app can set the
+    tutor's next call."""
     tutor = tutor or learner.tutor
     sections = [
         _who(tutor),
@@ -215,7 +234,7 @@ def instructions_for(
         _continuity(history, now, tutor),
         _mission(topic, learner, tutor) if is_mission(topic, mission) else _topic(topic),
         _LISTENING,
-        _delegation(backend),
+        _delegation(backend, calls),
     ]
     return "\n".join(s for s in sections if s)
 
@@ -330,8 +349,14 @@ def _who(tutor: Tutor) -> str:
     return _WHO.format(opening=tutor.opening, persona=tutor.persona) + tutor.manner
 
 
-def _delegation(backend: bool) -> str:
-    return _DELEGATION if backend else _NO_DELEGATION
+def _delegation(backend: bool, calls: bool = False) -> str:
+    if not backend:
+        return _NO_DELEGATION
+    if not calls:
+        return _DELEGATION
+    when, dont = "Delegate to the backend when:\n", "Do not delegate when:\n"
+    return (_DELEGATION.replace(when, _CALLS_TOOL + when).replace(dont, _CALLS_WHEN + dont)
+            + _CALLS_RULES)
 
 
 def _memory(memory: object, learner: Learner) -> str:
@@ -377,8 +402,24 @@ def _capital(text: str) -> str:
     return text[:1].upper() + text[1:]
 
 
+# An agreed call that the learner takes this much later is still that call.
+_CALL_LATE = timedelta(days=7)
+
+
+def _agreed_call(history: History, now: datetime) -> str | None:
+    """How the call opens that the two agreed on last time, if this is it."""
+    at = history.call_at
+    if at is None or not at - CALL_EARLY <= now <= at + _CALL_LATE:
+        return None
+    question = quote(history.call_question, max_words=14)
+    ask = (f"Open with the question you wanted to ask: '{question}'" if question
+           else "Ask how they have been")
+    return f" This is the call you two agreed on last time. {ask}. Then pause and listen."
+
+
 def greeting_for(
-    learner: Learner, history: History = History(), tutor: Tutor | None = None
+    learner: Learner, history: History = History(), tutor: Tutor | None = None,
+    now: datetime | None = None,
 ) -> str:
     tutor = tutor or learner.tutor
     name = learner.display_name
@@ -431,6 +472,8 @@ def greeting_for(
             "you are looking forward to going on together, then ask one easy "
             "question. Then pause and listen."
         )
+    if agreed := _agreed_call(history, now or datetime.now(UTC)):
+        return f"Greet {who} warmly, in German{gloss}.{agreed}"
     follow_up = (
         " Pick up from your notes from last time."
         if history.last_notes

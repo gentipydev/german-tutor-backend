@@ -46,6 +46,10 @@ class TutorSessionRow(Base):
     # read by Nico). Deferred: loading a whole row never selects them.
     recap_de: Mapped[str | None] = mapped_column(Text, deferred=True)
     recap_en: Mapped[str | None] = mapped_column(Text, deferred=True)
+    # The next call, agreed in this one (app/brain/next_call.py), and what the
+    # tutor asks then. Deferred, as the recap.
+    next_call_at: Mapped[datetime | None] = mapped_column(deferred=True)
+    next_question: Mapped[str | None] = mapped_column(Text, deferred=True)
     # The course (2026-12-17): the topic the call is about, "free" or
     # "mission" (a unit's Sprechzeit), how long it could run (null: no
     # limit), and for a mission what the learner managed (app/live/mission.py).
