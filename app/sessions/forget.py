@@ -4,7 +4,8 @@ The wording goes: the text of every turn, and the prompt the conversation
 started with, which repeated what the tutor had noted before. What the review
 made of the conversation stays until the account is deleted: its recap,
 summary and notes for the next time, the corrections with the sentence each is
-about, and the words. So does how long it was.
+about, and the words. So does how long it was. The tutor's voice reading
+those sentences (app/say_again/) goes with the wording.
 
 The turns themselves stay, empty: a session is a conversation, and counts as
 one in the notebook, because the learner said something in it.
@@ -20,6 +21,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.repository import MAX_ATTEMPTS, STUCK_AFTER
 from app.core.db import get_sessionmaker
+from app.say_again.repository import forget_clips_statement
 from app.sessions.models import SessionTurnRow, TutorSessionRow
 from app.tutor.registry import TUTORS
 
@@ -96,6 +98,7 @@ class SqlTranscripts:
                 if ids:
                     await db.execute(turns_statement(ids))
                     await db.execute(session_statement(ids))
+                    await db.execute(forget_clips_statement(ids))
             forgotten += len(ids)
             if len(ids) < BATCH:
                 break

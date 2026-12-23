@@ -14,6 +14,7 @@ import logging
 import time
 from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Annotated, Any, Protocol
 from uuid import UUID
 
@@ -32,10 +33,11 @@ from app.brain.base import (
     refused_event_id,
     thinking,
 )
+from app.brain import next_call
 from app.brain.analyzer import Analysis, analyze, findings_of
 from app.brain.catalog import OTHER, describe
 from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper
-from app.brain.desk import DelegationDesk, DeskTiming
+from app.brain.desk import DelegationDesk, DeskTiming, said_block
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
 from app.brain.mastery import GRAMMAR_LEVELS
@@ -49,6 +51,20 @@ log = logging.getLogger(__name__)
 
 # How much of GPT-Live's context is used before we write it down.
 _RATIO_MARKS = (0.5, 0.75, 0.9)
+
+# The question for the next call, written as soon as it is set (a phone may be
+# locked the moment they hang up), and again after this many exchanges more.
+_ASK_AGAIN_AFTER = 4
+_QUESTIONS = 5  # at most, per conversation
+_QUESTION_TURNS = 40
+
+
+@dataclass(frozen=True)
+class NextCalls:
+    """The app can set the tutor's next call. `minutes_back`: when the learner's
+    live minutes come back, if this conversation can use up what is left."""
+
+    minutes_back: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -76,8 +92,15 @@ class LiveSessionBrain:
         coach: CoachRules = CoachRules(),
         clock: Callable[[], float] = time.monotonic,
         mission: bool = False,
+        calls: NextCalls | None = None,
+        now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.learner = learner
+        self.calls = calls
+        self.now = now
+        self.next_call: datetime | None = None
+        self._asked_at: int | None = None  # exchanges when its question was written
+        self._questions = 0
         # A unit's Sprechzeit (the course): its whispers keep to the role play.
         self.mission = mission
         self.history = history
@@ -118,6 +141,7 @@ class LiveSessionBrain:
             today=self.today, repo=self.repo, model=self.model, settings=self.settings,
             session_id=self.session_id, context=self.question, send=send,
             send_app=self.to_app, timing=self.timing, clock=self.clock,
+            plan_call=self.plan_call if self.calls is not None else None,
         )
         self._queue = asyncio.Queue()
         self.tasks.spawn(self._track(), "exchange tracker")
@@ -185,6 +209,64 @@ class LiveSessionBrain:
     async def to_app(self, event: dict) -> None:
         if self.settings.brain_app_events and self._send_app is not None:
             await self._send_app(event)
+
+    # ---- The next call --------------------------------------------------------
+
+    async def plan_call(self, wish: next_call.CallTime | None, cancel: bool) -> str:
+        """Sets the next call to the time they said, or cancels it; what the
+        tutor hears of it. Kept first: he promises nothing that isn't."""
+        assert self.calls is not None and self._send_app is not None
+        now, zone = self.now(), next_call.clock_of(self.learner)
+        if cancel:
+            at = None
+        elif zone is None:
+            return next_call.NO_CLOCK
+        else:
+            at = next_call.time_of(wish, now, zone)
+            if isinstance(at, str):
+                return at
+        try:
+            await self.repo.plan_call(self.learner.id, self.session_id, at, now)
+        except Exception:
+            log.warning("could not keep the next call", exc_info=True)
+            return next_call.NOT_KEPT
+        self.next_call = at
+        await self._send_app(next_call.event(at))
+        if at is None:
+            return next_call.CANCELLED
+        self._questions = 0
+        self.tasks.spawn(self._write_question(), "next call's question")
+        return next_call.set_text(self.learner.display_name or "the learner", at, now, zone,
+                                  self.calls.minutes_back)
+
+    async def _write_question(self) -> None:
+        at, zone = self.next_call, next_call.clock_of(self.learner)
+        if at is None or zone is None or self._send_app is None:
+            return
+        self._asked_at = self.today.exchanges
+        self._questions += 1
+        tutor = self.learner.tutor
+        now_said = self.log.transcript.peek()  # the wish itself, still being spoken
+        turns = [*self.turns, *([now_said] if now_said else [])]
+        r = await self.model.parse(
+            next_call.CallQuestion, model=self.settings.brain_model,
+            instructions=next_call.question_prompt(tutor, self.learner, at, self.now(), zone),
+            input=said_block(turns[-_QUESTION_TURNS:], tutor),
+            effort="none", timeout=8.0, cache_key=f"{tutor.id}-brain-next-call",
+        )
+        question = next_call.question_of(r.value)
+        if question is None or self.next_call != at:  # none, or moved meanwhile
+            return
+        await self._send_app(next_call.event(at, question))
+        await self.repo.call_question(self.session_id, question[0])
+
+    def _ask_again(self) -> None:
+        """They went on talking after the call was set: the question may have
+        a better answer in what came since."""
+        if (self.next_call is not None and self._asked_at is not None
+                and self._questions < _QUESTIONS
+                and self.today.exchanges - self._asked_at >= _ASK_AGAIN_AFTER):
+            self.tasks.spawn(self._write_question(), "next call's question")
 
     # ---- Exchanges and their analysis -------------------------------------
 
@@ -290,6 +372,7 @@ class LiveSessionBrain:
                 "type": "tutor.word", "lemma": w.lemma, "article": w.article,
                 "gloss": w.gloss, "source": w.source,
             }), "app event")
+        self._ask_again()
         if self.settings.brain_whispers:
             self._coach(a)
 
@@ -362,6 +445,7 @@ class BrainFactory(Protocol):
         memory: Any,
         session_id: UUID | None,
         mission: bool = False,
+        calls: NextCalls | None = None,
     ) -> LiveBrain: ...
 
 
@@ -380,12 +464,13 @@ def get_brain_factory(
     model = text_model_for(settings)
 
     def build(*, learner: Learner, history: History, memory: Any,
-              session_id: UUID | None, mission: bool = False) -> LiveBrain:
+              session_id: UUID | None, mission: bool = False,
+              calls: NextCalls | None = None) -> LiveBrain:
         return LiveSessionBrain(
             learner=learner, history=history,
             memory=memory if isinstance(memory, LearnerMemory) else UNLOADED,
             session_id=session_id, repo=memories, model=model, settings=settings,
-            mission=mission,
+            mission=mission, calls=calls,
         )
 
     return build

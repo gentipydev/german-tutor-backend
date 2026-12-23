@@ -6,7 +6,7 @@ Vocabulary, grammar and recurring mistakes come later, with the
 post-session analyzer that fills them in."""
 
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from enum import StrEnum
 from functools import cache
 from typing import Annotated, Literal, Self
@@ -480,6 +480,10 @@ class LearnerPatch(BaseModel):
         return LearnerPatch.model_construct(_fields_set=set(fields), **fields)
 
 
+# A conversation this long before the agreed time is the agreed call.
+CALL_EARLY = timedelta(minutes=30)
+
+
 @dataclass(frozen=True)
 class History:
     """What the tutor needs to know about earlier sessions."""
@@ -496,6 +500,10 @@ class History:
     notes_tutor: TutorId | None = None
     # How many of `sessions` each tutor had; None: unknown.
     by_tutor: dict[TutorId, int] | None = None
+    # The call agreed last (app/brain/next_call.py) that hasn't happened yet:
+    # its time, and what the tutor wanted to ask. None: none.
+    call_at: datetime | None = None
+    call_question: str | None = None
 
     def with_tutor(self, tutor: Tutor) -> int:
         """How many conversations they have had with this tutor."""

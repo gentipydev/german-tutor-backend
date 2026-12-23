@@ -23,6 +23,7 @@ from app.api.routes import (
     live,
     me,
     notebook,
+    say_again,
     topics,
 )
 from app.brain.llm import text_model_for
@@ -122,6 +123,7 @@ def create_app() -> FastAPI:
     app.include_router(me.router, prefix="/v1")
     app.include_router(live.router, prefix="/v1")
     app.include_router(notebook.router, prefix="/v1")
+    app.include_router(say_again.router, prefix="/v1")
     app.include_router(topics.router, prefix="/v1")
     app.include_router(content.router, prefix="/v1")
     app.include_router(bootstrap.router, prefix="/v1")

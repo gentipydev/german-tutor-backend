@@ -54,6 +54,12 @@ class Settings(BaseSettings):
     brain_app_events: bool = True
     brain_model: str = "gpt-6-luna"
     brain_review_model: str = "gpt-6-sol"
+    # Say it again (app/say_again/): the tutor's own voice reads the learner's
+    # corrected sentences after a conversation (one short GPT-Live session,
+    # only when an app asks), and what listens to each clip before it counts.
+    # Off: the phone's own voice reads them.
+    say_again_voice: bool = True
+    transcribe_model: str = "gpt-transcribe"
     # The course (Themen as a course, 2026-12-17). The levels whose learners
     # get it in the app, and the levels whose live calls are limited: comma
     # lists ("A0,A1,A2"), told to the app with GET /v1/bootstrap. Empty:

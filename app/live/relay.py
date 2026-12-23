@@ -115,13 +115,15 @@ def session_start(
     tutor: Tutor | None = None,
     topic: TopicContent | None = None,
     mission: bool = False,
+    calls: bool = False,
 ) -> dict:
     """The `session.start` for this learner. `memory` is their LearnerMemory
     (app/brain/memory.py) when the brain is on; `tutor` who speaks (default:
     the one they chose); `topic` the one they come from in the app's Themen
     (one line more in the instructions). With `mission` and a unit of the
     course, the call is its Sprechzeit: the mission's instructions, and a
-    first turn that sets the scene."""
+    first turn that sets the scene. With `calls` the tutor may set the next
+    call (app/brain/next_call.py)."""
     tutor = tutor or learner.tutor
     voice = voice_for(settings, learner, tutor)
     first = (mission_greeting(learner, topic, tutor) if is_mission(topic, mission)
@@ -130,7 +132,7 @@ def session_start(
         "model": settings.live_model,
         "instructions": instructions_for(
             learner, history, memory=memory, backend=settings.brain_enabled,
-            tutor=tutor, topic=topic, mission=mission,
+            tutor=tutor, topic=topic, mission=mission, calls=calls,
         ),
         "speech_eagerness": eagerness_for(learner),
         "audio": {
