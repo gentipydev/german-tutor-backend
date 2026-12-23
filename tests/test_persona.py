@@ -6,6 +6,7 @@ import pytest
 from app.learners.schemas import (
     CefrLevel,
     Corrections,
+    Exam,
     ExplanationAmount,
     History,
     Learner,
@@ -20,6 +21,9 @@ from app.live.relay import session_start
 from app.topics.content import topics as authored
 from app.tutor.persona import greeting_for, instructions_for
 from tests.conftest import settings
+
+
+NOW = datetime(2026, 12, 22, 12, tzinfo=UTC)
 
 
 def learner(**kw) -> Learner:
@@ -39,7 +43,7 @@ def test_profile_reaches_the_prompt():
         exam="telc",
         goal_note='Moving to "Munich" as a nurse.',
         topics=["football", "film_tv"],
-    ))
+    ), now=NOW)
     assert "Nico" in text
     assert "Call them Mia." in text
     assert '"du"' in text
@@ -51,6 +55,35 @@ def test_profile_reaches_the_prompt():
     assert "\"Moving to 'Munich' as a nurse.\"" in text
     assert "football, film tv" in text
     assert "briefly in Albanian" in text  # A2 explains often, in their language
+
+
+def about_exam(days: int | None, exam="dtz", **kw) -> str:
+    when = None if days is None else NOW.date() + timedelta(days=days)
+    return instructions_for(learner(exam=exam, target_date=when), now=NOW, **kw)
+
+
+def test_an_exam_soon_is_mentioned_once():
+    text = about_exam(42)
+    assert "pass the DTZ (Deutsch-Test für Zuwanderer, A2 to B1) by February 2027" in text
+    assert "Their exam is in about 6 weeks. Mention it once" in text
+    assert "Their exam is today." in about_exam(0)
+    assert "Their exam is tomorrow." in about_exam(1)
+    assert "Their exam is in 13 days." in about_exam(13)
+    assert "Their exam is in about 8 weeks." in about_exam(56)
+
+
+def test_no_mention_of_an_exam_far_off_past_or_without_a_date():
+    for days in (57, -1, None):
+        assert "Their exam is" not in about_exam(days)
+    assert "zuwanderer, a2 to b1).\n" in about_exam(-1).lower()  # no "by" a past month
+    # A date alone is a target, not an exam.
+    assert "Their exam is" not in about_exam(42, exam=None)
+
+
+def test_every_exam_reads_as_a_sentence():
+    for exam in Exam:
+        assert "Their aim: pass " in about_exam(None, exam=exam)
+    assert "pass a German exam." in about_exam(None, exam="other")
 
 
 def test_level_picks_defaults():

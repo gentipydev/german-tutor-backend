@@ -61,6 +61,8 @@ class Goal(StrEnum):
 
 
 class Exam(StrEnum):
+    # The Deutsch-Test für Zuwanderer, at the end of the integration course.
+    DTZ = "dtz"
     GOETHE = "goethe"
     TELC = "telc"
     TESTDAF = "testdaf"

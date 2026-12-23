@@ -73,7 +73,7 @@ def test_patch_merges_preferences_and_null_resets_one(client):
 
 def test_patch_leaves_unsent_fields_alone(client):
     h = bearer()
-    client.patch("/v1/me", headers=h, json={"native_language": "sq", "exam": "goethe"})
+    client.patch("/v1/me", headers=h, json={"native_language": "sq", "exam": "dtz"})
     me = client.patch("/v1/me", headers=h, json={"exam": None}).json()
     assert me["native_language"] == "sq"
     assert me["exam"] is None
