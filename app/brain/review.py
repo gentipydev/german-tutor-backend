@@ -35,8 +35,10 @@ from app.brain.repository import (
     get_memory_repo,
 )
 from app.core.config import Settings, get_settings
+from app.core.features import is_on
 from app.learners.languages import language_name
 from app.learners.schemas import Address, Learner
+from app.live.extras import Extras, get_extras
 from app.say_again.pick import pick
 from app.sessions.transcript import Turn
 from app.tutor.registry import NICO, Tutor
@@ -150,7 +152,7 @@ def notes_of(review: SessionReview) -> str:
 
 async def review_session(
     session_id: UUID, *, repo: MemoryRepository, model: TextModel, settings: Settings,
-    now: Callable[[], datetime] = lambda: datetime.now(UTC),
+    now: Callable[[], datetime] = lambda: datetime.now(UTC), extras: Extras = (),
 ) -> str:
     """Reviews one session; returns how it ended (done, skipped, failed, or
     taken: someone else has it, or it needs none)."""
@@ -193,6 +195,13 @@ async def review_session(
         log.info("session %s reviewed: %d findings, %d rejected, $%.4f", session_id,
                  len(data.findings), len(result.rejected),
                  r.usage.cost_usd if r.usage else 0.0)
+        for extra in extras:  # each by itself: none of them undoes the review
+            if not is_on(extra.name, settings, data.learner):
+                continue
+            try:
+                await extra.after(data, result)
+            except Exception:
+                log.warning("%s after session %s failed", extra.name, session_id, exc_info=True)
         return "done"
     except asyncio.CancelledError:
         # Shutting down: give it back, so the next start picks it up at once.
@@ -287,11 +296,12 @@ ReviewSpawner = Callable[[UUID], None]
 
 
 def spawner(repo: MemoryRepository, model: TextModel, settings: Settings,
-            jobs: Jobs | None = None) -> ReviewSpawner:
+            jobs: Jobs | None = None, extras: Extras = ()) -> ReviewSpawner:
     jobs = jobs or get_jobs()
 
     def spawn(session_id: UUID) -> None:
-        jobs.spawn(review_session(session_id, repo=repo, model=model, settings=settings),
+        jobs.spawn(review_session(session_id, repo=repo, model=model, settings=settings,
+                                  extras=extras),
                    f"review {session_id}")
 
     return spawn
@@ -300,11 +310,12 @@ def spawner(repo: MemoryRepository, model: TextModel, settings: Settings,
 def get_review_spawner(
     settings: Annotated[Settings, Depends(get_settings)],
     memories: Annotated[MemoryRepository, Depends(get_memory_repo)],
+    extras: Annotated[Extras, Depends(get_extras)],
 ) -> ReviewSpawner | None:
     """How the route starts a session's review; None with the brain off."""
     if not settings.brain_enabled:
         return None
-    return spawner(memories, text_model_for(settings), settings)
+    return spawner(memories, text_model_for(settings), settings, extras=extras)
 
 
 async def sweep(repo: MemoryRepository, spawn: ReviewSpawner) -> int:

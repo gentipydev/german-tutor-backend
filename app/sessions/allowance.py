@@ -39,7 +39,8 @@ from app.sessions.models import TutorSessionRow
 
 log = logging.getLogger(__name__)
 
-Mode = Literal["free", "mission"]
+# ("text" and "exam" too: the check on `tutor_sessions.mode` knows all four.)
+Mode = Literal["free", "mission", "text", "exam"]
 EndsBy = Literal["limit", "allowance"]
 Period = Literal["week"]
 
@@ -201,14 +202,15 @@ def allowance_of(settings: Settings, learner: Learner, used: Used,
 
 
 def plan_call(settings: Settings, learner: Learner, mode: Mode,
-              allowance: Allowance) -> CallPlan | None:
+              allowance: Allowance, seconds: int | None = None) -> CallPlan | None:
     """This call's limits, or None when it may not start (the week's minutes
-    are used up)."""
+    are used up). `seconds`: its own length, when its mode doesn't say it."""
     if not allowance.limited:
         return CallPlan(mode=mode)
     if not allowance.can_start:
         return None
-    own = allowance.mission_seconds if mode == "mission" else allowance.free_seconds
+    own = seconds or (allowance.mission_seconds if mode == "mission"
+                      else allowance.free_seconds)
     left = allowance.left_seconds
     return CallPlan(
         mode=mode,
@@ -418,18 +420,20 @@ async def allowance_for(settings: Settings, log: CallLog, learner: Learner,
 
 
 def decide_call(settings: Settings, learner: Learner, mode: Mode, used: Used,
-                now: datetime) -> OpenedCall:
+                now: datetime, seconds: int | None = None) -> OpenedCall:
     allowance = allowance_of(settings, learner, used, now)
-    return OpenedCall(allowance, plan_call(settings, learner, mode, allowance))
+    return OpenedCall(allowance, plan_call(settings, learner, mode, allowance, seconds))
 
 
 async def open_call(settings: Settings, log: CallLog, learner: Learner, mode: Mode,
-                    row: dict, now: Callable[[], datetime] = _now) -> OpenedCall:
+                    row: dict, now: Callable[[], datetime] = _now,
+                    seconds: int | None = None) -> OpenedCall:
     """Starts a call of the learner's, if their week still has one; `row` is
     what `tutor_sessions` keeps of it (app/sessions/recorder.py)."""
     at = now()
     return await log.open(learner.id, week_of(learner, at), at,
-                          lambda used: decide_call(settings, learner, mode, used, at), row)
+                          lambda used: decide_call(settings, learner, mode, used, at,
+                                                   seconds), row)
 
 
 def longest_call(settings: Settings) -> float:

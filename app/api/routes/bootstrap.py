@@ -7,22 +7,25 @@ header.
 An app that sends `X-Pieces` (what it can draw: the piece catalog) gets the
 content versions of the sets as it gets them, and `catalog`: the hash and
 format of the catalog this server knows. An app that doesn't gets the answer
-it always got."""
+it always got. The same with `?can=chat,exam`: what of that this learner's app
+may show (`features`)."""
 
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Query
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app.api.deps import current_learner
 from app.api.routes.content import Can, CardCache, Cards, manifest_of
 from app.api.routes.me import Me, me_of
 from app.content.topics import HEADER, ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
+from app.core.features import is_on
 from app.core.security import AuthUser, auth_user
 from app.learners.schemas import CefrLevel, Learner
+from app.live.call import asked_for
 from app.pieces.catalog import catalog
 from app.sessions.allowance import Allowance, CallLog, allowance_for, get_call_log
 from app.topics.repository import TopicRepository, get_topic_repo
@@ -54,6 +57,17 @@ class Bootstrap(BaseModel):
     # The week's live minutes (app/sessions/allowance.py): known before the
     # learner taps a Sprechzeit. Null when they couldn't be read.
     allowance: Allowance | None = None
+    # What this learner's app may show beyond that, of what it said it can
+    # (`?can=chat,exam`): a name that isn't here is switched off, or this server
+    # doesn't have it. Left out for an app that didn't ask.
+    features: list[str] | None = Field(None, exclude_if=lambda v: v is None)
+
+
+def features_of(settings: Settings, learner: Learner, can: str | None) -> list[str] | None:
+    """`can`: what the app asked for; None: it is from before the first of them."""
+    if can is None:
+        return None
+    return [name for name in sorted(asked_for(can)) if is_on(name, settings, learner)]
 
 
 def switches_of(settings: Settings) -> CourseSwitches:
@@ -72,6 +86,7 @@ async def bootstrap(
     grammar: CardCache,
     cards: Cards,
     can: Can,
+    shows: Annotated[str | None, Query(alias="can")] = None,
 ) -> Bootstrap:
     """The learner, their tutor, the content versions, the course's
     switches and the week's live minutes; with `X-Pieces`, the catalog too."""
@@ -82,7 +97,8 @@ async def bootstrap(
         allowance = None
     body = Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
                      content=await manifest_of(cache, repo, grammar, cards, can),
-                     course=switches_of(settings), allowance=allowance)
+                     course=switches_of(settings), allowance=allowance,
+                     features=features_of(settings, learner, shows))
     if can is None:
         return body
     known = catalog()

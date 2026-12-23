@@ -24,6 +24,8 @@ from app.learners.schemas import (
     Pace,
     PlacementStatus,
 )
+from app.live.call import CallSpec
+from app.live.extras import Extras, Moment, safely
 from app.topics.schemas import TopicContent
 from app.tutor.registry import TUTORS, Gender, Tutor, TutorId
 
@@ -222,6 +224,8 @@ def instructions_for(
     topic: TopicContent | None = None,
     mission: bool = False,
     calls: bool = False,
+    call: CallSpec | None = None,
+    extras: Extras = (),
 ) -> str:
     """The whole prompt. `memory` is the learner's LearnerMemory
     (app/brain/memory.py); `backend` says whether the brain answers
@@ -230,8 +234,15 @@ def instructions_for(
     ("Diskutier es live"), which adds one line and nothing else. With
     `mission` and a unit of the course, the call is the unit's Sprechzeit:
     its mission block takes that line's place. `calls`: the app can set the
-    tutor's next call."""
+    tutor's next call. `call` says these three in one; `extras` add their own
+    lines (app/live/extras.py), none in a role play."""
     tutor = tutor or learner.tutor
+    if call is not None:
+        topic, mission, calls = call.topic, call.mission, "call" in call.can
+    m = Moment(learner, history, memory, call or CallSpec.of(topic, mission), tutor,
+               now or datetime.now(UTC))
+    if is_mission(topic, mission):
+        extras = ()
     sections = [
         _who(tutor),
         _BASE.format(german="mostly simple" if learner.level in UP_TO_B1 else "natural"),
@@ -239,11 +250,32 @@ def instructions_for(
         _teaching(learner, is_mission(topic, mission)),
         _memory(memory, learner),
         _continuity(history, now, tutor),
+        *(safely(f"{e.name}: its lines", lambda e=e: e.section(m), "") for e in extras),
         _mission(topic, learner, tutor) if is_mission(topic, mission) else _topic(topic),
         _LISTENING,
         _delegation(backend, calls),
     ]
     return "\n".join(s for s in sections if s)
+
+
+def scripted_for(learner: Learner, script: str, tutor: Tutor | None = None,
+                 now: datetime | None = None) -> str:
+    """The prompt of a conversation with a script of its own (`Play`)."""
+    tutor = tutor or learner.tutor
+    return "\n".join([_who(tutor), _about(learner, now, mission=True), script,
+                      _LISTENING, _delegation(backend=False)])
+
+
+def written_for(learner: Learner, script: str, history: History = History(),
+                memory: object = None, tutor: Tutor | None = None,
+                now: datetime | None = None) -> str:
+    """The prompt of a conversation in writing: who he is and what he knows of them,
+    then how he writes (`script`). It begins as every prompt does, so the stored
+    session says whose it was."""
+    tutor = tutor or learner.tutor
+    parts = [_who(tutor), _about(learner, now), _memory(memory, learner),
+             _continuity(history, now, tutor), script]
+    return "\n".join(p for p in parts if p)
 
 
 def is_mission(topic: TopicContent | None, mission: bool) -> bool:
@@ -426,8 +458,11 @@ def _agreed_call(history: History, now: datetime) -> str | None:
 
 def greeting_for(
     learner: Learner, history: History = History(), tutor: Tutor | None = None,
-    now: datetime | None = None,
+    now: datetime | None = None, *, memory: object = None, call: CallSpec | None = None,
+    extras: Extras = (),
 ) -> str:
+    """His first turn. One question opens a conversation: the agreed call's, else
+    that of the first extra that has one, else what his notes say."""
     tutor = tutor or learner.tutor
     name = learner.display_name
     gloss = _gloss(learner)
@@ -481,6 +516,10 @@ def greeting_for(
         )
     if agreed := _agreed_call(history, now or datetime.now(UTC)):
         return f"Greet {who} warmly, in German{gloss}.{agreed}"
+    m = Moment(learner, history, memory, call or CallSpec(), tutor, now or datetime.now(UTC))
+    for e in extras:
+        if ask := safely(f"{e.name}: its first question", lambda e=e: e.opening(m), None):
+            return f"Greet {who} warmly, in German{gloss}. {ask}"
     follow_up = (
         " Pick up from your notes from last time."
         if history.last_notes

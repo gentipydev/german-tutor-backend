@@ -40,7 +40,9 @@ from app.brain.base import (
 )
 from app.core.config import Settings
 from app.learners.schemas import History, Learner
+from app.live.call import CallSpec
 from app.live.debug_log import LiveDebugLog
+from app.live.extras import Extras
 from app.live.guard import CallGuard
 from app.live.line import Line
 from app.topics.schemas import TopicContent
@@ -48,8 +50,8 @@ from app.tutor.persona import (
     UP_TO_B1,
     greeting_for,
     instructions_for,
-    is_mission,
     mission_greeting,
+    scripted_for,
 )
 from app.tutor.registry import Tutor
 
@@ -68,6 +70,10 @@ _CLIENT_EVENTS = {
 # own event with the words in it: it means the same, and the words are dropped.)
 _INTERRUPTS = {"call.interrupt", "session.instructions.append"}
 INTERRUPTED = "The learner interrupted you. Stop talking now and listen."
+
+# What the app may tell the brain, one name for each thing (`LiveBrain.on_app`).
+# None carries words for the tutor; whoever takes one checks its fields.
+FOR_US: frozenset[str] = frozenset()
 
 _TUTOR_TEXT = "session.output_transcript.delta"
 
@@ -116,6 +122,8 @@ def session_start(
     topic: TopicContent | None = None,
     mission: bool = False,
     calls: bool = False,
+    call: CallSpec | None = None,
+    extras: Extras = (),
 ) -> dict:
     """The `session.start` for this learner. `memory` is their LearnerMemory
     (app/brain/memory.py) when the brain is on; `tutor` who speaks (default:
@@ -123,17 +131,23 @@ def session_start(
     (one line more in the instructions). With `mission` and a unit of the
     course, the call is its Sprechzeit: the mission's instructions, and a
     first turn that sets the scene. With `calls` the tutor may set the next
-    call (app/brain/next_call.py)."""
+    call (app/brain/next_call.py). `call` says these three in one."""
     tutor = tutor or learner.tutor
+    call = call or CallSpec.of(topic, mission, {"call"} if calls else ())
     voice = voice_for(settings, learner, tutor)
-    first = (mission_greeting(learner, topic, tutor) if is_mission(topic, mission)
-             else greeting_for(learner, history, tutor))
+    if call.play is not None:
+        first = call.play.first
+        text = scripted_for(learner, call.play.instructions, tutor)
+    else:
+        first = (mission_greeting(learner, call.topic, tutor) if call.mission
+                 else greeting_for(learner, history, tutor, memory=memory, call=call,
+                                   extras=extras))
+        text = instructions_for(learner, history, memory=memory,
+                                backend=settings.brain_enabled, tutor=tutor, call=call,
+                                extras=extras)
     session: dict = {
         "model": settings.live_model,
-        "instructions": instructions_for(
-            learner, history, memory=memory, backend=settings.brain_enabled,
-            tutor=tutor, topic=topic, mission=mission, calls=calls,
-        ),
+        "instructions": text,
         "speech_eagerness": eagerness_for(learner),
         "audio": {
             "format": {"type": "audio/pcm", "rate": SAMPLE_RATE},
@@ -292,6 +306,13 @@ async def _pass_on(
                 log.warning("brain failed to observe: %r", e, exc_info=True)
                 debug.note(f"BRAIN OBSERVE FAILED {e!r}")
 
+    def for_the_brain(event: dict) -> None:
+        try:
+            active.on_app(event)
+        except Exception as e:
+            log.warning("brain failed on the app's %s: %r", event.get("type"), e, exc_info=True)
+            debug.note(f"BRAIN ON_APP FAILED {e!r}")
+
     said: deque[tuple[float, str]] = deque(maxlen=200)  # by him: when, what
     silence: asyncio.Task | None = None
 
@@ -339,6 +360,8 @@ async def _pass_on(
                     await upstream.send(raw)
                 elif kind in _INTERRUPTS:
                     await send_event(instructions(None, INTERRUPTED))
+                elif kind in FOR_US:
+                    for_the_brain(event)
         except WebSocketDisconnect as e:
             debug.note(f"APP DISCONNECTED code={e.code} reason={e.reason!r}")
 

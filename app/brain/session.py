@@ -12,10 +12,10 @@ it does can end the conversation."""
 import asyncio
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Annotated, Any, Protocol
+from typing import Annotated, Any, Protocol, TypeVar
 from uuid import UUID
 
 from fastapi import Depends
@@ -45,9 +45,13 @@ from app.brain.memory import UNLOADED, LearnerMemory, Today
 from app.brain.repository import MemoryRepository, get_memory_repo
 from app.core.config import Settings, get_settings
 from app.learners.schemas import History, Learner
+from app.live.call import CallSpec
+from app.live.extras import BrainPart
 from app.sessions.transcript import SessionLog, Turn
 
 log = logging.getLogger(__name__)
+
+T = TypeVar("T")
 
 # How much of GPT-Live's context is used before we write it down.
 _RATIO_MARKS = (0.5, 0.75, 0.9)
@@ -94,6 +98,8 @@ class LiveSessionBrain:
         mission: bool = False,
         calls: NextCalls | None = None,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
+        call: CallSpec | None = None,
+        parts: Sequence[BrainPart] = (),
     ) -> None:
         self.learner = learner
         self.calls = calls
@@ -102,7 +108,9 @@ class LiveSessionBrain:
         self._asked_at: int | None = None  # exchanges when its question was written
         self._questions = 0
         # A unit's Sprechzeit (the course): its whispers keep to the role play.
-        self.mission = mission
+        self.mission = call.scripted if call is not None else mission
+        self.call = call or CallSpec()
+        self.parts = list(parts)  # the extras' work in this call (app/live/extras.py)
         self.history = history
         self.memory = memory
         self.session_id = session_id
@@ -143,6 +151,8 @@ class LiveSessionBrain:
             send_app=self.to_app, timing=self.timing, clock=self.clock,
             plan_call=self.plan_call if self.calls is not None else None,
         )
+        for part in list(self.parts):
+            self._part(part, lambda p: p.attach(self))
         self._queue = asyncio.Queue()
         self.tasks.spawn(self._track(), "exchange tracker")
         self.tasks.spawn(self._analyse(), "analyzer")
@@ -156,6 +166,8 @@ class LiveSessionBrain:
         if self.desk is None:
             return
         self._take()
+        for part in list(self.parts):
+            self._part(part, lambda p: p.heard(raw))
         if '"session.delegation.created"' in raw:
             event = parse(raw)
             did = client_delegation(event) if event else None
@@ -169,6 +181,20 @@ class LiveSessionBrain:
                 self.tasks.spawn(self.desk.on_refusal(ours), "follow-up")
         elif '"session.usage.updated"' in raw:
             self._usage(raw)
+
+    def on_app(self, event: dict) -> None:
+        for part in list(self.parts):
+            self._part(part, lambda p: p.on_app(event))
+
+    def _part(self, part: BrainPart, do: Callable[[BrainPart], T]) -> T | None:
+        """A part that fails is left out for the rest of this call."""
+        try:
+            return do(part)
+        except Exception as e:
+            self.parts.remove(part)
+            log.warning("%s failed; left out of this call", type(part).__name__, exc_info=True)
+            self._note(f"BRAIN PART FAILED {type(part).__name__} {e!r}")
+            return None
 
     async def detach(self) -> None:
         """Stops the brain's work, then writes the findings it already has
@@ -205,6 +231,16 @@ class LiveSessionBrain:
         if not parts:
             return "", turns[-5:], None
         return " ".join(p.text for p in parts), turns[-5:], parts[-1].seq
+
+    def recent(self, turns: int = 10) -> list[Turn]:
+        """The last few turns, with the one being spoken (for the parts)."""
+        self._take()
+        current = self.log.transcript.peek()
+        return [*self.turns[-turns:], *([current] if current else [])]
+
+    async def to_tutor(self, event: dict) -> str | None:
+        """One of our events for GPT-Live (for the parts); None: he has gone."""
+        return await self._send(event) if self._send is not None else None
 
     async def to_app(self, event: dict) -> None:
         if self.settings.brain_app_events and self._send_app is not None:
@@ -341,6 +377,8 @@ class LiveSessionBrain:
         return list(dict.fromkeys([*self._shown, *self._watched, *self.today.slips]))
 
     def _apply(self, a: Analysis) -> None:
+        for part in list(self.parts):
+            a = self._part(part, lambda p, a=a: p.analysed(a)) or a
         today, only_watched = self.today, set(self._watched) - set(self._asked())
         today.exchanges += 1
         for m in a.sure:
@@ -444,8 +482,9 @@ class BrainFactory(Protocol):
         history: History,
         memory: Any,
         session_id: UUID | None,
-        mission: bool = False,
+        call: CallSpec = CallSpec(),
         calls: NextCalls | None = None,
+        parts: Sequence[BrainPart] = (),
     ) -> LiveBrain: ...
 
 
@@ -464,13 +503,14 @@ def get_brain_factory(
     model = text_model_for(settings)
 
     def build(*, learner: Learner, history: History, memory: Any,
-              session_id: UUID | None, mission: bool = False,
-              calls: NextCalls | None = None) -> LiveBrain:
+              session_id: UUID | None, call: CallSpec = CallSpec(),
+              calls: NextCalls | None = None,
+              parts: Sequence[BrainPart] = ()) -> LiveBrain:
         return LiveSessionBrain(
             learner=learner, history=history,
             memory=memory if isinstance(memory, LearnerMemory) else UNLOADED,
             session_id=session_id, repo=memories, model=model, settings=settings,
-            mission=mission, calls=calls,
+            call=call, calls=calls, parts=parts,
         )
 
     return build
