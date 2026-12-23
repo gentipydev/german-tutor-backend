@@ -99,7 +99,7 @@ def test_a_mistake_is_caught_by_its_pattern_and_only_if_he_is_sure():
     ]))
     # Caught: only the first. Justified: the first, and the one that has the right
     # words under another name. The right sentence that was called wrong isn't.
-    assert (c.planted, c.caught) == (5, 1)
+    assert (c.planted, c.caught, c.kept) == (5, 1, 1)
     assert (c.corrections, c.justified) == (3, 2)
     assert sum("MISSED" in n for n in c.notes) == 4
     assert any("not sure enough" in n for n in c.notes)
@@ -117,6 +117,20 @@ def test_what_the_recognizer_put_right_is_missed():
                        heard={"L6": "Am Wochenende bin ich nach Hamburg gefahren."}))
     assert (c.planted, c.caught) == (1, 0)
     assert "the recognizer put it right" in " ".join(c.notes)
+
+
+def test_what_only_he_heard_is_caught_but_not_kept():
+    c = counted(run_of(talks.PAUSES, [line("P2", 5, 9), line("P3", 20, 24)], said=[
+        (10.0, "Fast! Ich habe eine Katze und zwei Hunde."), (25.0, "Und dann?")],
+        heard={"P2": "Ich habe eine Katze und zwei Hunde.", "P3": "Am Morgen ich trinke Kaffee."}))
+    assert (c.planted, c.caught, c.kept, c.corrections, c.justified) == (2, 1, 0, 1, 1)
+    assert "ONLY HE CAUGHT 'ein Katze'" in " ".join(c.notes)
+
+
+def test_a_word_said_twice_is_no_mistake():
+    c = counted(run_of(talks.PAUSES, [line("P1", 5, 9)], said=[
+        (10.0, "Das ist schon gut. Einfach: „Ich wohne in Berlin.“ Sehr gut!")]))
+    assert (c.corrections, c.justified) == (1, 0)
 
 
 def test_a_right_sentence_corrected_aloud_is_not_justified():

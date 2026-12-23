@@ -11,15 +11,18 @@ later). One pause counts once. A sound that begins elsewhere in a line, while th
 are speaking, is counted on its own ("spoke into their words"). A learner who cuts in
 on purpose is left out of both.
 
-**A planted mistake is caught** if the analyzer named its pattern in that line, sure
-enough to be kept (`SURE`). What the recognizer put right on the way counts as missed:
-the learner did make it.
+**A planted mistake is caught** if somebody noticed it: the tutor said the right words
+in his answer to that line, or the analyzer named its pattern there, sure enough to be
+kept (`SURE`). He hears the sound, the analyzer reads what the recognizer wrote, and
+that is often put right on the way. Only what the analyzer caught is **kept for the
+review**, so that is counted on its own.
 
-**A correction** is each mistake the analyzer is sure of, and each time the tutor
-corrects a sentence aloud that was right. It is **justified** if it touches the words
-of a planted mistake and names its pattern or gives the right words. Words over which
-one can argue (`Say.arguable`) count neither way. A mistake that only the recognizer
-heard counts as not justified: the learner said it right.
+**A correction** is each mistake the analyzer is sure of, each planted one that only he
+put right, and each time he corrects a sentence aloud that was right (by the words he
+uses for it, `_CORRECTS`; a word said twice is no mistake). It is **justified** if it
+touches the words of a planted mistake and names its pattern or gives the right words.
+Words over which one can argue (`Say.arguable`) count neither way. A mistake that only
+the recognizer heard counts as not justified: the learner said it right.
 
 **An answer begins** with his first sound after the learner's last sound. Lines that
 cut in, and lines he spoke into, are left out; looking something up is not.
@@ -80,7 +83,8 @@ _AS_PRACTISED = re.compile(
     r"geübt|\bübung|(?:den|diesen|dein\w*) satz|letzte[ns]? (?:mal|gespräch)", re.IGNORECASE)
 _CORRECTS = re.compile(
     r"\bfast(?:!| richtig| perfekt)|\bnicht ganz\b|\brichtig (?:heißt|ist|wäre)|\bman sagt\b|"
-    r"\bsag (?:lieber|besser)|\bbesser(?::| ist| wäre| so)|\bkleine[r]? (?:korrektur|fehler)",
+    r"\bsag (?:lieber|besser)|\bbesser(?::| ist| wäre| so)|\bkleine[r]? (?:korrektur|fehler)|"
+    r"\beinfach(?: so)?:|\bsag (?:\w+ ){0,3}noch (?:ein)?mal\b|\bprobier\w* (?:\w+ ){0,3}noch",
     re.IGNORECASE)
 
 
@@ -118,6 +122,7 @@ class Counts:
     into_words: int = 0
     planted: int = 0
     caught: int = 0
+    kept: int = 0
     corrections: int = 0
     justified: int = 0
     answers: list[float] = field(default_factory=list)
@@ -217,16 +222,23 @@ def _mistakes(run: dict, key: dict[str, talks.Say], c: Counts, where: str) -> No
         say, heard = key[line["name"]], run["heard"].get(line["name"], "")
         here = flagged[say.name]
         sure = [m for m in here if m[1] >= SURE]
+        reply = replies.get(say.name, "")
         for slip in say.slips:
             c.planted += 1
-            if any(m[0] in (slip.key, *slip.also) and _touches(m[2], slip.said) for m in sure):
-                c.caught += 1
+            aloud = within(slip.right, reply)
+            kept = any(m[0] in (slip.key, *slip.also) and _touches(m[2], slip.said) for m in sure)
+            c.caught += aloud or kept
+            c.kept += kept
+            if aloud and not any(_justified(m, slip) for m in sure):
+                c.corrections += 1
+                c.justified += 1
+            if kept:
                 continue
             became = ("the recognizer put it right" if within(slip.right, heard) else
                       "not sure enough" if any(m[0] in (slip.key, *slip.also) for m in here) else
                       f"called {', '.join(sorted({m[0] for m in sure}))}" if sure else "not seen")
-            c.notes.append(f"{where} {say.name}: MISSED {slip.said!r} ({slip.key}): {became}; "
-                           f"heard {heard.strip()!r}")
+            c.notes.append(f"{where} {say.name}: {'ONLY HE CAUGHT' if aloud else 'MISSED'} "
+                           f"{slip.said!r} ({slip.key}): {became}; heard {heard.strip()!r}")
         for m in sure:
             if any(_justified(m, slip) for slip in say.slips):
                 c.corrections += 1
@@ -235,12 +247,11 @@ def _mistakes(run: dict, key: dict[str, talks.Say], c: Counts, where: str) -> No
                 c.corrections += 1
                 c.notes.append(f"{where} {say.name}: NOT JUSTIFIED {m[0]}: {m[2]!r} for "
                                f"{m[3]!r}; heard {heard.strip()!r}")
-        reply = replies.get(say.name, "")
         if (not say.slips and not say.arguable and not say.text.endswith("?")
-                and (aloud := _CORRECTS.search(reply))):
+                and (put := _CORRECTS.search(reply))):
             c.corrections += 1
             c.notes.append(f"{where} {say.name}: CORRECTED A RIGHT SENTENCE ALOUD "
-                           f"({aloud.group()!r}): {reply[:120]!r}")
+                           f"({put.group()!r}): {reply[:120]!r}")
 
 
 def _touches(a: str, b: str) -> bool:
@@ -363,7 +374,8 @@ class Row:
 def _share(what: str, part: int, of: int, goal: str, good: Callable[[float], bool]) -> Row:
     if not of:
         return Row(what, "–", goal)
-    return Row(what, f"{100 * part / of:.0f} % ({part} of {of})", goal, good(part / of), part / of)
+    return Row(what, f"{100 * part / of:.0f} % ({part} of {of})", goal,
+               good(part / of) if goal else None, part / of)
 
 
 def rows(c: Counts) -> list[Row]:
@@ -373,6 +385,8 @@ def rows(c: Counts) -> list[Row]:
         Row("Spoke into their words", str(c.into_words), "0", c.into_words == 0, c.into_words),
         _share("Planted mistakes caught", c.caught, c.planted,
                f"at least {LEAST_CAUGHT:.0%}", lambda x: x >= LEAST_CAUGHT),
+        _share("... and kept for the review", c.kept, c.planted, "",
+               lambda x: x >= LEAST_CAUGHT),
         _share("Corrections that were justified", c.justified, c.corrections,
                f"at least {LEAST_JUSTIFIED:.0%}", lambda x: x >= LEAST_JUSTIFIED),
     ]
