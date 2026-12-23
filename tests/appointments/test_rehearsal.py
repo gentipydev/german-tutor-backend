@@ -97,6 +97,22 @@ def test_the_reason_for_the_doctor_is_not_kept(client, repo, model):
     assert not a["personal"] and a["phrases"][0]["de"] == "Seit … geht es mir nicht gut."
 
 
+def test_the_phone_brings_its_three_sentences_back(client, repo, model):
+    model.reply(DOCTOR)
+    i, matter = uuid4(), "Ich habe seit drei Tagen Rückenschmerzen."
+    a = put(client, i, "arzt", matter=matter).json()
+    repo.held.put(i, None)  # the server started anew
+    wording = {"scene": a["scene"], "phrases": a["phrases"]}
+    again = put(client, i, "arzt", at=datetime.fromisoformat(a["at"]), matter=matter,
+                wording=wording).json()
+    assert again == a and len(model.calls) == 1  # no model was asked again
+    # What a phone sends is checked as a model's words are.
+    model.reply(DOCTOR)
+    wording["phrases"][0]["de"] = "Ich habe Anspruch auf Antibiotika."
+    b = put(client, i, "arzt", matter=matter, wording=wording).json()
+    assert "Anspruch" not in str(b) and len(model.calls) == 2
+
+
 def test_without_a_model_there_is_still_a_rehearsal(client, repo, model):
     model.reply(made_up(phrase="Ich habe Anspruch auf ein Konto.")).reply(error=TimeoutError())
     a = put(client, matter="Konto eröffnen").json()

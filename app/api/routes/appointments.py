@@ -4,8 +4,9 @@ The app chooses an appointment's id. `PUT /v1/appointments/{id}` makes it, moves
 it to another date and writes its rehearsal anew, so a request sent twice never
 makes two. What the learner wrote about it (`matter`) goes to the model that
 words the rehearsal and is never stored; a wording with something private in it
-isn't either (`kept` is false then), and the app sends the matter again before a
-rehearsal."""
+isn't either (`kept` is false then): the app keeps it, and sends it back with the
+matter before a rehearsal (`wording`). It passes the same check as the model's
+then, so the three sentences stay the ones the learner has been saying."""
 
 from datetime import UTC, date, datetime
 from typing import Annotated
@@ -16,13 +17,17 @@ from pydantic import AwareDatetime, BaseModel, Field, field_validator
 
 from app.api.deps import current_learner, only_if_on
 from app.appointments.models import Appointment
+from app.appointments.check import problems
 from app.appointments.personal import (
+    Draft,
+    DraftPhrase,
     Tries,
     Wordings,
     clean,
     get_tries,
     get_wordings,
     may_be_kept,
+    mission_from,
     personal,
 )
 from app.appointments.repository import AppointmentRepository, get_appointments
@@ -92,6 +97,13 @@ class AppointmentsOut(BaseModel):
     appointments: list[AppointmentOut]
 
 
+class WordingIn(BaseModel):
+    """The scene and the three sentences, as an earlier answer had them."""
+
+    scene: Both
+    phrases: list[Both] = Field(min_length=3, max_length=3)
+
+
 class AppointmentIn(BaseModel):
     situation: str
     # With `day_only`: noon of that day, on the learner's clock.
@@ -99,6 +111,8 @@ class AppointmentIn(BaseModel):
     day_only: bool = False
     # In their own words, in any language. Null: the wording stays as it is.
     matter: str | None = Field(None, max_length=1000)
+    # With `matter`: the wording it had. Unusable: a new one is written.
+    wording: WordingIn | None = None
 
     @field_validator("situation")
     @classmethod
@@ -158,7 +172,8 @@ async def put_appointment(
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "not a date we can use")
     mission: Mission | None = None
     if matter := clean(body.matter):
-        if model is not None and tries.take(learner.id):
+        mission = _as_it_was(body.wording, situation, matter, learner)
+        if mission is None and model is not None and tries.take(learner.id):
             mission = await personal(model, settings, situation, matter, learner.level)
     elif before is not None and before.situation_id == situation.id:
         mission = before.mission or held.get(appointment_id)
@@ -168,6 +183,19 @@ async def put_appointment(
         raise HTTPException(status.HTTP_404_NOT_FOUND, "no such appointment")
     held.put(appointment_id, mission if kept is None else None)
     return _out(a, held)
+
+
+def _as_it_was(wording: WordingIn | None, situation: Situation, matter: str,
+               learner: Learner) -> Mission | None:
+    """The wording the app kept, if it passes the check now, too."""
+    if wording is None:
+        return None
+    made = mission_from(
+        Draft(situation_de=wording.scene.de, situation_en=wording.scene.en,
+              phrases=[DraftPhrase(de=p.de, en=p.en) for p in wording.phrases]), situation)
+    if not isinstance(made, Mission) or problems(made, situation, matter, learner.level):
+        return None
+    return made
 
 
 def _fact(appointment_id: UUID, situation: Situation, body: AppointmentIn,
