@@ -221,10 +221,15 @@ one of every kind of motion.
 A round asks six exercises, and each time others. They come from every live
 piece that has the card's `pattern_key`, a `level` (A0, A1 or A2) and the tag
 `practice`. To add one of your own: a row in `pieces` of type `gap`, `build`,
-`choice`, `article`, `grammar.sort`, `grammar.endings` or `grammar.change`, with
-these three filled in; publish it, and it is under its rule in a minute or
-two. To take one away (yours or one of the content pipeline's), set its
+`choice`, `article`, `grammar.sort`, `grammar.endings`, `grammar.change` or
+`grammar.place`, with these three filled in; publish it, and it is under its
+rule in a minute or two. To take one away (yours or one of the content pipeline's), set its
 `status` to `retired`.
+
+A `grammar.place` (Wohin oder wo?) is only for the prepositions with two cases
+(`case.two_way_preposition`). Start from its template and keep to the app's
+drawings: IMPORT.md lists the things, the places and the parts each place has.
+Its two sentences differ in the article alone.
 
 ## What an edit does to learners
 

@@ -26,7 +26,9 @@ from tests.conftest import APP_REPO, bearer
 ALL = frozenset(t.key for t in catalog().types())
 # What the app of 2026-12-18 draws: before scenes and the new exercises.
 BEFORE = frozenset(k for k in ALL if k[0] not in (
-    "grammar.scene", "grammar.sort", "grammar.endings", "grammar.change"))
+    "grammar.scene", "grammar.sort", "grammar.endings", "grammar.change", "grammar.place"))
+# What the app of 2026-12-23 draws: all but Wohin oder wo?
+WITHOUT_PLACE = ALL - {("grammar.place", 1)}
 KEY = "word_order.verb_second"
 
 
@@ -92,6 +94,30 @@ def test_an_app_gets_only_what_it_draws(card):
     assert {p["type"] for p in body["practice"]} == {"gap"}
     # A card needs its own examples and exercises, scene or not.
     assert served_for([card], ALL - {("choice", 1)}, 2)["cards"] == []
+
+
+def test_an_app_without_wohin_oder_wo_gets_the_card_as_before(card):
+    """The type came on 2026-12-23: an app from before gets every card, and
+    under it what it always got."""
+    place = practice_row(6, "grammar.place", example("grammar.place", "a2_mouse_under_table"),
+                         "A2", card=card.card.key)
+    repo = next(c for c in repo_cards() if c.pattern_key == KEY)
+    rows = [{"id": p.ref.id, "type": p.ref.type, "v": p.ref.v, "rev": p.ref.rev,
+             "data": dict(p.data), "level": p.level, "card": KEY} for p in card.practice]
+    pieces = [{"id": p.id, "type": p.type, "v": p.v, "rev": 1, "role": p.role, "data": p.data}
+              for p in repo.pieces]
+    before = build_card(repo.fields | {"rev": 7}, pieces, rows)
+    now = build_card(repo.fields | {"rev": 7}, pieces, [*rows, place])
+    assert [p.ref.type for p in now.practice].count("grammar.place") == 1
+    # The same bytes, and so the same version: it doesn't even fetch them again.
+    assert served_for([now], WITHOUT_PLACE, 2) == served_for([before], WITHOUT_PLACE, 2)
+    assert served_for([now], BEFORE) == served_for([before], BEFORE)
+    # An app that draws it gets it under its card, with both its sentences.
+    body, = served_for([now], ALL, 2)["cards"]
+    got, = [p for p in body["practice"] if p["type"] == "grammar.place"]
+    assert got["level"] == "A2" and got["v"] == 1 and got["id"] == "i.test.grammar.place.6"
+    assert got["into"]["show"]["words"][-1]["word"] == "de[n]"
+    assert got["inside"]["de"] == "Die Maus läuft unter dem Tisch."
 
 
 def test_the_first_set_shows_none_of_it(card):
@@ -163,7 +189,7 @@ def test_every_card_of_the_repo_is_served_with_its_scene_and_its_signs():
         # Every exercise says what its rule does, in both languages.
         assert all(e["show"]["de"] and e["show"]["en"] for e in card["exercises"]), card["key"]
     practice = {p["id"]: (card["key"], p) for card in body["cards"] for p in card["practice"]}
-    assert len(practice) == 12
+    assert len(practice) == 14
     assert {p["type"] for _, p in practice.values()} == PRACTICE_TYPES
     # What the first set answers is the same cards, without all that.
     first = json.loads(tools.app_grammar_pieces(catalog()))

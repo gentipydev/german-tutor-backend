@@ -1,0 +1,166 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://sprechi.app/catalog/types/grammar.place/v1/schema.json",
+  "title": "Wohin oder wo?",
+  "description": "One verb, two pictures: a thing goes into a place (Wohin? accusative), or moves there all the time (Wo? dative).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "thing",
+    "place",
+    "relation",
+    "into",
+    "inside",
+    "ask",
+    "answer"
+  ],
+  "properties": {
+    "thing": {
+      "type": "string",
+      "enum": [
+        "ball",
+        "cat",
+        "child",
+        "mouse",
+        "bird"
+      ],
+      "description": "What moves: one of the app's drawings."
+    },
+    "place": {
+      "type": "string",
+      "enum": [
+        "table",
+        "garden",
+        "cupboard",
+        "house",
+        "kitchen"
+      ],
+      "description": "Where: one of the app's drawings, with an edge that can be crossed."
+    },
+    "relation": {
+      "type": "string",
+      "enum": [
+        "in",
+        "auf",
+        "unter",
+        "über",
+        "hinter"
+      ],
+      "description": "Which part of the place is meant; the drawing marks it."
+    },
+    "into": {
+      "$ref": "#/definitions/sentence",
+      "description": "It crosses the edge: Wohin? The accusative."
+    },
+    "inside": {
+      "$ref": "#/definitions/sentence",
+      "description": "The same words, but it moves there all the time: Wo? The dative."
+    },
+    "ask": {
+      "type": "string",
+      "enum": [
+        "picture",
+        "article"
+      ],
+      "description": "picture: the sentence of `answer` stands there, which of the two pictures fits? article: the picture of `answer` plays, which word fits the gap?"
+    },
+    "answer": {
+      "type": "string",
+      "enum": [
+        "into",
+        "inside"
+      ],
+      "description": "The right one."
+    }
+  },
+  "definitions": {
+    "sentence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "en",
+        "show"
+      ],
+      "properties": {
+        "de": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "The sentence."
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "What it means, so that the difference is heard in English, too."
+        },
+        "show": {
+          "$ref": "#/definitions/show",
+          "description": "What the case does in it, as in `gap`."
+        }
+      }
+    },
+    "show": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sign",
+        "words",
+        "de",
+        "en"
+      ],
+      "properties": {
+        "sign": {
+          "type": "string",
+          "enum": [
+            "light",
+            "link"
+          ],
+          "description": "link: from the preposition to the article. light: where both are one word (im)."
+        },
+        "words": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/definitions/shown_word"
+          }
+        },
+        "de": {
+          "$ref": "#/definitions/reason"
+        },
+        "en": {
+          "$ref": "#/definitions/reason"
+        }
+      }
+    },
+    "shown_word": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at",
+        "word"
+      ],
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40,
+          "description": "The word's place in the sentence, from 0 (split at every space)."
+        },
+        "word": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40,
+          "description": "The word, without punctuation. A part in [brackets] is what lights (\"de[n]\")."
+        }
+      }
+    },
+    "reason": {
+      "type": "string",
+      "pattern": "^[^→⇒➔]{1,80}$",
+      "description": "No arrows: the app's font has none."
+    }
+  }
+}

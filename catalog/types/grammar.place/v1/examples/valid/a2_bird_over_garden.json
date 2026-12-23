@@ -1,0 +1,49 @@
+{
+  "title": "A2: which picture? The bird flies about above the garden (Wo? dative)",
+  "level": "A2",
+  "data": {
+    "thing": "bird",
+    "place": "garden",
+    "relation": "über",
+    "into": {
+      "de": "Der Vogel fliegt über den Garten.",
+      "en": "The bird flies over the garden, to the other side.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "über"
+          },
+          {
+            "at": 4,
+            "word": "de[n]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: den Garten",
+        "en": "Where to? Accusative: den Garten"
+      }
+    },
+    "inside": {
+      "de": "Der Vogel fliegt über dem Garten.",
+      "en": "The bird is flying around above the garden.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "über"
+          },
+          {
+            "at": 4,
+            "word": "de[m]"
+          }
+        ],
+        "de": "Wo? Dativ: dem Garten",
+        "en": "Where? Dative: dem Garten"
+      }
+    },
+    "ask": "picture",
+    "answer": "inside"
+  }
+}

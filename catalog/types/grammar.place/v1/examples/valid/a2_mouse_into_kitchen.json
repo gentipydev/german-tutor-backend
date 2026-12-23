@@ -1,0 +1,49 @@
+{
+  "title": "A2: which word? The mouse runs into the kitchen: die, der",
+  "level": "A2",
+  "data": {
+    "thing": "mouse",
+    "place": "kitchen",
+    "relation": "in",
+    "into": {
+      "de": "Die Maus läuft in die Küche.",
+      "en": "The mouse runs into the kitchen.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "in"
+          },
+          {
+            "at": 4,
+            "word": "d[ie]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: die Küche",
+        "en": "Where to? Accusative: die Küche"
+      }
+    },
+    "inside": {
+      "de": "Die Maus läuft in der Küche.",
+      "en": "The mouse is running around in the kitchen.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "in"
+          },
+          {
+            "at": 4,
+            "word": "d[er]"
+          }
+        ],
+        "de": "Wo? Dativ: der Küche",
+        "en": "Where? Dative: der Küche"
+      }
+    },
+    "ask": "article",
+    "answer": "into"
+  }
+}

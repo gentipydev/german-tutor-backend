@@ -29,6 +29,8 @@ def test_the_drafts_hold_every_rule_of_the_live_content():
 
 def test_each_has_a_short_rule_and_two_rounds_of_exercises():
     for d in ALL:
+        if d.more:  # exercises alone, for a card that stays as it is
+            continue
         # Two rounds at the level it is learnt at (a fuller card brings them on
         # top of what is live).
         assert len(d.practice) >= 12, d.key
@@ -85,7 +87,7 @@ def test_their_sentences_are_nowhere_but_in_the_drafts():
     """Not in the content that is seeded, its snapshot, a migration, or what the
     app's fixtures are made of."""
     new = {t for d in ALL for p in d.practice for t in drafts.german(p["type"], p["data"])}
-    new |= {d.card.fields["rule_de"] for d in ALL}
+    new |= {d.card.fields["rule_de"] for d in ALL if not d.more}
     assert new or not ALL
     for folder, pattern in (("content/grammar", "*.json"), ("content/snapshot", "**/*.json"),
                             ("content/topics", "*.json"), ("supabase/migrations", "*.sql"),
@@ -140,9 +142,44 @@ def test_all_of_them_approved_one_after_the_other(copy):
         assert raw["rule_de"] == d.card.fields["rule_de"]
 
 
+def test_exercises_alone_go_under_the_card_that_is_live(copy):
+    """More exercises for a card that stays as it is: no card file, nothing on
+    the path, no pattern to unmark."""
+    for d in [d for d in ALL if d.more]:
+        assert d.key in CARDS and d.key not in DRAFTS
+        live = copy / "practice" / f"{d.key}.jsonl"
+        before = live.read_text(encoding="utf-8").splitlines() if live.is_file() else []
+        card = (copy / "grammar" / f"{d.key}.json").read_bytes()
+        assert drafts.approve(d.key, copy) == [f"content/practice/{d.key}.jsonl"]
+        assert live.read_text(encoding="utf-8").splitlines() == [*before, *d.lines]
+        assert (copy / "grammar" / f"{d.key}.json").read_bytes() == card
+        assert d.key not in [w.key for w in drafts.drafts(copy)]
+        assert [c.pattern_key for c in load_cards(copy)] == CARDS
+
+
+def test_wohin_oder_wo_waits_with_six_exercises():
+    """The first pieces of grammar.place (2026-12-23): two pictures or two words
+    to choose from, each way asked for both cases."""
+    waiting, = [d for d in ALL if d.key == "case.two_way_preposition"] or [None]
+    if waiting is None:  # approved by now
+        return
+    assert waiting.more and [p["type"] for p in waiting.practice] == ["grammar.place"] * 6
+    asked = [(p["data"]["ask"], p["data"]["answer"]) for p in waiting.practice]
+    assert sorted(set(asked)) == [("article", "inside"), ("article", "into"),
+                                  ("picture", "inside"), ("picture", "into")]
+    assert {p["level"] for p in waiting.practice} == {"A2"}
+
+
 def test_a_card_that_isnt_a_draft_cant_be_approved(copy):
     with pytest.raises(ValueError, match="no draft"):
         drafts.approve("case.accusative", copy)
+
+
+def test_exercises_for_a_card_that_isnt_there_are_refused(copy):
+    (copy / "drafts" / "practice").mkdir(exist_ok=True)
+    (copy / "drafts" / "practice" / "case.genitive.jsonl").write_text("{}\n")
+    with pytest.raises(ValueError, match="has no card"):
+        drafts.drafts(copy)
 
 
 @pytest.mark.parametrize("key", NEW)

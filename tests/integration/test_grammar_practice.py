@@ -172,6 +172,31 @@ def test_only_practice_is_practice(store, raw_db, tmp_path):
     assert live(raw_db) == []
 
 
+def test_wohin_oder_wo_is_practice_of_its_card(store, raw_db, tmp_path):
+    """`grammar.place` (2026-12-23) is in the view's list of types, and an app
+    that doesn't draw it gets its card without it."""
+    place = next(e.data for e in catalog().get("grammar.place").examples("valid")
+                 if e.name == "a2_mouse_under_table")
+    key = "case.two_way_preposition"
+    deliver(store, delivery(tmp_path / "d", {"test-delivery-a2": [
+        line(1, "grammar.place", place, level="A2", key=key, lemmas=["Tisch"])]}),
+        publish_too=True)
+    assert live(raw_db) == [("test-1", "A2")]
+
+    async def cards():
+        return await SqlGrammarRepository(store._sessions).cards()
+
+    served = run(cards())
+
+    def practice(can) -> list[str]:
+        card = next(c for c in served_for(served, can, 2)["cards"] if c["key"] == key)
+        return [p["type"] for p in card["practice"]]
+
+    assert "grammar.place" in practice(ALL)
+    assert "grammar.place" not in practice(ALL - {("grammar.place", 1)})
+    assert len(practice(ALL)) == len(practice(ALL - {("grammar.place", 1)})) + 1
+
+
 def test_a_delivery_that_isnt_whole_writes_nothing(store, raw_db, tmp_path):
     folder = delivery(tmp_path / "d", {"test-delivery-a1": [line(1, "gap", gap("Bus"))]})
     (folder / "test-delivery-a1.jsonl").write_text("{}\n")

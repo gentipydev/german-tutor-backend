@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "hash": "79375087ed758554",
+  "hash": "01b8eec0522b5046",
   "lexicon_hash": "bec9d7c6ba8872bd",
   "types": [
     {
@@ -114,6 +114,16 @@
       "depth": "full"
     },
     {
+      "type": "grammar.place",
+      "v": 1,
+      "status": "active",
+      "revision": 1,
+      "schema_hash": "85c7b0753842fe63",
+      "category": "exercise",
+      "binding": "free",
+      "depth": "full"
+    },
+    {
       "type": "grammar.scene",
       "v": 1,
       "status": "active",
@@ -216,7 +226,7 @@
       "type": "grammar_card",
       "v": 1,
       "status": "active",
-      "revision": 2,
+      "revision": 3,
       "schema_hash": "d3437aa9f54fac5e"
     }
   ]

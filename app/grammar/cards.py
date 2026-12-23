@@ -62,7 +62,7 @@ SET_V2 = "grammar.v2"  # with scenes, `show` and practice
 # What may be practised under a card (catalog/grammar_card/v1/meta.json says
 # the same, `pieces.practice`), and the order of the levels.
 PRACTICE_TYPES = frozenset({"gap", "build", "choice", "article", "grammar.sort",
-                            "grammar.endings", "grammar.change"})
+                            "grammar.endings", "grammar.change", "grammar.place"})
 LEVELS = ("A0", "A1", "A2")
 
 Motion = Literal["move", "light", "article"]

@@ -1,0 +1,54 @@
+{
+  "title": "das Tisch",
+  "level": null,
+  "data": {
+    "thing": "mouse",
+    "place": "table",
+    "relation": "unter",
+    "into": {
+      "de": "Die Maus läuft unter das Tisch.",
+      "en": "The mouse runs under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 4,
+            "word": "da[s]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: den Tisch",
+        "en": "Where to? Accusative: den Tisch"
+      }
+    },
+    "inside": {
+      "de": "Die Maus läuft unter dem Tisch.",
+      "en": "The mouse is running around under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 4,
+            "word": "de[m]"
+          }
+        ],
+        "de": "Wo? Dativ: dem Tisch",
+        "en": "Where? Dative: dem Tisch"
+      }
+    },
+    "ask": "picture",
+    "answer": "inside"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "accusative_then_dative",
+    "path": "into.de"
+  }
+}

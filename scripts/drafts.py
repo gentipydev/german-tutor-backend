@@ -39,6 +39,12 @@ def told(type_: str, data: dict) -> str:
         case "grammar.sort":
             said = f"{data['prompt']}  " + ", ".join(
                 f"{i['de']} = {data['columns'][i['column']]['de']}" for i in data["items"])
+        case "grammar.place":
+            return "\n".join(
+                f"      ({data['thing']}, {data['place']}, {data['relation']}) {data[part]['de']}"
+                f"  |  {data[part]['en']}  |  {data[part]['show']['de']}"
+                + (f"  <- asked for, by {data['ask']}" if part == data["answer"] else "")
+                for part in ("into", "inside"))
         case "grammar.example":
             said = data["de"]
         case "grammar.scene":
@@ -53,9 +59,14 @@ def show(key: str | None) -> int:
         if key not in (None, d.key):
             continue
         pattern = DRAFTS.get(d.key) or CATALOG[d.key]
-        print(f"\n{d.key}  ({pattern.min_level}, {'new' if d.new else 'a fuller version'})  "
+        kind = "new" if d.new else "more exercises" if d.more else "a fuller version"
+        print(f"\n{d.key}  ({pattern.min_level}, {kind})  "
               f"„{pattern.label_de}“  {len(d.practice)} exercises")
         if key is None:
+            continue
+        if d.more:
+            for p in d.practice:
+                print(f"   practice at {p['level']} ({p['type']}):\n{told(p['type'], p['data'])}")
             continue
         if d.new:
             print(f"   notebook: {pattern.description_de}")
@@ -83,7 +94,18 @@ def lint() -> int:
 
 def approve(key: str) -> int:
     new = key in DRAFTS
+    more = any(d.more for d in drafts.drafts() if d.key == key)
     files = drafts.approve(key)
+    if more:
+        print("\n".join([
+            "moved to " + files[0], "",
+            "Next (content/drafts/README.md has more):",
+            "1. uv run pytest",
+            f"2. uv run python scripts/pieces.py import content/practice/{key}.jsonl "
+            f"--batch {key} --db hosted",
+            f"3. uv run python scripts/pieces.py publish --batch {key} --db hosted",
+            "   (a type that is new needs its migration, the backend and the app out first)"]))
+        return 0
     if new:
         BRAIN.write_text(drafts.without_mark(BRAIN.read_text(encoding="utf-8"), key),
                          encoding="utf-8")

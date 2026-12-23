@@ -1,0 +1,49 @@
+{
+  "title": "A2: which word? The ball rolls about behind the house (Wo? dative)",
+  "level": "A2",
+  "data": {
+    "thing": "ball",
+    "place": "house",
+    "relation": "hinter",
+    "into": {
+      "de": "Der Ball rollt hinter das Haus.",
+      "en": "The ball rolls behind the house.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "hinter"
+          },
+          {
+            "at": 4,
+            "word": "d[as]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: das Haus",
+        "en": "Where to? Accusative: das Haus"
+      }
+    },
+    "inside": {
+      "de": "Der Ball rollt hinter dem Haus.",
+      "en": "The ball is rolling around behind the house.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "hinter"
+          },
+          {
+            "at": 4,
+            "word": "d[em]"
+          }
+        ],
+        "de": "Wo? Dativ: dem Haus",
+        "en": "Where? Dative: dem Haus"
+      }
+    },
+    "ask": "article",
+    "answer": "inside"
+  }
+}
