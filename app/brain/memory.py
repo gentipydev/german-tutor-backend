@@ -72,10 +72,13 @@ class LearnerMemory:
     # mastered yet, and those due to be looked at again (app/brain/mastery.py).
     # For the analyzer alone; the prompt keeps to the few above.
     watched: tuple[str, ...] = ()
+    # A corrected sentence of theirs they said again after the last conversation
+    # (app/say_again/): this one may bring it back.
+    say_again: str | None = None
 
     @property
     def empty(self) -> bool:
-        return not (self.patterns or self.improving or self.words)
+        return not (self.patterns or self.improving or self.words or self.say_again)
 
 
 UNLOADED = LearnerMemory(loaded=False)
@@ -92,6 +95,7 @@ def snapshot(
     last_summary_at: datetime | None = None,
     now: datetime | None = None,
     watched: Iterable[str] = (),
+    say_again: str | None = None,
 ) -> LearnerMemory:
     """The memory a session starts with: the few active patterns that matter
     most (often and lately), the ones getting better, the newest words."""
@@ -113,6 +117,7 @@ def snapshot(
         last_summary=last_summary,
         last_summary_at=last_summary_at,
         watched=tuple(watched),
+        say_again=say_again,
     )
 
 

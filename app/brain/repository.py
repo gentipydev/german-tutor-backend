@@ -34,6 +34,8 @@ from app.core.db import get_sessionmaker
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.learners.models import LearnerRow
 from app.learners.schemas import CefrLevel, Learner
+from app.say_again.models import Sentence
+from app.say_again.repository import add_statement, brought_back_statement
 from app.sessions.models import SessionTurnRow, TutorSessionRow
 from app.sessions.transcript import Turn
 from app.tutor.registry import NICO, Tutor, tutor_of_prompt
@@ -103,6 +105,8 @@ class ReviewResult:
     # English. None: the review wrote none.
     recap_de: str | None = None
     recap_en: str | None = None
+    # The learner's own sentences to say again (app/say_again/).
+    sentences: list[Sentence] = field(default_factory=list)
 
 
 def tally(findings: list[StoredFinding]) -> tuple[
@@ -375,6 +379,7 @@ class SqlMemoryRepository:
                 .order_by(TutorSessionRow.started_at.desc())
                 .limit(1)
             )).first()
+            say_again = await db.scalar(brought_back_statement(learner_id))
         return snapshot(
             [pattern_of(r) for r in mistakes],
             [word_of(r) for r in words],
@@ -384,6 +389,7 @@ class SqlMemoryRepository:
             last_summary=last.summary if last else None,
             last_summary_at=last.started_at if last else None,
             watched=watched_of([state_of(r) for r in mistakes], now),
+            say_again=say_again,
         )
 
     async def watched(self, learner_id: UUID) -> tuple[str, ...]:
@@ -527,6 +533,8 @@ class SqlMemoryRepository:
                 for s in word_states.values():
                     if s.changed:
                         await db.execute(word_upsert(learner_id, s))
+            if result.sentences:
+                await db.execute(add_statement(session_id, learner_id, result.sentences))
             await db.execute(
                 update(TutorSessionRow).where(TutorSessionRow.id == session_id)
                 .values(summary=result.summary, notes_for_next_time=result.notes,
@@ -769,6 +777,7 @@ class InMemoryMemories:
         self.words[learner_id] = dict(word_states)
         self.reviews[session_id].update(summary=result.summary, notes=result.notes,
                                         recap_de=result.recap_de, recap_en=result.recap_en,
+                                        sentences=result.sentences,
                                         status="done", at=datetime.now(UTC))
         return True
 
