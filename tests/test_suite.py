@@ -105,6 +105,13 @@ def test_a_mistake_is_caught_by_its_pattern_and_only_if_he_is_sure():
     assert any("not sure enough" in n for n in c.notes)
 
 
+def test_a_mistake_in_two_joined_lines_belongs_to_one_of_them():
+    first, second = (x.text for x in talks.LINES.lines[:2])
+    c = counted(run_of(talks.LINES, [line("L1", 5, 8), line("L2", 10, 13)], analysed=[
+        analysed(f"{first} {second}", (V2, 0.95, "Gestern ich habe", "Gestern habe ich", False))]))
+    assert (c.caught, c.corrections, c.justified) == (1, 1, 1)
+
+
 def test_what_the_recognizer_put_right_is_missed():
     c = counted(run_of(talks.LINES, [line("L6", 5, 8)],
                        heard={"L6": "Am Wochenende bin ich nach Hamburg gefahren."}))
@@ -299,7 +306,7 @@ class Gpt:
                     await out(type="session.delegation.created",
                               delegation={"id": "d1", "target": "client"})
                 else:
-                    await says(self.replies.get(say.name, "Aha, schön."))
+                    await says(self.replies.get(say.name, "Aha, das ist schön."))
 
 
 class Reader:

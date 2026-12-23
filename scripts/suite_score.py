@@ -196,14 +196,26 @@ def _pauses(run: dict, c: Counts, where: str) -> None:
             c.notes.append(f"{where} {line['name']}: spoke into their words {text}")
 
 
+def _flagged(run: dict) -> dict[str, list]:
+    """What the analyzer called a mistake, by line. After a "Genau!" of his two lines
+    can be one exchange: each mistake then belongs to the line that has its words."""
+    out: dict[str, list] = {x["name"]: [] for x in run["lines"]}
+    for a in run["analysed"] or []:
+        lines = {name: heard for name, heard in run["heard"].items() if words(heard)
+                 and (within(a["learner"], heard) or within(heard, a["learner"]))}
+        for m in a.get("mistakes") or []:
+            if lines:
+                out[max(lines, key=lambda n: (within(m[2], lines[n]), len(
+                    set(words(m[2])) & set(words(lines[n])))))].append(m)
+    return out
+
+
 def _mistakes(run: dict, key: dict[str, talks.Say], c: Counts, where: str) -> None:
-    looked = [a for a in run["analysed"] or [] if "mistakes" in a]
+    flagged = _flagged(run)
     replies = {x["after"]: x["said"] for x in turns_of(run)}
     for line in run["lines"]:
         say, heard = key[line["name"]], run["heard"].get(line["name"], "")
-        here = [m for a in looked if words(heard)
-                and (within(a["learner"], heard) or within(heard, a["learner"]))
-                for m in a["mistakes"]]
+        here = flagged[say.name]
         sure = [m for m in here if m[1] >= SURE]
         for slip in say.slips:
             c.planted += 1
