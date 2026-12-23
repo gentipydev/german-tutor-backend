@@ -138,7 +138,7 @@ _EXAMS = {
 # too (german-tutor-mobile/lib/course/personal_order.dart, examSoon).
 EXAM_SOON = timedelta(weeks=8)
 
-_PACE = {
+PACE = {
     Pace.SLOW: "Speak slowly and clearly, with short pauses between phrases.",
     Pace.NORMAL: "Speak at a calm, clear, normal pace.",
     Pace.NATURAL: "Speak at a natural native pace.",
@@ -664,7 +664,7 @@ def _teaching(learner: Learner, mission: bool = False) -> str:
     return "\n".join([
         "How to teach them:",
         f"- {plan}",
-        f"- {_PACE[learner.pace]}",
+        f"- {PACE[learner.pace]}",
         f"- {amount}",
         f"- {_corrections(learner, mission)}",
         f"- {_STUMBLING}",
