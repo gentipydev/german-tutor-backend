@@ -1,0 +1,138 @@
+"""The learner's facts and appointments, on a real database."""
+
+import asyncio
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+import pytest
+
+from app.appointments.models import Appointment
+from app.appointments.repository import SqlAppointments
+from app.appointments.situations import BY_ID
+from app.core.security import AuthUser
+from app.facts.models import new_fact
+from app.facts.repository import SqlFacts
+from app.learners.repository import SqlLearnerRepository
+
+NOW = datetime.now(UTC)
+
+
+@pytest.fixture
+def two(raw_db, local_sessions):
+    """Two learners, gone again afterwards."""
+    if raw_db.val("select to_regclass('public.appointments')") is None:
+        pytest.skip("the local database has no appointments yet: supabase db reset")
+    ids = uuid4(), uuid4()
+    for who in ids:
+        raw_db.exec("insert into auth.users (id) values ($1)", who)
+        raw_db.exec("insert into public.learners (id) values ($1)", who)
+    yield ids
+    for who in ids:
+        raw_db.exec("delete from auth.users where id = $1", who)
+
+
+def appointment(at: datetime, where="bank", i=None, own=False, day_only=False) -> Appointment:
+    s = BY_ID[where]
+    fact = new_fact("plan", s.fact_de, NOW, happens_at=at, day_only=day_only, ours=True)
+    return Appointment(i or uuid4(), where, fact, s.mission if own else None)
+
+
+def test_made_read_moved_and_deleted(raw_db, local_sessions, two):
+    mia, ben = two
+    repo, facts = SqlAppointments(local_sessions), SqlFacts(local_sessions)
+    over = appointment(NOW - timedelta(days=1), "arzt")
+    first = appointment(NOW + timedelta(days=1), own=True)
+    his = appointment(NOW + timedelta(days=1), "kita")
+
+    async def scenario() -> None:
+        for who, a in ((mia, over), (mia, first), (ben, his)):
+            assert await repo.put(who, a, NOW)
+        got = await repo.of(mia, NOW)
+        assert [(a.id, a.mission, a.at) for a in got] == [
+            (over.id, None, over.at), (first.id, BY_ID["bank"].mission, first.at)]
+        # Moved: the same one, at another time.
+        moved = appointment(NOW + timedelta(days=4), i=first.id, day_only=True)
+        assert await repo.put(mia, moved, NOW)
+        # A new one takes the place of the one to come, never of the one that is over.
+        new = appointment(NOW + timedelta(days=9), "vermieter")
+        assert await repo.put(mia, new, NOW)
+        assert [a.id for a in await repo.of(mia, NOW)] == [over.id, new.id]
+        assert {f.text_de for f in await facts.of(mia, NOW)} == {
+            "Termin beim Arzt", "Termin mit dem Vermieter"}
+        # Another's id: nothing is written, and nothing of theirs is lost.
+        assert not await repo.put(mia, appointment(NOW + timedelta(days=2), i=his.id), NOW)
+        assert [a.id for a in await repo.of(mia, NOW)] == [over.id, new.id]
+        assert await repo.get(mia, his.id, NOW) is None
+        assert not await repo.delete(mia, his.id)
+        assert not await facts.delete(mia, his.fact.id)
+        # Asked about once; the first time counts.
+        await facts.asked(ben, over.fact.id, NOW)
+        await facts.asked(mia, over.fact.id, NOW)
+        await facts.asked(mia, over.fact.id, NOW + timedelta(days=1))
+        assert (await repo.get(mia, over.id, NOW)).fact.asked_at == NOW
+        # The fact and the appointment go together, from either side.
+        assert await facts.delete(mia, over.fact.id)
+        assert await repo.delete(mia, new.id)
+        assert await repo.of(mia, NOW) == [] and await facts.of(mia, NOW) == []
+        assert len(await repo.of(ben, NOW)) == 1
+
+    asyncio.run(scenario())
+
+
+def test_an_appointment_whose_day_alone_is_known_is_over_in_the_evening(
+        raw_db, local_sessions, two):
+    mia, _ = two
+    repo = SqlAppointments(local_sessions)
+
+    async def left(day_only: bool) -> int:
+        await repo.put(mia, appointment(NOW - timedelta(hours=2), day_only=day_only), NOW)
+        await repo.put(mia, appointment(NOW + timedelta(days=1), "kita"), NOW)
+        n = len(await repo.of(mia, NOW))
+        for a in await repo.of(mia, NOW):
+            await repo.delete(mia, a.id)
+        return n
+
+    assert asyncio.run(left(False)) == 2
+    assert asyncio.run(left(True)) == 1
+
+
+def test_two_at_once_leave_one(raw_db, local_sessions, two):
+    mia, _ = two
+    repo = SqlAppointments(local_sessions)
+
+    async def scenario() -> None:
+        await asyncio.gather(*(repo.put(mia, appointment(NOW + timedelta(days=n)), NOW)
+                               for n in range(1, 6)))
+        assert len(await repo.of(mia, NOW)) == 1
+
+    asyncio.run(scenario())
+
+
+def test_what_has_expired_goes_and_so_does_a_whole_account(raw_db, local_sessions, two):
+    mia, ben = two
+    repo, facts = SqlAppointments(local_sessions), SqlFacts(local_sessions)
+
+    async def scenario() -> None:
+        await repo.put(mia, appointment(NOW - timedelta(days=13)), NOW)
+        await repo.put(ben, appointment(NOW + timedelta(days=1)), NOW)
+        later = NOW + timedelta(days=2)
+        assert await repo.of(mia, later) == []
+        assert await facts.forget_expired(later) >= 1
+        await SqlLearnerRepository(local_sessions).delete(ben)
+        with pytest.raises(PermissionError):
+            await SqlLearnerRepository(local_sessions).get_or_create(AuthUser(id=ben))
+
+    asyncio.run(scenario())
+    for who in (mia, ben):
+        for table in ("appointments", "learner_facts"):
+            assert raw_db.val(f"select count(*) from public.{table} where learner_id = $1",
+                              who) == 0
+
+
+def test_only_the_backend_reads_them(db):
+    for table in ("learner_facts", "appointments"):
+        for role in ("anon", "authenticated"):
+            assert not db.val("select has_table_privilege($1, $2, 'select')", role,
+                              f"public.{table}")
+        assert db.val("select relrowsecurity from pg_class where oid = $1::regclass",
+                      f"public.{table}")

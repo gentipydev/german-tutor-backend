@@ -1,0 +1,310 @@
+"""The learner's own appointment from the app to the call: made, changed,
+deleted, rehearsed with the tutor, and asked about once afterwards."""
+
+import asyncio
+import json
+from dataclasses import replace
+from datetime import UTC, datetime, timedelta
+from uuid import uuid4
+
+import pytest
+
+from app.api.routes.appointments import get_appointments_model
+from app.appointments.extra import AppointmentsExtra, Asking, Found
+from app.appointments.models import Appointment
+from app.appointments.personal import Tries, Wordings, get_tries, get_wordings
+from app.appointments.repository import InMemoryAppointments, get_appointments
+from app.appointments.script import first_turn, rehearsal
+from app.appointments.situations import SITUATIONS
+from app.core.config import get_settings
+from app.facts.models import new_fact
+from app.learners.schemas import Address, CefrLevel, ExplanationAmount, History, Learner, Preferences
+from app.live.call import CallSpec
+from app.live.extras import Moment, get_extras
+from app.main import app
+from app.tutor.persona import greeting_for
+from app.tutor.registry import EMMA, NICO
+from tests.appointments.invented import INVENTED, made_up
+from tests.conftest import FakeTextModel, MemoryRecorder, bearer, make_token, settings
+from tests.test_calls import _call, fake_relay  # noqa: F401  (a fixture)
+
+MIA = uuid4()
+ME = bearer(make_token(MIA))
+SOON = timedelta(days=3)
+BANK = next(d for w, _, _, d in INVENTED if w == "bank")
+DOCTOR = next(d for w, _, _, d in INVENTED if w == "arzt")
+
+
+@pytest.fixture
+def repo(client, fake_relay) -> InMemoryAppointments:  # noqa: F811
+    repo, held, tries = InMemoryAppointments(), Wordings(), Tries()
+    app.dependency_overrides[get_settings] = lambda: settings(
+        features="appointments,facts", brain_enabled=True)
+    app.dependency_overrides[get_appointments] = lambda: repo
+    app.dependency_overrides[get_wordings] = lambda: held
+    app.dependency_overrides[get_tries] = lambda: tries
+    app.dependency_overrides[get_extras] = lambda: (
+        AppointmentsExtra(lambda: repo, lambda: repo.facts, lambda: held),)
+    repo.held = held
+    return repo
+
+
+@pytest.fixture
+def model(repo) -> FakeTextModel:
+    model = FakeTextModel()
+    app.dependency_overrides[get_appointments_model] = lambda: model
+    return model
+
+
+def put(client, i=None, where="bank", at=None, matter=None, me=ME, **more):
+    at = at or datetime.now(UTC) + SOON
+    return client.put(f"/v1/appointments/{i or uuid4()}", headers=me, json={
+        "situation": where, "at": at.isoformat(), "matter": matter, **more})
+
+
+# ---- The routes -------------------------------------------------------------
+
+def test_the_places_come_with_their_facts_and_sources(client, repo):
+    got = client.get("/v1/appointments/situations", headers=ME).json()["situations"]
+    assert [s["id"] for s in got] == [s.id for s in SITUATIONS]
+    bank = next(s for s in got if s["id"] == "bank")
+    assert bank["name"] == {"de": "Bank", "en": "Bank"} and len(bank["phrases"]) == 3
+    assert all(f["url"].startswith("https://") and f["read"] for f in bank["facts"])
+
+
+def test_in_their_own_words(client, repo, model):
+    model.reply(BANK)
+    i = uuid4()
+    a = put(client, i, matter="Konto eröffnen, ich bin neu in Deutschland").json()
+    assert a["personal"] and a["kept"] and a["id"] == str(i)
+    assert a["scene"]["de"].startswith("Du bist neu in Deutschland")
+    assert client.get("/v1/appointments", headers=ME).json()["appointments"] == [a]
+    # What the tutor knows of it: the date and the kind of place.
+    [(who, fact)] = repo.facts.rows.values()
+    assert (who, fact.kind, fact.text_de) == (MIA, "plan", "Termin bei der Bank")
+
+
+def test_the_reason_for_the_doctor_is_not_kept(client, repo, model):
+    model.reply(DOCTOR)
+    i = uuid4()
+    a = put(client, i, "arzt", matter="Ich habe seit drei Tagen Rückenschmerzen.").json()
+    assert a["personal"] and not a["kept"]
+    assert a["phrases"][0]["de"] == "Ich habe seit drei Tagen Rückenschmerzen."
+    assert repo.rows[i][1].mission is None
+    assert [f.text_de for _, f in repo.facts.rows.values()] == ["Termin beim Arzt"]
+    repo.held.put(i, None)  # the server started anew
+    a = client.get("/v1/appointments", headers=ME).json()["appointments"][0]
+    assert not a["personal"] and a["phrases"][0]["de"] == "Seit … geht es mir nicht gut."
+
+
+def test_without_a_model_there_is_still_a_rehearsal(client, repo, model):
+    model.reply(made_up(phrase="Ich habe Anspruch auf ein Konto.")).reply(error=TimeoutError())
+    a = put(client, matter="Konto eröffnen").json()
+    assert not a["personal"] and a["phrases"][0]["de"] == "Ich möchte ein Konto eröffnen."
+    app.dependency_overrides[get_appointments_model] = lambda: None
+    assert put(client, matter="Konto eröffnen").status_code == 200
+
+
+def test_sent_twice_or_moved_it_is_one_appointment(client, repo, model):
+    model.reply(BANK)
+    i, at = uuid4(), datetime.now(UTC) + SOON
+    first = put(client, i, at=at, matter="Konto eröffnen").json()
+    assert put(client, i, at=at).json() == first  # the wording stays
+    moved = put(client, i, at=at + timedelta(days=1), day_only=True).json()
+    assert moved["personal"] and moved["day_only"] and moved["at"] != first["at"]
+    assert len(repo.rows) == len(repo.facts.rows) == 1
+    other = put(client, i, "kita", at=at).json()  # another place: its own wording
+    assert not other["personal"]
+
+
+def test_one_is_to_come_and_one_that_is_over_stays(client, repo):
+    now = datetime.now(UTC)
+    over = put(client, at=now - timedelta(days=1)).json()
+    put(client, at=now + timedelta(days=1))
+    last = put(client, "11111111-2222-4333-8444-555555555555", "kita",
+               at=now + timedelta(days=5)).json()
+    got = client.get("/v1/appointments", headers=ME).json()["appointments"]
+    assert [a["id"] for a in got] == [over["id"], last["id"]]
+
+
+def test_deleted_from_either_side_all_of_it_goes(client, repo):
+    from app.facts.repository import get_facts
+    app.dependency_overrides[get_facts] = lambda: repo.facts
+    a = put(client).json()
+    assert client.delete(f"/v1/appointments/{a['id']}", headers=ME).status_code == 204
+    assert client.get("/v1/me/facts", headers=ME).json() == {"facts": []}
+    put(client)
+    [fact] = client.get("/v1/me/facts", headers=ME).json()["facts"]
+    assert client.delete(f"/v1/me/facts/{fact['id']}", headers=ME).status_code == 204
+    assert client.get("/v1/appointments", headers=ME).json() == {"appointments": []}
+
+
+def test_another_learners_is_as_unknown_as_none(client, repo):
+    a = put(client).json()
+    ben = bearer(make_token(uuid4()))
+    assert client.get("/v1/appointments", headers=ben).json() == {"appointments": []}
+    assert client.delete(f"/v1/appointments/{a['id']}", headers=ben).status_code == 404
+    assert put(client, a["id"], me=ben).status_code == 404
+    assert len(repo.rows) == 1
+
+
+@pytest.mark.parametrize("body", [
+    {"situation": "zoo"}, {"at": "2026-12-30T09:00:00"}, {"at": "2020-01-01T09:00:00Z"},
+    {"at": "2099-01-01T09:00:00Z"}, {"matter": "x" * 1001},
+])
+def test_what_can_not_be_an_appointment(client, repo, body):
+    good = {"situation": "bank", "at": (datetime.now(UTC) + SOON).isoformat()}
+    r = client.put(f"/v1/appointments/{uuid4()}", headers=ME, json=good | body)
+    assert r.status_code == 422 and repo.rows == {}
+
+
+def test_while_it_is_switched_off_nothing_of_it_is_there(client, repo, fake_relay):  # noqa: F811
+    a = put(client).json()
+    app.dependency_overrides[get_settings] = lambda: settings()
+    assert put(client).status_code == 404
+    for path in ("/v1/appointments", "/v1/appointments/situations"):
+        assert client.get(path, headers=ME).status_code == 404
+    _call(client, f"?play=appointments&item={a['id']}", MIA)
+    assert "rehearsal" not in json.dumps(fake_relay["start"])
+
+
+# ---- The rehearsal ----------------------------------------------------------
+
+def test_the_call_is_their_appointment(client, repo, model, fake_relay):  # noqa: F811
+    model.reply(BANK)
+    a = put(client, matter="Konto eröffnen, ich bin neu in Deutschland").json()
+    fake_relay["feed"] = lambda guard: setattr(
+        guard, "learner_turns", lambda: ["Ich möchte ein Konto eröffnen."])
+    sent = _call(client, f"?play=appointments&item={a['id']}&can=call", MIA)
+    limits = next(e for e in sent if e["type"] == "call.limits")
+    assert (limits["mode"], limits["topic"]) == ("mission", None)
+    text = fake_relay["start"]["session"]["instructions"]
+    assert a["scene"]["de"] in text and 'say "Sie" to them' in text
+    assert "zehn Geschäftstagen" in text and "How to teach them:" not in text
+    result = MemoryRecorder.instances[-1].result
+    assert result["used"] == ["Ich möchte ein Konto eröffnen."] and result["turns"] == 1
+    assert result["appointment"] == a["id"] and not result["done"]
+    assert result["phrases"] == [p["de"] for p in a["phrases"]]
+
+
+def test_the_wording_that_isnt_kept_is_rehearsed_too(client, repo, model, fake_relay):  # noqa: F811
+    model.reply(DOCTOR)
+    a = put(client, where="arzt", matter="Ich habe seit drei Tagen Rückenschmerzen.").json()
+    _call(client, f"?play=appointments&item={a['id'].upper()}", MIA)
+    text = fake_relay["start"]["session"]["instructions"]
+    assert "Ich habe seit drei Tagen Rückenschmerzen." in text
+    assert "Name no illness and no medicine" in text
+
+
+@pytest.mark.parametrize("who, item", [(MIA, str(uuid4())), (uuid4(), None), (MIA, "x'; drop")])
+def test_one_that_isnt_theirs_is_a_usual_conversation(client, repo, fake_relay, who, item):  # noqa: F811
+    a = put(client).json()
+    _call(client, f"?play=appointments&item={item or a['id']}", who)
+    text = fake_relay["start"]["session"]["instructions"]
+    assert "How to teach them:" in text and "rehearsal" not in text
+
+
+def script(s, level=CefrLevel.A1, **preferences) -> str:
+    who = Learner(id=MIA, display_name="Mia", level=level,
+                  preferences=Preferences(**preferences))
+    return "\n".join(f(*args) for t in (NICO, EMMA) for f, args in (
+        (rehearsal, (s, s.mission, who, t)), (first_turn, (s.mission, who, t))))
+
+
+@pytest.mark.parametrize("s", SITUATIONS, ids=lambda s: s.id)
+def test_what_he_is_told_about_every_place(s):
+    text = script(s)
+    assert s.mission.role.m in text and s.mission.role.f in text
+    assert all(f.de in text for f in s.facts)
+    assert "advice centre" in text and "State nothing else as a fact" in text
+    sie = script(s, address=Address.SIE, level=CefrLevel.C1,
+                 explanation_amount=ExplanationAmount.GERMAN_ONLY)
+    openings = [line for line in sie.splitlines() if "Wir üben" in line]
+    assert openings and not any(w in line for line in openings
+                                for w in ("dein", "Du ", "dich"))
+
+
+# ---- The question afterwards ------------------------------------------------
+
+BACK = History(sessions=3, last_started_at=datetime.now(UTC) - timedelta(days=2),
+               last_notes="Her new job.")
+
+
+def test_the_next_free_talk_asks_how_it_was(client, repo, learners, fake_relay):  # noqa: F811
+    learners.histories[MIA] = BACK
+    put(client, at=datetime.now(UTC) - timedelta(days=1))
+    _call(client, "", MIA)
+    first = fake_relay["start"]["session"]["input"][0]["content"][0]["text"]
+    assert "Wie war der Termin?" in first and "Pick up from your notes" not in first
+    from tests.conftest import RecordingBrain
+    [part] = RecordingBrain.instances[-1].built_with["parts"]
+    assert isinstance(part, Asking)
+
+
+@pytest.mark.parametrize("ago, day_only, asks", [
+    (timedelta(minutes=30), False, False), (timedelta(hours=2), False, True),
+    (timedelta(hours=2), True, False), (timedelta(hours=7), True, True),
+    (timedelta(days=13), False, True), (timedelta(days=-1), False, False),
+])
+def test_not_before_it_is_over(client, repo, ago, day_only, asks):
+    put(client, at=datetime.now(UTC) - ago, day_only=day_only)
+    extra = AppointmentsExtra(lambda: repo, lambda: repo.facts)
+    found = asyncio.run(extra.load(Learner(id=MIA), None))
+    assert (found.to_ask is not None) is asks
+
+
+def moment(repo, history=BACK, **learner) -> tuple[AppointmentsExtra, Moment, Found]:
+    now = datetime.now(UTC)
+    fact = new_fact("plan", "Termin beim Arzt", now, happens_at=now - timedelta(days=1),
+                    ours=True)
+    a = Appointment(uuid4(), "arzt", fact)
+    repo.facts.add(MIA, fact)
+    extra = AppointmentsExtra(lambda: repo, lambda: repo.facts)
+    found = Found(to_ask=a)
+    who = Learner(id=MIA, display_name="Mia", **learner)
+    m = Moment(who, history, None, CallSpec(brought={extra.name: found}), NICO, now)
+    return extra, m, found
+
+
+def test_the_call_they_agreed_on_comes_first_and_the_question_isnt_lost(repo):
+    now = datetime.now(UTC)
+    agreed = replace(BACK, call_at=now, call_question="Wie war das Kino?")
+    extra, m, found = moment(repo, agreed)
+    said = greeting_for(m.learner, agreed, now=now, call=m.call, extras=[extra])
+    assert "Kino" in said and "Termin" not in said
+    assert not found.asks and extra.part(m) is None  # so nothing marks it as asked
+
+
+def test_he_asks_without_the_reason(repo):
+    extra, m, _ = moment(repo, timezone="Europe/Berlin")
+    said = extra.opening(m)
+    assert "'Wie war der Termin?'" in said and "yesterday" in said and "Don't ask why" in said
+    assert len(said) < 420
+
+
+class Brain:
+    def __init__(self) -> None:
+        self.started = []
+        self.tasks = self
+
+    def spawn(self, work, what):
+        self.started.append(what)
+        asyncio.run(work)
+
+
+def heard(part, *kinds) -> None:
+    for kind in kinds:
+        part.heard(json.dumps({"type": f"session.{kind}_transcript.delta", "delta": "Gut!"},
+                              separators=(",", ":")))
+
+
+def test_it_counts_once_they_have_said_something(repo):
+    extra, m, found = moment(repo)
+    extra.opening(m)
+    part, brain = extra.part(m), Brain()
+    part.attach(brain)
+    fact = found.to_ask.fact.id
+    heard(part, "input", "output", "output")  # a cough before he speaks is no answer
+    assert repo.facts.rows[fact][1].asked_at is None
+    heard(part, "input", "input")
+    assert repo.facts.rows[fact][1].asked_at is not None and len(brain.started) == 1

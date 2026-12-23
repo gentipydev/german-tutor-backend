@@ -49,5 +49,5 @@ class AppointmentRow(Base):
     fact_id: Mapped[UUID] = mapped_column(ForeignKey("learner_facts.id", ondelete="CASCADE"))
     learner_id: Mapped[UUID] = mapped_column(ForeignKey("learners.id", ondelete="CASCADE"))
     situation: Mapped[str] = mapped_column(Text)
-    mission: Mapped[dict | None] = mapped_column(JSONB)
+    mission: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
