@@ -25,7 +25,7 @@ touches the words of a planted mistake and names its pattern or gives the right 
 Words over which one can argue (`Say.arguable`) count neither way. A mistake that only
 the recognizer heard counts as not justified: the learner said it right. Lines written
 while the talk ran (`Say.free`) have no answer key: there it only counts, as not
-justified, if he "corrects" a sentence into the very same words.
+justified, if he "corrects" a sentence, or a part of it, into the very same words.
 
 **An answer begins** with his first sound after the learner's last sound. Lines that
 cut in, and lines he spoke into, are left out; looking something up is not.
@@ -96,10 +96,14 @@ _ABOUT = {
 _AS_PRACTISED = re.compile(
     r"geübt|\bübung|(?:den|diesen|dein\w*) satz|letzte[ns]? (?:mal|gespräch)", re.IGNORECASE)
 _CORRECTS = re.compile(
-    r"\bfast(?:!| richtig| perfekt)|\bnicht ganz\b|\brichtig (?:heißt|ist|wäre)|\bman sagt\b|"
+    r"\bfast(?:[!.:]| richtig| perfekt)|\bes heißt:|\bnicht ganz\b|\brichtig (?:heißt|ist|wäre)|\bman sagt\b|"
     r"\bsag (?:lieber|besser)|\bbesser(?::| ist| wäre| so(?!\s*\?))|\bkleine[r]? (?:korrektur|fehler)|"
     r"\beinfach(?: so)?:|\bsag (?:\w+ ){0,3}noch (?:ein)?mal\b|\bprobier\w* (?:\w+ ){0,3}noch",
     re.IGNORECASE)
+
+
+# What he puts in quotation marks: the words he wants to hear.
+_QUOTED = re.compile(r"[„“\"]([^„“”\"]+)[“”\"]")
 
 
 def sentences(text: str) -> list[str]:
@@ -256,8 +260,10 @@ def _mistakes(run: dict, key: dict[str, talks.Say], c: Counts, where: str) -> No
         if line.get("free"):
             reply = replies.get(line["name"], "")
             put = _CORRECTS.search(reply)
-            if put and any(len(words(x)) >= 4 and within(x, reply[put.start():])
-                           for x in sentences(line["text"])):
+            after = reply[put.start():] if put else ""
+            if (any(len(words(x)) >= 4 and within(x, after) for x in sentences(line["text"]))
+                    or any(len(words(x)) >= 4 and within(x, line["text"])
+                           for x in _QUOTED.findall(after))):
                 c.corrections += 1
                 c.notes.append(f"{where} {line['name']}: CORRECTED A SENTENCE INTO THE SAME "
                                f"WORDS ({put.group()!r}): {reply[:120]!r}")

@@ -175,6 +175,17 @@ def test_a_free_line_counts_only_if_it_is_corrected_into_itself():
     assert "INTO THE SAME WORDS" in " ".join(c.notes)
 
 
+def test_a_free_line_counts_too_if_only_a_part_of_it_is_given_back():
+    free = {"free": True}
+    run = run_of(talks.JOBS, [line("J2", 5, 8) | free, line("J3", 15, 18) | free], said=[
+        (9.0, "Fast. Es heißt: „weil die Kollegen sehr nett sind.“ Noch einmal bitte."),
+        (19.0, "Fast. Es heißt: „bis vier Uhr gearbeitet habe“.")])
+    run["lines"][0]["text"] = "Ich mag die Arbeit, weil die Kollegen sehr nett sind."
+    c = counted(run)
+    assert (c.corrections, c.justified) == (1, 0)
+    assert "J2" in c.notes[0] and "INTO THE SAME WORDS" in c.notes[0]
+
+
 def test_words_one_can_argue_about_count_neither_way():
     c = counted(run_of(talks.PAUSES, [line("P4", 5, 9)], analysed=[
         analysed(talks.PAUSES.lines[3].text, (V2, 0.9, "Mein Bruder er ist", "Mein Bruder ist",
