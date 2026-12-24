@@ -98,8 +98,9 @@ async def main(args: argparse.Namespace) -> int:
             continue
         folder = _next_folder(out, talk.name)
         print(f"{folder.name} ...", flush=True)
-        run = await suite_run.one_talk(talk, sounds, folder, settings, model=model,
-                                       tutor=args.tutor, can=args.can)
+        run = await suite_run.one_talk(
+            talk, sounds, folder, settings, model=model, tutor=args.tutor, can=args.can,
+            voice=lambda say, talk=talk: talks.voiced(talk, say, out.parent / "voice"))
         run["key"] = [_key(s.say) for s in sounds]
         (folder / "run.json").write_text(
             json.dumps(run, indent=1, ensure_ascii=False, default=str), encoding="utf-8")

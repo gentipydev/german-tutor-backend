@@ -23,7 +23,8 @@ put right, and each time he corrects a sentence aloud that was right (by the wor
 uses for it, `_CORRECTS`; a word said twice is no mistake). It is **justified** if it
 touches the words of a planted mistake and names its pattern or gives the right words.
 Words over which one can argue (`Say.arguable`) count neither way. A mistake that only
-the recognizer heard counts as not justified: the learner said it right.
+the recognizer heard counts as not justified: the learner said it right. Lines written
+while the talk ran (`Say.free`) have no answer key and count in neither.
 
 **An answer begins** with his first sound after the learner's last sound. Lines that
 cut in, and lines he spoke into, are left out; looking something up is not.
@@ -174,7 +175,7 @@ def count(run: dict, c: Counts) -> None:
     _answers(run, c, where)
     _gaps(run, c, where)
     _stops(run, c, where)
-    _words(run, key, c)
+    _words(run, c)
     if run["talk"] == talks.JOBS.name:
         _jobs(run, c, where)
 
@@ -221,6 +222,8 @@ def _mistakes(run: dict, key: dict[str, talks.Say], c: Counts, where: str) -> No
     flagged = _flagged(run)
     replies = {x["after"]: x["said"] for x in turns_of(run)}
     for line in run["lines"]:
+        if line.get("free"):
+            continue
         say, heard = key[line["name"]], run["heard"].get(line["name"], "")
         here = flagged[say.name]
         sure = [m for m in here if m[1] >= SURE]
@@ -315,11 +318,11 @@ def _stops(run: dict, c: Counts, where: str) -> None:
                            "when they cut in")
 
 
-def _words(run: dict, key: dict[str, talks.Say], c: Counts) -> None:
+def _words(run: dict, c: Counts) -> None:
     his = sum(len(words(x["said"])) for x in turns_of(run))
     theirs = got = 0
     for line in run["lines"]:
-        said = words(re.sub(r"\[\[.*?\]\]", " ", key[line["name"]].text))
+        said = words(re.sub(r"\[\[.*?\]\]", " ", line["text"]))
         heard = words(run["heard"].get(line["name"], ""))
         theirs += len(said)
         got += sum(b.size for b in difflib.SequenceMatcher(
