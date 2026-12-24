@@ -422,9 +422,7 @@ def _memory(memory: object, learner: Learner) -> str:
             if learner.corrections == Corrections.LIGHT
             else "when one comes up, recast it gently"
         )
-        # (Warned of a mistake, he heard it in sentences without it.)
-        lines.append(f"- Mistakes they make again and again; {how}. They often get these "
-                     "right by now, so go by what they really said, not by this list:")
+        lines.append(f"- Mistakes they make again and again; {how}:")
         for p in patterns:
             example = ""
             if p.examples:
