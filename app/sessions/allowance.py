@@ -224,10 +224,16 @@ def plan_call(settings: Settings, learner: Learner, mode: Mode,
 
 # ---- What a learner's calls used (tests/test_calls.py) -------------------------
 
+def _call():
+    """Not a conversation in writing (app/chat/): that stays open for hours, uses
+    no live minutes, and no call takes its place."""
+    return TutorSessionRow.mode != "text"
+
+
 def _running(now: datetime, longest: float):
     """A call without an end that started no longer ago than a call can last."""
     t = TutorSessionRow
-    return and_(t.ended_at.is_(None),
+    return and_(t.ended_at.is_(None), _call(),
                 t.started_at > literal(now) - timedelta(seconds=longest) - _GRACE)
 
 
@@ -245,7 +251,7 @@ def used_statement(learner_id: UUID, week: Week, now: datetime, longest: float):
     today = func.sum(seconds).filter(t.started_at >= week.day_starts)
     return (select(func.coalesce(func.sum(seconds), 0.0).label("period"),
                    func.coalesce(today, 0.0).label("today"))
-            .where(t.learner_id == learner_id, t.started_at >= week.starts))
+            .where(t.learner_id == learner_id, t.started_at >= week.starts, _call()))
 
 
 class CallRecord(BaseModel):
@@ -271,7 +277,7 @@ def call_statement(learner_id: UUID, session_id: UUID):
     return (select(t.id, t.topic_id, t.mode, t.started_at, t.ended_at, t.end_reason,
                    t.limit_seconds, t.mission_result.label("mission"), t.recap_de,
                    t.recap_en)
-            .where(t.id == session_id, t.learner_id == learner_id))
+            .where(t.id == session_id, t.learner_id == learner_id, _call()))
 
 
 # What a call that asks to start gets, once what the week has used is known.
