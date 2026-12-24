@@ -36,7 +36,7 @@ def two(raw_db, local_sessions):
 
 def appointment(at: datetime, where="bank", i=None, own=False, day_only=False) -> Appointment:
     s = BY_ID[where]
-    fact = new_fact("plan", s.fact_de, NOW, happens_at=at, day_only=day_only, ours=True)
+    fact = new_fact("appointment", s.fact_de, NOW, happens_at=at, day_only=day_only, ours=True)
     return Appointment(i or uuid4(), where, fact, s.mission if own else None)
 
 
@@ -78,6 +78,27 @@ def test_made_read_moved_and_deleted(raw_db, local_sessions, two):
         assert await repo.delete(mia, new.id)
         assert await repo.of(mia, NOW) == [] and await facts.of(mia, NOW) == []
         assert len(await repo.of(ben, NOW)) == 1
+
+    asyncio.run(scenario())
+
+
+def test_a_call_about_a_letter_stands_beside_the_appointment(raw_db, local_sessions, two):
+    mia, _ = two
+    repo = SqlAppointments(local_sessions)
+
+    async def scenario() -> None:
+        bank = appointment(NOW + timedelta(days=1))
+        letter = appointment(NOW + timedelta(days=2), "brief_zahlung", day_only=True)
+        for a in (bank, letter):
+            assert await repo.put(mia, a, NOW)
+        assert [a.id for a in await repo.of(mia, NOW)] == [bank.id, letter.id]
+        # Another letter takes the place of the letter alone, whatever kind it is.
+        other = appointment(NOW + timedelta(days=3), "brief_termin", day_only=True)
+        assert await repo.put(mia, other, NOW)
+        assert [a.id for a in await repo.of(mia, NOW)] == [bank.id, other.id]
+        kita = appointment(NOW + timedelta(days=4), "kita")
+        assert await repo.put(mia, kita, NOW)
+        assert [a.id for a in await repo.of(mia, NOW)] == [other.id, kita.id]
 
     asyncio.run(scenario())
 
@@ -152,9 +173,11 @@ def test_the_review_hears_that_it_was_a_rehearsal(raw_db, local_sessions, two):
             mia, json.dumps(result) if result else None)
 
     mission = BY_ID["arzt"].mission
-    theirs = stored(result_kept(uuid4(), mission, [mission.phrases[1].de], 70))
+    theirs = stored(result_kept(uuid4(), BY_ID["arzt"], mission, [mission.phrases[1].de], 70))
+    call = stored(result_kept(uuid4(), BY_ID["brief_zahlung"], mission, [], 70))
     units = stored({"used": ["Ich hätte gern …"], "turns": 3, "seconds": 70, "done": True})
-    for session, rehearsal in ((theirs, True), (units, False), (stored(None), False)):
-        assert asyncio.run(memories.load_session(session)).rehearsal is rehearsal
+    for session, rehearsal in ((theirs, "appointment"), (call, "call"), (units, None),
+                               (stored(None), None)):
+        assert asyncio.run(memories.load_session(session)).rehearsal == rehearsal
     assert mission.phrases[1].de not in raw_db.val(
         "select mission_result::text from public.tutor_sessions where id = $1", theirs)

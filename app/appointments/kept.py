@@ -9,9 +9,10 @@ says what the appointment is about: it may be an illness, the residence, money.
   rehearsal, whatever the model wrote. Its corrections and words stay, as after
   every conversation: they are what the learner practises with."""
 
-from typing import TYPE_CHECKING, TypeVar
+from typing import TYPE_CHECKING, Literal, TypeVar
 from uuid import UUID
 
+from app.appointments.situations import Situation
 from app.learners.schemas import Address, Learner
 from app.live.mission import result_of
 from app.topics.schemas import Mission
@@ -23,23 +24,41 @@ if TYPE_CHECKING:
 
 # What says that a stored result is a rehearsal's: the appointment's id.
 _WHOSE = "appointment"
+# And that it was the call about a letter.
+_LETTER = "letter"
+
+Rehearsed = Literal["appointment", "call"]
 
 
-def result_kept(appointment_id: UUID, mission: Mission, learner_turns: list[str],
-                seconds: float) -> dict:
+def result_kept(appointment_id: UUID, situation: Situation, mission: Mission,
+                learner_turns: list[str], seconds: float) -> dict:
     result = result_of(mission, learner_turns, seconds)
     sentences = [p.de for p in mission.phrases]
-    return result | {"used": [sentences.index(p) for p in result["used"]],
+    kept = result | {"used": [sentences.index(p) for p in result["used"]],
                      _WHOSE: str(appointment_id)}
+    return kept | {_LETTER: True} if situation.letter else kept
 
 
-def is_rehearsal(result: dict | None) -> bool:
-    return bool(result) and _WHOSE in result
+def rehearsed(result: dict | None) -> Rehearsed | None:
+    """What a stored result is the rehearsal of; None: of nothing."""
+    if not result or _WHOSE not in result:
+        return None
+    return "call" if result.get(_LETTER) else "appointment"
 
 
-def review_kept(review: "Review", learner: Learner) -> "Review":
+def review_kept(review: "Review", learner: Learner, what: Rehearsed = "appointment") -> "Review":
     """The review of a rehearsal, without what it was about."""
     sie = learner.address == Address.SIE
+    if what == "call":
+        return review.model_copy(update={
+            "summary": "They rehearsed a phone call to an office.",
+            "notes_for_next_time": "Last time they rehearsed a phone call to an office.",
+            "recap_de": ("Sie haben einen Anruf geübt. Ihre drei Sätze stehen bei Ihrem Brief."
+                         if sie else
+                         "Du hast einen Anruf geübt. Deine drei Sätze stehen bei deinem Brief."),
+            "recap_en": ("You practised a phone call. Your three sentences are with your "
+                         "letter."),
+        })
     return review.model_copy(update={
         "summary": "They rehearsed an appointment of their own.",
         "notes_for_next_time": "Last time they rehearsed an appointment of their own.",

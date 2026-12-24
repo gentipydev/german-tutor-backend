@@ -1,9 +1,10 @@
 """The learner's appointments in the database and (for tests) in memory. Every
 statement names the learner.
 
-An appointment is a fact of kind `plan` and what its rehearsal needs. One is to
-come at a time: a new one takes the place of the last that isn't over. One that
-is over stays, so that the tutor's question isn't lost."""
+An appointment is a fact of its own kind and what its rehearsal needs. One is to
+come at a time, and one call about a letter beside it: a new one takes the place
+of the last of its sort that isn't over. One that is over stays, so that the
+tutor's question isn't lost."""
 
 from datetime import datetime
 from typing import Protocol
@@ -20,7 +21,7 @@ from app.appointments.models import (
     Appointment,
     AppointmentRow,
 )
-from app.appointments.situations import BY_ID
+from app.appointments.situations import BY_ID, Situation, like
 from app.core.db import get_sessionmaker, read_only
 from app.facts.models import Fact, LearnerFactRow
 from app.facts.repository import InMemoryFacts, fact_of
@@ -36,8 +37,8 @@ class AppointmentRepository(Protocol):
                   now: datetime) -> Appointment | None: ...
 
     async def put(self, learner_id: UUID, appointment: Appointment, now: datetime) -> bool:
-        """Writes it, in place of an earlier version and of the one that is still
-        to come. False: the id is another learner's."""
+        """Writes it, in place of an earlier version and of the one of its sort that
+        is still to come. False: the id is another learner's."""
 
     async def delete(self, learner_id: UUID, appointment_id: UUID) -> bool: ...
 
@@ -54,13 +55,15 @@ def appointments_statement(learner_id: UUID, now: datetime):
             .order_by(f.happens_at, a.id))
 
 
-def replaced_statement(learner_id: UUID, appointment_id: UUID, now: datetime):
+def replaced_statement(learner_id: UUID, appointment_id: UUID, situation: Situation,
+                       now: datetime):
     """The facts that go when this one is written: its own from before, and the
-    appointments still to come. Theirs go with them."""
+    appointments of its sort still to come. Theirs go with them."""
     a, f = AppointmentRow, LearnerFactRow
     before = select(a.fact_id).where(a.learner_id == learner_id, a.id == appointment_id)
     to_come = (select(a.fact_id).join(f, f.id == a.fact_id)
-               .where(a.learner_id == learner_id, ~_over(now)))
+               .where(a.learner_id == learner_id, a.situation.in_(like(situation)),
+                      ~_over(now)))
     return (delete(f).where(f.learner_id == learner_id,
                             f.id.in_(before.union_all(to_come)))
             .execution_options(synchronize_session=False))
@@ -110,7 +113,7 @@ class SqlAppointments:
                                     .where(AppointmentRow.id == a.id))
             if whose not in (None, learner_id):
                 return False
-            await db.execute(replaced_statement(learner_id, a.id, now))
+            await db.execute(replaced_statement(learner_id, a.id, a.situation, now))
             db.add(LearnerFactRow(
                 id=fact.id, learner_id=learner_id, kind=fact.kind, text_de=fact.text_de,
                 happens_at=fact.happens_at, day_only=fact.day_only,
@@ -150,7 +153,8 @@ class InMemoryAppointments:
         if self.rows.get(appointment.id, (learner_id,))[0] != learner_id:
             return False
         for old in await self.of(learner_id, now):
-            if old.id == appointment.id or old.over_at > now:
+            same_sort = old.situation.letter == appointment.situation.letter
+            if old.id == appointment.id or (same_sort and old.over_at > now):
                 await self.delete(learner_id, old.id)
         self.facts.add(learner_id, appointment.fact)
         self.rows[appointment.id] = (learner_id, appointment)

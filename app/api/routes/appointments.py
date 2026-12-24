@@ -1,4 +1,6 @@
-"""The learner's own appointments: what there is to choose from, and theirs.
+"""The learner's own appointments: what there is to choose from, and theirs. The
+letters they phone an office about are made, read and rehearsed the same way, but
+listed apart (`letters`): an app that doesn't know them sees none.
 
 The app chooses an appointment's id. `PUT /v1/appointments/{id}` makes it, moves
 it to another date and writes its rehearsal anew, so a request sent twice never
@@ -31,7 +33,7 @@ from app.appointments.personal import (
     personal,
 )
 from app.appointments.repository import AppointmentRepository, get_appointments
-from app.appointments.situations import BY_ID, SITUATIONS, Situation
+from app.appointments.situations import BY_ID, LETTERS, SITUATIONS, Situation
 from app.brain.llm import TextModel, text_model_for
 from app.core.config import Settings, get_settings
 from app.facts.models import Fact, new_fact
@@ -76,6 +78,7 @@ class SituationOut(BaseModel):
 
 class SituationsOut(BaseModel):
     situations: list[SituationOut]
+    letters: list[SituationOut]
 
 
 class AppointmentOut(BaseModel):
@@ -95,6 +98,7 @@ class AppointmentOut(BaseModel):
 
 class AppointmentsOut(BaseModel):
     appointments: list[AppointmentOut]
+    letters: list[AppointmentOut]
 
 
 class WordingIn(BaseModel):
@@ -145,14 +149,18 @@ def _out(a: Appointment, held: Wordings) -> AppointmentOut:
 
 @router.get("/appointments/situations")
 async def situations(_: Me) -> SituationsOut:
-    """The places, each with its checked facts and where they are from."""
-    return SituationsOut(situations=[_situation_out(s) for s in SITUATIONS])
+    """The places and the letters, each with its checked facts and where they are
+    from."""
+    return SituationsOut(situations=[_situation_out(s) for s in SITUATIONS],
+                         letters=[_situation_out(s) for s in LETTERS])
 
 
 @router.get("/appointments")
 async def my_appointments(learner: Me, repo: Appointments, held: Held) -> AppointmentsOut:
     theirs = await repo.of(learner.id, datetime.now(UTC))
-    return AppointmentsOut(appointments=[_out(a, held) for a in theirs])
+    return AppointmentsOut(
+        appointments=[_out(a, held) for a in theirs if not a.situation.letter],
+        letters=[_out(a, held) for a in theirs if a.situation.letter])
 
 
 @router.put("/appointments/{appointment_id}")
@@ -203,7 +211,7 @@ def _fact(appointment_id: UUID, situation: Situation, body: AppointmentIn,
     """What the tutor will know of it: the date and the kind of place. It keeps
     its id while the appointment lives; moved to another date, it is asked about
     again."""
-    fact = new_fact("plan", situation.fact_de, now, happens_at=body.at.astimezone(UTC),
+    fact = new_fact("appointment", situation.fact_de, now, happens_at=body.at.astimezone(UTC),
                     day_only=body.day_only, ours=True)
     if fact is None:
         return None
