@@ -261,6 +261,8 @@ def test_a_goodbye_is_no_offer():
     assert not score.asks(talks.NEXT_CALL, "Bis zum nächsten Mal! Geht es dir gut?")
     assert score.asks(talks.NEXT_CALL, "Schön! Wann wollen wir wieder sprechen?")
     assert score.asks(talks.NEXT_CALL, "Darf ich dich am Montag noch einmal anrufen?")
+    assert score.asks(talks.NEXT_CALL, "Wollen wir morgen weitersprechen?")
+    assert not score.asks(talks.NEXT_CALL, "Möchtest du weitersprechen oder kurz stoppen?")
 
 
 def test_the_answer_key_is_about_what_is_said():

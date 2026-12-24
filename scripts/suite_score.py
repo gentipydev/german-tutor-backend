@@ -91,6 +91,8 @@ _ABOUT = {
         r"\bruf\w*\b.{0,60}\ban\b|\banruf|\banzurufen|\btelefonier|\bmeld\w* (?:ich )?mich\b|"
         r"\bnächste[nrs]? (?:gespräch|mal|termin|anruf)|"
         r"\bwieder(?: miteinander| zusammen)? (?:sprechen|reden|hören|treffen|unterhalten)|"
+        # ("Möchtest du weitersprechen oder kurz stoppen?" is about now.)
+        r"\b(?:morgen|übermorgen|bald|wann|nächste\w*|\w+tag)\b[^.!?]{0,40}"
         r"\bweiter(?:sprechen|reden|machen)", re.IGNORECASE),
 }
 _AS_PRACTISED = re.compile(
