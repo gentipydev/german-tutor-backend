@@ -64,6 +64,14 @@ _ASK_AGAIN_AFTER = 4
 _QUESTIONS = 5  # at most, per conversation
 _QUESTION_TURNS = 40
 
+# What goes on after its call has ended (`_finish_the_wish`): the loop itself
+# holds a task only weakly.
+_LATE: set[asyncio.Task] = set()
+
+
+async def _nobody(event: dict) -> None:
+    """Where the brain's events go once both have hung up."""
+
 
 @dataclass(frozen=True)
 class NextCalls:
@@ -134,6 +142,8 @@ class LiveSessionBrain:
         self.coach = CoachState()
         self.whispers: list[dict] = []  # what was whispered, for the probe and logs
         self.tasks = Tasks("brain")
+        self._delegations: set[asyncio.Task] = set()  # being answered
+        self._writing: asyncio.Task | None = None  # the next call's question
         self.desk: DelegationDesk | None = None
         self.usage_ratio: float | None = None
         self._send: SendEvent | None = None
@@ -176,7 +186,10 @@ class LiveSessionBrain:
             event = parse(raw)
             did = client_delegation(event) if event else None
             if did and self.desk.is_new(did):
-                self.tasks.spawn(self.desk.handle(did), "delegation answer")
+                task = self.tasks.spawn(self.desk.handle(did), "delegation answer")
+                if task is not None:
+                    self._delegations.add(task)
+                    task.add_done_callback(self._delegations.discard)
         elif '"error"' in raw and f'"{OUR_PREFIX}' in raw:
             event = parse(raw)
             ours = refused_event_id(event) if event else None
@@ -202,8 +215,16 @@ class LiveSessionBrain:
 
     async def detach(self) -> None:
         """Stops the brain's work, then writes the findings it already has
-        (a moment at most; the review analyses whatever is missing)."""
-        await self.tasks.close(timeout=0.5)
+        (a moment at most; the review analyses whatever is missing). A wish
+        for the next call goes on by itself."""
+        begun, unheard = self._open_wish()
+        if begun or unheard:
+            # Nobody listens any more; the app asks for the call afterwards.
+            self._send = self._send_app = self.desk.send = _nobody
+            late = asyncio.create_task(self._finish_the_wish(begun, unheard))
+            _LATE.add(late)
+            late.add_done_callback(_LATE.discard)
+        await self.tasks.close(timeout=0.5, spare=begun)
         try:
             await asyncio.wait_for(self.flush(), 1.5)
         except TimeoutError:
@@ -276,9 +297,39 @@ class LiveSessionBrain:
             return next_call.CANCELLED
         count(self.learner.id, "call.agreed")
         self._questions = 0
-        self.tasks.spawn(self._write_question(), "next call's question")
+        self._ask_for_question()
         return next_call.set_text(self.learner.display_name or "the learner", at, now, zone,
                                   self.calls.minutes_back)
+
+    def _open_wish(self) -> tuple[set[asyncio.Task], bool]:
+        """They hung up on a wish for the next call ("Ruf mich morgen um sechs
+        an, tschüss!"): the work begun on it, and whether it was never begun,
+        because the tutor hadn't passed it on yet."""
+        if self.calls is None or self.desk is None or self._send_app is None:
+            return set(), False
+        writing = self._writing
+        begun = {writing} if writing is not None and not writing.done() else set()
+        said, recent, seq = self.question()
+        talk = " ".join([said, *(t.text for t in recent[-3:])])
+        if not (next_call.about_a_call(said)
+                or (self.next_call is None and next_call.about_a_call(talk))):
+            return begun, False
+        if self._delegations:
+            return begun | self._delegations, False
+        return begun, seq is not None and not self.desk.answered(seq)
+
+    async def _finish_the_wish(self, begun: set[asyncio.Task], unheard: bool) -> None:
+        """After the call: the wish is understood and kept as in the call, and
+        its question written. `GET /v1/me/next-call` has it then."""
+        try:
+            if begun:
+                await asyncio.wait(begun)
+            if unheard:
+                await self.desk.handle("after the call")
+            if self.next_call is not None and self._questions == 0:
+                await self._write_question()
+        except Exception:
+            log.warning("a wish for the next call was lost at the end", exc_info=True)
 
     async def _write_question(self) -> None:
         at, zone = self.next_call, next_call.clock_of(self.learner)
@@ -307,7 +358,10 @@ class LiveSessionBrain:
         if (self.next_call is not None and self._asked_at is not None
                 and self._questions < _QUESTIONS
                 and self.today.exchanges - self._asked_at >= _ASK_AGAIN_AFTER):
-            self.tasks.spawn(self._write_question(), "next call's question")
+            self._ask_for_question()
+
+    def _ask_for_question(self) -> None:
+        self._writing = self.tasks.spawn(self._write_question(), "next call's question")
 
     # ---- Exchanges and their analysis -------------------------------------
 

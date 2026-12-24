@@ -13,7 +13,7 @@ from app.brain.desk import CallRequest, DelegationRequest, DeskTiming
 from app.brain.next_call import CallQuestion, CallTime, about_a_call, question_of, time_of
 from app.brain.repository import InMemoryMemories
 from app.brain.session import LiveSessionBrain, NextCalls
-from app.learners.repository import happened
+from app.learners.repository import AgreedCall, happened
 from app.learners.schemas import CefrLevel, History, Learner
 from app.live.guard import OFFER_CALL, CallGuard
 from app.live.relay import session_start
@@ -21,7 +21,7 @@ from app.core.config import get_settings
 from app.main import app
 from app.sessions.allowance import CallPlan
 from app.tutor.persona import greeting_for, instructions_for
-from tests.conftest import FakeTextModel, RecordingBrain, settings
+from tests.conftest import FakeTextModel, RecordingBrain, bearer, make_token, settings
 from tests.test_calls import _call, fake_relay  # noqa: F401
 from tests.test_brain_desk import RECORDS, Upstream, delegation, said, settled
 
@@ -138,6 +138,104 @@ def test_ruf_mich_morgen_um_sechs_an():
     assert memories.calls[MIA.id] == (at, "Wie war das Kino?")
     writes = model.calls[1]
     assert "tomorrow at 18:00" in writes["instructions"] and "Kino" in writes["input"]
+
+
+# ---- They hang up on it --------------------------------------------------------
+
+def hang_up_on(b: LiveSessionBrain, up: Upstream, question: str, *, heard: bool,
+               after: float = 0.6) -> None:
+    """They hang up right after `question`. `heard`: he had passed it on already."""
+    async def go() -> None:
+        b.attach(up.send, up.send_app, up.note)
+        b.observe(said("tutor", "Das war schön mit dir."))
+        b.observe(said("learner", question))
+        if heard:
+            b.observe(delegation("d0"))
+            await asyncio.sleep(0)
+        await b.detach()
+        up.app.append("hung up")
+        await asyncio.sleep(after)
+
+    asyncio.run(go())
+
+
+@pytest.mark.parametrize("heard", [True, False])
+def test_a_wish_they_hang_up_on_still_counts(heard):
+    model = (FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=6)))
+             .reply(CallQuestion(question_de="Wie war das Kino?", question_en=None)))
+    memories = InMemoryMemories()
+    b, up = a_brain(model, memories)
+    hang_up_on(b, up, "Ruf mich morgen um sechs an, tschüss!", heard=heard)
+    assert memories.calls[MIA.id] == (datetime(2026, 12, 23, 17, 0, tzinfo=UTC),
+                                      "Wie war das Kino?")
+    # Nothing is sent to anyone who has gone.
+    assert up.app == ["hung up"] and up.answers() == []
+
+
+@pytest.mark.parametrize(("said_last", "calls"), [
+    ("Danke, das war schön. Tschüss!", NextCalls()),  # no wish
+    ("Ruf mich morgen um sechs an, tschüss!", None)])  # an app that can't set one
+def test_any_other_goodbye_starts_nothing(said_last, calls):
+    model = FakeTextModel()
+    memories = InMemoryMemories()
+    b, up = a_brain(model, memories, calls=calls)
+    hang_up_on(b, up, said_last, heard=False)
+    assert model.calls == [] and memories.calls == {}
+
+
+def test_after_the_call_is_set_only_its_question_is_still_written():
+    """They hang up on his "Dann bis morgen!": nothing is asked twice."""
+    question = CallQuestion(question_de="Wie war das Kino?", question_en=None)
+    model = FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=6))).reply(question)
+    memories = InMemoryMemories()
+    b, up = a_brain(model, memories)
+    parse = model.parse
+
+    async def slow(schema, **kw):
+        if schema is CallQuestion:
+            await asyncio.sleep(0.2)
+        return await parse(schema, **kw)
+
+    model.parse = slow
+
+    async def go() -> None:
+        b.attach(up.send, up.send_app, up.note)
+        b.observe(said("learner", "Ruf mich morgen um sechs an!"))
+        b.observe(delegation("d0"))
+        await settled(b, 0.6)
+        assert [e["question_de"] for e in up.app] == [None]
+        b.observe(said("tutor", "Dann bis morgen um sechs!"))
+        b.observe(said("learner", "Tschüss!"))
+        await b.detach()
+        await asyncio.sleep(0.4)
+
+    asyncio.run(go())
+    assert len(model.calls) == 2 and len(up.app) == 1
+    assert memories.calls[MIA.id] == (datetime(2026, 12, 23, 17, 0, tzinfo=UTC),
+                                      "Wie war das Kino?")
+
+
+def test_a_wish_that_fails_at_the_end_hurts_nobody():
+    memories = InMemoryMemories()
+    memories.fail = RuntimeError("away")
+    b, up = a_brain(FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=6))),
+                    memories)
+    hang_up_on(b, up, "Ruf mich morgen um sechs an, tschüss!", heard=True)
+    assert memories.calls == {}
+
+
+def test_the_app_asks_what_was_agreed_at_the_end(client, learners):
+    sub = uuid4()
+    h = bearer(make_token(sub))
+    assert client.get("/v1/me/next-call", headers=h).json() == {"call": None}
+    at = datetime.now(UTC) + timedelta(hours=20)
+    learners.agreed[sub] = AgreedCall(at, "Wie war das Kino?")
+    call = client.get("/v1/me/next-call", headers=h).json()["call"]
+    assert datetime.fromisoformat(call["at"]) == at
+    assert call["question_de"] == "Wie war das Kino?"
+    learners.agreed[sub] = AgreedCall(datetime.now(UTC) - timedelta(minutes=1))
+    assert client.get("/v1/me/next-call", headers=h).json() == {"call": None}
+    assert client.get("/v1/me/next-call").status_code == 401
 
 
 def test_yes_to_the_offer_never_reads_as_a_question_about_mistakes():

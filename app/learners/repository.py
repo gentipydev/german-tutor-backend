@@ -2,6 +2,7 @@
 safe to use from a long-lived WebSocket: reads without a transaction
 (app/core/db.py `read_only`), writes in one."""
 
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
 from uuid import UUID
@@ -28,6 +29,15 @@ _WRITABLE = (
 )
 
 
+@dataclass(frozen=True)
+class AgreedCall:
+    """The next call as the two agreed on it: when, and what the tutor opens
+    with, once that is written."""
+
+    at: datetime
+    question: str | None = None
+
+
 class LearnerRepository(Protocol):
     async def get_or_create(self, user: AuthUser) -> Learner: ...
     async def update(self, learner_id: UUID, patch: LearnerPatch, *,
@@ -37,6 +47,9 @@ class LearnerRepository(Protocol):
         learner made it). With `idem`, done once: the same key answers with
         the stored result (app/core/idempotency.py)."""
     async def history(self, learner_id: UUID) -> History: ...
+    async def just_agreed(self, learner_id: UUID, now: datetime) -> AgreedCall | None:
+        """The next call they agreed on in their last conversation, if it is
+        still to come."""
     async def delete(self, learner_id: UUID) -> None:
         """The account and all that is theirs; nothing if it is gone already."""
 
@@ -113,6 +126,13 @@ class SqlLearnerRepository:
             offer_call=offers,
         )
 
+    async def just_agreed(self, learner_id: UUID, now: datetime) -> AgreedCall | None:
+        async with self._reads() as db:
+            row = (await db.execute(just_agreed_statement(learner_id))).first()
+        if row is None or row.next_call_at is None or row.next_call_at <= now:
+            return None
+        return AgreedCall(row.next_call_at, row.next_question)
+
     async def delete(self, learner_id: UUID) -> None:
         # Supabase's own row: the sign-in and every table of ours hang on it
         # with "on delete cascade" (tests/test_me.py watches over that).
@@ -148,6 +168,14 @@ def agreed_call_statement(learner_id: UUID):
             .limit(1))
 
 
+def just_agreed_statement(learner_id: UUID):
+    s = TutorSessionRow
+    return (select(s.next_call_at, s.next_question)
+            .where(s.learner_id == learner_id)
+            .order_by(s.started_at.desc())
+            .limit(1))
+
+
 def happened(call_at: datetime, agreed_in: datetime, last: datetime) -> bool:
     """Whether the learner's `last` conversation was the call agreed for
     `call_at` in the one that started at `agreed_in`."""
@@ -169,6 +197,7 @@ class InMemoryLearners:
     def __init__(self, keys: InMemoryKeys | None = None) -> None:
         self.rows: dict[UUID, Learner] = {}
         self.histories: dict[UUID, History] = {}
+        self.agreed: dict[UUID, AgreedCall] = {}  # in their last conversation
         self.deleted: set[UUID] = set()
         self.keys = keys or InMemoryKeys()
 
@@ -195,6 +224,10 @@ class InMemoryLearners:
 
     async def history(self, learner_id: UUID) -> History:
         return self.histories.get(learner_id, History())
+
+    async def just_agreed(self, learner_id: UUID, now: datetime) -> AgreedCall | None:
+        call = self.agreed.get(learner_id)
+        return call if call is not None and call.at > now else None
 
     async def delete(self, learner_id: UUID) -> None:
         self.deleted.add(learner_id)

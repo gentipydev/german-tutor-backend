@@ -47,8 +47,17 @@ def test_the_last_agreed_call_counts_until_it_happens(raw_db, mia, local_session
     assert raw_db.val("select next_call_at from public.tutor_sessions where id = $1",
                       first) is None
 
+    def just(now=NOW):
+        found = asyncio.run(learners.just_agreed(mia, now))
+        return found and (found.at, found.question)
+
+    # What the app asks right after the conversation it was agreed in.
+    assert just() == (at, "Wie war das Kino?")
+    assert just(now=at) is None
+
     third = session(raw_db, mia, at)
     assert agreed() == (None, None)
+    assert just() is None  # their last conversation agreed on none
     raw_db.exec("delete from public.tutor_sessions where id = $1", third)
 
     asyncio.run(memories.plan_call(mia, second, None, NOW))
