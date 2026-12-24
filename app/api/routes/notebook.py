@@ -6,10 +6,13 @@ from typing import Annotated
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from pydantic import BaseModel
 
 from app.api.deps import current_learner
 from app.api.routes.content import Can
 from app.brain.mastery import GRAMMAR_LEVELS
+from app.chat.models import Reason
+from app.chat.repository import ChatRepository, get_chats
 from app.content.topics import ContentCache, follows_path, get_content_cache
 from app.course_state.repository import CourseStateRepository, get_course_state
 from app.grammar.practice import RulePractice
@@ -110,3 +113,16 @@ async def conversation(session_id: UUID, learner: Me, repo: Repo) -> Conversatio
     if data is None:
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not found")
     return rules.conversation_of(data, learner.level, datetime.now(UTC))
+
+
+class Report(BaseModel):
+    reason: Reason
+
+
+@router.post("/notebook/conversations/{session_id}/lines/{seq}/report",
+             status_code=status.HTTP_204_NO_CONTENT)
+async def report(session_id: UUID, seq: int, body: Report, learner: Me,
+                 chats: Annotated[ChatRepository, Depends(get_chats)]) -> None:
+    """The learner reports something the tutor said or wrote ("Antwort melden")."""
+    if not await chats.report(learner.id, session_id, seq, body.reason):
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "no such answer")

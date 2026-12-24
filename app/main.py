@@ -36,6 +36,7 @@ from app.api.routes import (
 from app.brain.llm import text_model_for
 from app.brain.repository import get_memory_repo
 from app.brain.review import get_jobs, spawner, sweep_forever
+from app.chat.repository import close_quiet_forever, get_chats
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
@@ -106,8 +107,13 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     if {"facts", "appointments"} & {*settings.features, *settings.features_early}:
         facts = app.dependency_overrides.get(get_facts, get_facts)()
         expiring = asyncio.create_task(forget_expired_forever(facts))
+    closing = None
+    if "chat" in {*settings.features, *settings.features_early}:
+        chats = app.dependency_overrides.get(get_chats, get_chats)()
+        closing = asyncio.create_task(close_quiet_forever(
+            chats, timedelta(hours=settings.chat_quiet_hours)))
     yield
-    for task in (sweeper, checking, forgetting, expiring):
+    for task in (sweeper, checking, forgetting, expiring, closing):
         if task is not None:
             task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
