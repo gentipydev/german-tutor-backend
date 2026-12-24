@@ -11,7 +11,7 @@
 
 import asyncio
 import logging
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from typing import Protocol
@@ -23,7 +23,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.models import SessionFindingRow
 from app.brain.repository import learner_lock
-from app.chat.models import AnswerReportRow, Kept, Line, Reason, Shown, Talk
+from app.chat.models import AnswerReportRow, Kept, Line, Reason, Shown, Speaker, Talk
 from app.core.db import get_sessionmaker, read_only
 from app.core.idempotency import Idem, InMemoryKeys, KeyReused, claim, remember, stored_statement
 from app.learners.schemas import Learner
@@ -79,16 +79,20 @@ class ChatRepository(Protocol):
 # ---- What the key keeps ---------------------------------------------------------------
 
 def stored(kept: Kept) -> dict:
-    def line(x: Line) -> dict:
-        return {"seq": x.seq, "text": x.text, "at": x.at.isoformat()}
-    return {"session": str(kept.session_id), "message": line(kept.message),
-            "answer": line(kept.answer)}
+    """Where the message and its answer are, never their words: those are forgotten with
+    the conversation (app/sessions/forget.py), and a key may stay much longer."""
+    return {"session": str(kept.session_id), "message": kept.message.seq,
+            "answer": kept.answer.seq}
 
 
-def kept_of(result: dict) -> Kept:
-    def line(name: str, speaker) -> Line:
-        x = result[name]
-        return Line(x["seq"], speaker, x["text"], datetime.fromisoformat(x["at"]))
+def kept_of(result: dict, lines: Iterable[Line]) -> Kept:
+    """What a key's row points at, with the conversation's lines as they are now (one
+    that is forgotten has no words left)."""
+    at = {x.seq: x for x in lines}
+
+    def line(name: str, speaker: Speaker) -> Line:
+        seq = result[name]
+        return at.get(seq) or Line(seq, speaker, "", datetime.now(UTC))
     return Kept(UUID(result["session"]), line("message", "learner"), line("answer", "tutor"))
 
 
@@ -108,6 +112,13 @@ def lines_statement(session_id: UUID):
     t = SessionTurnRow
     return (select(t.seq, t.speaker, t.text, t.created_at)
             .where(t.session_id == session_id).order_by(t.seq))
+
+
+def kept_statement(learner_id: UUID, result: dict):
+    s, t = TutorSessionRow, SessionTurnRow
+    return (lines_statement(UUID(result["session"])).join(s, s.id == t.session_id)
+            .where(s.learner_id == learner_id,
+                   t.seq.in_((result["message"], result["answer"]))))
 
 
 def written_statement(learner_id: UUID, since: datetime):
@@ -205,11 +216,16 @@ class SqlChats:
     async def kept(self, idem: Idem) -> Kept | None:
         async with self._reads() as db:
             row = (await db.execute(stored_statement(idem))).first()
-        if row is None:
-            return None
-        if row.fingerprint != idem.fingerprint:
-            raise KeyReused(idem.key)
-        return kept_of(row.response) if row.response is not None else None
+            if row is None:
+                return None
+            if row.fingerprint != idem.fingerprint:
+                raise KeyReused(idem.key)
+            return await self._kept(db, idem, row.response) if row.response else None
+
+    @staticmethod
+    async def _kept(db: AsyncSession, idem: Idem, result: dict) -> Kept:
+        rows = (await db.execute(kept_statement(idem.learner_id, result))).all()
+        return kept_of(result, (Line(*x) for x in rows))
 
     async def keep(self, learner: Learner, new: NewLines, idem: Idem, now: datetime, *,
                    model: str, review: bool) -> Kept:
@@ -217,7 +233,7 @@ class SqlChats:
         async with self._sessions() as db, db.begin():
             await db.execute(learner_lock(learner.id))
             if (result := await claim(db, idem)) is not None:
-                return kept_of(result)
+                return await self._kept(db, idem, result)
             session_id = await db.scalar(select(s.id).where(
                 s.id == new.talk.id, s.learner_id == learner.id, _is_open())
                 .with_for_update())
@@ -306,14 +322,18 @@ class InMemoryChats:
         fingerprint, result = self.keys.rows.get((idem.learner_id, idem.key), (None, None))
         if fingerprint not in (None, idem.fingerprint):
             raise KeyReused(idem.key)
-        return kept_of(result) if result is not None else None
+        return self._kept(result) if result is not None else None
+
+    def _kept(self, result: dict) -> Kept:
+        found = self.talks.get(UUID(result["session"]))
+        return kept_of(result, found.talk.lines if found else ())
 
     async def keep(self, learner: Learner, new: NewLines, idem: Idem, now: datetime, *,
                    model: str, review: bool) -> Kept:
         if self.fail:
             raise self.fail
         if (result := self.keys.claim(idem)) is not None:
-            return kept_of(result)
+            return self._kept(result)
         mine = self._open(learner.id)
         if mine is None or mine.talk.id != new.talk.id:
             if mine is not None:

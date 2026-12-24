@@ -168,8 +168,13 @@ def test_no_words_of_theirs_reach_the_log(mia, model, caplog):
 
 # ---- What is theirs, and how much ----------------------------------------------------
 
-def test_off_means_nothing_of_it_is_there(chat_client, learners, mia):
+def test_off_means_nothing_of_it_is_there(chat_client, learners, mia, chats):
+    answer = mia.told("Hallo!")["done"]["answer"]
     app.dependency_overrides[get_settings] = lambda: settings()
+    url = f"/v1/notebook/conversations/{answer['conversation']}/lines/{answer['seq']}/report"
+    assert mia.client.post(url, json={"reason": "wrong"},
+                           headers=mia.headers).status_code == 404
+    assert chats.reports == {}
     assert mia.client.get("/v1/me/chat", headers=mia.headers).status_code == 404
     assert mia.send("Hallo!").status_code == 404
     asked = mia.client.get("/v1/bootstrap?can=chat", headers=mia.headers).json()
@@ -197,6 +202,14 @@ def test_nobody_reads_or_reports_anothers(chat_client, learners, mia, chats):
     assert chats.reports == {}
     # The same key is another message with somebody else.
     assert len(ben.told("Guten Tag!", key="message-1")) and len(ben.page()["lines"]) == 2
+
+
+def test_a_key_keeps_none_of_their_words(mia, chats):
+    """Its row may stay much longer than the conversation's words."""
+    mia.told("Mein Bruder heißt Arben.", key="message-1")
+    (_, result), = chats.keys.rows.values()
+    assert sorted(result) == ["answer", "message", "session"]
+    assert (result["message"], result["answer"]) == (0, 1)
 
 
 def test_an_answer_is_reported_once(mia, chats):

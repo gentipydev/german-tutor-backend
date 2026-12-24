@@ -8,7 +8,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 
-from app.api.deps import current_learner
+from app.api.deps import current_learner, only_if_on
 from app.api.routes.content import Can
 from app.brain.mastery import GRAMMAR_LEVELS
 from app.chat.models import Reason
@@ -120,7 +120,8 @@ class Report(BaseModel):
 
 
 @router.post("/notebook/conversations/{session_id}/lines/{seq}/report",
-             status_code=status.HTTP_204_NO_CONTENT)
+             status_code=status.HTTP_204_NO_CONTENT,
+             dependencies=[Depends(only_if_on("chat"))])
 async def report(session_id: UUID, seq: int, body: Report, learner: Me,
                  chats: Annotated[ChatRepository, Depends(get_chats)]) -> None:
     """The learner reports something the tutor said or wrote ("Antwort melden")."""

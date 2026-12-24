@@ -182,7 +182,7 @@ def test_an_answer_is_reported_with_its_words(raw_db, local_sessions, two):
 
     async def scenario() -> None:
         kept = await keep(chats, mia, new_talk(), "Hallo!", "Der Auto ist schön.",
-                          at=NOW - timedelta(days=40))
+                          at=NOW - timedelta(days=40), key="message-1")
         at = kept.session_id
         assert await chats.report(ben.id, at, 1, "wrong") is False
         assert await chats.report(mia.id, at, 0, "wrong") is False  # their own message
@@ -193,6 +193,10 @@ def test_an_answer_is_reported_with_its_words(raw_db, local_sessions, two):
         # nothing is left on the page, the report stays.
         await SqlTranscripts(local_sessions).forget(NOW, timedelta(days=30))
         assert (await chats.shown(mia.id, NICO)).lines == ()
+        # Its key only knew where they were: it brings none of them back.
+        again = await chats.kept(idem(mia, "message-1", "Hallo!"))
+        assert (again.message.seq, again.answer.seq) == (0, 1)
+        assert (again.message.text, again.answer.text) == ("", "")
 
     asyncio.run(scenario())
     assert raw_db.rows("select reason, answer from public.answer_reports "
