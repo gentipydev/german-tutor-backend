@@ -426,6 +426,9 @@ class Watched:
         self.t.upstream(raw)
         self.brain.observe(raw)
 
+    def on_app(self, event: dict) -> None:
+        self.brain.on_app(event)
+
     async def detach(self) -> None:
         await self.brain.detach()
 
