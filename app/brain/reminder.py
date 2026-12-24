@@ -44,6 +44,10 @@ _LEAVING = re.compile(
     r"(?:schön|nett|gut|toll)\b|\bi (?:have|need) to go\b", re.IGNORECASE)
 
 
+def is_leaving(text: str) -> bool:
+    return _LEAVING.search(text) is not None
+
+
 @dataclass(frozen=True)
 class ReminderRules:
     exam_after: int = 4  # times the learner has spoken
@@ -107,7 +111,7 @@ class Reminder:
         spoken = sum(t.speaker == "learner" for t in self.brain.turns) + (
             now.speaker == "learner" and now not in self.brain.turns)
         if self.next_call and theirs and spoken > self.rules.call_after and (
-                _LEAVING.search(now.text)):
+                is_leaving(now.text)):
             self.next_call = False
             self.exam = None  # too late for that
             self._remind(NEXT_CALL)

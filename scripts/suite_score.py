@@ -53,6 +53,11 @@ thing are one time; coming back to it later is a second.
 two, until its card has reached the phone. Words said more than twelve seconds before
 aren't counted.
 
+**A silent note** isn't silent if his next words give it away (`LEAK_AFTER_WHISPER` in
+scripts/brain_probe.py), or if he speaks up within 1.5 s of it while both were quiet and
+he had answered already. Each note is listed with his next two turns: whether he did what it asks is for a person to
+read.
+
 **Help** (`--can help`) is there after: from the tap until the words have reached the
 phone. **He says an answer right** if he says exactly its words and then nothing for
 three seconds. **He is slower** by his letters per second, pauses within a turn
@@ -79,6 +84,7 @@ AFTER_A_PAUSE_S = 1.0
 TOGETHER_S = 0.3
 STOPS_WITHIN_S = 1.5
 CARD_WITHIN_S = 3.0
+LONG_TURN = 25  # words; app/brain/check_in.py tells him from there on
 CARD_LOOKS_BACK_S = 12.0  # a word said longer ago is another matter
 SAME_SOUND_S = 0.7  # quiet for less than this: still the same thing he is saying
 
@@ -171,6 +177,9 @@ class Counts:
     dollars: float = 0.0
     failed: int = 0
     cards: list[float] = field(default_factory=list)  # from a word to its card
+    turns: list[int] = field(default_factory=list)  # his words in each of his turns
+    silent_notes: int = 0
+    not_silent: int = 0
     notes: list[str] = field(default_factory=list)
 
 
@@ -220,6 +229,7 @@ def count(run: dict, c: Counts) -> None:
     _stops(run, c, where)
     _cards(run, c)
     _words(run, c)
+    _silent(run, c, where)
     if run["talk"] == talks.JOBS.name:
         _jobs(run, c, where)
     _help(run, c, where)
@@ -404,6 +414,26 @@ def _words(run: dict, c: Counts) -> None:
     for counts, pair in ((c.spoken, (his, his + theirs)), (c.recognised, (got, theirs))):
         old = counts.setdefault(run["talk"], [0, 0])
         counts[run["talk"]] = [old[0] + pair[0], old[1] + pair[1]]
+
+
+def _silent(run: dict, c: Counts, where: str) -> None:
+    """The silent notes he got, and what he said next: whether he did what one asks is
+    for a person to read."""
+    turns = turns_of(run)
+    c.turns += [n for x in turns if (n := len(words(x["said"])))]
+    for x in (run.get("whisper_checks") or {}).get("whispers", []):
+        there = x["at"] + x["acked_after_s"]
+        asked = max((y["end"] for y in run["lines"] if y["end"] and y["end"] <= there), default=0)
+        answered = any(asked < at <= there for at, _ in run["said"])
+        c.not_silent += bool(x["leaks"] or (x["triggered"] and answered))
+    for note in run.get("ours", []):
+        if note["type"] != "session.thinking.append" or note.get("delegation_id"):
+            continue
+        c.silent_notes += 1
+        then = [x["said"] for x in turns if x["from"] >= note["at"] and x["said"]][:2]
+        text = note["content"].removeprefix("Background note for you only; do not mention it. ")
+        c.notes.append(f"{where}: silent note at {note['at']:.0f} s: {text!r} His next turns: "
+                       + (" | ".join(then) or "none"))
 
 
 def _jobs(run: dict, c: Counts, where: str) -> None:
@@ -593,6 +623,11 @@ def rows(c: Counts) -> list[Row]:
             value=accent_value),
         _card_row(c.cards),
         Row("His share of all words", share, value=share_value),
+        Row("His words in a turn (median)", f"{statistics.median(c.turns):.0f} "
+            f"({sum(n > LONG_TURN for n in c.turns)} of {len(c.turns)} over {LONG_TURN})"
+            if c.turns else "–", value=statistics.median(c.turns) if c.turns else None),
+        _share("Silent notes he read out or spoke up at", c.not_silent, c.silent_notes, "never",
+               lambda x: x == 0),
         Row("Talks that broke off", str(c.failed), "0", c.failed == 0, c.failed),
         Row("Minutes and cost", f"{c.seconds / 60:.1f} min, ${c.dollars:.2f}", value=c.dollars),
     ]

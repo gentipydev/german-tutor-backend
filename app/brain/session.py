@@ -141,6 +141,7 @@ class LiveSessionBrain:
         self.coach_rules = coach
         self.coach = CoachState()
         self.whispers: list[dict] = []  # what was whispered, for the probe and logs
+        self.noted_at: float | None = None  # when the last silent note went out
         self.tasks = Tasks("brain")
         self._delegations: set[asyncio.Task] = set()  # being answered
         self._writing: asyncio.Task | None = None  # the next call's question
@@ -265,7 +266,20 @@ class LiveSessionBrain:
 
     async def to_tutor(self, event: dict) -> str | None:
         """One of our events for GPT-Live (for the parts); None: he has gone."""
+        if event["type"] == "session.thinking.append":
+            self.noted_at = self.clock()
         return await self._send(event) if self._send is not None else None
+
+    def may_note(self, gap: float) -> bool:
+        """Whether a silent note may go out that can as well wait: none while the desk
+        answers him, and none so soon after another one."""
+        return (self.desk is not None and not self.desk.busy
+                and (self.noted_at is None or self.clock() - self.noted_at >= gap))
+
+    def note_to_tutor(self, text: str, what: str) -> None:
+        """A silent note (for the parts), counted from now on and not only once it is sent."""
+        self.noted_at = self.clock()
+        self.tasks.spawn(self.to_tutor(thinking(None, text)), what)
 
     async def to_app(self, event: dict) -> None:
         if self.settings.brain_app_events and self._send_app is not None:
@@ -479,6 +493,8 @@ class LiveSessionBrain:
         if self.desk is None or self.desk.busy:
             return
         now = self.clock()
+        if self.noted_at is not None:  # another's note: the coach keeps its distance, too
+            self.coach.last_at = max(self.coach.last_at or 0.0, self.noted_at)
         whisper = next_whisper(a, learner=self.learner, memory=self.memory,
                                today=self.today, state=self.coach, now=now,
                                rules=self.coach_rules, mission=self.mission)
@@ -491,7 +507,7 @@ class LiveSessionBrain:
         if self.desk is None or self.desk.busy or self._send is None:
             self.whispers.append({"kind": w.kind, "key": w.key, "held": "desk busy"})
             return
-        event_id = await self._send(thinking(None, w.text))
+        event_id = await self.to_tutor(thinking(None, w.text))
         self.whispers.append({"kind": w.kind, "key": w.key, "text": w.text,
                               "event_id": event_id, "at": self.clock()})
         self._note(f"BRAIN whisper {event_id}: {w.text}")
