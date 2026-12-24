@@ -30,6 +30,10 @@ class ModelFailed(Exception):
     """The model gave nothing usable (a refusal, or no parsed output)."""
 
 
+class ModelRefused(ModelFailed):
+    """It won't write an answer to this."""
+
+
 @dataclass(frozen=True)
 class Usage:
     model: str
@@ -89,8 +93,10 @@ class WritingModel(Protocol):
         timeout: float,
         cache_key: str | None = None,
     ) -> AsyncIterator[str]:
-        """The answer, piece by piece as it is written. Raises ModelFailed if
-        it breaks off or none comes, TimeoutError if it takes too long."""
+        """The answer, piece by piece as it is written. Raises ModelRefused if the
+        model won't, ModelFailed if it breaks off or none comes, TimeoutError if it
+        takes too long. (`timeout` counts the reader's own time between two pieces,
+        too: whoever reads must not wait for anything there.)"""
 
 
 class OpenAITextModel:
@@ -130,7 +136,6 @@ class OpenAITextModel:
             raise ModelFailed(f"{model} gave no parsed output")
         return Parsed(value, usage_of(response, model), time.monotonic() - began)
 
-
     async def write(
         self,
         *,
@@ -161,8 +166,9 @@ class OpenAITextModel:
                         yield event.delta
                     elif event.type == "response.completed":
                         return
-                    elif event.type in ("response.failed", "response.incomplete",
-                                        "response.refusal.delta", "error"):
+                    elif event.type == "response.refusal.delta":
+                        raise ModelRefused(f"{model} refused")
+                    elif event.type in ("response.failed", "response.incomplete", "error"):
                         raise ModelFailed(f"{model} broke off: {event.type}")
         raise ModelFailed(f"{model} never finished its answer")
 
