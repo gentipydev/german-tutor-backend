@@ -1,0 +1,85 @@
+{
+  "exam": "dtz",
+  "tasks": [
+    {
+      "id": "geburtstag",
+      "set": 1,
+      "to": "Frau Yilmaz",
+      "situation": "Ihre Kollegin, Frau Yilmaz, feiert am Samstag ihren Geburtstag und hat Sie eingeladen. Sie können aber erst später kommen.",
+      "write": "Schreiben Sie ihr eine E-Mail.",
+      "points": ["Dank für die Einladung", "Warum Sie später kommen", "Was Sie mitbringen", "Der Weg zu ihr"]
+    },
+    {
+      "id": "kurs",
+      "set": 1,
+      "to": "Frau Berger",
+      "situation": "Sie besuchen einen Deutschkurs. Nächste Woche können Sie zwei Tage nicht zum Unterricht kommen.",
+      "write": "Schreiben Sie an Ihre Kursleiterin, Frau Berger.",
+      "points": ["Grund für Ihr Schreiben", "Warum Sie nicht kommen können", "Hausaufgaben", "Wann Sie wieder da sind"]
+    },
+    {
+      "id": "pakete",
+      "set": 2,
+      "to": "Herr Nowak",
+      "situation": "Sie fahren für zwei Wochen zu Ihrer Familie. In dieser Zeit kommen Pakete für Sie an. Ihr Nachbar, Herr Nowak, ist meistens zu Hause.",
+      "write": "Schreiben Sie ihm eine Nachricht.",
+      "points": ["Wann Sie weg sind", "Ihre Bitte", "Wie er Sie erreichen kann", "Wie Sie sich bedanken möchten"]
+    },
+    {
+      "id": "jacke",
+      "set": 2,
+      "to": "Kundenservice",
+      "situation": "Sie haben im Internet eine Winterjacke bestellt und schon bezahlt. Gestern ist das Paket gekommen, aber die Jacke hat die falsche Größe.",
+      "write": "Schreiben Sie an den Kundenservice der Firma.",
+      "points": ["Was Sie bestellt haben", "Was nicht stimmt", "Was Sie möchten", "Bis wann Sie eine Antwort brauchen"]
+    },
+    {
+      "id": "ausflug",
+      "set": 3,
+      "to": "Frau Hansen",
+      "situation": "Die Klasse Ihres Sohnes macht im Mai einen Ausflug in den Zoo. Die Lehrerin, Frau Hansen, sucht Eltern, die mitkommen.",
+      "write": "Schreiben Sie ihr eine E-Mail.",
+      "points": ["Warum Sie gern mitkommen", "Wann Sie Zeit haben", "Wie Sie helfen können", "Eine Frage zum Ausflug"]
+    },
+    {
+      "id": "laerm",
+      "set": 3,
+      "to": "Frau Krüger",
+      "situation": "In Ihrem Haus ist es seit einigen Wochen nachts sehr laut. Sie haben schon mit den Nachbarn gesprochen, aber es hat sich nichts geändert.",
+      "write": "Schreiben Sie an die Hausverwaltung, Frau Krüger.",
+      "points": ["Grund für Ihr Schreiben", "Wann es laut ist", "Warum das ein Problem für Sie ist", "Was die Hausverwaltung tun soll"]
+    },
+    {
+      "id": "umzug",
+      "set": 4,
+      "to": "Daniel",
+      "situation": "Am Monatsende ziehen Sie in eine neue Wohnung. Ihr Freund Daniel hat gefragt, ob er helfen kann.",
+      "write": "Schreiben Sie ihm eine E-Mail.",
+      "points": ["Dank für das Angebot", "Tag und Uhrzeit", "Wobei er helfen kann", "Essen und Trinken"]
+    },
+    {
+      "id": "arbeitszeit",
+      "set": 4,
+      "to": "Herr Lindner",
+      "situation": "Sie arbeiten in einem Supermarkt. Ihre Tochter kommt bald in den Kindergarten. Deshalb möchten Sie zu anderen Zeiten arbeiten.",
+      "write": "Schreiben Sie an Ihren Chef, Herrn Lindner.",
+      "points": ["Grund für Ihr Schreiben", "Welche Arbeitszeiten gut für Sie sind", "Ab wann", "Vorschlag für ein Gespräch"]
+    },
+    {
+      "id": "schwimmkurs",
+      "set": 5,
+      "to": "Herr Aydin",
+      "situation": "Der Sportverein in Ihrem Stadtteil bietet einen Schwimmkurs für Erwachsene an. Sie möchten mitmachen.",
+      "write": "Schreiben Sie an den Trainer, Herrn Aydin.",
+      "points": ["Warum Sie den Kurs machen möchten", "Wie gut Sie schwimmen können", "Wann Sie Zeit haben", "Fragen zum Preis"]
+    },
+    {
+      "id": "fahrrad",
+      "set": 5,
+      "to": "Frau Sommer",
+      "situation": "Letzte Woche hat eine Werkstatt Ihr Fahrrad repariert. Seit gestern funktioniert die Bremse wieder nicht.",
+      "write": "Schreiben Sie an die Chefin der Werkstatt, Frau Sommer.",
+      "points": ["Wann Sie in der Werkstatt waren", "Was jetzt kaputt ist", "Wofür Sie das Fahrrad brauchen", "Was Sie von der Werkstatt erwarten"]
+    }
+  ]
+}
