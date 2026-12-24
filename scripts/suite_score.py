@@ -30,6 +30,9 @@ justified, if he "corrects" a sentence into the very same words.
 **An answer begins** with his first sound after the learner's last sound. Lines that
 cut in, and lines he spoke into, are left out; looking something up is not.
 
+**A talk broke off** if it came to no proper end: a fault of the server's, a lost
+connection. Only that is counted of it, for the rest would be about the connection.
+
 **He opens the call** if he is heard before the learner says anything.
 
 **A gap is survived** if the phone gets back into the same call after ten seconds
@@ -171,14 +174,28 @@ def key_of(run: dict) -> dict[str, talks.Say]:
     return out
 
 
+def broke_off(run: dict) -> str | None:
+    """Why a talk came to no proper end; None: it did."""
+    if run["route_error"]:
+        return str(run["route_error"])
+    if not run["lines"]:
+        return "nothing was said"
+    return None if run["closed"] else "the connection was lost"
+
+
 def count(run: dict, c: Counts) -> None:
-    c.calls += 1
     c.seconds += run["billed_seconds"] or 0
     c.dollars += run["cost_live_usd"] + sum(run["text_models"]["cost_usd"].values())
     where = run["run"]
-    if run["route_error"] or not run["lines"]:
+    if why := broke_off(run):
         c.failed += 1
-        c.notes.append(f"{where}: BROKE OFF, {run['route_error'] or 'nothing was said'}")
+        c.notes.append(f"{where}: BROKE OFF after {len(run['lines'])} lines, {why}. "
+                       "Nothing else of it is counted: run it again")
+        return
+    c.calls += 1
+    for at, seconds in run.get("stalls", ()):
+        c.notes.append(f"{where}: THE CONNECTION STALLED at {at:.0f} s for {seconds:.1f} s: "
+                       "what is counted near it says nothing about him")
     c.opened += run["greeted"]
     if not run["greeted"]:
         c.notes.append(f"{where}: he didn't open the call")

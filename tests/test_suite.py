@@ -46,7 +46,7 @@ def run_of(talk: talks.Talk, lines: list[dict], **more) -> dict:
     lines = [x | {"text": says[x["name"]].text} for x in lines]
     return {
         "run": f"{talk.name}_1", "talk": talk.name, "lines": lines, "route_error": None,
-        "greeted": True, "billed_seconds": 60.0, "cost_live_usd": 0.05,
+        "closed": {"reason": "close_requested", "at": 60.0}, "greeted": True, "billed_seconds": 60.0, "cost_live_usd": 0.05,
         "text_models": {"cost_usd": {"small": 0.001}},
         "heard": {x["name"]: says[x["name"]].text for x in lines},
         "talked_over": [], "analysed": [], "loud": [], "delegations": [], "gaps": [],
@@ -62,6 +62,20 @@ def counted(run: dict) -> score.Counts:
 
 def over(line_name: str, after: float) -> dict:
     return {"line": line_name, "after_s": after, "for_s": 0.4, "said": "Mhm."}
+
+
+def test_a_talk_that_broke_off_counts_as_that_and_for_nothing_else():
+    lines = [line("P1", 10, 15, pauses=[(11, 12.6)])]
+    c = counted(run_of(talks.PAUSES, lines, closed=None, talked_over=[over("P1", 1.5)]))
+    assert (c.failed, c.calls, c.pauses, c.opened) == (1, 0, 0, 0)
+    assert c.seconds == 60.0  # (paid for all the same)
+    assert "BROKE OFF after 1 lines, the connection was lost" in c.notes[0]
+
+
+def test_a_stall_that_heals_is_written_down():
+    c = counted(run_of(talks.PAUSES, [line("P1", 10, 15)], stalls=[[39.2, 9.1]]))
+    assert c.failed == 0 and c.calls == 1
+    assert "STALLED at 39 s for 9.1 s" in c.notes[0]
 
 
 def test_a_pause_is_interrupted_once_whatever_he_says_in_it():

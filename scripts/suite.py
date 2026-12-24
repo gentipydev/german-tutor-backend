@@ -106,9 +106,10 @@ async def main(args: argparse.Namespace) -> int:
         (folder / "run.json").write_text(
             json.dumps(run, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
         used += run["cost_live_usd"]
-        broke += bool(run["route_error"])
+        broken = suite_score.broke_off(run)
+        broke += broken is not None
         print(f"  {run['model']} {len(run['lines'])} lines, {run['billed_seconds']} s"
-              f"{', BROKE OFF: ' + str(run['route_error']) if run['route_error'] else ''}",
+              f"{', BROKE OFF: ' + broken if broken else ''}",
               flush=True)
         if not run["billed_seconds"] and run["route_error"]:
             print("The first word never came: is the OPENAI_API_KEY a real one?")

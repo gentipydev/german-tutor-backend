@@ -40,6 +40,7 @@ from app.topics.repository import InMemoryTopics  # noqa: E402
 from app.tutor.registry import tutor_named  # noqa: E402
 
 GAP_S = 10.0  # how long the connection is gone
+STALL_S = 1.0  # no sound from GPT-Live for so long: the connection stalls
 GAP_AFTER_S = 1.0  # ... from so long after he began to speak
 CUT_IN_AFTER_S = 1.5  # they speak into his turn this long after it began
 READS_S = 1.5  # they read the help this long
@@ -149,6 +150,8 @@ class Phone:
         self._next_tick: float | None = None
         self._done = False
         self._closing_since: float | None = None
+        self._sound_at: float | None = None  # when his last packet of sound came
+        self.stalls: list[list[float]] = []  # [from, for how long]
 
     # ---- What it hears -------------------------------------------------------
 
@@ -156,6 +159,13 @@ class Phone:
         if '"call.line"' in raw:
             self.line_id = json.loads(raw)["id"]
         self.t.to_app(raw)
+        if '"session.output_audio.delta"' in raw:
+            # GPT-Live sends sound all the time, silence too. When none comes, it is
+            # the connection (and not one of the test's own gaps: see `_goes_away`).
+            now, last = self.t.now(), self._sound_at
+            if last is not None and now - last >= STALL_S:
+                self.stalls.append([round(last, 2), round(now - last, 2)])
+            self._sound_at = now
         if '"tutor.help"' in raw:
             self._help_came(json.loads(raw))
 
@@ -347,7 +357,7 @@ class Phone:
 
     def is_back(self) -> None:
         self.t.gaps[-1]["to"] = self._ref = self.t.now()
-        self._next_tick = None
+        self._next_tick = self._sound_at = None
 
 
 def _microphone(chunk: bytes) -> str:
@@ -450,7 +460,7 @@ async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path
         "loud": [round(x, 3) for x in t.loud], "gaps": t.gaps,
         "ahead_s": round(t.ahead, 2),
         "said": [(round(at, 2), x) for at, x in t.tutor_text],
-        "app_events": t.app_events, "taps": phone.taps,
+        "app_events": t.app_events, "taps": phone.taps, "stalls": phone.stalls,
         "text_models": {"calls": texts.calls,
                         "cost_usd": {k: round(v, 5) for k, v in texts.cost.items()}},
     }
