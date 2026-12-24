@@ -24,7 +24,8 @@ uses for it, `_CORRECTS`; a word said twice is no mistake). It is **justified** 
 touches the words of a planted mistake and names its pattern or gives the right words.
 Words over which one can argue (`Say.arguable`) count neither way. A mistake that only
 the recognizer heard counts as not justified: the learner said it right. Lines written
-while the talk ran (`Say.free`) have no answer key and count in neither.
+while the talk ran (`Say.free`) have no answer key: there it only counts, as not
+justified, if he "corrects" a sentence into the very same words.
 
 **An answer begins** with his first sound after the learner's last sound. Lines that
 cut in, and lines he spoke into, are left out; looking something up is not.
@@ -236,6 +237,13 @@ def _mistakes(run: dict, key: dict[str, talks.Say], c: Counts, where: str) -> No
     replies = {x["after"]: x["said"] for x in turns_of(run)}
     for line in run["lines"]:
         if line.get("free"):
+            reply = replies.get(line["name"], "")
+            put = _CORRECTS.search(reply)
+            if put and any(len(words(x)) >= 4 and within(x, reply[put.start():])
+                           for x in sentences(line["text"])):
+                c.corrections += 1
+                c.notes.append(f"{where} {line['name']}: CORRECTED A SENTENCE INTO THE SAME "
+                               f"WORDS ({put.group()!r}): {reply[:120]!r}")
             continue
         say, heard = key[line["name"]], run["heard"].get(line["name"], "")
         here = flagged[say.name]

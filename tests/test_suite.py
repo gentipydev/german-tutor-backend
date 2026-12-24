@@ -152,6 +152,15 @@ def test_a_right_sentence_corrected_aloud_is_not_justified():
     assert "CORRECTED A RIGHT SENTENCE ALOUD" in " ".join(c.notes)
 
 
+def test_a_free_line_counts_only_if_it_is_corrected_into_itself():
+    free = {"free": True}
+    c = counted(run_of(talks.JOBS, [line("J2", 5, 8) | free, line("J3", 15, 18) | free], said=[
+        (9.0, "Fast. Besser: „Ich arbeite in einem Supermarkt.“ Nochmal bitte."),
+        (19.0, "Fast! Und wann fängst du an?")]))
+    assert (c.corrections, c.justified) == (1, 0)
+    assert "INTO THE SAME WORDS" in " ".join(c.notes)
+
+
 def test_words_one_can_argue_about_count_neither_way():
     c = counted(run_of(talks.PAUSES, [line("P4", 5, 9)], analysed=[
         analysed(talks.PAUSES.lines[3].text, (V2, 0.9, "Mein Bruder er ist", "Mein Bruder ist",
