@@ -495,6 +495,7 @@ def test_stumbling_is_not_a_mistake(corrections):
     first "in" (2026-12-22)."""
     text = instructions_for(learner(preferences=Preferences(corrections=corrections)))
     assert "A word said twice or a sentence begun again is the learner thinking" in text
+    assert "never ask them to say a right sentence again" in text
 
 
 @pytest.mark.parametrize("level", [CefrLevel.A1, CefrLevel.C1])

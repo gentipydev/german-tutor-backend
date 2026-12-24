@@ -163,6 +163,11 @@ _RECAST = ("Correct important mistakes by recasting: say their sentence back "
            "correctly, then carry on.")
 _STUMBLING = ("A word said twice or a sentence begun again is the learner thinking, "
               "not a mistake: never correct it.")
+# Told only how to correct, he said "Fast. Besser: ..." to sentences that were right
+# and gave them back word for word (scripts/suite.py on main, 2026-12-24).
+_WAS_RIGHT = ("Before you correct, check that something really was wrong. If their "
+              "sentence was right, answer what they said: no \"Fast\", no \"Besser\", "
+              "and never ask them to say a right sentence again.")
 
 
 # With the brain (app/brain/): what to hand to the backend, and how to use what
@@ -675,6 +680,7 @@ def _teaching(learner: Learner, mission: bool = False) -> str:
         f"- {amount}",
         f"- {_corrections(learner, mission)}",
         f"- {_STUMBLING}",
+        f"- {_WAS_RIGHT}",
         *(f"- {_STYLES[s]}" for s in _styles(learner)),
     ]) + "\n"
 
