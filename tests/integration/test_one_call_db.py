@@ -71,6 +71,26 @@ def test_the_database_counts_the_week_and_the_day_as_the_rules_say(raw_db, mia, 
     assert a.today_seconds == (150 if week.starts == week.day_starts else 50)
 
 
+def test_writing_uses_no_minutes_and_no_call_ends_it(raw_db, mia, log):
+    """Neither while they write nor afterwards, however long it was."""
+    week = week_of(mia, NOW)
+    write = ("insert into public.tutor_sessions (learner_id, started_at, ended_at, model, "
+             "voice, level, mode) values ($1, $2, $3, 'm', 'none', 'A1', 'text') returning id")
+    raw_db.val(write, mia.id, week.day_starts, week.day_starts + timedelta(hours=2))
+    still = raw_db.val(write, mia.id, NOW - timedelta(minutes=2), None)
+    left_open = raw_db.val(write, mia.id, NOW - timedelta(hours=5), None)
+
+    a = asyncio.run(allowance_for(settings(), log, mia, lambda: NOW))
+    assert (a.left_seconds, a.today_seconds) == (600, 0)
+    opened = asyncio.run(opening(log, mia))
+    assert opened.plan.limit_seconds == 600
+    for writing in (still, left_open):
+        assert raw_db.val("select ended_at from public.tutor_sessions where id = $1",
+                          writing) is None
+        assert asyncio.run(log.call(mia.id, writing)) is None
+    assert asyncio.run(log.call(mia.id, opened.session_id)) is not None
+
+
 def test_calls_started_together_leave_one_running(raw_db, mia, log):
     async def together():
         return await asyncio.gather(*(opening(log, mia) for _ in range(8)))
