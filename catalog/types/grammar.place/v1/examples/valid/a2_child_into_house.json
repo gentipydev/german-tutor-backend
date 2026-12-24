@@ -1,0 +1,41 @@
+{
+  "title": "A2: which picture? Both are one word with the preposition: ins, im",
+  "level": "A2",
+  "data": {
+    "thing": "child",
+    "place": "house",
+    "relation": "in",
+    "into": {
+      "de": "Das Kind läuft ins Haus.",
+      "en": "The child runs into the house.",
+      "show": {
+        "sign": "light",
+        "words": [
+          {
+            "at": 3,
+            "word": "in[s]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: in das Haus, ins Haus",
+        "en": "Where to? Accusative: in das Haus, ins Haus"
+      }
+    },
+    "inside": {
+      "de": "Das Kind läuft im Haus.",
+      "en": "The child is running around in the house.",
+      "show": {
+        "sign": "light",
+        "words": [
+          {
+            "at": 3,
+            "word": "i[m]"
+          }
+        ],
+        "de": "Wo? Dativ: in dem Haus, im Haus",
+        "en": "Where? Dative: in dem Haus, im Haus"
+      }
+    },
+    "ask": "picture",
+    "answer": "into"
+  }
+}

@@ -3,7 +3,8 @@ fuller versions of two that are there, and the exercises of both.
 
 - `grammar/<pattern>.json`: a card, as in content/grammar.
 - `practice/<pattern>.jsonl`: its exercises, one piece to a line, as an import
-  reads them (catalog/IMPORT.md).
+  reads them (catalog/IMPORT.md). Without a card beside it: more exercises for
+  a card that is live and stays as it is.
 - `path.json`: where a new card's rule goes on the path (content/path.json).
 
 Nothing that serves, seeds or delivers reads this folder. A new rule's pattern
@@ -39,6 +40,8 @@ class Draft:
     card: RepoCard
     practice: tuple[Json, ...]  # its lines, read
     lines: tuple[str, ...]  # the same as they stand in the file
+    # Only exercises: the card is the live one, as it is.
+    more: bool = False
 
     @property
     def key(self) -> str:
@@ -46,7 +49,8 @@ class Draft:
 
     @property
     def new(self) -> bool:
-        """A rule that has no card yet; else a fuller version of one."""
+        """A rule that has no card yet; else a fuller version of one, or more
+        exercises for one (`more`)."""
         return self.key in DRAFTS
 
 
@@ -67,6 +71,18 @@ def drafts(root: Path = CONTENT) -> tuple[Draft, ...]:
         lines = tuple((root / FOLDER / "practice" / f"{raw['pattern_key']}.jsonl")
                       .read_text(encoding="utf-8").splitlines())
         out.append(Draft(card_of(raw, n), tuple(json.loads(line) for line in lines), lines))
+    # Exercises alone: for the card that is live.
+    cards = {d.key for d in out}
+    for file in sorted((root / FOLDER / "practice").glob("*.jsonl")):
+        key = file.name.removesuffix(".jsonl")
+        if key in cards:
+            continue
+        live = root / "grammar" / f"{key}.json"
+        if not live.is_file():
+            raise ValueError(f"{file.name}: exercises for {key!r}, which has no card")
+        lines = tuple(file.read_text(encoding="utf-8").splitlines())
+        out.append(Draft(card_of(json.loads(live.read_text(encoding="utf-8")), len(out)),
+                         tuple(json.loads(line) for line in lines), lines, more=True))
     return tuple(out)
 
 
@@ -109,6 +125,8 @@ def german(type_: str, data: Json) -> list[str]:
             return [data["options"][0]]
         case "grammar.change":
             return [" ".join(w["t"] for w in data[part]) for part in ("from", "to")]
+        case "grammar.place":
+            return [data[part]["de"] for part in ("into", "inside")]
         case "grammar.scene":
             return [" ".join(w["t"] for w in f["words"]) for f in data["frames"]]
         case "grammar.example":
@@ -188,13 +206,21 @@ def without_mark(source: str, key: str) -> str:
 
 def approve(key: str, root: Path = CONTENT) -> list[str]:
     """Moves a draft to where the content that is live has its files: the card to
-    grammar/, its exercises to practice/, its step to path.json. Files only: what
-    is said back is what is left to do. (The mark in the brain's catalog is
-    `without_mark`'s.)"""
+    grammar/, its exercises to practice/, its step to path.json; exercises alone
+    to the end of practice/. Files only: what is said back is what is left to do.
+    (The mark in the brain's catalog is `without_mark`'s.)"""
     folder = root / FOLDER
     card, practice = folder / "grammar" / f"{key}.json", folder / "practice" / f"{key}.jsonl"
     if not card.is_file():
-        raise ValueError(f"there is no draft {key}")
+        if not practice.is_file() or not (root / "grammar" / card.name).is_file():
+            raise ValueError(f"there is no draft {key}")
+        # More exercises for a card that is live: they come after those it has.
+        (root / "practice").mkdir(exist_ok=True)
+        live = root / "practice" / practice.name
+        before = live.read_text(encoding="utf-8") if live.is_file() else ""
+        live.write_text(before + practice.read_text(encoding="utf-8"), encoding="utf-8")
+        practice.unlink()
+        return [f"content/practice/{practice.name}"]
     order_file, path_file, drafts_file = (
         root / "grammar" / ORDER, root / "path.json", folder / "path.json")
     order = json.loads(order_file.read_text(encoding="utf-8"))

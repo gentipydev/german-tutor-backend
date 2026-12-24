@@ -6,12 +6,15 @@ the new patterns are marked `draft=True` in `app/brain/catalog.py`, which keeps
 them out of everything but the checks on the drafts (`tests/test_drafts.py`
 holds all of that).
 
-Nothing waits at the moment: the first eight were approved on 2026-12-22.
+The first eight were approved on 2026-12-22. What waits now: six exercises of
+the new type `grammar.place` (Wohin oder wo?, two pictures or two words to
+choose from) for the card `case.two_way_preposition`, which stays as it is.
 
 - `grammar/<pattern>.json`: a card, new or a fuller version of one that is live
   (then with the same pieces and ids).
 - `practice/<pattern>.jsonl`: its exercises, one to a line, as an import reads
-  them (`catalog/IMPORT.md`).
+  them (`catalog/IMPORT.md`). Without a card beside it, they are more exercises
+  for the card that is live.
 - `path.json`: where each new rule goes on the grammar path.
 
 ## Read them
@@ -69,6 +72,12 @@ files only. Then:
 
 A new card reaches every app that has the Grammatik, older ones too, as new
 cards always did.
+
+**Exercises alone** (no card beside them) are moved to the end of
+`content/practice/<pattern>.jsonl`. Nothing of step 1 to 3 is needed then: run
+the tests, then import and publish as in step 4. If their type is new
+(`grammar.place`), its migrations, the backend that knows it and the app that
+draws it have to be out first; an app that doesn't draw it never gets one.
 
 A card that isn't good enough: delete its two files, its row in `path.json` and
 its pattern in `app/brain/catalog.py`.

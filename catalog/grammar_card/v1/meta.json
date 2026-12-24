@@ -29,7 +29,8 @@
       "article",
       "grammar.sort",
       "grammar.endings",
-      "grammar.change"
+      "grammar.change",
+      "grammar.place"
     ],
     "scenes": [
       0,

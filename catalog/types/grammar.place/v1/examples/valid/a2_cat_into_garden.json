@@ -1,0 +1,45 @@
+{
+  "title": "A2: which word? Two words or one: in den, im",
+  "level": "A2",
+  "data": {
+    "thing": "cat",
+    "place": "garden",
+    "relation": "in",
+    "into": {
+      "de": "Die Katze läuft in den Garten.",
+      "en": "The cat runs into the garden.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "in"
+          },
+          {
+            "at": 4,
+            "word": "de[n]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: den Garten",
+        "en": "Where to? Accusative: den Garten"
+      }
+    },
+    "inside": {
+      "de": "Die Katze läuft im Garten.",
+      "en": "The cat is running around in the garden.",
+      "show": {
+        "sign": "light",
+        "words": [
+          {
+            "at": 3,
+            "word": "i[m]"
+          }
+        ],
+        "de": "Wo? Dativ: in dem Garten, im Garten",
+        "en": "Where? Dative: in dem Garten, im Garten"
+      }
+    },
+    "ask": "article",
+    "answer": "inside"
+  }
+}

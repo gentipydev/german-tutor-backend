@@ -116,8 +116,8 @@ uv run python scripts/pieces.py deliver FOLDER --db hosted --publish   # and wha
   `--update` takes the new content (a new `rev` of the same piece).
 - `retire`: pieces delivered before that a reviewer has rejected since.
 
-`catalog/import/practice/` is a whole delivery to try: twelve exercises for
-grammar cards, one of every kind a card practises with.
+`catalog/import/practice/` is a whole delivery to try: fourteen exercises for
+grammar cards, at least one of every kind a card practises with.
 
 ## Exercises for a grammar card
 
@@ -128,7 +128,7 @@ live and has
 - `level`: `A0`, `A1` or `A2` (a learner gets their own level's);
 - the tag `practice`;
 - a type a card practises with: `gap`, `build`, `choice`, `article`,
-  `grammar.sort`, `grammar.endings`, `grammar.change`.
+  `grammar.sort`, `grammar.endings`, `grammar.change`, `grammar.place`.
 
 No table puts them in order: the app draws a round of six from what is there.
 `show` (on a gap, a build, a choice, a change) is what the rule does in the
@@ -148,6 +148,38 @@ counted from 0, split at every space:
 | `link` | a line runs from the first word to the others, which it decides |
 | `bracket` | a line under the sentence from one word to a later one |
 | `place` | a word stands in its place, named by its `tag` (`"2"`, `"Ende"`) |
+
+### Wohin oder wo? (`grammar.place`)
+
+For the prepositions with two cases (`case.two_way_preposition`): one verb, two
+sentences, and the app's own drawings. `into` crosses the edge of the place
+(accusative), `inside` moves there all the time (dative); they differ in the
+article alone (or in the one word that holds it: `in den`, `im`).
+
+```json
+{"thing": "mouse", "place": "table", "relation": "unter",
+ "into": {"de": "Die Maus läuft unter den Tisch.", "en": "The mouse runs under the table.",
+          "show": {"sign": "link", "words": [{"at": 3, "word": "unter"}, {"at": 4, "word": "de[n]"}],
+                   "de": "Wohin? Akkusativ: den Tisch", "en": "Where to? Accusative: den Tisch"}},
+ "inside": {"de": "Die Maus läuft unter dem Tisch.", "en": "The mouse is running around under the table.",
+            "show": {"sign": "link", "words": [{"at": 3, "word": "unter"}, {"at": 4, "word": "de[m]"}],
+                     "de": "Wo? Dativ: dem Tisch", "en": "Where? Dative: dem Tisch"}},
+ "ask": "picture", "answer": "inside"}
+```
+
+- `thing`: `ball`, `cat`, `child`, `mouse`, `bird`. `place`: `table`, `garden`,
+  `cupboard`, `house`, `kitchen`. Both sentences name them (Ball, Katze, Kind,
+  Maus, Vogel; Tisch, Garten, Schrank, Haus, Küche).
+- `relation` is the preposition, and the part of the place the drawing marks.
+  A place has only some: table `auf unter über`; garden `in über`; cupboard
+  `in auf hinter`; house `in über hinter`; kitchen `in`. (Twelve pictures in
+  all. Another one is a new drawing in the app, and so an app update.)
+- `ask`: `picture` shows the sentence of `answer` and asks which of the two
+  pictures fits; `article` plays the picture of `answer` and asks which word
+  fits.
+- Choose a verb that can do both (rollen, laufen, springen, fliegen, klettern):
+  with legen and liegen the verb would tell them apart, and the check refuses
+  two sentences that differ in more than the article.
 
 ## For the content pipeline
 

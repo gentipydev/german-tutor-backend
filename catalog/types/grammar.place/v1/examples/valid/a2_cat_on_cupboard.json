@@ -1,0 +1,49 @@
+{
+  "title": "A2: which word? The cat jumps onto the cupboard (Wohin? accusative)",
+  "level": "A2",
+  "data": {
+    "thing": "cat",
+    "place": "cupboard",
+    "relation": "auf",
+    "into": {
+      "de": "Die Katze springt auf den Schrank.",
+      "en": "The cat jumps onto the cupboard.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "auf"
+          },
+          {
+            "at": 4,
+            "word": "de[n]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: den Schrank",
+        "en": "Where to? Accusative: den Schrank"
+      }
+    },
+    "inside": {
+      "de": "Die Katze springt auf dem Schrank.",
+      "en": "The cat is jumping around on the cupboard.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "auf"
+          },
+          {
+            "at": 4,
+            "word": "de[m]"
+          }
+        ],
+        "de": "Wo? Dativ: dem Schrank",
+        "en": "Where? Dative: dem Schrank"
+      }
+    },
+    "ask": "article",
+    "answer": "into"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Nothing runs under a kitchen",
+  "level": null,
+  "data": {
+    "thing": "mouse",
+    "place": "kitchen",
+    "relation": "unter",
+    "into": {
+      "de": "Die Maus läuft unter die Küche.",
+      "en": "The mouse runs under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 4,
+            "word": "d[ie]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: den Tisch",
+        "en": "Where to? Accusative: den Tisch"
+      }
+    },
+    "inside": {
+      "de": "Die Maus läuft unter der Küche.",
+      "en": "The mouse is running around under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 4,
+            "word": "d[er]"
+          }
+        ],
+        "de": "Wo? Dativ: dem Tisch",
+        "en": "Where? Dative: dem Tisch"
+      }
+    },
+    "ask": "picture",
+    "answer": "inside"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "the_place_has_that_part",
+    "path": "relation"
+  }
+}

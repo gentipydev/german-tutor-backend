@@ -36,7 +36,7 @@ def test_the_catalog_is_right():
 
 # Types that are not a step of a topic: a grammar card's own parts.
 BEYOND_STEPS = {"grammar.example", "grammar.scene", "grammar.sort", "grammar.endings",
-                "grammar.change"}
+                "grammar.change", "grammar.place"}
 
 
 def test_todays_fifteen_kinds_are_version_1_of_fifteen_types():

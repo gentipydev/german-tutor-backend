@@ -1,0 +1,84 @@
+{
+  "type": "grammar.place",
+  "v": 1,
+  "title": "Wohin oder wo?",
+  "description": "One verb, two pictures: a thing goes over the edge of a place (Wohin? accusative) or moves inside it all the time (Wo? dative). The learner picks the picture that fits a sentence, or the word that fits a picture. The case follows the edge, not the movement.",
+  "category": "exercise",
+  "binding": "free",
+  "depth": "full",
+  "scored": true,
+  "questions": {
+    "count": "one",
+    "text": "One answer: the picture, or the word."
+  },
+  "station": "grammar",
+  "needs": {
+    "drawings": "required",
+    "audio": "no",
+    "network": "no",
+    "tutor": "no"
+  },
+  "levels": [
+    "A2"
+  ],
+  "reduce_motion": "The pictures stand still: the one that goes over the edge shows its arrow there, the other its point inside.",
+  "screen_reader": "The sentence is read in German; each picture is a button that says what happens in it, each word a button read in German.",
+  "items": null,
+  "points_at": [],
+  "german": [
+    "into.de",
+    "inside.de",
+    "into.show.de",
+    "inside.show.de"
+  ],
+  "rules": [
+    {
+      "name": "one_place_differs",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The two sentences are the same but for one place: the article after the preposition, or both as one word (in den, im)."
+    },
+    {
+      "name": "accusative_then_dative",
+      "severity": "error",
+      "scope": "piece",
+      "text": "At that place `into` has the accusative of the place's article and `inside` its dative: den Tisch and dem Tisch, die Küche and der Küche, das Haus and dem Haus."
+    },
+    {
+      "name": "the_preposition_is_before_it",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The word before the article is the preposition `relation` names (in, auf, unter, über, hinter)."
+    },
+    {
+      "name": "the_drawing_is_in_the_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Both sentences name what the drawing shows: the thing (Ball, Katze, Kind, Maus, Vogel) and the place (Tisch, Garten, Schrank, Haus, Küche)."
+    },
+    {
+      "name": "the_place_has_that_part",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The place's drawing has the part that is meant: table auf, unter, über; garden in, über; cupboard in, auf, hinter; house in, über, hinter; kitchen in."
+    },
+    {
+      "name": "show_fits_the_sentence",
+      "severity": "error",
+      "scope": "piece",
+      "text": "Each sign names words that stand in its sentence at that place, with what its kind needs."
+    },
+    {
+      "name": "the_sign_shows_the_case",
+      "severity": "error",
+      "scope": "piece",
+      "text": "A sign's last word is the one that differs: the article, or the word that holds it (im)."
+    },
+    {
+      "name": "english_differs",
+      "severity": "error",
+      "scope": "piece",
+      "text": "The two sentences mean different things, and their English says so."
+    }
+  ]
+}

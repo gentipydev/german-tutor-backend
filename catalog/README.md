@@ -144,7 +144,7 @@ them and rewrites the hashes.
 `article`, `match`, `listen`, `hear_pick`, `hear_build`, `hear_word`,
 `grammar`, `choice` (grammar cards use it) and a grammar card's own:
 `grammar.scene`, `grammar.example`, `grammar.sort`, `grammar.endings`,
-`grammar.change`. Complete meta, every rule, at
+`grammar.change`, `grammar.place`. Complete meta, every rule, at
 least five valid examples across the levels the type is meant for, invalid
 examples for the likely mistakes, a template a beginner's exercise can start
 from.

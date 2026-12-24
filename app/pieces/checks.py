@@ -542,6 +542,7 @@ for _type in ("gap", "build", "choice", "grammar.change"):
 
 
 # ---- A grammar card's own exercises: grammar.sort, grammar.endings, grammar.change ------
+# (grammar.place has a part of its own, after them.)
 
 @rule("columns_once", "grammar.sort")
 def _columns_once(data, ctx):
@@ -646,6 +647,116 @@ def _tap_in_both(data, ctx):
 def _it_changes(data, ctx):
     if frame_text({"words": data["from"]}) == frame_text({"words": data["to"]}):
         yield "to", ""
+
+
+# ---- Wohin oder wo? (grammar.place) ---------------------------------------------------
+
+# What the app's drawings show, and how the sentences name it; a place's article
+# in the accusative and in the dative; and the parts of a place its drawing has.
+PLACE_THINGS = {"ball": "Ball", "cat": "Katze", "child": "Kind", "mouse": "Maus",
+                "bird": "Vogel"}
+PLACE_PLACES = {"table": "Tisch", "garden": "Garten", "cupboard": "Schrank", "house": "Haus",
+                "kitchen": "Küche"}
+_PLACE_CASES = {"Tisch": ("den", "dem"), "Garten": ("den", "dem"), "Schrank": ("den", "dem"),
+                "Haus": ("das", "dem"), "Küche": ("die", "der")}
+PLACE_PARTS = {"table": {"auf", "unter", "über"},
+               "garden": {"in", "über"},
+               "cupboard": {"in", "auf", "hinter"},
+               "house": {"in", "über", "hinter"},
+               "kitchen": {"in"}}
+# A preposition and its article as one word.
+_FUSED = {"im": ("in", "dem"), "ins": ("in", "das"), "aufs": ("auf", "das")}
+
+
+def _apart(sentence: str) -> list[tuple[int, str]]:
+    """The sentence's words without their punctuation, "im" as "in dem": each
+    with the place of the word it stands in (counted from 0)."""
+    out = []
+    for at, word in enumerate(words_of(sentence)):
+        out += [(at, part) for part in _FUSED.get(word, (word,))]
+    return out
+
+
+def place_case(data: Json) -> tuple[int, int, int] | None:
+    """Where the two sentences of a grammar.place differ: the one word, counted
+    in the sentences taken apart (`_apart`), and the place of the word it
+    stands in, in `into` and in `inside`. None: they differ in more than one
+    word, or in none."""
+    into, inside = _apart(data["into"]["de"]), _apart(data["inside"]["de"])
+    if len(into) != len(inside):
+        return None
+    differ = [n for n, (a, b) in enumerate(zip(into, inside, strict=True)) if a[1] != b[1]]
+    return (differ[0], into[differ[0]][0], inside[differ[0]][0]) if len(differ) == 1 else None
+
+
+@rule("one_place_differs", "grammar.place")
+def _one_place(data, ctx):
+    if place_case(data) is None:
+        yield "inside.de", f"„{data['into']['de']}“ and „{data['inside']['de']}“"
+
+
+@rule("accusative_then_dative", "grammar.place")
+def _accusative_then_dative(data, ctx):
+    found = place_case(data)
+    if found is None:
+        return
+    noun = PLACE_PLACES[data["place"]]
+    accusative, dative = _PLACE_CASES[noun]
+    for key, right, case in (("into", accusative, "accusative"), ("inside", dative, "dative")):
+        word = _apart(data[key]["de"])[found[0]][1]
+        if word != right:
+            yield f"{key}.de", f"„{word}“: the {case} is {right} {noun}"
+
+
+@rule("the_preposition_is_before_it", "grammar.place")
+def _place_preposition(data, ctx):
+    found = place_case(data)
+    if found is None:
+        return
+    before = _apart(data["into"]["de"])[found[0] - 1][1] if found[0] else ""
+    if before != data["relation"]:
+        yield "relation", f"{data['relation']}: the sentences have „{before}“ there"
+
+
+@rule("the_drawing_is_in_the_sentence", "grammar.place")
+def _place_drawn(data, ctx):
+    for key, nouns in (("thing", PLACE_THINGS), ("place", PLACE_PLACES)):
+        noun = nouns[data[key]]
+        for part in ("into", "inside"):
+            if noun not in words_of(data[part]["de"]):
+                yield key, f"{data[key]} is „{noun}“, which „{data[part]['de']}“ doesn't name"
+                break
+
+
+@rule("the_place_has_that_part", "grammar.place")
+def _place_part(data, ctx):
+    parts = PLACE_PARTS[data["place"]]
+    if data["relation"] not in parts:
+        yield "relation", (f"{data['relation']}: the drawing of {data['place']} shows "
+                           f"{', '.join(sorted(parts))}")
+
+
+@rule("show_fits_the_sentence", "grammar.place")
+def _place_shows(data, ctx):
+    for key in ("into", "inside"):
+        yield from _under(f"{key}.show", sign_findings(data[key]["show"], data[key]["de"]))
+
+
+@rule("the_sign_shows_the_case", "grammar.place")
+def _place_sign(data, ctx):
+    found = place_case(data)
+    if found is None:
+        return
+    for key, at in (("into", found[1]), ("inside", found[2])):
+        last = data[key]["show"]["words"][-1]["at"]
+        if last != at:
+            yield f"{key}.show.words", f"it ends on word {last}; the case shows in word {at}"
+
+
+@rule("english_differs", "grammar.place")
+def _place_english(data, ctx):
+    if data["into"]["en"].strip().lower() == data["inside"]["en"].strip().lower():
+        yield "inside.en", ""
 
 
 # ---- expressions, argue (carried over) ------------------------------------------------

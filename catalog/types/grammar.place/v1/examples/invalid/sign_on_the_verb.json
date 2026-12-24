@@ -1,0 +1,54 @@
+{
+  "title": "A sign that ends on the verb, not on the article",
+  "level": null,
+  "data": {
+    "thing": "mouse",
+    "place": "table",
+    "relation": "unter",
+    "into": {
+      "de": "Die Maus läuft unter den Tisch.",
+      "en": "The mouse runs under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 2,
+            "word": "läuft"
+          }
+        ],
+        "de": "Wohin? Akkusativ: den Tisch",
+        "en": "Where to? Accusative: den Tisch"
+      }
+    },
+    "inside": {
+      "de": "Die Maus läuft unter dem Tisch.",
+      "en": "The mouse is running around under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 4,
+            "word": "de[m]"
+          }
+        ],
+        "de": "Wo? Dativ: dem Tisch",
+        "en": "Where? Dative: dem Tisch"
+      }
+    },
+    "ask": "picture",
+    "answer": "inside"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "the_sign_shows_the_case",
+    "path": "into.show.words"
+  }
+}

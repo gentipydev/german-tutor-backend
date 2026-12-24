@@ -1,0 +1,54 @@
+{
+  "title": "The drawing would show auf, the sentences say unter",
+  "level": null,
+  "data": {
+    "thing": "mouse",
+    "place": "table",
+    "relation": "auf",
+    "into": {
+      "de": "Die Maus läuft unter den Tisch.",
+      "en": "The mouse runs under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 4,
+            "word": "de[n]"
+          }
+        ],
+        "de": "Wohin? Akkusativ: den Tisch",
+        "en": "Where to? Accusative: den Tisch"
+      }
+    },
+    "inside": {
+      "de": "Die Maus läuft unter dem Tisch.",
+      "en": "The mouse is running around under the table.",
+      "show": {
+        "sign": "link",
+        "words": [
+          {
+            "at": 3,
+            "word": "unter"
+          },
+          {
+            "at": 4,
+            "word": "de[m]"
+          }
+        ],
+        "de": "Wo? Dativ: dem Tisch",
+        "en": "Where? Dative: dem Tisch"
+      }
+    },
+    "ask": "picture",
+    "answer": "inside"
+  },
+  "error": {
+    "by": "rule",
+    "rule": "the_preposition_is_before_it",
+    "path": "relation"
+  }
+}

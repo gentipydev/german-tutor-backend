@@ -42,7 +42,8 @@ GRAMMAR = json.loads((Path(__file__).parent / "snapshots"
 BEYOND_THE_MODELS = {"article_fits", "optional_pieces_only_of_the_course"}
 # Types the backend has no model for: a grammar card's own parts, served as the
 # data the checks let through (app/grammar/cards.py).
-WITHOUT_A_MODEL = {"grammar.scene", "grammar.sort", "grammar.endings", "grammar.change"}
+WITHOUT_A_MODEL = {"grammar.scene", "grammar.sort", "grammar.endings", "grammar.change",
+                   "grammar.place"}
 # Examples outside the normal form, where the files are stricter on purpose:
 # `kind` is the piece's column and never a field of its data (the models
 # read it as their discriminator), and JSON's own types are taken as they
