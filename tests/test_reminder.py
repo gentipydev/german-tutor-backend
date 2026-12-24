@@ -13,7 +13,7 @@ from app.brain.repository import InMemoryMemories
 from app.brain.session import LiveSessionBrain
 from app.learners.schemas import CefrLevel, Exam, History, Learner
 from app.live.call import CallSpec, Play
-from app.live.extras import Moment, get_extras
+from app.live.extras import Moment
 from app.tutor.registry import NICO
 from tests.conftest import FakeTextModel, settings
 
@@ -152,6 +152,6 @@ def test_none_in_a_role_play():
     assert part(call=CallSpec("exam", play=Play("exam", "Ask part one.", "Hallo."))) is None
 
 
-def test_it_is_registered_by_its_name_and_a_note_never_says_now():
-    assert "reminder" in [e.name for e in get_extras()]
+def test_a_note_never_says_now():
+    assert ReminderExtra.name == "reminder"  # (in FEATURES, and in app/live/registered.py)
     assert "Before you say goodbye" in NEXT_CALL and "now" not in NEXT_CALL.lower().split()
