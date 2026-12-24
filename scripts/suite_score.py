@@ -49,6 +49,10 @@ thing are one time; coming back to it later is a second.
     talk comes to its end, without saying that it was practised;
   - the next call: offered once the learner has begun to say goodbye.
 
+**A word's card** comes after: from the moment the word was first said, by either of the
+two, until its card has reached the phone. Words said more than twelve seconds before
+aren't counted.
+
 **Help** (`--can help`) is there after: from the tap until the words have reached the
 phone. **He says an answer right** if he says exactly its words and then nothing for
 three seconds. **He is slower** by his letters per second, pauses within a turn
@@ -74,6 +78,8 @@ from app.brain.analyzer import SURE  # noqa: E402
 AFTER_A_PAUSE_S = 1.0
 TOGETHER_S = 0.3
 STOPS_WITHIN_S = 1.5
+CARD_WITHIN_S = 3.0
+CARD_LOOKS_BACK_S = 12.0  # a word said longer ago is another matter
 SAME_SOUND_S = 0.7  # quiet for less than this: still the same thing he is saying
 
 # The goals.
@@ -164,6 +170,7 @@ class Counts:
     seconds: float = 0.0
     dollars: float = 0.0
     failed: int = 0
+    cards: list[float] = field(default_factory=list)  # from a word to its card
     notes: list[str] = field(default_factory=list)
 
 
@@ -211,6 +218,7 @@ def count(run: dict, c: Counts) -> None:
     _answers(run, c, where)
     _gaps(run, c, where)
     _stops(run, c, where)
+    _cards(run, c)
     _words(run, c)
     if run["talk"] == talks.JOBS.name:
         _jobs(run, c, where)
@@ -364,6 +372,26 @@ def _stops(run: dict, c: Counts, where: str) -> None:
                            "when they cut in")
 
 
+def _cards(run: dict, c: Counts) -> None:
+    """How long after a word was said its card reached the phone."""
+    heard = [(x["end"], x["text"]) for x in run["lines"] if x["end"]] + [
+        (at, None) for at, _ in run["said"]]
+    for card in (e for e in run["app_events"] if e["type"] == "tutor.word"):
+        stem = card["lemma"].lower()[:6]
+        since = card["at"] - CARD_LOOKS_BACK_S
+        said = ""
+        when = [end for end, text in heard if text and since <= end <= card["at"]
+                and stem in text.lower()]
+        for at, x in run["said"]:
+            if since <= at <= card["at"]:
+                said += x
+                if stem in said.lower():
+                    when.append(at)
+                    break
+        if when:
+            c.cards.append(card["at"] - min(when))
+
+
 def _words(run: dict, c: Counts) -> None:
     his = sum(len(words(x["said"])) for x in turns_of(run))
     theirs = got = 0
@@ -491,6 +519,15 @@ def _share(what: str, part: int, of: int, goal: str, good: Callable[[float], boo
                good(part / of) if goal else None, part / of)
 
 
+def _card_row(after: list[float]) -> Row:
+    what, goal = "A word's card comes after (median)", f"at most {CARD_WITHIN_S:.0f} s"
+    if not after:
+        return Row(what, "–", goal)
+    middle = statistics.median(after)
+    return Row(what, f"{middle:.1f} s ({sum(x <= CARD_WITHIN_S for x in after)} of "
+               f"{len(after)} in time)", goal, middle <= CARD_WITHIN_S, middle)
+
+
 def rows(c: Counts) -> list[Row]:
     out = [
         _share("Thinking pauses interrupted", c.interrupted, c.pauses,
@@ -554,6 +591,7 @@ def rows(c: Counts) -> list[Row]:
     out += [
         Row("Words recognised with an accent", f"{accent} (the others: {clear})",
             value=accent_value),
+        _card_row(c.cards),
         Row("His share of all words", share, value=share_value),
         Row("Talks that broke off", str(c.failed), "0", c.failed == 0, c.failed),
         Row("Minutes and cost", f"{c.seconds / 60:.1f} min, ${c.dollars:.2f}", value=c.dollars),
