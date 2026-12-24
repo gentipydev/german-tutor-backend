@@ -570,8 +570,13 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False)
     if aim := _aim(learner, today):
         lines.append(f"- {aim}")
     # (Not within a role play: there the tutor is someone else.)
-    if not mission and (soon := _exam_soon(learner, today)):
-        lines.append(f"- {soon}")
+    if not mission and (when := exam_soon(learner, today)):
+        lines.append(
+            f"- Their exam is {when}. Mention it once in this conversation, "
+            "naturally, where it fits, and then leave it unless they come back to it. "
+            "If your notes from last time already mention it, wait until they bring it "
+            "up. Never promise that they will pass."
+        )
     if learner.goals:
         goals = [_GOALS[g] for g in learner.goals]
         text = goals[0] + (f" (also {', '.join(goals[1:])})" if goals[1:] else "")
@@ -619,19 +624,15 @@ def _aim(learner: Learner, today: date) -> str | None:
     return f"Their aim: {' and '.join(parts)}{when}."
 
 
-def _exam_soon(learner: Learner, today: date) -> str | None:
-    """Their exam within the next weeks: the tutor may bring it up, once."""
+def exam_soon(learner: Learner, today: date) -> str | None:
+    """When their exam is, if within the next weeks: the tutor may bring it up, once
+    (and is reminded of it, app/brain/reminder.py)."""
     if not learner.exam or not learner.target_date:
         return None
     left = learner.target_date - today
     if not timedelta(0) <= left <= EXAM_SOON:
         return None
-    return (
-        f"Their exam is {_until(left.days)}. Mention it once in this conversation, "
-        "naturally, where it fits, and then leave it unless they come back to it. "
-        "If your notes from last time already mention it, wait until they bring it "
-        "up. Never promise that they will pass."
-    )
+    return _until(left.days)
 
 
 def _until(days: int) -> str:
