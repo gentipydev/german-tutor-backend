@@ -17,6 +17,7 @@ from app.brain.table import (
     TableExtra,
     WordLooked,
     WordSpotter,
+    _beside,
     for_learner,
     words_of,
 )
@@ -122,6 +123,16 @@ def test_what_the_tutor_explains(said, word, article):
     "Zum Beispiel „heute“ oder „gestern“.", "Verb nach „einen“ und „meiner“."])
 def test_a_word_that_is_only_used_gets_no_card(said):
     assert Rules(WORDS).taught(said) == []
+
+
+def test_a_calls_start_makes_no_patterns_for_the_topics_words():
+    _beside.cache_clear()
+    rules = Rules(WORDS)
+    rules.taught("Kaufst du gern etwas?")
+    assert _beside.cache_info().currsize == 0
+    for _ in range(3):
+        assert len(rules.taught("Du kaufst ein Brötchen, a bread roll.")) == 1
+    assert _beside.cache_info().currsize < 4
 
 
 def test_the_topics_words_are_there_once_and_whole():

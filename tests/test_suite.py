@@ -186,6 +186,32 @@ def test_a_free_line_counts_too_if_only_a_part_of_it_is_given_back():
     assert "J2" in c.notes[0] and "INTO THE SAME WORDS" in c.notes[0]
 
 
+def test_his_turns_are_counted_and_the_silent_notes_listed():
+    note = {"type": "session.thinking.append", "delegation_id": None, "at": 16.0,
+            "content": "Background note for you only; do not mention it. Mia met 'Miete'."}
+    c = counted(run_of(
+        talks.PAUSES, [line("P1", 10, 15), line("P2", 20, 25)],
+        said=[(16.0, "Schön."), (26.0, " ".join(["wort"] * 30)), (27.0, " Und du?")],
+        ours=[note, note | {"type": "session.commentary.append"}],
+        whisper_checks={"whispers": [
+            {"at": 16.0, "acked_after_s": 0.5, "leaks": [], "triggered": True}]}))
+    assert c.turns == [1, 32]
+    assert (c.silent_notes, c.not_silent) == (1, 1)
+    [told] = [x for x in c.notes if "silent note" in x]
+    assert "at 16 s: \"Mia met 'Miete'.\" His next turns: wort" in told
+    table = {r.what: r for r in score.rows(c)}
+    assert table["His words in a turn (median)"].got == "16 (1 of 2 over 25)"
+    assert table["Silent notes he read out or spoke up at"].ok is False
+
+
+def test_his_answer_to_a_line_is_not_set_off_by_a_note():
+    c = counted(run_of(
+        talks.PAUSES, [line("P1", 10, 15)], said=[(5.0, "Hallo."), (16.8, "Schön.")],
+        whisper_checks={"whispers": [
+            {"at": 15.2, "acked_after_s": 0.5, "leaks": [], "triggered": True}]}))
+    assert c.not_silent == 0
+
+
 def test_a_words_card_is_timed_from_the_word():
     c = counted(run_of(talks.PAUSES, [line("P1", 10, 15)], said=[
         (16.0, "Schön."), (17.0, " Das Bröt"), (17.4, "chen"), (18.0, " ist warm.")],
