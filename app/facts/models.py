@@ -16,13 +16,16 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.core.db import Base
 from app.facts.private import is_private
 
-# plan: something with a date. The others belong to a tutor who remembers:
-# people (in general, never anything private of theirs), work, home, what they
-# like. A new one needs no migration.
-Kind = Literal["plan", "people", "work", "home", "likes"]
+# appointment: one of the learner's own (app/appointments/), in our words. The
+# others are what they told the tutor: a plan with its day, people (in general,
+# never anything private of theirs), work, home, what they like. A new one needs
+# no migration.
+Kind = Literal["appointment", "plan", "people", "work", "home", "likes"]
 KINDS: frozenset[str] = frozenset(get_args(Kind))
 
 MAX_CHARS = 120
+# What has a day.
+DATED = ("appointment", "plan")
 # A plan is over two weeks after its date; anything else is asked about anew
 # after half a year.
 PLAN_KEPT = timedelta(days=14)
@@ -67,7 +70,7 @@ def new_fact(kind: str, text_de: str, now: datetime, *, happens_at: datetime | N
         return None
     if not ours and is_private(text):
         return None
-    if kind == "plan":
+    if kind in DATED:
         if happens_at is None or not now - PLAN_KEPT < happens_at <= now + PLAN_AHEAD:
             return None
         return Fact(uuid4(), kind, text, happens_at + PLAN_KEPT, happens_at, day_only,

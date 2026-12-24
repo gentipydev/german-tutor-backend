@@ -6,7 +6,8 @@
   words: app/appointments/kept.py), and whose rehearsal it was (`appointment`).
   `tutor_sessions.topic_id` stays empty: there is no topic.
 - **the question afterwards**: the first free conversation once the appointment
-  is over opens with "Wie war der Termin?". Asked once, whatever they answer; it
+  is over opens with "Wie war der Termin?" (a call about a letter: "Wie war der
+  Anruf?"). Asked once, whatever they answer; it
   counts as asked when they have said something, so hanging up at once, or a
   question of the tutor's that comes first (the call the two agreed on), doesn't
   lose it."""
@@ -76,13 +77,14 @@ class AppointmentsExtra(Extra):
         mission = a.mission or self._wordings().get(a.id) or a.situation.mission
 
         def result(turns: list[str], seconds: float) -> dict:
-            made = result_kept(a.id, mission, turns, seconds)
+            made = result_kept(a.id, a.situation, mission, turns, seconds)
             if made["done"]:
-                note(m.learner.id, "appointment.rehearsed", used=len(made["used"]))
+                note(m.learner.id, "appointment.rehearsed", used=len(made["used"]),
+                     letter=a.situation.letter)
             return made
 
         return Play("mission", rehearsal(a.situation, mission, m.learner, m.tutor),
-                    first_turn(mission, m.learner, m.tutor), result=result)
+                    first_turn(a.situation, mission, m.learner, m.tutor), result=result)
 
     def opening(self, m: Moment) -> str | None:
         found = m.brought(self)
@@ -117,12 +119,13 @@ class Asking:
         if not self._asked:
             if _TUTOR in raw:
                 self._asked = True
-                note(self._learner_id, "appointment.asked")
+                note(self._learner_id, "appointment.asked", letter=self._a.situation.letter)
             return
         if _LEARNER in raw and self._brain is not None:
             self._answered = True
             now = self._now()
-            note(self._learner_id, "appointment.answered", days=(now - self._a.at).days)
+            note(self._learner_id, "appointment.answered", days=(now - self._a.at).days,
+                 letter=self._a.situation.letter)
             self._brain.tasks.spawn(
                 self._facts.asked(self._learner_id, self._a.fact.id, now),
                 "the appointment was asked about")

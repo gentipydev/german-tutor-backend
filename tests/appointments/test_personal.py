@@ -1,4 +1,5 @@
-"""The rehearsal in the learner's own words: forty invented appointments pass,
+"""The rehearsal in the learner's own words: forty invented appointments and twenty
+letters pass,
 nothing made up does, and without a model there is still a rehearsal."""
 
 import asyncio
@@ -17,28 +18,42 @@ from app.appointments.personal import (
     mission_from,
     personal,
 )
-from app.appointments.situations import BY_ID, SITUATIONS
+from app.appointments.situations import BY_ID, LETTERS, SITUATIONS
 from app.learners.schemas import CefrLevel
 from app.topics.schemas import Mission
-from tests.appointments.invented import INVENTED, WRONG, made_up
+from tests.appointments.invented import (
+    INVENTED,
+    INVENTED_LETTERS,
+    WRONG,
+    WRONG_LETTERS,
+    made_up,
+)
 from tests.conftest import FakeTextModel, settings
 
 
 def test_there_are_forty_from_every_place():
     assert len(INVENTED) == 40
-    assert {where for where, *_ in INVENTED} == set(BY_ID)
+    assert {where for where, *_ in INVENTED} == {s.id for s in SITUATIONS}
 
 
-@pytest.mark.parametrize("where, matter, level, draft", INVENTED,
-                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(INVENTED)])
+def test_there_are_five_of_every_letter():
+    assert sorted(where for where, *_ in INVENTED_LETTERS) == sorted(
+        s.id for s in LETTERS for _ in range(5))
+
+
+THEIRS, MADE_UP = [*INVENTED, *INVENTED_LETTERS], [*WRONG, *WRONG_LETTERS]
+
+
+@pytest.mark.parametrize("where, matter, level, draft", THEIRS,
+                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(THEIRS)])
 def test_a_rehearsal_in_their_own_words_passes(where, matter, level, draft):
     made = mission_from(draft, BY_ID[where])
     assert isinstance(made, Mission), made
     assert problems(made, BY_ID[where], clean(matter), CefrLevel(level)) == []
 
 
-@pytest.mark.parametrize("where, matter, draft, wrong", WRONG,
-                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(WRONG)])
+@pytest.mark.parametrize("where, matter, draft, wrong", MADE_UP,
+                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(MADE_UP)])
 def test_nothing_made_up_passes(where, matter, draft, wrong):
     made = mission_from(draft, BY_ID[where])
     assert isinstance(made, Mission), made
@@ -92,6 +107,16 @@ def test_after_two_tries_the_situation_as_it_is_counts(model):
     assert ask(model) is None
 
 
+def test_the_model_hears_that_it_is_a_letter():
+    bank, letter = FakeTextModel().reply(GOOD), FakeTextModel().reply(INVENTED_LETTERS[0][3])
+    assert ask(bank) is not None
+    assert ask(letter, INVENTED_LETTERS[0][1], "brief_termin") is not None
+    [a], [b] = bank.calls, letter.calls
+    assert "has an appointment" in a["instructions"] and "The appointment: Bank" in a["input"]
+    assert "phoning them" in b["instructions"] and "The letter: Ein Termin" in b["input"]
+    assert "{" not in a["instructions"] + b["instructions"]
+
+
 def test_nothing_to_go_by_asks_no_model():
     model = FakeTextModel()
     assert ask(model, "ja") is None and model.calls == []
@@ -122,7 +147,7 @@ def test_a_long_story_is_cut():
 
 
 def test_the_reason_is_not_kept_where_it_is_private():
-    for s in SITUATIONS:
+    for s in BY_ID.values():
         assert may_be_kept(s.mission, s) is not s.sensitive
     bank = BY_ID["bank"]
     debts = bank.mission.model_copy(update={"phrases": [

@@ -195,7 +195,8 @@ async def review_session(
             effort="low", timeout=90.0, cache_key=f"{data.tutor.id}-brain-review",
         )
         ids = {f.id for f in data.findings}
-        review = review_kept(r.value, data.learner) if data.rehearsal else r.value
+        review = (review_kept(r.value, data.learner, data.rehearsal) if data.rehearsal
+                  else r.value)
         result = ReviewResult(
             summary=safe_line(review.summary, SUMMARY_WORDS, NOTES_CHARS),
             notes=notes_of(review),

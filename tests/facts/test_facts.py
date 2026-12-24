@@ -7,7 +7,7 @@ from uuid import uuid4
 import pytest
 
 from app.core.config import get_settings
-from app.facts.models import MAX_CHARS, OTHER_KEPT, PLAN_KEPT, new_fact
+from app.facts.models import KINDS, MAX_CHARS, OTHER_KEPT, PLAN_KEPT, new_fact
 from app.facts.private import is_private
 from app.facts.repository import (
     InMemoryFacts,
@@ -87,7 +87,7 @@ HARMLESS = [
 @pytest.mark.parametrize("text", FORBIDDEN)
 def test_what_is_private_never_becomes_a_fact(text):
     assert is_private(text)
-    for kind in ("plan", "people", "work", "home", "likes"):
+    for kind in KINDS:
         assert new_fact(kind, text, NOW, happens_at=NOW + timedelta(days=2)) is None
 
 
@@ -117,8 +117,8 @@ def test_what_is_no_plain_line_is_no_fact(kind, text):
 
 def test_only_our_own_sentence_may_name_such_a_place():
     ours = "Termin bei der Ausländerbehörde"
-    assert new_fact("plan", ours, NOW, happens_at=NOW) is None
-    assert new_fact("plan", ours, NOW, happens_at=NOW, ours=True).text_de == ours
+    assert new_fact("appointment", ours, NOW, happens_at=NOW) is None
+    assert new_fact("appointment", ours, NOW, happens_at=NOW, ours=True).text_de == ours
 
 
 # ---- Who sees and deletes them ----------------------------------------------
