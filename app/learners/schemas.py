@@ -504,6 +504,9 @@ class History:
     # its time, and what the tutor wanted to ask. None: none.
     call_at: datetime | None = None
     call_question: str | None = None
+    # Whether he may offer another one by himself: not after two in a row that
+    # nobody took (app/learners/missed_calls.py).
+    offer_call: bool = True
 
     def with_tutor(self, tutor: Tutor) -> int:
         """How many conversations they have had with this tutor."""
