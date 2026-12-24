@@ -42,7 +42,9 @@ from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
 from app.facts.repository import forget_expired_forever, get_facts
 from app.content.topics import get_content_cache
-from app.grammar.cards import get_grammar_cache
+from app.grammar.cards import get_grammar_cache, get_grammar_repo
+from app.letters.desk import Desk, mark_left_behind_forever
+from app.letters.repository import get_letters
 from app.live.extras import get_extras
 from app.live.running import get_running_calls
 from app.pieces.service import Ticker, check_forever, checker_for
@@ -112,8 +114,15 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         chats = app.dependency_overrides.get(get_chats, get_chats)()
         closing = asyncio.create_task(close_quiet_forever(
             chats, timedelta(hours=settings.chat_quiet_hours)))
+    marking = None
+    if "letters" in {*settings.features, *settings.features_early}:
+        marking = asyncio.create_task(mark_left_behind_forever(Desk(
+            settings, app.dependency_overrides.get(get_letters, get_letters)(),
+            text_model_for(settings), get_jobs(),
+            app.dependency_overrides.get(get_grammar_repo, get_grammar_repo)(),
+            app.dependency_overrides.get(get_grammar_cache, get_grammar_cache)())))
     yield
-    for task in (sweeper, checking, forgetting, expiring, closing):
+    for task in (sweeper, checking, forgetting, expiring, closing, marking):
         if task is not None:
             task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
