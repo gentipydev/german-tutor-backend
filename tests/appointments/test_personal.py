@@ -46,6 +46,20 @@ def test_nothing_made_up_passes(where, matter, draft, wrong):
     assert any(wrong in p for p in found), found
 
 
+@pytest.mark.parametrize("where, matter, phrase", [
+    ("buergeramt", "neuer Reisepass, der alte ist verloren",
+     "Ich möchte einen neuen Reisepass beantragen."),
+    ("vorstellungsgespraech", "Zweites Gespräch mit dem Team",
+     "Können Sie mir das Team vorstellen?"),
+    ("kita", "Elterngespräch", "Welche Zeiten passen Ihnen gut?"),
+])
+def test_a_verb_is_no_paper_and_no_office(where, matter, phrase):
+    """As a real model wrote them (24 December)."""
+    made = mission_from(made_up(phrase=phrase), BY_ID[where])
+    assert not [p for p in problems(made, BY_ID[where], matter, CefrLevel.B1)
+                if "didn't name" in p]
+
+
 def ask(model, matter="Ich möchte ein Konto eröffnen.", where="bank"):
     return asyncio.run(personal(model, settings(), BY_ID[where], clean(matter), CefrLevel.A2))
 

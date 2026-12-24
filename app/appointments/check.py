@@ -52,7 +52,10 @@ _OFFICE = re.compile(
     r"botschaft|versicherung|agentur|verwaltung|rathaus|kammer|verein)(?:e|en|er|es|s|n)?$")
 # Everyday words that only look like one.
 _PLAIN = frozenset({"stelle", "stellen", "haltestelle", "baustelle", "spass", "fotos", "foto",
-                    "arbeitsstelle", "gesamt"})
+                    "arbeitsstelle", "gesamt",
+                    # verbs
+                    "beantragen", "vorstellen", "bestellen", "einstellen", "anstellen",
+                    "feststellen", "passen", "aufpassen", "verpassen", "scheinen"})
 
 # "Wann bekomme ich Bescheid?" asks for an answer, not for a paper.
 _AN_ANSWER = re.compile(r"\b(?:bekomm|krieg|geb|gib|sag)\w*\b(?: \w+){0,2} bescheid\b|"
