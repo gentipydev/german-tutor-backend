@@ -18,7 +18,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from app.brain.analyzer import Analysis, Mistake
-from app.brain.base import quote, thinking
+from app.brain.base import quote
 from app.brain.catalog import OTHER, describe, worth_pointing_out
 from app.brain.exchanges import is_backchannel
 from app.brain.memory import WordMemory
@@ -149,7 +149,7 @@ class CheckIn:
 
     def _note(self, text: str) -> None:
         self.sent.append(text)
-        self.brain.tasks.spawn(self.brain.to_tutor(thinking(None, text)), "check-in")
+        self.brain.note_to_tutor(text, "check-in")
 
 
 def _uses(lemma: str, said: list[str]) -> bool:

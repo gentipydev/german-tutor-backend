@@ -12,7 +12,7 @@ from app.brain.analyzer import Analysis, Mistake
 from app.brain.base import thinking
 from app.brain.check_in import CheckIn, CheckInExtra, CheckInRules
 from app.brain.exchanges import Exchange
-from app.brain.memory import LearnerMemory, WordMemory
+from app.brain.memory import LearnerMemory, PatternMemory, WordMemory
 from app.brain.repository import InMemoryMemories
 from app.brain.session import LiveSessionBrain
 from app.learners.schemas import CefrLevel, History, Learner, Preferences
@@ -162,6 +162,16 @@ def test_never_within_a_minute_of_another_note_or_while_he_looks_something_up():
         await call.brain.detach()
 
     asyncio.run(asyncio.wait_for(go(), 10))
+
+
+def test_the_coach_keeps_its_distance_from_a_check_in():
+    call = Call()
+    call.brain.settings = settings(brain_whispers=True)
+    call.brain.memory = LearnerMemory(patterns=(PatternMemory("gender.noun", 4, 3),))
+    his = one(mistakes=[Mistake("gender.noun", "der Haus", "das Haus", None, 0.95, False, False)])
+    notes = played(one(words=[ROLL]), NOTHING, NOTHING, his, his, his, his, call=call)
+    assert [n for n, _ in notes] == [4, 7]  # the check-in; the coach a minute later
+    assert "Brötchen" in notes[0][1] and "often gets this wrong" in notes[1][1]
 
 
 def test_none_once_they_say_goodbye_or_the_next_call_is_set():

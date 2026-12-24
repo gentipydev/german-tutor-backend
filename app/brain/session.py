@@ -276,6 +276,11 @@ class LiveSessionBrain:
         return (self.desk is not None and not self.desk.busy
                 and (self.noted_at is None or self.clock() - self.noted_at >= gap))
 
+    def note_to_tutor(self, text: str, what: str) -> None:
+        """A silent note (for the parts), counted from now on and not only once it is sent."""
+        self.noted_at = self.clock()
+        self.tasks.spawn(self.to_tutor(thinking(None, text)), what)
+
     async def to_app(self, event: dict) -> None:
         if self.settings.brain_app_events and self._send_app is not None:
             await self._send_app(event)
@@ -488,6 +493,8 @@ class LiveSessionBrain:
         if self.desk is None or self.desk.busy:
             return
         now = self.clock()
+        if self.noted_at is not None:  # another's note: the coach keeps its distance, too
+            self.coach.last_at = max(self.coach.last_at or 0.0, self.noted_at)
         whisper = next_whisper(a, learner=self.learner, memory=self.memory,
                                today=self.today, state=self.coach, now=now,
                                rules=self.coach_rules, mission=self.mission)
