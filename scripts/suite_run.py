@@ -2,7 +2,8 @@
 through the real route, instructions, relay and brain, to the real GPT-Live.
 
 The phone does what the app does: it can come back to a call after its connection
-broke (`can_resume`), and it can set the tutor's next call (`can_call`). What
+broke (`can_resume`), it can set the tutor's next call (`can_call`), and it can
+show help (`--can help`). What
 happened is written down as it was, with times, in OUT/<talk>_<n>/run.json;
 scripts/suite_score.py makes the numbers of it."""
 
@@ -12,7 +13,7 @@ import inspect
 import json
 import sys
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -39,6 +40,9 @@ from app.tutor.registry import tutor_named  # noqa: E402
 GAP_S = 10.0  # how long the connection is gone
 GAP_AFTER_S = 1.0  # ... from so long after he began to speak
 CUT_IN_AFTER_S = 1.5  # they speak into his turn this long after it began
+READS_S = 1.5  # they read the help this long
+NO_HELP_S = 6.0  # none has come by then
+WAITS_S = 3.0  # he has said an answer for them: does he wait?
 
 
 class Seen(brain_probe.Timeline):
@@ -99,8 +103,16 @@ class Phone:
     a moment after speaking, or hasn't said anything for ten seconds; a line that
     cuts in comes while he speaks."""
 
-    def __init__(self, sounds: Sequence[talks.Sound], t: Seen) -> None:
+    def __init__(self, sounds: Sequence[talks.Sound], t: Seen,
+                 voice: Callable[[talks.Say], talks.Sound] | None = None,
+                 can_help: bool = False) -> None:
         self.t = t
+        self.voice = voice  # makes the sound of an answer that they read out
+        self.can_help = can_help
+        self.taps: list[dict] = []
+        self._to_tap: list[str] = ["ready"] if can_help else []
+        self._stuck: talks.Sound | None = None  # their next line, before they tap
+        self._reading: asyncio.Task | None = None
         self.script = [s for s in sounds if s.say.answers is None]
         self.answers = [s for s in sounds if s.say.answers is not None]
         self.line_id: str | None = None  # what it comes back with
@@ -120,6 +132,8 @@ class Phone:
         if '"call.line"' in raw:
             self.line_id = json.loads(raw)["id"]
         self.t.to_app(raw)
+        if '"tutor.help"' in raw:
+            self._help_came(json.loads(raw))
 
     # ---- What it says ----------------------------------------------------------
 
@@ -138,13 +152,21 @@ class Phone:
             if self.t.closed is not None or time.monotonic() - self._closing_since >= 2.0:
                 raise WebSocketDisconnect(code=1000, reason="the talk is over")
             return _microphone(bytes(talks.CHUNK_BYTES))
+        if (want := self._tap()) is not None:
+            self.taps.append({"want": want, "at": self.t.now(),
+                              "before": self._stuck and self._stuck.say.name})
+            given = {"words": {"id": len(self.taps)}, "pace": {"on": True},
+                     "say": {"id": next((x["id"] for x in reversed(self.taps) if "id" in x),
+                                        0), "n": 0}}.get(want, {})
+            self.taps[-1] |= given
+            return json.dumps({"type": "call.help", "want": want, **given})
         if self._breaks_now():
             self._goes_away()
             raise WebSocketDisconnect(code=1006, reason="the connection is gone")
         return _microphone(self._chunk())
 
     def _chunk(self) -> bytes:
-        if not self._speaking and self._turn_is_ours():
+        if not self._speaking and self._ready_to_speak():
             following = self._next_line()
             if following is None:
                 self._done = True
@@ -173,8 +195,71 @@ class Phone:
             self._ref = self.t.now()
         return chunk
 
+    # ---- Help ------------------------------------------------------------------
+
+    def _tap(self) -> str | None:
+        """What they tap now, if anything."""
+        if self._to_tap == ["ready"]:
+            return self._to_tap.pop() if self.t.started is not None else None
+        if self._speaking or not self.can_help:
+            return None
+        if self._stuck is None:
+            if (not self.script or not self.script[0].say.taps or not self._turn_is_ours()
+                    or self.t.quiet_for() < self.script[0].say.stuck_s):
+                return None
+            self._stuck = self.script[0]
+            self._to_tap = list(self._stuck.say.taps)
+            return self._to_tap.pop(0)
+        if not self._to_tap or self.taps[-1].get("came") is None:
+            return None
+        if self.t.now() - self.taps[-1]["came"] < READS_S:
+            return None
+        return self._to_tap.pop(0)
+
+    def _ready_to_speak(self) -> bool:
+        if self._stuck is None:
+            following = self.script[0].say if self.script else None
+            if following is not None and following.taps and self.can_help:
+                return False  # (they tap first)
+            return self._turn_is_ours()
+        if self._to_tap:
+            return False
+        last = self.taps[-1]
+        waited = self.t.now() - last["at"]
+        if last["want"] == "words":
+            ready = last.get("came") is not None and self._reading.done()
+            return ready or waited >= NO_HELP_S
+        # He gives it himself. They speak once he has been quiet for a while.
+        if self.t.first_sound_since(last["at"]) is None:
+            return waited >= brain_probe.NO_SOUND_S
+        return self.t.quiet_for() >= (
+            WAITS_S if last["want"] == "say" else brain_probe.QUIET_AFTER_S)
+
+    def _help_came(self, event: dict) -> None:
+        tap = next((x for x in self.taps if x["want"] == "words"
+                    and x["id"] == event.get("id")), None)
+        if tap is None:
+            return
+        tap |= {"came": self.t.now(), "keywords": event["keywords"],
+                "answers": event["answers"]}
+        if self.voice is not None and event["answers"]:
+            say = replace(self._stuck.say, text=event["answers"][0]["de"])
+            self._reading = asyncio.create_task(asyncio.to_thread(self.voice, say))
+        else:
+            self._reading = asyncio.create_task(asyncio.sleep(0))
+
+    def _read_out(self) -> talks.Sound:
+        """The line after the help: the answer that came, or their own."""
+        line, self._stuck = self.script.pop(0), None
+        reading, self._reading = self._reading, None
+        if reading is not None and reading.done() and reading.exception() is None:
+            return reading.result() or line
+        return line
+
     def _next_line(self) -> talks.Sound | None:
         """The next of the script; first the answer to something he has just asked."""
+        if self._stuck is not None:
+            return self._read_out()
         since = self.t.lines[-1]["start"] if self.t.lines else 0.0
         said = self.t.said_since(since)
         for s in self.answers:
@@ -255,14 +340,18 @@ def learner_of(talk: talks.Talk, tutor: str) -> tuple[Learner, _Remembers, objec
 
 
 async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path, settings,
-                   *, model, tutor: str = "nico", can: str = "") -> dict:
+                   *, model, tutor: str = "nico", can: str = "",
+                   voice: Callable[[talks.Say], talks.Sound] | None = None) -> dict:
     """Runs it, writes it down, and gives back what was written."""
     folder.mkdir(parents=True, exist_ok=True)
     settings = settings.model_copy(update={
         "live_debug_log": str((folder / "gpt.log").resolve()), "live_debug_audio": True,
         "brain_enabled": True, "free_weekly_live_seconds": 7 * 24 * 3600})
+    if can and hasattr(settings, "features"):  # what the phone can show is switched on
+        settings = settings.model_copy(update={
+            "features": [*settings.features, *can.split(",")]})
     t = Seen()
-    phone = Phone(sounds, t)
+    phone = Phone(sounds, t, voice, can_help="help" in can.split(","))
     texts = brain_probe.CountingModel(model)
     learner, memories, history = learner_of(talk, tutor)
     made: list = []
@@ -305,7 +394,7 @@ async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path
         "loud": [round(x, 3) for x in t.loud], "gaps": t.gaps,
         "ahead_s": round(t.ahead, 2),
         "said": [(round(at, 2), x) for at, x in t.tutor_text],
-        "app_events": t.app_events,
+        "app_events": t.app_events, "taps": phone.taps,
         "text_models": {"calls": texts.calls,
                         "cost_usd": {k: round(v, 5) for k, v in texts.cost.items()}},
     }

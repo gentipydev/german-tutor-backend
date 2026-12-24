@@ -72,7 +72,8 @@ async def main(args: argparse.Namespace) -> int:
     there = dict(talks.TALKS)
     if args.voices:
         there |= talks.real_talks(Path(args.voices))
-    wanted = args.talks.split(",") if args.talks else list(there)
+    wanted = args.talks.split(",") if args.talks else [
+        x for x in there if x != talks.HELP.name or "help" in args.can.split(",")]
     if unknown := [x for x in wanted if x not in there]:
         raise SystemExit(f"no talk {', '.join(unknown)}; there are {', '.join(there)}")
     settings = get_settings()
@@ -98,8 +99,9 @@ async def main(args: argparse.Namespace) -> int:
             continue
         folder = _next_folder(out, talk.name)
         print(f"{folder.name} ...", flush=True)
-        run = await suite_run.one_talk(talk, sounds, folder, settings, model=model,
-                                       tutor=args.tutor, can=args.can)
+        run = await suite_run.one_talk(
+            talk, sounds, folder, settings, model=model, tutor=args.tutor, can=args.can,
+            voice=lambda say, talk=talk: talks.voiced(talk, say, out.parent / "voice"))
         run["key"] = [_key(s.say) for s in sounds]
         (folder / "run.json").write_text(
             json.dumps(run, indent=1, ensure_ascii=False, default=str), encoding="utf-8")

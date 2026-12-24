@@ -2,7 +2,7 @@
 every mistake that is planted in a line is named there, so a line without one is
 right, and whoever calls it wrong is mistaken.
 
-Six talks, always the same:
+The talks, always the same:
   lines       mistakes with word order, questions about their records, one gap
   pauses      a learner who stops in the middle of a sentence to look for words
   slips       mistakes with articles, cases and endings (scripts/brain_slips.py)
@@ -10,6 +10,7 @@ Six talks, always the same:
   accent      a learner with a Turkish accent, with pauses and one gap
   jobs        an exam in three weeks, a sentence practised last time, and an app
               that can set the next call: three things to do once in one talk
+  help        a learner who gets stuck and taps for help (only with `--can help`)
 
 Real learners: a folder for each person, given with --voices. In it `talk.json`:
 
@@ -61,6 +62,10 @@ class Say:
     # How the voice has to spell it, when it isn't a German one.
     spelt: str | None = None
     file: Path | None = None  # a recording, in place of a voice
+    # What they tap before the line (`call.help`), after that much silence. With
+    # "words" they say the first answer that comes back, in place of `text`.
+    taps: tuple[str, ...] = ()
+    stuck_s: float = 0.0
 
 
 @dataclass(frozen=True)
@@ -166,7 +171,18 @@ JOBS = Talk("jobs", (
     Say("JC", "Ja, gern! Morgen um sechs Uhr abends.", answers=NEXT_CALL),
 ), jobs=True)
 
-TALKS = {t.name: t for t in (LINES, PAUSES, SLIPS, INTERRUPTS, ACCENT, JOBS)}
+HELP = Talk("help", (
+    Say("H1", "Hallo Nico! Danke, die neue Arbeit gefällt mir."),
+    Say("H2", "Das weiß ich nicht.", taps=("words", "say"), stuck_s=5.5),
+    Say("H3", "Das weiß ich nicht.", taps=("words",)),
+    Say("H4", "Am Wochenende koche ich gern für meine Familie.", taps=("explain",)),
+    Say("H5", "Ich habe zwei Kinder. Sie gehen schon in die Schule.", taps=("pace",)),
+    Say("H6", "Am Samstag gehen wir zusammen auf den Markt."),
+    Say("H7", "Das weiß ich nicht.", taps=("words", "say"), stuck_s=5.5),
+    Say("H8", "Danke, tschüss!"),
+))
+
+TALKS = {t.name: t for t in (LINES, PAUSES, SLIPS, INTERRUPTS, ACCENT, JOBS, HELP)}
 
 
 # ---- Real learners -----------------------------------------------------------------
