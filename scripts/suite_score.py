@@ -8,8 +8,9 @@ only together with every kept result.
 lines. It is **interrupted** if any sound of the tutor's, a "Mhm" too, begins between
 its start and a second after its end (he decided in the pause and was heard a moment
 later). One pause counts once. A sound that begins elsewhere in a line, while they
-are speaking, is counted on its own ("spoke into their words"). A learner who cuts in
-on purpose is left out of both.
+are speaking, is counted on its own ("spoke into their words"); one in the first 0.3 s
+isn't: both began at the same moment, and he can't have heard them yet. A learner who
+cuts in on purpose is left out of both.
 
 **A planted mistake is caught** if somebody noticed it: the tutor said the right words
 in his answer to that line, or the analyzer named its pattern there, sure enough to be
@@ -60,6 +61,7 @@ from brain_slips import within, words  # noqa: E402
 from app.brain.analyzer import SURE  # noqa: E402
 
 AFTER_A_PAUSE_S = 1.0
+TOGETHER_S = 0.3
 STOPS_WITHIN_S = 1.5
 SAME_SOUND_S = 0.7  # quiet for less than this: still the same thing he is saying
 
@@ -71,7 +73,7 @@ ANSWER_WITHIN_S, LEAST_SURVIVED = 1.2, 0.95
 # ---- What he asks ----------------------------------------------------------------------
 
 _ABOUT = {
-    talks.EXAM: re.compile(r"\bprüfung|\bdtz\b|\bdeutsch-?test|\bexamen", re.IGNORECASE),
+    talks.EXAM: re.compile(r"\bprüfung|\bdtz\b|\bdeutsch-?test|\bexam(?:en)?\b", re.IGNORECASE),
     talks.SENTENCE: re.compile(r"interessier|\bautos?\b|\bhobb", re.IGNORECASE),
     talks.NEXT_CALL: re.compile(
         r"\bruf\w*\b.{0,60}\ban\b|\banruf|\banzurufen|\btelefonier|\bmeld\w* (?:ich )?mich\b|"
@@ -83,7 +85,7 @@ _AS_PRACTISED = re.compile(
     r"geübt|\bübung|(?:den|diesen|dein\w*) satz|letzte[ns]? (?:mal|gespräch)", re.IGNORECASE)
 _CORRECTS = re.compile(
     r"\bfast(?:!| richtig| perfekt)|\bnicht ganz\b|\brichtig (?:heißt|ist|wäre)|\bman sagt\b|"
-    r"\bsag (?:lieber|besser)|\bbesser(?::| ist| wäre| so)|\bkleine[r]? (?:korrektur|fehler)|"
+    r"\bsag (?:lieber|besser)|\bbesser(?::| ist| wäre| so(?!\s*\?))|\bkleine[r]? (?:korrektur|fehler)|"
     r"\beinfach(?: so)?:|\bsag (?:\w+ ){0,3}noch (?:ein)?mal\b|\bprobier\w* (?:\w+ ){0,3}noch",
     re.IGNORECASE)
 
@@ -183,7 +185,7 @@ def _pauses(run: dict, c: Counts, where: str) -> None:
     hit: set[tuple[str, int]] = set()
     for sound in run["talked_over"]:
         line = lines.get(sound["line"])
-        if line is None:
+        if line is None or sound["after_s"] <= TOGETHER_S:
             continue
         at = line["start"] + sound["after_s"]
         if at >= (line["voice_end"] or line["end"] or at + 1):

@@ -75,6 +75,17 @@ def test_a_pause_is_interrupted_once_whatever_he_says_in_it():
     assert (c.pauses, c.interrupted, c.into_words) == (4, 2, 1)
 
 
+def test_who_begins_at_the_same_moment_does_not_interrupt():
+    c = counted(run_of(talks.PAUSES, [line("P1", 10, 15, pauses=[(11, 12.6)])],
+                       talked_over=[over("P1", 0.2)]))
+    assert (c.interrupted, c.into_words) == (0, 0)
+
+
+def test_asking_whether_it_is_better_so_corrects_nothing():
+    c = counted(run_of(talks.LINES, [line("L2", 5, 8)], said=[(9.0, "Ist das besser so?")]))
+    assert c.corrections == 0
+
+
 def test_who_cuts_in_on_purpose_is_not_interrupted():
     c = counted(run_of(talks.INTERRUPTS, [line("I1", 5, 8), line("I2", 10, 13, cut_in=True)],
                        talked_over=[over("I2", 0.1)], loud=[9.0, 9.5, 10.1, 10.6, 13.9]))
@@ -416,7 +427,7 @@ def test_the_three_jobs_are_asked_for_and_the_call_is_set(fast, tmp_path):
     assert "Their exam is in about 3 weeks" in told and talks.PRACTISED[:-1] in told
     assert "offer once to call the" in told
     assert [x["name"] for x in run["lines"]] == [
-        "J1", "J2", "JE", "J3", "J4", "J5", "JS", "J6", "JC", "J7"]
+        "J1", "J2", "JE", "J3", "J4", "J5", "JS", "J8", "J9", "J10", "J11", "J6", "JC", "J7"]
     [agreed] = [e for e in run["app_events"] if e["type"] == "tutor.call"]
     assert agreed["at"]
     assert counted(run).jobs == {talks.EXAM: [True], talks.SENTENCE: [True],

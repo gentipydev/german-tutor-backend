@@ -7,7 +7,7 @@ german-tutor-backend/:
     uv run python scripts/suite.py --score ../suite/main ../suite/next   the table again,
                                                     side by side, for nothing
 
-A full run is six talks, about 13 minutes with the real GPT-Live, one after the other.
+A full run is six talks, about 15 minutes with the real GPT-Live, one after the other.
 Each plays through the real route, instructions, relay and brain (scripts/suite_run.py);
 what the learners say and the answer key are in scripts/suite_talks.py; what counts as
 interrupted, caught or justified is written at the top of scripts/suite_score.py.

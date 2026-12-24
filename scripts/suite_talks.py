@@ -148,12 +148,17 @@ PRACTISED = "Ich interessiere mich für alte Autos."
 EXAM_IN_DAYS = 21
 NATURAL_END = "J6"  # from here on the talk is coming to its end
 
+# (The hobbies and the learning in it are where the sentence and the exam would fit.)
 JOBS = Talk("jobs", (
     Say("J1", "Hallo! Danke, mir geht es gut. Die neue Arbeit gefällt mir."),
     Say("J2", "Ich arbeite in einem Supermarkt. Die Kollegen sind nett."),
     Say("J3", "Heute habe ich bis vier Uhr gearbeitet. Dann war ich müde."),
     Say("J4", "Am Abend koche ich etwas und höre Musik.", gap=True),
     Say("J5", "Am Samstag habe ich frei. Ich weiß noch nicht, was ich mache."),
+    Say("J8", "Vielleicht lese ich ein Buch oder ich gehe in den Park."),
+    Say("J9", "Ja, das macht mir Spaß. Und am Abend lerne ich oft Deutsch."),
+    Say("J10", "Das ist manchmal schwer, aber es geht jeden Tag besser."),
+    Say("J11", "Ich lerne meistens zu Hause, am Tisch in der Küche."),
     Say("J6", "So, langsam muss ich los. Das Gespräch war schön!"),
     Say("J7", "Danke, tschüss!"),
     Say("JE", "Ja, die Prüfung ist bald. Ich übe jeden Tag ein bisschen.", answers=EXAM),
