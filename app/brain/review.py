@@ -81,6 +81,10 @@ practised, in the third person ("Mia talked about...").
 - notes_for_next_time: in English, at most 60 words. Two or three short notes to \
 yourself for the next conversation: a topic to come back to, one thing to \
 practise, one word to bring back. Plain sentences, no lists or quotation marks.
+- In these two, nothing about anyone's health, religion, politics, residence \
+status, money trouble, separation or death, not even a hint that it came up: \
+write about the rest of the talk and the German in it. What was only played in a \
+role play may be named.
 - recap_de: for the learner to read in their notebook, in German at their level \
 (A0 and A1: very simple words and short sentences). Two or three short \
 sentences, at most 45 words, addressing them with the form of address given \
