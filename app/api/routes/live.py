@@ -200,7 +200,7 @@ async def live(
         brain = _brain_for(brains, learner, history, memory, recorder, call, next_calls,
                            extras)
         # A call with limits has its guard; a mission has one too, for its result.
-        guard = (CallGuard(plan, offer_call="call" in call.can)
+        guard = (CallGuard(plan, offer_call="call" in call.can and history.offer_call)
                  if plan.limited or call.scripted else None)
         reason = await relay(line, settings, start, recorder.observe, brain=brain,
                              guard=guard, replaced=replaced)

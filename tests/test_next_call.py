@@ -235,6 +235,18 @@ def test_only_an_app_that_can_call_hears_an_offer():
     assert "Next call" in start["session"]["instructions"]
 
 
+def test_he_offers_no_other_call_once_two_were_not_taken():
+    usual = instructions_for(MIA, History(), backend=True, calls=True)
+    quiet = instructions_for(MIA, History(offer_call=False), backend=True, calls=True)
+    assert "offer once to call" in usual and "never offer it yourself" not in usual
+    assert "offer once to call" not in quiet and "never offer it yourself" in quiet
+    # They can still ask for one, and it is set as ever.
+    assert quiet.count("Next call:") == usual.count("Next call:") == 2
+    # Without an app that can set one, nothing changes.
+    assert instructions_for(MIA, History(offer_call=False), backend=True) == (
+        instructions_for(MIA, History(), backend=True))
+
+
 def test_the_agreed_call_opens_with_its_question():
     h = History(sessions=2, call_at=NOW, call_question="Wie war das Kino?",
                 last_notes="Mia talked about films.")
@@ -268,6 +280,20 @@ def test_the_route_asks_the_app(client, fake_relay, query, can):  # noqa: F811
     assert (calls is not None) is can
     if can:  # a free call can use up the week's ten minutes
         assert calls.minutes_back is not None
+
+
+@pytest.mark.parametrize("offer", [True, False])
+def test_he_is_reminded_to_offer_one_only_if_he_may(client, learners, fake_relay,  # noqa: F811
+                                                    monkeypatch, offer):
+    async def history(_):
+        return History(offer_call=offer)
+
+    monkeypatch.setattr(learners, "history", history)
+    app.dependency_overrides[get_settings] = lambda: settings(brain_enabled=True)
+    _call(client, "?can_call=1")
+    assert fake_relay["guard"]._offer_call is offer
+    told = fake_relay["start"]["session"]["instructions"]
+    assert ("never offer it yourself" in told) is not offer
 
 
 @pytest.mark.parametrize(("limit", "mode", "offer", "told"), [

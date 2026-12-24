@@ -138,7 +138,7 @@ _EXAMS = {
 # too (german-tutor-mobile/lib/course/personal_order.dart, examSoon).
 EXAM_SOON = timedelta(weeks=8)
 
-_PACE = {
+PACE = {
     Pace.SLOW: "Speak slowly and clearly, with short pauses between phrases.",
     Pace.NORMAL: "Speak at a calm, clear, normal pace.",
     Pace.NATURAL: "Speak at a natural native pace.",
@@ -210,6 +210,12 @@ goodbye warmly and don't ask again. Never say that a call is set before the back
 has confirmed it.
 """
 
+# When he isn't to offer one himself (`History.offer_call`).
+_CALLS_QUIET = """\
+Next call: only when the learner asks for one; never offer it yourself. Never say that a
+call is set before the backend has confirmed it.
+"""
+
 _NO_DELEGATION = "Never delegate to a backend; answer everything yourself.\n"
 
 
@@ -253,7 +259,7 @@ def instructions_for(
         *(safely(f"{e.name}: its lines", lambda e=e: e.section(m), "") for e in extras),
         _mission(topic, learner, tutor) if is_mission(topic, mission) else _topic(topic),
         _LISTENING,
-        _delegation(backend, calls),
+        _delegation(backend, calls, history.offer_call),
     ]
     return "\n".join(s for s in sections if s)
 
@@ -388,14 +394,14 @@ def _who(tutor: Tutor) -> str:
     return _WHO.format(opening=tutor.opening, persona=tutor.persona) + tutor.manner
 
 
-def _delegation(backend: bool, calls: bool = False) -> str:
+def _delegation(backend: bool, calls: bool = False, offers: bool = True) -> str:
     if not backend:
         return _NO_DELEGATION
     if not calls:
         return _DELEGATION
     when, dont = "Delegate to the backend when:\n", "Do not delegate when:\n"
     return (_DELEGATION.replace(when, _CALLS_TOOL + when).replace(dont, _CALLS_WHEN + dont)
-            + _CALLS_RULES)
+            + (_CALLS_RULES if offers else _CALLS_QUIET))
 
 
 def _memory(memory: object, learner: Learner) -> str:
@@ -664,7 +670,7 @@ def _teaching(learner: Learner, mission: bool = False) -> str:
     return "\n".join([
         "How to teach them:",
         f"- {plan}",
-        f"- {_PACE[learner.pace]}",
+        f"- {PACE[learner.pace]}",
         f"- {amount}",
         f"- {_corrections(learner, mission)}",
         f"- {_STUMBLING}",
