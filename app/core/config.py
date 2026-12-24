@@ -111,6 +111,11 @@ class Settings(BaseSettings):
     # The settings of the features built next, each under its own line:
     # Help in a call (app/brain/help_extra.py).
     # Text talk and the exam letter (app/chat/, app/letters/).
+    # How many messages a learner may write a day, who answers them, and after how
+    # many hours without one a written conversation is over and gets its review.
+    chat_daily_messages: int = Field(100, ge=1)
+    chat_model: str = "gpt-6-luna"
+    chat_quiet_hours: float = Field(3.0, gt=0)
     # Appointments and facts (app/appointments/, app/facts/).
     # The speaking exams (app/exam/).
     # Our own numbers, and what is bought (app/numbers/, app/shop/).

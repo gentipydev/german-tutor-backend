@@ -186,6 +186,14 @@ def test_a_free_line_counts_too_if_only_a_part_of_it_is_given_back():
     assert "J2" in c.notes[0] and "INTO THE SAME WORDS" in c.notes[0]
 
 
+def test_a_words_card_is_timed_from_the_word():
+    c = counted(run_of(talks.PAUSES, [line("P1", 10, 15)], said=[
+        (16.0, "Schön."), (17.0, " Das Bröt"), (17.4, "chen"), (18.0, " ist warm.")],
+        app_events=[{"type": "tutor.word", "lemma": "Brötchen", "article": "das", "at": 19.5},
+                    {"type": "tutor.word", "lemma": "Miete", "article": "die", "at": 19.5}]))
+    assert [round(x, 1) for x in c.cards] == [2.1]
+
+
 def test_words_one_can_argue_about_count_neither_way():
     c = counted(run_of(talks.PAUSES, [line("P4", 5, 9)], analysed=[
         analysed(talks.PAUSES.lines[3].text, (V2, 0.9, "Mein Bruder er ist", "Mein Bruder ist",
