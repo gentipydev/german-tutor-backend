@@ -1,6 +1,7 @@
 """Forty invented appointments: where, what the learner wrote (in German, in
 English, in their own language), their level, and a rehearsal a model could write
-for it. And rehearsals with something made up in them, each with what is wrong.
+for it. Twenty letters, the same way: they phone the office about them. And
+rehearsals with something made up in them, each with what is wrong.
 
 `scripts/appointments_try.py` has real models write the first forty."""
 
@@ -320,4 +321,148 @@ WRONG: list[tuple[str, str, Draft, str]] = [
     ("bank", "Konto", made_up(
         phrase="Ich will bei Ihnen in der Bank ein Konto für mich und auch eine Karte."),
      "at most"),
+]
+
+
+EXPLAIN = ("Können Sie mir das bitte erklären?", "Could you explain that to me, please?")
+LETTER = ("Ich habe einen Brief von Ihnen bekommen.", "I've received a letter from you.")
+OTHER = ("Haben Sie einen anderen Termin für mich?", "Do you have another appointment for me?")
+WHICH = ("Welche Unterlagen fehlen noch?", "Which papers are still missing?")
+UNTIL = ("Bis wann brauchen Sie die Unterlagen?", "By when do you need the papers?")
+WHY_PAY = ("Wofür ist die Zahlung?", "What is the payment for?")
+WHO_HELPS = ("Wer kann mir dabei helfen?", "Who can help me with it?")
+
+INVENTED_LETTERS: list[tuple[str, str, str, Draft]] = [
+    # --- An appointment
+    ("brief_termin", "Ich arbeite an dem Tag und kann nicht kommen.", "A1", draft(
+        ("Im Brief steht ein Termin, aber du arbeitest an dem Tag. Du rufst beim Amt an.",
+         "The letter gives you an appointment, but you work that day. You phone the office."),
+        ("Ich arbeite an dem Tag und kann nicht kommen.", "I work that day and can't come."),
+        OTHER, SLOWER)),
+    ("brief_termin", "Jobcenter invitation on Monday 9 am, my son has school then", "A2", draft(
+        ("Du hast am Montag um neun einen Termin im Jobcenter, aber dein Sohn hat Schule. Du rufst "
+         "an.",
+         "You have an appointment at the job centre on Monday at nine, but your son has school. "
+         "You phone them."),
+        ("Ich kann am Montag um neun leider nicht kommen.",
+         "Unfortunately I can't come on Monday at nine."),
+        ("Geht es auch später?", "Would later work, too?"), OTHER)),
+    ("brief_termin", "Ich komme, aber ich brauche einen Dolmetscher", "B1", draft(
+        ("Du hast einen Brief mit einem Termin bekommen und rufst an, weil du einen Dolmetscher "
+         "brauchst.",
+         "You've received a letter with an appointment and phone because you need an interpreter."),
+        ("Ich komme zu dem Termin, aber ich brauche einen Dolmetscher.",
+         "I'm coming to the appointment, but I need an interpreter."),
+        ("Kann ich auch jemanden mitbringen?", "Can I bring someone along, too?"), LETTER)),
+    ("brief_termin", "не можу прийти, хвора дитина", "A1", draft(
+        ("Im Brief steht ein Termin, aber dein Kind ist krank. Du rufst beim Amt an.",
+         "The letter gives you an appointment, but your child is ill. You phone the office."),
+        ("Mein Kind ist krank, ich kann nicht kommen.", "My child is ill, I can't come."),
+        OTHER, SLOWER)),
+    ("brief_termin", "Was soll ich zu dem Termin mitbringen?", "A0", draft(
+        ("Du hast einen Brief mit einem Termin und fragst beim Amt nach.",
+         "You have a letter with an appointment and ask the office about it."),
+        ("Was soll ich zum Termin mitbringen?", "What should I bring to the appointment?"),
+        LETTER, SLOWER)),
+    # --- Missing papers
+    ("brief_unterlagen", "Es fehlt die Meldebescheinigung, ich bekomme sie erst nächste Woche",
+     "A2", draft(
+        ("Beim Amt fehlt noch deine Meldebescheinigung. Du rufst an und fragst nach mehr Zeit.",
+         "The office is still missing your registration certificate. You phone and ask for more "
+         "time."),
+        ("Ich bekomme die Meldebescheinigung erst nächste Woche.",
+         "I'll only get the registration certificate next week."),
+        ("Kann ich sie später schicken?", "Can I send it later?"), UNTIL)),
+    ("brief_unterlagen", "Ich habe alles schon geschickt.", "A1", draft(
+        ("Im Brief steht, dass Unterlagen fehlen, aber du hast alles schon geschickt.",
+         "The letter says papers are missing, but you've already sent everything."),
+        ("Ich habe alles schon geschickt.", "I've already sent everything."),
+        ("Können Sie bitte noch einmal nachsehen?", "Could you please check again?"), WHICH)),
+    ("brief_unterlagen", "Familienkasse wants a paper from the school of my daughter", "A2", draft(
+        ("Die Familienkasse möchte etwas von der Schule deiner Tochter. Du rufst an.",
+         "The family benefits office wants something from your daughter's school. You phone them."),
+        ("Was genau brauchen Sie von der Schule?", "What exactly do you need from the school?"),
+        ("Kann ich es per E-Mail schicken?", "Can I send it by e-mail?"), UNTIL)),
+    ("brief_unterlagen", "Welche Unterlagen, ich verstehe das Wort nicht", "A0", draft(
+        ("Du verstehst nicht, welche Unterlagen fehlen, und rufst beim Amt an.",
+         "You don't understand which papers are missing and phone the office."),
+        WHICH, ("Das Wort verstehe ich nicht.", "I don't understand that word."), WRITE)),
+    ("brief_unterlagen", "Kontoauszüge von 3 Monaten", "A2", draft(
+        ("Das Amt möchte Kontoauszüge von drei Monaten, und du fragst am Telefon nach.",
+         "The office wants bank statements for three months, and you ask on the phone."),
+        ("Brauchen Sie die Kontoauszüge von drei Monaten?",
+         "Do you need the bank statements for three months?"),
+        ("Kann ich Kopien schicken?", "Can I send copies?"), UNTIL)),
+    # --- A payment
+    ("brief_zahlung", "Ich soll 240 Euro bezahlen und weiß nicht wofür.", "A2", draft(
+        ("Im Brief steht, dass du 240 Euro bezahlen sollst. Du rufst an und fragst nach.",
+         "The letter says that you are to pay 240 euros. You phone and ask."),
+        ("Ich soll 240 Euro bezahlen. Wofür ist das?", "I'm to pay 240 euros. What is that for?"),
+        ("Bis wann soll ich bezahlen?", "By when am I to pay?"), EXPLAIN)),
+    ("brief_zahlung", "in Raten zahlen bitte", "A1", draft(
+        ("Du sollst etwas bezahlen und möchtest das in Raten machen. Du rufst beim Amt an.",
+         "You are to pay something and want to do it in instalments. You phone the office."),
+        ("Ich möchte gern in Raten zahlen.", "I'd like to pay in instalments."),
+        ("Geht das bei Ihnen?", "Is that possible with you?"), SLOWER)),
+    ("brief_zahlung", "I already paid this in November!", "A2", draft(
+        ("Du sollst etwas bezahlen, aber das hast du schon im November gemacht. Du rufst an.",
+         "You are to pay something, but you already did in November. You phone them."),
+        ("Ich habe das schon im November bezahlt.", "I already paid that in November."),
+        ("Können Sie das bitte prüfen?", "Could you check that, please?"), WHY_PAY)),
+    ("brief_zahlung", "Rundfunkbeitrag, wir wohnen zu dritt", "B1", draft(
+        ("Du hast einen Brief wegen des Rundfunkbeitrags bekommen und rufst an.",
+         "You've received a letter about the broadcasting fee and phone them."),
+        ("Wir wohnen zu dritt. Wer von uns soll den Rundfunkbeitrag bezahlen?",
+         "There are three of us in the flat. Which of us is to pay the broadcasting fee?"),
+        WHY_PAY, LETTER)),
+    ("brief_zahlung", "Ich verstehe den Brief nicht.", "A0", draft(
+        ("Du sollst etwas bezahlen und verstehst den Brief nicht. Du rufst an.",
+         "You are to pay something and don't understand the letter. You phone them."),
+        ("Ich verstehe den Brief nicht.", "I don't understand the letter."), WHY_PAY, SLOWER)),
+    # --- A decision
+    ("brief_bescheid", "Kindergeld Bescheid, ich verstehe die Zahlen nicht", "A2", draft(
+        ("Du hast einen Bescheid über das Kindergeld und verstehst die Zahlen nicht.",
+         "You have a decision about child benefit and don't understand the figures."),
+        ("Ich verstehe die Zahlen im Bescheid nicht.",
+         "I don't understand the figures in the decision."), EXPLAIN, WHO_HELPS)),
+    ("brief_bescheid", "Mein Name ist falsch geschrieben", "A1", draft(
+        ("In deinem Bescheid ist dein Name falsch geschrieben. Du rufst beim Amt an.",
+         "Your name is spelt wrong in your decision. You phone the office."),
+        ("Mein Name ist falsch geschrieben.", "My name is spelt wrong."),
+        ("Können Sie das bitte ändern?", "Could you change that, please?"), SLOWER)),
+    ("brief_bescheid", "They said no to my application, I want to understand why", "B1", draft(
+        ("Du hast einen Bescheid bekommen, in dem das Amt Nein sagt, und fragst nach dem Grund.",
+         "You've received a decision in which the office says no, and ask for the reason."),
+        ("Können Sie mir bitte erklären, warum Sie Nein gesagt haben?",
+         "Could you please explain why you said no?"), WHO_HELPS, LETTER)),
+    ("brief_bescheid", "Wie geht es jetzt weiter?", "A0", draft(
+        ("Du hast einen Bescheid bekommen und fragst am Telefon, wie es weitergeht.",
+         "You've received a decision and ask on the phone what comes next."),
+        ("Wie geht es jetzt weiter?", "What happens next?"), EXPLAIN, WHO_HELPS)),
+    ("brief_bescheid", "yeni adresim yanlış", "A1", draft(
+        ("Im Bescheid steht deine alte Adresse. Du rufst beim Amt an.",
+         "The decision has your old address. You phone the office."),
+        ("Im Bescheid steht meine alte Adresse.", "The decision has my old address."),
+        ("Ich habe jetzt eine neue Adresse.", "I have a new address now."), SLOWER)),
+]
+
+WRONG_LETTERS: list[tuple[str, str, Draft, str]] = [
+    ("brief_termin", "arbeiten", made_up(phrase="Ich kann am Dienstag kommen."), "a day"),
+    ("brief_termin", "arbeiten", made_up(phrase="Passt es Ihnen um 14 Uhr?"), "numbers"),
+    ("brief_termin", "arbeiten", made_up(phrase="Ich habe ein Attest vom Arzt."), "papers"),
+    ("brief_termin", "arbeiten", made_up(phrase="Das Jobcenter hat mich eingeladen."), "offices"),
+    ("brief_unterlagen", "fehlt etwas", made_up(phrase="Ich schicke Ihnen den Mietvertrag."),
+     "papers"),
+    ("brief_unterlagen", "fehlt etwas", made_up(phrase="Ich brauche noch zwei Wochen."),
+     "numbers"),
+    ("brief_unterlagen", "fehlt etwas", made_up(phrase="Die Familienkasse hat alles."), "offices"),
+    ("brief_zahlung", "zu viel", made_up(phrase="Ich zahle fünfzig Euro im Monat."), "amount"),
+    ("brief_zahlung", "zu viel", made_up(phrase="Die Mahngebühr ist zu hoch."), "papers"),
+    ("brief_zahlung", "zu viel", made_up("Du musst das bezahlen und rufst beim Amt an."), "right"),
+    ("brief_zahlung", "zu viel", made_up(phrase="Ich bin nicht verpflichtet, das zu zahlen."),
+     "right"),
+    ("brief_bescheid", "falsch", made_up(phrase="Ich lege hiermit Widerspruch ein."), "right"),
+    ("brief_bescheid", "falsch", made_up(phrase="Mein Anwalt meldet sich bei Ihnen."), "right"),
+    ("brief_bescheid", "falsch", made_up(phrase="Das ist gegen das Gesetz."), "right"),
+    ("brief_bescheid", "falsch", made_up(phrase="Ich habe Anspruch auf mehr."), "right"),
 ]

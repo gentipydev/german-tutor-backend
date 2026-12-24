@@ -6,7 +6,8 @@
   words: app/appointments/kept.py), and whose rehearsal it was (`appointment`).
   `tutor_sessions.topic_id` stays empty: there is no topic.
 - **the question afterwards**: the first free conversation once the appointment
-  is over opens with "Wie war der Termin?". Asked once, whatever they answer; it
+  is over opens with "Wie war der Termin?" (a call about a letter: "Wie war der
+  Anruf?"). Asked once, whatever they answer; it
   counts as asked when they have said something, so hanging up at once, or a
   question of the tutor's that comes first (the call the two agreed on), doesn't
   lose it."""
@@ -15,28 +16,20 @@ import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
-from uuid import UUID
 
 from app.appointments.kept import result_kept
 from app.appointments.models import Appointment
 from app.appointments.personal import Wordings, get_wordings
 from app.appointments.repository import AppointmentRepository, get_appointments
 from app.appointments.script import first_turn, question, rehearsal
+from app.facts.asking import Asking
 from app.facts.repository import FactRepository, get_facts
 from app.learners.schemas import Learner
 from app.live.call import Play
 from app.live.extras import BrainPart, Extra, Moment
 from app.numbers.events import note
 
-if TYPE_CHECKING:
-    from app.brain.analyzer import Analysis
-    from app.brain.session import LiveSessionBrain
-
 log = logging.getLogger(__name__)
-
-_LEARNER = '"session.input_transcript.delta"'
-_TUTOR = '"session.output_transcript.delta"'
 
 
 @dataclass
@@ -76,13 +69,14 @@ class AppointmentsExtra(Extra):
         mission = a.mission or self._wordings().get(a.id) or a.situation.mission
 
         def result(turns: list[str], seconds: float) -> dict:
-            made = result_kept(a.id, mission, turns, seconds)
+            made = result_kept(a.id, a.situation, mission, turns, seconds)
             if made["done"]:
-                note(m.learner.id, "appointment.rehearsed", used=len(made["used"]))
+                note(m.learner.id, "appointment.rehearsed", used=len(made["used"]),
+                     letter=a.situation.letter)
             return made
 
         return Play("mission", rehearsal(a.situation, mission, m.learner, m.tutor),
-                    first_turn(mission, m.learner, m.tutor), result=result)
+                    first_turn(a.situation, mission, m.learner, m.tutor), result=result)
 
     def opening(self, m: Moment) -> str | None:
         found = m.brought(self)
@@ -95,39 +89,10 @@ class AppointmentsExtra(Extra):
         found = m.brought(self)
         if not isinstance(found, Found) or found.to_ask is None or not found.asks:
             return None
-        return Asking(m.learner.id, found.to_ask, self._facts(), self._now)
-
-
-class Asking:
-    """Hears that he asked and that they said something: then it is asked about,
-    for good."""
-
-    def __init__(self, learner_id: UUID, a: Appointment, facts: FactRepository,
-                 now: Callable[[], datetime]) -> None:
-        self._learner_id, self._a, self._facts, self._now = learner_id, a, facts, now
-        self._brain: LiveSessionBrain | None = None
-        self._asked = self._answered = False
-
-    def attach(self, brain: "LiveSessionBrain") -> None:
-        self._brain = brain
-
-    def heard(self, raw: str) -> None:
-        if self._answered:
-            return
-        if not self._asked:
-            if _TUTOR in raw:
-                self._asked = True
-                note(self._learner_id, "appointment.asked")
-            return
-        if _LEARNER in raw and self._brain is not None:
-            self._answered = True
-            now = self._now()
-            note(self._learner_id, "appointment.answered", days=(now - self._a.at).days)
-            self._brain.tasks.spawn(
-                self._facts.asked(self._learner_id, self._a.fact.id, now),
-                "the appointment was asked about")
-
-    def on_app(self, event: dict) -> None: ...
-
-    def analysed(self, a: "Analysis") -> "Analysis":
-        return a
+        a, me = found.to_ask, m.learner.id
+        letter = a.situation.letter
+        return Asking(
+            me, a.fact.id, self._facts(), self._now,
+            lambda: note(me, "appointment.asked", letter=letter),
+            lambda: note(me, "appointment.answered", days=(self._now() - a.at).days,
+                         letter=letter))

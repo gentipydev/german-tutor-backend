@@ -1,7 +1,10 @@
-"""The places a learner has an appointment at, each as a rehearsal: who the
-tutor plays, the situation, three sentences for the day, and the few facts
-about such an appointment that are checked. Each fact has its source and the
-day it was read; nothing else is ever said as a fact.
+"""The places a learner has an appointment at, and the letters they get from an
+office, each as a rehearsal: who the tutor plays, the situation, three sentences
+for the day, and the few facts about it that are checked. Each fact has its
+source and the day it was read; nothing else is ever said as a fact.
+
+A letter's rehearsal is the phone call to the office that sent it: its day is the
+one on which they want to phone.
 
 Only language, never advice: a question about rights goes back to the office or
 an advice centre (app/appointments/script.py says so to the tutor).
@@ -47,6 +50,8 @@ class Situation:
     sensitive: bool = False
     # How the tutor plays it, if there is something to say about that.
     play: str = ""
+    # A letter they got: they phone the office about it, nobody goes anywhere.
+    letter: bool = False
 
 
 def _mission(role: tuple[str, str, str], situation: tuple[str, str],
@@ -296,4 +301,150 @@ SITUATIONS: tuple[Situation, ...] = (
              "ask about religion, family plans or health."),
 )
 
-BY_ID: dict[str, Situation] = {s.id: s for s in SITUATIONS}
+_PHONE = ("Wir üben deinen Anruf: Du rufst beim Amt an, ich bin der Sachbearbeiter.",
+          "Wir üben deinen Anruf: Du rufst beim Amt an, ich bin die Sachbearbeiterin.")
+_OFFICE_CLERK = (*_CLERK, "clerk at the office")
+_CALL = "Anruf wegen eines Briefs"
+
+# What a letter says is often private (money, the residence), so none of their
+# words about one are kept: each is `sensitive`.
+LETTERS: tuple[Situation, ...] = (
+    Situation(
+        id="brief_termin", name_de="Ein Termin", name_en="An appointment",
+        fact_de=_CALL, sensitive=True, letter=True,
+        mission=_mission(
+            _OFFICE_CLERK,
+            ("Im Brief steht ein Termin, aber du kannst an dem Tag nicht. Du rufst beim Amt an.",
+             "The letter gives you an appointment, but you can't make it that day. You phone the "
+             "office."),
+            _PHONE,
+            ("Ich habe einen Brief von Ihnen bekommen.", "I've received a letter from you."),
+            ("Ich kann an dem Tag nicht kommen.", "I can't come on that day."),
+            ("Haben Sie einen anderen Termin für mich?",
+             "Do you have another appointment for me?")),
+        facts=(
+            Checked("Wenn du einen Termin verlegen willst, melde dich rechtzeitig und nenn den "
+                    "Grund.",
+                    "If you want to move an appointment, get in touch in good time and give the "
+                    "reason.",
+                    "Bundesagentur für Arbeit",
+                    "https://www.arbeitsagentur.de/grundsicherung/termin-jobcenter"),
+            Checked("Du weißt nicht, wen du anrufen sollst? Unter der Nummer 115 hilft dir die "
+                    "Verwaltung, von Montag bis Freitag, 8 bis 18 Uhr.",
+                    "Not sure whom to call? On the number 115 the public administration helps "
+                    "you, Monday to Friday, 8 am to 6 pm.",
+                    "115.de", "https://www.115.de/"),
+        ),
+        matters=(("Ich kann an dem Tag nicht kommen.", "I can't come on that day"),
+                 ("Ich komme und möchte das sagen.", "I'm coming and want to say so"),
+                 ("Ich weiß nicht, was ich mitbringen soll.", "I don't know what to bring")),
+        play="Ask why they are phoning. For another appointment, offer two invented days and "
+             "times to choose from, and let them say the one they take once more."),
+    Situation(
+        id="brief_unterlagen", name_de="Unterlagen fehlen", name_en="Papers are missing",
+        fact_de=_CALL, sensitive=True, letter=True,
+        mission=_mission(
+            _OFFICE_CLERK,
+            ("Im Brief steht, dass noch Unterlagen fehlen. Du rufst beim Amt an und fragst nach.",
+             "The letter says that some papers are still missing. You phone the office and ask."),
+            _PHONE,
+            ("Ich rufe wegen Ihres Briefs an.", "I'm calling about your letter."),
+            ("Welche Unterlagen fehlen noch?", "Which papers are still missing?"),
+            ("Bis wann brauchen Sie die Unterlagen?", "By when do you need the papers?")),
+        facts=(
+            Checked("Eine Frist, die ein Amt gesetzt hat, kann das Amt verlängern. Frag danach, "
+                    "bevor sie vorbei ist.",
+                    "An office can extend a deadline it has set. Ask for it before it has passed.",
+                    "Verwaltungsverfahrensgesetz, § 31",
+                    "https://www.gesetze-im-internet.de/vwvfg/__31.html"),
+            Checked("Schick nur Kopien und behalte die Originale, wenn im Brief nichts anderes "
+                    "steht.",
+                    "Send only copies and keep the originals, unless the letter says otherwise.",
+                    "Bundesagentur für Arbeit, Familienkasse",
+                    "https://www.arbeitsagentur.de/familie-und-kinder/infos-rund-um-kindergeld/"
+                    "nachweise-einreichen"),
+        ),
+        matters=(("Ich weiß nicht, welche Unterlagen fehlen.", "I don't know which are missing"),
+                 ("Ich brauche mehr Zeit.", "I need more time"),
+                 ("Ich habe die Unterlagen schon geschickt.", "I've already sent the papers")),
+        play="Ask which papers their letter names. Name none yourself, and set no date: the one "
+             "in the letter counts."),
+    Situation(
+        id="brief_zahlung", name_de="Eine Zahlung", name_en="A payment",
+        fact_de=_CALL, sensitive=True, letter=True,
+        mission=_mission(
+            _OFFICE_CLERK,
+            ("Im Brief steht, dass du etwas bezahlen sollst. Du rufst beim Amt an und fragst "
+             "nach.",
+             "The letter says that you are to pay something. You phone the office and ask."),
+            _PHONE,
+            ("Ich habe eine Frage zu Ihrem Brief.", "I have a question about your letter."),
+            ("Wofür ist die Zahlung?", "What is the payment for?"),
+            ("Kann ich auch in Raten zahlen?", "Can I pay in instalments, too?")),
+        facts=(
+            Checked("Wenn du nicht alles auf einmal zahlen kannst, melde dich so schnell wie "
+                    "möglich. Manchmal geht es in Raten oder später.",
+                    "If you can't pay everything at once, get in touch as soon as possible. "
+                    "Sometimes you can pay in instalments or later.",
+                    "Bundesagentur für Arbeit, Inkasso-Service",
+                    "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/"
+                    "inkasso-leistungen-zurueckzahlen"),
+            Checked("Schreib die Nummer aus dem Brief in die Überweisung. Sonst weiß das Amt "
+                    "nicht, dass die Zahlung von dir ist.",
+                    "Put the number from the letter into the bank transfer. Otherwise the office "
+                    "can't tell that the payment is yours.",
+                    "Bundesagentur für Arbeit, Inkasso-Service",
+                    "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/"
+                    "inkasso-leistungen-zurueckzahlen"),
+        ),
+        matters=(("Ich weiß nicht, wofür das ist.", "I don't know what it's for"),
+                 ("Ich möchte in Raten zahlen.", "I'd like to pay in instalments"),
+                 ("Ich habe schon bezahlt.", "I've already paid")),
+        play="Ask what the letter says. Name no amount, and never say whether they have to pay or "
+             "that instalments are fine: you note the question, and they get an answer by post."),
+    Situation(
+        id="brief_bescheid", name_de="Ein Bescheid", name_en="An official decision",
+        fact_de=_CALL, sensitive=True, letter=True,
+        mission=_mission(
+            _OFFICE_CLERK,
+            ("Du hast einen Bescheid bekommen und verstehst ihn nicht. Du rufst beim Amt an und "
+             "fragst nach.",
+             "You've received an official decision and don't understand it. You phone the office "
+             "and ask."),
+            _PHONE,
+            ("Ich habe einen Bescheid von Ihnen bekommen.",
+             "I've received a decision from you."),
+            ("Können Sie mir das bitte erklären?", "Could you explain that to me, please?"),
+            ("Wer kann mir dabei helfen?", "Who can help me with it?")),
+        facts=(
+            Checked("Im Bescheid steht auch, was du tun kannst, wenn du nicht einverstanden bist, "
+                    "und bis wann.",
+                    "The decision also says what you can do if you don't agree, and by when.",
+                    "Verwaltungsverfahrensgesetz, § 37",
+                    "https://www.gesetze-im-internet.de/vwvfg/__37.html"),
+            Checked("Ein Anruf ist kein Widerspruch. Den reicht man schriftlich ein, oder das Amt "
+                    "schreibt ihn vor Ort auf.",
+                    "A phone call is no formal objection. That is handed in in writing, or the "
+                    "office writes it down for you there.",
+                    "Sozialgerichtsgesetz, § 84",
+                    "https://www.gesetze-im-internet.de/sgg/__84.html"),
+            Checked("Die Migrationsberatung für Erwachsene ist kostenlos. Es gibt sie in vielen "
+                    "Städten.",
+                    "The migration advice service for adults is free. Many towns have one.",
+                    "Bundesamt für Migration und Flüchtlinge",
+                    "https://www.bamf.de/DE/Themen/Integration/ZugewanderteTeilnehmende/"
+                    "BeratungErwachsene/beratung-erwachsene-node.html"),
+        ),
+        matters=(("Ich verstehe den Bescheid nicht.", "I don't understand it"),
+                 ("Im Bescheid steht etwas Falsches.", "Something in it is wrong"),
+                 ("Ich möchte wissen, wie es weitergeht.", "I want to know what comes next")),
+        play="Ask which word or sentence they don't understand, and say in easy German what the "
+             "word means. Never say whether the decision is right or what to do about it."),
+)
+
+BY_ID: dict[str, Situation] = {s.id: s for s in (*SITUATIONS, *LETTERS)}
+
+
+def like(situation: Situation) -> list[str]:
+    """The ids of the same sort: places one goes to, or letters."""
+    return [s.id for s in BY_ID.values() if s.letter == situation.letter]

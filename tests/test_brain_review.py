@@ -496,6 +496,19 @@ def test_recap_respects_du_and_sie():
     assert "{" not in REVIEW_PROMPT
 
 
+def test_his_own_notes_are_told_to_leave_out_what_is_private():
+    """They stay until the account is deleted, and he reads them before the next call."""
+    from app.brain.review import REVIEW_PROMPT, review_prompt
+    from app.tutor.registry import TUTORS
+
+    his, theirs = REVIEW_PROMPT.split("- recap_de:")
+    for prompt in (his, *(review_prompt(t, w).split("- recap_de:")[0]
+                          for t in TUTORS.values() for w in (False, True))):
+        for kind in ("health", "religion", "politics", "residence status", "money trouble"):
+            assert kind in " ".join(prompt.split())
+    assert "health" not in theirs  # the recap is the learner's own, in their notebook
+
+
 def test_nico_never_reads_the_recap():
     """The recap is the learner's: it never goes into Nico's prompt, his
     whispers or his delegation answers."""

@@ -5,7 +5,8 @@ started with, which repeated what the tutor had noted before. What the review
 made of the conversation stays until the account is deleted: its recap,
 summary and notes for the next time, the corrections with the sentence each is
 about, and the words. So does how long it was. The tutor's voice reading
-those sentences (app/say_again/) goes with the wording.
+those sentences (app/say_again/) goes with the wording. An exam letter
+(app/letters/) is forgotten the same way: its text goes, its result stays.
 
 The turns themselves stay, empty: a session is a conversation, and counts as
 one in the notebook, because the learner said something in it.
@@ -21,6 +22,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.repository import MAX_ATTEMPTS, STUCK_AFTER
 from app.core.db import get_sessionmaker
+from app.letters.repository import forget_letters_statement
 from app.say_again.repository import forget_clips_statement
 from app.sessions.models import SessionTurnRow, TutorSessionRow
 from app.tutor.registry import TUTORS
@@ -102,6 +104,8 @@ class SqlTranscripts:
             forgotten += len(ids)
             if len(ids) < BATCH:
                 break
+        async with self._sessions() as db, db.begin():  # (letters are no conversations)
+            await db.execute(forget_letters_statement(now - keep))
         return forgotten
 
 

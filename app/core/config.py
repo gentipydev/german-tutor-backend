@@ -116,6 +116,9 @@ class Settings(BaseSettings):
     chat_daily_messages: int = Field(100, ge=1)
     chat_model: str = "gpt-6-luna"
     chat_quiet_hours: float = Field(3.0, gt=0)
+    # How many letters a learner has for nothing, and who marks them.
+    letters_free: int = Field(1, ge=0)
+    letters_model: str = "gpt-6-sol"
     # Appointments and facts (app/appointments/, app/facts/).
     # The speaking exams (app/exam/).
     # Our own numbers, and what is bought (app/numbers/, app/shop/).

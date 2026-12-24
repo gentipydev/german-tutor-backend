@@ -4,7 +4,10 @@ he asks about it afterwards.
 A rehearsal is a role play like a unit's Sprechzeit (app/tutor/persona.py), with
 two differences. At an office people say "Sie", so in his role he does too. And
 he knows the few facts that are checked and says nothing else as one: what a
-real clerk would know, he hasn't read."""
+real clerk would know, he hasn't read.
+
+About a letter they rehearse a phone call: he has no more of the letter than
+they tell him, and he says so."""
 
 from datetime import UTC, datetime
 
@@ -23,17 +26,21 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
     m = mission
     phrases = "; ".join(f'"{p.de}" ({p.en})' for p in m.phrases)
     lang = language_name(learner.explanation_language)
+    real, their = (("phone call the learner wants to make about a letter from an office",
+                    "phone call") if situation.letter else
+                   ("appointment the learner has", "appointment"))
     lines = [
-        "Today's conversation: a rehearsal of a real appointment the learner has "
+        f"Today's conversation: a rehearsal of a real {real} "
         f"({situation.name_de}, {situation.name_en}).",
         f"- Your role: {_form(m.role, tutor)} ({m.role.en}). The situation: "
         f"{m.situation.de} ({m.situation.en})",
         f'- Set the scene with exactly this one sentence: "{_opening(m, learner, tutor)}" '
         "Then go straight into your role.",
         '- In your role say "Sie" to them, friendly and calm, as people there do.',
+        *(_ON_THE_PHONE if situation.letter else ()),
         f"- The learner should manage to say these three things: {phrases}. Give them a "
         "natural chance to say each one; never read the list out.",
-        "- What is checked about such an appointment: "
+        f"- What is checked about such {'a letter' if situation.letter else 'an appointment'}: "
         + " ".join(f.de for f in situation.facts),
         "- State nothing else as a fact: no other paper, fee, deadline, opening hours or "
         "rule. If they ask for one, say in your role that it is in their letter or that "
@@ -52,35 +59,52 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         f"- {_MISSION_LANGUAGE[learner.explanation_amount].format(lang=lang)}",
         "- Stay in your role until you are told that time is nearly up; then step out of it "
         "for one sentence that names something they did well, wish them luck for the real "
-        "appointment, and say goodbye.",
+        f"{their}, and say goodbye.",
     ]
     return "\n".join(lines) + "\n"
+
+
+_ON_THE_PHONE = (
+    "- The two of you are on the phone. You don't have their letter in front of you: ask what "
+    "it says, and never tell them what it says.",
+    "- Ask once for the file number, and tell them to make one up, never to read out the real "
+    "one. Say it back slowly.",
+)
 
 
 def _opening(m: Mission, learner: Learner, tutor: Tutor) -> str:
     text = _form(m.opening, tutor)
     if learner.address == Address.SIE:
         text = (text.replace("deinen Termin: Du bist", "Ihren Termin: Sie sind")
+                .replace("deinen Anruf: Du rufst", "Ihren Anruf: Sie rufen")
                 .replace("deinen Termin: Du triffst mich in deiner",
                          "Ihren Termin: Sie treffen mich in Ihrer")
                 .replace("dein Vorstellungsgespräch", "Ihr Vorstellungsgespräch"))
     return text
 
 
-def first_turn(mission: Mission, learner: Learner, tutor: Tutor) -> str:
+def first_turn(situation: Situation, mission: Mission, learner: Learner, tutor: Tutor) -> str:
     who = learner.display_name or "the learner"
+    greets = "answer the phone" if situation.letter else "greet them"
     return (f"Say hello to {who} in one short German phrase. Then set the scene with exactly "
             f'this sentence: "{_opening(mission, learner, tutor)}" Then, as the '
-            f"{mission.role.en}, greet them and ask what you can do for them, and wait for "
+            f"{mission.role.en}, {greets} and ask what you can do for them, and wait for "
             "their answer.")
 
 
 QUESTION = "Wie war der Termin?"
 INTERVIEW_QUESTION = "Wie war das Vorstellungsgespräch?"
+CALL_QUESTION = "Wie war der Anruf?"
 
 
 def question(a: Appointment, learner: Learner, now: datetime) -> str:
     """How he opens the first talk after the appointment."""
+    if a.situation.letter:
+        return (f"They wanted to phone an office {_when(a, learner, now)} about a letter; you two "
+                f"may have rehearsed it. Open with the question '{CALL_QUESTION}' Then pause and "
+                "listen. If they haven't phoned yet, that is fine: no pressure. React warmly to "
+                "what they tell you and go on from there. Don't ask what the letter was about or "
+                "about anything private, and give no advice about rights.")
     asks = INTERVIEW_QUESTION if a.situation_id == "vorstellungsgespraech" else QUESTION
     return (f"They had an appointment {_when(a, learner, now)} ({a.situation.name_en}) that you "
             f"two may have rehearsed. Open with the question '{asks}' Then pause and listen. "
