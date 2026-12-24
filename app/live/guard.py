@@ -118,6 +118,12 @@ class CallGuard:
             self._asked = False
             self._last_learner = self._quiet_since = self._clock()
 
+    def asked_for_help(self) -> None:
+        """They tapped for help: they are there, and their time to think begins
+        again."""
+        self._asked = False
+        self._last_learner = self._quiet_since = self._clock()
+
     @property
     def elapsed(self) -> float:
         return self._clock() - self.started

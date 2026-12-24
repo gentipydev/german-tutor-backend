@@ -73,7 +73,7 @@ INTERRUPTED = "The learner interrupted you. Stop talking now and listen."
 
 # What the app may tell the brain, one name for each thing (`LiveBrain.on_app`).
 # None carries words for the tutor; whoever takes one checks its fields.
-FOR_US: frozenset[str] = frozenset()
+FOR_US: frozenset[str] = frozenset({"call.help"})
 
 _TUTOR_TEXT = "session.output_transcript.delta"
 
@@ -361,6 +361,8 @@ async def _pass_on(
                 elif kind in _INTERRUPTS:
                     await send_event(instructions(None, INTERRUPTED))
                 elif kind in FOR_US:
+                    if guard is not None and event.get("want") != "ready":
+                        guard.asked_for_help()
                     for_the_brain(event)
         except WebSocketDisconnect as e:
             debug.note(f"APP DISCONNECTED code={e.code} reason={e.reason!r}")
