@@ -97,6 +97,7 @@ class SessionForReview:
     tutor: Tutor = NICO
     # They rehearsed an appointment of their own (app/appointments/kept.py).
     rehearsal: bool = False
+    written: bool = False  # in the chat (app/chat/), not in a call
 
 
 @dataclass(frozen=True)
@@ -251,7 +252,9 @@ def claim_statement(session_id: UUID, now: datetime):
 def stale_statement(now: datetime, limit: int):
     s = TutorSessionRow
     over = or_(s.ended_at < now - SETTLE_AFTER,
-               and_(s.ended_at.is_(None), s.started_at < now - LOST_AFTER))
+               # (A written conversation stays open as long as they write.)
+               and_(s.ended_at.is_(None), s.started_at < now - LOST_AFTER,
+                    s.mode != "text"))
     return (
         select(s.id)
         .where(
@@ -493,6 +496,7 @@ class SqlMemoryRepository:
             started_at=session.started_at, ended_at=session.ended_at,
             tutor=tutor_of_prompt(session.instructions),
             rehearsal=is_rehearsal(session.mission_result),
+            written=session.mode == "text",
         )
 
     async def set_status(self, session_id: UUID, status: str) -> None:
@@ -750,13 +754,14 @@ class InMemoryMemories:
                     status: str | None = "pending", attempts: int = 0,
                     started_at: datetime | None = None,
                     ended_at: datetime | None = None, tutor: Tutor = NICO,
-                    rehearsal: bool = False) -> None:
+                    rehearsal: bool = False, written: bool = False) -> None:
         now = datetime.now(UTC)
         self.reviews[session_id] = {
             "learner": learner, "turns": list(turns), "status": status,
             "attempts": attempts, "at": None, "started_at": started_at or now,
             "ended_at": ended_at, "summary": None, "notes": None,
             "recap_de": None, "recap_en": None, "tutor": tutor, "rehearsal": rehearsal,
+            "written": written,
         }
 
     async def claim(self, session_id: UUID) -> Claim | None:
@@ -792,7 +797,7 @@ class InMemoryMemories:
         return SessionForReview(r["learner"], list(r["turns"]),
                                 list(self.findings.get(session_id, [])),
                                 r["started_at"], r["ended_at"], r["tutor"],
-                                r["rehearsal"])
+                                r["rehearsal"], r["written"])
 
     async def set_status(self, session_id: UUID, status: str) -> None:
         await self._wait()
