@@ -151,8 +151,8 @@ def test_the_allowance_comes_with_the_bootstrap_and_on_its_own(client, learners,
     sub = uuid4()
     h = bearer(make_token(sub))
     client.get("/v1/me", headers=h)  # created at A1
-    calls.calls.append(LoggedCall(sub, datetime.now(UTC) - timedelta(minutes=10),
-                                  datetime.now(UTC) - timedelta(minutes=6), 240.0))
+    # (Just now, not minutes ago: soon after midnight that was yesterday.)
+    calls.calls.append(LoggedCall(sub, datetime.now(UTC), datetime.now(UTC), 240.0))
     a = client.get("/v1/me/allowance", headers=h).json()
     assert a["limited"] and a["used_seconds"] == 240 and a["left_seconds"] == 360
     assert client.get("/v1/bootstrap", headers=h).json()["allowance"] == a
