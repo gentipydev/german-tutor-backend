@@ -1,6 +1,7 @@
 """How a letter is marked (app/letters/marking.py), without a database."""
 
 import asyncio
+import re
 
 import pytest
 
@@ -212,3 +213,9 @@ def test_at_most_two_rules_and_only_those_with_a_page():
     assert len(got.marks) == 3
     assert [s.kind for s in got.sheet.next_steps] == ["grammar", "grammar", "review"]
     assert "tense.choice" not in {s.key for s in got.sheet.next_steps}
+
+
+def test_whom_a_letter_is_to_can_stand_after_an():
+    """The list of the learner's letters says "An Herrn Nowak"."""
+    for task in tasks():
+        assert not re.match(r"(Herr|Der|Die|der|Kunden\w+)\b", task.to), task.to

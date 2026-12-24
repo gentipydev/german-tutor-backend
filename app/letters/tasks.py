@@ -21,7 +21,7 @@ class LetterTask(BaseModel):
 
     id: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{1,30}$")]
     set: Annotated[int, Field(ge=1)]  # the two of a set are offered together
-    to: str
+    to: str  # as it stands after "An": "Herrn Nowak", "den Kundenservice"
     situation: str
     write: str  # "Schreiben Sie ihr eine E-Mail."
     points: Annotated[tuple[str, ...], Field(min_length=POINTS, max_length=POINTS)]
