@@ -18,9 +18,9 @@ _STEMS = (
     # Religion.
     "religi", "kirch", "moschee", "synagog", r"gebet(?!en\b)", "ramadan",
     r"christ(?!ian|ine|ina|oph|el|a\b)", "musli", "islam", "jüdisch", "judent", "hindu",
-    "buddhis", "atheis", "gottesdienst", "konfession", "getauft", "fastenbrech", "kopftuch",
+    "buddhis", "atheis", r"\ban (?:\w+ )?gott\b", r"\ballah\b", "gottesdienst", "konfession", "getauft", "fastenbrech", "kopftuch",
     # Politics.
-    "politi", "partei", r"wähl(?:t|en|er|te)\b", "wahlkampf", "demonstrier", "demonstration",
+    "politi", "partei", r"wähl(?:e|t|en|er|te)\b", "wahlkampf", "demonstrier", "demonstration",
     "gewerkschaft", "regierung", "extremis", "aktivist",
     # Residence.
     "asyl", "aufenthalt", "ausländerbehörde", "einwanderungsbehörde", "migrationsamt",
@@ -36,14 +36,15 @@ _STEMS = (
     "anwalt", "anwält", r"\b(?:vor|zum|beim|vom) gericht\b", "amtsgericht", "landgericht",
     "familiengericht", r"gerichts(?:termin|verfahren|verhandlung)", "polizei",
     r"(?<!stellen)(?<!wohnungs)anzeige", "gefängnis", "vorbestraft", "straftat", "scheidung",
-    "geschieden", "scheiden lass", "trennung", "getrennt", "sorgerecht",
+    "geschieden", "scheiden lass", r"\blass\w* (?:\w+ ){1,2}scheiden\b", "trennung", "getrennt", "sorgerecht",
     r"unterhalt(?!ung|en|sam)", "beerdig", "gestorben", "verstorben", "trauer", "gewalt",
-    "missbrauch", "geschlagen", "affäre", "fremdgeh", "betrügt", "betrogen", "schwul",
+    "missbrauch", r"\btrinkt (?:\w+ )?(?:zu )?viel\b", "betrunken", "geschlagen", "affäre", "fremdgeh", "betrügt", "betrogen", "schwul",
     "lesbisch", "homosex", "bisex", "transgender", "transsex", "sexuell",
     # In English.
     "illness", "disease", "pregnan", "surgery", "doctor", "hospital", "medication", "asylum",
     "residence permit", "refugee", "deport", r"\bdebts?\b", r"\bloans?\b", "divorc",
-    "church", "mosque", "lawyer", "police", "welfare", "unemploy",
+    "church", "mosque", "lawyer", "police", "welfare", "unemploy", r"\bowe\b", r"\bvot(?:e|ed|ing)\b",
+    r"\bpray", "cancer", r"\bsick\b", r"\bill\b",
 )
 _PRIVATE = re.compile("|".join(_STEMS), re.IGNORECASE)
 
