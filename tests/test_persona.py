@@ -334,9 +334,9 @@ def test_memory_never_lists_more_than_it_should():
 def test_light_corrections_soften_the_watch_list():
     m = memory(patterns=(PatternMemory("gender.noun", 3, 2),))
     light = instructions_for(learner(level=CefrLevel.A1), memory=m)
-    assert "only if one gets in the way of understanding, recast it gently:" in light
+    assert "only if one gets in the way of understanding, recast it gently. They" in light
     normal = instructions_for(learner(level=CefrLevel.A2), memory=m)
-    assert "when one comes up, recast it gently:" in normal
+    assert "when one comes up, recast it gently. They often get these right" in normal
 
 
 def test_no_memory_no_section():
