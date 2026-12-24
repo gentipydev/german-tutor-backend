@@ -193,7 +193,9 @@ def test_the_tutor_says_an_answer_that_was_shown_and_only_that():
     assert "<say>Ich treffe meine Freunde.</say>" in said and "wait for the learner" in said
 
 
-def test_slower_and_back_again():
+def test_slower_and_back_again(caplog):
+    caplog.set_level(logging.INFO, "app.numbers.events")
+
     async def play(desk):
         desk.tap("pace", on=True)
         desk.tap("pace", on=False)  # at once, but it isn't the same
@@ -205,6 +207,8 @@ def test_slower_and_back_again():
     assert desk.told[0] == SLOWER
     assert "natural native pace" in desk.told[1] and "Say nothing about it" in desk.told[1]
     assert desk.log == []  # nobody has to say anything to that
+    noted = [r.getMessage() for r in caplog.records]
+    assert len(noted) == 2 and all("help.asked" in m and "pace" in m for m in noted)
 
 
 def test_an_explanation_in_their_language_even_if_he_speaks_only_german():

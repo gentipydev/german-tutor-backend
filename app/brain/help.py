@@ -302,7 +302,9 @@ class HelpDesk:
             return
         self._told = (want, which), now
         self.spawn(self.send(instructions(None, text)), "help from the tutor")
-        if want != "pace":  # (nobody has to say anything to that)
+        if want == "pace":  # (nobody has to say anything to that)
+            note(self.learner.id, "help.asked", want=want, on=which)
+        else:
             self._asked(want, by_him=True)
 
     def _asked(self, want: str, by_him: bool = False, **more: object) -> None:
