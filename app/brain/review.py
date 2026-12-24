@@ -22,6 +22,7 @@ from uuid import UUID
 from fastapi import Depends
 from pydantic import BaseModel
 
+from app.appointments.kept import review_kept
 from app.brain.analyzer import analyze, findings_of
 from app.brain.base import one_line
 from app.brain.catalog import CATALOG, describe
@@ -178,12 +179,13 @@ async def review_session(
             effort="low", timeout=90.0, cache_key=f"{data.tutor.id}-brain-review",
         )
         ids = {f.id for f in data.findings}
+        review = review_kept(r.value, data.learner) if data.rehearsal else r.value
         result = ReviewResult(
-            summary=safe_line(r.value.summary, SUMMARY_WORDS, NOTES_CHARS),
-            notes=notes_of(r.value),
+            summary=safe_line(review.summary, SUMMARY_WORDS, NOTES_CHARS),
+            notes=notes_of(review),
             rejected=[i for i in r.value.rejected_findings if i in ids],
-            recap_de=safe_line(r.value.recap_de, RECAP_WORDS, RECAP_CHARS) or None,
-            recap_en=safe_line(r.value.recap_en, RECAP_WORDS, RECAP_CHARS) or None,
+            recap_de=safe_line(review.recap_de, RECAP_WORDS, RECAP_CHARS) or None,
+            recap_en=safe_line(review.recap_en, RECAP_WORDS, RECAP_CHARS) or None,
             sentences=pick(r.value.say_again, data.findings, r.value.rejected_findings,
                            data.learner.level),
         )

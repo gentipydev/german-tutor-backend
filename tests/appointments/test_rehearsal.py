@@ -11,17 +11,21 @@ import pytest
 
 from app.api.routes.appointments import get_appointments_model
 from app.appointments.extra import AppointmentsExtra, Asking, Found
+from app.appointments.kept import is_rehearsal
 from app.appointments.models import Appointment
 from app.appointments.personal import Tries, Wordings, get_tries, get_wordings
 from app.appointments.repository import InMemoryAppointments, get_appointments
 from app.appointments.script import first_turn, rehearsal
 from app.appointments.situations import SITUATIONS
+from app.brain.repository import InMemoryMemories, StoredFinding
+from app.brain.review import SessionReview, review_session
 from app.core.config import get_settings
 from app.facts.models import new_fact
 from app.learners.schemas import Address, CefrLevel, ExplanationAmount, History, Learner, Preferences
 from app.live.call import CallSpec
 from app.live.extras import Moment, get_extras
 from app.main import app
+from app.sessions.transcript import Turn
 from app.tutor.persona import greeting_for
 from app.tutor.registry import EMMA, NICO
 from tests.appointments.invented import INVENTED, made_up
@@ -198,9 +202,9 @@ def test_the_call_is_their_appointment(client, repo, model, fake_relay):  # noqa
     assert a["scene"]["de"] in text and 'say "Sie" to them' in text
     assert "zehn Geschäftstagen" in text and "How to teach them:" not in text
     result = MemoryRecorder.instances[-1].result
-    assert result["used"] == ["Ich möchte ein Konto eröffnen."] and result["turns"] == 1
-    assert result["appointment"] == a["id"] and not result["done"]
-    assert result["phrases"] == [p["de"] for p in a["phrases"]]
+    said = [p["de"] for p in a["phrases"]].index("Ich möchte ein Konto eröffnen.")
+    assert result == {"used": [said], "turns": 1, "seconds": result["seconds"],
+                      "done": False, "appointment": a["id"]}
 
 
 def test_the_wording_that_isnt_kept_is_rehearsed_too(client, repo, model, fake_relay):  # noqa: F811
@@ -210,6 +214,57 @@ def test_the_wording_that_isnt_kept_is_rehearsed_too(client, repo, model, fake_r
     text = fake_relay["start"]["session"]["instructions"]
     assert "Ich habe seit drei Tagen Rückenschmerzen." in text
     assert "Name no illness and no medicine" in text
+
+
+@pytest.mark.parametrize("where, answer", [("arzt", DOCTOR), ("bank", BANK)])
+def test_the_stored_result_has_none_of_its_words(client, repo, model, fake_relay,  # noqa: F811
+                                                 where, answer):
+    model.reply(answer)
+    a = put(client, where=where, matter="Ich brauche Hilfe.").json()
+    sentences = [p["de"] for p in a["phrases"]]
+    fake_relay["feed"] = lambda guard: setattr(guard, "learner_turns", lambda: sentences)
+    _call(client, f"?play=appointments&item={a['id']}", MIA)
+    result = MemoryRecorder.instances[-1].result
+    assert result["used"] == [0, 1, 2] and is_rehearsal(result)
+    # Numbers, a yes or no, and whose rehearsal it was: no text.
+    assert [k for k, v in result.items() if not isinstance(v, int | list)] == ["appointment"]
+    kept = json.dumps(result, ensure_ascii=False)
+    for text in (*sentences, *(p["en"] for p in a["phrases"]), *a["scene"].values(), where):
+        assert text not in kept
+
+
+@pytest.mark.parametrize("address, form", [(None, "Du hast"), (Address.SIE, "Sie haben")])
+def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
+    """Whatever the model writes: the corrections stay, the matter doesn't."""
+    ill = "Mia hat seit drei Tagen Rückenschmerzen."
+    mia = Learner(id=MIA, display_name="Mia", level=CefrLevel.A2,
+                  preferences=Preferences(address=address) if address else Preferences())
+    turns = [Turn(0, "tutor", "Was fehlt Ihnen?"),
+             Turn(1, "learner", "Ich habe seit drei Tage Rückenschmerzen."),
+             Turn(2, "tutor", "Seit drei Tagen, ich verstehe."),
+             Turn(3, "learner", "Ja, genau.")]
+    found = [StoredFinding(1, 1, 0, "exchange", None, {"seqs": [1, 3]}, None),
+             StoredFinding(2, 1, 0, "mistake", "case.dative",
+                           {"said": "seit drei Tage", "correct": "seit drei Tagen"}, 0.9)]
+
+    def reviewed(**kw) -> tuple[dict, InMemoryMemories]:
+        memories, sid = InMemoryMemories(), uuid4()
+        memories.add_session(sid, mia, turns, ended_at=datetime.now(UTC), **kw)
+        memories.findings[sid] = list(found)
+        model = FakeTextModel().reply(SessionReview(
+            summary=ill, notes_for_next_time=ill, recap_de=ill, recap_en=ill,
+            rejected_findings=[], say_again=[], level="A2"))
+        assert asyncio.run(review_session(sid, repo=memories, model=model,
+                                          settings=settings(brain_enabled=True))) == "done"
+        return memories.reviews[sid], memories
+
+    r, memories = reviewed(rehearsal=True)
+    texts = [r["summary"], r["notes"], r["recap_de"], r["recap_en"]]
+    assert all(texts) and "schmerz" not in " ".join(texts).lower()
+    assert r["recap_de"].startswith(form) and "They spoke at about A2" in r["notes"]
+    assert set(memories.patterns[MIA]) == {"case.dative"}
+    # Every other conversation's is the model's, as before.
+    assert reviewed()[0]["summary"] == ill
 
 
 @pytest.mark.parametrize("who, item", [(MIA, str(uuid4())), (uuid4(), None), (MIA, "x'; drop")])

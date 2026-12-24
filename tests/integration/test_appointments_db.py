@@ -1,14 +1,17 @@
 """The learner's facts and appointments, on a real database."""
 
 import asyncio
+import json
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 
 import pytest
 
+from app.appointments.kept import result_kept
 from app.appointments.models import Appointment
 from app.appointments.repository import SqlAppointments
 from app.appointments.situations import BY_ID
+from app.brain.repository import SqlMemoryRepository
 from app.core.security import AuthUser
 from app.facts.models import new_fact
 from app.facts.repository import SqlFacts
@@ -136,3 +139,22 @@ def test_only_the_backend_reads_them(db):
                               f"public.{table}")
         assert db.val("select relrowsecurity from pg_class where oid = $1::regclass",
                       f"public.{table}")
+
+
+def test_the_review_hears_that_it_was_a_rehearsal(raw_db, local_sessions, two):
+    mia, _ = two
+    memories = SqlMemoryRepository(local_sessions)
+
+    def stored(result: dict | None):
+        return raw_db.val(
+            "insert into public.tutor_sessions (learner_id, model, voice, level, mode, "
+            "mission_result) values ($1, 'm', 'cedar', 'A1', 'mission', $2) returning id",
+            mia, json.dumps(result) if result else None)
+
+    mission = BY_ID["arzt"].mission
+    theirs = stored(result_kept(uuid4(), mission, [mission.phrases[1].de], 70))
+    units = stored({"used": ["Ich hätte gern …"], "turns": 3, "seconds": 70, "done": True})
+    for session, rehearsal in ((theirs, True), (units, False), (stored(None), False)):
+        assert asyncio.run(memories.load_session(session)).rehearsal is rehearsal
+    assert mission.phrases[1].de not in raw_db.val(
+        "select mission_result::text from public.tutor_sessions where id = $1", theirs)
