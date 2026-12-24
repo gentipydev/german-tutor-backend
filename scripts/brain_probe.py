@@ -426,6 +426,9 @@ class Watched:
         self.t.upstream(raw)
         self.brain.observe(raw)
 
+    def on_app(self, event: dict) -> None:
+        self.brain.on_app(event)
+
     async def detach(self) -> None:
         await self.brain.detach()
 
@@ -615,12 +618,13 @@ async def one_session(args: argparse.Namespace, run_dir: Path,
         reviews = None
     made: list = []
 
-    def brains(*, learner, history, memory, session_id):
+    def brains(*, learner, history, memory, session_id, call, calls=None, parts=()):
         if args.brain == "on":
             brain = LiveSessionBrain(
                 learner=learner, history=history,
                 memory=memory if isinstance(memory, LearnerMemory) else UNLOADED,
-                session_id=session_id, repo=memories, model=model, settings=settings)
+                session_id=session_id, repo=memories, model=model, settings=settings,
+                call=call, calls=calls, parts=parts)
         else:
             brain = DelayedFallback(args.fallback, delays, timeline)
         made.append((brain, session_id))

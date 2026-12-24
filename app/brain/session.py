@@ -12,10 +12,10 @@ it does can end the conversation."""
 import asyncio
 import logging
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Annotated, Any, Protocol
+from typing import Annotated, Any, Protocol, TypeVar
 from uuid import UUID
 
 from fastapi import Depends
@@ -44,10 +44,16 @@ from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.memory import UNLOADED, LearnerMemory, Today
 from app.brain.repository import MemoryRepository, get_memory_repo
 from app.core.config import Settings, get_settings
+from app.learners.missed_calls import is_kept
 from app.learners.schemas import History, Learner
+from app.live.call import CallSpec
+from app.live.extras import BrainPart
+from app.numbers.events import note as count
 from app.sessions.transcript import SessionLog, Turn
 
 log = logging.getLogger(__name__)
+
+T = TypeVar("T")
 
 # How much of GPT-Live's context is used before we write it down.
 _RATIO_MARKS = (0.5, 0.75, 0.9)
@@ -57,6 +63,14 @@ _RATIO_MARKS = (0.5, 0.75, 0.9)
 _ASK_AGAIN_AFTER = 4
 _QUESTIONS = 5  # at most, per conversation
 _QUESTION_TURNS = 40
+
+# What goes on after its call has ended (`_finish_the_wish`): the loop itself
+# holds a task only weakly.
+_LATE: set[asyncio.Task] = set()
+
+
+async def _nobody(event: dict) -> None:
+    """Where the brain's events go once both have hung up."""
 
 
 @dataclass(frozen=True)
@@ -94,6 +108,8 @@ class LiveSessionBrain:
         mission: bool = False,
         calls: NextCalls | None = None,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
+        call: CallSpec | None = None,
+        parts: Sequence[BrainPart] = (),
     ) -> None:
         self.learner = learner
         self.calls = calls
@@ -102,7 +118,9 @@ class LiveSessionBrain:
         self._asked_at: int | None = None  # exchanges when its question was written
         self._questions = 0
         # A unit's Sprechzeit (the course): its whispers keep to the role play.
-        self.mission = mission
+        self.mission = call.scripted if call is not None else mission
+        self.call = call or CallSpec()
+        self.parts = list(parts)  # the extras' work in this call (app/live/extras.py)
         self.history = history
         self.memory = memory
         self.session_id = session_id
@@ -123,7 +141,10 @@ class LiveSessionBrain:
         self.coach_rules = coach
         self.coach = CoachState()
         self.whispers: list[dict] = []  # what was whispered, for the probe and logs
+        self.noted_at: float | None = None  # when the last silent note went out
         self.tasks = Tasks("brain")
+        self._delegations: set[asyncio.Task] = set()  # being answered
+        self._writing: asyncio.Task | None = None  # the next call's question
         self.desk: DelegationDesk | None = None
         self.usage_ratio: float | None = None
         self._send: SendEvent | None = None
@@ -136,6 +157,8 @@ class LiveSessionBrain:
     def attach(self, send: SendEvent, send_app: SendApp, note: Note) -> None:
         self._send, self._send_app, self._note = send, send_app, note
         self.tasks = Tasks("brain", note)
+        if is_kept(self.history.call_at, self.now()):
+            count(self.learner.id, "call.kept")
         self.desk = DelegationDesk(
             learner=self.learner, history=self.history, memory=self.memory,
             today=self.today, repo=self.repo, model=self.model, settings=self.settings,
@@ -143,6 +166,8 @@ class LiveSessionBrain:
             send_app=self.to_app, timing=self.timing, clock=self.clock,
             plan_call=self.plan_call if self.calls is not None else None,
         )
+        for part in list(self.parts):
+            self._part(part, lambda p: p.attach(self))
         self._queue = asyncio.Queue()
         self.tasks.spawn(self._track(), "exchange tracker")
         self.tasks.spawn(self._analyse(), "analyzer")
@@ -156,11 +181,16 @@ class LiveSessionBrain:
         if self.desk is None:
             return
         self._take()
+        for part in list(self.parts):
+            self._part(part, lambda p: p.heard(raw))
         if '"session.delegation.created"' in raw:
             event = parse(raw)
             did = client_delegation(event) if event else None
             if did and self.desk.is_new(did):
-                self.tasks.spawn(self.desk.handle(did), "delegation answer")
+                task = self.tasks.spawn(self.desk.handle(did), "delegation answer")
+                if task is not None:
+                    self._delegations.add(task)
+                    task.add_done_callback(self._delegations.discard)
         elif '"error"' in raw and f'"{OUR_PREFIX}' in raw:
             event = parse(raw)
             ours = refused_event_id(event) if event else None
@@ -170,10 +200,32 @@ class LiveSessionBrain:
         elif '"session.usage.updated"' in raw:
             self._usage(raw)
 
+    def on_app(self, event: dict) -> None:
+        for part in list(self.parts):
+            self._part(part, lambda p: p.on_app(event))
+
+    def _part(self, part: BrainPart, do: Callable[[BrainPart], T]) -> T | None:
+        """A part that fails is left out for the rest of this call."""
+        try:
+            return do(part)
+        except Exception as e:
+            self.parts.remove(part)
+            log.warning("%s failed; left out of this call", type(part).__name__, exc_info=True)
+            self._note(f"BRAIN PART FAILED {type(part).__name__} {e!r}")
+            return None
+
     async def detach(self) -> None:
         """Stops the brain's work, then writes the findings it already has
-        (a moment at most; the review analyses whatever is missing)."""
-        await self.tasks.close(timeout=0.5)
+        (a moment at most; the review analyses whatever is missing). A wish
+        for the next call goes on by itself."""
+        begun, unheard = self._open_wish()
+        if begun or unheard:
+            # Nobody listens any more; the app asks for the call afterwards.
+            self._send = self._send_app = self.desk.send = _nobody
+            late = asyncio.create_task(self._finish_the_wish(begun, unheard))
+            _LATE.add(late)
+            late.add_done_callback(_LATE.discard)
+        await self.tasks.close(timeout=0.5, spare=begun)
         try:
             await asyncio.wait_for(self.flush(), 1.5)
         except TimeoutError:
@@ -206,6 +258,29 @@ class LiveSessionBrain:
             return "", turns[-5:], None
         return " ".join(p.text for p in parts), turns[-5:], parts[-1].seq
 
+    def recent(self, turns: int = 10) -> list[Turn]:
+        """The last few turns, with the one being spoken (for the parts)."""
+        self._take()
+        current = self.log.transcript.peek()
+        return [*self.turns[-turns:], *([current] if current else [])]
+
+    async def to_tutor(self, event: dict) -> str | None:
+        """One of our events for GPT-Live (for the parts); None: he has gone."""
+        if event["type"] == "session.thinking.append":
+            self.noted_at = self.clock()
+        return await self._send(event) if self._send is not None else None
+
+    def may_note(self, gap: float) -> bool:
+        """Whether a silent note may go out that can as well wait: none while the desk
+        answers him, and none so soon after another one."""
+        return (self.desk is not None and not self.desk.busy
+                and (self.noted_at is None or self.clock() - self.noted_at >= gap))
+
+    def note_to_tutor(self, text: str, what: str) -> None:
+        """A silent note (for the parts), counted from now on and not only once it is sent."""
+        self.noted_at = self.clock()
+        self.tasks.spawn(self.to_tutor(thinking(None, text)), what)
+
     async def to_app(self, event: dict) -> None:
         if self.settings.brain_app_events and self._send_app is not None:
             await self._send_app(event)
@@ -234,10 +309,41 @@ class LiveSessionBrain:
         await self._send_app(next_call.event(at))
         if at is None:
             return next_call.CANCELLED
+        count(self.learner.id, "call.agreed")
         self._questions = 0
-        self.tasks.spawn(self._write_question(), "next call's question")
+        self._ask_for_question()
         return next_call.set_text(self.learner.display_name or "the learner", at, now, zone,
                                   self.calls.minutes_back)
+
+    def _open_wish(self) -> tuple[set[asyncio.Task], bool]:
+        """They hung up on a wish for the next call ("Ruf mich morgen um sechs
+        an, tschüss!"): the work begun on it, and whether it was never begun,
+        because the tutor hadn't passed it on yet."""
+        if self.calls is None or self.desk is None or self._send_app is None:
+            return set(), False
+        writing = self._writing
+        begun = {writing} if writing is not None and not writing.done() else set()
+        said, recent, seq = self.question()
+        talk = " ".join([said, *(t.text for t in recent[-3:])])
+        if not (next_call.about_a_call(said)
+                or (self.next_call is None and next_call.about_a_call(talk))):
+            return begun, False
+        if self._delegations:
+            return begun | self._delegations, False
+        return begun, seq is not None and not self.desk.answered(seq)
+
+    async def _finish_the_wish(self, begun: set[asyncio.Task], unheard: bool) -> None:
+        """After the call: the wish is understood and kept as in the call, and
+        its question written. `GET /v1/me/next-call` has it then."""
+        try:
+            if begun:
+                await asyncio.wait(begun)
+            if unheard:
+                await self.desk.handle("after the call")
+            if self.next_call is not None and self._questions == 0:
+                await self._write_question()
+        except Exception:
+            log.warning("a wish for the next call was lost at the end", exc_info=True)
 
     async def _write_question(self) -> None:
         at, zone = self.next_call, next_call.clock_of(self.learner)
@@ -266,7 +372,10 @@ class LiveSessionBrain:
         if (self.next_call is not None and self._asked_at is not None
                 and self._questions < _QUESTIONS
                 and self.today.exchanges - self._asked_at >= _ASK_AGAIN_AFTER):
-            self.tasks.spawn(self._write_question(), "next call's question")
+            self._ask_for_question()
+
+    def _ask_for_question(self) -> None:
+        self._writing = self.tasks.spawn(self._write_question(), "next call's question")
 
     # ---- Exchanges and their analysis -------------------------------------
 
@@ -341,6 +450,8 @@ class LiveSessionBrain:
         return list(dict.fromkeys([*self._shown, *self._watched, *self.today.slips]))
 
     def _apply(self, a: Analysis) -> None:
+        for part in list(self.parts):
+            a = self._part(part, lambda p, a=a: p.analysed(a)) or a
         today, only_watched = self.today, set(self._watched) - set(self._asked())
         today.exchanges += 1
         for m in a.sure:
@@ -382,6 +493,8 @@ class LiveSessionBrain:
         if self.desk is None or self.desk.busy:
             return
         now = self.clock()
+        if self.noted_at is not None:  # another's note: the coach keeps its distance, too
+            self.coach.last_at = max(self.coach.last_at or 0.0, self.noted_at)
         whisper = next_whisper(a, learner=self.learner, memory=self.memory,
                                today=self.today, state=self.coach, now=now,
                                rules=self.coach_rules, mission=self.mission)
@@ -394,7 +507,7 @@ class LiveSessionBrain:
         if self.desk is None or self.desk.busy or self._send is None:
             self.whispers.append({"kind": w.kind, "key": w.key, "held": "desk busy"})
             return
-        event_id = await self._send(thinking(None, w.text))
+        event_id = await self.to_tutor(thinking(None, w.text))
         self.whispers.append({"kind": w.kind, "key": w.key, "text": w.text,
                               "event_id": event_id, "at": self.clock()})
         self._note(f"BRAIN whisper {event_id}: {w.text}")
@@ -444,8 +557,9 @@ class BrainFactory(Protocol):
         history: History,
         memory: Any,
         session_id: UUID | None,
-        mission: bool = False,
+        call: CallSpec = CallSpec(),
         calls: NextCalls | None = None,
+        parts: Sequence[BrainPart] = (),
     ) -> LiveBrain: ...
 
 
@@ -464,13 +578,14 @@ def get_brain_factory(
     model = text_model_for(settings)
 
     def build(*, learner: Learner, history: History, memory: Any,
-              session_id: UUID | None, mission: bool = False,
-              calls: NextCalls | None = None) -> LiveBrain:
+              session_id: UUID | None, call: CallSpec = CallSpec(),
+              calls: NextCalls | None = None,
+              parts: Sequence[BrainPart] = ()) -> LiveBrain:
         return LiveSessionBrain(
             learner=learner, history=history,
             memory=memory if isinstance(memory, LearnerMemory) else UNLOADED,
             session_id=session_id, repo=memories, model=model, settings=settings,
-            mission=mission, calls=calls,
+            call=call, calls=calls, parts=parts,
         )
 
     return build

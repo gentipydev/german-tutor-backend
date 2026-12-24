@@ -3,6 +3,7 @@ import json
 import logging
 from collections.abc import Awaitable
 from contextlib import suppress
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Annotated, TypeVar
 
@@ -24,8 +25,11 @@ from app.brain.review import ReviewSpawner, get_review_spawner
 from app.brain.session import BrainFactory, NextCalls, get_brain_factory
 from app.content.topics import ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
+from app.core.features import is_on
 from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import History, Learner
+from app.live.call import CallSpec, asked_for
+from app.live.extras import Extra, Extras, Moment, get_extras, safely
 from app.live.guard import CallGuard
 from app.live.line import GONE, Line
 from app.live.mission import result_of
@@ -35,7 +39,6 @@ from app.sessions.allowance import (
     Allowance,
     CallLog,
     CallPlan,
-    Mode,
     Used,
     decide_call,
     get_call_log,
@@ -50,7 +53,6 @@ from app.sessions.recorder import (
 )
 from app.topics.repository import TopicRepository, get_topic_repo
 from app.topics.schemas import TOPIC_ID, TopicContent
-from app.tutor.persona import is_mission
 from app.tutor.registry import tutor_named
 
 router = APIRouter(tags=["live"])
@@ -81,6 +83,7 @@ async def live(
     topics: Annotated[TopicRepository, Depends(get_topic_repo)],
     calls: Annotated[CallLog, Depends(get_call_log)],
     running: Annotated[RunningCalls, Depends(get_running_calls)],
+    extras: Annotated[Extras, Depends(get_extras)] = (),
     tutor: str | None = None,
     topic: str | None = None,
     mode: str | None = None,
@@ -88,6 +91,9 @@ async def live(
     resume: str | None = None,
     away: Annotated[float, Query(allow_inf_nan=False)] = 0,
     can_call: bool = False,
+    can: str | None = None,
+    play: str | None = None,
+    item: str | None = None,
 ) -> None:
     """`?tutor=emma`: who the app shows. It counts for this conversation over
     the saved choice, so the face and the voice are always the same person's,
@@ -120,7 +126,13 @@ async def live(
 
     **The next call** (app/brain/next_call.py): with `?can_call=1` the app can
     set a notification for the time the two agree on (`tutor.call`). Not in a
-    Sprechzeit, where the tutor plays a role."""
+    Sprechzeit, where the tutor plays a role.
+
+    **What else the app can do**: `?can=call,help`, one name for each thing
+    (`CallSpec.can`); `can_call=1` is the first app's way to say `call`. What a
+    feature adds to a call is in app/live/extras.py; `?play=exam&item=dtz.1` asks
+    one for a conversation with a script of its own (`Play`), and an extra this
+    server doesn't have, or can't read in time, gives the usual one."""
     if resume is not None:
         await _come_back(websocket, running.find(learner.id, resume), away)
         return
@@ -129,27 +141,35 @@ async def live(
         learner = learner.model_copy(update={
             "preferences": learner.preferences.model_copy(update={"tutor": on_screen.id}),
         })
-    history, memory, on_topic = await asyncio.gather(
+    extras = [e for e in extras if is_on(e.name, settings, learner)]
+    history, memory, on_topic, *brought = await asyncio.gather(
         _load("session history", learners.history(learner.id), History(loaded=False)),
         _load("memory", memories.load(learner.id), UNLOADED)
         if settings.brain_enabled else _nothing(),
         _load("topic", _topic_named(topic, content, topics), None),
+        *(_load(e.name, e.load(learner, item if e.name == play else None), None)
+          for e in extras),
     )
-    mission = is_mission(on_topic, mode == "mission")
-    kind: Mode = "mission" if mission else "free"
-    can_call = can_call and settings.brain_enabled and not mission
-    start = session_start(settings, learner, history, memory, topic=on_topic,
-                          mission=mission, calls=can_call)
-    topic_id = on_topic.id if on_topic else None
-    row = session_row(learner, start, topic_id=topic_id, mode=kind,
+    call = _call(settings, on_topic, mode, asked_for(can) | ({"call"} if can_call else set()),
+                 {e.name: b for e, b in zip(extras, brought, strict=True)})
+    for e in extras:
+        if e.name == play:
+            call = _played(call, e, Moment(learner, history, memory, call, learner.tutor,
+                                           datetime.now(UTC)), item)
+    seconds = call.play.seconds if call.play else None
+    start = session_start(settings, learner, history, memory, call=call, extras=extras)
+    topic_id = call.topic.id if call.topic else None
+    row = session_row(learner, start, topic_id=topic_id, mode=call.mode,
                       review=settings.brain_enabled)
     line = Line(settings.resume_within_seconds if can_resume else 0)
     async with running.turn(learner.id):
-        opening = asyncio.create_task(open_call(settings, calls, learner, kind, row))
+        opening = asyncio.create_task(open_call(settings, calls, learner, call.mode, row,
+                                                seconds=seconds))
         await asyncio.wait({opening}, timeout=LOAD_TIMEOUT)
         late = None if opening.done() else opening
         # Unreadable: the week counts as unused (the call's own limit stays).
-        opened = decide_call(settings, learner, kind, Used(), datetime.now(UTC))
+        opened = decide_call(settings, learner, call.mode, Used(), datetime.now(UTC),
+                             seconds)
         if late is None:
             opened = await _load("allowance", opening, opened)
         else:
@@ -161,7 +181,7 @@ async def live(
         await _refuse(websocket, allowance)
         return
     recorder = recorders(learner, start, call=CallMeta(
-        topic_id=topic_id, mode=kind, limit_seconds=plan.limit_seconds,
+        topic_id=topic_id, mode=call.mode, limit_seconds=plan.limit_seconds,
         session_id=row["id"] if late else opened.session_id, opening=late))
     reason = "error"
     guard: CallGuard | None = None
@@ -173,14 +193,15 @@ async def live(
         await recorder.start(replaced.set)
         if line.within:
             await _tell(line, {"type": "call.line", "id": line.id, "within": line.within})
-        if plan.limited or mission:
-            await _tell_limits(line, plan, allowance, recorder, on_topic)
-        calls = NextCalls(minutes_back=allowance.renews_at
-                          if plan.ends_by == "allowance" else None) if can_call else None
-        brain = _brain_for(brains, learner, history, memory, recorder, mission, calls)
+        if plan.limited or call.scripted:
+            await _tell_limits(line, plan, allowance, recorder, call.topic)
+        next_calls = NextCalls(minutes_back=allowance.renews_at
+                               if plan.ends_by == "allowance" else None)
+        brain = _brain_for(brains, learner, history, memory, recorder, call, next_calls,
+                           extras)
         # A call with limits has its guard; a mission has one too, for its result.
-        guard = (CallGuard(plan, offer_call=can_call)
-                 if plan.limited or mission else None)
+        guard = (CallGuard(plan, offer_call="call" in call.can and history.offer_call)
+                 if plan.limited or call.scripted else None)
         reason = await relay(line, settings, start, recorder.observe, brain=brain,
                              guard=guard, replaced=replaced)
     except WebSocketDisconnect:  # the phone hung up before we answered it
@@ -190,14 +211,32 @@ async def live(
         await _tell(line, CALL_FAILED)
     finally:
         running.ended(learner.id, replaced)
-        result = _result(on_topic, guard) if mission else None
+        result = _result(call, guard)
         # Shielded so the session is closed off, and its review started, even
         # if this task is cancelled.
         await asyncio.shield(_close_off(brain, recorder, reason, reviews, result,
-                                        topics, learner, on_topic))
+                                        topics, learner, call.topic))
         await line.close()
         if carrying is not None:
             await carrying
+
+
+def _call(settings: Settings, topic: TopicContent | None, mode: str | None,
+          can: frozenset[str], brought: dict[str, object]) -> CallSpec:
+    """What this conversation is. The next call needs the brain, and no role
+    play agrees on one."""
+    call = CallSpec.of(topic, mode == "mission", can, brought)
+    if call.mission or not settings.brain_enabled:
+        call = replace(call, can=call.can - {"call"})
+    return call
+
+
+def _played(call: CallSpec, extra: Extra, m: Moment, item: str | None) -> CallSpec:
+    """The conversation the app asked `extra` for, if it has one."""
+    play = safely(f"{extra.name}: its play", lambda: extra.play(m, item), None)
+    if play is None:
+        return call
+    return replace(call, mode=play.mode, topic=None, play=play, can=call.can - {"call"})
 
 
 async def _come_back(websocket: WebSocket, line: Line | None, away: float) -> None:
@@ -265,12 +304,15 @@ async def _tell_limits(line: Line, plan: CallPlan, allowance: Allowance,
     })
 
 
-def _result(topic: TopicContent | None, guard: CallGuard | None) -> dict | None:
-    """A mission's result, from what the guard heard the learner say."""
-    if topic is None or topic.course is None or guard is None:
+def _result(call: CallSpec, guard: CallGuard | None) -> dict | None:
+    """A role play's result, from what the guard heard the learner say."""
+    if not call.scripted or guard is None:
         return None
     try:
-        return result_of(topic.course.mission, guard.learner_turns(), guard.elapsed)
+        if call.play is not None:
+            return (call.play.result(guard.learner_turns(), guard.elapsed)
+                    if call.play.result else None)
+        return result_of(call.topic.course.mission, guard.learner_turns(), guard.elapsed)
     except Exception:
         log.exception("could not work out the mission's result")
         return None
@@ -278,20 +320,18 @@ def _result(topic: TopicContent | None, guard: CallGuard | None) -> dict | None:
 
 def _brain_for(
     brains: BrainFactory, learner: Learner, history: History, memory: object,
-    recorder: Recorder, mission: bool = False, calls: NextCalls | None = None,
+    recorder: Recorder, call: CallSpec, calls: NextCalls, extras: Extras,
 ) -> LiveBrain:
     """This session's brain; one that can't be built is replaced by the
     fallback, which still answers every delegation."""
+    m = Moment(learner, history, memory, call, learner.tutor, datetime.now(UTC))
+    parts = [safely(f"{e.name}: its part", lambda e=e: e.part(m), None) for e in extras]
     try:
-        if mission:  # its whispers keep to the role play
-            return brains(learner=learner, history=history, memory=memory,
-                          session_id=recorder.session_id, mission=True)
-        if calls is not None:
-            return brains(learner=learner, history=history, memory=memory,
-                          session_id=recorder.session_id, calls=calls)
         return brains(
             learner=learner, history=history, memory=memory,
-            session_id=recorder.session_id,
+            session_id=recorder.session_id, call=call,
+            calls=calls if "call" in call.can else None,
+            parts=[p for p in parts if p is not None],
         )
     except Exception:
         log.exception("could not build the brain; delegations get the fallback")

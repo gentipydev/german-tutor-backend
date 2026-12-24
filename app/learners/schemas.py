@@ -178,7 +178,8 @@ class VoiceConsent(BaseModel):
     """Whether the learner's voice may go to OpenAI in a conversation, as the
     app asked them before the first one, and the settings since: to which
     wording (`version`), and when (`at`, the server's to say). The app starts
-    no conversation without it."""
+    no conversation without it. What they write has a yes of its own
+    (`Preferences.writing_consent`)."""
 
     model_config = ConfigDict(extra="ignore")
 
@@ -216,6 +217,7 @@ class Preferences(BaseModel):
     tutor: TutorId | None = Field(None, exclude_if=lambda v: v is None)
     # None: not asked yet (left out of what the app reads, too).
     voice_consent: VoiceConsent | None = Field(None, exclude_if=lambda v: v is None)
+    writing_consent: VoiceConsent | None = Field(None, exclude_if=lambda v: v is None)
 
     @field_validator("learning_styles")
     @classmethod
@@ -238,6 +240,7 @@ class PreferencesPatch(Preferences):
     placement: PlacementPatch | None = None
     tutor: TutorId | None = None
     voice_consent: VoiceConsentPatch | None = None
+    writing_consent: VoiceConsentPatch | None = None
 
     @field_validator("tutor", mode="before")
     @classmethod
@@ -437,7 +440,7 @@ class LearnerPatch(BaseModel):
             merged = learner.preferences.model_dump(exclude_none=True) | (
                 patch.preferences.model_dump(exclude_unset=True)
             )
-            for name in ("placement", "voice_consent"):
+            for name in ("placement", "voice_consent", "writing_consent"):
                 if merged.get(name) and name in patch.preferences.model_fields_set:
                     # When it was taken, or said, is the server's to say.
                     merged[name] = merged[name] | {"at": now}
@@ -504,6 +507,9 @@ class History:
     # its time, and what the tutor wanted to ask. None: none.
     call_at: datetime | None = None
     call_question: str | None = None
+    # Whether he may offer another one by himself: not after two in a row that
+    # nobody took (app/learners/missed_calls.py).
+    offer_call: bool = True
 
     def with_tutor(self, tutor: Tutor) -> int:
         """How many conversations they have had with this tutor."""

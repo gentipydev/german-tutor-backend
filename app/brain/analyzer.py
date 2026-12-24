@@ -101,8 +101,23 @@ Keys:
 """
 
 
-def analyze_prompt(tutor: Tutor) -> str:
-    return ANALYZE_PROMPT.replace(NICO.name, tutor.name)
+_SPOKEN = ANALYZE_PROMPT[ANALYZE_PROMPT.index("The text comes from speech recognition:"):
+                         ANALYZE_PROMPT.index("- Words in English or")]
+_WRITTEN = """\
+The learner typed this text themselves, so every ending and article is as they \
+wrote it:
+- Do flag a wrong ending, article or case, also on its own: it is certain here.
+- Ignore punctuation, capitalisation, umlauts written as ae, oe, ue or ss, and \
+obvious typing slips. asr_doubt is always false.
+"""
+# The same for a written conversation (app/chat/).
+_WRITTEN_PROMPT = (ANALYZE_PROMPT.replace(_SPOKEN, _WRITTEN)
+                   .replace("from a spoken German lesson", "from a written German chat"))
+
+
+def analyze_prompt(tutor: Tutor, written: bool = False) -> str:
+    prompt = _WRITTEN_PROMPT if written else ANALYZE_PROMPT
+    return prompt.replace(NICO.name, tutor.name)
 
 
 def learner_line(learner: Learner) -> str:
@@ -208,28 +223,34 @@ def _same(a: str, b: str) -> bool:
 async def analyze(
     model: TextModel, settings: Settings, learner: Learner, ex: Exchange,
     known: list[str], tutor: Tutor | None = None, *, timeout: float = 20.0,
-    tries: int = 2, watched: Collection[str] = (),
+    tries: int = 2, watched: Collection[str] = (), written: bool = False,
 ) -> Analysis:
     """`known`: the patterns to look for a correct use of; `watched`: those of
     them that are all of the learner's (app/brain/mastery.py); `tutor`: whose
-    conversation it is (default: the one the learner chose)."""
+    conversation it is (default: the one the learner chose); `written`: they
+    typed it. A mistake in writing counts like one in speaking, but a correct use
+    says nothing about speaking (app/brain/mastery.py), so none is looked for."""
     tutor = tutor or learner.tutor
+    if written:
+        known, watched = [], ()
     last: Exception | None = None
     for _ in range(tries):
         try:
             r = await model.parse(
                 ExchangeAnalysis,
                 model=settings.brain_model,
-                instructions=analyze_prompt(tutor) + "\n" + learner_line(learner),
+                instructions=analyze_prompt(tutor, written) + "\n" + learner_line(learner),
                 input=exchange_block(ex, known),
                 effort="low",
                 timeout=timeout,
-                cache_key=f"{tutor.id}-brain-analyze",
+                cache_key=f"{tutor.id}-brain-analyze{'-written' if written else ''}",
             )
         except Exception as e:
             last = e
             continue
         out = clean(r.value, ex, watched)
+        if written:
+            out.right = []
         out.seconds, out.usage, out.model = r.seconds, r.usage, settings.brain_model
         return out
     raise last if last else RuntimeError("no analysis")

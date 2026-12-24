@@ -38,6 +38,7 @@ from app.core.idempotency import InMemoryKeys
 from app.core.security import TokenVerifier, get_verifier
 from app.learners.repository import InMemoryLearners, get_learner_repo
 from app.learners.schemas import Learner
+from app.live.extras import get_extras
 from app.main import app
 from app.notebook import repository as notebook_repository
 from app.course_state import repository as course_state_repository
@@ -314,5 +315,6 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
     app.dependency_overrides[get_course_state] = lambda: course_state
     app.dependency_overrides[get_grammar_repo] = lambda: grammar_cards
     app.dependency_overrides[get_grammar_cache] = lambda: grammar_cache
+    app.dependency_overrides[get_extras] = lambda: ()  # a feature's own tests bring theirs
     yield TestClient(app)
     app.dependency_overrides.clear()

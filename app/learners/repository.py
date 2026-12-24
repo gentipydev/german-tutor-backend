@@ -2,6 +2,7 @@
 safe to use from a long-lived WebSocket: reads without a transaction
 (app/core/db.py `read_only`), writes in one."""
 
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import Protocol
 from uuid import UUID
@@ -15,6 +16,7 @@ from app.core.db import get_sessionmaker, read_only
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.core.security import AuthUser
 from app.learners.models import LearnerRow
+from app.learners.missed_calls import still_offers
 from app.learners.schemas import CALL_EARLY, History, Learner, LearnerPatch, first_name
 from app.sessions.models import TutorSessionRow, session_tutor
 from app.tutor.registry import TutorId
@@ -27,6 +29,15 @@ _WRITABLE = (
 )
 
 
+@dataclass(frozen=True)
+class AgreedCall:
+    """The next call as the two agreed on it: when, and what the tutor opens
+    with, once that is written."""
+
+    at: datetime
+    question: str | None = None
+
+
 class LearnerRepository(Protocol):
     async def get_or_create(self, user: AuthUser) -> Learner: ...
     async def update(self, learner_id: UUID, patch: LearnerPatch, *,
@@ -36,6 +47,9 @@ class LearnerRepository(Protocol):
         learner made it). With `idem`, done once: the same key answers with
         the stored result (app/core/idempotency.py)."""
     async def history(self, learner_id: UUID) -> History: ...
+    async def just_agreed(self, learner_id: UUID, now: datetime) -> AgreedCall | None:
+        """The next call they agreed on in their last conversation, if it is
+        still to come."""
     async def delete(self, learner_id: UUID) -> None:
         """The account and all that is theirs; nothing if it is gone already."""
 
@@ -96,7 +110,9 @@ class SqlLearnerRepository:
             last = (await db.execute(last_session_statement(learner_id))).first()
             notes = (await db.execute(last_notes_statement(learner_id))).first()
             call = (await db.execute(agreed_call_statement(learner_id))).first()
-        if call and last and happened(call.next_call_at, call.started_at, last.started_at):
+            offers = await still_offers(db, learner_id, datetime.now(UTC))
+        if call and last and last.called_at and happened(
+                call.next_call_at, call.started_at, last.called_at):
             call = None
         by_tutor = {TutorId(r.tutor): r.sessions for r in counts}
         return History(
@@ -108,7 +124,15 @@ class SqlLearnerRepository:
             by_tutor=by_tutor,
             call_at=call.next_call_at if call else None,
             call_question=call.next_question if call else None,
+            offer_call=offers,
         )
+
+    async def just_agreed(self, learner_id: UUID, now: datetime) -> AgreedCall | None:
+        async with self._reads() as db:
+            row = (await db.execute(just_agreed_statement(learner_id))).first()
+        if row is None or row.next_call_at is None or row.next_call_at <= now:
+            return None
+        return AgreedCall(row.next_call_at, row.next_question)
 
     async def delete(self, learner_id: UUID) -> None:
         # Supabase's own row: the sign-in and every table of ours hang on it
@@ -130,8 +154,13 @@ def sessions_by_tutor_statement(learner_id: UUID):
 
 
 def last_session_statement(learner_id: UUID):
+    """Their last conversation, and when the last one in speaking was
+    (`called_at`): one in writing (app/chat/) is never the call they agreed on."""
     s = TutorSessionRow
-    return (select(s.started_at, session_tutor())
+    called = (select(func.max(s.started_at))
+              .where(s.learner_id == learner_id, s.mode != "text")
+              .scalar_subquery().label("called_at"))
+    return (select(s.started_at, session_tutor(), called)
             .where(s.learner_id == learner_id)
             .order_by(s.started_at.desc())
             .limit(1))
@@ -141,6 +170,14 @@ def agreed_call_statement(learner_id: UUID):
     s = TutorSessionRow
     return (select(s.next_call_at, s.next_question, s.started_at)
             .where(s.learner_id == learner_id, s.next_call_at.is_not(None))
+            .order_by(s.started_at.desc())
+            .limit(1))
+
+
+def just_agreed_statement(learner_id: UUID):
+    s = TutorSessionRow
+    return (select(s.next_call_at, s.next_question)
+            .where(s.learner_id == learner_id, s.mode != "text")
             .order_by(s.started_at.desc())
             .limit(1))
 
@@ -166,6 +203,7 @@ class InMemoryLearners:
     def __init__(self, keys: InMemoryKeys | None = None) -> None:
         self.rows: dict[UUID, Learner] = {}
         self.histories: dict[UUID, History] = {}
+        self.agreed: dict[UUID, AgreedCall] = {}  # in their last conversation
         self.deleted: set[UUID] = set()
         self.keys = keys or InMemoryKeys()
 
@@ -192,6 +230,10 @@ class InMemoryLearners:
 
     async def history(self, learner_id: UUID) -> History:
         return self.histories.get(learner_id, History())
+
+    async def just_agreed(self, learner_id: UUID, now: datetime) -> AgreedCall | None:
+        call = self.agreed.get(learner_id)
+        return call if call is not None and call.at > now else None
 
     async def delete(self, learner_id: UUID) -> None:
         self.deleted.add(learner_id)

@@ -14,26 +14,36 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.routes import (
     admin,
+    appointments,
     bootstrap,
     calls,
+    chat,
     client_config,
     content,
     course_state,
+    exam,
+    facts,
     health,
+    letters,
     live,
     me,
     notebook,
+    numbers,
     say_again,
+    shop,
     topics,
 )
 from app.brain.llm import text_model_for
 from app.brain.repository import get_memory_repo
 from app.brain.review import get_jobs, spawner, sweep_forever
+from app.chat.repository import close_quiet_forever, get_chats
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
+from app.facts.repository import forget_expired_forever, get_facts
 from app.content.topics import get_content_cache
 from app.grammar.cards import get_grammar_cache
+from app.live.extras import get_extras
 from app.live.running import get_running_calls
 from app.pieces.service import Ticker, check_forever, checker_for
 from app.pieces.store import get_piece_store
@@ -69,7 +79,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     sweeper = None
     if settings.brain_enabled:
         repo = app.dependency_overrides.get(get_memory_repo, get_memory_repo)()
-        spawn = spawner(repo, text_model_for(settings), settings)
+        extras = app.dependency_overrides.get(get_extras, get_extras)()
+        spawn = spawner(repo, text_model_for(settings), settings, extras=extras)
         sweeper = asyncio.create_task(sweep_forever(repo, spawn))
     checking = None
     if settings.pieces_check_seconds > 0:
@@ -92,8 +103,17 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         transcripts = app.dependency_overrides.get(get_transcripts, get_transcripts)()
         forgetting = asyncio.create_task(forget_forever(
             transcripts, timedelta(days=settings.keep_transcripts_days)))
+    expiring = None
+    if {"facts", "appointments"} & {*settings.features, *settings.features_early}:
+        facts = app.dependency_overrides.get(get_facts, get_facts)()
+        expiring = asyncio.create_task(forget_expired_forever(facts))
+    closing = None
+    if "chat" in {*settings.features, *settings.features_early}:
+        chats = app.dependency_overrides.get(get_chats, get_chats)()
+        closing = asyncio.create_task(close_quiet_forever(
+            chats, timedelta(hours=settings.chat_quiet_hours)))
     yield
-    for task in (sweeper, checking, forgetting):
+    for task in (sweeper, checking, forgetting, expiring, closing):
         if task is not None:
             task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
@@ -130,6 +150,8 @@ def create_app() -> FastAPI:
     app.include_router(calls.router, prefix="/v1")
     app.include_router(course_state.router, prefix="/v1")
     app.include_router(admin.router, prefix="/v1")
+    for feature in (appointments, chat, exam, facts, letters, numbers, shop):
+        app.include_router(feature.router, prefix="/v1")
     return app
 
 

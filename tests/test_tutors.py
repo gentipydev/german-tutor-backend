@@ -251,7 +251,8 @@ def test_only_the_tutors_id_leaves_the_database():
     for statement, columns in (
         (notebook_repo.tutors_statement(uuid4(), [uuid4()]), ["id", "tutor"]),
         (learner_repo.sessions_by_tutor_statement(uuid4()), ["tutor", "sessions"]),
-        (learner_repo.last_session_statement(uuid4()), ["started_at", "tutor"]),
+        (learner_repo.last_session_statement(uuid4()),
+         ["started_at", "tutor", "called_at"]),
         (learner_repo.last_notes_statement(uuid4()), ["notes_for_next_time", "tutor"]),
     ):
         assert [c.name for c in statement.selected_columns] == columns

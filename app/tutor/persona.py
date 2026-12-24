@@ -24,6 +24,8 @@ from app.learners.schemas import (
     Pace,
     PlacementStatus,
 )
+from app.live.call import CallSpec
+from app.live.extras import Extras, Moment, safely
 from app.topics.schemas import TopicContent
 from app.tutor.registry import TUTORS, Gender, Tutor, TutorId
 
@@ -136,7 +138,7 @@ _EXAMS = {
 # too (german-tutor-mobile/lib/course/personal_order.dart, examSoon).
 EXAM_SOON = timedelta(weeks=8)
 
-_PACE = {
+PACE = {
     Pace.SLOW: "Speak slowly and clearly, with short pauses between phrases.",
     Pace.NORMAL: "Speak at a calm, clear, normal pace.",
     Pace.NATURAL: "Speak at a natural native pace.",
@@ -161,6 +163,11 @@ _RECAST = ("Correct important mistakes by recasting: say their sentence back "
            "correctly, then carry on.")
 _STUMBLING = ("A word said twice or a sentence begun again is the learner thinking, "
               "not a mistake: never correct it.")
+# Told only how to correct, he said "Fast. Besser: ..." to sentences that were right
+# and gave them back word for word (scripts/suite.py on main, 2026-12-24).
+_WAS_RIGHT = ("Before you correct, check that something really was wrong. If their "
+              "sentence was right, answer what they said: no \"Fast\", no \"Besser\", "
+              "and never ask them to say a right sentence again.")
 
 
 # With the brain (app/brain/): what to hand to the backend, and how to use what
@@ -208,6 +215,12 @@ goodbye warmly and don't ask again. Never say that a call is set before the back
 has confirmed it.
 """
 
+# When he isn't to offer one himself (`History.offer_call`).
+_CALLS_QUIET = """\
+Next call: only when the learner asks for one; never offer it yourself. Never say that a
+call is set before the backend has confirmed it.
+"""
+
 _NO_DELEGATION = "Never delegate to a backend; answer everything yourself.\n"
 
 
@@ -222,6 +235,8 @@ def instructions_for(
     topic: TopicContent | None = None,
     mission: bool = False,
     calls: bool = False,
+    call: CallSpec | None = None,
+    extras: Extras = (),
 ) -> str:
     """The whole prompt. `memory` is the learner's LearnerMemory
     (app/brain/memory.py); `backend` says whether the brain answers
@@ -230,8 +245,15 @@ def instructions_for(
     ("Diskutier es live"), which adds one line and nothing else. With
     `mission` and a unit of the course, the call is the unit's Sprechzeit:
     its mission block takes that line's place. `calls`: the app can set the
-    tutor's next call."""
+    tutor's next call. `call` says these three in one; `extras` add their own
+    lines (app/live/extras.py), none in a role play."""
     tutor = tutor or learner.tutor
+    if call is not None:
+        topic, mission, calls = call.topic, call.mission, "call" in call.can
+    m = Moment(learner, history, memory, call or CallSpec.of(topic, mission), tutor,
+               now or datetime.now(UTC))
+    if is_mission(topic, mission):
+        extras = ()
     sections = [
         _who(tutor),
         _BASE.format(german="mostly simple" if learner.level in UP_TO_B1 else "natural"),
@@ -239,11 +261,32 @@ def instructions_for(
         _teaching(learner, is_mission(topic, mission)),
         _memory(memory, learner),
         _continuity(history, now, tutor),
+        *(safely(f"{e.name}: its lines", lambda e=e: e.section(m), "") for e in extras),
         _mission(topic, learner, tutor) if is_mission(topic, mission) else _topic(topic),
         _LISTENING,
-        _delegation(backend, calls),
+        _delegation(backend, calls, history.offer_call),
     ]
     return "\n".join(s for s in sections if s)
+
+
+def scripted_for(learner: Learner, script: str, tutor: Tutor | None = None,
+                 now: datetime | None = None) -> str:
+    """The prompt of a conversation with a script of its own (`Play`)."""
+    tutor = tutor or learner.tutor
+    return "\n".join([_who(tutor), _about(learner, now, mission=True), script,
+                      _LISTENING, _delegation(backend=False)])
+
+
+def written_for(learner: Learner, script: str, history: History = History(),
+                memory: object = None, tutor: Tutor | None = None,
+                now: datetime | None = None) -> str:
+    """The prompt of a conversation in writing: who he is and what he knows of them,
+    then how he writes (`script`). It begins as every prompt does, so the stored
+    session says whose it was."""
+    tutor = tutor or learner.tutor
+    parts = [_who(tutor), _about(learner, now), _memory(memory, learner),
+             _continuity(history, now, tutor), script]
+    return "\n".join(p for p in parts if p)
 
 
 def is_mission(topic: TopicContent | None, mission: bool) -> bool:
@@ -356,14 +399,14 @@ def _who(tutor: Tutor) -> str:
     return _WHO.format(opening=tutor.opening, persona=tutor.persona) + tutor.manner
 
 
-def _delegation(backend: bool, calls: bool = False) -> str:
+def _delegation(backend: bool, calls: bool = False, offers: bool = True) -> str:
     if not backend:
         return _NO_DELEGATION
     if not calls:
         return _DELEGATION
     when, dont = "Delegate to the backend when:\n", "Do not delegate when:\n"
     return (_DELEGATION.replace(when, _CALLS_TOOL + when).replace(dont, _CALLS_WHEN + dont)
-            + _CALLS_RULES)
+            + (_CALLS_RULES if offers else _CALLS_QUIET))
 
 
 def _memory(memory: object, learner: Learner) -> str:
@@ -426,8 +469,11 @@ def _agreed_call(history: History, now: datetime) -> str | None:
 
 def greeting_for(
     learner: Learner, history: History = History(), tutor: Tutor | None = None,
-    now: datetime | None = None,
+    now: datetime | None = None, *, memory: object = None, call: CallSpec | None = None,
+    extras: Extras = (),
 ) -> str:
+    """His first turn. One question opens a conversation: the agreed call's, else
+    that of the first extra that has one, else what his notes say."""
     tutor = tutor or learner.tutor
     name = learner.display_name
     gloss = _gloss(learner)
@@ -481,6 +527,10 @@ def greeting_for(
         )
     if agreed := _agreed_call(history, now or datetime.now(UTC)):
         return f"Greet {who} warmly, in German{gloss}.{agreed}"
+    m = Moment(learner, history, memory, call or CallSpec(), tutor, now or datetime.now(UTC))
+    for e in extras:
+        if ask := safely(f"{e.name}: its first question", lambda e=e: e.opening(m), None):
+            return f"Greet {who} warmly, in German{gloss}. {ask}"
     follow_up = (
         " Pick up from your notes from last time."
         if history.last_notes
@@ -525,8 +575,13 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False)
     if aim := _aim(learner, today):
         lines.append(f"- {aim}")
     # (Not within a role play: there the tutor is someone else.)
-    if not mission and (soon := _exam_soon(learner, today)):
-        lines.append(f"- {soon}")
+    if not mission and (when := exam_soon(learner, today)):
+        lines.append(
+            f"- Their exam is {when}. Mention it once in this conversation, "
+            "naturally, where it fits, and then leave it unless they come back to it. "
+            "If your notes from last time already mention it, wait until they bring it "
+            "up. Never promise that they will pass."
+        )
     if learner.goals:
         goals = [_GOALS[g] for g in learner.goals]
         text = goals[0] + (f" (also {', '.join(goals[1:])})" if goals[1:] else "")
@@ -574,19 +629,15 @@ def _aim(learner: Learner, today: date) -> str | None:
     return f"Their aim: {' and '.join(parts)}{when}."
 
 
-def _exam_soon(learner: Learner, today: date) -> str | None:
-    """Their exam within the next weeks: the tutor may bring it up, once."""
+def exam_soon(learner: Learner, today: date) -> str | None:
+    """When their exam is, if within the next weeks: the tutor may bring it up, once
+    (and is reminded of it, app/brain/reminder.py)."""
     if not learner.exam or not learner.target_date:
         return None
     left = learner.target_date - today
     if not timedelta(0) <= left <= EXAM_SOON:
         return None
-    return (
-        f"Their exam is {_until(left.days)}. Mention it once in this conversation, "
-        "naturally, where it fits, and then leave it unless they come back to it. "
-        "If your notes from last time already mention it, wait until they bring it "
-        "up. Never promise that they will pass."
-    )
+    return _until(left.days)
 
 
 def _until(days: int) -> str:
@@ -625,10 +676,11 @@ def _teaching(learner: Learner, mission: bool = False) -> str:
     return "\n".join([
         "How to teach them:",
         f"- {plan}",
-        f"- {_PACE[learner.pace]}",
+        f"- {PACE[learner.pace]}",
         f"- {amount}",
         f"- {_corrections(learner, mission)}",
         f"- {_STUMBLING}",
+        f"- {_WAS_RIGHT}",
         *(f"- {_STYLES[s]}" for s in _styles(learner)),
     ]) + "\n"
 
