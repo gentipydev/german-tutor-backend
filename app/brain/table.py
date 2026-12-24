@@ -24,6 +24,7 @@ import logging
 import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, replace
+from functools import lru_cache
 from typing import TYPE_CHECKING, Literal
 
 from pydantic import BaseModel
@@ -150,7 +151,7 @@ class Rules:
             r"\bwie (?:sagt man|sage ich|sag ich|nennt man)\b|\bwie heißt .{1,40}\bauf deutsch|"
             r"\bhow (?:do|would|can) (?:you|i|we) say\b|\bin german\b|\bgerman word\b",
             re.IGNORECASE)
-        self._beside = [x for w in words if (x := _beside(w)) is not None]
+        self._words = list(words)
 
     def asked(self, text: str) -> list[Hit]:
         return self._all(self._asked, text, "asked")
@@ -159,10 +160,10 @@ class Rules:
         """`question`: they have just asked for a German word."""
         found = self._all(self._answers, text, "asked") if question else []
         found += self._all(self._taught, text, "taught")
-        for lemma, *ways in self._beside:
-            if lemma in text:
-                found += [Hit(lemma, None, m.end("w"), "taught")
-                          for way in ways for m in way.finditer(text)]
+        for w in self._words:
+            if w.lemma in text:
+                found += [Hit(w.lemma, None, m.end("w"), "taught")
+                          for way in _beside(w.lemma, w.english) for m in way.finditer(text)]
         return found
 
     def wants_german(self, text: str) -> bool:
@@ -179,20 +180,22 @@ class Rules:
         return out
 
 
-def _beside(w: TableWord) -> tuple[str, re.Pattern[str], re.Pattern[str]] | None:
+@lru_cache(maxsize=4096)
+def _beside(lemma: str, english: str) -> tuple[re.Pattern[str], ...]:
     """Its English said beside it: "das Brötchen, a bread roll". Only for the topics'
-    words; none if the two look the same ("Name", "Park")."""
-    english = [re.sub(r"^(?:the|an?|to)\s+|\s*\(.*?\)|[.!?…]+$", "", x.strip(),
-                      flags=re.IGNORECASE) for x in re.split(r"[/,;]", w.english)]
-    english = [x for x in english if len(x) > 2 and x.lower() != w.lemma.lower()]
-    if not english:
-        return None
-    en = rf"(?i:(?:the|an?|to)\s+)?(?i:{'|'.join(map(re.escape, english))})\b"
-    de = rf"\b(?P<w>{re.escape(w.lemma)})\b"
+    words; none if the two look the same ("Name", "Park"). Made when the word is first said,
+    and kept: all of them at a call's start would hold up the other calls."""
+    means = [re.sub(r"^(?:the|an?|to)\s+|\s*\(.*?\)|[.!?…]+$", "", x.strip(),
+                    flags=re.IGNORECASE) for x in re.split(r"[/,;]", english)]
+    means = [x for x in means if len(x) > 2 and x.lower() != lemma.lower()]
+    if not means:
+        return ()
+    en = rf"(?i:(?:the|an?|to)\s+)?(?i:{'|'.join(map(re.escape, means))})\b"
+    de = rf"\b(?P<w>{re.escape(lemma)})\b"
     between = (r"[\s,:;–—\-(]*(?i:(?:also|or|oder|das heißt|das ist|das bedeutet|means|is|"
                r"auf englisch|in english|like)[\s,:;–—\-]*){0,2}")
     back = r"[\s,:;–—\-]*(?i:(?:is|heißt|ist|auf deutsch|in german)[\s,:;–—\-]*){1,2}"
-    return (w.lemma, re.compile(rf"{de}{_CLOSE}?{between}{_OPEN}?{en}"),
+    return (re.compile(rf"{de}{_CLOSE}?{between}{_OPEN}?{en}"),
             re.compile(rf"\b{en}{_CLOSE}?{back}{_OPEN}?(?:(?i:{_ARTICLE})\s+)?{de}"))
 
 
