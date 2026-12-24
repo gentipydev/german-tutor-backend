@@ -2,7 +2,9 @@
 
 import asyncio
 import json
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from uuid import uuid4
 
 import pytest
@@ -181,3 +183,27 @@ def test_the_review_hears_that_it_was_a_rehearsal(raw_db, local_sessions, two):
         assert asyncio.run(memories.load_session(session)).rehearsal == rehearsal
     assert mission.phrases[1].de not in raw_db.val(
         "select mission_result::text from public.tutor_sessions where id = $1", theirs)
+
+
+def test_one_made_by_the_first_backend_becomes_an_appointment(raw_db, local_sessions, two):
+    """It was stored as a plan: the tutor would ask about it twice."""
+    mia, _ = two
+    repo, facts = SqlAppointments(local_sessions), SqlFacts(local_sessions)
+    a = appointment(NOW + timedelta(days=2))
+    old = replace(a, fact=replace(a.fact, kind="plan"))
+    move = new_fact("plan", "Zieht um", NOW, happens_at=NOW + timedelta(days=3), day_only=True)
+    folder = Path(__file__).resolve().parents[2] / "supabase" / "migrations"
+    sql = (folder / "20261224190000_appointment_facts.sql").read_text(encoding="utf-8")
+
+    async def before() -> None:
+        assert await repo.put(mia, old, NOW)
+        await facts.learn(mia, [move])
+
+    async def after() -> None:
+        assert {f.text_de: f.kind for f in await facts.of(mia, NOW)} == {
+            a.fact.text_de: "appointment", "Zieht um": "plan"}
+        assert [x.id for x in await repo.of(mia, NOW)] == [a.id]
+
+    asyncio.run(before())
+    raw_db.exec(sql)
+    asyncio.run(after())

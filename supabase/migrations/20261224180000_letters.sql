@@ -1,5 +1,5 @@
--- The exam letter. Apply this before a backend with `letters` in FEATURES or
--- FEATURES_EARLY.
+-- The exam letter. Apply this before the backend that has app/letters/, also while
+-- `letters` is off: forgetting old words (app/sessions/forget.py) looks here each time.
 --
 -- `letters`: what a learner wrote to one of the tasks (content/letters/dtz.json), and its
 -- result once it is marked (app/letters/marking.py): the exam's sheet, the task's four
