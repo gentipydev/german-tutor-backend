@@ -16,22 +16,18 @@ Rules only, no model. A note says what is open, never "say this now": he finishe
 thought first. None in a role play. It is an extra of its own, `reminder`
 (app/core/features.py)."""
 
-import logging
 import re
 from dataclasses import dataclass
-from datetime import UTC
 from typing import TYPE_CHECKING
 
 from app.brain.base import thinking
 from app.live.extras import Extra, Moment
 from app.sessions.transcript import Turn
-from app.tutor.persona import exam_is, exam_soon
+from app.tutor.persona import exam_soon
 
 if TYPE_CHECKING:
     from app.brain.analyzer import Analysis
     from app.brain.session import LiveSessionBrain
-
-log = logging.getLogger(__name__)
 
 # How anybody brings an exam up, in German or English.
 _EXAM = re.compile(
@@ -77,7 +73,7 @@ class Reminder:
         self.exam = exam  # when it is; None: nothing to be reminded of
         self.next_call = next_call
         self.rules = rules
-        self.brain: LiveSessionBrain | None = None
+        self.brain: "LiveSessionBrain | None" = None
         self.sent: list[str] = []
         self._exam_sent_at: list[int] = []  # how often they had spoken
 
@@ -102,7 +98,8 @@ class Reminder:
         now = turns[-1]
         if self.exam and _EXAM.search(now.text):
             self.exam = None  # one of them has brought it up
-        if self.next_call and now.speaker == "tutor" and _NEXT.search(now.text):
+        if self.next_call and (self.brain.next_call is not None or (
+                now.speaker == "tutor" and _NEXT.search(now.text))):
             self.next_call = False
         # (While something is looked up a note would cancel his "Moment".)
         if self.brain.desk is None or self.brain.desk.busy:
@@ -136,8 +133,7 @@ class ReminderExtra(Extra):
     def part(self, m: Moment) -> Reminder | None:
         if m.call.scripted:
             return None
-        today = m.now.astimezone(UTC).date()
-        exam = exam_is(m.learner, today) if exam_soon(m.learner, today) else None
+        exam = exam_soon(m.learner, m.now.date())
         if exam and _EXAM.search(m.history.last_notes or ""):
             exam = None
         next_call = "call" in m.call.can and m.history.offer_call
