@@ -6,7 +6,7 @@ from zoneinfo import ZoneInfo
 import pytest
 from sqlalchemy.dialects import postgresql
 
-from app.learners.missed_calls import past_calls_statement, starts_statement, taken
+from app.learners.missed_calls import is_kept, past_calls_statement, starts_statement, taken
 from app.learners.schemas import History
 
 BERLIN = ZoneInfo("Europe/Berlin")
@@ -38,6 +38,11 @@ def test_the_moved_call_keeps_its_time_of_day_when_the_clocks_change():
 
 def test_nobody_came():
     assert not taken(CALL, [], BERLIN)
+
+
+def test_this_conversation_is_the_agreed_call():
+    assert is_kept(CALL, CALL + timedelta(minutes=3))
+    assert not is_kept(CALL, CALL - timedelta(hours=2)) and not is_kept(None, CALL)
 
 
 def test_he_offers_unless_we_know_better():

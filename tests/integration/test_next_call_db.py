@@ -8,7 +8,9 @@ from uuid import uuid4
 import pytest
 
 from app.brain.repository import SqlMemoryRepository
+from app.core.security import AuthUser
 from app.learners.repository import SqlLearnerRepository
+from app.tutor.persona import instructions_for
 
 NOW = datetime.now(UTC)
 
@@ -99,3 +101,24 @@ def test_what_was_missed_long_ago_is_forgotten(raw_db, mia, local_sessions):
         raw_db.exec("update public.tutor_sessions set next_call_at = $1 where id = $2",
                     NOW - timedelta(days=days), s)
     assert asyncio.run(SqlLearnerRepository(local_sessions).history(mia)).offer_call
+
+
+def test_two_calls_planned_and_missed_quiet_the_tutor(raw_db, mia, local_sessions):
+    """The whole way: planned in the conversation, missed, and in his instructions."""
+    memories = SqlMemoryRepository(local_sessions)
+    learners = SqlLearnerRepository(local_sessions)
+
+    def told() -> str:
+        async def both():
+            return (await learners.get_or_create(AuthUser(id=mia)),
+                    await learners.history(mia))
+        learner, history = asyncio.run(both())
+        return instructions_for(learner, history, backend=True, calls=True)
+
+    for days in (9, 4):
+        assert "offer once to call" in told()
+        then = NOW - timedelta(days=days)
+        s = session(raw_db, mia, then)
+        # The next one that is planned doesn't take the missed one's time away.
+        asyncio.run(memories.plan_call(mia, s, then + timedelta(days=1), then))
+    assert "never offer it yourself" in told()

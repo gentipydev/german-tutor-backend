@@ -45,10 +45,14 @@ def starts_statement(learner_id: UUID, since: datetime):
     return select(s.started_at).where(s.learner_id == learner_id, s.started_at >= since)
 
 
+def is_kept(call_at: datetime | None, start: datetime) -> bool:
+    """Whether a conversation that starts now is the agreed call (`History.call_at`)."""
+    return call_at is not None and call_at - CALL_EARLY <= start <= call_at + TAKEN_WITHIN
+
+
 def taken(call_at: datetime, starts: Iterable[datetime], zone: ZoneInfo) -> bool:
     moments = (call_at, _moved(call_at, zone))
-    return any(at - CALL_EARLY <= start <= at + TAKEN_WITHIN
-               for start in starts for at in moments)
+    return any(is_kept(at, start) for start in starts for at in moments)
 
 
 def _moved(call_at: datetime, zone: ZoneInfo) -> datetime:
