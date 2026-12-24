@@ -42,7 +42,8 @@ def past_calls_statement(learner_id: UUID, now: datetime):
 
 def starts_statement(learner_id: UUID, since: datetime):
     s = TutorSessionRow
-    return select(s.started_at).where(s.learner_id == learner_id, s.started_at >= since)
+    return select(s.started_at).where(s.learner_id == learner_id, s.started_at >= since,
+                                      s.mode != "text")  # (writing takes no call)
 
 
 def is_kept(call_at: datetime | None, start: datetime) -> bool:

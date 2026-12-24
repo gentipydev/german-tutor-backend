@@ -7,9 +7,10 @@ the call itself. Nothing is stored at OpenAI (`store=False`)."""
 
 import asyncio
 import time
+from collections.abc import AsyncIterator, Sequence
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Generic, Protocol, TypeVar
+from typing import Generic, Literal, Protocol, TypeVar
 
 from openai import AsyncOpenAI
 from pydantic import BaseModel
@@ -68,6 +69,30 @@ class TextModel(Protocol):
     ) -> Parsed[T]: ...
 
 
+@dataclass(frozen=True)
+class Message:
+    """One line of a written conversation, as the model reads it."""
+
+    role: Literal["user", "assistant"]
+    content: str
+
+
+class WritingModel(Protocol):
+    def write(
+        self,
+        *,
+        model: str,
+        instructions: str,
+        messages: Sequence[Message],
+        effort: str,
+        max_tokens: int,
+        timeout: float,
+        cache_key: str | None = None,
+    ) -> AsyncIterator[str]:
+        """The answer, piece by piece as it is written. Raises ModelFailed if
+        it breaks off or none comes, TimeoutError if it takes too long."""
+
+
 class OpenAITextModel:
     def __init__(self, api_key: str, concurrency: int = 16) -> None:
         # The key comes from Settings: pydantic-settings reads .env without
@@ -106,6 +131,42 @@ class OpenAITextModel:
         return Parsed(value, usage_of(response, model), time.monotonic() - began)
 
 
+    async def write(
+        self,
+        *,
+        model: str,
+        instructions: str,
+        messages: Sequence[Message],
+        effort: str,
+        max_tokens: int,
+        timeout: float,
+        cache_key: str | None = None,
+    ) -> AsyncIterator[str]:
+        extra = {"prompt_cache_key": cache_key} if cache_key else {}
+        async with asyncio.timeout(timeout), self._gate:
+            stream = await self._client.responses.create(
+                model=model,
+                instructions=instructions,
+                input=[{"role": m.role, "content": m.content} for m in messages],
+                reasoning={"effort": effort},
+                max_output_tokens=max_tokens,
+                store=False,
+                stream=True,
+                timeout=timeout,
+                **extra,
+            )
+            async with stream:
+                async for event in stream:
+                    if event.type == "response.output_text.delta":
+                        yield event.delta
+                    elif event.type == "response.completed":
+                        return
+                    elif event.type in ("response.failed", "response.incomplete",
+                                        "response.refusal.delta", "error"):
+                        raise ModelFailed(f"{model} broke off: {event.type}")
+        raise ModelFailed(f"{model} never finished its answer")
+
+
 def usage_of(response: object, model: str) -> Usage | None:
     u = getattr(response, "usage", None)
     if u is None:
@@ -126,5 +187,5 @@ def _openai(api_key: str) -> OpenAITextModel:
     return OpenAITextModel(api_key)
 
 
-def text_model_for(settings: Settings) -> TextModel:
+def text_model_for(settings: Settings) -> OpenAITextModel:
     return _openai(settings.openai_api_key.get_secret_value())

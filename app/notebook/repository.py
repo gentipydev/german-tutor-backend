@@ -55,6 +55,7 @@ class SessionRow:
     # one whose server died.
     last_turn_at: datetime | None = None
     tutor: TutorId = TutorId.NICO  # whose conversation it was
+    written: bool = False  # in the chat (app/chat/), not in a call
 
 
 @dataclass(frozen=True)
@@ -186,7 +187,7 @@ def _is_conversation():
 def _session_columns() -> tuple:
     s = TutorSessionRow
     return (s.id, s.started_at, s.ended_at, s.billed_seconds, s.analysis_status,
-            s.analysis_attempts, s.analysis_at, s.recap_de, s.recap_en)
+            s.analysis_attempts, s.analysis_at, s.recap_de, s.recap_en, s.mode)
 
 
 def totals_statement(learner_id: UUID):
@@ -345,7 +346,7 @@ def _session(r) -> SessionRow:
         status=r.analysis_status, attempts=r.analysis_attempts or 0,
         analysis_at=r.analysis_at,
         recap_de=getattr(r, "recap_de", None), recap_en=getattr(r, "recap_en", None),
-        last_turn_at=getattr(r, "last_turn_at", None),
+        last_turn_at=getattr(r, "last_turn_at", None), written=r.mode == "text",
     )
 
 
@@ -509,11 +510,11 @@ class InMemoryNotebook:
                                                           ("learner", "Hallo, Nico.")),
                     session_id: UUID | None = None,
                     last_turn_at: datetime | None = None,
-                    tutor: TutorId = TutorId.NICO) -> UUID:
+                    tutor: TutorId = TutorId.NICO, written: bool = False) -> UUID:
         sid = session_id or uuid4()
         row = SessionRow(sid, started_at, ended_at, billed_seconds, status, attempts,
                          analysis_at, recap_de, recap_en,
-                         last_turn_at or ended_at or started_at, tutor)
+                         last_turn_at or ended_at or started_at, tutor, written)
         self.sessions[sid] = _Stored(learner_id, row, [
             TurnRow(seq, speaker, text) for seq, (speaker, text) in enumerate(turns)])
         return sid

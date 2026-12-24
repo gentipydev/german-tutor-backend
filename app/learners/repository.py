@@ -111,7 +111,8 @@ class SqlLearnerRepository:
             notes = (await db.execute(last_notes_statement(learner_id))).first()
             call = (await db.execute(agreed_call_statement(learner_id))).first()
             offers = await still_offers(db, learner_id, datetime.now(UTC))
-        if call and last and happened(call.next_call_at, call.started_at, last.started_at):
+        if call and last and last.called_at and happened(
+                call.next_call_at, call.started_at, last.called_at):
             call = None
         by_tutor = {TutorId(r.tutor): r.sessions for r in counts}
         return History(
@@ -153,8 +154,13 @@ def sessions_by_tutor_statement(learner_id: UUID):
 
 
 def last_session_statement(learner_id: UUID):
+    """Their last conversation, and when the last one in speaking was
+    (`called_at`): one in writing (app/chat/) is never the call they agreed on."""
     s = TutorSessionRow
-    return (select(s.started_at, session_tutor())
+    called = (select(func.max(s.started_at))
+              .where(s.learner_id == learner_id, s.mode != "text")
+              .scalar_subquery().label("called_at"))
+    return (select(s.started_at, session_tutor(), called)
             .where(s.learner_id == learner_id)
             .order_by(s.started_at.desc())
             .limit(1))
@@ -171,7 +177,7 @@ def agreed_call_statement(learner_id: UUID):
 def just_agreed_statement(learner_id: UUID):
     s = TutorSessionRow
     return (select(s.next_call_at, s.next_question)
-            .where(s.learner_id == learner_id)
+            .where(s.learner_id == learner_id, s.mode != "text")
             .order_by(s.started_at.desc())
             .limit(1))
 
