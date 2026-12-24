@@ -39,7 +39,7 @@ from app.letters.repository import (
     utc_now,
 )
 from app.letters.rights import letters_of
-from app.letters.sheet import ExamSheet, points_of
+from app.exam.sheet import ExamSheet, points_of
 from app.letters.tasks import MINUTES, LetterTask, offered, task_of
 from app.notebook.schemas import Mark
 

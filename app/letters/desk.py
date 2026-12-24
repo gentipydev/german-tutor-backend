@@ -16,7 +16,7 @@ from app.learners.schemas import Learner
 from app.letters.marking import mark
 from app.letters.models import Letter
 from app.letters.repository import LetterRepository, utc_now
-from app.letters.sheet import points_of
+from app.exam.sheet import points_of
 from app.letters.tasks import task_of
 from app.numbers.events import note
 

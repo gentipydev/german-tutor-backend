@@ -14,7 +14,7 @@ from app.letters.marking import (
     roughly,
     task_points,
 )
-from app.letters.sheet import points_of
+from app.exam.sheet import points_of
 from app.letters.tasks import MINUTES, offered, task_of, tasks
 from tests.conftest import settings
 from tests.letters.conftest import LETTER, ORDER, Marker, judged, review, slip

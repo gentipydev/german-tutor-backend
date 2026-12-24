@@ -32,7 +32,7 @@ from app.brain.llm import TextModel
 from app.brain.memory import Example
 from app.core.config import Settings
 from app.learners.schemas import CefrLevel, Learner
-from app.letters.sheet import Criterion, ExamSheet, NextStep
+from app.exam.sheet import Criterion, ExamSheet, NextStep
 from app.letters.tasks import LetterTask
 from app.notebook.marks import locate, utf16
 from app.notebook.repository import FindingRow, TurnRow

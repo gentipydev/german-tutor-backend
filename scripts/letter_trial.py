@@ -21,7 +21,7 @@ from app.brain.llm import text_model_for  # noqa: E402
 from app.core.config import get_settings  # noqa: E402
 from app.learners.schemas import CefrLevel, Learner  # noqa: E402
 from app.letters.marking import MARK_PROMPT, mark, mark_input, pieces  # noqa: E402
-from app.letters.sheet import points_of  # noqa: E402
+from app.exam.sheet import points_of  # noqa: E402
 from app.letters.tasks import task_of  # noqa: E402
 
 SAMPLES = Path(__file__).with_name("letter_samples.json")
