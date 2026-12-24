@@ -2,8 +2,9 @@
 
 - **the rehearsal**: the app asks for it with `?play=appointments&item=<id>`.
   A role play like a unit's Sprechzeit, stored with the mode `mission`; its
-  result says which of the three sentences they used, and whose rehearsal it was
-  (`appointment`). `tutor_sessions.topic_id` stays empty: there is no topic.
+  result says which of the three sentences they used (their numbers, never their
+  words: app/appointments/kept.py), and whose rehearsal it was (`appointment`).
+  `tutor_sessions.topic_id` stays empty: there is no topic.
 - **the question afterwards**: the first free conversation once the appointment
   is over opens with "Wie war der Termin?". Asked once, whatever they answer; it
   counts as asked when they have said something, so hanging up at once, or a
@@ -17,6 +18,7 @@ from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 from uuid import UUID
 
+from app.appointments.kept import result_kept
 from app.appointments.models import Appointment
 from app.appointments.personal import Wordings, get_wordings
 from app.appointments.repository import AppointmentRepository, get_appointments
@@ -25,7 +27,6 @@ from app.facts.repository import FactRepository, get_facts
 from app.learners.schemas import Learner
 from app.live.call import Play
 from app.live.extras import BrainPart, Extra, Moment
-from app.live.mission import result_of
 from app.numbers.events import note
 
 if TYPE_CHECKING:
@@ -75,8 +76,7 @@ class AppointmentsExtra(Extra):
         mission = a.mission or self._wordings().get(a.id) or a.situation.mission
 
         def result(turns: list[str], seconds: float) -> dict:
-            made = result_of(mission, turns, seconds) | {
-                "appointment": str(a.id), "phrases": [p.de for p in mission.phrases]}
+            made = result_kept(a.id, mission, turns, seconds)
             if made["done"]:
                 note(m.learner.id, "appointment.rehearsed", used=len(made["used"]))
             return made
