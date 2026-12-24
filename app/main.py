@@ -39,6 +39,7 @@ from app.brain.review import get_jobs, spawner, sweep_forever
 from app.core.config import get_settings
 from app.core.db import dispose_engine
 from app.core.http_cache import ConditionalGet
+from app.facts.repository import forget_expired_forever, get_facts
 from app.content.topics import get_content_cache
 from app.grammar.cards import get_grammar_cache
 from app.live.extras import get_extras
@@ -101,8 +102,12 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         transcripts = app.dependency_overrides.get(get_transcripts, get_transcripts)()
         forgetting = asyncio.create_task(forget_forever(
             transcripts, timedelta(days=settings.keep_transcripts_days)))
+    expiring = None
+    if {"facts", "appointments"} & {*settings.features, *settings.features_early}:
+        facts = app.dependency_overrides.get(get_facts, get_facts)()
+        expiring = asyncio.create_task(forget_expired_forever(facts))
     yield
-    for task in (sweeper, checking, forgetting):
+    for task in (sweeper, checking, forgetting, expiring):
         if task is not None:
             task.cancel()
             with contextlib.suppress(asyncio.CancelledError):
