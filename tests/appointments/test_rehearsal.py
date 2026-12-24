@@ -310,7 +310,10 @@ def test_the_letters_are_listed_apart(client, repo):
     got = client.get("/v1/appointments/situations", headers=ME).json()
     assert [s["id"] for s in got["letters"]] == [s.id for s in LETTERS]
     assert not {s["id"] for s in got["situations"]} & {s["id"] for s in got["letters"]}
+    assert all(s["letter"] for s in got["letters"])
+    assert not any(s["letter"] for s in got["situations"])
     bank, letter = put(client).json(), put(client, where="brief_zahlung", day_only=True).json()
+    assert (bank["letter"], letter["letter"]) == (False, True)
     mine = client.get("/v1/appointments", headers=ME).json()
     assert ([a["id"] for a in mine["appointments"]], [a["id"] for a in mine["letters"]]) == (
         [bank["id"]], [letter["id"]])  # neither takes the other's place

@@ -67,6 +67,7 @@ class CheckedOut(Both):
 
 class SituationOut(BaseModel):
     id: str
+    letter: bool  # they phone the office about it; the day is that of the call
     name: Both
     role: Both  # in the masculine form: the app shows it in a list
     matters: list[Both]
@@ -84,6 +85,7 @@ class SituationsOut(BaseModel):
 class AppointmentOut(BaseModel):
     id: UUID
     situation: str
+    letter: bool
     at: datetime
     day_only: bool
     # When the tutor (and the phone) may ask how it was.
@@ -129,7 +131,7 @@ class AppointmentIn(BaseModel):
 def _situation_out(s: Situation) -> SituationOut:
     m = s.mission
     return SituationOut(
-        id=s.id, name=Both(de=s.name_de, en=s.name_en), role=Both(de=m.role.m, en=m.role.en),
+        id=s.id, letter=s.letter, name=Both(de=s.name_de, en=s.name_en), role=Both(de=m.role.m, en=m.role.en),
         matters=[Both(de=de, en=en) for de, en in s.matters],
         facts=[CheckedOut(de=f.de, en=f.en, source=f.source, url=f.url, read=f.read)
                for f in s.facts],
@@ -141,8 +143,8 @@ def _out(a: Appointment, held: Wordings) -> AppointmentOut:
     own = a.mission or held.get(a.id)
     m = own or a.situation.mission
     return AppointmentOut(
-        id=a.id, situation=a.situation_id, at=a.at, day_only=a.fact.day_only,
-        over_at=a.over_at, asked=a.fact.asked_at is not None, personal=own is not None,
+        id=a.id, situation=a.situation_id, letter=a.situation.letter, at=a.at,
+        day_only=a.fact.day_only, over_at=a.over_at, asked=a.fact.asked_at is not None, personal=own is not None,
         kept=a.mission is not None, scene=Both(de=m.situation.de, en=m.situation.en),
         phrases=[Both(de=p.de, en=p.en) for p in m.phrases])
 
