@@ -12,7 +12,7 @@ import asyncio
 import json
 import logging
 import re
-from collections.abc import Awaitable, Callable, Coroutine
+from collections.abc import Awaitable, Callable, Collection, Coroutine
 from typing import Any, Literal, Protocol
 
 log = logging.getLogger(__name__)
@@ -182,9 +182,11 @@ class Tasks:
     def running(self) -> int:
         return len(self._tasks)
 
-    async def close(self, timeout: float = 1.0) -> None:
+    async def close(self, timeout: float = 1.0,
+                    spare: Collection[asyncio.Task] = ()) -> None:
+        """`spare`: these go on by themselves."""
         self.closed = True
-        tasks = [t for t in self._tasks if not t.done()]
+        tasks = [t for t in self._tasks if not t.done() and t not in spare]
         for t in tasks:
             t.cancel()
         if tasks:

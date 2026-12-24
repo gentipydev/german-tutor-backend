@@ -447,6 +447,10 @@ class DelegationDesk:
     def busy_with_delegations(self) -> bool:
         return bool(self._open)
 
+    def answered(self, seq: int) -> bool:
+        """Whether what the learner said in that turn has had its answer."""
+        return self._last is not None and self._last.seq == seq
+
     def is_new(self, delegation_id: str) -> bool:
         if delegation_id in self._seen:
             return False
