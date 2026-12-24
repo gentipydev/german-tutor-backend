@@ -44,9 +44,11 @@ from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.memory import UNLOADED, LearnerMemory, Today
 from app.brain.repository import MemoryRepository, get_memory_repo
 from app.core.config import Settings, get_settings
+from app.learners.missed_calls import is_kept
 from app.learners.schemas import History, Learner
 from app.live.call import CallSpec
 from app.live.extras import BrainPart
+from app.numbers.events import note as count
 from app.sessions.transcript import SessionLog, Turn
 
 log = logging.getLogger(__name__)
@@ -144,6 +146,8 @@ class LiveSessionBrain:
     def attach(self, send: SendEvent, send_app: SendApp, note: Note) -> None:
         self._send, self._send_app, self._note = send, send_app, note
         self.tasks = Tasks("brain", note)
+        if is_kept(self.history.call_at, self.now()):
+            count(self.learner.id, "call.kept")
         self.desk = DelegationDesk(
             learner=self.learner, history=self.history, memory=self.memory,
             today=self.today, repo=self.repo, model=self.model, settings=self.settings,
@@ -270,6 +274,7 @@ class LiveSessionBrain:
         await self._send_app(next_call.event(at))
         if at is None:
             return next_call.CANCELLED
+        count(self.learner.id, "call.agreed")
         self._questions = 0
         self.tasks.spawn(self._write_question(), "next call's question")
         return next_call.set_text(self.learner.display_name or "the learner", at, now, zone,

@@ -167,6 +167,32 @@ def test_a_call_is_cancelled():
     assert memories.calls == {}
 
 
+@pytest.fixture
+def counted(monkeypatch) -> list[str]:
+    seen: list[str] = []
+    monkeypatch.setattr("app.brain.session.count", lambda learner, event: seen.append(event))
+    return seen
+
+
+def test_an_agreed_call_is_counted_a_cancelled_one_or_none_at_all_isnt(counted):
+    ask(*a_brain(FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=18)))),
+        "Ruf mich morgen um 18 Uhr an!")
+    assert counted == ["call.agreed"]
+    ask(*a_brain(FakeTextModel().reply(request("cancel_call"))), "Ruf mich doch nicht an.")
+    ask(*a_brain(FakeTextModel().reply(request("plan_call", wish(in_days=1)))),
+        "Ruf mich morgen an!")
+    assert counted == ["call.agreed"]
+
+
+@pytest.mark.parametrize(("hours", "kept"), [(0, True), (11, True), (13, False), (None, False)])
+def test_the_agreed_call_is_counted_once_as_it_starts(counted, hours, kept):
+    b, up = a_brain(FakeTextModel())
+    at = None if hours is None else NOW - timedelta(hours=hours)
+    b.history = History(sessions=1, call_at=at)
+    ask(b, up)
+    assert counted == (["call.kept"] if kept else [])
+
+
 def test_nothing_is_promised_that_isnt_kept():
     memories = InMemoryMemories()
     memories.fail = RuntimeError("away")
