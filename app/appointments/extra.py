@@ -16,28 +16,20 @@ import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING
-from uuid import UUID
 
 from app.appointments.kept import result_kept
 from app.appointments.models import Appointment
 from app.appointments.personal import Wordings, get_wordings
 from app.appointments.repository import AppointmentRepository, get_appointments
 from app.appointments.script import first_turn, question, rehearsal
+from app.facts.asking import Asking
 from app.facts.repository import FactRepository, get_facts
 from app.learners.schemas import Learner
 from app.live.call import Play
 from app.live.extras import BrainPart, Extra, Moment
 from app.numbers.events import note
 
-if TYPE_CHECKING:
-    from app.brain.analyzer import Analysis
-    from app.brain.session import LiveSessionBrain
-
 log = logging.getLogger(__name__)
-
-_LEARNER = '"session.input_transcript.delta"'
-_TUTOR = '"session.output_transcript.delta"'
 
 
 @dataclass
@@ -97,40 +89,10 @@ class AppointmentsExtra(Extra):
         found = m.brought(self)
         if not isinstance(found, Found) or found.to_ask is None or not found.asks:
             return None
-        return Asking(m.learner.id, found.to_ask, self._facts(), self._now)
-
-
-class Asking:
-    """Hears that he asked and that they said something: then it is asked about,
-    for good."""
-
-    def __init__(self, learner_id: UUID, a: Appointment, facts: FactRepository,
-                 now: Callable[[], datetime]) -> None:
-        self._learner_id, self._a, self._facts, self._now = learner_id, a, facts, now
-        self._brain: LiveSessionBrain | None = None
-        self._asked = self._answered = False
-
-    def attach(self, brain: "LiveSessionBrain") -> None:
-        self._brain = brain
-
-    def heard(self, raw: str) -> None:
-        if self._answered:
-            return
-        if not self._asked:
-            if _TUTOR in raw:
-                self._asked = True
-                note(self._learner_id, "appointment.asked", letter=self._a.situation.letter)
-            return
-        if _LEARNER in raw and self._brain is not None:
-            self._answered = True
-            now = self._now()
-            note(self._learner_id, "appointment.answered", days=(now - self._a.at).days,
-                 letter=self._a.situation.letter)
-            self._brain.tasks.spawn(
-                self._facts.asked(self._learner_id, self._a.fact.id, now),
-                "the appointment was asked about")
-
-    def on_app(self, event: dict) -> None: ...
-
-    def analysed(self, a: "Analysis") -> "Analysis":
-        return a
+        a, me = found.to_ask, m.learner.id
+        letter = a.situation.letter
+        return Asking(
+            me, a.fact.id, self._facts(), self._now,
+            lambda: note(me, "appointment.asked", letter=letter),
+            lambda: note(me, "appointment.answered", days=(self._now() - a.at).days,
+                         letter=letter))
