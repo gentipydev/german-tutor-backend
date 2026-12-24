@@ -342,7 +342,10 @@ class Gpt:
 
 
 class Reader:
-    """The text model: finds one mistake, and reads the time of the next call."""
+    """The text model: finds one mistake, reads the time of the next call, and says
+    what the learner of a free line answers (the first time it fails)."""
+
+    asked = 0
 
     async def parse(self, schema, *, input: str, **_):
         if schema is ExchangeAnalysis:
@@ -361,6 +364,12 @@ class Reader:
                 keywords=[HelpLine(german="ich koche", meaning="I cook")],
                 answers=[HelpLine(german="Ich koche gern.", meaning="I like to cook.")]),
                 None, 0.01)
+        if schema is suite_run.NextLine:
+            assert input.splitlines()[-2].startswith("Nico: ") and "\nMia: " in input
+            self.asked += 1
+            if self.asked == 1:
+                raise RuntimeError("away")
+            return Parsed(suite_run.NextLine(german="Um acht Uhr."), None, 0.01)
         raise RuntimeError("not asked for here")
 
 
@@ -448,6 +457,10 @@ def test_the_three_jobs_are_asked_for_and_the_call_is_set(fast, tmp_path):
     assert "offer once to call the" in told
     assert [x["name"] for x in run["lines"]] == [
         "J1", "J2", "JE", "J3", "J4", "J5", "JS", "J8", "J9", "J10", "J11", "J6", "JC", "J7"]
+    # They answer him; what couldn't be written is said as it stands there.
+    texts = {x["name"]: x["text"] for x in run["lines"]}
+    assert texts["J2"] == talks.JOBS.lines[1].text and texts["J8"] == "Um acht Uhr."
+    assert texts["J6"] == "So, langsam muss ich los. Das Gespräch war schön!"
     [agreed] = [e for e in run["app_events"] if e["type"] == "tutor.call"]
     assert agreed["at"]
     assert counted(run).jobs == {talks.EXAM: [True], talks.SENTENCE: [True],

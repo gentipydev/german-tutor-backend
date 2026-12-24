@@ -13,7 +13,7 @@ import inspect
 import json
 import sys
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -23,9 +23,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import brain_probe  # noqa: E402
 import suite_talks as talks  # noqa: E402
 from fastapi import WebSocketDisconnect  # noqa: E402
+from pydantic import BaseModel  # noqa: E402
 from suite_score import asks  # noqa: E402
 
 from app.api.routes import live as live_route  # noqa: E402
+from app.brain.base import quote  # noqa: E402
 from app.brain.memory import UNLOADED, LearnerMemory  # noqa: E402
 from app.brain.repository import InMemoryMemories  # noqa: E402
 from app.brain.session import LiveSessionBrain  # noqa: E402
@@ -43,6 +45,12 @@ CUT_IN_AFTER_S = 1.5  # they speak into his turn this long after it began
 READS_S = 1.5  # they read the help this long
 NO_HELP_S = 6.0  # none has come by then
 WAITS_S = 3.0  # he has said an answer for them: does he wait?
+WRITE_S = 8.0  # for a line written while the talk runs
+TURNS = 12  # of the talk, for who writes it
+
+
+class NextLine(BaseModel):
+    german: str
 
 
 class Seen(brain_probe.Timeline):
@@ -67,6 +75,19 @@ class Seen(brain_probe.Timeline):
 
     def said_since(self, t: float) -> str:
         return "".join(x for at, x in self.tutor_text if at >= t)
+
+    def talk(self, tutor: str, learner: str) -> str:
+        """Who said what, so far."""
+        starts = [0.0, *(x["start"] for x in self.lines)]
+        out = []
+        for i, start in enumerate(starts):
+            if i:
+                out.append(f"{learner}: {self.lines[i - 1]['text']}")
+            until = starts[i + 1] if i + 1 < len(starts) else float("inf")
+            said = "".join(x for at, x in self.tutor_text if start <= at < until)
+            if said.strip():
+                out.append(f"{tutor}: {' '.join(said.split())}")
+        return "\n".join(out[-TURNS:])
 
 
 class Connection:
@@ -104,6 +125,7 @@ class Phone:
     cuts in comes while he speaks."""
 
     def __init__(self, sounds: Sequence[talks.Sound], t: Seen,
+                 writes: Callable[[talks.Sound], Awaitable[talks.Sound]] | None = None,
                  voice: Callable[[talks.Say], talks.Sound] | None = None,
                  can_help: bool = False) -> None:
         self.t = t
@@ -113,6 +135,8 @@ class Phone:
         self._to_tap: list[str] = ["ready"] if can_help else []
         self._stuck: talks.Sound | None = None  # their next line, before they tap
         self._reading: asyncio.Task | None = None
+        self.writes = writes  # what they say to him, for a line that is free
+        self._writing: tuple[talks.Sound, float, asyncio.Task] | None = None
         self.script = [s for s in sounds if s.say.answers is None]
         self.answers = [s for s in sounds if s.say.answers is not None]
         self.line_id: str | None = None  # what it comes back with
@@ -167,15 +191,7 @@ class Phone:
 
     def _chunk(self) -> bytes:
         if not self._speaking and self._ready_to_speak():
-            following = self._next_line()
-            if following is None:
-                self._done = True
-            else:
-                self._now, self._at, self._speaking = following, 0, True
-                self.t.line_started(following.say.name, following.say.text)
-                self.t.lines[-1] |= {
-                    "cut_in": following.say.cut_in and self.t.quiet_for() < 0.3,
-                    "pauses": [], "voice_end": None}
+            self._begin()
         if not self._speaking:
             return bytes(talks.CHUNK_BYTES)
         sound, line, now = self._now, self.t.lines[-1], self.t.now()
@@ -255,6 +271,31 @@ class Phone:
         if reading is not None and reading.done() and reading.exception() is None:
             return reading.result() or line
         return line
+
+    def _begin(self) -> None:
+        """The next line; one that is free has to be written first."""
+        if self._writing is not None:
+            line, since, task = self._writing
+            if not task.done():
+                return
+            self._writing = None
+            if not self.t.said_since(since).strip():
+                self._says(task.result())
+                return
+            self.script.insert(0, line)  # he went on: it would answer something older
+        following = self._next_line()
+        if following is None:
+            self._done = True
+        elif following.say.free and self.writes is not None:
+            self._writing = following, self.t.now(), asyncio.create_task(self.writes(following))
+        else:
+            self._says(following)
+
+    def _says(self, sound: talks.Sound) -> None:
+        self._now, self._at, self._speaking = sound, 0, True
+        self.t.line_started(sound.say.name, sound.say.text)
+        self.t.lines[-1] |= {"cut_in": sound.say.cut_in and self.t.quiet_for() < 0.3,
+                             "pauses": [], "voice_end": None, "free": sound.say.free}
 
     def _next_line(self) -> talks.Sound | None:
         """The next of the script; first the answer to something he has just asked."""
@@ -342,7 +383,8 @@ def learner_of(talk: talks.Talk, tutor: str) -> tuple[Learner, _Remembers, objec
 async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path, settings,
                    *, model, tutor: str = "nico", can: str = "",
                    voice: Callable[[talks.Say], talks.Sound] | None = None) -> dict:
-    """Runs it, writes it down, and gives back what was written."""
+    """Runs it, writes it down, and gives back what was written. `voice` makes the
+    sound of a line that is written while it runs."""
     folder.mkdir(parents=True, exist_ok=True)
     settings = settings.model_copy(update={
         "live_debug_log": str((folder / "gpt.log").resolve()), "live_debug_audio": True,
@@ -351,8 +393,22 @@ async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path
         settings = settings.model_copy(update={
             "features": [*settings.features, *can.split(",")]})
     t = Seen()
-    phone = Phone(sounds, t, voice, can_help="help" in can.split(","))
     texts = brain_probe.CountingModel(model)
+
+    async def writes(sound: talks.Sound) -> talks.Sound:
+        try:
+            r = await texts.parse(
+                NextLine, model=settings.brain_model, instructions=talks.SHE_IS,
+                input=f"<talk>\n{t.talk('Nico', 'Mia')}\n</talk>", effort="none",
+                timeout=WRITE_S, cache_key="suite-learner")
+            text = quote(r.value.german, max_words=20)
+            return await asyncio.to_thread(voice, replace(sound.say, text=text.lstrip("- ")))
+        except Exception as e:  # then what stands there
+            print(f"  {sound.say.name} wasn't written: {e!r}", flush=True)
+            return sound
+
+    phone = Phone(sounds, t, writes if voice is not None else None, voice,
+                  can_help="help" in can.split(","))
     learner, memories, history = learner_of(talk, tutor)
     made: list = []
 
