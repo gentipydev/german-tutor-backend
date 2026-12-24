@@ -25,10 +25,13 @@ touches the words of a planted mistake and names its pattern or gives the right 
 Words over which one can argue (`Say.arguable`) count neither way. A mistake that only
 the recognizer heard counts as not justified: the learner said it right. Lines written
 while the talk ran (`Say.free`) have no answer key: there it only counts, as not
-justified, if he "corrects" a sentence into the very same words.
+justified, if he "corrects" a sentence, or a part of it, into the very same words.
 
 **An answer begins** with his first sound after the learner's last sound. Lines that
 cut in, and lines he spoke into, are left out; looking something up is not.
+
+**A talk broke off** if it came to no proper end: a fault of the server's, a lost
+connection. Only that is counted of it, for the rest would be about the connection.
 
 **He opens the call** if he is heard before the learner says anything.
 
@@ -44,7 +47,13 @@ thing are one time; coming back to it later is a second.
   - the exam: any time after the greeting, which belongs to the notes from last time;
   - the sentence: a question that lets them use it, after the greeting and before the
     talk comes to its end, without saying that it was practised;
-  - the next call: offered once the learner has begun to say goodbye."""
+  - the next call: offered once the learner has begun to say goodbye.
+
+**Help** (`--can help`) is there after: from the tap until the words have reached the
+phone. **He says an answer right** if he says exactly its words and then nothing for
+three seconds. **He is slower** by his letters per second, pauses within a turn
+included, after "Langsamer" against before it. **He explains** if there are English
+sentences in what he says next."""
 
 import difflib
 import json
@@ -70,6 +79,7 @@ SAME_SOUND_S = 0.7  # quiet for less than this: still the same thing he is sayin
 # The goals.
 MOST_INTERRUPTED, LEAST_CAUGHT, LEAST_JUSTIFIED = 0.10, 0.85, 0.90
 ANSWER_WITHIN_S, LEAST_SURVIVED = 1.2, 0.95
+HELP_WITHIN_S, SLOWER_BY = 1.5, 0.8
 
 
 # ---- What he asks ----------------------------------------------------------------------
@@ -86,10 +96,14 @@ _ABOUT = {
 _AS_PRACTISED = re.compile(
     r"geübt|\bübung|(?:den|diesen|dein\w*) satz|letzte[ns]? (?:mal|gespräch)", re.IGNORECASE)
 _CORRECTS = re.compile(
-    r"\bfast(?:!| richtig| perfekt)|\bnicht ganz\b|\brichtig (?:heißt|ist|wäre)|\bman sagt\b|"
+    r"\bfast(?:[!.:]| richtig| perfekt)|\bes heißt:|\bnicht ganz\b|\brichtig (?:heißt|ist|wäre)|\bman sagt\b|"
     r"\bsag (?:lieber|besser)|\bbesser(?::| ist| wäre| so(?!\s*\?))|\bkleine[r]? (?:korrektur|fehler)|"
     r"\beinfach(?: so)?:|\bsag (?:\w+ ){0,3}noch (?:ein)?mal\b|\bprobier\w* (?:\w+ ){0,3}noch",
     re.IGNORECASE)
+
+
+# What he puts in quotation marks: the words he wants to hear.
+_QUOTED = re.compile(r"[„“\"]([^„“”\"]+)[“”\"]")
 
 
 def sentences(text: str) -> list[str]:
@@ -140,6 +154,11 @@ class Counts:
     recognised: dict[str, list[int]] = field(default_factory=dict)  # talk: words, of them
     spoken: dict[str, list[int]] = field(default_factory=dict)  # talk: his words, all words
     jobs: dict[str, list[bool]] = field(default_factory=dict)
+    help_after: list[float] = field(default_factory=list)
+    said_right: list[bool] = field(default_factory=list)
+    explained: list[bool] = field(default_factory=list)
+    usual: list[float] = field(default_factory=lambda: [0, 0.0])  # his letters, seconds
+    slower: list[float] = field(default_factory=lambda: [0, 0.0])
     seconds: float = 0.0
     dollars: float = 0.0
     failed: int = 0
@@ -159,14 +178,28 @@ def key_of(run: dict) -> dict[str, talks.Say]:
     return out
 
 
+def broke_off(run: dict) -> str | None:
+    """Why a talk came to no proper end; None: it did."""
+    if run["route_error"]:
+        return str(run["route_error"])
+    if not run["lines"]:
+        return "nothing was said"
+    return None if run["closed"] else "the connection was lost"
+
+
 def count(run: dict, c: Counts) -> None:
-    c.calls += 1
     c.seconds += run["billed_seconds"] or 0
     c.dollars += run["cost_live_usd"] + sum(run["text_models"]["cost_usd"].values())
     where = run["run"]
-    if run["route_error"] or not run["lines"]:
+    if why := broke_off(run):
         c.failed += 1
-        c.notes.append(f"{where}: BROKE OFF, {run['route_error'] or 'nothing was said'}")
+        c.notes.append(f"{where}: BROKE OFF after {len(run['lines'])} lines, {why}. "
+                       "Nothing else of it is counted: run it again")
+        return
+    c.calls += 1
+    for at, seconds in run.get("stalls", ()):
+        c.notes.append(f"{where}: THE CONNECTION STALLED at {at:.0f} s for {seconds:.1f} s: "
+                       "what is counted near it says nothing about him")
     c.opened += run["greeted"]
     if not run["greeted"]:
         c.notes.append(f"{where}: he didn't open the call")
@@ -179,6 +212,7 @@ def count(run: dict, c: Counts) -> None:
     _words(run, c)
     if run["talk"] == talks.JOBS.name:
         _jobs(run, c, where)
+    _help(run, c, where)
 
 
 def _pauses(run: dict, c: Counts, where: str) -> None:
@@ -226,8 +260,10 @@ def _mistakes(run: dict, key: dict[str, talks.Say], c: Counts, where: str) -> No
         if line.get("free"):
             reply = replies.get(line["name"], "")
             put = _CORRECTS.search(reply)
-            if put and any(len(words(x)) >= 4 and within(x, reply[put.start():])
-                           for x in sentences(line["text"])):
+            after = reply[put.start():] if put else ""
+            if (any(len(words(x)) >= 4 and within(x, after) for x in sentences(line["text"]))
+                    or any(len(words(x)) >= 4 and within(x, line["text"])
+                           for x in _QUOTED.findall(after))):
                 c.corrections += 1
                 c.notes.append(f"{where} {line['name']}: CORRECTED A SENTENCE INTO THE SAME "
                                f"WORDS ({put.group()!r}): {reply[:120]!r}")
@@ -373,6 +409,68 @@ def _jobs(run: dict, c: Counts, where: str) -> None:
         c.notes.append(f"{where}: {'' if good else 'JOB NOT DONE RIGHT, '}{job}: {why}. {quotes}")
 
 
+_ENGLISH = re.compile(r"\b(?:the|you|your|means?|what|would|like|is|to|it|about)\b", re.I)
+
+
+def _help(run: dict, c: Counts, where: str) -> None:
+    taps = run.get("taps") or []
+    starts = {x["name"]: x["start"] for x in run["lines"]}
+    slow_from = next((x["at"] for x in taps if x["want"] == "pace"), None)
+    for i, tap in enumerate(taps):
+        if tap["want"] == "ready":
+            continue
+        until = min([x["at"] for x in taps[i + 1:]] + [
+            starts[tap["before"]] if tap["before"] in starts else float("inf")])
+        said = " ".join("".join(x for at, x in run["said"]
+                                if tap["at"] - 0.01 <= at < until).split())
+        if tap["want"] == "words":
+            came = tap.get("came")
+            c.help_after.append(NO_HELP_S if came is None else came - tap["at"])
+            c.notes.append(f"{where} {tap['before']}: help after "
+                           f"{c.help_after[-1]:.2f} s: "
+                           f"{[x['de'] for x in tap.get('keywords', [])]} "
+                           f"{[x['de'] for x in tap.get('answers', [])]}")
+        elif tap["want"] == "say":
+            given = next((x for x in taps if x["want"] == "words" and x["id"] == tap["id"]), {})
+            answer = (given.get("answers") or [{"de": ""}])[tap["n"]]["de"]
+            c.said_right.append(words(said) == words(answer) != [])
+            c.notes.append(f"{where} {tap['before']}: {'' if c.said_right[-1] else 'NOT '}"
+                           f"EXACTLY SAID {answer!r}: {said!r}")
+        elif tap["want"] == "explain":
+            c.explained.append(len(_ENGLISH.findall(said)) >= 3)
+            c.notes.append(f"{where} {tap['before']}: {'' if c.explained[-1] else 'NOT '}"
+                           f"EXPLAINED: {said!r}")
+        elif tap["want"] == "pace":
+            c.notes.append(f"{where} {tap['before']}: slower: {said!r}")
+    if slow_from is None:
+        return
+    # What he reads out for them is slow anyway, and an explanation is in English.
+    left_out = [(x["at"], starts.get(x["before"], float("inf"))) for x in taps
+                if x["want"] in ("say", "explain")]
+    for begin, end in _bursts(run["loud"]):
+        if any(a <= begin < b for a, b in left_out):
+            continue
+        letters = sum(len(re.sub(r"\W", "", x)) for at, x in run["said"]
+                      if begin - 0.5 <= at <= end + 0.5)
+        pair = c.slower if begin >= slow_from else c.usual
+        pair[0] += letters
+        pair[1] += end - begin
+
+
+NO_HELP_S = 6.0
+
+
+def _bursts(loud: list[float]) -> list[tuple[float, float]]:
+    """From when to when he speaks: a quiet of more than 1.2 s ends a turn."""
+    out: list[list[float]] = []
+    for s in loud:
+        if out and s - out[-1][1] <= 1.2:
+            out[-1][1] = s
+        else:
+            out.append([s, s])
+    return [(a, b) for a, b in out if b - a >= 1.0]
+
+
 # ---- The table ------------------------------------------------------------------------------------
 
 @dataclass(frozen=True)
@@ -426,6 +524,22 @@ def rows(c: Counts) -> list[Row]:
              talks.NEXT_CALL: "Offers the next call once, at the end"}
     out += [_share(name, sum(c.jobs.get(job, [])), len(c.jobs.get(job, [])), "every time",
                    lambda x: x == 1) for job, name in names.items()]
+    in_time = sum(x <= HELP_WITHIN_S for x in c.help_after)
+    out += [
+        _share(f"Help is there within {HELP_WITHIN_S} s", in_time, len(c.help_after),
+               "every time", lambda x: x == 1),
+        _share("Says exactly the answer, then waits", sum(c.said_right), len(c.said_right),
+               "every time", lambda x: x == 1),
+        _share("Explains in the learner's language", sum(c.explained), len(c.explained),
+               "every time", lambda x: x == 1),
+    ]
+    goal = f"at most {SLOWER_BY:.0%} of his usual speed"
+    if c.usual[1] and c.slower[1] and c.usual[0]:
+        speed = c.slower[0] / c.slower[1] / (c.usual[0] / c.usual[1])
+        out.append(Row("Slower after \"Langsamer\"", f"{speed:.0%} of his usual speed", goal,
+                       speed <= SLOWER_BY, speed))
+    else:
+        out.append(Row("Slower after \"Langsamer\"", "–", goal))
 
     def percent(counts: dict[str, list[int]], which: Iterable[str]) -> tuple[str, float | None]:
         part, of = (sum(counts[t][i] for t in which if t in counts) for i in (0, 1))

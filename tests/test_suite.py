@@ -8,7 +8,7 @@ import base64
 import json
 import sys
 from array import array
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from functools import partial
 from pathlib import Path
 
@@ -17,6 +17,7 @@ import websockets
 
 from app.brain.analyzer import ExchangeAnalysis, MistakeOut
 from app.brain.desk import CallRequest
+from app.brain.help import HelpLine, HelpOut
 from app.brain.llm import Parsed
 from app.brain.next_call import CallTime
 from app.brain.session import AnalysisTiming, LiveSessionBrain
@@ -45,7 +46,7 @@ def run_of(talk: talks.Talk, lines: list[dict], **more) -> dict:
     lines = [x | {"text": says[x["name"]].text} for x in lines]
     return {
         "run": f"{talk.name}_1", "talk": talk.name, "lines": lines, "route_error": None,
-        "greeted": True, "billed_seconds": 60.0, "cost_live_usd": 0.05,
+        "closed": {"reason": "close_requested", "at": 60.0}, "greeted": True, "billed_seconds": 60.0, "cost_live_usd": 0.05,
         "text_models": {"cost_usd": {"small": 0.001}},
         "heard": {x["name"]: says[x["name"]].text for x in lines},
         "talked_over": [], "analysed": [], "loud": [], "delegations": [], "gaps": [],
@@ -61,6 +62,20 @@ def counted(run: dict) -> score.Counts:
 
 def over(line_name: str, after: float) -> dict:
     return {"line": line_name, "after_s": after, "for_s": 0.4, "said": "Mhm."}
+
+
+def test_a_talk_that_broke_off_counts_as_that_and_for_nothing_else():
+    lines = [line("P1", 10, 15, pauses=[(11, 12.6)])]
+    c = counted(run_of(talks.PAUSES, lines, closed=None, talked_over=[over("P1", 1.5)]))
+    assert (c.failed, c.calls, c.pauses, c.opened) == (1, 0, 0, 0)
+    assert c.seconds == 60.0  # (paid for all the same)
+    assert "BROKE OFF after 1 lines, the connection was lost" in c.notes[0]
+
+
+def test_a_stall_that_heals_is_written_down():
+    c = counted(run_of(talks.PAUSES, [line("P1", 10, 15)], stalls=[[39.2, 9.1]]))
+    assert c.failed == 0 and c.calls == 1
+    assert "STALLED at 39 s for 9.1 s" in c.notes[0]
 
 
 def test_a_pause_is_interrupted_once_whatever_he_says_in_it():
@@ -158,6 +173,17 @@ def test_a_free_line_counts_only_if_it_is_corrected_into_itself():
         (19.0, "Fast! Und wann fängst du an?")]))
     assert (c.corrections, c.justified) == (1, 0)
     assert "INTO THE SAME WORDS" in " ".join(c.notes)
+
+
+def test_a_free_line_counts_too_if_only_a_part_of_it_is_given_back():
+    free = {"free": True}
+    run = run_of(talks.JOBS, [line("J2", 5, 8) | free, line("J3", 15, 18) | free], said=[
+        (9.0, "Fast. Es heißt: „weil die Kollegen sehr nett sind.“ Noch einmal bitte."),
+        (19.0, "Fast. Es heißt: „bis vier Uhr gearbeitet habe“.")])
+    run["lines"][0]["text"] = "Ich mag die Arbeit, weil die Kollegen sehr nett sind."
+    c = counted(run)
+    assert (c.corrections, c.justified) == (1, 0)
+    assert "J2" in c.notes[0] and "INTO THE SAME WORDS" in c.notes[0]
 
 
 def test_words_one_can_argue_about_count_neither_way():
@@ -321,6 +347,12 @@ class Gpt:
                 return
             if kind == "session.instructions.append":
                 self.told.append(event["content"])
+                if "<say>" in event["content"]:
+                    await says(event["content"].split("<say>")[1].split("</say>")[0])
+                if "explanation in English" in event["content"]:
+                    await says("I would like to know what you do. Was machst du?")
+                if "speak more slowly" in event["content"]:
+                    await says("Was … machst … du?")
                 if "connection was gone" in event["content"]:
                     await says("Da bist du wieder.")
             if kind == "session.commentary.append":
@@ -361,6 +393,11 @@ class Reader:
             return Parsed(CallRequest(intent="plan_call", word=None, call=CallTime(
                 in_minutes=None, in_days=1, weekday=None, hour=6, minute=0, half_of_day="pm")),
                 None, 0.01)
+        if schema is HelpOut:
+            return Parsed(HelpOut(
+                keywords=[HelpLine(german="ich koche", meaning="I cook")],
+                answers=[HelpLine(german="Ich koche gern.", meaning="I like to cook.")]),
+                None, 0.01)
         if schema is suite_run.NextLine:
             assert input.splitlines()[-2].startswith("Nico: ") and "\nMia: " in input
             self.asked += 1
@@ -380,12 +417,14 @@ def fast(monkeypatch):
     monkeypatch.setattr("app.live.relay._HARDLY_A_GAP", 0.05)
     monkeypatch.setattr(suite_run, "GAP_AFTER_S", 0.0)
     monkeypatch.setattr(suite_run, "CUT_IN_AFTER_S", 0.001)
+    monkeypatch.setattr(suite_run, "READS_S", 0.01)
+    monkeypatch.setattr(suite_run, "WAITS_S", 0.06)
     monkeypatch.setattr(suite_run, "LiveSessionBrain", partial(
         LiveSessionBrain, analysis=AnalysisTiming(tick=0.005)))
 
 
-def played(talk: talks.Talk, folder: Path, replies: dict[str, str] | None = None
-           ) -> tuple[dict, Gpt]:
+def played(talk: talks.Talk, folder: Path, replies: dict[str, str] | None = None,
+           can: str = "") -> tuple[dict, Gpt]:
     sounds, levels = [], {}
     for i, say in enumerate(talk.lines):
         level = 1000 + 100 * i
@@ -408,7 +447,7 @@ def played(talk: talks.Talk, folder: Path, replies: dict[str, str] | None = None
                 return await suite_run.one_talk(
                     talk, sounds, folder / f"{talk.name}_1",
                     settings(live_endpoint=f"ws://127.0.0.1:{port}"), model=Reader(),
-                    voice=voice)
+                    can=can, voice=voice)
 
     run = asyncio.run(go())
     run["key"] = [suite._key(x) for x in talk.lines]
@@ -460,6 +499,50 @@ def test_the_three_jobs_are_asked_for_and_the_call_is_set(fast, tmp_path):
     assert agreed["at"]
     assert counted(run).jobs == {talks.EXAM: [True], talks.SENTENCE: [True],
                                  talks.NEXT_CALL: [True]}
+
+
+def test_a_learner_who_taps_for_help(fast, tmp_path):
+    talk = replace(talks.HELP, lines=tuple(
+        replace(x, stuck_s=0.1 if x.stuck_s else 0.0) for x in talks.HELP.lines))
+    run, gpt = played(talk, tmp_path, can="help")
+    assert run["route_error"] is None
+    # They read out what came back, with the words of the help.
+    assert [(x["name"], x["text"]) for x in run["lines"]][:3] == [
+        ("H1", talk.lines[0].text), ("H2", "Ich koche gern."), ("H3", "Ich koche gern.")]
+    assert [x["want"] for x in run["taps"]] == [
+        "ready", "words", "say", "words", "explain", "pace", "words", "say"]
+    assert sum("<say>Ich koche gern.</say>" in x for x in gpt.told) == 2
+    c = counted(run)
+    assert len(c.help_after) == 3 and max(c.help_after) < 1
+    assert c.said_right == [True, True] and c.explained == [True]
+
+
+def test_without_help_they_say_their_own_line(fast, tmp_path):
+    run, _ = played(talks.HELP, tmp_path)
+    assert [x["text"] for x in run["lines"]] == [x.text for x in talks.HELP.lines]
+    assert run["taps"] == [] and counted(run).help_after == []
+
+
+def test_more_than_the_answer_is_not_exactly_the_answer():
+    taps = [{"want": "words", "at": 10.0, "before": "H2", "id": 2, "came": 12.0,
+             "keywords": [], "answers": [{"de": "Ich koche gern.", "gloss": None}]},
+            {"want": "say", "at": 14.0, "before": "H2", "id": 2, "n": 0}]
+    for said, right in (("Ich koche gern!", True), ("Ich koche gern. Und du?", False),
+                        ("", False)):
+        c = counted(run_of(talks.HELP, [line("H2", 22, 24)], taps=taps, said=[(15.0, said)]))
+        assert c.said_right == [right] and c.help_after == [2.0]
+
+
+def test_how_much_slower_he_is():
+    def spoken(at: float, seconds: float) -> list[float]:
+        return [at + i / 10 for i in range(int(seconds * 10) + 1)]
+
+    c = counted(run_of(talks.HELP, [line("H5", 20, 23), line("H6", 40, 43)], taps=[
+        {"want": "pace", "at": 15.0, "before": "H5", "on": True}],
+        loud=[*spoken(5, 2), *spoken(16, 3), *spoken(24, 5)],
+        said=[(5.2, "a" * 20), (16.5, "b" * 15), (25.0, "c" * 25)]))
+    [row] = [x for x in score.rows(c) if x.what.startswith("Slower")]
+    assert row.got == "50% of his usual speed" and row.ok
 
 
 def test_the_price_comes_first(monkeypatch, tmp_path, capsys):
