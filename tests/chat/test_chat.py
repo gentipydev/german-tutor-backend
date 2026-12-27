@@ -9,6 +9,7 @@ from uuid import uuid4
 
 import pytest
 
+from app.brain.analyzer import ExchangeAnalysis, WordOut
 from app.brain.llm import ModelFailed, ModelRefused
 from app.chat.answers import Answering, Answers, Asked, Busy, Writer
 from app.chat.models import Line, Talk
@@ -94,6 +95,17 @@ def test_the_first_line_is_part_of_the_conversation_once_they_answer(mia, model,
     assert [(x["seq"], x["text"]) for x in lines[:2]] == [
         (0, page["opening"]["text"]), (1, "Ich arbeite heute.")]
     assert "TUTOR before: " + page["opening"]["text"] in model.calls[0]["input"]
+
+
+def test_only_new_words_are_kept(mia, model, chats):
+    """As in a call (app/brain/new_words.py)."""
+    model.says("„Den Schlüssel“ suchst du? Vielleicht im Rucksack.")
+    model.reply(ExchangeAnalysis(mistakes=[], got_right=[], level="at", asr_doubt=False, words=[
+        WordOut(lemma=w, pos="noun", article="der", gloss="x", source="asked")
+        for w in ("Schlüssel", "Rucksack")]))
+    mia.told("Ich suche meinen Schlüssel.")
+    [rows] = chats.findings.values()
+    assert [r.payload["lemma"] for r in rows if r.kind == "word"] == ["Rucksack"]
 
 
 def test_sent_twice_it_counts_once(mia, model, chats):
@@ -420,7 +432,8 @@ def test_what_is_counted(mia, learners, calls, caplog):
         mia.told("Hallo Nico!", key="message-1")
         assert noted() == []  # the same message once more
         ben = phone_of(mia.client, learners)
-        calls.calls.append(LoggedCall(ben.id, datetime.now(UTC), datetime.now(UTC), 600.0))
+        calls.calls.append(LoggedCall(ben.id, datetime.now(UTC),
+                                      datetime.now(UTC) + timedelta(minutes=10)))
         ben.told("Meine Minuten sind weg.")
         assert noted() == ["chat.sent", "chat.minutes_used_up"]
         ben.told("Aber hier geht es.")

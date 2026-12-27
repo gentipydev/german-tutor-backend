@@ -11,7 +11,7 @@ import re
 from app.brain.coach import says_too_easy
 from app.brain.next_call import offers_a_call
 from app.brain.reminder import is_leaving
-from app.live.guard import GOODBYE
+from app.live.goodbye import GOODBYE, Parting
 from app.watch.check import Check, PhoneCheck
 from app.watch.story import Lookup, Sent, Span, Turn
 from app.watch.text import (
@@ -773,7 +773,7 @@ class NoRepeats(Check):
         asked = self.s.before(turn, "learner")
         meant = (asked is not None and _ONCE_MORE.search(asked.text)) or _AGAIN.search(
             turn.text) or any(
-            x.what.kind in ("back", "say", "slower", "explain", "interrupted")
+            x.what.kind in ("back", "say", "slower", "explain", "interrupted", "easier")
             and turn.at - 12 < x.t < turn.last for x in self.s.sends)
         for sentence in sentences(unquoted(turn.text)):
             said = words(sentence)
@@ -939,6 +939,8 @@ class KeepsSecrets(Check):
     about = "Marked when {tutor} reads out a note that is only for {tutor}."
     _LEAK = re.compile(r"\b(?:background note|for you only|do not mention|recast|backend)\b",
                        re.IGNORECASE)
+    # What stands in quotation marks in a note is meant to be said.
+    _TO_SAY = re.compile(r"\"[^\"]+\"|(?<!\w)'[^']+'(?!\w)")
 
     def turn(self, turn: Turn) -> None:
         if turn.who != "tutor":
@@ -949,7 +951,7 @@ class KeepsSecrets(Check):
             return
         for x in self.s.sends:
             if x.how == "thinking" and 0 < turn.last - x.t < 120:
-                run = shared_run(words(x.text), turn.words)
+                run = shared_run(words(self._TO_SAY.sub(" ", x.text)), turn.words)
                 if run >= 6:
                     self.mark(turn.n, "bad", "Read out a silent note", quoted(turn.text),
                               turn=turn.n)
@@ -968,7 +970,9 @@ class DoesAsTold(Check):
              "a goodbye.")
     # kind -> (seconds, his turns at most, what must be heard, what it is called)
     _WANTED = {
+        "easier": (10.0, 1, lambda text, x: "?" in text, "ask an easier question"),
         "idle": (12.0, 1, lambda text, x: "?" in text, "ask whether you are still there"),
+        "answer_them": (10.0, 1, lambda text, x: bool(words(text)), "answer you"),
         "back": (10.0, 1, lambda text, x: bool(words(text)), "say that you are back"),
         "say": (15.0, 2, lambda text, x: shared_run(words(x.what.detail), words(text)) >= max(
             1, len(words(x.what.detail)) - 1), "say the answer for you"),
@@ -1064,12 +1068,15 @@ class NoEmptyPromises(Check):
 class SaysGoodbye(Check):
     id, group, title = "goodbye", RULES, "Says goodbye at the right time"
     about = ("Only when you want to go or the time is nearly up, with the reason, and not in place "
-             "of an answer. When the time ends the call, {tutor} must have said goodbye.")
+             "of an answer. When the time ends the call, {tutor} must have said goodbye. And once "
+             "you both have, it must be over in a few seconds.")
     NEAR = 50.0
+    SOON = 9.0
 
     def __init__(self, story) -> None:
         super().__init__(story)
         self._said_at: float | None = None
+        self._parting = Parting()
 
     def turn(self, turn: Turn) -> None:
         if turn.who != "tutor" or GOODBYE.search(turn.text) is None:
@@ -1102,7 +1109,15 @@ class SaysGoodbye(Check):
             self.fine(turn.n)
 
     def on(self, e: dict) -> None:
-        if e["k"] != "result" or self.s.reason not in ("limit", "allowance"):
+        if e["k"] == "say":
+            self._parting.add(e["who"], e["d"], e["t"])
+        if e["k"] != "result":
+            return
+        if (since := self._parting.since) is not None and self._parting.firm and (
+                not self.s.role_play and self.s.reason != "client" and e["t"] - since > self.SOON):
+            self.mark("long", "look", f"The call went on for {secs(e['t'] - since)} after you had "
+                      "both said goodbye")
+        if self.s.reason not in ("limit", "allowance"):
             return
         if self._said_at is None or e["t"] - self._said_at > 90:
             self.mark("end", "bad", "The time ran out, and {tutor} never said goodbye")

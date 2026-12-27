@@ -13,10 +13,11 @@ import asyncio
 import logging
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from typing import Annotated, Any, Protocol, TypeVar
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from fastapi import Depends
 
@@ -34,7 +35,7 @@ from app.brain.base import (
     thinking,
 )
 from app.brain import next_call
-from app.brain.analyzer import Analysis, analyze, findings_of
+from app.brain.analyzer import Analysis, analyze, findings_of, word_row
 from app.brain.catalog import OTHER, describe
 from app.brain.coach import (
     CoachRules,
@@ -48,8 +49,10 @@ from app.brain.desk import DelegationDesk, DeskTiming, said_block
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
 from app.brain.mastery import GRAMMAR_LEVELS
-from app.brain.memory import UNLOADED, LearnerMemory, Today
+from app.brain.memory import UNLOADED, LearnerMemory, Today, WordMemory
+from app.brain.new_words import how_new, only_new
 from app.brain.repository import MemoryRepository, get_memory_repo
+from app.brain.slower import SlowerPlease
 from app.core.config import Settings, get_settings
 from app.learners.missed_calls import is_kept
 from app.learners.schemas import History, Learner
@@ -72,6 +75,10 @@ _RATIO_MARKS = (0.5, 0.75, 0.9)
 _ASK_AGAIN_AFTER = 4
 _QUESTIONS = 5  # at most, per conversation
 _QUESTION_TURNS = 40
+
+# Where a word that had its card stands among a turn's: never in the place of one that the
+# model finds in that turn.
+_CARD_ROWS = 100
 
 # What goes on after its call has ended (`_finish_the_wish`): the loop itself
 # holds a task only weakly.
@@ -129,7 +136,8 @@ class LiveSessionBrain:
         # A unit's Sprechzeit (the course): its whispers keep to the role play.
         self.mission = call.scripted if call is not None else mission
         self.call = call or CallSpec()
-        self.parts = list(parts)  # the extras' work in this call (app/live/extras.py)
+        # The extras' work in this call (app/live/extras.py), and what every call has.
+        self.parts: list[BrainPart] = [SlowerPlease(), *parts]
         self.history = history
         self.memory = memory
         self.session_id = session_id
@@ -147,6 +155,7 @@ class LiveSessionBrain:
         self._covered: set[int] = set()  # learner turns queued or passed over
         self._queue: asyncio.Queue[Exchange] | None = None
         self._pending: list = []  # findings not yet written
+        self._kept: set[str] = set()  # the lemmas kept of this call
         self.coach_rules = coach
         self.coach = CoachState()
         self.whispers: list[dict] = []  # what was whispered, for the probe and logs
@@ -277,6 +286,14 @@ class LiveSessionBrain:
         current = self.log.transcript.peek()
         return [*self.turns[-turns:], *([current] if current else [])]
 
+    def _talk(self) -> list[Turn]:
+        return self.recent(len(self.turns) or 1)
+
+    def how_new(self, word: WordMemory) -> str | None:
+        """Whether a word is new to them by now, and if they asked for it (for the parts;
+        app/brain/new_words.py)."""
+        return how_new(word, self._talk())
+
     async def to_tutor(self, event: dict) -> str | None:
         """One of our events for GPT-Live (for the parts); None: he has gone."""
         if event["type"] == "session.thinking.append":
@@ -312,6 +329,7 @@ class LiveSessionBrain:
         tutor hears of it. Kept first: he promises nothing that isn't."""
         assert self.calls is not None and self._send_app is not None
         now, zone = self.now(), next_call.clock_of(self.learner)
+        wished = None
         if cancel:
             at = None
         elif zone is None:
@@ -320,6 +338,7 @@ class LiveSessionBrain:
             at = next_call.time_of(wish, now, zone)
             if isinstance(at, str):
                 return at
+            wished, at = at, self._with_minutes(at, zone)
         try:
             await self.repo.plan_call(self.learner.id, self.session_id, at, now)
         except Exception:
@@ -333,7 +352,17 @@ class LiveSessionBrain:
         self._questions = 0
         self._ask_for_question()
         return next_call.set_text(self.learner.display_name or "the learner", at, now, zone,
-                                  self.calls.minutes_back)
+                                  self.calls.minutes_back, wished)
+
+    def _with_minutes(self, at: datetime, zone: ZoneInfo) -> datetime:
+        """`at`, or with the week's minutes nearly used up by this call the same time of day
+        once there are new ones. Earlier in the call it stays as they wish: there may be
+        minutes left by then."""
+        back, seconds = self.calls.minutes_back, self.call.seconds
+        if back is None or at >= back or seconds is None or self._began is None:
+            return at
+        left = seconds - (self.clock() - self._began)
+        return next_call.once_back(at, back, zone) if left < next_call.MINUTES_GONE else at
 
     def _open_wish(self) -> tuple[set[asyncio.Task], bool]:
         """They hung up on a wish for the next call ("Ruf mich morgen um sechs
@@ -473,6 +502,10 @@ class LiveSessionBrain:
         return list(dict.fromkeys([*self._shown, *self._watched, *self.today.slips]))
 
     def _apply(self, a: Analysis) -> None:
+        listed = [w.lemma for w in a.words]
+        a.words = only_new(a.words, [t for t in self._talk()
+                                     if t.seq <= a.exchange.last_seq + 1])
+        used = [w for w in listed if all(w != new.lemma for new in a.words)]
         for part in list(self.parts):
             a = self._part(part, lambda p, a=a: p.analysed(a)) or a
         today, only_watched = self.today, set(self._watched) - set(self._asked())
@@ -483,10 +516,9 @@ class LiveSessionBrain:
             today.slip(m.key, m.example)
         for key in a.right:
             today.right(key)
-        for word in a.words:
-            today.met(word)
+        kept = [w for w in a.words if self._keep(w)]
         if self.session_id is not None:
-            self._pending.extend(findings_of(a, only_watched=only_watched))
+            self._pending.extend(findings_of(replace(a, words=kept), only_watched=only_watched))
         self.analysed.append({
             "seq": a.exchange.seq, "seqs": list(a.exchange.seqs),
             "mistakes": [(m.key, m.confidence, m.said, m.correct, m.tutor_corrected)
@@ -498,6 +530,7 @@ class LiveSessionBrain:
         report("found", lambda: {
             "seq": a.exchange.seq, "seqs": a.exchange.seqs, "level": a.level,
             "doubt": a.asr_doubt, "s": a.seconds, "words": [w.lemma for w in a.words],
+            "not_new": used,
             "right": [describe(key) for key in a.right],
             "mistakes": [{"key": m.key, "about": describe(m.key), "said": m.said,
                           "correct": m.correct, "sure": m.confidence,
@@ -510,14 +543,34 @@ class LiveSessionBrain:
                     "description": describe(m.key), "confidence": round(m.confidence, 2),
                     "tutor_corrected": m.tutor_corrected,
                 }), "app event")
-        for w in a.words:
-            self.tasks.spawn(self.to_app({
-                "type": "tutor.word", "lemma": w.lemma, "article": w.article,
-                "gloss": w.gloss, "source": w.source,
-            }), "app event")
+        for w in kept:
+            self._show(w)
         self._ask_again()
         if self.settings.brain_whispers:
             self._coach(a)
+
+    # ---- New words ------------------------------------------------------------
+
+    def card(self, seq: int, word: WordMemory) -> None:
+        """A word's card, the moment it is explained (app/brain/table.py), in turn `seq`.
+        From then on the word is theirs, whether the small model lists it as well or not."""
+        if self._keep(word) and self.session_id is not None:
+            self._pending.append(word_row(seq, _CARD_ROWS + len(self._kept), word, None))
+        self._show(word)
+
+    def _keep(self, word: WordMemory) -> bool:
+        """Each word is kept once in a call; whether this is the time."""
+        if word.lemma in self._kept:
+            return False
+        self._kept.add(word.lemma)
+        self.today.met(word)
+        return True
+
+    def _show(self, w: WordMemory) -> None:
+        self.tasks.spawn(self.to_app({
+            "type": "tutor.word", "lemma": w.lemma, "article": w.article,
+            "gloss": w.gloss, "source": w.source,
+        }), "app event")
 
     # ---- Whispers ------------------------------------------------------------
 

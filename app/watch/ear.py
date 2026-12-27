@@ -11,21 +11,16 @@ import base64
 import functools
 import json
 import logging
-import math
 import re
-import sys
-from array import array
 from collections.abc import Callable
 from typing import Any
 
+from app.live.sound import RATE, loudness
+from app.live.sound import SILENT_DB as _SILENT_DB
+from app.live.sound import VOICE_DB as _LOUD_DB
 from app.watch.reports import watcher
 
 log = logging.getLogger(__name__)
-
-RATE = 24000
-_LOUD_DB = -50.0  # a voice; both streams are digital silence in between
-_EVERY = 4  # of so many samples one is enough to tell how loud it is
-_SILENT_DB = -120.0
 
 _HIS_SOUND = '"session.output_audio.delta"'
 _THEIR_SOUND = '"session.input_audio.append"'
@@ -36,17 +31,6 @@ _BACK = re.compile(r"^THE PHONE IS BACK after ([\d.]+) s; unheard: (.*)$", re.DO
 
 Report = Callable[..., None]
 KeepSound = Callable[[str, bytes], None]
-
-
-def loudness(pcm: bytes) -> float:
-    """dBFS of 16-bit samples, little-endian."""
-    samples = array("h")
-    samples.frombytes(pcm[:len(pcm) // 2 * 2])
-    if sys.byteorder == "big":
-        samples.byteswap()
-    some = samples[::_EVERY]
-    power = math.sumprod(some, some) / len(some) if some else 0.0
-    return 10 * math.log10(power / 32768**2) if power > 0 else _SILENT_DB
 
 
 class Voice:

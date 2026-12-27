@@ -75,8 +75,10 @@ class Settings(BaseSettings):
     # UTC without one), counted over every call (app/sessions/allowance.py);
     # a Sprechzeit's length by level ("A0=180,A1=240,A2=300"; a level not
     # named gets MISSION_SECONDS_OTHER); a free conversation's longest; and
-    # the idle guard (the tutor asks once after IDLE_ASK_SECONDS without a
-    # word from the learner, the call ends after IDLE_END_SECONDS). A call
+    # the idle guard (up to A2 the tutor makes his question easier after
+    # IDLE_HELP_SECONDS without a word from the learner, 0: never; he asks once
+    # whether they are there after IDLE_ASK_SECONDS; the call ends after
+    # IDLE_END_SECONDS). A call
     # is closed warmly CALL_CLOSING_SECONDS before its end, and none starts
     # with less than MIN_CALL_SECONDS left of the week.
     free_weekly_live_seconds: int = Field(600, ge=0)
@@ -84,6 +86,7 @@ class Settings(BaseSettings):
         CefrLevel.A0: 180, CefrLevel.A1: 240, CefrLevel.A2: 300}
     mission_seconds_other: int = Field(300, ge=30)
     free_call_seconds: int = Field(900, ge=30)
+    idle_help_seconds: float = Field(14.0, ge=0)
     idle_ask_seconds: float = Field(30.0, gt=0)
     idle_end_seconds: float = Field(75.0, gt=0)
     call_closing_seconds: float = Field(20.0, ge=0)

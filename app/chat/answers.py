@@ -25,6 +25,7 @@ from uuid import UUID, uuid4
 from app.brain.analyzer import analyze, findings_of
 from app.brain.exchanges import Exchange
 from app.brain.llm import ModelFailed, ModelRefused, TextModel, WritingModel
+from app.brain.new_words import only_new
 from app.brain.repository import MemoryRepository
 from app.chat.models import Kept, Line, Talk
 from app.chat.repository import ChatRepository, NewLines
@@ -231,9 +232,11 @@ class Writer:
                         learner=kept.message.text, reply=kept.answer.text, reply_closed=True)
         if said.words < MIN_WORDS:
             return
-        found = findings_of(await analyze(
+        checked = await analyze(
             self.checker, self.settings, learner, said, [], plan.talk.tutor,
-            timeout=MARKS_WITHIN, tries=1, written=True))
+            timeout=MARKS_WITHIN, tries=1, written=True)
+        checked.words = only_new(checked.words, [*plan.talk.lines, kept.message, kept.answer])
+        found = findings_of(checked)
         await self.memories.add_findings(kept.session_id, learner.id, found)
         rows = [FindingRow(kept.session_id, f.turn_seq, f.ord, f.kind, f.pattern_key,
                            f.payload, f.confidence, False) for f in found]

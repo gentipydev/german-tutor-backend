@@ -261,12 +261,14 @@ def facts_for(
 
 def saved_text(who: str, word: WordMemory, status: str, since: datetime | None,
                now: datetime | None = None) -> str:
+    """... with how to call it: she said "Ich habe der Ofen gespeichert" (2026-12-26)."""
     name = f"{word.article} {word.lemma}" if word.article else word.lemma
     gloss = quote(word.gloss, max_words=6) if word.gloss else None
+    call_it = "" if " " in word.lemma else f' Call it "das Wort {word.lemma}" when you say so.'
     if status == "already":
         when = f" (since {ago(since, now or datetime.now(UTC))})" if since else ""
-        return f"{name} is already on {who}'s word list{when}."
-    return f"Saved to {who}'s word list: {name}" + (f" = '{gloss}'." if gloss else ".")
+        return f"{name} is already on {who}'s word list{when}.{call_it}"
+    return f"Saved to {who}'s word list: {name}" + (f" = '{gloss}'." if gloss else ".") + call_it
 
 
 def _descriptions(patterns, learner: Learner) -> str:
@@ -353,9 +355,24 @@ _FILLER = {"bitte", "mal", "doch", "das", "den", "die", "der", "dem", "ein", "ei
 # "do you remember what we did?".
 _TRIGGER = re.compile(
     r"(?:das\s+wort|den\s+ausdruck|das\s+verb|the\s+word|the\s+phrase|merk(?:e|en)?\s+dir|"
-    r"notier(?:e|en)?\s+(?:dir|mir))\s+(.{1,60})",
+    r"notier(?:e|en)?\s+(?:dir|mir))\s+([^.!?]{1,60})",
     re.IGNORECASE,
 )
+# From here on no word is named any more: "Kannst du das Wort für mich aufschreiben?"
+_NOT_NAMED = {"für", "in", "ins", "im", "auf", "an", "zu", "mit", "for", "to", "on"}
+_ITS_SUBJECT = re.compile(r"\s+(?:ich|du|er|sie|es|wir|ihr|man)\b", re.IGNORECASE)
+# "Kannst du das Wort speichern?" is not about "speichern". ("Kannst du das Wort kochen
+# erklären?" is about "kochen": there the verb comes after it.)
+_DO_WITH_IT = re.compile(
+    r"\b(?:kann|kannst|können|könntest|könnten|möchte|möchtest|mag|will|willst|wollen|soll|sollst|"
+    r"sollen|würde|würdest|muss|müssen|darf|lass|hilf)\b[^.!?]*\bdas wort \w*n$", re.IGNORECASE)
+_AT_THE_END = re.compile(r"\s*(?:[,.!?;]|und\b|oder\b|bitte\b|$)", re.IGNORECASE)
+
+
+def only_done_with_it(text: str, word: str, end: int) -> bool:
+    """Whether `word`, which ends at `end`, is what "das Wort" is wanted for."""
+    return (word[:1].islower() and _DO_WITH_IT.search(text[:end]) is not None
+            and _AT_THE_END.match(text[end:]) is not None)
 
 
 def valid_word(word: WordToSave | None) -> WordMemory | None:
@@ -387,10 +404,13 @@ def guess_word(said: str) -> WordMemory | None:
     m = _TRIGGER.search(said)
     if not m:
         return None
-    for raw in re.split(r"[\s,.!?;:]+", m.group(1)):
-        token = raw.strip("\"'„“”«»‚‘’()")
+    for raw in re.finditer(r"[^\s,;:]+", m.group(1)):
+        token, end = raw.group().strip("\"'„“”«»‚‘’()"), m.start(1) + raw.end()
         if not token or token.lower() in _FILLER or not _LEMMA.match(token):
             continue
+        if (token.lower() in _NOT_NAMED or only_done_with_it(said, token, end)
+                or token[:1].islower() and _ITS_SUBJECT.match(said, end)):
+            return None  # "Das Wort kenne ich nicht.": which one, he has to ask
         noun = token[:1].isupper()
         return WordMemory(lemma=token, pos="noun" if noun else "other", source="saved")
     return None

@@ -279,6 +279,30 @@ class MouthMoves(PhoneCheck):
         return f"in {many(len(self.good), 'second')} of speech" if self.good else ""
 
 
+class NoSmileMode(PhoneCheck):
+    id, group, title = "smile", SOUND, "{tutor} speaks without the smile mode"
+    about = ("In four moods (happy, delighted, amused, greeting) the mouth stood still behind a "
+             "smile. They are off in calls since 26 December 2026.")
+    GRINS = frozenset({"happy", "delighted", "amused", "greeting"})
+
+    def __init__(self, story) -> None:
+        super().__init__(story)
+        self._why: list[str] = []
+
+    def phone(self, what: str, data: dict, at: float) -> None:
+        if what != "face":
+            return
+        if data.get("mood") not in self.GRINS:
+            self.good.add(at)
+            return
+        self._why.append(f"{data['mood']} ({data.get('why')})")
+        self.then(0, "bad", f"{{tutor}}'s face went into the smile mode {many(len(self._why), 'time')}",
+                  "; ".join(self._why[-6:]), at=at)
+
+    def says(self) -> str:
+        return f"{many(len(self.good), 'change')} of the face" if self.good else ""
+
+
 class SmoothPicture(PhoneCheck):
     id, group, title = "picture", SOUND, "The picture moves smoothly"
     about = ("Marked when more than one picture in ten comes late for three seconds, and when the "
@@ -597,8 +621,8 @@ class ModelsAnswer(Check):
 class Billed(Check):
     id, group, title = "billed", INSIDE, "OpenAI bills a normal time"
     about = ("GPT-Live's own clock runs ahead of the real one: by 1 to 7 % in real calls, by about "
-             "30 % in simulated ones. What it counts is what is paid, and what is taken off the "
-             "week's minutes. Marked from 20 % on.")
+             "30 % in simulated ones. What it counts is what is paid; the week's minutes go by the "
+             "real clock. Marked from 20 % on.")
     real = 0.0
 
     def on(self, e: dict) -> None:
@@ -703,7 +727,8 @@ class ThisLog(Check):
 
 WORKING: tuple[type[Check], ...] = (
     Phone, OpenAI,
-    FirstSound, Microphone, HeardByPhone, SmoothSound, MouthMoves, SmoothPicture, Captions,
+    FirstSound, Microphone, HeardByPhone, SmoothSound, MouthMoves, NoSmileMode, SmoothPicture,
+    Captions,
     Records, Checked, Saved, ModelsAnswer, KeepsUp, NoErrors, AppErrors, Billed, Room, Reviewed,
     ThisLog,
 )

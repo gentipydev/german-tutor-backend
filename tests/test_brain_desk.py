@@ -220,6 +220,11 @@ def test_unreadable_records_are_never_called_a_first_conversation():
 
 # ---- Saving a word ------------------------------------------------------------------
 
+# Without it she said "Ich habe der Ofen gespeichert" (2026-12-26).
+CALL_IT = ' Call it "das Wort Brötchen" when you say so.'
+SAVED = [f"Saved to Mia's word list: das Brötchen = 'bread roll'.{CALL_IT}"]
+
+
 def brötchen(_input: str) -> DelegationRequest:
     return DelegationRequest(intent="save_word", word=WordToSave(
         lemma="Brötchen", article="das", pos="noun", gloss="bread roll"))
@@ -230,7 +235,7 @@ def test_saving_a_word_writes_and_confirms_it():
     model = FakeTextModel().reply(brötchen).reply(brötchen)
     b, up = brain(model=model, memories=memories)
     ask(b, "Kannst du dir das Wort Brötchen merken?")
-    assert up.answers() == ["Saved to Mia's word list: das Brötchen = 'bread roll'."]
+    assert up.answers() == SAVED
     [(learner_id, _, word)] = memories.saved
     assert (learner_id, word.lemma, word.article, word.pos) == (MIA.id, "Brötchen", "das", "noun")
     assert up.app == [{"type": "tutor.word", "lemma": "Brötchen", "article": "das",
@@ -244,7 +249,8 @@ def test_saving_a_word_writes_and_confirms_it():
     # Asked again in a new session: it's already there.
     b, up = brain(model=model, memories=memories)
     ask(b, "Merk dir bitte Brötchen!")
-    assert up.answers() == ["das Brötchen is already on Mia's word list (since earlier today)."]
+    assert up.answers() == [
+        f"das Brötchen is already on Mia's word list (since earlier today).{CALL_IT}"]
 
 
 def test_a_word_that_isnt_clear_is_asked_about():
@@ -273,7 +279,7 @@ def test_a_slow_classifier_still_answers_in_time():
     memories = InMemoryMemories()
     b, up = brain(model=FakeTextModel().reply(delay=5.0), memories=memories)
     ask(b, "Kannst du dir bitte das Wort Brötchen merken?")
-    assert up.answers() == ["Saved to Mia's word list: Brötchen."]
+    assert up.answers() == [f"Saved to Mia's word list: Brötchen.{CALL_IT}"]
     assert memories.saved[0][2].lemma == "Brötchen" and memories.saved[0][2].pos == "noun"
 
 
@@ -293,6 +299,13 @@ def test_the_word_is_found_in_the_sentence_when_the_model_cant_help():
     assert guess_word("Merk dir bitte mal Feierabend").lemma == "Feierabend"
     assert guess_word("Please remember the word 'gemütlich'").lemma == "gemütlich"
     assert guess_word("Kannst du dir das merken?") is None
+    assert guess_word("Notier dir bitte: Brötchen.").lemma == "Brötchen"
+    # What one asks with is not the word ("speichern" was put on a list, 2026-12-26).
+    for unnamed in ("Kannst du das Wort speichern? Wo finde ich das?",
+                    "Kannst du das Wort für mich aufschreiben?", "Merk dir das Wort bitte!",
+                    "Kannst du das Wort in mein Notizbuch schreiben?", "Can you save the word, please?",
+                    "Das Wort kenne ich nicht. Kannst du es speichern?"):
+        assert guess_word(unnamed) is None, unnamed
     assert guess_word("Do you remember what we did?") is None  # no word is named
     assert guess_word("Can you save this for me?") is None
 
@@ -337,7 +350,7 @@ def test_words_arriving_just_after_the_delegation_are_used():
 
     asyncio.run(go())
     assert "LEARNER: Kannst du dir das Wort Brötchen merken?" in model.calls[0]["input"]
-    assert up.answers() == ["Saved to Mia's word list: das Brötchen = 'bread roll'."]
+    assert up.answers() == SAVED
 
 
 def test_a_question_split_by_his_mhm_is_read_whole():
@@ -469,5 +482,5 @@ def test_a_word_written_just_after_the_deadline_is_still_reported():
                         save_grace=0.5)
     b, up = brain(model=FakeTextModel().reply(brötchen), memories=memories, timing=timing)
     ask(b, "Kannst du dir das Wort Brötchen merken?", wait=1.5)
-    assert up.answers() == ["Saved to Mia's word list: das Brötchen = 'bread roll'."]
+    assert up.answers() == SAVED
     assert [e["type"] for e in up.app] == ["tutor.word"]

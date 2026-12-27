@@ -144,6 +144,7 @@ class Story:
         self.phone_reports = False  # the app says what it does itself
         self._faces: dict[int, list[tuple[float, str, str]]] = {}
         self.billed = 0.0
+        self.parted = False  # both had said goodbye (app/live/goodbye.py)
         self.usd = 0.0  # the text models
         if checks is None:
             from app.watch.choices import CHOICES
@@ -454,6 +455,8 @@ class Story:
             lines.append("Used right: " + "; ".join(e["right"]))
         if e.get("words"):
             lines.append("New words: " + ", ".join(e["words"]))
+        if e.get("not_new"):
+            lines.append("No card, you had used them yourself: " + ", ".join(e["not_new"]))
         self.did(f"found:{e['seq']}", "check", title, why=" · ".join(extra), turn=turn,
                  text="\n".join(lines), mistake=bool(mistakes))
 
@@ -480,7 +483,7 @@ class Story:
         elif kind == "call.end":
             self._ending()
             self.did("end", "end", "The app ended the call",
-                     why=_OVER.get(str(event.get("reason")), str(event.get("reason"))))
+                     why=self._why_over(event.get("reason")) or str(event.get("reason")))
         elif kind == "error":
             self.did(f"error:{e['n']}", "trouble", "The phone was shown an error", state="bad",
                      why=clip(str(event.get("error") or ""), 300))
@@ -555,7 +558,7 @@ class Story:
         why = [f"you spoke at about {level}" if level and level != "unclear" else "",
                f"{len(back)} of {many(e.get('found') or 0, 'mistake')} taken back" if back else ""]
         lines = [f"Notes for the next call: {e.get('notes') or '–'}",
-                 f"In your notebook: {e.get('recap') or '–'}",
+                 f"In your notebook: {': '.join(filter(None, (e.get('title'), e.get('recap')))) or '–'}",
                  *(f"To say again: {x}" for x in e.get("say_again") or []),
                  *(f"No mistake after all: {x}" for x in back)]
         self.did("kept", "note", "What {tutor} keeps of this call", state="ok",
@@ -572,6 +575,14 @@ class Story:
         for turn in self.turns[-1:]:
             turn.over = True
             self._show(turn)
+
+    def _on_parted(self, e: dict) -> None:
+        self.parted = True
+
+    def _why_over(self, reason: str | None) -> str:
+        if self.parted and reason in ("idle", "limit", "allowance"):
+            return "You had both said goodbye, so the app ended the call."
+        return _OVER.get(reason or "", "")
 
     def _who_ended(self, reason: str | None) -> str | None:
         """For the relay "client" is all that ends on the phone's side of it."""
@@ -600,4 +611,4 @@ class Story:
                  look=look, bad=bad, broken=sum(c.broken is not None for c in self.checks),
                  sound=bool(self.about.get("sound")),
                  good=sum(len(c.good) for c in self.checks), turns=len(self.turns),
-                 why=_OVER.get(self.reason or "", ""))
+                 why=self._why_over(self.reason))

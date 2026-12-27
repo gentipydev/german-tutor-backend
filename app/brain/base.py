@@ -116,6 +116,7 @@ def refused_event_id(event: dict) -> str | None:
 _SPACE = re.compile(r"\s+")
 _APOSTROPHE = re.compile(r"(?<=\w)'(?=\w)")
 _QUOTE_MARKS = re.compile(r"[\"'«»„“”‚‘`()\[\]{}<>]")
+_GAP = re.compile(r"\s+(?=[.,!?:;…])")
 _INSTRUCTION_LIKE = re.compile(
     r"\b(ignore|disregard|instructions?|system|prompt|assistant|developer|"
     r"backend|tools?|pretend|jailbreak)\b",
@@ -138,7 +139,8 @@ def quote(text: str | None, max_words: int = 12) -> str | None:
     if not text:
         return None
     text = _APOSTROPHE.sub("’", text)
-    words = _QUOTE_MARKS.sub(" ", text).split()
+    # („Ofen“. without its marks is Ofen., with no gap.)
+    words = _GAP.sub("", _QUOTE_MARKS.sub(" ", text)).split()
     if not words:
         return None
     line = " ".join(words[:max_words])

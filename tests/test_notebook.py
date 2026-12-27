@@ -33,7 +33,7 @@ def talk(notebook, who: UUID, started: datetime, **kw) -> UUID:
 
 def test_overview_counts_only_real_conversations(client, learners, notebook):
     mia, h = learner(learners)
-    talk(notebook, mia, NOW - 2 * DAY, billed_seconds=600)
+    talk(notebook, mia, NOW - 2 * DAY, billed_seconds=767)  # OpenAI's own count
     talk(notebook, mia, NOW - DAY, billed_seconds=None,
          ended_at=NOW - DAY + timedelta(minutes=5))
     # A connection that failed: Nico greeted, the learner never spoke.
@@ -46,7 +46,9 @@ def test_overview_counts_only_real_conversations(client, learners, notebook):
     assert r.status_code == 200, r.text
     stats = r.json()["stats"]
     assert stats["conversations"] == 2
-    assert stats["minutes"] == 15  # 600 s billed + 5 min from start to end
+    assert stats["minutes"] == 15  # both from their start to their end
+    assert sorted(c["minutes"] for c in client.get(
+        "/v1/notebook/conversations", headers=h).json()["items"]) == [5, 10]
 
 
 @pytest.mark.parametrize(("level", "help_"), [("A0", True), ("A1", True), ("A2", False),
@@ -99,6 +101,29 @@ def test_latest_shows_its_recap_only_once_reviewed(client, learners, notebook):
     latest = client.get("/v1/notebook", headers=h).json()["latest"]
     assert latest["recap_de"] == "Wir haben geplaudert." and latest["recap_en"] == "We chatted."
     assert latest["minutes"] == 17
+
+
+def test_a_title_comes_with_the_recap(client, learners, notebook):
+    mia, h = learner(learners)
+    old = talk(notebook, mia, NOW - 2 * DAY, turns=(("learner", "Ich spiele Schach."),))
+    sid = talk(notebook, mia, NOW - timedelta(minutes=20), status="running",
+               ended_at=NOW - timedelta(minutes=3), title_de="Schach am Abend",
+               title_en="Chess in the evening")
+
+    def shown() -> list[dict]:
+        page = client.get("/v1/notebook/conversations", headers=h).json()["items"]
+        one = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()
+        assert page[1]["id"] == str(old)
+        # From before there were titles: the field isn't there, and old apps never miss it.
+        assert not {"title_de", "title_en"} & set(page[1])
+        return [client.get("/v1/notebook", headers=h).json()["latest"], page[0], one]
+
+    assert not any({"title_de", "title_en"} & set(x) for x in shown())
+    notebook.set_session(sid, status="done")
+    assert [(x["title_de"], x["title_en"]) for x in shown()] == [
+        ("Schach am Abend", "Chess in the evening")] * 3
+    notebook.forget(sid)
+    assert [x["title_de"] for x in shown()] == ["Schach am Abend"] * 3
 
 
 def test_just_mastered_and_up_next(client, learners, notebook):
@@ -236,6 +261,39 @@ def test_new_means_first_met_in_the_latest_conversation(client, learners, notebo
                                                      "Katze": True}
 
 
+def test_a_word_comes_with_its_conversation_and_a_sentence(client, learners, notebook):
+    """The sentence is one that was said in it, without a mistake; once the wording is
+    forgotten, or if there is no conversation, there is none."""
+    mia, h = learner(learners, "A1")
+    lines = [("tutor", "„Oven“ heißt auf Deutsch „Ofen“."),
+             ("learner", "Der Brot ist im Ofen."), ("tutor", "Genau, das Brot ist im Ofen."),
+             ("learner", "Ich habe einen Garten.")]
+    sid = talk(notebook, mia, NOW - DAY, title_de="Brot und Garten", turns=tuple(lines),
+               clean_lines=[{"seqs": [i], "speaker": who, "text": text}
+                            for i, (who, text) in enumerate(lines)])
+    notebook.add_finding(sid, 1, "word", lemma="Ofen", pos="noun", source="asked")
+    notebook.add_finding(sid, 1, "mistake", "case.gender", confidence=0.9,
+                         said="Der Brot", correct="Das Brot")
+    notebook.add_word(mia, "Ofen", NOW - DAY, article="der", first_session_id=sid)
+    notebook.add_word(mia, "Regen", NOW - DAY * 2, article="der", first_session_id=sid)
+    notebook.add_word(mia, "Tüte", NOW - DAY * 3, article="die", source="topic")
+    # Kept in a session in which they never said a word: nothing to open.
+    silent = talk(notebook, mia, NOW - DAY * 4, turns=(("tutor", "Hallo!"),))
+    notebook.add_word(mia, "Hallo", NOW - DAY * 4, first_session_id=silent)
+
+    def words() -> dict[str, tuple]:
+        items = client.get("/v1/notebook/words", headers=h).json()["items"]
+        return {w["lemma"]: tuple(w.get(k) for k in ("talk_id", "talk_title", "sentence"))
+                for w in items}
+
+    assert words() == {
+        "Ofen": (str(sid), "Brot und Garten", "Das Brot ist im Ofen."),
+        "Regen": (str(sid), "Brot und Garten", None),
+        "Tüte": (None, None, None), "Hallo": (None, None, None)}
+    notebook.forget(sid)
+    assert words()["Ofen"] == (str(sid), "Brot und Garten", None)
+
+
 # ---- Practice ---------------------------------------------------------------------
 
 def test_practice_groups_order_and_level_filter(client, learners, notebook):
@@ -302,11 +360,15 @@ def test_conversations_page_counts_only_sure_reviewed_corrections(client, learne
         ("word_order.verb_second", 0.9, False),  # counts
         ("gender.noun", 0.5, False),  # unsure
         ("case.accusative", 0.95, True),  # the review rejected it
-        ("other.misc", 0.99, False),  # never shown
+        ("other.misc", 0.99, False),  # counts, though it has no rule
+        ("other.misc", 0.99, True),
         ("word_order.verb_final", 0.99, False),  # above A1
     ]:
         notebook.add_finding(done, 1, "mistake", key, confidence=confidence, rejected=rejected,
                              said="Gestern ich habe", correct="Gestern habe ich")
+    # Unsure in the call, and the review found that it is one.
+    notebook.add_finding(done, 1, "mistake", "tense.participle", confidence=0.7, confirmed=True,
+                         said="gespielt", correct="gespielt")
     notebook.add_finding(done, 1, "word", lemma="Fußball", pos="noun", article="der",
                          gloss="football", source="taught")
     notebook.add_finding(done, 1, "word", ord=1, lemma="spielen", pos="verb",
@@ -318,7 +380,7 @@ def test_conversations_page_counts_only_sure_reviewed_corrections(client, learne
 
     items = client.get("/v1/notebook/conversations", headers=h).json()["items"]
     assert [(i["status"], i["corrections"], i["words"]) for i in items] == [
-        ("reviewing", 0, 0), ("done", 1, 1)]
+        ("reviewing", 0, 0), ("done", 3, 1)]
     assert items[1]["recap_de"] == "Wir sprachen über Fußball." and items[1]["minutes"] == 10
 
 
@@ -357,6 +419,8 @@ TURNS = (
     ("learner", "Und dann ich habe meine Oma besucht!"),
     ("tutor", "Schön! Du bist nach Berlin gefahren und hast deine Oma besucht."),
 )
+# As the page shows them: the "Mhm" is gone, and theirs is one line, with the first number.
+THEIRS = f"{TURNS[1][1]} {TURNS[3][1]}"
 
 
 def conversation_with_marks(notebook, mia: UUID, **kw) -> UUID:
@@ -382,15 +446,15 @@ def test_marks_sit_where_the_words_were_said(client, learners, notebook):
     r = client.get(f"/v1/notebook/conversations/{sid}", headers=h)
     assert r.status_code == 200, r.text
     body = r.json()
-    assert [t["seq"] for t in body["turns"]] == [0, 1, 2, 3, 4]
+    assert [(t["seq"], t["text"]) for t in body["turns"]] == [
+        (0, TURNS[0][1]), (1, THEIRS), (4, TURNS[4][1])]
     first, second, lost = body["marks"]
-    line1, line3 = TURNS[1][1], TURNS[3][1]
-    assert (first["turn_seq"], line1[first["start"]:first["end"]]) == (
+    assert (first["turn_seq"], THEIRS[first["start"]:first["end"]]) == (
         1, "Ich habe nach Berlin gefahrt")
     assert first["tutor_corrected"] is True and first["label_de"] == "Perfekt: sein oder haben?"
-    # Joined across Nico's "Mhm": found in the exchange's second line.
-    assert (second["turn_seq"], line3[second["start"]:second["end"]]) == (
-        3, "Und dann ich habe")
+    # Said after Nico's "Mhm": in the exchange's second line, which is one with the first.
+    assert (second["turn_seq"], THEIRS[second["start"]:second["end"]]) == (
+        1, "Und dann ich habe")
     assert (lost["turn_seq"], lost["start"], lost["end"]) == (1, None, None)
     assert body["words"] == [{"lemma": "Oma", "article": "die", "gloss": "grandma",
                               "source": "asked", "turn_seq": 1}]
@@ -463,7 +527,7 @@ def test_marks_only_after_review(client, learners, notebook):
     body = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()
     assert body["status"] == "reviewing"
     assert body["marks"] == [] and body["words"] == [] and body["recap_de"] is None
-    assert len(body["turns"]) == 5  # the transcript shows at once
+    assert len(body["turns"]) == 3  # the transcript shows at once
     notebook.set_session(sid, status="done")
     assert len(client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()["marks"]) == 3
 
@@ -475,11 +539,41 @@ def test_rejected_and_unsure_findings_are_never_marked(client, learners, noteboo
                          said="gefahrt", correct="gefahren")
     notebook.add_finding(sid, 1, "mistake", "tense.perfekt_auxiliary", ord=1, confidence=0.99,
                          rejected=True, said="Ich habe", correct="Ich bin")
-    notebook.add_finding(sid, 1, "mistake", "other.misc", ord=2, confidence=0.99,
+    notebook.add_finding(sid, 1, "mistake", "other.misc", ord=2, confidence=0.79,
                          said="nach Berlin", correct="nach Berlin")
     notebook.add_finding(sid, 1, "mistake", None, ord=3, confidence=0.99,
                          said="nach", correct="nach")
     assert client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()["marks"] == []
+
+
+def test_a_mistake_without_a_rule_is_shown_in_its_conversation_alone(client, learners, notebook):
+    """"Ich bin 31 Jahre": found, sure, and never shown, for the catalogue has no rule
+    for it. It has a neutral name, and nothing to practise comes of it."""
+    mia, h = learner(learners, "A1")
+    line = "Ich bin zwanzig Jahre."
+    sid = talk(notebook, mia, NOW - DAY, turns=(("tutor", "Wie alt bist du?"), ("learner", line)))
+    notebook.add_finding(sid, 1, "mistake", "other.misc", confidence=0.85,
+                         said="Ich bin zwanzig Jahre", correct="Ich bin zwanzig Jahre alt")
+    notebook.add_mistake(mia, "other.misc", NOW)
+    [mark] = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()["marks"]
+    assert (mark["turn_seq"], line[mark["start"]:mark["end"]]) == (1, "Ich bin zwanzig Jahre")
+    assert mark["correct"] == "Ich bin zwanzig Jahre alt"
+    assert mark["label_de"] == "Kleine Korrektur" and mark["description_de"]
+    assert "mistake" not in mark["description_en"].lower()
+    practice = client.get("/v1/notebook/practice", headers=h).json()
+    assert practice == {"practising": [], "improving": [], "mastered": []}
+
+
+def test_an_unsure_mistake_is_shown_once_the_review_has_confirmed_it(client, learners, notebook):
+    """"Ich finde Wort im Notizbuch", 0.78 sure."""
+    mia, h = learner(learners, "A1")
+    sid = talk(notebook, mia, NOW - DAY,
+               turns=(("tutor", "Und?"), ("learner", "Ich finde Wort im Buch.")))
+    for i, more in enumerate(({"confirmed": True}, {}, {"confirmed": True, "rejected": True})):
+        notebook.add_finding(sid, 1, "mistake", "article.missing_or_extra", ord=i,
+                             confidence=0.78, said="Wort", correct=f"das Wort {i}", **more)
+    marks = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()["marks"]
+    assert [m["correct"] for m in marks] == ["das Wort 0"]
 
 
 def test_marks_follow_the_level_filter(client, learners, notebook):
@@ -491,19 +585,106 @@ def test_marks_follow_the_level_filter(client, learners, notebook):
                          said="Und dann ich habe", correct="Und dann habe ich")  # A1
     marks = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()["marks"]
     assert [m["key"] for m in marks] == ["word_order.verb_second"]
-    assert marks[0]["start"] == 0  # no exchange row: its own line
+    assert THEIRS[marks[0]["start"]:marks[0]["end"]] == "Und dann ich habe"  # no exchange row
 
 
-def test_a_correction_running_on_past_mhm_is_marked_where_it_starts(client, learners,
-                                                                    notebook):
+@pytest.mark.parametrize(("between", "marked"), [
+    ("Mhm.", "Berlin gefahrt. Und dann"), ("Wirklich?", "Berlin gefahrt")])
+def test_a_correction_running_on_is_marked_from_where_it_starts(client, learners, notebook,
+                                                                between, marked):
+    """Past a "Mhm", which the page leaves out, or past a line that stays."""
     mia, h = learner(learners, "A2")
-    sid = talk(notebook, mia, NOW - DAY, turns=TURNS)
+    sid = talk(notebook, mia, NOW - DAY, turns=(*TURNS[:2], ("tutor", between), *TURNS[3:]))
     notebook.add_finding(sid, 1, "exchange", seqs=[1, 3])
     notebook.add_finding(sid, 1, "mistake", "tense.participle", confidence=0.9,
                          said="Berlin gefahrt Und dann", correct="Berlin gefahren")
-    mark = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()["marks"][0]
-    line = TURNS[1][1]
-    assert (mark["turn_seq"], line[mark["start"]:mark["end"]]) == (1, "Berlin gefahrt")
+    body = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()
+    line, [mark] = body["turns"][1]["text"], body["marks"]
+    assert (mark["turn_seq"], line[mark["start"]:mark["end"]]) == (1, marked)
+
+
+# Two at once, as `session_turns` keeps it: every change of voice is a line.
+AT_ONCE = (
+    ("tutor", "Magst du Musik? Bogdan, bist du noch da?"),
+    ("learner", "Ja, ich bin noch da. Ich höre gern Musik und spiele mit"),
+    ("tutor", "Ja,"),
+    ("learner", "mein Bruder Gitarre"),
+    ("tutor", "schön. Einen Moment, ich schaue kurz in meine Notizen."),
+    ("learner", "Was"),
+    ("tutor", "Ihr spielt zusammen"),
+    ("learner", "heißt „zusammen"),
+    ("tutor", "."),
+)
+
+
+def test_a_call_reads_like_a_dialogue(client, learners, notebook):
+    """And every correction stands where its words are now."""
+    mia, h = learner(learners, "A2")
+    sid = talk(notebook, mia, NOW - DAY, turns=AT_ONCE)
+    notebook.add_finding(sid, 1, "exchange", seqs=[1, 3])
+    notebook.add_finding(sid, 1, "mistake", "case.dative_preposition", confidence=0.9,
+                         said="mit mein Bruder", correct="mit meinem Bruder")
+    notebook.add_finding(sid, 5, "exchange", seqs=[5, 7])
+    notebook.add_finding(sid, 5, "word", lemma="zusammen", pos="adv", source="asked")
+    body = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()
+    assert [(t["seq"], t["speaker"], t["text"]) for t in body["turns"]] == [
+        (0, "tutor", "Magst du Musik?"),
+        (1, "learner", "Ich höre gern Musik und spiele mit mein Bruder Gitarre."),
+        (2, "tutor", "Ja, schön."), (5, "learner", "Was heißt „zusammen“?"),
+        (6, "tutor", "Ihr spielt zusammen.")]
+    [mark], [word] = body["marks"], body["words"]
+    line = body["turns"][1]["text"]
+    assert (mark["turn_seq"], line[mark["start"]:mark["end"]]) == (1, "mit mein Bruder")
+    assert (word["lemma"], word["turn_seq"]) == ("zusammen", 5)
+
+
+def test_the_version_written_after_the_call_is_the_one_that_is_shown(client, learners, notebook):
+    """With the corrections in it, and gone with the words when they are forgotten."""
+    mia, h = learner(learners, "A2")
+    sid = talk(notebook, mia, NOW - DAY, turns=AT_ONCE, clean_lines=[
+        {"seqs": [0], "speaker": "tutor", "text": "Magst du Musik?"},
+        {"seqs": [1, 3], "speaker": "learner",
+         "text": "Ich höre gern Musik, und spiele mit mein Bruder Gitarre."},
+        {"seqs": [5, 7], "speaker": "learner", "text": "Was heißt „zusammen“?"},
+        {"seqs": [6], "speaker": "tutor", "text": "Ihr spielt zusammen."}])
+    notebook.add_finding(sid, 1, "exchange", seqs=[1, 3])
+    notebook.add_finding(sid, 1, "mistake", "case.dative_preposition", confidence=0.9,
+                         said="mit mein Bruder", correct="mit meinem Bruder")
+    notebook.add_finding(sid, 7, "word", lemma="zusammen", pos="adv", source="asked")
+    path = f"/v1/notebook/conversations/{sid}"
+    body = client.get(path, headers=h).json()
+    assert [(t["seq"], t["text"]) for t in body["turns"]] == [
+        (0, "Magst du Musik?"), (1, "Ich höre gern Musik, und spiele mit mein Bruder Gitarre."),
+        (5, "Was heißt „zusammen“?"), (6, "Ihr spielt zusammen.")]
+    [mark], [word] = body["marks"], body["words"]
+    line = body["turns"][1]["text"]
+    assert (mark["turn_seq"], line[mark["start"]:mark["end"]]) == (1, "mit mein Bruder")
+    assert word["turn_seq"] == 5
+    notebook.forget(sid)
+    assert client.get(path, headers=h).json()["turns"] == []
+
+
+def test_a_written_conversation_stands_as_it_was_typed(client, learners, notebook):
+    mia, h = learner(learners, "A2")
+    lines = (("learner", "hallo"), ("learner", "wie gehts"), ("tutor", "Gut … und dir?"),
+             ("learner", "tschüss"), ("tutor", "Tschüss!"), ("learner", "tschüss"))
+    sid = talk(notebook, mia, NOW - DAY, turns=lines, written=True)
+    body = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()
+    assert [(t["speaker"], t["text"]) for t in body["turns"]] == list(lines)
+
+
+def test_a_correction_whose_line_is_gone_hangs_on_the_one_before(client, learners, notebook):
+    """Its words were never in it, or the page would have kept them."""
+    mia, h = learner(learners, "A2")
+    sid = talk(notebook, mia, NOW - DAY, turns=(
+        ("learner", "Ich bin müde"), ("tutor", "Warum?"), ("learner", "..."),
+        ("tutor", "Kein Problem."), ("learner", "Ich habe viel gearbeitet")))
+    for i, seq in enumerate((2, 0)):
+        notebook.add_finding(sid, seq, "mistake", "tense.participle", ord=i, confidence=0.9,
+                             said="gearbeit", correct="gearbeitet")
+    body = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()
+    assert [t["seq"] for t in body["turns"]] == [0, 1, 4]
+    assert {(m["turn_seq"], m["start"]) for m in body["marks"]} == {(0, None)}
 
 
 def test_offsets_count_as_the_app_does(client, learners, notebook):
@@ -562,7 +743,7 @@ def test_words_of_a_conversation_include_saved_ones(client, learners, notebook):
                       saved_at=NOW - 5 * DAY)
     words = client.get(f"/v1/notebook/conversations/{sid}", headers=h).json()["words"]
     assert [(w["lemma"], w["source"], w["turn_seq"]) for w in words] == [
-        ("Oma", "saved", 1), ("Wochenende", "saved", None)]
+        ("Oma", "saved", 1), ("Wochenende", "saved", 0)]  # each where it is said
     row = client.get("/v1/notebook/conversations", headers=h).json()["items"][0]
     assert row["words"] == 2
 

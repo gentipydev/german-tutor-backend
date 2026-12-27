@@ -5,7 +5,7 @@ from uuid import uuid4
 
 import pytest
 
-from app.brain import base, check_in, coach, desk, help, reminder
+from app.brain import base, check_in, coach, desk, help, reminder, slower
 from app.brain.analyzer import Mistake
 from app.brain.memory import LearnerMemory, PatternMemory, Today, WordMemory
 from app.learners.schemas import CefrLevel, Learner
@@ -48,9 +48,12 @@ TEXTS = {
                   for e in ("limit", "allowance")],
     "offer_call": [guard.offer_note(plan(ends_by=e), s) for e in ("limit", "allowance")
                    for s in (480, 530)] + [reminder.NEXT_CALL],
+    "easier": [guard.MAKE_EASIER],
     "idle": [guard.ASK_IDLE],
-    "interrupted": [relay.INTERRUPTED],
-    "back": [relay.back_again(4.2, ""), relay.back_again(12, "Und was machst du heute?")],
+    "interrupted": [relay.INTERRUPTED, "The learner interrupted you. Stop talking now and listen."],
+    "answer_them": [guard.ANSWER_THEM],
+    "back": [relay.back_again(4.2, ""), relay.back_again(12, "Und was machst du heute?"),
+             relay.back_again(4.2, "", asked=True)],
     "exam": [reminder.exam_note("in three weeks")],
     "use_word": [check_in.word_note("Mia", WordMemory("Quittung", "noun", "die", "receipt"))],
     "use_rule": [check_in.rule_note("Mia", SLIP)],
@@ -62,6 +65,7 @@ TEXTS = {
     "level_up": [_level("above"), _level("at", too_easy=True)],
     "say": [help.say_slowly("Ich wohne in Berlin.")],
     "slower": [help.SLOWER],
+    "stay_slow": [slower.ASKED_ALOUD, slower.STILL],
     "usual_pace": [help.usual_pace(learner_at(CefrLevel.A2))],
     "explain": [help.explain_in(learner_at(CefrLevel.A2))],
     "nothing": [base.NOTHING_TO_LOOK_UP],

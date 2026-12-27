@@ -15,15 +15,28 @@ watches the clock and the learner's words, and ends the call calmly.
   left of the week).
 - **The next call:** before that he is reminded to offer one, and once more if
   he still hasn't (`offer_note`).
+- **Both have said goodbye** (app/live/goodbye.py), in a free conversation, once
+  he has been told that the end is near or the next call is agreed: it ends
+  after `AFTER_BOTH` quiet seconds. One more "Tschüss" doesn't begin them again,
+  a sentence or a question does. With time left the reason is "idle": the app
+  says then that the conversation is over, not that its time is up.
 - **Idle:** the learner's time to think begins with their own last word or
   the tutor's, whichever is later: an explanation never uses it up. After
   `idle_ask` seconds of it the tutor asks once whether they are still there;
   after `idle_end` seconds the call ends with "idle". That question doesn't
   begin the time again, and nor does a tutor who goes on talking to nobody
   for longer than `idle_end`. Words from the learner do, and then the
-  question may come again. While the learner's phone has lost its connection
+  question may come again. A beginner is helped along before that: `idle_help`
+  seconds after his voice was over (his words end earlier) he makes his
+  question easier (`MAKE_EASIER`), once in each silence, and that gives no new
+  time either. It never comes while the learner is heard, with their microphone
+  off, or while he is having something looked up. While the learner's phone has lost its connection
   (app/live/line.py) nobody is asked, and after a gap they noticed it begins
   again. Nor is anybody asked once he has been told to come to the end.
+- **After a tap** he is told to stop and listen (app/live/relay.py). Once he then
+  waited to be called by his name, so when the learner has said something and
+  nothing of his has come for `ANSWER_WITHIN` seconds, he is reminded to answer
+  (`ANSWER_THEM`), once for each tap.
 
 A silent note cancels what he is just having looked up, so all of them wait for
 the answer to that.
@@ -33,20 +46,23 @@ It also keeps the learner's turns, for the mission's result
 as it did before the course."""
 
 import asyncio
-import re
 import time
 from collections.abc import Awaitable, Callable
 
 from app.brain.base import instructions, parse, thinking
 from app.brain.next_call import offers_a_call
+from app.live.goodbye import GOODBYE, Parting
+from app.live.sound import VOICE_DB, Microphone, loudness, pcm_of
 from app.sessions.allowance import CallPlan
 from app.sessions.transcript import TranscriptAssembler
+from app.watch.reports import report
 
 SendEvent = Callable[[dict], Awaitable[str | None]]
 SendApp = Callable[[dict], Awaitable[None]]
 
 _LEARNER = "session.input_transcript.delta"
 _TUTOR = "session.output_transcript.delta"
+_HIS_VOICE = '"session.output_audio.delta"'
 _LOOKING_UP = '"session.delegation.created"'
 _LOOKED_UP = '"session.commentary.appended"'
 LOOKUP_MOST = 6.0  # it is over by then, whatever happens (DeskTiming, app/brain/desk.py)
@@ -58,13 +74,6 @@ WIND_DOWN_FROM = 120.0
 # left to agree on anything.
 OFFER_CALL_BEFORE = (120.0, 70.0)
 OFFER_CALL_FROM = 240.0  # no shorter call
-
-GOODBYE = re.compile(
-    r"\btschü|\btschau\b|\bciao\b|\bauf wieder(?:sehen|hören)\b|"
-    r"\bmach(?:en sie)?(?:['’]?s| es) gut\b|"
-    r"\bbis (?:bald|dann|zum nächsten mal)(?:,? \w+)?\s*[.!,]|"
-    r"\bbis (?:morgen|nächste woche|\w+tag|mittwoch)\b[^.!?]{0,20}!|\b(?:good)?bye\b",
-    re.IGNORECASE)
 
 # Asked why he had said goodbye, he once made up a reason of his own.
 _THE_TIME_ENDS_IT = (
@@ -117,22 +126,42 @@ def close_now(plan: CallPlan) -> str:
 
 
 def offer_note(plan: CallPlan, seconds: float) -> str:
-    """The silent reminder to offer the next call, after `seconds` of this one."""
+    """The silent reminder to offer the next call, after `seconds` of this one. With the
+    week's minutes used up by it, Monday comes first: at the end of the note it wasn't
+    followed, and they agreed on "tomorrow" (2026-12-25)."""
     left = (plan.limit_seconds or 0) - seconds
-    text = (f"About {'two minutes are' if left > 90 else 'a minute is'} left. {_talked(seconds)}"
-            "If you haven't offered your next call yet, do it with your next turn: answer the "
-            "learner first, then offer to call them again, and ask which day and time suits "
-            "them. If they don't want to, leave it.")
+    text = f"About {'two minutes are' if left > 90 else 'a minute is'} left. {_talked(seconds)}"
+    offer = ("If you haven't offered your next call yet, do it with your next turn: answer the "
+             "learner first, then offer to call them again")
     if plan.ends_by == "allowance":
-        text += (" Offer a day from Monday on: this conversation uses up their free minutes for "
-                 "this week, and new ones come on Monday.")
-    return text
+        text += ("Their free minutes for this week are used up with this call; new ones come on "
+                 f"Monday. {offer} on Monday or later, and ask only for the time (\"Ab Montag "
+                 "gibt es wieder Minuten. Soll ich am Montag um fünf anrufen?\"). Never ask "
+                 "openly which day.")
+    else:
+        text += f"{offer}, and ask which day and time suits them."
+    return text + (" If they don't want to, leave it. Then go on talking: you will be told when "
+                   "the time is up.")
 
+
+MAKE_EASIER = (
+    "The learner is looking for words. Make it easier in one short sentence at their level: "
+    "say your question again more simply, with two answers to choose from. Don't ask whether "
+    "they are still there, and don't answer for them.")
+AFTER_A_SOUND = 2.0  # of theirs it waits: the words to it may still be on their way
+WORDS_COME = 4.0  # after a voice of theirs; without any by then it was a cough
 
 ASK_IDLE = (
     "The learner has said nothing for a while. Ask once, kindly, in one short German "
     "question at the learner's level, whether they are still there and would like help. "
     "Then wait quietly.")
+
+AFTER_BOTH = 4.0  # quiet seconds, when both have said goodbye
+_HIS_VOICE_AFTER = 6.0  # goes on for so long at most, once his words are there
+
+ANSWER_WITHIN = 6.0
+ANSWER_THEM = (
+    "The learner has finished and is waiting for you: answer what they have just said.")
 
 
 class CallGuard:
@@ -162,10 +191,21 @@ class CallGuard:
         self._last_tutor: float | None = None
         self._quiet_since = self.started  # the learner's time to think runs from here
         self._asked = False
+        self._helped = False  # in this silence, by an easier question
+        self._voice_until: float | None = None  # when his voice was heard last
+        self._microphone = Microphone()
+        self._heard_them = self.started - AFTER_A_SOUND  # when the learner was, last
+        self._microphone_at = self.started  # when the last piece of its sound came
+        self._muted = False
+        self._unmuted_at = self.started
         self._away = False
         self._lookup_since: float | None = None
+        self._stopped = False  # by a tap, and he hasn't answered what they said since
+        self._unanswered: float | None = None  # when the last word of that came
         self._last_words = ""  # his, since the end is near
         self._goodbye = False  # he has said it
+        self._parting = Parting()
+        self._agreed = False  # on the next call
         self._told = False  # that he is to come to the end
         self.ended: str | None = None
         self.sent: list[str] = []  # what it told the tutor, in order (tests, the log)
@@ -175,30 +215,67 @@ class CallGuard:
     def observe(self, raw: str) -> None:
         """One upstream event, as raw JSON: the two transcripts count, and whether
         something is being looked up for him."""
-        if _LOOKING_UP in raw:
-            self._lookup_since = self._clock()
-        elif _LOOKED_UP in raw:
-            self._lookup_since = None
-        if _LEARNER not in raw and _TUTOR not in raw:
+        if _LOOKING_UP in raw or _LOOKED_UP in raw:
+            now = self._clock()
+            self._lookup_since = now if _LOOKING_UP in raw else None
+            if self._unanswered is not None:  # an answer that has come is spoken next
+                self._unanswered = now
+        his_voice = _HIS_VOICE in raw
+        if _LEARNER not in raw and _TUTOR not in raw and not his_voice:
             return
         event = parse(raw)
         if event is None:
+            return
+        if his_voice:
+            if loudness(pcm_of(event.get("delta"))) > VOICE_DB:
+                self._voice_until = self._clock()
             return
         delta = event.get("delta")
         if not isinstance(delta, str) or not delta.strip():
             return
         now = self._clock()
         if event.get("type") == _LEARNER:
-            self._last_learner = self._quiet_since = now
-            self._asked = False
+            self._they_are_there(now)
+            if self._stopped:
+                self._unanswered = now
             self._turns.add("learner", delta)
+            self._parting.add("learner", delta, now)
         elif event.get("type") == _TUTOR:
             self._last_tutor = now
-            if not self._asked:  # their "Bist du noch da?" gives no new time
+            if self._unanswered is not None:  # (what was on its way at the tap comes sooner)
+                self._answered()
+            if not self._asked and not self._helped:  # (what he asks then gives no new time)
                 most = self.plan.idle_end
                 self._quiet_since = now if most is None else min(now, self._last_learner + most)
             self._turns.add("tutor", delta)
+            self._parting.add("tutor", delta, now)
             self._hear_him(now, delta)
+
+    def _they_are_there(self, now: float) -> None:
+        """Their time to think begins again."""
+        self._last_learner = self._quiet_since = now
+        self._asked = self._helped = False
+
+    def hear_them(self, pcm: bytes) -> None:
+        """A piece of their microphone's sound, whose words come later."""
+        self._microphone_at = self._clock()
+        if self._microphone.add(pcm):
+            self._heard_them = self._microphone_at
+
+    def muted(self, off: bool) -> None:
+        """They have turned their microphone off, or on again: then they are about to speak."""
+        self._muted = off
+        if not off:
+            self._unmuted_at = self._clock()
+
+    @property
+    def their_turn(self) -> bool:
+        """He has said something, and nothing of theirs has come since: no words, and no
+        voice whose words may still be on their way (`WORDS_COME`)."""
+        turn = self._turns.peek()
+        begun = (self._heard_them > (self._voice_until or self._last_tutor or 0.0)
+                 and self._microphone_at - self._heard_them < WORDS_COME)
+        return turn is not None and turn.speaker == "tutor" and not begun
 
     def _hear_him(self, now: float, delta: str) -> None:
         """Whether he has done by himself what a note would ask him for."""
@@ -210,6 +287,34 @@ class CallGuard:
             self._last_words += delta
             self._goodbye = self._goodbye or GOODBYE.search(self._last_words) is not None
 
+    def next_call(self, agreed: bool) -> None:
+        """The two have set their next call, or taken it back."""
+        self._agreed = agreed
+
+    @property
+    def _both_said_goodbye(self) -> bool:
+        """... and nothing keeps them. (Before the end is near "Bis morgen!" may only
+        confirm the day: there the learner's has to be a "Tschüss".)"""
+        return (self.plan.mode == "free" and self._parting.since is not None
+                and (self._told or self._agreed and self._parting.firm))
+
+    def _parted(self, now: float) -> bool:
+        if not self._both_said_goodbye:
+            return False
+        since = self._parting.since
+        his_voice = min(self._voice_until or 0.0, since + _HIS_VOICE_AFTER)
+        return (now - max(since, his_voice) >= AFTER_BOTH
+                and now - max(self._heard_them, self._parting.open_at) >= AFTER_A_SOUND)
+
+    def tapped(self) -> None:
+        """They have stopped him: they are there, and what they say next needs an
+        answer."""
+        self.asked_for_help()
+        self._stopped = True
+
+    def _answered(self) -> None:
+        self._stopped, self._unanswered = False, None
+
     def away(self) -> None:
         """The learner's phone has lost its connection: nobody to ask."""
         self._away = True
@@ -220,14 +325,14 @@ class CallGuard:
         going that the learner has long left."""
         self._away = False
         if noticed:
-            self._asked = False
-            self._last_learner = self._quiet_since = self._clock()
+            self._answered()  # (he is told to speak now)
+            self._they_are_there(self._clock())
 
     def asked_for_help(self) -> None:
         """They tapped for help: they are there, and their time to think begins
         again."""
-        self._asked = False
-        self._last_learner = self._quiet_since = self._clock()
+        self._unanswered = None
+        self._they_are_there(self._clock())
 
     @property
     def elapsed(self) -> float:
@@ -256,6 +361,19 @@ class CallGuard:
     def _looking_up(self, now: float) -> bool:
         return self._lookup_since is not None and now - self._lookup_since < LOOKUP_MOST
 
+    def _needs_help(self, now: float) -> bool:
+        """The learner has looked for words for so long that an easier question helps."""
+        after = self.plan.idle_help
+        if (after is None or self._helped or self._asked or self._told or self._muted
+                or self._looking_up(now) or self._tutor_talking(now)
+                or self._parting.said_by("tutor")):
+            return False
+        over = self._voice_until
+        if self._last_tutor is not None and (over is None or over < self._last_tutor):
+            over = self._last_tutor + self._quiet  # his words are all that has come
+        return (now - max(self._quiet_since, self._unmuted_at, over or 0.0) >= after
+                and now - self._heard_them >= AFTER_A_SOUND)
+
     # ---- The task -------------------------------------------------------------
 
     async def run(self, send_event: SendEvent, send_app: SendApp) -> str:
@@ -274,14 +392,25 @@ class CallGuard:
                 await self._near_the_end(send_event, now, left)
             if self._away:
                 continue
+            if self._parted(now):
+                report("parted")
+                reason = plan.ends_by or "limit" if self._told else "idle"
+                break
             if self._goodbye and now - max(self._last_learner, self._last_tutor or 0.0) >= (
                     self._after_goodbye):
                 reason = plan.ends_by or "limit"
                 break
+            if (self._unanswered is not None and not self._told and not self._looking_up(now)
+                    and now - self._unanswered >= ANSWER_WITHIN):
+                self._answered()
+                await self._tell(send_event, ANSWER_THEM)
             quiet = now - self._quiet_since
             if plan.idle_end is not None and quiet >= plan.idle_end:
                 reason = "idle"
                 break
+            if self._needs_help(now):
+                self._helped = True
+                await self._tell(send_event, MAKE_EASIER)
             if (plan.idle_ask is not None and not self._asked and not self._told
                     and quiet >= plan.idle_ask and not self._tutor_talking(now)):
                 self._asked = True
@@ -299,7 +428,7 @@ class CallGuard:
         """Tells him what is due with `left` seconds to go, each thing once."""
         closing = self.plan.closing
         last_chance = left <= closing / 2
-        if self._looking_up(now) and not last_chance:
+        if self._looking_up(now) and not last_chance or self._both_said_goodbye:
             return
         if self._offers and left <= self._offers[0]:
             self._offers.pop(0)

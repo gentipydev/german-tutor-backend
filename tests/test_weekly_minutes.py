@@ -358,7 +358,7 @@ def test_a_refused_call_doesnt_end_the_running_one():
         mia = learner()
         first, running = server.call(mia)
         await until(lambda: "session.started" in first.kinds())
-        server.log.calls[0].billed_seconds = 580.0
+        server.log.calls[0].started_at -= timedelta(seconds=580)
         second, refused = server.call(mia)
         await refused
         assert second.kinds() == ["call.refused"] and not running.done()

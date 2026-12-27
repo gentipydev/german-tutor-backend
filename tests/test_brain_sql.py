@@ -37,9 +37,6 @@ def test_every_pattern_has_its_german_notebook_text():
     """For the learner's notebook only: German, with German quotation marks,
     never addressing the learner (examples in „…“ may)."""
     for key, p in CATALOG.items():
-        if key == OTHER:
-            assert p.label_de == p.description_de == ""  # never shown
-            continue
         assert p.label_de and p.description_de, key
         # (A name made of the words it is about, "mein, dein, sein, ihr",
         # speaks to nobody.)
@@ -66,8 +63,6 @@ def test_the_german_text_never_reaches_a_prompt():
     from app.brain.catalog import describe
 
     for key, p in CATALOG.items():
-        if key == OTHER:
-            continue
         assert p.label_de not in ANALYZE_PROMPT and p.description_de not in ANALYZE_PROMPT
         assert describe(key) == p.description
 

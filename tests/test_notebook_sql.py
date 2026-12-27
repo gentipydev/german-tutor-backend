@@ -31,6 +31,7 @@ STATEMENTS = {
     "conversations": repo.conversations_statement(LEARNER, limit=20, before=None),
     "conversations, page 2": repo.conversations_statement(LEARNER, limit=20,
                                                           before=(AT, SESSION)),
+    "word talks": repo.word_talks_statement(LEARNER, [SESSION]),
     "page findings": repo.page_findings_statement(LEARNER, [SESSION]),
     "saved during": repo.saved_words_statement(LEARNER, [SESSION]),
     "session": repo.session_statement(LEARNER, SESSION),
@@ -50,7 +51,7 @@ def test_every_statement_reads_only_the_learners_rows(name):
 
 
 def test_a_conversation_needs_a_word_from_the_learner():
-    for name in ("totals", "latest", "recent", "conversations", "session"):
+    for name in ("totals", "latest", "recent", "conversations", "session", "word talks"):
         text = sql(STATEMENTS[name])
         assert "EXISTS (SELECT session_turns.id" in text, name
         assert "session_turns.session_id = tutor_sessions.id" in text, name

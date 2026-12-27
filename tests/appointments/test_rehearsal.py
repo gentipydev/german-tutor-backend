@@ -252,14 +252,15 @@ def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
         memories.add_session(sid, mia, turns, ended_at=datetime.now(UTC), **kw)
         memories.findings[sid] = list(found)
         model = FakeTextModel().reply(SessionReview(
-            summary=ill, notes_for_next_time=ill, recap_de=ill, recap_en=ill,
-            rejected_findings=[], say_again=[], level="A2"))
+            summary=ill, notes_for_next_time=ill, title_de=ill, title_en=ill, recap_de=ill,
+            recap_en=ill,
+            rejected_findings=[], wrong_words=[], confirmed_findings=[], say_again=[], level="A2"))
         assert asyncio.run(review_session(sid, repo=memories, model=model,
                                           settings=settings(brain_enabled=True))) == "done"
         return memories.reviews[sid], memories
 
     r, memories = reviewed(rehearsal=True)
-    texts = [r["summary"], r["notes"], r["recap_de"], r["recap_en"]]
+    texts = [r[x] for x in ("summary", "notes", "recap_de", "recap_en", "title_de", "title_en")]
     assert all(texts) and "schmerz" not in " ".join(texts).lower()
     assert r["recap_de"].startswith(form) and "They spoke at about A2" in r["notes"]
     assert set(memories.patterns[MIA]) == {"case.dative"}

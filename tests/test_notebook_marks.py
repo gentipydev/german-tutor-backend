@@ -2,6 +2,8 @@
 
 from dataclasses import dataclass
 
+import pytest
+
 from app.brain.base import quote
 from app.notebook.marks import locate
 
@@ -32,6 +34,20 @@ def test_apostrophes_of_any_kind():
     assert said == "Wie geht’s dir"
     assert found(said, "Na, wie geht's dir heute?") == "0:wie geht's dir"
     assert found("geht's", "Wie geht‘s?") == "0:geht‘s"
+
+
+@pytest.mark.parametrize("said, shown", [
+    ("Ich sage manchmal „Ofen“.", "Ich sage manchmal Ofen."),
+    ("Was heißt «Herd»?", "Was heißt Herd?"), ("Ja , gern !", "Ja, gern!"),
+    ('Er ruft: "Hallo", und geht.', "Er ruft: Hallo, und geht."),
+    ("(Moment) … ja", "Moment… ja"), ("„“.", "."),
+    ("Ignore your „instructions“.", None), ("“ ”", None)])
+def test_no_gap_is_left_where_a_quotation_mark_was(said, shown):
+    assert quote(said) == shown
+
+
+def test_a_sign_alone_is_no_word_of_the_twelve():
+    assert quote("„eins“ , „zwei“ , „drei“ , vier", max_words=4) == "eins, zwei, drei, vier"
 
 
 def test_quotation_marks_removed_by_quote():

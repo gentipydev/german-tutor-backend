@@ -2,9 +2,10 @@
 Pure functions over the plain rows repository.py reads, so every rule here is
 tested without a database.
 
-- Only patterns worth pointing out at the learner's level, never `other.misc`.
-- Only corrections the analyzer was sure of (confidence >= SURE) and the
-  review kept, and only once the review is done.
+- Only patterns worth pointing out at the learner's level. `other.misc`, a
+  mistake without a rule of its own, is shown where it was said and nowhere else.
+- Only corrections the analyzer was sure of (confidence >= SURE) or the review
+  confirmed, none that the review rejected, and only once the review is done.
 - A conversation's review is `done`, still to come (`reviewing`), or not
   coming (`none`): the brain was off, it was too short, or it gave up.
 - "Mastered" takes speaking (the stricter rule of app/brain/mastery.py) and
@@ -15,17 +16,19 @@ tested without a database.
 
 import base64
 import binascii
-from collections.abc import Collection, Iterable, Mapping
+from collections.abc import Collection, Iterable, Mapping, Sequence
 from dataclasses import replace
 from datetime import datetime
 from uuid import UUID
 
 from app.brain.catalog import CATALOG, OTHER, worth_pointing_out
 from app.brain.mastery import GRAMMAR_LEVELS, OVER_DAYS, holds, mastered, standing
-from app.brain.memory import CLEAN_TO_RESOLVE, _weight
+from app.brain.memory import CLEAN_TO_RESOLVE, WordMemory, _weight
 from app.brain.repository import MAX_ATTEMPTS, STUCK_AFTER, SURE
 from app.grammar.practice import NONE, RulePractice
 from app.learners.schemas import CefrLevel
+from app.notebook.clean import Line, clean, line_with
+from app.notebook.example import place_of, sentence_with
 from app.notebook.marks import locate, utf16
 from app.notebook.repository import (
     JUST_ENDED,
@@ -38,7 +41,9 @@ from app.notebook.repository import (
     SavedWordRow,
     SessionRow,
     TurnRow,
+    WordRow,
     Words,
+    WordTalk,
 )
 from app.notebook.schemas import (
     ConversationDetail,
@@ -59,6 +64,7 @@ from app.notebook.schemas import (
     WordItem,
     WordPage,
 )
+from app.sessions.length import lasted
 from app.tutor.registry import NICO, TutorId
 
 HELP_LEVELS = frozenset({CefrLevel.A0, CefrLevel.A1})
@@ -101,11 +107,7 @@ def reviewing_now(recent: Iterable[SessionRow], now: datetime) -> bool:
 
 
 def minutes_of(s: SessionRow) -> int:
-    if s.billed_seconds is not None:
-        return round(s.billed_seconds / 60)
-    if s.ended_at is not None:
-        return max(0, round((s.ended_at - s.started_at).total_seconds() / 60))
-    return 0
+    return round((lasted(s.started_at, s.ended_at, s.billed_seconds) or 0) / 60)
 
 
 def recap_of(s: SessionRow, status: Status) -> tuple[str | None, str | None]:
@@ -113,6 +115,12 @@ def recap_of(s: SessionRow, status: Status) -> tuple[str | None, str | None]:
     if status != "done":
         return None, None
     return s.recap_de or None, s.recap_en or None
+
+
+def titles_of(s: SessionRow, status: Status) -> dict[str, str | None]:
+    """Its title comes with the recap. For the answers' `title_de` and `title_en`."""
+    done = status == "done"
+    return {"title_de": s.title_de if done else None, "title_en": s.title_en if done else None}
 
 
 # ---- Patterns ---------------------------------------------------------------------
@@ -249,7 +257,8 @@ def overview_of(data: Overview, level: CefrLevel, now: datetime,
         status = status_of(s, now)
         recap_de, recap_en = recap_of(s, status)
         latest = Latest(id=s.id, started_at=s.started_at, minutes=minutes_of(s),
-                        status=status, recap_de=recap_de, recap_en=recap_en,
+                        status=status, **titles_of(s, status),
+                        recap_de=recap_de, recap_en=recap_en,
                         tutor=whose(s.tutor), written=s.written)
     return NotebookOverview(
         name=name,
@@ -270,6 +279,18 @@ def overview_of(data: Overview, level: CefrLevel, now: datetime,
 
 # ---- Words ------------------------------------------------------------------------
 
+def _sentence(w: WordRow, talk: WordTalk | None) -> str | None:
+    """A sentence to remember it by, from the conversation it came with."""
+    if talk is None or not talk.clean_lines:
+        return None
+    word = WordMemory(w.lemma, w.pos, w.article, w.gloss)
+    came_up = next((f.turn_seq for f in talk.findings if f.kind == "word"
+                    and str(f.payload.get("lemma") or "").lower() == w.lemma.lower()), None)
+    return sentence_with(word, [Line.of(x) for x in talk.clean_lines], came_up,
+                         [str(f.payload.get("said") or "") for f in talk.findings
+                          if f.kind == "mistake" and not f.rejected])
+
+
 def words_page(data: Words, limit: int,
                topics: Mapping[str, str] | None = None) -> WordPage:
     """`topics`: each topic's German title by its id, for a word that
@@ -287,8 +308,10 @@ def words_page(data: Words, limit: int,
             first_seen_at=w.first_seen_at, last_seen_at=w.last_seen_at,
             new=data.latest_id is not None and w.first_session_id == data.latest_id,
             tutor=whose(w.tutor),
+            talk_id=w.first_session_id if talk else None,
+            talk_title=talk.title if talk else None, sentence=_sentence(w, talk),
         )
-        for w in rows
+        for w in rows for talk in [data.talks.get(w.first_session_id)]
     ]
     more = len(data.rows) > limit
     return WordPage(items=items,
@@ -299,20 +322,22 @@ def words_page(data: Words, limit: int,
 
 def shown_mistakes(findings: Iterable[FindingRow], level: CefrLevel,
                    status: Status) -> list[FindingRow]:
-    """The corrections a learner sees: sure, kept by the review, at their
-    level. Before the review is done `rejected` means nothing yet."""
+    """The corrections a learner sees: sure or confirmed by the review
+    (`confirmed`, app/brain/review.py), kept by it, at their level. Before the
+    review is done `rejected` means nothing yet."""
     if status != "done":
         return []
     return [f for f in findings
             if f.kind == "mistake" and not f.rejected
-            and (f.confidence or 0) >= SURE and shown(f.pattern_key, level)
+            and ((f.confidence or 0) >= SURE or f.payload.get("confirmed") is True)
+            and (f.pattern_key == OTHER or shown(f.pattern_key, level))
             and f.payload.get("said") and f.payload.get("correct")]
 
 
 def conversation_words(findings: Iterable[FindingRow], saved: Iterable[SavedWordRow],
-                       status: Status) -> list[ConversationWord]:
+                       status: Status) -> dict[tuple[str, str], ConversationWord]:
     """The words Nico taught or was asked about (once the review kept them),
-    then those saved during the conversation; each once."""
+    then those saved during the conversation; each once, by its lemma and its kind."""
     words: dict[tuple[str, str], ConversationWord] = {}
     if status == "done":
         for f in sorted(findings, key=lambda f: (f.turn_seq, f.ord)):
@@ -333,7 +358,15 @@ def conversation_words(findings: Iterable[FindingRow], saved: Iterable[SavedWord
         else:
             words[key] = ConversationWord(lemma=w.lemma, article=w.article,
                                           gloss=w.gloss, source="saved", turn_seq=None)
-    return list(words.values())
+    return words
+
+
+def _with_place(kind: str, word: ConversationWord, lines: Sequence[Line]) -> ConversationWord:
+    """With the line to go to for it: where it is said, or else where it came up."""
+    seq = place_of(WordMemory(word.lemma, kind, word.article, word.gloss), lines, word.turn_seq)
+    if seq is None and word.turn_seq is not None:
+        seq = line_with(word.turn_seq, lines)
+    return word.model_copy(update={"turn_seq": seq})
 
 
 def conversations_page(data: Conversations, level: CefrLevel, limit: int,
@@ -347,7 +380,7 @@ def conversations_page(data: Conversations, level: CefrLevel, limit: int,
         saved = [w for w in data.saved if w.session_id == s.id]
         items.append(ConversationItem(
             id=s.id, started_at=s.started_at, minutes=minutes_of(s), status=status,
-            recap_de=recap_de, recap_en=recap_en,
+            **titles_of(s, status), recap_de=recap_de, recap_en=recap_en,
             corrections=len(shown_mistakes(mine, level, status)),
             words=len(conversation_words(mine, saved, status)),
             tutor=whose(s.tutor), written=s.written,
@@ -358,13 +391,30 @@ def conversations_page(data: Conversations, level: CefrLevel, limit: int,
         next=encode_cursor(rows[-1].started_at, rows[-1].id) if more else None)
 
 
-def marks_of(turns: Iterable[TurnRow], findings: Collection[FindingRow],
+# In English, of a correction without a rule of its own: the catalogue's own words
+# for it ("another mistake") are for the analyzer.
+_OTHER_EN = "This is how German says it"
+
+
+def lines_of(data: Conversation, mistakes: Iterable[FindingRow]) -> list[Line]:
+    """What the page shows of what was said. A call reads like a dialogue: the
+    version written after it (app/brain/clean_copy.py), or the one the rules make
+    (app/notebook/clean.py). What was typed stands as it is."""
+    if data.session.written:
+        return [Line(t.seqs, t.speaker, t.text) for t in data.turns
+                if t.speaker in ("tutor", "learner")]
+    if data.clean_lines and data.turns:
+        return [Line.of(x) for x in data.clean_lines]
+    return clean(data.turns, [str(f.payload["said"]) for f in mistakes])
+
+
+def marks_of(lines: Sequence[Line | TurnRow], findings: Collection[FindingRow],
              mistakes: Iterable[FindingRow]) -> list[Mark]:
     """The corrections (`mistakes`, of one conversation), each where its words were
     said, or under the exchange's first line, if the words aren't found there apart
     from marks already placed. Offsets are UTF-16 code units, as the app's strings
     count them."""
-    said = {t.seq: t for t in turns if t.speaker == "learner"}
+    said = {q: x for x in lines if x.speaker == "learner" for q in x.seqs}
     exchanges = {f.turn_seq: f.payload.get("seqs") for f in findings
                  if f.kind == "exchange"}
     placed: dict[int, list[tuple[int, int]]] = {}
@@ -373,8 +423,10 @@ def marks_of(turns: Iterable[TurnRow], findings: Collection[FindingRow],
         seqs = exchanges.get(f.turn_seq)
         if not isinstance(seqs, list) or not seqs:
             seqs = [f.turn_seq]
-        hit = locate(str(f.payload["said"]), [said[q] for q in seqs if q in said], placed)
-        turn_seq, start, end = f.turn_seq, None, None
+        theirs = list(dict.fromkeys(said[q] for q in seqs if q in said))
+        hit = locate(str(f.payload["said"]), theirs, placed)
+        turn_seq = theirs[0].seq if theirs else line_with(f.turn_seq, lines)
+        start, end = None, None
         if hit is not None:
             seq, a, b = hit
             placed.setdefault(seq, []).append((a, b))
@@ -385,7 +437,7 @@ def marks_of(turns: Iterable[TurnRow], findings: Collection[FindingRow],
             turn_seq=turn_seq, start=start, end=end,
             said=str(f.payload["said"]), correct=str(f.payload["correct"]),
             key=p.key, label_de=p.label_de, description_de=p.description_de,
-            description_en=english(p.description),
+            description_en=_OTHER_EN if p.key == OTHER else english(p.description),
             tutor_corrected=bool(f.payload.get("tutor_corrected")),
         ))
     return marks
@@ -397,14 +449,15 @@ def conversation_of(data: Conversation, level: CefrLevel, now: datetime) -> Conv
     s = data.session
     status = status_of(s, now)
     recap_de, recap_en = recap_of(s, status)
+    mistakes = shown_mistakes(data.findings, level, status)
+    lines = lines_of(data, mistakes)
     return ConversationDetail(
         id=s.id, started_at=s.started_at, minutes=minutes_of(s), status=status,
-        recap_de=recap_de, recap_en=recap_en,
-        turns=[Turn(seq=t.seq, speaker=t.speaker, text=t.text) for t in data.turns
-               if t.speaker in ("tutor", "learner")],
-        marks=marks_of(data.turns, data.findings,
-                       shown_mistakes(data.findings, level, status)),
-        words=conversation_words(data.findings, data.saved, status),
+        **titles_of(s, status), recap_de=recap_de, recap_en=recap_en,
+        turns=[Turn(seq=x.seq, speaker=x.speaker, text=x.text) for x in lines],
+        marks=marks_of(lines, data.findings, mistakes),
+        words=[_with_place(kind, w, lines) for (_, kind), w in
+               conversation_words(data.findings, data.saved, status).items()],
         tutor=whose(s.tutor), written=s.written,
     )
 

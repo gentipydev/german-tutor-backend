@@ -37,6 +37,7 @@ from app.learners.models import LearnerRow
 from app.learners.schemas import CefrLevel, Learner
 from app.say_again.models import Sentence
 from app.say_again.repository import add_statement, brought_back_statement
+from app.sessions.length import seconds_of
 from app.sessions.models import SessionTurnRow, TutorSessionRow
 from app.sessions.transcript import Turn
 from app.tutor.registry import NICO, Tutor, tutor_of_prompt
@@ -105,10 +106,20 @@ class ReviewResult:
     summary: str
     notes: str
     rejected: list[int] = field(default_factory=list)
+    # Mistakes the analyzer wasn't sure of and the review is: shown in the
+    # notebook (`confirmed` in the finding's payload), never folded into memory.
+    confirmed: list[int] = field(default_factory=list)
+    # Words whose meaning was wrong, by their finding: the right one.
+    meanings: dict[int, str] = field(default_factory=dict)
     # The learner's recap, for their notebook: German at their level, and
     # English. None: the review wrote none.
     recap_de: str | None = None
     recap_en: str | None = None
+    # A title for the conversation, and its lines as one reads a dialogue
+    # (`Line.stored`, app/notebook/clean.py). None: none was written.
+    title_de: str | None = None
+    title_en: str | None = None
+    clean_lines: list[dict[str, Any]] | None = None
     # The learner's own sentences to say again (app/say_again/).
     sentences: list[Sentence] = field(default_factory=list)
 
@@ -389,7 +400,7 @@ class SqlMemoryRepository:
                 .where(LearnerWordRow.learner_id == learner_id, from_conversations())
             )
             sessions, seconds = (await db.execute(
-                select(func.count(), func.coalesce(func.sum(TutorSessionRow.billed_seconds), 0))
+                select(func.count(), func.coalesce(func.sum(seconds_of()), 0))
                 .where(TutorSessionRow.learner_id == learner_id)
             )).one()
             last = (await db.execute(
@@ -543,6 +554,8 @@ class SqlMemoryRepository:
                 select(SessionFindingRow).where(SessionFindingRow.session_id == session_id,
                                                 SessionFindingRow.rejected.is_(False))
             )).all()
+            for r in rows:
+                r.payload = _reviewed(r.id, r.payload, result)
             found = [stored_of(r) for r in rows]
             (slips, right, words), also = tally(found), watched_uses(found)
             keys = set(slips) | set(right) | set(also)
@@ -577,9 +590,20 @@ class SqlMemoryRepository:
                 update(TutorSessionRow).where(TutorSessionRow.id == session_id)
                 .values(summary=result.summary, notes_for_next_time=result.notes,
                         recap_de=result.recap_de, recap_en=result.recap_en,
+                        title_de=result.title_de, title_en=result.title_en,
+                        clean_lines=result.clean_lines,
                         analysis_status="done", analysis_at=func.now())
             )
         return True
+
+
+def _reviewed(finding: int, payload: dict | None, result: ReviewResult) -> dict | None:
+    """A finding's payload with what the review has said about it."""
+    if finding in result.confirmed:
+        return dict(payload or {}) | {"confirmed": True}
+    if finding in result.meanings:
+        return dict(payload or {}) | {"gloss": result.meanings[finding]}
+    return payload
 
 
 def stored_of(row: SessionFindingRow) -> StoredFinding:
@@ -760,7 +784,8 @@ class InMemoryMemories:
             "learner": learner, "turns": list(turns), "status": status,
             "attempts": attempts, "at": None, "started_at": started_at or now,
             "ended_at": ended_at, "summary": None, "notes": None,
-            "recap_de": None, "recap_en": None, "tutor": tutor, "rehearsal": rehearsal,
+            "recap_de": None, "recap_en": None, "title_de": None, "title_en": None,
+            "clean_lines": None, "tutor": tutor, "rehearsal": rehearsal,
             "written": written,
         }
 
@@ -816,7 +841,8 @@ class InMemoryMemories:
         if r["status"] != "running" or r["attempts"] != attempt:
             return False
         rows = self.findings.get(session_id, [])
-        rows[:] = [replace(f, rejected=True) if f.id in result.rejected else f for f in rows]
+        rows[:] = [replace(f, rejected=True) if f.id in result.rejected else
+                   replace(f, payload=_reviewed(f.id, f.payload, result)) for f in rows]
         slips, right, words = tally(rows)
         states = {k: _pattern_state(v) for k, v in self.patterns.get(learner_id, {}).items()}
         fold_patterns(states, slips, right, session_id=session_id, at=at,
@@ -831,6 +857,8 @@ class InMemoryMemories:
         self.words[learner_id] = dict(word_states)
         self.reviews[session_id].update(summary=result.summary, notes=result.notes,
                                         recap_de=result.recap_de, recap_en=result.recap_en,
+                                        title_de=result.title_de, title_en=result.title_en,
+                                        clean_lines=result.clean_lines,
                                         sentences=result.sentences,
                                         status="done", at=datetime.now(UTC))
         return True

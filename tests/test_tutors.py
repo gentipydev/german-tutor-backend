@@ -227,8 +227,9 @@ def test_a_review_is_written_by_who_was_there():
         repo.add_session(sid, learner(other), turns, tutor=tutor)
         nothing = ExchangeAnalysis(mistakes=[], got_right=[], words=[], level="at", asr_doubt=False)
         model.reply(nothing).reply(nothing).reply(SessionReview(
-            summary="s", notes_for_next_time="n", recap_de="d", recap_en="e",
-            rejected_findings=[], say_again=[], level="A2"))
+            summary="s", notes_for_next_time="n", title_de="t", title_en="t", recap_de="d",
+            recap_en="e",
+            rejected_findings=[], wrong_words=[], confirmed_findings=[], say_again=[], level="A2"))
         done = review_session(sid, repo=repo, model=model, settings=settings(brain_enabled=True))
         assert asyncio.run(done) == "done"
         *analyses, review = model.calls

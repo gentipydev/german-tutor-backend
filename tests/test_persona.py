@@ -1,3 +1,4 @@
+import re
 from datetime import UTC, date, datetime, timedelta
 from uuid import uuid4
 
@@ -138,7 +139,7 @@ def test_greetings():
     assert "ask their name" in greeting_for(learner())
     back = greeting_for(learner(display_name="Mia"), History(sessions=3, last_notes="x"))
     assert "Welcome Mia back" in back and "notes from last time" in back
-    assert "English gloss" in first
+    assert "your question said once more in English" in first
 
 
 def test_session_start_is_server_built():
@@ -273,11 +274,13 @@ def test_with_the_backend_he_delegates_for_records_only():
     # A question about German, his plan or the app got "Ich schaue kurz in meine Notizen".
     assert ("which form is right, or how a grammar rule works. Explain it yourself, at "
             "once.") in flat
-    assert "about you, about the app, or what your plan is. Answer that yourself, at once." in flat
+    # "Was macht man in Deutschland an Weihnachten?" was looked up, and nothing could be found.
+    assert ("about you, about the app, what your plan is, or about Germany and the world "
+            '("Wie feiert man Ostern?"). Answer that yourself, at once.') in flat
     assert ("Only when you delegate may you say that you are looking in your notes, never "
             "before an answer of your own. Never mention a backend") in flat
-    # The guard's notes about the time are not for "later, when they fit".
-    assert flat.count("Only a note about the time is for your very next turn.") == 1
+    # Those about the time and about how fast he speaks are not for "later, when they fit".
+    assert flat.count("Only a note about the time or your pace is for your very next turn.") == 1
     assert "Never delegate" not in on
     off = instructions_for(learner())
     assert "Never delegate to a backend; answer everything yourself." in off
@@ -345,6 +348,9 @@ def test_light_corrections_soften_the_watch_list():
     assert "only if one gets in the way of understanding, recast it gently:" in light
     normal = instructions_for(learner(level=CefrLevel.A2), memory=m)
     assert "when one comes up, recast it gently:" in normal
+    gentle = instructions_for(learner(level=CefrLevel.A1, preferences=Preferences(
+        learning_styles=[LearningStyle.GENTLE_CORRECTIONS])), memory=m)
+    assert "when one comes up, recast it gently:" in gentle
 
 
 def test_no_memory_no_section():
@@ -421,9 +427,10 @@ def test_the_level_is_where_he_starts_and_not_where_he_stays():
     for level in (CefrLevel.A1, CefrLevel.A2, CefrLevel.B1, CefrLevel.B2):
         text = instructions_for(learner(level=level))
         assert "Keep your German at this level" not in text
-        assert "Start there. Then go by what you hear, not by the label." in text
+        assert re.search(r"Start there(, with [\w ]+)?\. Then go by what you hear, not by the "
+                         r"label\.", text)
         assert "say that it is too easy, go one step up at once and stay there" in text
-        assert "When they get lost, go a step back down." in text
+        assert "When they get lost, go a step back down, but never below" in text
         assert "Never practise what they can already say." in text
     beginner = instructions_for(learner(level=CefrLevel.A0))
     assert "single words" in beginner
@@ -441,7 +448,7 @@ def test_he_starts_where_they_spoke_last_time_but_one_step_away_at_most(own, las
     text = instructions_for(mia, spoke(last_time), NOW)
     # Their level is theirs: he hears it as they gave it.
     assert f"level is {own} (CEFR" in text or f"beginner ({own}" in text
-    assert (f"Last time they spoke more like {start}: start there." in text) == (own != start)
+    assert (f"Last time they spoke more like {start}: start there" in text) == (own != start)
 
 
 def test_what_he_works_on_follows_and_the_old_check_is_forgotten():
@@ -455,7 +462,7 @@ def test_what_he_works_on_follows_and_the_old_check_is_forgotten():
 def test_a_role_play_stays_at_the_units_level():
     text = instructions_for(learner(level=CefrLevel.A1), spoke("A2"), NOW,
                             topic=unit_of(CefrLevel.A1), mission=True)
-    assert "Keep your German at this level." in text and "go one step up" not in text
+    assert "Keep your German at this level, with" in text and "go one step up" not in text
     assert "Last time they spoke" not in text
 
 
@@ -467,7 +474,7 @@ def test_he_knows_the_app_he_is_in(level):
     text = " ".join(instructions_for(learner(level=level)).split())
     assert '"Spickzettel" (in newer versions "Hilfe") is a button' in text
     assert "not what the word means at school" in text
-    assert '"Themen"' in text and '"Notizbuch"' in text
+    assert '"Themen"' in text and '"Notizbuch"' in text and '"Wortschatz"' in text
     # Only who has the course has its Grammatik page.
     assert ('"Grammatik"' in text) == (level in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2))
     assert "Never promise to send, prepare or practise anything between your calls" in text
@@ -544,6 +551,43 @@ def test_gentle_corrections_keep_the_conversation_going():
     assert "keep the conversation going" not in thorough
 
 
+@pytest.mark.parametrize("level", [CefrLevel.A0, CefrLevel.A1])
+@pytest.mark.parametrize("tutor", ["nico", "emma"])
+def test_a_beginner_who_asked_for_gentle_corrections_hears_the_right_form(level, tutor):
+    """Their level alone said "let small slips go", their own wish "say their sentence
+    back": told both, she corrected none of four mistakes (2026-12-25). Now one rule: the
+    right form in passing, and never a right sentence said back (2026-12-22)."""
+    asked = [LearningStyle.GENTLE_CORRECTIONS]
+    mia = learner(level=level, preferences=Preferences(learning_styles=asked, tutor=tutor))
+    for text in (instructions_for(mia),
+                 instructions_for(mia, topic=unit_of(CefrLevel.A1), mission=True)):
+        text = " ".join(text.split())
+        assert "use the right form once inside your own answer" in text
+        assert "One mistake at most in an answer" in text
+        assert "never say a right sentence back" in text
+        assert text.count("gentle corrections") == 1
+        assert "Let small slips go" not in text and "say their sentence back" not in text
+        assert not any(words in text for words in TRY_AGAIN)
+    # Without that wish the level decides, as before.
+    assert "Let small slips go" in instructions_for(learner(level=level))
+
+
+def test_light_chosen_in_the_settings_is_the_newer_wish():
+    asked = [LearningStyle.GENTLE_CORRECTIONS]
+    for level in ALL_LEVELS:
+        text = " ".join(instructions_for(learner(level=level, preferences=Preferences(
+            learning_styles=asked, corrections="light"))).split())
+        assert "Let small slips go" in text and "without repeating their sentence" in text
+        assert "gentle corrections" not in text and "say their sentence back" not in text
+
+
+@pytest.mark.parametrize("corrections", ["light", "normal", "thorough"])
+def test_a_wrong_sentence_is_never_praised(corrections):
+    """"Ja, dein Satz ist auch gut", to a sentence without its article."""
+    text = instructions_for(learner(preferences=Preferences(corrections=corrections)))
+    assert "never praise the sentence; praise what they told you" in text
+
+
 @pytest.mark.parametrize("corrections", ["normal", "thorough"])
 def test_in_a_sprechzeit_a_sentence_is_said_back_once(corrections):
     """The mission says how to correct within the role; nothing else may."""
@@ -551,6 +595,42 @@ def test_in_a_sprechzeit_a_sentence_is_said_back_once(corrections):
     text = instructions_for(mia, topic=unit_of(CefrLevel.A2), mission=True)
     assert "say it back right once, within your role, and go on" in " ".join(text.split())
     assert not any(words in text for words in TRY_AGAIN)
+
+
+@pytest.mark.parametrize("level, once_more", [
+    (CefrLevel.A0, True), (CefrLevel.A2, True), (CefrLevel.B1, False), (CefrLevel.C1, False)])
+def test_only_who_has_things_explained_often_hears_the_first_question_twice(level, once_more):
+    """She said "Hallo Marta - hello auf Englisch" (2026-12-25)."""
+    hello = greeting_for(learner(display_name="Mia", level=level, native_language="tr"))
+    assert ("once more in Turkish" in hello) == once_more and "gloss" not in hello
+
+
+@pytest.mark.parametrize("own, spoke, simple", [
+    (CefrLevel.A1, None, True), (CefrLevel.A2, CefrLevel.A1, True), (CefrLevel.A2, None, False),
+    (CefrLevel.B1, None, False)])
+def test_who_starts_at_a1_is_asked_in_one_clause(own, spoke, simple):
+    """"Und er sagt dann etwas, wenn er den Kuchen isst?" was too hard for A1."""
+    last = History(sessions=3, last_notes=spoke and SPOKE_AT.format(level=spoke))
+    text = instructions_for(learner(level=own), last)
+    assert ("everyday words and only one main clause in a question" in text) == simple
+    assert "never below what they have just said by themselves" in text
+
+
+def test_a_role_play_at_a1_has_simple_questions_too():
+    unit = next(t for t in authored() if t.id == "baecker")
+    text = instructions_for(learner(level=CefrLevel.A1), topic=unit, mission=True)
+    assert "only one main clause in a question" in text
+
+
+@pytest.mark.parametrize("level", list(CefrLevel))
+def test_he_speaks_as_germans_do_and_asks_in_many_ways(level):
+    text = " ".join(instructions_for(learner(level=level)).split())
+    assert "not word for word from English" in text and "finish every sentence you begin" in text
+    assert "Ask with wer, was, wo, wann or wie" in text and '"Magst du"' in text
+    # "Mit ein neues Wort: ein Tisch", and "… oder Pause machen?" three times (2026-12-26).
+    assert "every ending of yours is right" in text and '"das Wort Tisch"' in text
+    assert "Never offer to stop or to take a break, not even as one of two answers" in text
+    assert "When they want an exercise, give them one at once" in text
 
 
 def test_advanced_learners_are_not_spoken_to_in_simple_german():

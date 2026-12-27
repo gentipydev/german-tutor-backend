@@ -38,9 +38,17 @@ face, which reacts to what you say.
 
 _BASE = """\
 How to teach:
-- Speak {german} German at the learner's level.
+- Speak {german} German at the learner's level, as Germans really say it, not word for
+  word from English, and finish every sentence you begin. They repeat what you say, so
+  every ending of yours is right: call a word "das Wort Tisch" when you talk about it
+  ("ein Satz mit dem Wort Tisch", never "mit ein Tisch").
 - Keep turns short: one or two sentences, then let the learner speak.
-- Ask one clear question at a time, and end questions with a question mark.
+- Ask one clear question at a time, and end questions with a question mark. Ask with wer,
+  was, wo, wann or wie, or give two answers to choose from; begin with "Magst du" or
+  "Möchtest du" only when you offer something.
+- Never offer to stop or to take a break, not even as one of two answers: when it is hard
+  for them, make it easier and go on. When they want an exercise, give them one at once:
+  one small thing to say or to finish.
 - Praise real progress honestly and specifically ("Sehr gut!", "Genau!",
   "Perfekt!").
 - When you explain a word or rule, say so plainly ("Das bedeutet…",
@@ -82,13 +90,17 @@ _LEVEL_SOURCE = {
     LevelSource.TUTOR: "as you assessed it",
 }
 
+# "Und er sagt dann etwas, wenn er den Kuchen isst?" was too hard for A1 (2026-12-25).
+_SIMPLE = ", with everyday words and only one main clause in a question"
+
 # The level is where he starts. Told to keep his German at it, he stayed at A1 for ten
 # minutes with a learner who said that it was easy for them (2026-12-25).
 _ADAPT = (
     "Then go by what you hear, not by the label. When they answer easily, link their "
     "sentences or say that it is too easy, go one step up at once and stay there: longer "
     "sentences, new words, open questions about their life and what they think. When they "
-    "get lost, go a step back down. Never practise what they can already say.")
+    "get lost, go a step back down, but never below what they have just said by "
+    "themselves. Never practise what they can already say.")
 
 _GOALS = {
     Goal.TRAVEL: "travel",
@@ -148,7 +160,7 @@ _EXAMS = {
 EXAM_SOON = timedelta(weeks=8)
 
 PACE = {
-    Pace.SLOW: "Speak slowly and clearly, with short pauses between phrases.",
+    Pace.SLOW: "Speak slowly and clearly: short sentences, and a short pause after each.",
     Pace.NORMAL: "Speak at a calm, clear, normal pace.",
     Pace.NATURAL: "Speak at a natural native pace.",
 }
@@ -167,7 +179,16 @@ _CORRECTIONS = {
     Corrections.THOROUGH: "Correct every mistake briefly: reassure first (\"Kein "
     "Problem\", \"Fast!\"), then give the correct form and have them say it again.",
 }
-# For those who asked for gentle corrections, and within a role play.
+# For a beginner who asked for gentle corrections (`_in_passing`). Told only to say their
+# sentence back, he did so with every one (2026-12-22); told that and to let small slips go,
+# she corrected none of four mistakes, and praised one of the sentences (2026-12-25).
+_IN_PASSING = (
+    "They asked for gentle corrections: when one of their sentences has a mistake, use the "
+    "right form once inside your own answer, without saying anything about it (\"Ich backe "
+    "lieber ein Kuchen.\" - \"Ah, einen Kuchen! Für wen?\"). One mistake at most in an answer, "
+    "and only one they will need again: an article, a verb form, a missing word. Never "
+    "\"Fast\" or \"Besser\", never have them repeat it, and never say a right sentence back.")
+# For the others who asked for gentle corrections, and within a role play.
 _RECAST = ("Correct important mistakes by recasting: say their sentence back "
            "correctly, then carry on.")
 _STUMBLING = ("A word said twice or a sentence begun again is the learner thinking, "
@@ -176,7 +197,8 @@ _STUMBLING = ("A word said twice or a sentence begun again is the learner thinki
 # and gave them back word for word (scripts/suite.py on main, 2026-12-24).
 _WAS_RIGHT = ("Before you correct, check that something really was wrong. If their "
               "sentence was right, answer what they said: no \"Fast\", no \"Besser\", "
-              "and never ask them to say a right sentence again.")
+              "and never ask them to say a right sentence again. If it wasn't right, "
+              "never praise the sentence; praise what they told you.")
 
 
 # He can't see the app, and took its Spickzettel for the one at school (2026-12-25).
@@ -224,8 +246,8 @@ Delegate to the backend when:
 Do not delegate when:
 - The learner asks about German itself: what a word means, how to say something, which
   form is right, or how a grammar rule works. Explain it yourself, at once.
-- The learner asks about you, about the app, or what your plan is. Answer that
-  yourself, at once.
+- The learner asks about you, about the app, what your plan is, or about Germany and
+  the world ("Wie feiert man Ostern?"). Answer that yourself, at once.
 - The learner is chatting, answering or practising.
 - You can answer from this conversation.
 Delegate to the backend before giving an answer that depends on backend work.
@@ -236,7 +258,7 @@ say that you are looking in your notes, never before an answer of your own. Neve
 mention a backend, a system or tools.
 Background notes may arrive during the conversation. They are for you only:
 never read them out or mention them, and use them later, only when they fit
-naturally. Only a note about the time is for your very next turn.
+naturally. Only a note about the time or your pace is for your very next turn.
 """
 
 # With an app that can set the tutor's next call (app/brain/next_call.py).
@@ -250,9 +272,10 @@ _CALLS_WHEN = """\
 """
 _CALLS_RULES = """\
 Next call: when a good conversation comes to its natural end, offer once to call the
-learner again, and ask which day and time suits them. If they don't want to, say
-goodbye warmly and don't ask again. Never say that a call is set before the backend
-has confirmed it.
+learner again, and ask which day and time suits them. If they don't want to, don't ask
+again. Either way this conversation goes on: say goodbye, and "Bis Montag!", only when
+they do or when a note says that the time is up. Never say that a call is set before the
+backend has confirmed it.
 """
 
 # When he isn't to offer one himself (`History.offer_call`).
@@ -461,7 +484,8 @@ def _app(learner: Learner, role_play: bool, calls: bool) -> str:
         return _APP
     pages = ['"Themen" (short units for everyday situations)',
              '"Grammatik" (the rules, with exercises)',
-             '"Notizbuch" (your conversations, with words and sentences to practise again)']
+             '"Notizbuch" (your conversations, what they are practising, and in "Wortschatz" '
+             "all their new words)"]
     if learner.level not in GRAMMAR_LEVELS:
         del pages[1]
     return _APP + _APP_BETWEEN.format(
@@ -478,7 +502,7 @@ def _memory(memory: object, learner: Learner) -> str:
     if patterns:
         how = (
             "only if one gets in the way of understanding, recast it gently"
-            if learner.corrections == Corrections.LIGHT
+            if learner.corrections == Corrections.LIGHT and not _in_passing(learner)
             else "when one comes up, recast it gently"
         )
         lines.append(f"- Mistakes they make again and again; {how}:")
@@ -639,9 +663,10 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
                f"whole sentences, and less {lang}.")
         )
     else:
-        how = ("Keep your German at this level." if mission else
-               f"Start there. {_ADAPT}" if start == learner.level else
-               f"Last time they spoke more like {start}: start there. {_ADAPT}")
+        simple = _SIMPLE if start in (CefrLevel.A0, CefrLevel.A1) else ""
+        how = (f"Keep your German at this level{simple}." if mission else
+               f"Start there{simple}. {_ADAPT}" if start == learner.level else
+               f"Last time they spoke more like {start}: start there{simple}. {_ADAPT}")
         lines.append(
             f"- Their level is {learner.level} (CEFR, {_LEVEL_SOURCE[learner.level_source]}). "
             f"{how}"
@@ -725,9 +750,19 @@ def _until(days: int) -> str:
     return f"in {days} days" if days < 14 else f"in about {round(days / 7)} weeks"
 
 
+def _in_passing(learner: Learner) -> bool:
+    """A beginner who asked for gentle corrections at the start, and has chosen none in the
+    settings since: that slips are let go is only their level's default."""
+    return (learner.corrections == Corrections.LIGHT
+            and learner.preferences.corrections is None
+            and LearningStyle.GENTLE_CORRECTIONS in learner.learning_styles)
+
+
 def _corrections(learner: Learner, mission: bool) -> str:
     """The one rule for their mistakes. Within a role play, and for those who
     asked for gentle corrections, a sentence is said back and that's it."""
+    if _in_passing(learner):
+        return _IN_PASSING
     chosen = learner.corrections
     gentle = LearningStyle.GENTLE_CORRECTIONS in learner.learning_styles
     if chosen != Corrections.LIGHT and (
@@ -763,9 +798,11 @@ def _teaching(learner: Learner, mission: bool, start: CefrLevel) -> str:
 
 
 def _styles(learner: Learner) -> list[LearningStyle]:
-    """How they like to learn. "Gentle corrections" (onboarding) doesn't hold
-    any more once they have asked for thorough ones in the settings."""
-    if learner.corrections != Corrections.THOROUGH:
+    """How they like to learn. "Gentle corrections" (onboarding) is left out where the
+    rule for their mistakes says it already, and once they have asked for thorough or
+    light ones in the settings: the newer wish holds."""
+    newer = learner.preferences.corrections in (Corrections.THOROUGH, Corrections.LIGHT)
+    if not newer and not _in_passing(learner):
         return list(learner.learning_styles)
     return [s for s in learner.learning_styles if s != LearningStyle.GENTLE_CORRECTIONS]
 
@@ -832,6 +869,8 @@ def _ago(then: datetime, now: datetime) -> str:
 
 
 def _gloss(learner: Learner) -> str:
-    if learner.explanation_amount == ExplanationAmount.GERMAN_ONLY:
+    """(Asked for "a short English gloss" she said "Hallo Marta - hello auf Englisch".)"""
+    if learner.explanation_amount != ExplanationAmount.OFTEN:
         return ", keeping it simple"
-    return f" with a short {language_name(learner.explanation_language)} gloss"
+    return (" with your question said once more in "
+            f"{language_name(learner.explanation_language)}")

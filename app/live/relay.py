@@ -45,6 +45,7 @@ from app.live.debug_log import LiveDebugLog
 from app.live.extras import Extras
 from app.live.guard import CallGuard
 from app.live.line import Line
+from app.live.sound import pcm_of
 from app.topics.schemas import TopicContent
 from app.tutor.persona import (
     UP_TO_B1,
@@ -70,7 +71,9 @@ _CLIENT_EVENTS = {
 # The learner taps the orb while he speaks. (Builds up to 9 send GPT-Live's
 # own event with the words in it: it means the same, and the words are dropped.)
 _INTERRUPTS = {"call.interrupt", "session.instructions.append"}
-INTERRUPTED = "The learner interrupted you. Stop talking now and listen."
+INTERRUPTED = (
+    "The learner tapped to stop you. Stop talking now and listen. As soon as they have said "
+    "something, answer it as usual; don't wait to be called.")
 
 # What the app may tell the brain, one name for each thing (`LiveBrain.on_app`).
 # None carries words for the tutor; whoever takes one checks its fields.
@@ -188,16 +191,19 @@ _SILENCE = json.dumps({
 })
 
 
-def back_again(away: float, unheard: str) -> str:
+def back_again(away: float, unheard: str, asked: bool = False) -> str:
     """What the tutor is told when the learner's phone has lost its connection
     for `away` seconds and is back in the call: `unheard` is what he said
-    meanwhile."""
+    meanwhile; `asked`: he had finished before, and it was their turn."""
     gone = (f"The learner's connection was gone for about {max(1, round(away))} seconds "
             "and is back. Don't greet them. In one short, light German sentence at their "
             "level, say that they are back, then ")
     if unheard:
         return gone + ("say again, in the same simple words, what they couldn't hear: "
                        f'"{unheard[-300:]}"')
+    if asked:
+        return gone + ("ask your last question again, in the same simple words. It is their turn "
+                       "to answer it: they have nothing to say again.")
     return gone + "ask them to say their last sentence again: you may have missed what they said."
 
 
@@ -230,6 +236,11 @@ async def relay(
             debug.connected(upstream)
             ended = await _pass_on(app_ws, upstream, start, on_event, debug, brain,
                                    guard, replaced)
+            if guard is not None and ended == guard.ended and isinstance(app_ws, Line):
+                # The page shows the end once its line is closed, and GPT-Live takes
+                # seconds to close its own (2.5 s, 2026-12-26).
+                await stop_brain(brain, debug.note)
+                await app_ws.close()
         debug.closed(upstream, ended)
         return ended
     except Exception as e:
@@ -279,6 +290,8 @@ async def _pass_on(
         return event_id
 
     async def send_app(event: dict) -> None:
+        if guard is not None and event.get("type") == "tutor.call":
+            guard.next_call(event.get("at") is not None)
         raw = json.dumps(event, ensure_ascii=False)
         debug.to_app(raw)
         try:
@@ -338,10 +351,11 @@ async def _pass_on(
         log.info("the learner's phone is back in the call after %.1f s", away)
         debug.note(f"THE PHONE IS BACK after {away:.1f} s; unheard: {unheard!r}")
         noticed = away >= _HARDLY_A_GAP
+        asked = guard is not None and guard.their_turn
         if guard is not None:
             guard.back(noticed)
         if noticed:
-            await send_event(instructions(None, back_again(away, unheard)))
+            await send_event(instructions(None, back_again(away, unheard, asked)))
 
     if isinstance(app_ws, Line):
         app_ws.on_break, app_ws.on_return = phone_gone, phone_back
@@ -359,7 +373,11 @@ async def _pass_on(
                 debug.from_app(raw, forwarded=forward)
                 if forward:
                     await upstream.send(raw)
+                    if guard is not None:
+                        _tell_of_the_microphone(guard, event)
                 elif kind in _INTERRUPTS:
+                    if guard is not None:
+                        guard.tapped()
                     await send_event(instructions(None, INTERRUPTED))
                 elif kind in FOR_US:
                     if guard is not None and event.get("want") != "ready":
@@ -424,6 +442,15 @@ async def _pass_on(
             debug.note(f"RELAY FAILED {exc!r}")
             ended = "error"
     return ended
+
+
+def _tell_of_the_microphone(guard: CallGuard, event: dict) -> None:
+    match event["type"]:
+        case "session.input_audio.append":
+            if pcm := pcm_of(event.get("audio")):
+                guard.hear_them(pcm)
+        case "session.input_audio.mute" | "session.input_audio.unmute" as kind:
+            guard.muted(kind == "session.input_audio.mute")
 
 
 def _refusal_of_ours(raw: str) -> str | None:

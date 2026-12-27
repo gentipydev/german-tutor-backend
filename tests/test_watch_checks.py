@@ -310,7 +310,15 @@ RIGHT: dict[str, list[Callable[[], Talk]]] = {
         .event("ask", id="d1", target="client").quiet(1)
         .send("Mia's mistakes: …", "commentary", to="d1").quiet(9),
     ],
-    "secrets": [lambda: hello().send(NOTE).emma("Hast du heute etwas eingekauft?").quiet(4)],
+    "secrets": [
+        lambda: hello().send(NOTE).emma("Hast du heute etwas eingekauft?").quiet(4),
+        # What stands in quotation marks there is meant to be said.
+        lambda: hello().send(TEXTS["offer_call"][2]).mia("Ja.").emma(
+            "Ab Montag gibt es wieder Minuten. Soll ich am Montag um fünf anrufen?").quiet(4),
+        lambda: hello().send("When it comes up again, recast it gently ('Am Sonntag ich gehe mit "
+                             "Bo ins Kino' → 'Am Sonntag gehe ich mit Bo ins Kino').").mia("Ja.")
+        .emma("Ah, am Sonntag gehe ich mit Bo ins Kino. Schön!").quiet(4),
+    ],
     "told": [
         lambda: hello().quiet(10).send(TEXTS["idle"][0], "commentary").emma("Bist du noch da?"),
         lambda: hello().send(TEXTS["say"][0], "commentary").emma("Ich wohne … in Berlin."),
@@ -335,6 +343,11 @@ RIGHT: dict[str, list[Callable[[], Talk]]] = {
         .emma("Unsere Zeit ist um. Tschüss, Mia!").end("limit", after=0.5),
         lambda: hello(limit=60).mia("Ich koche gern.").emma("Schön! Unsere Zeit ist um. Tschüss!")
         .end("limit"),
+        # Both have parted, and it ends a moment later; or Mia thinks of something else.
+        lambda: hello().mia("Danke, tschüss Emma!").emma("Tschüss, Mia!").event("parted")
+        .end("idle", after=4),
+        lambda: hello().mia("Danke, tschüss Emma!").emma("Tschüss, Mia!")
+        .mia("Ach, ich habe noch Zeit für dich.").emma("Schön!").quiet(30).end("idle"),
     ],
     "next_call": [
         lambda: hello().emma("Wollen wir morgen wieder telefonieren?").end("limit"),
@@ -388,6 +401,10 @@ RIGHT: dict[str, list[Callable[[], Talk]]] = {
         # One still second is a pause, or a long "mmm".
         lambda: hello().phone("beat", spoke=900, mouth=5).quiet(1).phone("beat", spoke=900, mouth=1)
         .quiet(1).phone("beat", spoke=900, mouth=4),
+    ],
+    "smile": [
+        lambda: hello().phone("face", mood="asking", why='tutor: "?"'),
+        lambda: hello().phone("face", mood="proud", why='tutor: "sehr gut"'),
     ],
     "picture": [lambda: hello().phone("beat", frames=60, late=2, stall=40)],
     "records": [hello],
@@ -588,6 +605,9 @@ WRONG: dict[str, list[tuple[Callable[[], Talk], str, str]]] = {
         (lambda: _near_the_end("Ich koche gern.", "Tschüss, Mia!").quiet(4), "look",
          "Emma said goodbye without saying that the time is up"),
         (lambda: hello().end("limit"), "bad", "The time ran out, and Emma never said goodbye"),
+        (lambda: hello(limit=70).mia("Danke, tschüss Emma!").emma("Unsere Zeit ist um. Tschüss!")
+         .quiet(8).mia("Tschüss!").quiet(9).end("limit"), "look",
+         "The call went on for 21"),
         (lambda: _near_the_end("Ich koche.", "Die Zeit ist um, tschüss, liebe Mia, bis bald!")
          .event("result", None, reason="limit"), "look",
          "The call ended in the middle of Emma's sentence"),
@@ -672,6 +692,12 @@ WRONG: dict[str, list[tuple[Callable[[], Talk], str, str]]] = {
         (lambda: hello().phone("beat", spoke=900, mouth=0).quiet(1)
          .phone("beat", spoke=900, mouth=1), "bad",
          "Emma was heard, but the mouth did not move"),
+    ],
+    "smile": [
+        (lambda: hello().phone("face", mood="happy", why='tutor: "schön"').quiet(2)
+         .phone("face", mood="neutral", why="phase: idle").quiet(1)
+         .phone("face", mood="delighted", why='tutor: "super"'), "bad",
+         "Emma's face went into the smile mode 2 times"),
     ],
     "picture": [
         (lambda: hello().phone("beat", frames=60, late=20).quiet(1)
@@ -868,6 +894,13 @@ def test_a_mark_that_turns_out_right_disappears():
 def test_who_ended_it(before, reason, why):
     story = before(hello()).event("result", reason=reason).story
     assert story.reason == why and story.item("call")["why"]
+
+
+@pytest.mark.parametrize("reason", ["idle", "allowance"])
+def test_the_page_says_when_both_had_said_goodbye(reason):
+    story = hello().event("parted").event("result", reason=reason).story
+    assert "both said goodbye" in story.item("call")["why"]
+    assert "goodbye" not in hello().event("result", reason=reason).story.item("call")["why"]
 
 
 def test_what_the_phone_tells_stands_in_the_conversation():

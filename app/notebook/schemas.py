@@ -23,6 +23,10 @@ Whose = Annotated[TutorId | None, Field(exclude_if=lambda v: v is None)]
 # In writing, not in a call; left out for a call, as above.
 Written = Annotated[bool, Field(exclude_if=lambda v: not v)]
 
+# What it was about, in two to four words ("Kuchen und Weihnachten"), by the
+# review; left out if there is none, as for every conversation before 2026-12-26.
+Title = Annotated[str | None, Field(exclude_if=lambda v: v is None)]
+
 
 class Stats(BaseModel):
     conversations: int
@@ -39,6 +43,8 @@ class Latest(BaseModel):
     started_at: datetime
     minutes: int
     status: Status
+    title_de: Title = None
+    title_en: Title = None
     recap_de: str | None = None
     recap_en: str | None = None
     tutor: Whose = None
@@ -81,6 +87,11 @@ class WordItem(BaseModel):
     last_seen_at: datetime
     new: bool  # first met in the latest conversation
     tutor: Whose = None  # who they first met it with
+    # The conversation they first met it in, what that is called, and a sentence of it
+    # with the word (app/notebook/example.py); each left out if there is none.
+    talk_id: Annotated[UUID | None, Field(exclude_if=lambda v: v is None)] = None
+    talk_title: Title = None
+    sentence: Annotated[str | None, Field(exclude_if=lambda v: v is None)] = None
 
 
 class WordPage(BaseModel):
@@ -136,6 +147,8 @@ class ConversationItem(BaseModel):
     started_at: datetime
     minutes: int
     status: Status
+    title_de: Title = None
+    title_en: Title = None
     recap_de: str | None = None
     recap_en: str | None = None
     corrections: int
@@ -150,6 +163,9 @@ class ConversationPage(BaseModel):
 
 
 class Turn(BaseModel):
+    """A line of the conversation. A call's are cleaned up: `seq` is the first of the
+    stored lines it was made of, so the numbers have gaps."""
+
     seq: int
     speaker: Literal["tutor", "learner"]
     text: str
@@ -185,6 +201,8 @@ class ConversationDetail(BaseModel):
     started_at: datetime
     minutes: int
     status: Status
+    title_de: Title = None
+    title_en: Title = None
     recap_de: str | None = None
     recap_en: str | None = None
     turns: list[Turn]

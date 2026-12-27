@@ -8,7 +8,9 @@ import json
 import os
 import signal
 import time
+from array import array
 from contextlib import asynccontextmanager
+from types import SimpleNamespace
 from uuid import uuid4
 
 import httpx
@@ -19,6 +21,7 @@ from fastapi import WebSocketDisconnect
 
 from app.core.config import get_settings
 from app.live import line as line_module
+from app.live import relay as relay_module
 from app.live.guard import ASK_IDLE, CallGuard
 from app.live.line import Line
 from app.live.running import RunningCalls, get_running_calls
@@ -36,10 +39,14 @@ class Gpt:
         self.sessions = 0
         self.open = 0
         self.got: list[dict] = []
-        self._says: asyncio.Queue[str] = asyncio.Queue()
+        self._says: asyncio.Queue[tuple[str, str]] = asyncio.Queue()
 
     def say(self, text: str) -> None:
-        self._says.put_nowait(text)
+        self._says.put_nowait(("output", text))
+
+    def hear(self, text: str) -> None:
+        """The learner's words, as he understood them."""
+        self._says.put_nowait(("input", text))
 
     async def __call__(self, ws) -> None:
         self.sessions += 1
@@ -64,8 +71,9 @@ class Gpt:
         while True:
             await ws.send(json.dumps({"type": "session.output_audio.delta", "delta": "AAAA"}))
             while not self._says.empty():
-                await ws.send(json.dumps({"type": "session.output_transcript.delta",
-                                          "delta": self._says.get_nowait()}))
+                whose, text = self._says.get_nowait()
+                await ws.send(json.dumps({"type": f"session.{whose}_transcript.delta",
+                                          "delta": text}))
             await asyncio.sleep(0.02)
 
     def silent(self) -> int:
@@ -147,6 +155,39 @@ async def _served():
 
 def recorder() -> MemoryRecorder:
     return MemoryRecorder.instances[-1]
+
+
+def test_the_phone_hears_at_once_that_the_call_is_over(call, monkeypatch):
+    """GPT-Live took 2.5 s to close its side, and so long the page stood there after the
+    goodbyes (2026-12-26)."""
+    class SlowToClose:
+        def __init__(self, *args, **kw) -> None:
+            self._line = websockets.connect(*args, **kw)
+
+        async def __aenter__(self):
+            return await self._line.__aenter__()
+
+        async def __aexit__(self, *why) -> None:
+            await self._line.__aexit__(*why)
+            await asyncio.sleep(2)
+
+    monkeypatch.setattr(relay_module, "websockets", SimpleNamespace(
+        connect=SlowToClose, ConnectionClosed=websockets.ConnectionClosed))
+
+    async def scenario(world: World) -> None:
+        phone = await world.phone()
+        await until(phone, "call.end")
+        ended = time.monotonic()
+        with pytest.raises(websockets.ConnectionClosedOK):
+            async with asyncio.timeout(5):
+                while True:
+                    await phone.recv()
+        assert time.monotonic() - ended < 1.5  # his last sounds had their time
+        assert recorder().finished is None  # the rest needs nobody on the phone
+        await eventually(lambda: recorder().finished)
+        assert recorder().finished == "idle"
+
+    call(scenario, idle_end_seconds=0.5)
 
 
 def test_a_call_goes_on_when_the_phone_comes_back(call):
@@ -243,6 +284,45 @@ def test_the_phone_comes_back_before_the_server_has_noticed(call):
         # Nothing was said meanwhile, so it is the learner who may have been unheard.
         assert "missed what they said" in world.gpt.told()[0]
         await hang_up(second)
+
+    call(scenario)
+
+
+@pytest.mark.parametrize("since, asks", [
+    ("nothing", "ask your last question again"),
+    ("their words", "say their last sentence again"),
+    ("their voice", "say their last sentence again"),  # its words hadn't come yet
+])
+def test_he_asks_his_own_question_again_when_it_was_theirs_to_answer(
+        call, monkeypatch, since, asks):
+    """He had asked something, and asked them for their last sentence (2026-12-25)."""
+    # (What he said so long before the gap may not have been heard: here it was.)
+    monkeypatch.setattr("app.live.relay._DIALING", 0.0)
+    monkeypatch.setattr("app.live.relay._AHEAD", 0.0)
+
+    async def scenario(world: World) -> None:
+        phone = await world.phone()
+        line = await until(phone, "call.line")
+        world.gpt.hear("Hallo! ")
+        world.gpt.say("Was backst du gern? ")
+        await until(phone, "session.output_transcript.delta", "Was backst")
+        await asyncio.sleep(0.1)
+        if since == "their words":
+            world.gpt.hear("Ich backe ")
+            await until(phone, "session.input_transcript.delta", "Ich backe")
+        if since == "their voice":
+            loud = base64.b64encode(array("h", [9000, -9000] * 1200).tobytes()).decode()
+            for _ in range(3):
+                await phone.send(json.dumps({"type": "session.input_audio.append",
+                                             "audio": loud}))
+            await eventually(lambda: any(e.get("audio") == loud for e in world.gpt.got))
+        await asyncio.sleep(1.8)
+        phone.transport.abort()
+        phone = await world.phone(f"can_resume=1&resume={line['id']}&away=1.6")
+        await eventually(world.gpt.told)
+        [told] = world.gpt.told()
+        assert asks in told and "Don't greet them" in told
+        await hang_up(phone)
 
     call(scenario)
 

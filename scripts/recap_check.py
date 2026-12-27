@@ -33,6 +33,7 @@ from app.brain.review import (  # noqa: E402
     SessionReview,
     review_input,
     safe_line,
+    title_of,
 )
 from app.core.config import get_settings  # noqa: E402
 from app.core.db import dispose_engine, get_sessionmaker  # noqa: E402
@@ -77,6 +78,7 @@ async def check(session_ids: list[UUID]) -> None:
         print(f"\n== session {sid}: {len(data.turns)} turns, {len(data.findings)} findings, "
               f"level {data.learner.level}, address {data.learner.address.value}, "
               f"{r.seconds:.1f} s, ${cost:.4f}")
+        print("title:   ", title_of(r.value.title_de), "/", title_of(r.value.title_en))
         print("recap_de:", safe_line(r.value.recap_de, RECAP_WORDS, RECAP_CHARS))
         print("recap_en:", safe_line(r.value.recap_en, RECAP_WORDS, RECAP_CHARS))
         print("(summary:", safe_line(r.value.summary, SUMMARY_WORDS, NOTES_CHARS) + ")")

@@ -134,21 +134,49 @@ def _within(at: datetime, now: datetime) -> datetime | str:
     return _TOO_FAR if at > now + LATEST + timedelta(days=1) else at
 
 
+# With less of the call left, the week's minutes are as good as used up.
+MINUTES_GONE = 180.0
+
+
+def once_back(at: datetime, back: datetime, zone: ZoneInfo) -> datetime:
+    """`at`, moved to the same time of day once the week's minutes are `back`; the app does
+    the same after a call (`TutorCalls.fit`)."""
+    clock, first = at.astimezone(zone).time(), back.astimezone(zone).date()
+    same = datetime.combine(first, clock, zone).astimezone(UTC)
+    if same >= back:
+        return same
+    return datetime.combine(first + timedelta(days=1), clock, zone).astimezone(UTC)
+
+
+# "Bis Montag!", said she, and a minute and a half of the call was lost (2026-12-26).
+_IT_GOES_ON = (" That doesn't end this conversation: unless you have been told that the time is "
+               "nearly up, ask your next question right after it, and don't say goodbye.")
+
+
 def set_text(who: str, at: datetime, now: datetime, zone: ZoneInfo,
-             minutes_back: datetime | None) -> str:
+             minutes_back: datetime | None, wished: datetime | None = None) -> str:
     """What the tutor hears once it is set. `minutes_back`: this call can use
     up what is left of the week's live minutes, which come back then; the app
-    moves a call that falls before."""
-    there, here = at.astimezone(zone), now.astimezone(zone)
-    days = (there.date() - here.date()).days
+    moves a call that falls before. `wished`: the time they asked for, where the
+    call was moved from there at once (`once_back`)."""
+    there, today = at.astimezone(zone), now.astimezone(zone).date()
+    days = (there.date() - today).days
+    comes = "A notification from you comes on their phone then. "
+    if wished is not None and wished != at:
+        asked = wished.astimezone(zone)
+        no = {0: "Today", 1: "Tomorrow"}.get((asked.date() - today).days, f"{asked:%A}")
+        day = f"{'tomorrow, ' if days == 1 else ''}{there:%A, %d %B}"
+        return (f"{no} isn't possible: their free minutes for this week are used up with this "
+                f"conversation, and new ones come on Monday. So the next call with {who} is set "
+                f"for {day} at {there:%H:%M} (24-hour clock). {comes}Say so in one or two short "
+                "sentences and ask whether that suits them.")
     day = {0: "today", 1: "tomorrow"}.get(days, f"on {there:%A, %d %B}")
-    text = (f"The next call with {who} is set for {day} at {there:%H:%M} (24-hour clock). A "
-            "notification from you comes on their phone then. Confirm the day and the time "
-            "in one short sentence.")
+    text = (f"The next call with {who} is set for {day} at {there:%H:%M} (24-hour clock). "
+            f"{comes}Confirm the day and the time in one short sentence.")
     if minutes_back is not None and at < minutes_back:
         text += (" Their free minutes for this week may be used up after this conversation; "
                  "then the app moves the call to Monday. Add that in a few simple words.")
-    return text
+    return text + _IT_GOES_ON
 
 
 # ---- The question in the notification ----------------------------------------

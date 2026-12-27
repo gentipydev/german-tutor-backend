@@ -22,7 +22,9 @@ from app.brain.base import (
 from app.core.config import Settings
 from app.learners.schemas import Learner
 from app.live import relay as relay_module
+from app.live.guard import CallGuard
 from app.live.relay import INTERRUPTED, relay, session_start
+from app.sessions.allowance import CallPlan
 from tests.conftest import settings
 
 START = {"type": "session.start", "session": {"model": "gpt-live-1.1", "instructions": "x"}}
@@ -117,7 +119,7 @@ def acked(kind: str, n: int = 1):
     return lambda got: sum(e.get("type") == kind for e in got) >= n
 
 
-def run(live: Live, app: App, brain=None, check=None, **kw) -> str:
+def run(live: Live, app: App, brain=None, check=None, guard=None, **kw) -> str:
     """One relay session. `check()` runs inside the event loop right after
     the relay returns, before asyncio.run cancels anything left over."""
 
@@ -126,7 +128,7 @@ def run(live: Live, app: App, brain=None, check=None, **kw) -> str:
             port = server.sockets[0].getsockname()[1]
             s = settings(live_endpoint=f"ws://127.0.0.1:{port}/live",
                          live_debug_log=kw.pop("live_debug_log", ""), **kw)
-            ended = await asyncio.wait_for(relay(app, s, START, brain=brain), 10)
+            ended = await asyncio.wait_for(relay(app, s, START, brain=brain, guard=guard), 10)
             if check:
                 check()
             return ended
@@ -204,6 +206,71 @@ def test_the_app_can_only_say_that_the_learner_interrupts():
     assert [(e["delegation_id"], e["content"]) for e in sent] == [(None, INTERRUPTED)] * 3
     assert all(e["event_id"].startswith("nb_") for e in sent)
     assert not live.sent("call.interrupt")
+
+
+def test_who_stops_the_tutor_is_answered_afterwards():
+    """Told only to listen, he said nothing until he was called by his name. The guard
+    hears of the tap, too, and reminds him (tests/test_calls.py)."""
+    assert "answer it as usual" in INTERRUPTED and "don't wait to be called" in INTERRUPTED
+
+    class Guard(CallGuard):
+        taps = 0
+
+        def tapped(self) -> None:
+            self.taps += 1
+
+    guard = Guard(CallPlan("free", 600, "limit"))
+    says = [{"type": "call.interrupt"}, {"type": "call.help", "want": "ready"}]
+    run(Live([STARTED]), App(says, enough=acked("session.instructions.appended")),
+        brain=SilentBrain(), guard=guard)
+    assert guard.taps == 1
+
+
+def test_the_guard_hears_the_microphone_and_that_it_is_off():
+    """Before he helps them along he has to know that they aren't just beginning."""
+    class Guard(CallGuard):
+        def __init__(self, plan) -> None:
+            super().__init__(plan)
+            self.heard: list = []
+
+        def hear_them(self, pcm: bytes) -> None:
+            self.heard.append(pcm)
+
+        def muted(self, off: bool) -> None:
+            self.heard.append(off)
+
+    guard = Guard(CallPlan("free", 600, "limit"))
+    says = [{"type": "session.input_audio.append", "audio": "AQIDBA=="},
+            {"type": "session.input_audio.append", "audio": "no sound"},
+            {"type": "session.input_audio.append"},
+            {"type": "session.input_audio.mute"}, {"type": "session.input_audio.unmute"},
+            {"type": "call.interrupt"}]
+    live = Live([STARTED])
+    run(live, App(says, enough=acked("session.instructions.appended")),
+        brain=SilentBrain(), guard=guard)
+    assert guard.heard == [bytes([1, 2, 3, 4]), True, False]
+    # It all goes on to GPT-Live as it came.
+    assert [e["type"] for e in live.got[1:6]] == [e["type"] for e in says[:5]]
+
+
+@pytest.mark.parametrize("at", ["2026-12-28T16:00:00+00:00", None])
+def test_the_guard_learns_that_the_next_call_is_agreed(at):
+    """Then a goodbye on both sides ends the call (app/live/goodbye.py)."""
+    class Agreeing(SilentBrain):
+        def attach(self, send, send_app, note) -> None:
+            super().attach(send, send_app, note)
+            asyncio.get_running_loop().create_task(send_app({"type": "tutor.call", "at": at}))
+
+    class Guard(CallGuard):
+        told = "nothing"
+
+        def next_call(self, agreed: bool) -> None:
+            self.told = agreed
+
+    guard = Guard(CallPlan("free", 600, "limit"))
+    app = App(enough=lambda got: any(e["type"] == "tutor.call" for e in got))
+    run(Live([STARTED]), app, brain=Agreeing(), guard=guard)
+    assert guard.told is (at is not None)
 
 
 def test_errors_caused_by_our_events_never_reach_the_app():

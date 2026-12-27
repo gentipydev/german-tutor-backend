@@ -17,8 +17,9 @@ from app.brain.table import (
     TableExtra,
     WordLooked,
     WordSpotter,
-    _beside,
+    beside,
     for_learner,
+    lookup_prompt,
     words_of,
 )
 from app.content.topics import ContentCache
@@ -89,6 +90,9 @@ def talk(*said: str, model: FakeTextModel | None = None, learner: Learner = MIA,
     ("Entschuldigung, was ist ein Gleis?", "Gleis"),
     ("Das Wort Miete kenne ich nicht.", "Miete"),
     ("What does Quittung mean?", "Quittung"),
+    ("Was bedeutet ohne Zucker", "ohne"),
+    ("Was heißt denn auf jeden Fall?", "jeden"),
+    ("Was heißt „zum Glück“?", "Glück"),
 ])
 def test_what_the_learner_asks_about(said, word):
     assert [h.word for h in Rules(WORDS).asked(said)] == [word]
@@ -96,7 +100,8 @@ def test_what_the_learner_asks_about(said, word):
 
 @pytest.mark.parametrize("said", [
     "Was ist die Adresse?", "Was heißt das?", "Was ist das?", "Ich esse ein Brötchen.",
-    "Was kostet das Brot?", "Was bedeutet das denn?", "Wie heißt du?"])
+    "Was kostet das Brot?", "Was bedeutet das denn?", "Wie heißt du?",
+    "Was heißt das auf Deutsch?", "Was heißt auf Deutsch receipt?", "Was bedeutet das für dich?"])
 def test_what_is_no_question_about_a_word(said):
     assert Rules(WORDS).asked(said) == []
 
@@ -126,13 +131,13 @@ def test_a_word_that_is_only_used_gets_no_card(said):
 
 
 def test_a_calls_start_makes_no_patterns_for_the_topics_words():
-    _beside.cache_clear()
+    beside.cache_clear()
     rules = Rules(WORDS)
     rules.taught("Kaufst du gern etwas?")
-    assert _beside.cache_info().currsize == 0
+    assert beside.cache_info().currsize == 0
     for _ in range(3):
         assert len(rules.taught("Du kaufst ein Brötchen, a bread roll.")) == 1
-    assert _beside.cache_info().currsize < 4
+    assert beside.cache_info().currsize < 4
 
 
 def test_the_topics_words_are_there_once_and_whole():
@@ -182,6 +187,24 @@ def test_a_word_at_the_end_of_what_is_written_so_far_waits_until_it_is_whole():
     assert [c["lemma"] for c in talk("M: Was heißt Brot", "N: Ein Moment.")] == ["Brot"]
 
 
+def test_a_word_is_looked_up_in_the_sentence_they_have_it_from():
+    """„Was heißt scheint?“, about the sun, gave "to seem" (2026-12-26)."""
+    model = FakeTextModel().reply(found("scheinen", None, "to shine", "verb"))
+    [card] = talk("N: Der Himmel ist blau. Und scheint bei euch die Sonne? Erzähl mal!",
+                  "M: Was heißt scheint?", "N: Es ist hell draußen.", model=model)
+    assert card["gloss"] == "to shine"
+    assert model.calls[0]["input"] == (
+        "WORD: scheint\nSAID: Und scheint bei euch die Sonne? Was heißt scheint?")
+
+
+def test_the_meaning_is_that_of_the_words_dictionary_form():
+    """„Was bedeutet beginnt?“ gave "beginnen: begins; is starting" (2026-12-26)."""
+    for learner, language in ((MIA, "English"), (OLENA, "Ukrainian")):
+        asked = lookup_prompt(learner)
+        assert f"at most 4 words in {language}" in asked
+        assert '"to begin", not "begins"' in asked
+
+
 def test_who_has_things_explained_in_another_language():
     model = FakeTextModel().reply(found("Brötchen", "das", "булочка"))
     [card] = talk("M: Was heißt Brötchen?", model=model, learner=OLENA)
@@ -202,6 +225,25 @@ def test_what_makes_no_card(given):
     model = FakeTextModel().reply(given)
     assert talk("N: Sag „die Katze“, bitte.", model=model) == []
     assert len(model.calls) == 1
+
+
+@pytest.mark.parametrize(("asked", "given"), [
+    ("Was bedeutet ohne Zucker?", found("ohne", None, "without", "other")),
+    ("Was heißt guten Rutsch?", found("Guten Rutsch", None, "Happy New Year", "phrase")),
+    ("Was heißt auf jeden Fall?", found("auf jeden Fall", None, "definitely", "phrase")),
+    # The card has another form than the word they said.
+    ("Was heißt stehe auf?", found("aufstehen", None, "to get up", "verb")),
+])
+def test_what_they_ask_for_gets_its_card_whatever_it_is(asked, given):
+    """„Was bedeutet ohne Milch?“ got none (2026-12-26)."""
+    model = FakeTextModel().reply(given)
+    before = "N: Ohne Zucker? Auf jeden Fall! Ich stehe um sieben auf. Guten Rutsch!"
+    [card] = talk(before, f"M: {asked}", "N: Gern.", model=model)
+    assert (card["lemma"], card["gloss"], card["source"]) == (given.lemma, given.gloss, "asked")
+    assert "a fixed expression" in model.calls[0]["instructions"]
+    asked_for = {"auf jeden Fall": "auf jeden", "Guten Rutsch": "guten", "aufstehen": "stehe"}
+    assert model.calls[0]["input"].startswith(
+        f"WORD: {asked_for.get(given.lemma, given.lemma)}\nSAID: ")
 
 
 def test_a_verbs_ending_is_no_new_word():
