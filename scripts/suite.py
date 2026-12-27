@@ -7,7 +7,7 @@ german-tutor-backend/:
     uv run python scripts/suite.py --score ../suite/main ../suite/next   the table again,
                                                     side by side, for nothing
 
-A full run is six talks, about 15 minutes with the real GPT-Live, one after the other.
+A full run is seven talks, about 20 minutes with the real GPT-Live, one after the other.
 Each plays through the real route, instructions, relay and brain (scripts/suite_run.py);
 what the learners say and the answer key are in scripts/suite_talks.py; what counts as
 interrupted, caught or justified is written at the top of scripts/suite_score.py.
@@ -48,8 +48,10 @@ REPO = Path(__file__).resolve().parents[1]
 PER_LINE_S, GREETING_S = 11.0, 8.0
 
 
-def seconds_of(sounds: list[talks.Sound]) -> float:
+def seconds_of(talk: talks.Talk, sounds: list[talks.Sound]) -> float:
     """How long a talk will take, about."""
+    if talk.week_s is not None:
+        return talk.week_s
     speaking = sum(len(s.chunks) for s in sounds) / 10
     gaps = sum(s.say.gap for s in sounds) * suite_run.GAP_S
     return GREETING_S + speaking + PER_LINE_S * len(sounds) + gaps
@@ -82,18 +84,19 @@ async def main(args: argparse.Namespace) -> int:
         "brain_whispers": args.whispers == "on"})
     plan = [(there[name], [talks.voiced(there[name], x, out.parent / "voice")
                            for x in there[name].lines]) for name in wanted] * args.runs
-    minutes = sum(seconds_of(s) for _, s in plan) / 60
+    minutes = sum(seconds_of(talk, s) for talk, s in plan) / 60
     print(f"{len(plan)} talks with {settings.live_model}, about {minutes:.0f} minutes, "
           f"about ${minutes * brain_probe.LIVE_PER_MIN:.2f}")
     for talk, sounds in plan:
-        print(f"  {talk.name}: {len(sounds)} lines, about {seconds_of(sounds) / 60:.1f} min")
+        print(f"  {talk.name}: {len(sounds)} lines, about "
+              f"{seconds_of(talk, sounds) / 60:.1f} min")
     if not args.go:
         print("Nothing has run. With --go it does, and costs that.")
         return 0
 
     model, used, broke = text_model_for(settings), 0.0, 0
     for talk, sounds in plan:
-        ahead = seconds_of(sounds) / 60 * brain_probe.LIVE_PER_MIN
+        ahead = seconds_of(talk, sounds) / 60 * brain_probe.LIVE_PER_MIN
         if args.most is not None and used + ahead > args.most:
             print(f"${used:.2f} are used up: {talk.name} isn't run (--most {args.most})")
             continue

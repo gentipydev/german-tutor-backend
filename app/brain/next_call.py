@@ -34,8 +34,18 @@ _ABOUT_A_CALL = re.compile(
     r"call me|call you|calling me|next call)\b", re.IGNORECASE)
 
 
+# The tutor offers another call, or says when it is.
+_OFFERED = re.compile(
+    r"\banruf|\bruf\w* (?:\w+ ){0,4}an\b|\btelefonier|\bnächste[nrs]? (?:gespräch|call)|"
+    r"\bwieder (?:sprechen|hören|reden|treffen)", re.IGNORECASE)
+
+
 def about_a_call(text: str) -> bool:
     return _ABOUT_A_CALL.search(" ".join(text.split())) is not None
+
+
+def offers_a_call(text: str) -> bool:
+    return _OFFERED.search(text) is not None
 
 
 class CallTime(BaseModel):

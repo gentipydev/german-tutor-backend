@@ -38,7 +38,7 @@ from app.brain.repository import (
 from app.core.config import Settings, get_settings
 from app.core.features import is_on
 from app.learners.languages import language_name
-from app.learners.schemas import Address, Learner
+from app.learners.schemas import SPOKE_AT, Address, Learner
 from app.live.extras import Extras, get_extras
 from app.say_again.pick import pick
 from app.sessions.transcript import Turn
@@ -159,10 +159,13 @@ def safe_line(text: str, words: int, chars: int) -> str:
 
 
 def notes_of(review: SessionReview) -> str:
-    notes = safe_line(review.notes_for_next_time, NOTES_WORDS, NOTES_CHARS)
-    if review.level != "unclear":
-        notes = one_line(f"{notes} They spoke at about {review.level} today.", NOTES_CHARS)
-    return notes
+    """What he reads next time. The level comes last and is never cut off: the next
+    conversation starts there (app/tutor/persona.py)."""
+    if review.level == "unclear":
+        return safe_line(review.notes_for_next_time, NOTES_WORDS, NOTES_CHARS)
+    spoke = SPOKE_AT.format(level=review.level)
+    notes = safe_line(review.notes_for_next_time, NOTES_WORDS, NOTES_CHARS - len(spoke) - 1)
+    return f"{notes} {spoke}".strip()
 
 
 async def review_session(

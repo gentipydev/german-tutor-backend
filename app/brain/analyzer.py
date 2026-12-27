@@ -93,8 +93,18 @@ words: at most 5 German words or phrases that Nico taught or explained, or that 
 the learner asked about; not every word Nico used. lemma in dictionary form, \
 nouns capitalised, with article; gloss at most 4 words in the learner's \
 explanation language; source taught or asked.
-level: whether the learner's German here is below, at or above their level, or \
-unclear.
+level: whether what the learner says here is below, at or above their level. Go by \
+how they build it, not by their mistakes: something harder that they try counts, even \
+if it goes wrong. What is usual at each level:
+- A0: single words and set phrases.
+- A1: short main clauses in the present, joined with "und" or "aber".
+- A2: clauses with "weil", "dass" or "wenn", the perfect tense, a few linked \
+sentences about their own life.
+- B1: reasons, opinions and events in connected speech, with "obwohl", "damit", "da", \
+"nachdem", relative clauses or "würde".
+- B2 and higher: precise, idiomatic and flowing, also about abstract things.
+unclear: only a word or two, a set phrase, something read out or repeated after Nico, \
+or not German.
 
 Keys:
 {_catalog_lines()}

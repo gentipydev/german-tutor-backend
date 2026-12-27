@@ -36,7 +36,7 @@ from app.brain.base import (
 from app.brain import next_call
 from app.brain.analyzer import Analysis, analyze, findings_of
 from app.brain.catalog import OTHER, describe
-from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper
+from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper, says_too_easy
 from app.brain.desk import DelegationDesk, DeskTiming, said_block
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
@@ -48,6 +48,7 @@ from app.learners.missed_calls import is_kept
 from app.learners.schemas import History, Learner
 from app.live.call import CallSpec
 from app.live.extras import BrainPart
+from app.live.guard import WIND_DOWN_BEFORE
 from app.numbers.events import note as count
 from app.sessions.transcript import SessionLog, Turn
 
@@ -142,6 +143,7 @@ class LiveSessionBrain:
         self.coach = CoachState()
         self.whispers: list[dict] = []  # what was whispered, for the probe and logs
         self.noted_at: float | None = None  # when the last silent note went out
+        self._began: float | None = None
         self.tasks = Tasks("brain")
         self._delegations: set[asyncio.Task] = set()  # being answered
         self._writing: asyncio.Task | None = None  # the next call's question
@@ -156,6 +158,7 @@ class LiveSessionBrain:
 
     def attach(self, send: SendEvent, send_app: SendApp, note: Note) -> None:
         self._send, self._send_app, self._note = send, send_app, note
+        self._began = self.clock()
         self.tasks = Tasks("brain", note)
         if is_kept(self.history.call_at, self.now()):
             count(self.learner.id, "call.kept")
@@ -197,6 +200,8 @@ class LiveSessionBrain:
             if ours:
                 self._note(f"BRAIN event {ours} refused: {raw[:300]}")
                 self.tasks.spawn(self.desk.on_refusal(ours), "follow-up")
+        elif '"session.thinking.appended"' in raw:
+            self.noted_at = self.clock()  # whoever sent it: the guard has notes, too
         elif '"session.usage.updated"' in raw:
             self._usage(raw)
 
@@ -270,10 +275,17 @@ class LiveSessionBrain:
             self.noted_at = self.clock()
         return await self._send(event) if self._send is not None else None
 
+    @property
+    def nearly_over(self) -> bool:
+        """The call's last moments: the guard tells him how to end it then
+        (app/live/guard.py), and nobody else asks anything of him."""
+        return (self.call.seconds is not None and self._began is not None
+                and self.clock() - self._began >= self.call.seconds - WIND_DOWN_BEFORE - 10)
+
     def may_note(self, gap: float) -> bool:
         """Whether a silent note may go out that can as well wait: none while the desk
-        answers him, and none so soon after another one."""
-        return (self.desk is not None and not self.desk.busy
+        answers him, none so soon after another one, and none at the very end."""
+        return (self.desk is not None and not self.desk.busy and not self.nearly_over
                 and (self.noted_at is None or self.clock() - self.noted_at >= gap))
 
     def note_to_tutor(self, text: str, what: str) -> None:
@@ -454,6 +466,8 @@ class LiveSessionBrain:
             a = self._part(part, lambda p, a=a: p.analysed(a)) or a
         today, only_watched = self.today, set(self._watched) - set(self._asked())
         today.exchanges += 1
+        today.spoke(a.level)
+        today.too_easy = today.too_easy or says_too_easy(a.exchange.learner)
         for m in a.sure:
             today.slip(m.key, m.example)
         for key in a.right:
@@ -490,7 +504,7 @@ class LiveSessionBrain:
     # ---- Whispers ------------------------------------------------------------
 
     def _coach(self, a: Analysis) -> None:
-        if self.desk is None or self.desk.busy:
+        if self.desk is None or self.desk.busy or self.nearly_over:
             return
         now = self.clock()
         if self.noted_at is not None:  # another's note: the coach keeps its distance, too

@@ -195,6 +195,7 @@ async def live(
             await _tell(line, {"type": "call.line", "id": line.id, "within": line.within})
         if plan.limited or call.scripted:
             await _tell_limits(line, plan, allowance, recorder, call.topic)
+        call = replace(call, seconds=plan.limit_seconds)
         next_calls = NextCalls(minutes_back=allowance.renews_at
                                if plan.ends_by == "allowance" else None)
         brain = _brain_for(brains, learner, history, memory, recorder, call, next_calls,

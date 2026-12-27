@@ -7,6 +7,7 @@ from datetime import UTC, date, datetime, timedelta
 
 from app.brain.base import quote
 from app.brain.catalog import worth_pointing_out
+from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.memory import LearnerMemory
 from app.learners.languages import language_name
 from app.learners.schemas import (
@@ -66,7 +67,7 @@ Interruption policy:
 - After you finish speaking, the learner has the next turn. Silence means they are
   thinking: do not repeat, rephrase, reassure, add a hint or change the topic. Wait
   until they speak, or until the app gives you a result to say or asks you to check
-  in.
+  in, or tells you that the time is up.
 - They are stuck only when they say so, ask for help, or ask how to say something.
   Then help at once.
 - When the learner interrupts you, stop speaking right away, even in the middle of
@@ -80,6 +81,14 @@ _LEVEL_SOURCE = {
     LevelSource.PLACEMENT: "from a placement conversation",
     LevelSource.TUTOR: "as you assessed it",
 }
+
+# The level is where he starts. Told to keep his German at it, he stayed at A1 for ten
+# minutes with a learner who said that it was easy for them (2026-12-25).
+_ADAPT = (
+    "Then go by what you hear, not by the label. When they answer easily, link their "
+    "sentences or say that it is too easy, go one step up at once and stay there: longer "
+    "sentences, new words, open questions about their life and what they think. When they "
+    "get lost, go a step back down. Never practise what they can already say.")
 
 _GOALS = {
     Goal.TRAVEL: "travel",
@@ -170,6 +179,34 @@ _WAS_RIGHT = ("Before you correct, check that something really was wrong. If the
               "and never ask them to say a right sentence again.")
 
 
+# He can't see the app, and took its Spickzettel for the one at school (2026-12-25).
+# Worded to hold for every version of the app in use.
+_APP = """\
+The app you are both in:
+- "Spickzettel" (in newer versions "Hilfe") is a button that the learner can have on
+  their screen during a call. It opens a small sheet that helps them talk with you:
+  sentences such as "Noch einmal, bitte." and a few useful words. When they ask about
+  it, explain that, and not what the word means at school.
+"""
+_APP_BETWEEN = """\
+- Between your calls they find in the app: {pages}.
+- When they ask for a plan: say in two short sentences what the two of you practise in
+  this conversation, going by their goals, and name one of these pages for afterwards.
+- Never promise to send, prepare or practise anything between your calls{but}, and
+  never make up other parts of the app.
+- You can't see a clock. If they ask how long this call has lasted, go by the last note
+  about the time; without one, say kindly that you can't see it.
+"""
+
+# A learner said that they had told him something, and he agreed; he had never heard it
+# (2026-12-25).
+_HONEST = """\
+What you know about them is what stands here and what they say in this conversation. If
+they say that they have told you something which you don't find in it, don't agree: say
+kindly that you don't know it, and ask them to tell you.
+"""
+
+
 # With the brain (app/brain/): what to hand to the backend, and how to use what
 # comes back. Plain-language rules, as GPT-Live 1.1 asks for.
 _DELEGATION = """\
@@ -185,18 +222,21 @@ Delegate to the backend when:
 - The learner asks which words they have learned, or what you did last time.
 - The learner asks you to remember, save or note a word or phrase.
 Do not delegate when:
-- The learner asks what a word means, how to say something, or how a grammar
-  rule works. Explain it yourself.
+- The learner asks about German itself: what a word means, how to say something, which
+  form is right, or how a grammar rule works. Explain it yourself, at once.
+- The learner asks about you, about the app, or what your plan is. Answer that
+  yourself, at once.
 - The learner is chatting, answering or practising.
 - You can answer from this conversation.
 Delegate to the backend before giving an answer that depends on backend work.
 Do not guess the result while waiting.
 When the result arrives, tell the learner in your own words: German at their
-level, one or two short sentences, warm and specific. You may say you checked
-your notes; never mention a backend, a system or tools.
+level, one or two short sentences, warm and specific. Only when you delegate may you
+say that you are looking in your notes, never before an answer of your own. Never
+mention a backend, a system or tools.
 Background notes may arrive during the conversation. They are for you only:
 never read them out or mention them, and use them later, only when they fit
-naturally.
+naturally. Only a note about the time is for your very next turn.
 """
 
 # With an app that can set the tutor's next call (app/brain/next_call.py).
@@ -252,17 +292,21 @@ def instructions_for(
         topic, mission, calls = call.topic, call.mission, "call" in call.can
     m = Moment(learner, history, memory, call or CallSpec.of(topic, mission), tutor,
                now or datetime.now(UTC))
-    if is_mission(topic, mission):
+    role_play = is_mission(topic, mission)
+    if role_play:
         extras = ()
+    start = learner.level if role_play else starts_at(learner, history)
     sections = [
         _who(tutor),
-        _BASE.format(german="mostly simple" if learner.level in UP_TO_B1 else "natural"),
-        _about(learner, now, is_mission(topic, mission)),
-        _teaching(learner, is_mission(topic, mission)),
+        _BASE.format(german="mostly simple" if start in UP_TO_B1 else "natural"),
+        _about(learner, now, role_play, start),
+        _teaching(learner, role_play, start),
         _memory(memory, learner),
         _continuity(history, now, tutor),
+        "" if role_play else _HONEST,
+        _app(learner, role_play, backend and calls),
         *(safely(f"{e.name}: its lines", lambda e=e: e.section(m), "") for e in extras),
-        _mission(topic, learner, tutor) if is_mission(topic, mission) else _topic(topic),
+        _mission(topic, learner, tutor) if role_play else _topic(topic),
         _LISTENING,
         _delegation(backend, calls, history.offer_call),
     ]
@@ -284,7 +328,8 @@ def written_for(learner: Learner, script: str, history: History = History(),
     then how he writes (`script`). It begins as every prompt does, so the stored
     session says whose it was."""
     tutor = tutor or learner.tutor
-    parts = [_who(tutor), _about(learner, now), _memory(memory, learner),
+    parts = [_who(tutor), _about(learner, now, start=starts_at(learner, history)),
+             _memory(memory, learner),
              _continuity(history, now, tutor), script]
     return "\n".join(p for p in parts if p)
 
@@ -407,6 +452,20 @@ def _delegation(backend: bool, calls: bool = False, offers: bool = True) -> str:
     when, dont = "Delegate to the backend when:\n", "Do not delegate when:\n"
     return (_DELEGATION.replace(when, _CALLS_TOOL + when).replace(dont, _CALLS_WHEN + dont)
             + (_CALLS_RULES if offers else _CALLS_QUIET))
+
+
+def _app(learner: Learner, role_play: bool, calls: bool) -> str:
+    """What the learner sees around him. Within a role play only what they may ask
+    about there."""
+    if role_play:
+        return _APP
+    pages = ['"Themen" (short units for everyday situations)',
+             '"Grammatik" (the rules, with exercises)',
+             '"Notizbuch" (your conversations, with words and sentences to practise again)']
+    if learner.level not in GRAMMAR_LEVELS:
+        del pages[1]
+    return _APP + _APP_BETWEEN.format(
+        pages=_and(pages), but=" (you can only arrange the next one)" if calls else "")
 
 
 def _memory(memory: object, learner: Learner) -> str:
@@ -542,7 +601,20 @@ def greeting_for(
     )
 
 
-def _about(learner: Learner, now: datetime | None = None, mission: bool = False) -> str:
+def starts_at(learner: Learner, history: History) -> CefrLevel:
+    """The level he begins with: where they spoke last time, but no more than a step
+    from their own. That one is theirs, and nothing changes it but they themselves
+    (the user's decision, 2026-12-09)."""
+    if history.spoke_at is None:
+        return learner.level
+    levels = list(CefrLevel)
+    own, spoke = levels.index(learner.level), levels.index(history.spoke_at)
+    return levels[max(own - 1, min(spoke, own + 1))]
+
+
+def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
+           start: CefrLevel | None = None) -> str:
+    start = start or learner.level
     lines = ["About the learner:"]
     formal = learner.address == Address.SIE
     if learner.display_name:
@@ -557,19 +629,25 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False)
     others = [language_name(c) for c in learner.other_languages if c != learner.native_language]
     if others:
         lines.append(f"- They also speak {', '.join(others)}; use cognates when they help.")
-    if learner.level == CefrLevel.A0:
+    if learner.level == start == CefrLevel.A0:
+        lang = language_name(learner.explanation_language)
         lines.append(
             "- They are a complete beginner (A0, "
             f"{_LEVEL_SOURCE[learner.level_source]}): use single words and very short, "
-            f"simple phrases, and say everything in {language_name(learner.explanation_language)} "
-            "too."
+            f"simple phrases, and say everything in {lang} too."
+            + ("" if mission else " When they manage more than that, go one step up: short "
+               f"whole sentences, and less {lang}.")
         )
     else:
+        how = ("Keep your German at this level." if mission else
+               f"Start there. {_ADAPT}" if start == learner.level else
+               f"Last time they spoke more like {start}: start there. {_ADAPT}")
         lines.append(
             f"- Their level is {learner.level} (CEFR, {_LEVEL_SOURCE[learner.level_source]}). "
-            "Keep your German at this level."
+            f"{how}"
         )
-    if hint := _placement_hint(learner):
+    # (How they spoke last time says more than that check did.)
+    if start == learner.level and (hint := _placement_hint(learner)):
         lines.append(f"- {hint}")
     today = (now or datetime.now(UTC)).date()
     if aim := _aim(learner, today):
@@ -607,12 +685,11 @@ def _placement_hint(learner: Learner) -> str | None:
         return None
     if check.self_level != learner.level:
         return None
-    if check.estimate == learner.level:
-        return "A short placement check in the app agreed with this level."
-    return (
-        "A short placement check in the app (approximate) put them at about "
-        f"{check.estimate}. Start at {learner.level}, then adapt to what you hear."
-    )
+    found = ("agreed with this level." if check.estimate == learner.level else
+             f"(approximate) put them at about {check.estimate}. Start at {learner.level}, "
+             "then adapt to what you hear.")
+    return (f"A short placement check in the app {found} It was a few quick language tasks: "
+            "they told you nothing about themselves there.")
 
 
 def _aim(learner: Learner, today: date) -> str | None:
@@ -660,7 +737,7 @@ def _corrections(learner: Learner, mission: bool) -> str:
     return _CORRECTIONS[chosen]
 
 
-def _teaching(learner: Learner, mission: bool = False) -> str:
+def _teaching(learner: Learner, mission: bool, start: CefrLevel) -> str:
     lang = language_name(learner.explanation_language)
     amount = {
         ExplanationAmount.OFTEN: f"Explain new words and rules briefly in {lang}, "
@@ -670,7 +747,7 @@ def _teaching(learner: Learner, mission: bool = False) -> str:
         ExplanationAmount.GERMAN_ONLY: "Speak only German, even for explanations: "
         "paraphrase in simpler German instead of translating.",
     }[learner.explanation_amount]
-    plan = f"Your plan with them: {_PLAN[learner.level]}"
+    plan = f"Your plan with them: {_PLAN[start]}"
     if learner.goals:
         plan += f" Take topics and situations from {_and(_GOALS[g] for g in learner.goals)}."
     return "\n".join([

@@ -34,11 +34,11 @@ from app.brain.base import (
 from app.brain.catalog import describe, worth_pointing_out
 from app.brain.llm import TextModel
 from app.brain import next_call
-from app.brain.memory import LearnerMemory, Today, WordMemory
+from app.brain.memory import SAY_SO, LearnerMemory, Today, WordMemory
 from app.brain.repository import MemoryRepository, NewWord
 from app.core.config import Settings
 from app.learners.languages import language_name
-from app.learners.schemas import History, Learner
+from app.learners.schemas import History, Learner, LevelSource, next_level
 from app.sessions.transcript import Turn
 from app.tutor.registry import NICO, TUTORS, Tutor
 
@@ -216,7 +216,7 @@ def facts_for(
                 text += f" Still working on: {working}."
         if today_text := _today(today):
             text += f" Today so far: {today_text}."
-        return one_line(text, MAX_CONTENT)
+        return one_line(f"{text} {_level(learner, history, today)}", MAX_CONTENT)
     if intent == Intent.MISTAKES:
         patterns = [p for p in memory.patterns if worth_pointing_out(p.key, learner.level)]
         if patterns:
@@ -285,6 +285,21 @@ def _slips(today: Today, learner: Learner) -> str:
         if len(items) == 2:
             break
     return "; ".join(items)
+
+
+def _level(learner: Learner, history: History, today: Today) -> str:
+    """What stands in the app, and what he hears: the one is theirs to change."""
+    chosen = ", by their own choice" if learner.level_source == LevelSource.SELF_REPORTED else ""
+    text = (f"The level set in the app is {learner.level}{chosen}; they can change it in the "
+            'settings, under "Stufe".')
+    if history.spoke_at is not None:
+        text += f" Last time they spoke at about {history.spoke_at}."
+    if len(today.levels) >= SAY_SO:
+        higher = next_level(learner.level)
+        heard = {"above": f"above it{f', more like {higher}' if higher else ''}",
+                 "below": "a little below it", None: "at about that level"}[today.leaning]
+        text += f" Today they speak {heard} (an impression, not a test)."
+    return text
 
 
 def _today(today: Today) -> str:

@@ -127,6 +127,11 @@ def _weight(p: PatternMemory, now: datetime) -> float:
     return p.occurrences * 0.5 ** (max(days, 0) / 14)
 
 
+# Half of a learner's last answers above their level: they can do more than it says. All
+# four in a row, as it was, never came about in a talk of 33 answers (2026-12-25).
+LAST_ANSWERS, SAY_SO = 6, 3
+
+
 @dataclass
 class Today:
     """This session's tallies, from findings the analyzer is sure of
@@ -137,6 +142,22 @@ class Today:
     examples: dict[str, Example] = field(default_factory=dict)  # the latest
     correct: dict[str, int] = field(default_factory=dict)  # pattern -> times
     words: list[WordMemory] = field(default_factory=list)
+    levels: list[str] = field(default_factory=list)  # each answer: below, at, above
+    too_easy: bool = False  # they have said that it is
+
+    def spoke(self, level: str) -> None:
+        if level in ("below", "at", "above"):  # (the rest says nothing about it)
+            self.levels.append(level)
+
+    @property
+    def leaning(self) -> str | None:
+        """"above" or "below" their level, once their last answers say so: enough of
+        them, and none the other way."""
+        last = self.levels[-LAST_ANSWERS:]
+        for way, other in (("above", "below"), ("below", "above")):
+            if last.count(way) >= SAY_SO and other not in last:
+                return way
+        return None
 
     def slip(self, key: str, example: Example | None) -> int:
         self.slips[key] = self.slips.get(key, 0) + 1

@@ -17,8 +17,15 @@ from app.brain.memory import (
     fold_words,
 )
 from app.brain.repository import InMemoryMemories, ReviewResult, StoredFinding
-from app.brain.review import Jobs, SentenceToSay, SessionReview, review_session, sweep
-from app.learners.schemas import CefrLevel, Learner
+from app.brain.review import (
+    Jobs,
+    SentenceToSay,
+    SessionReview,
+    notes_of,
+    review_session,
+    sweep,
+)
+from app.learners.schemas import CefrLevel, History, Learner
 from app.sessions.transcript import Turn
 from tests.conftest import FakeTextModel, settings
 
@@ -210,6 +217,24 @@ def test_notes_are_one_safe_line():
     assert len(notes) <= 400 and len(notes.split()) <= 60
     assert notes.startswith("Ask about 'work'. - Practise ‹b›verb second‹/b›.")
     assert "spoke at about" not in notes
+
+
+def test_long_notes_never_cut_off_the_level():
+    """The next call starts there, so it stays whole, whatever stands before it."""
+    repo = InMemoryMemories()
+    sid = session(repo, turns=TURNS[:4])
+    repo.findings[sid] = [finding(1, 1, "exchange", seqs=[1]), finding(2, 3, "exchange", seqs=[3])]
+    long = "Ask about her new job. " + "Wohnungsbesichtigung " * 40
+    assert review(repo, FakeTextModel().reply(verdict(notes=long, level="B1")), sid) == "done"
+    notes = repo.reviews[sid]["notes"]
+    assert notes.startswith("Ask about her new job.") and len(notes) <= 400
+    assert notes.endswith(" They spoke at about B1 today.")
+    assert History(last_notes=notes).spoke_at == CefrLevel.B1
+    # Nothing to say but the level; and notes that don't name one.
+    assert notes_of(SessionReview(**{**verdict(notes="").model_dump(), "level": "A1"})) == (
+        "They spoke at about A1 today.")
+    for silent in (None, "", "Ask about her job.", "They spoke at about B0 today."):
+        assert History(last_notes=silent).spoke_at is None
 
 
 def test_the_level_is_never_written():

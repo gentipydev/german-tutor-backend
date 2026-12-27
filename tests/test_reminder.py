@@ -33,7 +33,8 @@ def part(learner=None, history=None, call=CallSpec()) -> Reminder | None:
         call=call, tutor=NICO, now=NOW))
 
 
-def talk(reminder: Reminder, *said: str, desk_busy: bool = False) -> list[str]:
+def talk(reminder: Reminder, *said: str, desk_busy: bool = False,
+         call: CallSpec = CallSpec()) -> list[str]:
     """Plays a talk ("N: ..." is the tutor, "M: ..." the learner) through a real
     brain, a word at a time as GPT-Live sends it; the notes he got, each with the
     line at which it came."""
@@ -42,7 +43,7 @@ def talk(reminder: Reminder, *said: str, desk_busy: bool = False) -> list[str]:
         brain = LiveSessionBrain(
             learner=mia(), history=History(), memory=LearnerMemory(), session_id=None,
             repo=InMemoryMemories(), model=FakeTextModel(), settings=settings(),
-            parts=[reminder])
+            parts=[reminder], call=call)
         line = ""
 
         async def send(event):
@@ -134,6 +135,14 @@ def test_words_that_only_look_like_a_goodbye():
 
 def test_nothing_while_he_looks_something_up():
     assert talk(part(), *CHAT, desk_busy=True) == []
+
+
+def test_nothing_in_a_calls_last_moments():
+    """The guard has told him to come to the end (app/live/guard.py)."""
+    assert talk(part(), *CHAT, call=CallSpec(seconds=600)) != []
+    assert talk(part(), *CHAT, call=CallSpec(seconds=40)) == []
+    bye = (*CHAT, "M: So, langsam muss ich los.")
+    assert talk(part(mia(None), call=WITH_CALLS), *bye, call=CallSpec(seconds=40)) == []
 
 
 def test_who_gets_reminders():

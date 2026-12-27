@@ -182,6 +182,17 @@ def test_none_once_they_say_goodbye_or_the_next_call_is_set():
     assert played(one(words=[ROLL]), *[NOTHING] * 5, call=call) == []
 
 
+def test_none_in_a_calls_last_moments():
+    """The guard has told him to come to the end (app/live/guard.py)."""
+    def played_in(seconds: int | None) -> list:
+        call = Call()
+        call.brain.call = CallSpec(seconds=seconds)
+        return played(one(words=[ROLL]), *[NOTHING] * 4, call=call)
+
+    assert len(played_in(None)) == len(played_in(600)) == 1
+    assert played_in(120) == []  # after the fourth answer 40 s are left
+
+
 def test_he_is_told_when_he_gets_long():
     long = (NOTHING, "Ich wohne hier.", LONG)
     notes = played(NOTHING, long, long, NOTHING, NOTHING)

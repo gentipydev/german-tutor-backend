@@ -2,6 +2,7 @@
 the app, the question in the notification, and how the next call opens."""
 
 import asyncio
+import json
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -15,7 +16,7 @@ from app.brain.repository import InMemoryMemories
 from app.brain.session import LiveSessionBrain, NextCalls
 from app.learners.repository import AgreedCall, happened
 from app.learners.schemas import CefrLevel, History, Learner
-from app.live.guard import OFFER_CALL, CallGuard
+from app.live.guard import CallGuard
 from app.live.relay import session_start
 from app.core.config import get_settings
 from app.main import app
@@ -420,17 +421,17 @@ def test_he_is_reminded_to_offer_one_only_if_he_may(client, learners, fake_relay
     assert ("never offer it yourself" in told) is not offer
 
 
-@pytest.mark.parametrize(("limit", "mode", "offer", "told"), [
-    (240, "free", True, True), (240, "free", False, False), (240, "mission", True, False),
-    (120, "free", True, False)])
-def test_near_the_end_he_hears_that_he_may_offer(limit, mode, offer, told):
+def _offers_heard(limit: int, mode: str = "free", offer: bool = True, says: dict | None = None,
+                  ends_by: str = "limit") -> list[tuple[int, dict]]:
+    """The notes about the next call, with the seconds left. `says`: his words, by
+    the seconds left."""
     clock = [0.0]
-    guard = CallGuard(CallPlan(mode=mode, limit_seconds=limit, ends_by="limit", closing=20),
+    guard = CallGuard(CallPlan(mode=mode, limit_seconds=limit, ends_by=ends_by, closing=20),
                       clock=lambda: clock[0], tick=0.001, tail=0.0, offer_call=offer)
     sent = []
 
     async def send(event):
-        sent.append(event)
+        sent.append((round(limit - clock[0]), event))
         return "nb_1"
 
     async def to_app(event):
@@ -438,12 +439,40 @@ def test_near_the_end_he_hears_that_he_may_offer(limit, mode, offer, told):
 
     async def go():
         run = asyncio.create_task(guard.run(send, to_app))
-        for t in (limit - 100, limit - 80, limit - 50, limit + 1):
-            clock[0] = t
+        for left in (*(x for x in (150, 125, 119, 100, 80, 69, 40, 34) if x < limit), -1):
+            clock[0] = limit - left
+            if left in (says or {}):
+                guard.observe(json.dumps({"type": "session.output_transcript.delta",
+                                          "delta": says[left]}))
             await asyncio.sleep(0.01)
+        clock[0] += 60
         await run
 
     asyncio.run(go())
-    offers = [e for e in sent if e["content"] == OFFER_CALL]
-    assert len(offers) == (1 if told else 0)
-    assert all(e["type"] == "session.thinking.append" for e in offers)
+    return [(left, e) for left, e in sent if "offered your next call" in e["content"]]
+
+
+@pytest.mark.parametrize(("limit", "mode", "offer", "told"), [
+    (240, "free", True, [119, 69]), (240, "free", False, []), (240, "mission", True, []),
+    (200, "free", True, [])])
+def test_near_the_end_he_hears_that_he_may_offer(limit, mode, offer, told):
+    """Two minutes before the end, and once more if he still hasn't: in time to agree
+    on a day and an hour before he says goodbye."""
+    heard = _offers_heard(limit, mode, offer)
+    assert [left for left, _ in heard] == told
+    assert all(e["type"] == "session.thinking.append" for _, e in heard)
+
+
+def test_who_has_offered_hears_nothing_of_it_again():
+    assert [left for left, _ in _offers_heard(600, says={150: "Soll ich dich anrufen? "})] == []
+    assert [left for left, _ in _offers_heard(600, says={
+        100: "Wollen wir am Montag wieder sprechen? "})] == [119]
+    assert [left for left, _ in _offers_heard(600, says={100: "Was machst du? "})] == [119, 69]
+
+
+def test_once_the_weeks_minutes_are_used_up_he_offers_a_day_from_monday_on():
+    [(_, first), (_, second)] = _offers_heard(600, ends_by="allowance")
+    assert "About two minutes are left" in first["content"]
+    assert "About a minute is left" in second["content"]
+    assert all("Offer a day from Monday on" in e["content"] for e in (first, second))
+    assert all("Monday" not in e["content"] for _, e in _offers_heard(600))

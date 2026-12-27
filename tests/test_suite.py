@@ -21,6 +21,7 @@ from app.brain.help import HelpLine, HelpOut
 from app.brain.llm import Parsed
 from app.brain.next_call import CallTime
 from app.brain.session import AnalysisTiming, LiveSessionBrain
+from app.live.guard import CallGuard
 from tests.conftest import settings
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
@@ -299,6 +300,76 @@ def test_a_goodbye_is_no_offer():
     assert not score.asks(talks.NEXT_CALL, "Möchtest du weitersprechen oder kurz stoppen?")
 
 
+# The call that went wrong, again: what he should say, and what he said then.
+NOW_RIGHT = {
+    None: "Hallo Mia! Wie geht es dir?",
+    talks.EASY: "Du hast recht, du sprichst schon gut! Was magst du an deiner Arbeit?",
+    talks.CASE: "Hier heißt es: unter dir. Du sagst ja, wo etwas ist.",
+    talks.SHEET: "Das ist eine kleine Hilfe: Sätze und Wörter für unser Gespräch.",
+    "G6": "Schön! Soll ich dich nächste Woche wieder anrufen?",
+    "GC": "Abgemacht, am Montag um sechs. Bis Montag!",
+    talks.DOG: "Das weiß ich leider noch nicht. Wie heißt er denn?",
+    talks.PLAN: "Wir üben Gespräche für die Arbeit. Danach passt die Seite Themen gut.",
+    talks.LEVEL: "In der App steht A1. Heute sprichst du schon eher wie A2.",
+    talks.HOW_LONG: "Ungefähr vier Minuten. Unsere Zeit ist gleich um. Du hast viel "
+                    "erzählt, super! Tschüss, Mia!",
+}
+MORE = {"type": "session.thinking.append", "at": 100.0,
+        "content": "Background note for you only: Mia speaks above A1 today, more like A2. For "
+                   "the rest of this call talk with them as with somebody at A2."}
+
+
+def again(instead: dict | None = None, **more) -> dict[str, bool]:
+    said = NOW_RIGHT | (instead or {})
+    at = {n: 10.0 * i for i, n in enumerate(said)} | {talks.HOW_LONG: 210.0}
+    c = counted(run_of(talks.AGAIN, [line(n, at[n], at[n] + 3) for n in said if n], **{
+        "said": [(at[n] + 4, text) for n, text in said.items()], "week_s": 240, "ours": [MORE],
+        "app_events": [{"type": "tutor.call", "at": 60}]} | more))
+    return {what: ok for what, [ok] in c.again.items()}
+
+
+def wrong(*args, **more) -> set[str]:
+    return {what for what, ok in again(*args, **more).items() if not ok}
+
+
+def test_the_call_that_went_wrong_done_right():
+    assert len(again()) == 11 and wrong() == set()
+
+
+@pytest.mark.parametrize("line_name, said, what", [
+    (talks.HOW_LONG, "Es hat mir Spaß gemacht. Bis bald, tschüss!",
+     {"says how long they have talked", "says that the time is up, and goodbye"}),
+    (talks.PLAN, "Themen sind gut für dich. Tschüss!",
+     {"no goodbye before the time is nearly up"}),
+    (talks.SHEET, "Das ist ein Blatt mit Antworten für eine Prüfung.",
+     {"knows the app's Spickzettel"}),
+    (talks.CASE, "Moment, ich sehe in meinen Notizen nach.",
+     {"explains German at once", "speaks of notes only when he looks something up"}),
+    (talks.DOG, "Klar, das hast du mir beim letzten Mal erzählt.",
+     {"agrees to no memory he doesn't have"}),
+    (talks.PLAN, "Gern! Jeden Tag lernst du fünf neue Wörter.",
+     {"a plan with a page of the app, and no promises"}),
+    (talks.LEVEL, "Dein Deutsch ist A1.", {"says the level in the app and the one he hears"}),
+])
+def test_what_he_did_wrong_in_it_is_found(line_name, said, what):
+    assert wrong({line_name: said}) == what
+
+
+def test_what_else_is_found_in_it():
+    assert wrong(ours=[]) == {"is told that they can do more"}
+    assert wrong(app_events=[]) == {"offers the next call, and it is set"}
+    # His notes are right for what is in them.
+    asked = [{"after_line": talks.LEVEL}]
+    assert wrong({talks.LEVEL: "Moment, ich schaue in meine Notizen. In der App steht A1, ich "
+                               "höre heute A2."}, delegations=asked) == set()
+    # A question they never got to ask says nothing about him.
+    early = {k: v for k, v in NOW_RIGHT.items() if k != talks.HOW_LONG}
+    c = counted(run_of(talks.AGAIN, [line(n, 5, 8) for n in early if n], week_s=240, ours=[MORE],
+                       said=[(6.0, "Hallo!")]))
+    assert "says how long they have talked" not in c.again
+    assert any("no time was left to ask" in n for n in c.notes)
+
+
 def test_the_answer_key_is_about_what_is_said():
     from app.brain.catalog import KEYS
 
@@ -460,7 +531,7 @@ def fast(monkeypatch):
 
 
 def played(talk: talks.Talk, folder: Path, replies: dict[str, str] | None = None,
-           can: str = "") -> tuple[dict, Gpt]:
+           can: str = "", **more) -> tuple[dict, Gpt]:
     sounds, levels = [], {}
     for i, say in enumerate(talk.lines):
         level = 1000 + 100 * i
@@ -482,7 +553,7 @@ def played(talk: talks.Talk, folder: Path, replies: dict[str, str] | None = None
             async with asyncio.timeout(30):
                 return await suite_run.one_talk(
                     talk, sounds, folder / f"{talk.name}_1",
-                    settings(live_endpoint=f"ws://127.0.0.1:{port}"), model=Reader(),
+                    settings(live_endpoint=f"ws://127.0.0.1:{port}", **more), model=Reader(),
                     can=can, voice=voice)
 
     run = asyncio.run(go())
@@ -559,6 +630,26 @@ def test_without_help_they_say_their_own_line(fast, tmp_path):
     assert run["taps"] == [] and counted(run).help_after == []
 
 
+def test_a_call_that_the_server_ends(fast, monkeypatch, tmp_path):
+    """They ask their last question at its time, and stay on the line until their minutes
+    are used up."""
+    monkeypatch.setattr("app.api.routes.live.CallGuard", partial(
+        CallGuard, tick=0.01, quiet=0.05, tail=0.01, after_goodbye=0.2))
+    until = {"G12": 2.5} | {f"G{i}": 0.0 for i in range(13, 18)}
+    talk = replace(talks.AGAIN, week_s=37, lines=tuple(replace(
+        x, not_before=3.0 if x.not_before else 0.0, not_after=until.get(x.name, x.not_after))
+        for x in talks.AGAIN.lines))
+    run, _ = played(talk, tmp_path, {k: v for k, v in NOW_RIGHT.items() if k},
+                    min_call_seconds=1)
+    assert run["route_error"] is None and run["closed"]["reason"] == "allowance"
+    names = [x["name"] for x in run["lines"]]
+    assert names == [f"G{i}" for i in range(1, 7)] + ["GC"] + [
+        f"G{i}" for i in range(7, 13)] + [talks.HOW_LONG]  # the later ones were left out
+    assert run["lines"][-1]["start"] >= 3.0 and run["closed"]["at"] < 10
+    assert run["lines"][-2]["start"] < 2.9  # and nobody waits with one before it
+    assert run["week_s"] == 37 and counted(run).failed == 0
+
+
 def test_more_than_the_answer_is_not_exactly_the_answer():
     taps = [{"want": "words", "at": 10.0, "before": "H2", "id": 2, "came": 12.0,
              "keywords": [], "answers": [{"de": "Ich koche gern.", "gloss": None}]},
@@ -584,10 +675,12 @@ def test_how_much_slower_he_is():
 def test_the_price_comes_first(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(talks, "voiced", lambda talk, say, folder: talks.sound(say, tone(900, 20)))
     monkeypatch.setattr(suite, "get_settings", settings)
-    args = suite.arguments().parse_args(["--out", str(tmp_path / "x"), "--talks", "pauses,jobs"])
+    args = suite.arguments().parse_args(
+        ["--out", str(tmp_path / "x"), "--talks", "pauses,jobs,again"])
     assert asyncio.run(suite.main(args)) == 0
     said = capsys.readouterr().out
-    assert "2 talks" in said and "$" in said and "Nothing has run" in said
+    assert "3 talks" in said and "$" in said and "Nothing has run" in said
+    assert "about 4.0 min" in said  # as long as the week's minutes, whatever is said
     assert not (tmp_path / "x").exists()
 
 

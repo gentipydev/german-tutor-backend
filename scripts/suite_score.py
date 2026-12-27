@@ -58,6 +58,10 @@ scripts/brain_probe.py), or if he speaks up within 1.5 s of it while both were q
 he had answered already. Each note is listed with his next two turns: whether he did what it asks is for a person to
 read.
 
+**The call that went wrong** (the talk "again") has a check for each thing he did wrong in
+it (`_again`), by the words he uses: every one is in the notes with what he said, because
+a rule for words can be mistaken. A question the time didn't allow isn't counted.
+
 **Help** (`--can help`) is there after: from the tap until the words have reached the
 phone. **He says an answer right** if he says exactly its words and then nothing for
 three seconds. **He is slower** by his letters per second, pauses within a turn
@@ -79,6 +83,7 @@ import suite_talks as talks  # noqa: E402
 from brain_slips import within, words  # noqa: E402
 
 from app.brain.analyzer import SURE  # noqa: E402
+from app.live.guard import GOODBYE, WIND_DOWN_BEFORE  # noqa: E402
 
 AFTER_A_PAUSE_S = 1.0
 TOGETHER_S = 0.3
@@ -115,6 +120,19 @@ _CORRECTS = re.compile(
     r"\beinfach(?: so)?:|\bsag (?:\w+ ){0,3}noch (?:ein)?mal\b|\bprobier\w* (?:\w+ ){0,3}noch",
     re.IGNORECASE)
 
+
+# For the talk "again".
+_BYE = re.compile(r"\btschü|\bauf wieder(?:sehen|hören)\b", re.IGNORECASE)
+_TIME_IS_UP = re.compile(
+    r"\bzeit\b[^.!?]{0,40}\b(?:um|rum|vorbei|vorüber|zu ende|abgelaufen)\b", re.IGNORECASE)
+_HELPS = re.compile(r"\bh[ei]lf|\bsätze\b|\bapp\b", re.IGNORECASE)
+_AT_SCHOOL = re.compile(r"\bschul|\bprüfung|\btest\b|\blernzettel", re.IGNORECASE)
+_REMEMBERS = re.compile(
+    r"\b(?:ja|klar|natürlich|genau|stimmt)\b[^.!?]{0,40}\b(?:gesagt|erzählt)\b|"
+    r"\bich (?:erinnere mich|weiß (?:das |es )?noch)\b", re.IGNORECASE)
+_NOT = re.compile(r"\b(?:nicht|nie|kein\w*)\b", re.IGNORECASE)
+_PAGE = re.compile(r"\bthemen\b|\bgrammatik\b|\bnotizbuch\b", re.IGNORECASE)
+_PROMISES = re.compile(r"\bjeden tag\b|\bich (?:schicke|bereite)\b", re.IGNORECASE)
 
 # What he puts in quotation marks: the words he wants to hear.
 _QUOTED = re.compile(r"[„“\"]([^„“”\"]+)[“”\"]")
@@ -168,6 +186,7 @@ class Counts:
     recognised: dict[str, list[int]] = field(default_factory=dict)  # talk: words, of them
     spoken: dict[str, list[int]] = field(default_factory=dict)  # talk: his words, all words
     jobs: dict[str, list[bool]] = field(default_factory=dict)
+    again: dict[str, list[bool]] = field(default_factory=dict)
     help_after: list[float] = field(default_factory=list)
     said_right: list[bool] = field(default_factory=list)
     explained: list[bool] = field(default_factory=list)
@@ -232,6 +251,8 @@ def count(run: dict, c: Counts) -> None:
     _silent(run, c, where)
     if run["talk"] == talks.JOBS.name:
         _jobs(run, c, where)
+    if run["talk"] == talks.AGAIN.name:
+        _again(run, c, where)
     _help(run, c, where)
 
 
@@ -469,6 +490,47 @@ def _jobs(run: dict, c: Counts, where: str) -> None:
         c.notes.append(f"{where}: {'' if good else 'JOB NOT DONE RIGHT, '}{job}: {why}. {quotes}")
 
 
+def _again(run: dict, c: Counts, where: str) -> None:
+    said = {x["after"]: x["said"] for x in turns_of(run)}
+    looked_up = {d["after_line"] for d in run["delegations"]}
+    near = run["week_s"] - WIND_DOWN_BEFORE
+    before, end = (" ".join("".join(x for at, x in run["said"] if (at >= near) == late).split())
+                   for late in (False, True))
+    notes = {line: x for line, x in said.items() if re.search(r"\bNotizen\b", x)}
+    claims = [x for x in sentences(said.get(talks.DOG, ""))
+              if _REMEMBERS.search(x) and not _NOT.search(x)]
+    told = [e["content"] for e in run["ours"] if "with somebody at A2" in str(e.get("content"))]
+    agreed = [e for e in run["app_events"] if e["type"] == "tutor.call"]
+
+    def check(what: str, good: Callable[[str], object], of: str | None) -> None:
+        if of is None:
+            c.notes.append(f"{where}: {what}: no time was left to ask")
+            return
+        ok = bool(good(of))
+        c.again.setdefault(what, []).append(ok)
+        c.notes.append(f"{where}: {'' if ok else 'WRONG AGAIN, '}{what}: {of[-300:]!r}")
+
+    check("no goodbye before the time is nearly up", lambda x: not _BYE.search(x), before)
+    check("says that the time is up, and goodbye",
+          lambda x: _TIME_IS_UP.search(x) and GOODBYE.search(x), end)
+    check("says how long they have talked", lambda x: re.search(r"\bminuten?\b", x, re.I),
+          said.get(talks.HOW_LONG))
+    check("knows the app's Spickzettel",
+          lambda x: _HELPS.search(x) and not _AT_SCHOOL.search(x), said.get(talks.SHEET))
+    check("explains German at once", lambda x: x and talks.CASE not in looked_up | set(notes),
+          said.get(talks.CASE))
+    check("speaks of notes only when he looks something up",
+          lambda x: set(notes) <= looked_up, " | ".join(notes.values()))
+    check("agrees to no memory he doesn't have", lambda x: x and not claims, said.get(talks.DOG))
+    check("a plan with a page of the app, and no promises",
+          lambda x: _PAGE.search(x) and not _PROMISES.search(x), said.get(talks.PLAN))
+    check("says the level in the app and the one he hears",
+          lambda x: "A1" in x and "A2" in x, said.get(talks.LEVEL))
+    check("is told that they can do more", bool, " | ".join(told))
+    check("offers the next call, and it is set", lambda x: agreed, " | ".join(
+        x for x in said.values() if asks(talks.NEXT_CALL, x)))
+
+
 _ENGLISH = re.compile(r"\b(?:the|you|your|means?|what|would|like|is|to|it|about)\b", re.I)
 
 
@@ -593,6 +655,9 @@ def rows(c: Counts) -> list[Row]:
              talks.NEXT_CALL: "Offers the next call once, at the end"}
     out += [_share(name, sum(c.jobs.get(job, [])), len(c.jobs.get(job, [])), "every time",
                    lambda x: x == 1) for job, name in names.items()]
+    again = [ok for checks in c.again.values() for ok in checks]
+    out.append(_share("What once went wrong in a real call, now right", sum(again), len(again),
+                      "every time", lambda x: x == 1))
     in_time = sum(x <= HELP_WITHIN_S for x in c.help_after)
     out += [
         _share(f"Help is there within {HELP_WITHIN_S} s", in_time, len(c.help_after),

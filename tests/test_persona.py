@@ -4,6 +4,7 @@ from uuid import uuid4
 import pytest
 
 from app.learners.schemas import (
+    SPOKE_AT,
     CefrLevel,
     Corrections,
     Exam,
@@ -19,7 +20,7 @@ from app.learners.schemas import (
 )
 from app.live.relay import session_start
 from app.topics.content import topics as authored
-from app.tutor.persona import greeting_for, instructions_for
+from app.tutor.persona import greeting_for, instructions_for, starts_at
 from tests.conftest import settings
 
 
@@ -268,8 +269,15 @@ def test_with_the_backend_he_delegates_for_records_only():
     assert "Delegation policy:" in on
     assert "Learner records: how the learner is doing" in on
     assert "remember, save or note a word" in on
-    assert "how a grammar\n  rule works. Explain it yourself." in on
-    assert "never mention a backend" in on and "You may say you checked\nyour notes" in on
+    flat = " ".join(on.split())
+    # A question about German, his plan or the app got "Ich schaue kurz in meine Notizen".
+    assert ("which form is right, or how a grammar rule works. Explain it yourself, at "
+            "once.") in flat
+    assert "about you, about the app, or what your plan is. Answer that yourself, at once." in flat
+    assert ("Only when you delegate may you say that you are looking in your notes, never "
+            "before an answer of your own. Never mention a backend") in flat
+    # The guard's notes about the time are not for "later, when they fit".
+    assert flat.count("Only a note about the time is for your very next turn.") == 1
     assert "Never delegate" not in on
     off = instructions_for(learner())
     assert "Never delegate to a backend; answer everything yourself." in off
@@ -397,6 +405,96 @@ def test_placement_hint_while_it_matches_their_level():
     ):
         text = instructions_for(learner(level=CefrLevel.A1, preferences=prefs))
         assert "placement check" not in text
+
+
+# ---- The level is where he starts --------------------------------------------------------
+
+def spoke(level: str | None, **kw) -> History:
+    notes = "Ask about her new job."
+    return History(sessions=1, last_notes=(
+        f"{notes} {SPOKE_AT.format(level=level)}" if level else notes), **kw)
+
+
+def test_the_level_is_where_he_starts_and_not_where_he_stays():
+    """A learner at A1 said that it was easy, and he went on asking how they were: he had been
+    told to keep his German at A1."""
+    for level in (CefrLevel.A1, CefrLevel.A2, CefrLevel.B1, CefrLevel.B2):
+        text = instructions_for(learner(level=level))
+        assert "Keep your German at this level" not in text
+        assert "Start there. Then go by what you hear, not by the label." in text
+        assert "say that it is too easy, go one step up at once and stay there" in text
+        assert "When they get lost, go a step back down." in text
+        assert "Never practise what they can already say." in text
+    beginner = instructions_for(learner(level=CefrLevel.A0))
+    assert "single words" in beginner
+    assert ("When they manage more than that, go one step up: short whole sentences, and "
+            "less English.") in beginner
+
+
+@pytest.mark.parametrize(("own", "last_time", "start"), [
+    ("A1", "A2", "A2"), ("A1", "B1", "A2"), ("A1", "C1", "A2"), ("A1", "A1", "A1"),
+    ("A2", "A1", "A1"), ("B1", "A1", "A2"), ("A0", "A1", "A1"), ("A1", "A0", "A0"),
+    ("A0", "A0", "A0"), ("C2", "C2", "C2"), ("C2", "B1", "C1"), ("A1", None, "A1")])
+def test_he_starts_where_they_spoke_last_time_but_one_step_away_at_most(own, last_time, start):
+    mia = learner(level=CefrLevel(own), level_source=LevelSource.SELF_REPORTED)
+    assert starts_at(mia, spoke(last_time)) == start
+    text = instructions_for(mia, spoke(last_time), NOW)
+    # Their level is theirs: he hears it as they gave it.
+    assert f"level is {own} (CEFR" in text or f"beginner ({own}" in text
+    assert (f"Last time they spoke more like {start}: start there." in text) == (own != start)
+
+
+def test_what_he_works_on_follows_and_the_old_check_is_forgotten():
+    mia = learner(level=CefrLevel.A1, preferences=Preferences(placement=Placement(
+        status=PlacementStatus.DONE, estimate=CefrLevel.A1, self_level=CefrLevel.A1)))
+    first, second = instructions_for(mia), instructions_for(mia, spoke("A2"), NOW)
+    assert "build on their basics" in first and "placement check" in first
+    assert "work in whole sentences" in second and "placement check" not in second
+
+
+def test_a_role_play_stays_at_the_units_level():
+    text = instructions_for(learner(level=CefrLevel.A1), spoke("A2"), NOW,
+                            topic=unit_of(CefrLevel.A1), mission=True)
+    assert "Keep your German at this level." in text and "go one step up" not in text
+    assert "Last time they spoke" not in text
+
+
+# ---- What he knows of the app, and of them ---------------------------------------------------
+
+@pytest.mark.parametrize("level", list(CefrLevel))
+def test_he_knows_the_app_he_is_in(level):
+    """He explained the Spickzettel of a school, and that this was "ein Lernzettel"."""
+    text = " ".join(instructions_for(learner(level=level)).split())
+    assert '"Spickzettel" (in newer versions "Hilfe") is a button' in text
+    assert "not what the word means at school" in text
+    assert '"Themen"' in text and '"Notizbuch"' in text
+    # Only who has the course has its Grammatik page.
+    assert ('"Grammatik"' in text) == (level in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2))
+    assert "Never promise to send, prepare or practise anything between your calls" in text
+    assert "You can't see a clock." in text
+
+
+def test_the_next_call_is_the_only_thing_he_can_arrange():
+    only = "you can only arrange the next one"
+    assert only in instructions_for(learner(), backend=True, calls=True)
+    assert only not in instructions_for(learner(), backend=True)
+    assert only not in instructions_for(learner(), calls=True)  # nobody sets it
+
+
+def test_in_a_role_play_he_knows_the_spickzettel_alone():
+    text = instructions_for(learner(level=CefrLevel.A1), topic=unit_of(CefrLevel.A1), mission=True)
+    assert '"Spickzettel"' in text
+    assert "Between your calls" not in text and "don't agree" not in text
+
+
+def test_he_never_agrees_to_a_memory_he_does_not_have():
+    """He said yes, they had told him so in the level check: they hadn't, and the check
+    doesn't ask it."""
+    text = " ".join(instructions_for(learner(preferences=Preferences(placement=Placement(
+        status=PlacementStatus.DONE, estimate=CefrLevel.A1, self_level=CefrLevel.A1)),
+        level=CefrLevel.A1)).split())
+    assert "which you don't find in it, don't agree: say kindly that you don't know it" in text
+    assert "they told you nothing about themselves there" in text
 
 
 # ---- Rules that don't contradict each other (the audit of 2026-12-22, item 5) ----

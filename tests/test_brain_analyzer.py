@@ -190,6 +190,11 @@ def test_the_transcript_is_marked_as_data():
     assert call["effort"] == "low" and call["model"] == "gpt-6-luna"
     assert "Judge only the LEARNER's German" in call["instructions"]
     assert "- word_order.verb_second: the verb comes second" in call["instructions"]
+    # With no signs to go by, 30 of 33 answers of a learner beyond A1 were "at" A1.
+    asked = " ".join(call["instructions"].split())
+    assert "something harder that they try counts, even if it goes wrong" in asked
+    assert 'A2: clauses with "weil", "dass" or "wenn", the perfect tense' in asked
+    assert "unclear: only a word or two, a set phrase" in asked
     assert call["instructions"].endswith(
         "The learner: level A2, native language unknown, explanations in English.")
     assert call["input"].startswith("KNOWN: gender.noun\n<exchange>\n")

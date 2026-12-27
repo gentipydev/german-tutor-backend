@@ -44,10 +44,11 @@ class LiveBrain(Protocol):
 
 # ---- What a brain says to GPT-Live ------------------------------------------
 
-# The answer when there's nothing the backend can add.
+# The answer when there's nothing the backend can add. ("Ich schaue kurz in meine
+# Notizen", he said to "unter dir oder unter dich?".)
 NOTHING_TO_LOOK_UP = (
     "There is nothing to look up for this. Answer the learner yourself, as you "
-    "normally would."
+    "normally would, without mentioning any notes."
 )
 # The same as silent context that asks him to speak (the other fallback).
 REPLY_YOURSELF = "Answer the learner's question yourself. Reply aloud now."

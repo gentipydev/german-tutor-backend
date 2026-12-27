@@ -2,8 +2,8 @@
 through the real route, instructions, relay and brain, to the real GPT-Live.
 
 The phone does what the app does: it can come back to a call after its connection
-broke (`can_resume`), it can set the tutor's next call (`can_call`), and it can
-show help (`--can help`). What
+broke (`can_resume`), it can set the tutor's next call (`can_call`), it can show help
+(`--can help`), and it hears why a call ends (`call.end`). What
 happened is written down as it was, with times, in OUT/<talk>_<n>/run.json;
 scripts/suite_score.py makes the numbers of it."""
 
@@ -128,8 +128,9 @@ class Phone:
     def __init__(self, sounds: Sequence[talks.Sound], t: Seen,
                  writes: Callable[[talks.Sound], Awaitable[talks.Sound]] | None = None,
                  voice: Callable[[talks.Say], talks.Sound] | None = None,
-                 can_help: bool = False) -> None:
+                 can_help: bool = False, stays: bool = False) -> None:
         self.t = t
+        self.stays = stays  # after the last line too: the server ends the call
         self.voice = voice  # makes the sound of an answer that they read out
         self.can_help = can_help
         self.taps: list[dict] = []
@@ -168,6 +169,8 @@ class Phone:
             self._sound_at = now
         if '"tutor.help"' in raw:
             self._help_came(json.loads(raw))
+        if '"call.end"' in raw:  # (GPT-Live's own "closed" never comes then)
+            self.t.closed = {"reason": json.loads(raw)["reason"], "at": self.t.now()}
 
     # ---- What it says ----------------------------------------------------------
 
@@ -244,9 +247,17 @@ class Phone:
 
     def _ready_to_speak(self) -> bool:
         if self._stuck is None:
+            if self._writing is not None:
+                return self._turn_is_ours()
+            while self.script and self.t.now() > self.script[0].say.not_after:
+                self.script.pop(0)
             following = self.script[0].say if self.script else None
             if following is not None and following.taps and self.can_help:
                 return False  # (they tap first)
+            nothing_yet = (self.stays if following is None
+                           else self.t.now() < following.not_before)
+            if nothing_yet and self._answer() is None:
+                return False
             return self._turn_is_ours()
         if self._to_tap:
             return False
@@ -311,13 +322,15 @@ class Phone:
         """The next of the script; first the answer to something he has just asked."""
         if self._stuck is not None:
             return self._read_out()
-        since = self.t.lines[-1]["start"] if self.t.lines else 0.0
-        said = self.t.said_since(since)
-        for s in self.answers:
-            if asks(s.say.answers, said):
-                self.answers.remove(s)
-                return s
+        if (answer := self._answer()) is not None:
+            self.answers.remove(answer)
+            return answer
         return self.script.pop(0) if self.script else None
+
+    def _answer(self) -> talks.Sound | None:
+        """What they answer to a question he has asked since their last line."""
+        said = self.t.said_since(self.t.lines[-1]["start"] if self.t.lines else 0.0)
+        return next((s for s in self.answers if asks(s.say.answers, said)), None)
 
     def _turn_is_ours(self) -> bool:
         t = self.t.now()
@@ -398,7 +411,9 @@ async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path
     folder.mkdir(parents=True, exist_ok=True)
     settings = settings.model_copy(update={
         "live_debug_log": str((folder / "gpt.log").resolve()), "live_debug_audio": True,
-        "brain_enabled": True, "free_weekly_live_seconds": 7 * 24 * 3600})
+        "brain_enabled": True,
+        "free_weekly_live_seconds": talk.week_s or 7 * 24 * 3600,
+        "brain_whispers": settings.brain_whispers or talk.week_s is not None})
     if can and hasattr(settings, "features"):  # what the phone can show is switched on
         settings = settings.model_copy(update={
             "features": [*settings.features, *can.split(",")]})
@@ -418,7 +433,7 @@ async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path
             return sound
 
     phone = Phone(sounds, t, writes if voice is not None else None, voice,
-                  can_help="help" in can.split(","))
+                  can_help="help" in can.split(","), stays=talk.week_s is not None)
     learner, memories, history = learner_of(talk, tutor)
     made: list = []
 
@@ -461,6 +476,7 @@ async def one_talk(talk: talks.Talk, sounds: Sequence[talks.Sound], folder: Path
         "ahead_s": round(t.ahead, 2),
         "said": [(round(at, 2), x) for at, x in t.tutor_text],
         "app_events": t.app_events, "taps": phone.taps, "stalls": phone.stalls,
+        "week_s": talk.week_s,
         "text_models": {"calls": texts.calls,
                         "cost_usd": {k: round(v, 5) for k, v in texts.cost.items()}},
     }

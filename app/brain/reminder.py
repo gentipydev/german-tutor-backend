@@ -10,7 +10,7 @@ done:
   hasn't. Not if the learner has brought it up, nor if the notes from last time are
   about it already;
 - the next call: when the learner begins to say goodbye. (The end of a call's time has
-  a note of its own, `OFFER_CALL` in app/live/guard.py.)
+  notes of its own, `offer_note` in app/live/guard.py.)
 
 Rules only, no model. A note says what is open, never "say this now": he finishes his
 thought first. None in a role play. It is an extra of its own, `reminder`
@@ -21,6 +21,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from app.brain.base import thinking
+from app.brain.next_call import offers_a_call
 from app.live.extras import Extra, Moment
 from app.sessions.transcript import Turn
 from app.tutor.persona import exam_soon
@@ -33,10 +34,6 @@ if TYPE_CHECKING:
 _EXAM = re.compile(
     r"\bprüfung|\bexam(?:s|en|ens)?\b|\b(?:dtz|goethe|telc|testdaf|ösd|dsh)\b|"
     r"\b(?:deutsch|sprach|b1|b2|c1)-?test\b|\bzertifikat", re.IGNORECASE)
-# He offers another call, or says when it is.
-_NEXT = re.compile(
-    r"\banruf|\bruf\w* (?:\w+ ){0,4}an\b|\btelefonier|\bnächste[nrs]? (?:gespräch|call)|"
-    r"\bwieder (?:sprechen|hören|reden|treffen)", re.IGNORECASE)
 # The learner is about to go. A plain "Tschüss" isn't in it: then it is too late.
 _LEAVING = re.compile(
     r"\bmuss (?:\w+ ){0,3}(?:los|gehen|weg|aufhören|schluss machen)\b|\bbis (?:bald|morgen|"
@@ -103,10 +100,11 @@ class Reminder:
         if self.exam and _EXAM.search(now.text):
             self.exam = None  # one of them has brought it up
         if self.next_call and (self.brain.next_call is not None or (
-                now.speaker == "tutor" and _NEXT.search(now.text))):
+                now.speaker == "tutor" and offers_a_call(now.text))):
             self.next_call = False
-        # (While something is looked up a note would cancel his "Moment".)
-        if self.brain.desk is None or self.brain.desk.busy:
+        # (While something is looked up a note would cancel his "Moment"; at the very end
+        # the guard has told him how to end the call.)
+        if self.brain.desk is None or self.brain.desk.busy or self.brain.nearly_over:
             return
         spoken = sum(t.speaker == "learner" for t in self.brain.turns) + (
             now.speaker == "learner" and now not in self.brain.turns)
