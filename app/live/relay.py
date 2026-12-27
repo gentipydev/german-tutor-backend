@@ -54,6 +54,7 @@ from app.tutor.persona import (
     scripted_for,
 )
 from app.tutor.registry import Tutor
+from app.watch.ear import heard
 
 log = logging.getLogger(__name__)
 
@@ -217,7 +218,7 @@ async def relay(
     Without a brain, a `FallbackBrain` answers delegations."""
     brain = brain if brain is not None else FallbackBrain()
     key = settings.openai_api_key.get_secret_value()
-    debug = LiveDebugLog.for_session(settings)
+    debug = heard(LiveDebugLog.for_session(settings))
     debug.opened(settings.live_endpoint, start)
     try:
         async with websockets.connect(

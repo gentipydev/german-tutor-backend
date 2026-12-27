@@ -120,6 +120,20 @@ class Settings(BaseSettings):
     # The speaking exams (app/exam/).
     # Our own numbers, and what is bought (app/numbers/, app/shop/).
     # The sound of what a learner said (app/hearing/).
+    # Watching a call while it runs (app/watch/): /watch in a browser, with this
+    # key. Without it nothing is watched, and the page isn't there.
+    watch_key: SecretStr | None = None
+    # Whose calls: those of ADMIN_USER_IDS, or everybody's.
+    watch_everyone: bool = False
+    # A folder that keeps them, with both voices (WATCH_AUDIO); without one, the
+    # last 20 stay in the server's memory.
+    watch_dir: str | None = None
+    watch_audio: bool = True
+    # A small model's opinion on every answer of the tutor's (about 1.5 cents for
+    # ten minutes). It can be switched on the page as well.
+    watch_judge: bool = False
+    # What this server is called on the page.
+    watch_name: str = "the server"
 
     @field_validator("live_voices", mode="before")
     @classmethod
@@ -158,7 +172,8 @@ class Settings(BaseSettings):
             raise ValueError("a Sprechzeit lasts at least 30 seconds")
         return v
 
-    @field_validator("live_ack_delay_ms", "keep_transcripts_days", mode="before")
+    @field_validator("live_ack_delay_ms", "keep_transcripts_days", "watch_key", "watch_dir",
+                     mode="before")
     @classmethod
     def _empty_is_none(cls, v: object) -> object:
         if isinstance(v, str) and not v.strip():

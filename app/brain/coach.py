@@ -101,6 +101,27 @@ def next_whisper(
     return None
 
 
+def why_silent(a: Analysis, *, learner: Learner, state: CoachState, now: float,
+               rules: CoachRules = CoachRules()) -> str:
+    """Why `next_whisper` had nothing to say about a mistake, for whoever watches the call
+    (app/watch/). Empty: there was no sure one."""
+    if not a.sure:
+        return ""
+    m = a.sure[0]
+    if m.tutor_corrected:
+        return "{tutor} has corrected it already"
+    if learner.level == CefrLevel.A0 or m.key == OTHER or not worth_pointing_out(
+            m.key, learner.level):
+        return f"too small to matter at {learner.level}"
+    if state.sent >= rules.per_session:
+        return f"all {rules.per_session} notes of this call are used"
+    if state.last_at is not None and now - state.last_at < rules.gap:
+        return f"the last note was less than {rules.gap:.0f} s ago"
+    if state.by_pattern.get(m.key):
+        return "{tutor} has had a note about this already"
+    return "it was the first time; a note comes when it happens again"
+
+
 def _worth_it(m: Mistake, learner: Learner, memory: LearnerMemory, today: Today,
               state: CoachState, now: float, rules: CoachRules) -> bool:
     if m.key == OTHER or m.tutor_corrected or not worth_pointing_out(m.key, learner.level):

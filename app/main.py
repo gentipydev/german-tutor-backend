@@ -48,6 +48,9 @@ from app.live.running import get_running_calls
 from app.pieces.service import Ticker, check_forever, checker_for
 from app.pieces.store import get_piece_store
 from app.sessions.forget import forget_forever, get_transcripts
+from app.watch import routes as watch
+from app.watch.calls import Troubles, get_watched_calls
+from app.watch.seen import SeenRequests
 
 log = logging.getLogger(__name__)
 
@@ -56,10 +59,10 @@ log = logging.getLogger(__name__)
 DRAIN_SECONDS = 20
 
 
-def _when_told_to_stop(do: Callable[[], None]) -> None:
+def _when_told_to_stop(do: Callable[[], None], how: signal.Signals = signal.SIGTERM) -> None:
     """Calls `do` as soon as the server is told to stop (a deploy). The end of
     the lifespan is too late: it only comes when every route is through."""
-    uvicorns = signal.getsignal(signal.SIGTERM)
+    uvicorns = signal.getsignal(how)
     if not callable(uvicorns):
         return
     loop = asyncio.get_running_loop()
@@ -69,13 +72,22 @@ def _when_told_to_stop(do: Callable[[], None]) -> None:
         uvicorns(number, frame)
 
     with contextlib.suppress(ValueError):  # not in the main thread: a test
-        signal.signal(signal.SIGTERM, stop)
+        signal.signal(how, stop)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     settings = app.dependency_overrides.get(get_settings, get_settings)()
     _when_told_to_stop(app.dependency_overrides.get(get_running_calls, get_running_calls)().stop)
+    watched = app.dependency_overrides.get(get_watched_calls, get_watched_calls)()
+    troubles = Troubles(watched) if settings.watch_key is not None else None
+    if troubles is not None:
+        # (uvicorn's log keeps to itself: what broke in a route is only there.)
+        for name in ("", "uvicorn"):
+            logging.getLogger(name).addHandler(troubles)
+        # A page that is open would hold up the end of the server, also after Ctrl-C.
+        for how in (signal.SIGTERM, signal.SIGINT):
+            _when_told_to_stop(watched.stop, how)
     sweeper = None
     if settings.brain_enabled:
         repo = app.dependency_overrides.get(get_memory_repo, get_memory_repo)()
@@ -119,6 +131,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
             with contextlib.suppress(asyncio.CancelledError):
                 await task
     await get_jobs().drain(DRAIN_SECONDS)
+    await watched.finish()
+    if troubles is not None:
+        for name in ("", "uvicorn"):
+            logging.getLogger(name).removeHandler(troubles)
     await dispose_engine()
 
 
@@ -138,7 +154,9 @@ def create_app() -> FastAPI:
     # Around it, so that an ETag is always that of the plain answer: a set of
     # content is a fifth of its size on the way to a phone.
     app.add_middleware(GZipMiddleware, minimum_size=2048, compresslevel=6)
+    app.add_middleware(SeenRequests, calls=get_watched_calls())
     app.include_router(health.router)
+    app.include_router(watch.router)
     app.include_router(client_config.router, prefix="/v1")
     app.include_router(me.router, prefix="/v1")
     app.include_router(live.router, prefix="/v1")

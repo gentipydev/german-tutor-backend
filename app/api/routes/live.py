@@ -1,6 +1,7 @@
 import asyncio
 import json
 import logging
+import time
 from collections.abc import Awaitable
 from contextlib import suppress
 from dataclasses import replace
@@ -54,6 +55,8 @@ from app.sessions.recorder import (
 from app.topics.repository import TopicRepository, get_topic_repo
 from app.topics.schemas import TOPIC_ID, TopicContent
 from app.tutor.registry import tutor_named
+from app.watch.calls import WatchedCalls, get_watched_calls
+from app.watch.reports import report
 
 router = APIRouter(tags=["live"])
 log = logging.getLogger(__name__)
@@ -84,6 +87,7 @@ async def live(
     calls: Annotated[CallLog, Depends(get_call_log)],
     running: Annotated[RunningCalls, Depends(get_running_calls)],
     extras: Annotated[Extras, Depends(get_extras)] = (),
+    watched_calls: Annotated[WatchedCalls | None, Depends(get_watched_calls)] = None,
     tutor: str | None = None,
     topic: str | None = None,
     mode: str | None = None,
@@ -132,7 +136,10 @@ async def live(
     (`CallSpec.can`); `can_call=1` is the first app's way to say `call`. What a
     feature adds to a call is in app/live/extras.py; `?play=exam&item=dtz.1` asks
     one for a conversation with a script of its own (`Play`), and an extra this
-    server doesn't have, or can't read in time, gives the usual one."""
+    server doesn't have, or can't read in time, gives the usual one.
+
+    **A watched call** (app/watch/): the app is told so (`call.watch`), and one that
+    knows it says from then on what happens on the phone (`call.log`)."""
     if resume is not None:
         await _come_back(websocket, running.find(learner.id, resume), away)
         return
@@ -141,6 +148,8 @@ async def live(
         learner = learner.model_copy(update={
             "preferences": learner.preferences.model_copy(update={"tutor": on_screen.id}),
         })
+    watched = (watched_calls.begin(settings, learner, websocket.headers)
+               if watched_calls is not None else None)
     extras = [e for e in extras if is_on(e.name, settings, learner)]
     history, memory, on_topic, *brought = await asyncio.gather(
         _load("session history", learners.history(learner.id), History(loaded=False)),
@@ -158,6 +167,8 @@ async def live(
                                            datetime.now(UTC)), item)
     seconds = call.play.seconds if call.play else None
     start = session_start(settings, learner, history, memory, call=call, extras=extras)
+    report("prompt", lambda: {"text": start["session"]["instructions"],
+                              "first": start["session"]["input"][0]["content"][0]["text"]})
     topic_id = call.topic.id if call.topic else None
     row = session_row(learner, start, topic_id=topic_id, mode=call.mode,
                       review=settings.brain_enabled)
@@ -183,6 +194,13 @@ async def live(
     recorder = recorders(learner, start, call=CallMeta(
         topic_id=topic_id, mode=call.mode, limit_seconds=plan.limit_seconds,
         session_id=row["id"] if late else opened.session_id, opening=late))
+    offer_call = "call" in call.can and history.offer_call
+    report("call", lambda: {
+        "session": recorder.session_id, "mode": call.mode, "topic": topic_id,
+        "limit": plan.limit_seconds, "ends_by": plan.ends_by, "can": sorted(call.can),
+        "offers": offer_call, "sessions": history.sessions if history.loaded else None,
+        "brain": settings.brain_enabled, "saves": recorder.session_id is not None,
+        "features": [e.name for e in extras], "model": row["model"], "voice": row["voice"]})
     reason = "error"
     guard: CallGuard | None = None
     brain: LiveBrain = FallbackBrain()
@@ -191,6 +209,8 @@ async def live(
         await websocket.accept()
         carrying = asyncio.create_task(line.carry(websocket))
         await recorder.start(replaced.set)
+        if watched is not None:
+            await _tell(line, {"type": "call.watch"})
         if line.within:
             await _tell(line, {"type": "call.line", "id": line.id, "within": line.within})
         if plan.limited or call.scripted:
@@ -201,7 +221,7 @@ async def live(
         brain = _brain_for(brains, learner, history, memory, recorder, call, next_calls,
                            extras)
         # A call with limits has its guard; a mission has one too, for its result.
-        guard = (CallGuard(plan, offer_call="call" in call.can and history.offer_call)
+        guard = (CallGuard(plan, offer_call=offer_call)
                  if plan.limited or call.scripted else None)
         reason = await relay(line, settings, start, recorder.observe, brain=brain,
                              guard=guard, replaced=replaced)
@@ -211,6 +231,7 @@ async def live(
         log.exception("live session failed")
         await _tell(line, CALL_FAILED)
     finally:
+        report("result", reason=reason)
         running.ended(learner.id, replaced)
         result = _result(call, guard)
         # Shielded so the session is closed off, and its review started, even
@@ -252,12 +273,16 @@ async def _come_back(websocket: WebSocket, line: Line | None, away: float) -> No
 async def _load(what: str, loading: Awaitable[T], fallback: T) -> T:
     """Their records, or `fallback` if they can't be read in time: a slow
     or broken database never stops a conversation."""
+    began = time.monotonic()
     try:
-        return await asyncio.wait_for(loading, LOAD_TIMEOUT)
-    except Exception:
+        loaded = await asyncio.wait_for(loading, LOAD_TIMEOUT)
+    except Exception as e:
         log.warning("could not load the learner's %s; starting without", what,
                     exc_info=True)
+        report("load", what=what, ok=False, s=time.monotonic() - began, error=repr(e))
         return fallback
+    report("load", what=what, ok=True, s=time.monotonic() - began)
+    return loaded
 
 
 async def _nothing() -> LearnerMemory | None:
@@ -275,6 +300,7 @@ async def _topic_named(topic: str | None, content: ContentCache,
 async def _refuse(websocket: WebSocket, allowance: Allowance) -> None:
     """The week's live minutes are used up: said calmly, as a message the app
     knows (never an error), and closed."""
+    report("refusal", left=allowance.left_seconds)
     await websocket.accept()
     await websocket.send_json({"type": "call.refused", "reason": "allowance",
                                "allowance": allowance.model_dump(mode="json")})
@@ -287,6 +313,7 @@ async def _hang_up(websocket: WebSocket) -> None:
 
 
 async def _tell(line: Line, event: dict) -> None:
+    report("out", event=event)
     await line.send_text(json.dumps(event, ensure_ascii=False))
 
 
@@ -357,3 +384,5 @@ async def _close_off(brain: LiveBrain, recorder: Recorder, reason: str,
             reviews(recorder.session_id)
         except Exception:
             log.exception("could not start the session's review")
+    else:
+        report("review", state="none")

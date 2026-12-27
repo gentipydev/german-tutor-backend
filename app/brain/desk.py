@@ -41,6 +41,7 @@ from app.learners.languages import language_name
 from app.learners.schemas import History, Learner, LevelSource, next_level
 from app.sessions.transcript import Turn
 from app.tutor.registry import NICO, TUTORS, Tutor
+from app.watch.reports import report
 
 log = logging.getLogger(__name__)
 
@@ -524,6 +525,10 @@ class DelegationDesk:
             if e["delegation_id"] == delegation_id:
                 e["seconds"] = round(now - began, 3)
                 e["content"] = content
+                report("lookup", lambda e=e: {
+                    "id": delegation_id, "intent": e["intent"], "by": e["found_by"],
+                    "s": e["seconds"], "late": bool(e.get("timed_out")),
+                    "failed": bool(e.get("failed"))})
 
     async def on_refusal(self, event_id: str) -> None:
         """GPT-Live refused one of our events. If it was an answer, he would be

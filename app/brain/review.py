@@ -14,6 +14,7 @@ never changed here."""
 import asyncio
 import logging
 import re
+import time
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Annotated, Literal
@@ -43,6 +44,7 @@ from app.live.extras import Extras, get_extras
 from app.say_again.pick import pick
 from app.sessions.transcript import Turn
 from app.tutor.registry import NICO, Tutor
+from app.watch.reports import report
 
 log = logging.getLogger(__name__)
 
@@ -214,6 +216,7 @@ async def review_session(
             # Taken over by a later attempt while this one ran: it folds instead.
             log.warning("review of session %s lost its claim; nothing folded", session_id)
             return "taken"
+        report("kept", lambda: _kept(result, review.level, data.findings))
         log.info("session %s reviewed: %d findings, %d rejected, $%.4f", session_id,
                  len(data.findings), len(result.rejected),
                  r.usage.cost_usd if r.usage else 0.0)
@@ -235,6 +238,18 @@ async def review_session(
         except Exception:  # each by itself
             log.warning("%s after session %s failed", extra.name, session_id, exc_info=True)
     return "done"
+
+
+def _kept(result: ReviewResult, level: str, findings: list[StoredFinding]) -> dict[str, object]:
+    """What this call leaves behind, for whoever watches it (app/watch/)."""
+    slips = {f.id: f.payload or {} for f in findings if f.kind == "mistake"}
+    return {
+        "notes": result.notes, "recap": result.recap_de, "recap_en": result.recap_en,
+        "level": level, "found": len(slips),
+        "taken_back": [f"{slips[i].get('said')} → {slips[i].get('correct')}"
+                       for i in result.rejected if i in slips],
+        "say_again": [s.sentence for s in result.sentences],
+    }
 
 
 async def _set(repo: MemoryRepository, session_id: UUID, status: str) -> None:
@@ -323,10 +338,17 @@ def spawner(repo: MemoryRepository, model: TextModel, settings: Settings,
             jobs: Jobs | None = None, extras: Extras = ()) -> ReviewSpawner:
     jobs = jobs or get_jobs()
 
+    async def review(session_id: UUID) -> None:
+        began, ended = time.monotonic(), "stopped"
+        report("review", state="started")
+        try:
+            ended = await review_session(session_id, repo=repo, model=model,
+                                         settings=settings, extras=extras)
+        finally:
+            report("review", state=ended, s=time.monotonic() - began)
+
     def spawn(session_id: UUID) -> None:
-        jobs.spawn(review_session(session_id, repo=repo, model=model, settings=settings,
-                                  extras=extras),
-                   f"review {session_id}")
+        jobs.spawn(review(session_id), f"review {session_id}")
 
     return spawn
 

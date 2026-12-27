@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Call log</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/watch/files/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/watch/files/page.css">
+  <script type="module" src="/watch/files/page.js"></script>
+</head>
+<body>
+  <noscript>This page needs JavaScript.</noscript>
+
+  <form id="door" class="door" hidden>
+    <img src="/watch/files/icon.svg" width="56" height="56" alt="">
+    <h1>Call log</h1>
+    <label for="key">Key</label>
+    <input id="key" type="password" autocomplete="current-password" required>
+    <button type="submit">Open</button>
+    <p id="door-says" role="alert"></p>
+  </form>
+
+  <div id="app" hidden>
+    <header class="top">
+      <div class="bar">
+        <img src="/watch/files/icon.svg" width="26" height="26" alt="">
+        <span class="name">Call log</span>
+        <span id="server" class="server"></span>
+        <nav>
+          <button id="to-now" type="button">This call</button>
+          <button id="to-list" type="button">Earlier calls</button>
+        </nav>
+      </div>
+      <section id="state" class="state" aria-live="polite">
+        <span class="lamp" aria-hidden="true"></span>
+        <div>
+          <h1 id="headline"></h1>
+          <p id="subline"></p>
+        </div>
+        <div id="tools" class="tools"></div>
+      </section>
+      <figure id="strip" class="strip" hidden>
+        <canvas id="lanes" role="img" aria-label=""></canvas>
+        <figcaption id="tip" class="tip" hidden></figcaption>
+      </figure>
+      <div id="tabs" class="tabs" role="tablist" hidden>
+        <button id="tab-talk" type="button" role="tab" aria-selected="true">Conversation</button>
+        <button id="tab-checks" type="button" role="tab" aria-selected="false">Checks
+          <span id="tab-count"></span></button>
+      </div>
+    </header>
+
+    <main id="call" class="call" hidden>
+      <section id="talk" class="talk" aria-label="The conversation">
+        <div id="turns"></div>
+        <button id="newest" class="newest" type="button" hidden>Newest</button>
+      </section>
+      <aside id="checks" class="checks" aria-label="Checks">
+        <section id="look" class="needs" hidden>
+          <h2>Needs a look</h2>
+          <ol id="marks"></ol>
+        </section>
+        <div id="groups"></div>
+        <section class="second">
+          <label><input id="judge" type="checkbox"> <span>Second opinion by a small AI model</span></label>
+          <p>It reads every answer: is it right, does it fit your level, does it answer you? About
+            1.5 cents for 10 minutes. It can be wrong itself.</p>
+        </section>
+      </aside>
+    </main>
+
+    <main id="idle" class="idle" hidden></main>
+    <main id="list" class="list" hidden></main>
+  </div>
+</body>
+</html>

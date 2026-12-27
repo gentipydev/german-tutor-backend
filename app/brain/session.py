@@ -36,7 +36,14 @@ from app.brain.base import (
 from app.brain import next_call
 from app.brain.analyzer import Analysis, analyze, findings_of
 from app.brain.catalog import OTHER, describe
-from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper, says_too_easy
+from app.brain.coach import (
+    CoachRules,
+    CoachState,
+    Whisper,
+    next_whisper,
+    says_too_easy,
+    why_silent,
+)
 from app.brain.desk import DelegationDesk, DeskTiming, said_block
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
@@ -51,6 +58,7 @@ from app.live.extras import BrainPart
 from app.live.guard import WIND_DOWN_BEFORE
 from app.numbers.events import note as count
 from app.sessions.transcript import SessionLog, Turn
+from app.watch.reports import report
 
 log = logging.getLogger(__name__)
 
@@ -423,6 +431,8 @@ class LiveSessionBrain:
                 continue
             if len(self.analysed) + self._queue.qsize() >= self.analysis.max_analyses:
                 self.analysed.append({"seq": part.seq, "skipped": "session cap"})
+                report("found", seq=part.seq, seqs=part.seqs,
+                       failed=f"only {self.analysis.max_analyses} are checked in a call")
                 continue
             self._queue.put_nowait(part)
 
@@ -438,6 +448,7 @@ class LiveSessionBrain:
                 # Only this exchange's findings are lost; the review retries it.
                 log.warning("analysis of turn %s failed: %r", ex.seq, e)
                 self.analysed.append({"seq": ex.seq, "failed": repr(e)})
+                report("found", seq=ex.seq, seqs=ex.seqs, failed=repr(e))
                 continue
             self._apply(result)
 
@@ -484,6 +495,13 @@ class LiveSessionBrain:
             "seconds": round(a.seconds, 2),
             "cost_usd": a.usage.cost_usd if a.usage else None,
         })
+        report("found", lambda: {
+            "seq": a.exchange.seq, "seqs": a.exchange.seqs, "level": a.level,
+            "doubt": a.asr_doubt, "s": a.seconds, "words": [w.lemma for w in a.words],
+            "right": [describe(key) for key in a.right],
+            "mistakes": [{"key": m.key, "about": describe(m.key), "said": m.said,
+                          "correct": m.correct, "sure": m.confidence,
+                          "fixed": m.tutor_corrected} for m in a.mistakes]})
         for m in a.sure:
             if m.key != OTHER:
                 self.tasks.spawn(self.to_app({
@@ -505,6 +523,8 @@ class LiveSessionBrain:
 
     def _coach(self, a: Analysis) -> None:
         if self.desk is None or self.desk.busy or self.nearly_over:
+            report("coach", seq=a.exchange.seq, silent="the call is nearly over"
+                   if self.nearly_over else "something is being looked up")
             return
         now = self.clock()
         if self.noted_at is not None:  # another's note: the coach keeps its distance, too
@@ -515,6 +535,9 @@ class LiveSessionBrain:
         if whisper is not None:
             self.coach.record(whisper, now)
             self.tasks.spawn(self._whisper(whisper), "whisper")
+        else:
+            report("coach", lambda: {"seq": a.exchange.seq, "silent": why_silent(
+                a, learner=self.learner, state=self.coach, now=now, rules=self.coach_rules)})
 
     async def _whisper(self, w: Whisper) -> None:
         # Checked again: a delegation may have come in since.
@@ -537,11 +560,13 @@ class LiveSessionBrain:
         batch = list(self._pending)
         try:
             await self.repo.add_findings(self.session_id, self.learner.id, batch)
-        except Exception:
+        except Exception as e:
             log.warning("session %s: findings not written, will retry", self.session_id,
                         exc_info=True)
+            report("saved", what="findings", ok=False, error=repr(e))
             return
         del self._pending[: len(batch)]
+        report("saved", what="findings", ok=True, count=len(batch))
 
     # ---- Housekeeping ------------------------------------------------------
 
