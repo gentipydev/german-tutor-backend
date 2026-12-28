@@ -1,0 +1,272 @@
+{
+ "id": "perfektionismus",
+ "level": "C2",
+ "title_de": "Perfektionismus",
+ "title_en": "Perfectionism",
+ "blurb_de": "Zwischen hohem Anspruch und Stillstand",
+ "blurb_en": "Between high standards and paralysis",
+ "drawing": "perfektionismus",
+ "minutes": 9,
+ "pieces": [
+  {
+   "id": "perfektionismus.reading.1",
+   "type": "reading",
+   "v": 1,
+   "data": {
+    "title": "Drei Wegweiser und eine Bank",
+    "text": "Eigentlich sollte die neue Wanderkarte für den Südharz schon zu Ostern erscheinen, doch inzwischen ist Juli, und auf dem Schreibtisch von Samuel Adeyemi liegt der Probedruck. Der Kartograf hat darin drei ungenau eingezeichnete Wegweiser entdeckt, einen davon sogar an der falschen Abzweigung, und eine Bank, die es nicht mehr gibt.\n\nFür ihn steht außer Frage, dass beides korrigiert werden muss. Wer sich im Nebel auf eine Karte verlasse, habe ein Recht darauf, dass sie stimme, und zwar überall. Dass Wanderer seit Jahrzehnten zu den Karten des Verlags griffen, liege gerade an jener Hartnäckigkeit, über die sich manche lustig machten. Außerdem kenne er kein größeres Vergnügen, als eine Arbeit aus der Hand zu geben, an der sich beim besten Willen nichts mehr verbessern lasse.\n\nFrieda Lindner, mit der er sich seit acht Jahren das Büro teilt, schätzt seine Genauigkeit und leidet zugleich darunter. Während hier noch gefeilt werde, seien draußen alle mit der alten Ausgabe unterwegs, in der ganze Wege fehlten, wendet sie ein; Fehler ließen sich schließlich in der nächsten Auflage beheben. Hinzu komme, dass Samuels schlaflose Nächte in keinem Verhältnis zu einer verschwundenen Bank stünden.\n\nDie Arbeitsmedizinerin Helene Marquardt, die beide berät, unterscheidet zwischen dem Wunsch, etwas gut zu machen, und der Angst, etwas falsch zu machen. Von außen sehe beides gleich aus, denn in beiden Fällen brenne spätabends noch Licht; das eine treibe jedoch an, das andere lähme. Woran sich jemand gerade abarbeite, an der Sache oder an seiner Angst, könne er nur selbst beantworten.\n\nVergangene Woche hat die Druckerei einen Termin gesetzt, an dem die Karte in Druck geht, komme, was wolle. Am Tag davor wollen die beiden allerdings gemeinsam hinwandern und nachsehen, ob die Bank wirklich verschwunden ist.",
+    "questions": [
+     {
+      "question": "Womit begründet Samuel Adeyemi seine Genauigkeit?",
+      "options": [
+       "Wer wandert, muss sich auf seine Karten verlassen können.",
+       "Nach dem Druck lässt sich an einer Karte nichts mehr ändern.",
+       "Wegen falscher Karten hat der Verlag schon Kunden verloren."
+      ]
+     },
+     {
+      "question": "Was ist für Frieda Lindner das kleinere Übel?",
+      "options": [
+       "Eine neue Karte, auf der noch nicht alles stimmt.",
+       "Eine fehlerlose Karte, auf die man noch länger warten muss.",
+       "Die alte Karte, an die sich alle längst gewöhnt haben."
+      ]
+     },
+     {
+      "question": "Worin liegt für Helene Marquardt der entscheidende Unterschied?",
+      "options": [
+       "Darin, ob jemand etwas erreichen oder etwas vermeiden will.",
+       "Darin, wie lange jemand abends im Büro bleibt.",
+       "Darin, wie viele Fehler am Ende übrig bleiben."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "perfektionismus.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "data": {
+    "items": [
+     {
+      "de": "hohe Ansprüche an sich stellen",
+      "en": "to set yourself high standards",
+      "example": "Wer hohe Ansprüche an sich stellt, ist so schnell nicht zufrieden."
+     },
+     {
+      "de": "an etwas feilen",
+      "en": "to fine-tune something",
+      "example": "An einem einzigen Satz feile ich manchmal eine Stunde lang."
+     },
+     {
+      "de": "etwas auf Herz und Nieren prüfen",
+      "en": "to put something through its paces",
+      "example": "Vor dem Verkauf wird jedes Gerät auf Herz und Nieren geprüft."
+     },
+     {
+      "de": "keine halben Sachen machen",
+      "en": "not to do things by halves",
+      "example": "Wer ein Buch herausgibt, sollte keine halben Sachen machen."
+     },
+     {
+      "de": "den Wald vor lauter Bäumen nicht sehen",
+      "en": "not to see the wood for the trees",
+      "example": "Nach zehn Stunden am Entwurf sah ich den Wald vor lauter Bäumen nicht mehr."
+     },
+     {
+      "de": "fünf gerade sein lassen",
+      "en": "not to be too fussy",
+      "example": "Im Urlaub lässt sogar meine Chefin fünf gerade sein."
+     },
+     {
+      "de": "Das will ich nicht in Abrede stellen, aber …",
+      "en": "I wouldn't deny that, but …",
+      "example": "Das will ich nicht in Abrede stellen, aber irgendwann muss jede Arbeit fertig sein."
+     },
+     {
+      "de": "in keinem Verhältnis zu etwas stehen",
+      "en": "to be out of all proportion to something",
+      "example": "Der Aufwand steht in keinem Verhältnis zum Ergebnis."
+     }
+    ]
+   }
+  },
+  {
+   "id": "perfektionismus.choice.1",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "register",
+    "prompt": "Mit welchem Satz beendet man höflich eine endlose Korrekturrunde?",
+    "options": [
+     "Ich schlage vor, die Fassung so freizugeben und Einzelheiten später zu klären.",
+     "Irgendwann muss man dann auch mal einen Punkt machen.",
+     "Von weiteren Änderungswünschen ist abzusehen."
+    ],
+    "note": "„Ich schlage vor, …“ lässt den anderen Raum zum Antworten. „Einen Punkt machen“ ist umgangssprachlich und klingt hier ungeduldig, und „ist abzusehen“ ist Amtsdeutsch und wirkt wie ein Befehl."
+   }
+  },
+  {
+   "id": "perfektionismus.gap.1",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "connector",
+    "sentence": "Das Angebot würde ich heute abschicken, ___ die Kundin seit Wochen darauf wartet.",
+    "options": [
+     "zumal",
+     "obgleich",
+     "auf dass"
+    ],
+    "note": "„Zumal“ heißt „vor allem weil“ und fügt einen starken Grund hinzu. „Obgleich“ räumt etwas ein, und „auf dass“ nennt ein Ziel."
+   }
+  },
+  {
+   "id": "perfektionismus.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Es gibt in dem Bericht kein Wort, ___ ___ ___ ___.",
+    "tiles": [
+     "das",
+     "er",
+     "nicht dreimal",
+     "geprüft hätte"
+    ],
+    "note": "Nach einer Verneinung im Hauptsatz steht der Relativsatz oft im Konjunktiv II. Die doppelte Verneinung heißt hier: Er hat jedes Wort dreimal geprüft."
+   }
+  },
+  {
+   "id": "perfektionismus.gap.2",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "synonym",
+    "sentence": "Genauigkeit ist gut, doch wer anderen jedes falsche Komma vorhält, gilt bald als ___.",
+    "options": [
+     "kleinlich",
+     "akribisch",
+     "gewissenhaft"
+    ],
+    "note": "„Akribisch“ und „gewissenhaft“ loben die Genauigkeit, „kleinlich“ tadelt sie: Da nimmt es jemand mit Nebensachen zu genau."
+   }
+  },
+  {
+   "id": "perfektionismus.choice.2",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Kurz vor Mitternacht sollte man auch einmal fünf gerade sein lassen.",
+     "Kurz vor Mitternacht sollte man auch einmal sieben gerade sein lassen.",
+     "Er rechnet jede Quittung einzeln nach, weil er gern fünf gerade sein lässt."
+    ],
+    "note": "„Fünf gerade sein lassen“ heißt, es nicht so genau zu nehmen; die Wendung gibt es nur mit „fünf“."
+   }
+  },
+  {
+   "id": "perfektionismus.gap.3",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "expression",
+    "sentence": "Die Idee ist vielversprechend, aber noch nicht ganz ___.",
+    "options": [
+     "ausgereift",
+     "reiflich",
+     "ausgewachsen"
+    ],
+    "note": "Ideen und Technik sind „ausgereift“, wenn nichts Wichtiges mehr fehlt. „Reiflich“ überlegt man sich etwas, und „ausgewachsen“ sind Tiere und im übertragenen Sinn Skandale."
+   }
+  },
+  {
+   "id": "perfektionismus.choice.3",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "style",
+    "prompt": "Welcher Satz ist in einem Arbeitszeugnis wirklich ein Lob?",
+    "options": [
+     "Sie erledigte ihre Aufgaben stets mit größter Sorgfalt.",
+     "Sie bemühte sich, ihre Aufgaben sorgfältig zu erledigen.",
+     "Sie erledigte ihre Aufgaben im Großen und Ganzen sorgfältig."
+    ],
+    "note": "Arbeitszeugnisse klingen immer freundlich: „Bemühte sich“ heißt, dass es nicht gelang, und „im Großen und Ganzen“ schränkt das Lob ein."
+   }
+  },
+  {
+   "id": "perfektionismus.argue.1",
+   "type": "argue",
+   "v": 1,
+   "data": {
+    "question": "Perfektionismus: Antrieb oder Hindernis?",
+    "points": [
+     {
+      "id": "a",
+      "de": "Hohe Ansprüche bringen Menschen dazu, über sich hinauszuwachsen.",
+      "after": "bringen hohe Ansprüche Menschen dazu, über sich hinauszuwachsen."
+     },
+     {
+      "id": "b",
+      "de": "Auf gründliche Arbeit können sich andere verlassen.",
+      "after": "können sich andere auf gründliche Arbeit verlassen."
+     },
+     {
+      "id": "c",
+      "de": "Es lohnt sich, nach Perfektion zu streben.",
+      "after": "lohnt es sich, nach Perfektion zu streben."
+     },
+     {
+      "id": "d",
+      "de": "Vor lauter Feinschliff wird manches nie fertig.",
+      "after": "wird vor lauter Feinschliff manches nie fertig."
+     },
+     {
+      "id": "e",
+      "de": "Die Angst vor Fehlern kostet Schlaf und Nerven.",
+      "after": "kostet die Angst vor Fehlern Schlaf und Nerven."
+     },
+     {
+      "id": "f",
+      "de": "„Gut genug“ ist oft besser als „perfekt“.",
+      "after": "ist „gut genug“ oft besser als „perfekt“."
+     }
+    ],
+    "sides": [
+     {
+      "view": "Perfektionismus als Antrieb",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Vor allem",
+       "Zudem",
+       "Insofern"
+      ]
+     },
+     {
+      "view": "Perfektionismus als Hindernis",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst einmal",
+       "Überdies",
+       "Folglich"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

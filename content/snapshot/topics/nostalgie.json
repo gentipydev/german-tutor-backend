@@ -1,0 +1,338 @@
+{
+ "id": "nostalgie",
+ "level": "C2",
+ "title_de": "Nostalgie",
+ "title_en": "Nostalgia",
+ "blurb_de": "Wenn früher alles besser war",
+ "blurb_en": "When everything was better in the old days",
+ "drawing": "nostalgie",
+ "minutes": 9,
+ "row": {
+  "position": 42,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "nostalgie.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "text": "Am ersten Freitag im Monat wird in einer Essener Kneipe die Zeit zurückgedreht: Auf der Tafel stehen die Preise in D-Mark, in der Anlage laufen Kassetten, deren Rauschen lauter ist als mancher Refrain, und aus der Küche kommt Toast Hawaii. Was als einmaliger Scherz gedacht war, gibt es nun seit drei Jahren.\n\nDie Busfahrerin Jasmin Thoma, die diese Abende ins Leben gerufen hat, empfindet sie keineswegs als Flucht. Nach einer Woche voller Frühschichten und schlechter Nachrichten tue es gut, sich an etwas Vertrautem festzuhalten, sagt sie; selbst wildfremde Gäste kämen beim dritten Lied miteinander ins Gespräch. Wer sich daran erinnere, was er alles schon überstanden habe, gehe am Montag gelassener zur Arbeit.\n\nIhr Onkel Detlef, der die besungenen Jahre als junger Mann erlebt hat, kommt ihr zuliebe zwar jedes Mal, kann diesen Abenden aber wenig abgewinnen. In seiner Erinnerung war die Luft so grau, dass man die Wäsche nicht draußen trocknen konnte, und wer anders lebte als die Nachbarn, hatte wenig zu lachen. Auf den Kassetten höre man davon nichts, sagt er, und wer sich die Vergangenheit schönrede, dem komme die Gegenwart zwangsläufig wie ein Verlust vor.\n\nDer Psychologe Levent Aydın, den der Wirt für einen dieser Abende zu einem Vortrag überredet hatte, verglich das Gedächtnis nicht mit einem Archiv, sondern mit einem Erzähler, der auswähle, kürze und färbe. Ob das tröste oder täusche, hänge auch davon ab, ob man aus der Erinnerung wieder in die Gegenwart zurückfinde.\n\nNach dem Vortrag wurde noch lange diskutiert, dann legte jemand die nächste Kassette ein. Detlef sang mit, doch seine Meinung hat er deshalb nicht geändert. Neben der Theke hängt seither ein Foto des grauen Himmels von damals, und aufgehängt hat es Jasmin.",
+    "title": "Der Kassettenabend",
+    "questions": [
+     {
+      "options": [
+       "Das Vertraute gibt den Gästen neue Kraft für den Alltag.",
+       "Die Gäste lernen dort etwas über die Geschichte der Stadt.",
+       "Sie kann dem Alltag dort für ein paar Stunden entfliehen."
+      ],
+      "question": "Was schätzt Jasmin Thoma an diesen Abenden?"
+     },
+     {
+      "options": [
+       "Sie verschweigen, wie unfrei und schmutzig es damals war.",
+       "Sie stammen meist von Leuten, die diese Zeit gar nicht erlebt haben.",
+       "Sie lassen sich nach so vielen Jahren nicht mehr überprüfen."
+      ],
+      "question": "Was hält Jasmins Onkel solchen Erinnerungen entgegen?"
+     },
+     {
+      "options": [
+       "Als jemanden, der eine Geschichte beim Erzählen verändert.",
+       "Als ein Archiv, in dem alles unverändert aufbewahrt wird.",
+       "Als eine Kassette, die mit der Zeit immer leiser wird."
+      ],
+      "question": "Wie stellt sich Levent Aydın das Gedächtnis vor?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "nostalgie.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "in Erinnerungen schwelgen",
+      "en": "to reminisce fondly",
+      "example": "Beim Klassentreffen schwelgten alle in Erinnerungen."
+     },
+     {
+      "de": "jemandem Halt geben",
+      "en": "to give someone something to hold on to",
+      "example": "Alte Lieder geben meiner Großmutter in schweren Zeiten Halt."
+     },
+     {
+      "de": "etwas durch die rosarote Brille sehen",
+      "en": "to see something through rose-tinted glasses",
+      "example": "Meine Eltern sehen ihre Studienzeit durch die rosarote Brille."
+     },
+     {
+      "de": "sich etwas schönreden",
+      "en": "to talk yourself into seeing something in a better light",
+      "example": "Der Trainer hat sich die Niederlage so lange schöngeredet, bis sie ihm wie ein Sieg vorkam."
+     },
+     {
+      "de": "der guten alten Zeit nachtrauern",
+      "en": "to pine for the good old days",
+      "example": "Mein Nachbar trauert der guten alten Zeit nach."
+     },
+     {
+      "de": "die Kirche im Dorf lassen",
+      "en": "to keep a sense of proportion",
+      "example": "Nostalgie eine Krankheit? Da sollten wir die Kirche im Dorf lassen."
+     },
+     {
+      "de": "von etwas zehren",
+      "en": "to draw strength from something",
+      "example": "Von unserem Sommer am Meer zehre ich noch heute."
+     },
+     {
+      "de": "Dem kann ich wenig abgewinnen.",
+      "en": "That doesn't do much for me.",
+      "example": "Ein ganzer Abend mit Schlagern? Dem kann ich wenig abgewinnen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "nostalgie.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Mangels“ steht mit dem Genitiv und heißt: weil etwas fehlt. „Dank“ würde bedeuten, dass die Fotos geholfen haben, und „ohne“ verlangt den Akkusativ: ohne alte Fotos.",
+    "skill": "connector",
+    "options": [
+     "Mangels",
+     "Dank",
+     "Ohne"
+    ],
+    "sentence": "___ alter Fotos musste sie sich ganz auf ihr Gedächtnis verlassen."
+   }
+  },
+  {
+   "id": "nostalgie.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Verklären“ heißt, etwas schöner darzustellen, als es war. „Schwärmen“ und „gern zurückdenken“ sagen nur, dass jemand etwas liebt oder vermisst.",
+    "skill": "style",
+    "prompt": "In welchem Satz schwingt Kritik mit?",
+    "options": [
+     "Er verklärt seine Jugend auf dem Land.",
+     "Er schwärmt noch heute von seiner Jugend auf dem Land.",
+     "Er denkt gern an seine Jugend auf dem Land zurück."
+    ]
+   }
+  },
+  {
+   "id": "nostalgie.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Eine Partizipgruppe am Satzanfang füllt die erste Stelle, danach folgt direkt das Verb: In Erinnerungen versunken, verpasste er …",
+    "skill": "order",
+    "tiles": [
+     "In",
+     "Erinnerungen",
+     "versunken",
+     "verpasste",
+     "er"
+    ],
+    "sentence": "___ ___ ___, ___ ___ seine Haltestelle."
+   }
+  },
+  {
+   "id": "nostalgie.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Die Kirche im Dorf lassen“ heißt, nicht zu übertreiben und auf dem Boden der Tatsachen zu bleiben; die Wendung gibt es nur mit „Kirche“.",
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Zwei verregnete Sommer sind keine Katastrophe, lassen wir die Kirche im Dorf.",
+     "Zwei verregnete Sommer sind keine Katastrophe, lassen wir den Turm im Dorf.",
+     "Er übertreibt wieder maßlos und lässt dabei die Kirche im Dorf."
+    ]
+   }
+  },
+  {
+   "id": "nostalgie.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "„Wehmut“ ist sanfte Trauer um etwas Vergangenes. „Anmut“ hat, wer sich schön und leicht bewegt, und „Unmut“ ist Ärger und außerdem maskulin: der Unmut.",
+    "skill": "synonym",
+    "options": [
+     "Wehmut",
+     "Anmut",
+     "Unmut"
+    ],
+    "sentence": "Beim Anblick der alten Schule überkam ihn eine leise ___, halb traurig, halb schön."
+   }
+  },
+  {
+   "id": "nostalgie.choice.3",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Man „gerät“ in Vergessenheit; „treten“ kann etwas in Kraft oder in Erscheinung. „Als dann die CD kam“ und „keiner mehr“ klingen nach einem Gespräch, nicht nach einem Katalog.",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in einen Museumskatalog und ist korrekt?",
+    "options": [
+     "Mit dem Siegeszug der CD geriet die Kassette allmählich in Vergessenheit.",
+     "Mit dem Siegeszug der CD trat die Kassette allmählich in Vergessenheit.",
+     "Als dann die CD kam, hat sich für die Kassette bald keiner mehr interessiert."
+    ]
+   }
+  },
+  {
+   "id": "nostalgie.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "note": "Farben und Erinnerungen „verblassen“ langsam. „Verblüfft“ wird, wen etwas überrascht, und was „verbleibt“, ist noch da.",
+    "skill": "expression",
+    "options": [
+     "verblasst",
+     "verblüfft",
+     "verbleibt"
+    ],
+    "sentence": "Mit den Jahren ___ selbst die schönste Erinnerung."
+   }
+  },
+  {
+   "id": "nostalgie.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Nostalgie als Trost",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Vor allem",
+       "Zudem",
+       "Insofern"
+      ]
+     },
+     {
+      "view": "Nostalgie als Selbsttäuschung",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst einmal",
+       "Überdies",
+       "Folglich"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Schöne Erinnerungen geben in schweren Zeiten Halt.",
+      "id": "a",
+      "after": "geben schöne Erinnerungen in schweren Zeiten Halt."
+     },
+     {
+      "de": "Gemeinsame Erinnerungen halten Familien und Freundschaften zusammen.",
+      "id": "b",
+      "after": "halten gemeinsame Erinnerungen Familien und Freundschaften zusammen."
+     },
+     {
+      "de": "Man sollte sich den Blick zurück ruhig gönnen.",
+      "id": "c",
+      "after": "sollte man sich den Blick zurück ruhig gönnen."
+     },
+     {
+      "de": "Das Gedächtnis blendet vieles aus, was damals schwer war.",
+      "id": "d",
+      "after": "blendet das Gedächtnis vieles aus, was damals schwer war."
+     },
+     {
+      "de": "Neben einer verklärten Vergangenheit wirkt jede Gegenwart grau.",
+      "id": "e",
+      "after": "wirkt neben einer verklärten Vergangenheit jede Gegenwart grau."
+     },
+     {
+      "de": "Sehnsucht nach früher ist ein schlechter Ratgeber.",
+      "id": "f",
+      "after": "ist Sehnsucht nach früher ein schlechter Ratgeber."
+     }
+    ],
+    "question": "Nostalgie: Trost oder Selbsttäuschung?"
+   }
+  }
+ ]
+}

@@ -202,7 +202,7 @@ def test_every_topic_of_today_passes_the_backends_check():
     for topic in topics():
         store.add_topic(topic)
     done = asyncio.run(check_round(store, checker()))
-    assert done == Round(pieces=377, topics=40)
+    assert done == Round(pieces=417, topics=44)
     # No warning but spelling's: a few rare compounds and surnames the word
     # list doesn't have, nearly all in the B1 to C2 texts.
     warned = {t["id"]: {w["rule"] for w in t["check_report"]["warnings"]}

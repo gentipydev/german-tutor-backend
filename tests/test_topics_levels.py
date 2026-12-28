@@ -22,7 +22,7 @@ BY_LEVEL = {level: [t for t in TOPICS if t.level == level] for level in LEVELS}
 
 
 # How many topics each level has, A0 to C2.
-PER_LEVEL = [4, 4, 4, 8, 8, 8, 4]
+PER_LEVEL = [4, 4, 4, 8, 8, 8, 8]
 
 
 def test_as_many_per_level_as_planned_in_level_order():
