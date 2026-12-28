@@ -45,14 +45,24 @@ Difficulty before (level, topic, difficulty, mean sentence, dialogue lines or te
   "and is back while a try is still on its way" (real sockets and waits of 100 ms; neither it nor `lib/live`
   is touched by this branch; two sessions were testing at once). Alone it passed five times out of five.
 
-## Now
+## Now (stopped 2026-12-28, usage limit; go on here)
 
-- All 28 topics are written and reviewed; what is left are single sentences (REVIEW.md).
-- The drawings are through five rounds with strangers.
-- They are made by small modules outside the repo
-  (`~/tools/more_topics_session/content/*.py`, `drawings/*.py`), which write the files.
-- Next: one commit per level in each repo (B2, C1, C2, then A0, A1, A2). Migration
-  `topics_b1_to_c2` grows with the first four, `units_a0_to_a2` with the last three.
+S is `~/tools/more_topics_session`. Committed: phase 0, the level check, B1. Nothing else is in the repos yet.
+
+- **Texts:** all 28 topics are written (`S/content/*.py`) and reviewed. Open: the level reviewer of the last B2
+  version was stopped before it answered; one last proof-read of the lines changed since version 4.
+- **Drawings:** all 28 topics and 84 words are drawn (`S/drawings`). After the fifth round with strangers (9 of 10
+  right) four were drawn anew: `is_there`, `order_food`, `perfektionismus`, `kulturfoerderung`. Open: dark mode and
+  one stranger for these four.
+- **Look in the real app:** prepared, never run (the first build was stopped). `zsh S/look/copy.sh`, `zsh S/look/db.sh
+  reset`, `zsh S/look/sim.sh up`, then `python3 S/look/play.py 4 reisen [--dark]`; `sim.sh down` deletes the simulator.
+- **Next, one commit per level in each repo:**
+  1. B2: `zsh S/content/level.sh b1c2 "b1_online b1_more b2" "B1=4 B2=4"`, then the steps below.
+  2. C1 and C2 the same way (add `c1`, `c2`). The last of these commits goes into `S/content/base_a0a2`.
+  3. A0, A1, A2 (`level.sh a0a2`): also `S/content/path_a0a2.py`, `S/content/phase3_words.py`, the word drawings
+     (`S/drawings/to_app.py words`), `affinities`, the roles for recording (`S/content/roles.md`, with the editor).
+  4. The final check, REVIEW.md, REPORT.md, `catalog/AUTHORING.md`, `DECISIONS_LOG.md`, the integration tests' counts.
+- Run the whole app suite again on a calm machine: `come_back_test.dart` failed only under load.
 
 ## Steps for one level (from the B1 pilot)
 
