@@ -91,3 +91,9 @@ Each with its reason and what was rejected.
     is left, as the backend does. Rejected: raising the number.
 25. **The app's tests say how many topics a level has in one place** (`topicsPerLevel` in
     `test/topics/fake_topics.dart`), instead of "four" in every test.
+26. **`adresse` has "das Handy" instead of "die Hausnummer".** With four "die" words and "null" its words
+    ended 4 px below an ordinary iPhone's page, which `word_field_test.dart` doesn't allow. The rule stayed, the word went.
+27. **The units nobody has recorded are named in one list** (`notRecorded` in the app's `test/course/fake_sound.dart`).
+    The tests ask for a recording of every other unit, as before, and for none of these. Recording one means taking it off the list.
+28. **The level check's tests draw from the core**, as the app does. `preposition.verb`, a core rule, now comes with
+    A2's last unit: the check asks it once that unit is finished.

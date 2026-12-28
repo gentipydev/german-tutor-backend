@@ -58,7 +58,7 @@ def sql(statement) -> str:
 
 def test_the_course_is_a0_to_a2_four_units_a_level_in_order():
     assert [t.level.value for t in UNITS] == ["A0"] * 4 + ["A1"] * 4 + ["A2"] * 4
-    assert all(t.format == "prepare" for t in OTHERS) and len(OTHERS) == 24
+    assert all(t.format == "prepare" for t in OTHERS) and len(OTHERS) == 28
     for level in ("A0", "A1", "A2"):
         assert [t.course.unit for t in UNITS if t.level.value == level] == [1, 2, 3, 4]
 
@@ -241,7 +241,7 @@ def test_the_course_set_is_everything(client):
     assert body == course_body_of(TOPICS).model_dump(mode="json")
     assert r.headers["etag"] == f'"{body["version"]}"'
     by_id = {t["id"]: t for t in body["topics"]}
-    assert len(by_id) == 36
+    assert len(by_id) == 40
     cafe = by_id["cafe"]
     assert [s["kind"] for s in cafe["steps"]] == [
         "words", "listen", "dialogue", "hear_word", "article", "match", "gap", "hear_pick"]

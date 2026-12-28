@@ -11,8 +11,8 @@ named here:
    first side) to +5 (the second).
 
 After each round the findings were worked in and the affected review ran again, until
-nothing serious was left. Two proof-readers then read all 28 topics once more, and so
-did the author.
+nothing serious was left. A proof-reader then read A0 to B1 once more, and so did the
+author. (The same for B2 to C2 is still open.)
 
 **Result:** no topic has a serious finding left. The solver had every answer right,
 and no text or list of points leans to a side by more than 1.
@@ -69,7 +69,7 @@ the level reviewer's last verdict beside the four existing topics.
 
 **Drawings.** Strangers saw each one without its label, together with four possible
 meanings. What they missed, or what looked weaker than the old ones, was drawn again:
-six rounds, until the last versions of all 28 topic drawings and all 85 new word
+six rounds, until the last versions of all 28 topic drawings and all 84 new word
 drawings were recognised.
 
 ## Sentences to read first

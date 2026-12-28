@@ -1,6 +1,9 @@
 Akkusativ
+Anmeldepflicht
 Ausbildungsplatz
 Dativ
+Erneuerung
+Fahrtkosten
 Fragewort
 Fragewörter
 Genus
@@ -16,6 +19,7 @@ Jahreszahl
 Jahreszahlen
 Klassenchat
 Komparativ
+Kundschaft
 Modalverb
 Modalverben
 Nebenjob
@@ -32,8 +36,10 @@ Singular
 Superlativ
 Umlaut
 Umlaute
+Verbalstil
 Vorsilbe
 Vorsilben
+Zuschuss
 au
 ei
 eu

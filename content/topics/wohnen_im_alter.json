@@ -1,0 +1,259 @@
+{
+ "id": "wohnen_im_alter",
+ "level": "C1",
+ "title_de": "Wohnen im Alter",
+ "title_en": "Living arrangements in later life",
+ "blurb_de": "Zu Hause bleiben oder in eine Hausgemeinschaft ziehen",
+ "blurb_en": "Staying in your own home or moving into shared housing",
+ "drawing": "wohnen_im_alter",
+ "minutes": 8,
+ "pieces": [
+  {
+   "id": "wohnen_im_alter.reading.1",
+   "type": "reading",
+   "v": 1,
+   "data": {
+    "title": "Zwei Haltestellen weiter",
+    "text": "Vierzig Jahre lang trennte nur ein Gartenzaun Despina Karras und Horst Lorenz. Seit dem Herbst sind es zwei Haltestellen, denn der frühere Busfahrer ist mit neunundsiebzig in eine Hausgemeinschaft gezogen. Dort haben elf ältere Menschen jeweils zwei eigene Zimmer und teilen sich Küche und Wohnzimmer.\n\nAm Anfang habe man sich erst zusammenraufen müssen, doch bereut habe er den Umzug keinen Tag, sagt er. Allein habe er zuletzt oft nur ein Brot im Stehen gegessen, heute koche er mittwochs für alle und müsse sich sogar Kritik anhören, wenn es zu salzig sei. Auch seine Tochter schlafe ruhiger, seit nebenan jemand merke, wenn er morgens nicht auftauche.\n\nDespina Karras freut sich für ihn, hängt selbst aber viel zu sehr an ihrem Haus. Dort kenne sie jede Stufe, und in der Werkstatt im Keller baue sie Lampen, um die sich ihre Enkel rissen. Sie wolle frühstücken, wann es ihr passe, statt sich mit zehn anderen darüber abzusprechen, wer wann in die Küche dürfe. Zweimal in der Woche komme eine Haushaltshilfe. Mehr Unterstützung brauche sie im Augenblick nicht. Was sie mache, wenn ihr die Kellertreppe eines Tages zu steil werde, überlege sie sich, wenn es so weit sei.\n\nDonnerstags spielen die beiden weiterhin Karten, abwechselnd bei ihr und bei ihm. Am Ende steht immer fest, wer gewonnen hat. Nur bei der Frage, wer von ihnen die bessere Entscheidung getroffen hat, steht es nach wie vor unentschieden.",
+    "questions": [
+     {
+      "question": "Was hat sich für Horst Lorenz durch den Umzug verändert?",
+      "options": [
+       "Er isst nicht mehr so oft allein.",
+       "Er trifft seine frühere Nachbarin nur noch selten.",
+       "Er muss sich nicht mehr ums Kochen kümmern."
+      ]
+     },
+     {
+      "question": "Warum macht sich die Tochter von Horst Lorenz jetzt weniger Sorgen?",
+      "options": [
+       "Wenn ihrem Vater etwas passiert, fällt es schnell auf.",
+       "Sie wohnt jetzt gleich neben ihrem Vater.",
+       "Im Haus ist Tag und Nacht eine Pflegekraft da."
+      ]
+     },
+     {
+      "question": "Was ist Despina Karras besonders wichtig?",
+      "options": [
+       "Dass sie selbst über ihren Alltag bestimmt.",
+       "Dass sie ganz ohne Hilfe auskommt.",
+       "Dass ihre Enkel in der Nähe wohnen."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wohnen_im_alter.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "data": {
+    "items": [
+     {
+      "de": "ins betreute Wohnen ziehen",
+      "en": "to move into sheltered housing",
+      "example": "Nach einem Sturz ist mein Großvater ins betreute Wohnen gezogen."
+     },
+     {
+      "de": "seine Unabhängigkeit bewahren",
+      "en": "to keep your independence",
+      "example": "Meine Großmutter will ihre Unabhängigkeit so lange wie möglich bewahren."
+     },
+     {
+      "de": "jemandem Gesellschaft leisten",
+      "en": "to keep someone company",
+      "example": "Sonntags leiste ich unserer Nachbarin oft Gesellschaft."
+     },
+     {
+      "de": "jemandem zur Last fallen",
+      "en": "to be a burden to someone",
+      "example": "Viele Eltern möchten ihren Kindern später nicht zur Last fallen."
+     },
+     {
+      "de": "an etwas hängen",
+      "en": "to be attached to something",
+      "example": "Ich hänge an dem alten Fahrrad, weil es meinem Vater gehört hat."
+     },
+     {
+      "de": "gut aufgehoben sein",
+      "en": "to be in good hands",
+      "example": "In der neuen Hausgemeinschaft fühlt sich mein Onkel gut aufgehoben."
+     },
+     {
+      "de": "sich zusammenraufen",
+      "en": "to learn to get along",
+      "example": "In unserer WG gab es anfangs oft Streit, aber inzwischen haben wir uns zusammengerauft."
+     },
+     {
+      "de": "Für mich käme nur infrage, …",
+      "en": "The only option for me would be …",
+      "example": "Für mich käme nur infrage, in meinem Viertel zu bleiben."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wohnen_im_alter.choice.1",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "register",
+    "prompt": "Mit welcher Frage spricht man die eigenen Eltern behutsam auf das Wohnen im Alter an?",
+    "options": [
+     "Habt ihr euch eigentlich schon einmal überlegt, wie ihr später wohnen möchtet?",
+     "Habt ihr euch etwa immer noch nicht überlegt, wie ihr später wohnen möchtet?",
+     "Ihr wollt ja wohl nicht ewig in diesem viel zu großen Haus bleiben, oder?"
+    ],
+    "note": "„Eigentlich“ lässt die Frage beiläufig und offen klingen. „Etwa immer noch nicht“ klingt nach einem Vorwurf, und „ja wohl nicht …, oder?“ gibt die Antwort schon vor."
+   }
+  },
+  {
+   "id": "wohnen_im_alter.gap.1",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "connector",
+    "sentence": "Ein Umzug kann befreiend oder schmerzhaft sein, ___, ob man ihn selbst gewollt hat.",
+    "options": [
+     "je nachdem",
+     "insofern",
+     "demnach"
+    ],
+    "note": "„Je nachdem, ob …“ sagt, wovon etwas abhängt. Nach „insofern“ beginnt der Nebensatz mit „als“, nicht mit „ob“, und „demnach“ nennt eine Folgerung."
+   }
+  },
+  {
+   "id": "wohnen_im_alter.choice.2",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Sie nimmt lieber ein Taxi, um niemandem zur Last zu fallen.",
+     "Sie nimmt lieber ein Taxi, um niemandem ins Gewicht zu fallen.",
+     "Alle freuen sich über seine Hilfe, weil er ihnen so gern zur Last fällt."
+    ],
+    "note": "„Jemandem zur Last fallen“ heißt, ihm Mühe zu machen oder ihn zu belasten. „Ins Gewicht fallen“ heißt dagegen, eine wichtige Rolle zu spielen."
+   }
+  },
+  {
+   "id": "wohnen_im_alter.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Eine Entscheidung, ___ ___ ___ ___ ___ ___, sollte niemand von heute auf morgen treffen.",
+    "tiles": [
+     "mit",
+     "deren",
+     "Folgen",
+     "man",
+     "lange leben",
+     "muss"
+    ],
+    "note": "„Deren“ ist der Genitiv des Relativpronomens (die Folgen der Entscheidung); im Relativsatz steht das konjugierte Verb am Ende."
+   }
+  },
+  {
+   "id": "wohnen_im_alter.gap.2",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "synonym",
+    "sentence": "Nach dem Tod ihres Mannes wollte sie in ihrer ___ Umgebung bleiben.",
+    "options": [
+     "vertrauten",
+     "vertraulichen",
+     "zutraulichen"
+    ],
+    "note": "„Vertraut“ ist, was man gut kennt, „vertraulich“, was geheim bleiben soll; „zutraulich“ sind Tiere oder Kinder ohne Scheu."
+   }
+  },
+  {
+   "id": "wohnen_im_alter.choice.3",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "style",
+    "prompt": "Welcher Satz bedeutet, dass man das Problem ernst nehmen muss?",
+    "options": [
+     "Einsamkeit im Alter ist ein ernst zu nehmendes Problem.",
+     "Einsamkeit im Alter ist ein ernst nehmendes Problem.",
+     "Einsamkeit im Alter ist ein ernst genommenes Problem."
+    ],
+    "note": "„Ein ernst zu nehmendes Problem“ muss man ernst nehmen; ein „ernst genommenes“ nimmt man schon ernst. „Ernst nehmend“ hieße, dass das Problem selbst etwas ernst nimmt."
+   }
+  },
+  {
+   "id": "wohnen_im_alter.argue.1",
+   "type": "argue",
+   "v": 1,
+   "data": {
+    "question": "Im Alter: zu Hause oder in Gemeinschaft wohnen?",
+    "points": [
+     {
+      "id": "a",
+      "de": "In den eigenen vier Wänden bestimmt man selbst über seinen Tagesablauf.",
+      "after": "bestimmt man in den eigenen vier Wänden selbst über seinen Tagesablauf."
+     },
+     {
+      "id": "b",
+      "de": "Man bekommt heute auch zu Hause Hilfe beim Einkaufen, im Haushalt und bei der Pflege.",
+      "after": "bekommt man heute auch zu Hause Hilfe beim Einkaufen, im Haushalt und bei der Pflege."
+     },
+     {
+      "id": "c",
+      "de": "Zu Hause ist man auch im hohen Alter am besten aufgehoben.",
+      "after": "ist man auch im hohen Alter zu Hause am besten aufgehoben."
+     },
+     {
+      "id": "d",
+      "de": "Eine Hausgemeinschaft beugt der Einsamkeit vor.",
+      "after": "beugt eine Hausgemeinschaft der Einsamkeit vor."
+     },
+     {
+      "id": "e",
+      "de": "Im Notfall ist sofort jemand zur Stelle.",
+      "after": "ist im Notfall sofort jemand zur Stelle."
+     },
+     {
+      "id": "f",
+      "de": "In einer Hausgemeinschaft lebt man geselliger und sicherer als allein.",
+      "after": "lebt man in einer Hausgemeinschaft geselliger und sicherer als allein."
+     }
+    ],
+    "sides": [
+     {
+      "view": "Zu Hause bleiben",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zunächst einmal",
+       "Darüber hinaus",
+       "Folglich"
+      ]
+     },
+     {
+      "view": "In Gemeinschaft wohnen",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Daher"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
