@@ -1,0 +1,291 @@
+{
+ "id": "ausbildung_studium",
+ "level": "B2",
+ "title_de": "Ausbildung oder Studium?",
+ "title_en": "Apprenticeship or degree?",
+ "blurb_de": "Zwei Wege in den Beruf vergleichen",
+ "blurb_en": "Comparing two routes into a career",
+ "drawing": "ausbildung_studium",
+ "minutes": 7,
+ "row": {
+  "position": 24,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "ausbildung_studium.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "text": "Vor fünf Jahren haben Miriam Kessler und Dario Conti in Erfurt zusammen Abitur gemacht. Heute sind beide in ihre alte Schule gekommen, um den Abschlussklassen von ihrem Weg zu erzählen.\n\nMiriam hat sich damals für eine Ausbildung zur Dachdeckerin entschieden. Dank ihres Ausbildungsgehalts habe sie früh auf eigenen Beinen gestanden, erzählt sie. Außerdem habe sie jeden Abend gesehen, was sie geschafft habe. Inzwischen leitet sie kleine Baustellen und bereitet sich auf die Meisterprüfung vor. Manchmal ärgert es sie allerdings, wenn Leute glauben, sie sei für ein Studium wohl nicht klug genug gewesen.\n\nDario studiert Biologie und schreibt gerade seine Masterarbeit. An der Universität habe er gelernt, Fragen zu stellen, auf die noch niemand eine Antwort kenne, sagt er. Zweimal in der Woche arbeitet er in einem Labor, in dem ein neues Medikament entwickelt wird. Ohne Studium hätte er die Stelle nicht bekommen. Nur wo er nächstes Jahr leben werde, wisse er noch nicht, gibt er zu.\n\n„Und wer von euch hat es jetzt besser gemacht?“, will eine Schülerin am Ende wissen. Die beiden sehen sich an und müssen lachen.",
+    "title": "Fünf Jahre nach dem Abitur",
+    "questions": [
+     {
+      "options": [
+       "Dass manche sie wegen ihrer Ausbildung unterschätzen.",
+       "Dass sie neben der Arbeit noch lernen muss.",
+       "Dass sie in ihrem Beruf zu wenig verdient."
+      ],
+      "question": "Was ärgert Miriam?"
+     },
+     {
+      "options": [
+       "Nach Dingen zu fragen, die noch nicht erforscht sind.",
+       "Auf jede Frage sofort eine Antwort zu finden.",
+       "Vor vielen Menschen frei zu sprechen."
+      ],
+      "question": "Was hat Dario an der Universität gelernt?"
+     },
+     {
+      "options": [
+       "Sie geben keine klare Antwort.",
+       "Sie halten beide Miriams Weg für besser.",
+       "Sie ärgern sich über die Schülerin."
+      ],
+      "question": "Wie reagieren die beiden auf die letzte Frage?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ausbildung_studium.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "eine Ausbildung abschließen",
+      "en": "to complete an apprenticeship",
+      "example": "Im Sommer schließt mein Bruder seine Ausbildung zum Koch ab."
+     },
+     {
+      "de": "auf eigenen Beinen stehen",
+      "en": "to stand on your own two feet",
+      "example": "Seit ich arbeite, stehe ich auf eigenen Beinen."
+     },
+     {
+      "de": "jemandem stehen viele Türen offen",
+      "en": "many doors are open to someone",
+      "example": "Mit einem guten Abschluss stehen dir viele Türen offen."
+     },
+     {
+      "de": "praktische Erfahrung sammeln",
+      "en": "to gain practical experience",
+      "example": "In den Semesterferien sammelt meine Cousine praktische Erfahrung in einem Labor."
+     },
+     {
+      "de": "gute Aufstiegschancen haben",
+      "en": "to have good career prospects",
+      "example": "Im Handwerk hat man gute Aufstiegschancen: Mit dem Meisterbrief kann man einen eigenen Betrieb führen."
+     },
+     {
+      "de": "etwas voraussetzen",
+      "en": "to require something",
+      "example": "Der Arztberuf setzt ein langes Studium voraus."
+     },
+     {
+      "de": "Entscheidend ist für mich, …",
+      "en": "What matters most to me is …",
+      "example": "Entscheidend ist für mich, ob mir die Arbeit Spaß macht."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ausbildung_studium.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Sobald“ heißt: sofort, wenn etwas passiert ist. „Solange“ heißt: in der ganzen Zeit, in der etwas gilt, und „seit“ nennt den Anfang von etwas, das noch andauert.",
+    "skill": "connector",
+    "options": [
+     "Sobald",
+     "Solange",
+     "Seit"
+    ],
+    "sentence": "___ ich die Zusage für den Ausbildungsplatz habe, kündige ich meinen Nebenjob."
+   }
+  },
+  {
+   "id": "ausbildung_studium.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Deren“ bezieht sich auf „Jugendliche“ (Plural), und das Nomen danach steht ohne Artikel: deren Eltern. Das Verb kommt ans Ende des Relativsatzes.",
+    "skill": "order",
+    "tiles": [
+     "deren",
+     "Eltern",
+     "nie",
+     "studiert haben"
+    ],
+    "sentence": "Jugendliche, ___ ___ ___ ___, beginnen seltener ein Studium."
+   }
+  },
+  {
+   "id": "ausbildung_studium.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Abbrechen“ heißt: vor dem Abschluss ganz aufhören; „unterbrechen“ heißt: eine Pause machen. „Aufhören“ hat kein Akkusativobjekt: Er hat mit dem Studium aufgehört.",
+    "skill": "synonym",
+    "options": [
+     "abgebrochen",
+     "unterbrochen",
+     "aufgehört"
+    ],
+    "sentence": "Nach zwei Semestern hat er sein Studium endgültig ___."
+   }
+  },
+  {
+   "id": "ausbildung_studium.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Höfliche Formen allein reichen nicht: „Ihnen“ und „du“ darf man nicht mischen, und „nerven total“ ist für eine offizielle E-Mail zu umgangssprachlich.",
+    "skill": "register",
+    "prompt": "Welcher Text passt in eine E-Mail an die Berufsberatung?",
+    "options": [
+     "Ich schwanke noch zwischen einer Ausbildung und einem Studium. Wann hätten Sie Zeit für ein Gespräch?",
+     "Ich wäre Ihnen sehr dankbar, wenn du mir bei der Entscheidung helfen könntest.",
+     "Meine Eltern nerven total, deshalb bräuchte ich mal einen Termin bei Ihnen."
+    ],
+    "sentence": "Ich weiß nicht, was ich werden soll."
+   }
+  },
+  {
+   "id": "ausbildung_studium.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Auf eigenen Beinen stehen“ heißt: selbstständig sein. Wer „auf dem Schlauch steht“, versteht etwas gerade nicht, und was „auf dem Spiel steht“, kann man verlieren.",
+    "skill": "idiom",
+    "options": [
+     "eigenen Beinen",
+     "dem Schlauch",
+     "dem Spiel"
+    ],
+    "sentence": "Seit sie ausgezogen ist und selbst Geld verdient, steht sie auf ___."
+   }
+  },
+  {
+   "id": "ausbildung_studium.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für die Ausbildung",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Daher"
+      ]
+     },
+     {
+      "view": "Für das Studium",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Bei einer Ausbildung im Betrieb verdient man vom ersten Tag an Geld.",
+      "id": "a",
+      "after": "verdient man bei einer Ausbildung im Betrieb vom ersten Tag an Geld."
+     },
+     {
+      "de": "Nach der Ausbildung findet man meist schnell eine feste Stelle.",
+      "id": "b",
+      "after": "findet man nach der Ausbildung meist schnell eine feste Stelle."
+     },
+     {
+      "de": "Man steht früh auf eigenen Beinen.",
+      "id": "c",
+      "after": "steht man früh auf eigenen Beinen."
+     },
+     {
+      "de": "Nach dem Studium verdient man oft mehr.",
+      "id": "d",
+      "after": "verdient man nach dem Studium oft mehr."
+     },
+     {
+      "de": "Viele Berufe setzen ein Studium voraus.",
+      "id": "e",
+      "after": "setzen viele Berufe ein Studium voraus."
+     },
+     {
+      "de": "Ein Studium lohnt sich auf lange Sicht.",
+      "id": "f",
+      "after": "lohnt sich ein Studium auf lange Sicht."
+     }
+    ],
+    "question": "Ausbildung oder Studium?"
+   }
+  }
+ ]
+}

@@ -157,8 +157,8 @@ def test_a_piece_someone_else_owns_stops_the_seed(content):
 
 def test_the_snapshot_reads_back_what_it_wrote(tmp_path):
     known = snapshot.read(tools.SNAPSHOT)
-    assert len(known.topics) == 32 and len(known.cards) == 42 and not known.loose
-    assert len(known.pieces()) == 309 + 294
+    assert len(known.topics) == 36 and len(known.cards) == 42 and not known.loose
+    assert len(known.pieces()) == 341 + 294
     extra = copy.deepcopy(known)
     extra.loose["m.gap.x"] = snapshot.piece_entry({
         "id": "m.gap.x", "type": "gap", "v": 1, "data": GAP, "status": "draft",
@@ -166,7 +166,7 @@ def test_the_snapshot_reads_back_what_it_wrote(tmp_path):
     extra.loose["i.b1.gap.y"] = snapshot.piece_entry({
         "id": "i.b1.gap.y", "type": "gap", "v": 1, "data": GAP, "status": "draft",
         "owner": "import", "origin": "scraped", "batch": "b1", "licence": "CC0-1.0"})
-    assert snapshot.write(tmp_path, extra) == 32 + 42 + 2
+    assert snapshot.write(tmp_path, extra) == 36 + 42 + 2
     assert sorted(p.name for p in (tmp_path / "pieces").iterdir()) == ["b1.json", "manual.json"]
     back = snapshot.read(tmp_path)
     assert back.topics == known.topics and set(back.loose) == {"m.gap.x", "i.b1.gap.y"}
@@ -332,6 +332,6 @@ def test_the_apps_second_fixture_names_each_steps_piece():
     frozen = json.loads((FROZEN / "content_topics_v3.json").read_text(encoding="utf-8"))
     assert stripped(body) == frozen["topics"]
     steps = [s for t in body["topics"] for s in t["steps"]]
-    assert len(steps) == 309 and len({s["id"] for s in steps}) == 309
+    assert len(steps) == 341 and len({s["id"] for s in steps}) == 341
     assert all(s["v"] == 1 and s["rev"] == 1 and s["type"] == s["kind"] for s in steps)
     assert all(t["rev"] == 1 for t in body["topics"])

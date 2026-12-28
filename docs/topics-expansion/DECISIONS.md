@@ -84,3 +84,10 @@ Each with its reason and what was rejected.
     and learners read it more easily.
 23. **`online_einkaufen` begins with the internet's side,** because its question asks about
     buying online; the reviewer found the other order confusing.
+24. **More pieces than one round of the check takes.** The backend checks 500 pieces a
+    round, once a minute; the course now has 561. Nothing depends on one round being
+    enough (a topic's check reads its pieces itself, and seeded rows bring their report),
+    so the number stays, its comment is put right, and the test runs rounds until nothing
+    is left, as the backend does. Rejected: raising the number.
+25. **The app's tests say how many topics a level has in one place** (`topicsPerLevel` in
+    `test/topics/fake_topics.dart`), instead of "four" in every test.

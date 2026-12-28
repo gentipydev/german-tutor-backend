@@ -45,24 +45,27 @@ Difficulty before (level, topic, difficulty, mean sentence, dialogue lines or te
   "and is back while a try is still on its way" (real sockets and waits of 100 ms; neither it nor `lib/live`
   is touched by this branch; two sessions were testing at once). Alone it passed five times out of five.
 
-## Now (stopped 2026-12-28, usage limit; go on here)
+- **B2** (`bargeld`, `ausbildung_studium`, `ernaehrung`, `handy_schule`): the same. Backend 3,230 passed,
+  2 skipped, 0 failed; app: `dart analyze` no issues, 7,802 passed, 3 skipped, 0 failed. All eight new topics of
+  B1 and B2 played from their card to Fertig in the real app on a simulator, against a backend and a
+  Postgres of the job's own, in light and dark, every page looked at.
+  (`tests/test_suite.py` measures real seconds: with three sessions testing at once 2 to 5 of its tests failed;
+  on a calm machine it passed three times out of three. Nothing it tests is touched here.)
 
-S is `~/tools/more_topics_session`. Committed: phase 0, the level check, B1. Nothing else is in the repos yet.
+## Now
 
-- **Texts:** all 28 topics are written (`S/content/*.py`) and reviewed. Open: the level reviewer of the last B2
-  version was stopped before it answered; one last proof-read of the lines changed since version 4.
-- **Drawings:** all 28 topics and 84 words are drawn (`S/drawings`). After the fifth round with strangers (9 of 10
-  right) four were drawn anew: `is_there`, `order_food`, `perfektionismus`, `kulturfoerderung`. Open: dark mode and
-  one stranger for these four.
-- **Look in the real app:** prepared, never run (the first build was stopped). `zsh S/look/copy.sh`, `zsh S/look/db.sh
-  reset`, `zsh S/look/sim.sh up`, then `python3 S/look/play.py 4 reisen [--dark]`; `sim.sh down` deletes the simulator.
-- **Next, one commit per level in each repo:**
-  1. B2: `zsh S/content/level.sh b1c2 "b1_online b1_more b2" "B1=4 B2=4"`, then the steps below.
-  2. C1 and C2 the same way (add `c1`, `c2`). The last of these commits goes into `S/content/base_a0a2`.
-  3. A0, A1, A2 (`level.sh a0a2`): also `S/content/path_a0a2.py`, `S/content/phase3_words.py`, the word drawings
-     (`S/drawings/to_app.py words`), `affinities`, the roles for recording (`S/content/roles.md`, with the editor).
-  4. The final check, REVIEW.md, REPORT.md, `catalog/AUTHORING.md`, `DECISIONS_LOG.md`, the integration tests' counts.
-- Run the whole app suite again on a calm machine: `come_back_test.dart` failed only under load.
+S is `~/tools/more_topics_session`. Committed: phase 0, the level check, B1, B2.
+
+- **Texts and drawings** of all 28 topics are finished (`S/content/*.py`, `S/drawings`); see REVIEW.md.
+- **Rehearsed:** the scripts below built all 56 topics in a scratch pair of clones (`S/scratch/pair`, chosen with
+  `WT=…`), and the content's tests passed there.
+- **Next, one commit per level in each repo:** C1, C2 (`zsh S/content/level.sh b1c2 "b1_online b1_more b2 c1" "B1=4 B2=4
+  C1=4"`), the last commit's hash into `S/content/base_a0a2`; then A0, A1, A2 with `path_a0a2.py` (from A1),
+  `phase3_tests.py`, `level.sh a0a2 …`, `S/drawings/to_app.py words`, `phase3_words.py`, `phase3_order.py`, and the roles
+  for recording (`S/content/roles.md`, with the editor).
+- **Then** the final check, REPORT.md, `catalog/AUTHORING.md`, `DECISIONS_LOG.md`, the integration tests' counts.
+- **The look in the real app** (`S/look`): `copy.sh`, `db.sh reset`, `server.py`, `sim.sh up`, `play.py <learner> <topic> [--dark]`;
+  `sim.sh down` at the end deletes the simulator.
 
 ## Steps for one level (from the B1 pilot)
 

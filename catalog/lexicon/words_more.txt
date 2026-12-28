@@ -1,4 +1,5 @@
 Akkusativ
+Ausbildungsplatz
 Dativ
 Fragewort
 Fragewörter
@@ -13,9 +14,11 @@ Imperativ
 Infinitiv
 Jahreszahl
 Jahreszahlen
+Klassenchat
 Komparativ
 Modalverb
 Modalverben
+Nebenjob
 Nebensatz
 Nebensätze
 Nominativ
@@ -35,4 +38,5 @@ au
 ei
 eu
 ie
+sodass
 äu
