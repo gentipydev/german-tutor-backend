@@ -24,3 +24,63 @@ Each with its reason and what was rejected.
    out on the page, and if none is left the page goes back to the tutor before
    anything of it shows. Rejected: loading the clips while the card shows. On iOS
    that sets the sound for the whole app while a new call may start.
+5. **The A1 pilot is committed with its level.** It goes through every step while
+   the debates are being finished, but its files belong to the second migration.
+   Rejected: a commit of its own, which would put a unit into the first migration.
+6. **"Zunächst einmal" instead of "Zunächst"** starts the second view's statement in
+   the new debates of B1 and C1. Before a general statement "Zunächst" alone reads
+   as "at first" („Zunächst muss man keinen Parkplatz suchen“). The existing topics
+   keep theirs.
+7. **`haustiere` keeps its question** (a pet in the city), although its text is about
+   a dog; the arguments are about any pet.
+8. **Connectors of the new debates.** A list needs a real opener: B1 and B2 use
+   "Erstens / Zweitens / Deshalb (Daher)", C1 and C2 open the second side with
+   "Zunächst einmal". `kulturfoerderung` has connectors of its own ("Vor allem /
+   Zudem / Somit", "Zum einen / Zum anderen / Aus diesem Grund"), because its points
+   don't read as a numbered list. The existing topics keep theirs, among them
+   "Erstens … Außerdem" and "In erster Linie", which read a little oddly.
+9. **The level check moved first.** The app's change (core of four, "Mehr Themen",
+   the check before the further units) doesn't depend on the content, so it is a
+   commit of its own before the units.
+10. **What is extra has no order.** Units 5 to 8 never say "Als Nächstes", and
+    their marks are the same as ever. Heute still suggests them one after the other.
+    Rejected: "Als Nächstes" on unit 5, which would make them look required.
+11. **The check's card says "Bereit?" instead of "Alles fertig?"**, because further
+    units may stand open under it.
+12. **A core rule taught in a further unit is asked in the check only when that unit
+    is finished.** Of the new stations only `preposition.verb` (`einladung`) is a core
+    rule. Without this the A2 check would ask for something the four units don't teach.
+13. **`reparatur` is about a dripping radiator, not a shower.** With a shower the
+    learner's "I can't sleep" and the bucket made no sense.
+14. **Two fixed phrases of `restaurant` stand under `phrases` in `path.json`:**
+    "Könnten wir …?" / "Ich hätte gern …" (the Konjunktiv is learnt at B1) and "Guten
+    Appetit!" (an adjective ending, learnt at A2). They are taught as wholes.
+15. **Words changed for their pictures or their use:** in `uhrzeit` the bus instead of
+    the minute, in `adresse` the house instead of the e-mail, in `restaurant`
+    "bestellen" instead of the window, in `mein_tag` "kochen" instead of the bus, in
+    `kleidung` "die Größe" instead of the mirror, in `wetter` sun and warm instead of
+    cloud and strong. WLAN, Frühstück, Gemüse and Feierabend have no plural on their card.
+16. **Two word drawings show a simple face** ("müde", "sich freuen auf"). The set has
+    none otherwise, but a feeling can't be drawn without one: a stranger read the
+    version without a face as "to sleep".
+17. **`adresse` gives the learner an address to say** ("Gartenstraße fünf"), so that
+    nobody is asked for their own in the role play.
+18. **No Supabase command in this job.** A guard set up for another session's run also
+    covers this shell and refuses every `supabase` command that isn't its own
+    throwaway project. That was obeyed. So the integration tests are updated and
+    marked as not run, and the migrations were applied, together with all earlier
+    ones, on a plain Postgres of the job's own. That server lacks `pg_jsonschema`; a
+    stand-in there calls everything valid, so the schemas are checked only by
+    `pieces_catalog.py lint` and the seed. Rejected: the user's own local database.
+19. **The recording script was edited, never run.** Its table of roles gets the twelve
+    new units. The same guard refused a shell command that only named the script, so
+    the table is changed in the editor.
+20. **A number stays with its unit** through a no-break space, set by the helper that
+    writes the files, not by hand.
+21. **Words the spelling list lacked** went into `words_more.txt` after each was checked
+    (Neuübersetzung, Anmeldepflicht, Zuschuss …). Surnames were not added: "Silva" stays
+    a warning, as other surnames of existing topics do.
+22. **English says "your", not "one's"**, in expressions and notes: it is what people say,
+    and learners read it more easily.
+23. **`online_einkaufen` begins with the internet's side,** because its question asks about
+    buying online; the reviewer found the other order confusing.

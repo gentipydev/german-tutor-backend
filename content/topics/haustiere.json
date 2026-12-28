@@ -1,0 +1,211 @@
+{
+ "id": "haustiere",
+ "level": "B1",
+ "title_de": "Haustiere in der Stadt",
+ "title_en": "Pets in the city",
+ "blurb_de": "Für und gegen ein Haustier in der Stadtwohnung",
+ "blurb_en": "For and against keeping a pet in a city flat",
+ "drawing": "haustiere",
+ "minutes": 6,
+ "pieces": [
+  {
+   "id": "haustiere.reading.1",
+   "type": "reading",
+   "v": 1,
+   "data": {
+    "title": "Ein Hund zu Besuch",
+    "text": "Im Herbst haben Fatma und ihr Bruder Emre auf Balu aufgepasst, den Hund von Fatmas Kollegin. Zwei Wochen lang hat er bei den Geschwistern in Stuttgart gewohnt, im vierten Stock und ohne Garten.\n\nFatma denkt noch oft an diese Zeit. Sie war jeden Tag draußen und hat im Park viele nette Leute getroffen. Wenn sie nach der Arbeit nach Hause kam, hat sich Balu immer gefreut. Jetzt möchte sie einen eigenen Hund haben.\n\nEmre mag Balu auch, aber er sieht die Sache anders. Der Hund war oft allein, weil beide arbeiten. Manchmal hat Balu so laut gebellt, dass sich die Nachbarn beschwert haben. Außerdem findet Emre Futter und Tierarzt ziemlich teuer.\n\nIm Frühling kommt Balu wieder zu Besuch. Emre hat schon Hundekekse gekauft, aber über einen eigenen Hund möchte er noch nicht reden.",
+    "questions": [
+     {
+      "question": "Was hat Fatma an der Zeit mit Balu gefallen?",
+      "options": [
+       "Durch Balu hat sie andere Menschen kennengelernt.",
+       "Sie konnte Balu jeden Tag mit ins Büro nehmen.",
+       "Sie hatte mehr Zeit für ihren Bruder."
+      ]
+     },
+     {
+      "question": "Was findet Emre an einem Hund in der Stadt schwierig?",
+      "options": [
+       "Tagsüber hat niemand Zeit für den Hund.",
+       "In der Nähe gibt es keinen Park.",
+       "Der Hund hat Angst vor den Nachbarn."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "haustiere.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "data": {
+    "items": [
+     {
+      "de": "sich um ein Tier kümmern",
+      "en": "to look after a pet",
+      "example": "Meine Tochter kümmert sich jeden Tag um ihr Kaninchen."
+     },
+     {
+      "de": "mit dem Hund rausgehen",
+      "en": "to take the dog out",
+      "example": "Auch bei Regen muss ich mit dem Hund rausgehen."
+     },
+     {
+      "de": "jemandem guttun",
+      "en": "to be good for someone",
+      "example": "Ich glaube, eine Katze würde meinem Vater guttun."
+     },
+     {
+      "de": "ein Tier allein lassen",
+      "en": "to leave a pet on its own",
+      "example": "Eine Katze kann man tagsüber allein lassen, einen Hund besser nicht."
+     },
+     {
+      "de": "auf die Nachbarn Rücksicht nehmen",
+      "en": "to be considerate towards the neighbours",
+      "example": "Wer einen Hund hat, muss auf die Nachbarn Rücksicht nehmen."
+     },
+     {
+      "de": "Dafür / Dagegen spricht, dass …",
+      "en": "One argument for / against it is that …",
+      "example": "Dafür spricht, dass Kinder durch ein Tier viel lernen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "haustiere.choice.1",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "register",
+    "prompt": "Welcher Text passt auf einen Zettel für die Nachbarn im Haus?",
+    "sentence": "Wir haben jetzt einen Hund. Er bellt vielleicht.",
+    "options": [
+     "Liebe Nachbarn, wir haben seit gestern einen Hund. Bitte entschuldigen Sie, wenn es manchmal laut wird.",
+     "Hallo, wir haben jetzt einen Hund, also beschwert euch bitte nicht gleich wieder!",
+     "Sehr geehrte Damen und Herren, hiermit informieren wir Sie über unseren Hund."
+    ],
+    "note": "An Nachbarn schreibt man freundlich: „Liebe Nachbarn“. „Sehr geehrte Damen und Herren“ passt in Briefe an Firmen, und „Beschwert euch nicht!“ klingt unhöflich."
+   }
+  },
+  {
+   "id": "haustiere.gap.1",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "connector",
+    "sentence": "Geh bitte noch mit dem Hund raus, ___ bellt er die ganze Nacht.",
+    "options": [
+     "sonst",
+     "dann",
+     "weil"
+    ],
+    "note": "„Sonst“ sagt, was passiert, wenn man etwas nicht macht; mit „dann“ ist es umgekehrt: Geh mit ihm raus, dann schläft er gut. Nach „weil“ steht das Verb am Ende."
+   }
+  },
+  {
+   "id": "haustiere.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Mit einem Hund hat man ___ ___, ___ ___ viel Bewegung.",
+    "tiles": [
+     "nicht nur",
+     "einen Freund",
+     "sondern",
+     "auch"
+    ],
+    "note": "„Nicht nur …, sondern auch …“ verbindet zwei Dinge. Vor „sondern“ steht immer ein Komma."
+   }
+  },
+  {
+   "id": "haustiere.choice.2",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "opinion",
+    "prompt": "Jemand sagt diesen Satz. Du bist der gleichen Meinung, möchtest aber trotzdem einen Hund: Was antwortest du?",
+    "sentence": "Ein Hund macht viel Arbeit.",
+    "options": [
+     "Da hast du recht, aber er macht auch viel Freude.",
+     "Da bist du recht, aber er macht auch viel Freude.",
+     "Da hast du recht, sondern er macht auch viel Freude."
+    ],
+    "note": "Man sagt „recht haben“: Da hast du recht. Danach kommt mit „aber“ das eigene Argument; „sondern“ passt nur nach Wörtern wie „nicht“ oder „kein“."
+   }
+  },
+  {
+   "id": "haustiere.argue.1",
+   "type": "argue",
+   "v": 1,
+   "data": {
+    "question": "Ein Haustier in der Stadt: ja oder nein?",
+    "points": [
+     {
+      "id": "a",
+      "de": "Ein Tier freut sich, wenn man nach Hause kommt.",
+      "after": "freut sich ein Tier, wenn man nach Hause kommt."
+     },
+     {
+      "id": "b",
+      "de": "Man ist mit einem Hund jeden Tag draußen.",
+      "after": "ist man mit einem Hund jeden Tag draußen."
+     },
+     {
+      "id": "c",
+      "de": "Ein Tier tut auch Menschen in der Stadt gut.",
+      "after": "tut ein Tier auch Menschen in der Stadt gut."
+     },
+     {
+      "id": "d",
+      "de": "In einer Stadtwohnung hat ein Tier wenig Platz.",
+      "after": "hat ein Tier in einer Stadtwohnung wenig Platz."
+     },
+     {
+      "id": "e",
+      "de": "Tagsüber ist oft niemand zu Hause.",
+      "after": "ist tagsüber oft niemand zu Hause."
+     },
+     {
+      "id": "f",
+      "de": "Ein Tier passt meistens nicht in die Stadt.",
+      "after": "passt ein Tier meistens nicht in die Stadt."
+     }
+    ],
+    "sides": [
+     {
+      "view": "Für ein Haustier in der Stadt",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     },
+     {
+      "view": "Gegen ein Haustier in der Stadt",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst einmal",
+       "Außerdem",
+       "Darum"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

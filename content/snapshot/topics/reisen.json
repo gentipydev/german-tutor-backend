@@ -1,0 +1,258 @@
+{
+ "id": "reisen",
+ "level": "B1",
+ "title_de": "Allein reisen oder in der Gruppe?",
+ "title_en": "Travelling alone or in a group?",
+ "blurb_de": "Zwei Arten zu reisen im Vergleich",
+ "blurb_en": "Two ways of travelling compared",
+ "drawing": "reisen",
+ "minutes": 6,
+ "row": {
+  "position": 12,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "reisen.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "text": "Im Mai waren Greta und ihr Kollege Marek beide in Lissabon, aber nicht zusammen. Von dort haben sie dem Team im Büro geschrieben.\n\n„Hallo zusammen! Ich bin mit einer netten Reisegruppe hier. Das Hotel und die Ausflüge waren schon organisiert, und unsere Reiseleiterin weiß alles über die Stadt. Am Abend sitzen wir oft noch lange zusammen. Leider müssen wir jeden Morgen um 8 Uhr los, und für eigene Ideen habe ich kaum Zeit. Euer Marek“\n\n„Liebe Grüße aus Lissabon! Ich bin allein hier, kann ausschlafen und mache jeden Tag etwas anderes. In einem Café habe ich einen Lehrer kennengelernt, der mir sein Viertel gezeigt hat. Gestern war ich leider krank und habe mich im Hotel ziemlich einsam gefühlt. Eure Greta“\n\nNächstes Jahr wollen beide nach Porto. Wie sie dann reisen, wissen sie noch nicht.",
+    "title": "Grüße aus Lissabon",
+    "questions": [
+     {
+      "options": [
+       "Er konnte selten machen, was er selbst wollte.",
+       "Er musste die Ausflüge selbst organisieren.",
+       "Er hat sich mit den anderen nicht gut verstanden."
+      ],
+      "question": "Was hat Marek an seiner Reise nicht so gut gefallen?"
+     },
+     {
+      "options": [
+       "Weil es ihr nicht gut ging.",
+       "Weil es ihr in dem Café nicht gefallen hat.",
+       "Weil sie die Stadt noch nicht kannte."
+      ],
+      "question": "Warum war Greta an einem Tag nicht gern allein?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "reisen.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "mit anderen ins Gespräch kommen",
+      "en": "to get talking to other people",
+      "example": "Im Zug komme ich oft mit anderen ins Gespräch."
+     },
+     {
+      "de": "unabhängig sein",
+      "en": "to be independent",
+      "example": "Ich fahre gern allein weg, weil ich dann unabhängig bin."
+     },
+     {
+      "de": "sich nach den anderen richten",
+      "en": "to fit in with the others' plans",
+      "example": "In einer Gruppe muss man sich oft nach den anderen richten."
+     },
+     {
+      "de": "sich sicher fühlen",
+      "en": "to feel safe",
+      "example": "In einer fremden Stadt fühle ich mich mit Freunden sicherer."
+     },
+     {
+      "de": "schöne Erlebnisse teilen",
+      "en": "to share good experiences",
+      "example": "Schöne Erlebnisse teile ich am liebsten mit meiner Familie."
+     },
+     {
+      "de": "Ich würde lieber … als …",
+      "en": "I would rather … than …",
+      "example": "Ich würde lieber allein reisen als mit einer großen Gruppe."
+     }
+    ]
+   }
+  },
+  {
+   "id": "reisen.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "„Als“: Etwas ist in der Vergangenheit einmal passiert. „Wenn“: Etwas passiert öfter oder in der Zukunft. Mit „wann“ fragt man nach der Zeit.",
+    "skill": "connector",
+    "options": [
+     "Als",
+     "Wenn",
+     "Wann"
+    ],
+    "sentence": "___ ich zum ersten Mal allein verreist bin, war ich sehr nervös."
+   }
+  },
+  {
+   "id": "reisen.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "„Brauchen“ mit „zu“ + Infinitiv benutzt man mit Wörtern wie „nicht“, „nichts“ oder „kein“. Das heißt dann „nicht müssen“: Man muss sich um nichts kümmern.",
+    "skill": "order",
+    "tiles": [
+     "sich",
+     "um nichts",
+     "zu",
+     "kümmern"
+    ],
+    "sentence": "Auf einer Gruppenreise braucht man ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "reisen.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Wenn man der gleichen Meinung ist, sagt man: „Das sehe ich genauso“, „Da stimme ich dir zu“ oder „Das finde ich auch.“",
+    "skill": "opinion",
+    "prompt": "Jemand sagt diesen Satz. Du bist der gleichen Meinung: Was antwortest du?",
+    "options": [
+     "Das sehe ich genauso.",
+     "Das stimme ich dir zu.",
+     "Das sehe ich das Gleiche."
+    ],
+    "sentence": "Wer allein reist, lernt sich selbst besser kennen."
+   }
+  },
+  {
+   "id": "reisen.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Im Gruppenchat mit Freunden schreibt man „ihr“, nicht „Sie“. Freundlich klingt es, wenn man auch etwas für später vorschlägt.",
+    "skill": "register",
+    "prompt": "Du machst mit Freunden Urlaub. Welche Nachricht passt in euren Gruppenchat?",
+    "options": [
+     "Seid mir nicht böse, aber heute möchte ich allein losgehen. Essen wir am Abend zusammen?",
+     "Könnten Sie heute bitte ohne mich in die Stadt gehen? Ich möchte allein sein.",
+     "Ihr seid mir viel zu langsam, heute gehe ich allein los. Bis irgendwann!"
+    ],
+    "sentence": "Ich will heute allein sein."
+   }
+  },
+  {
+   "id": "reisen.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Allein reisen",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     },
+     {
+      "view": "In der Gruppe reisen",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst einmal",
+       "Außerdem",
+       "Darum"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Man entscheidet jeden Tag selbst, was man macht.",
+      "id": "a",
+      "after": "entscheidet man jeden Tag selbst, was man macht."
+     },
+     {
+      "de": "Allein kommt man leichter mit anderen ins Gespräch.",
+      "id": "b",
+      "after": "kommt man allein leichter mit anderen ins Gespräch."
+     },
+     {
+      "de": "Allein sieht und erlebt man mehr.",
+      "id": "c",
+      "after": "sieht und erlebt man allein mehr."
+     },
+     {
+      "de": "Man muss nicht alles selbst planen.",
+      "id": "d",
+      "after": "muss man nicht alles selbst planen."
+     },
+     {
+      "de": "Die Gruppe hilft, wenn es Probleme gibt.",
+      "id": "e",
+      "after": "hilft die Gruppe, wenn es Probleme gibt."
+     },
+     {
+      "de": "In der Gruppe reist man viel entspannter.",
+      "id": "f",
+      "after": "reist man in der Gruppe viel entspannter."
+     }
+    ],
+    "question": "Allein oder in der Gruppe reisen?"
+   }
+  }
+ ]
+}

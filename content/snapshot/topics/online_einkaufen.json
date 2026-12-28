@@ -1,0 +1,257 @@
+{
+ "id": "online_einkaufen",
+ "level": "B1",
+ "title_de": "Online einkaufen",
+ "title_en": "Shopping online",
+ "blurb_de": "Für und gegen das Einkaufen im Internet",
+ "blurb_en": "For and against shopping online",
+ "drawing": "online_einkaufen",
+ "minutes": 6,
+ "row": {
+  "position": 16,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "online_einkaufen.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "text": "Nina und Pawel wohnen in Dortmund in einer WG. Beide brauchten neue Schuhe für den Winter.\n\nNina kauft am liebsten im Internet ein. Sie arbeitet als Ärztin und kommt oft erst nach 20 Uhr nach Hause, wenn die meisten Geschäfte schon geschlossen haben. Online kann sie in Ruhe die Preise vergleichen. Wenn ihr etwas nicht passt, schickt sie es einfach zurück.\n\nPawel geht lieber in den Schuhladen um die Ecke. Er möchte, dass es den Laden auch in zehn Jahren noch gibt. Außerdem kann er dort alles sofort anprobieren, und der Verkäufer kennt sich gut aus.\n\nLetzte Woche haben die beiden die Rollen getauscht. Nina ist mit zwei Paar Schuhen aus dem Laden gekommen, weil der Verkäufer sie so gut beraten hat. Pawel hat im Internet bestellt und 20 Euro gespart.",
+    "title": "Zwei Paar Schuhe",
+    "questions": [
+     {
+      "options": [
+       "Weil sie nach der Arbeit kaum noch offene Geschäfte findet.",
+       "Weil es in ihrer Nähe keinen Schuhladen gibt.",
+       "Weil sie dort besonders gut beraten wird."
+      ],
+      "question": "Warum kauft Nina gern im Internet ein?"
+     },
+     {
+      "options": [
+       "Dass der Laden in seiner Nähe nicht schließen muss.",
+       "Dass er beim Einkaufen möglichst wenig Geld ausgibt.",
+       "Dass er im Laden schnell wieder fertig ist."
+      ],
+      "question": "Was ist Pawel wichtig?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "online_einkaufen.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "sich etwas liefern lassen",
+      "en": "to have something delivered",
+      "example": "Die Getränke lasse ich mir immer nach Hause liefern."
+     },
+     {
+      "de": "etwas in Ruhe aussuchen",
+      "en": "to take your time choosing something",
+      "example": "Am Computer kann ich in Ruhe ein Geschenk aussuchen."
+     },
+     {
+      "de": "etwas zurückschicken",
+      "en": "to send something back",
+      "example": "Die Hose war zu eng, deshalb habe ich sie zurückgeschickt."
+     },
+     {
+      "de": "sich beraten lassen",
+      "en": "to get advice",
+      "example": "Wenn ich ein Fahrrad kaufe, lasse ich mich gern beraten."
+     },
+     {
+      "de": "die Läden vor Ort unterstützen",
+      "en": "to support local shops",
+      "example": "Ich bestelle selten im Internet, weil ich die Läden vor Ort unterstützen möchte."
+     },
+     {
+      "de": "Ein Vorteil / Ein Nachteil ist, dass …",
+      "en": "One advantage / disadvantage is that …",
+      "example": "Ein Nachteil ist, dass man im Internet nichts anprobieren kann."
+     }
+    ]
+   }
+  },
+  {
+   "id": "online_einkaufen.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "„Trotzdem“ sagt: Etwas spricht dagegen, aber man macht es. „Deshalb“ nennt eine Folge, und nach „aber“ kommt das Verb nicht sofort: … aber ich kaufe sie hier.",
+    "skill": "connector",
+    "options": [
+     "trotzdem",
+     "deshalb",
+     "aber"
+    ],
+    "sentence": "Im Internet ist die Jacke billiger, ___ kaufe ich sie hier im Geschäft."
+   }
+  },
+  {
+   "id": "online_einkaufen.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Eine hilfreiche Bewertung gibt anderen Kunden einen Tipp. Schimpfen allein hilft niemandem, und eine Bitte an das Geschäft gehört in eine E-Mail.",
+    "skill": "register",
+    "prompt": "Welche Bewertung im Internet hilft anderen Kunden?",
+    "options": [
+     "Die Schuhe sind schön, aber sehr eng. Bestellen Sie lieber eine Nummer größer.",
+     "Leider sind mir die Schuhe zu klein. Könnten Sie mir bitte andere schicken?",
+     "Nie wieder! Das ist der schlechteste Laden der Welt!"
+    ],
+    "sentence": "Die Schuhe waren zu klein."
+   }
+  },
+  {
+   "id": "online_einkaufen.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Im Relativsatz steht das Verb am Ende. „In“ gehört vor das Relativpronomen: der Laden, in dem …",
+    "skill": "order",
+    "tiles": [
+     "in",
+     "dem",
+     "ich immer",
+     "eingekauft habe"
+    ],
+    "sentence": "Der Laden, ___ ___ ___ ___, hat leider zugemacht."
+   }
+  },
+  {
+   "id": "online_einkaufen.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "„Im Gegensatz zu“ + Dativ zeigt einen Unterschied. „Im Gegenteil“ steht allein (Teuer? Im Gegenteil!), und ein „Gegenstand“ ist ein Ding.",
+    "skill": "expression",
+    "options": [
+     "Gegensatz",
+     "Gegenteil",
+     "Gegenstand"
+    ],
+    "sentence": "Im ___ zu meiner Schwester kaufe ich Kleidung nur noch im Internet."
+   }
+  },
+  {
+   "id": "online_einkaufen.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für das Einkaufen im Internet",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     },
+     {
+      "view": "Für das Einkaufen im Geschäft",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst einmal",
+       "Außerdem",
+       "Darum"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Man kann auch spät am Abend noch vom Sofa aus bestellen.",
+      "id": "a",
+      "after": "kann man auch spät am Abend noch vom Sofa aus bestellen."
+     },
+     {
+      "de": "Die Preise kann man leicht vergleichen.",
+      "id": "b",
+      "after": "kann man die Preise leicht vergleichen."
+     },
+     {
+      "de": "Man spart Zeit und Geld.",
+      "id": "c",
+      "after": "spart man Zeit und Geld."
+     },
+     {
+      "de": "Man kann alles in die Hand nehmen und anprobieren.",
+      "id": "d",
+      "after": "kann man alles in die Hand nehmen und anprobieren."
+     },
+     {
+      "de": "Man kann sich von den Verkäufern beraten lassen.",
+      "id": "e",
+      "after": "kann man sich von den Verkäufern beraten lassen."
+     },
+     {
+      "de": "Man kauft gleich das Richtige und muss nichts zurückschicken.",
+      "id": "f",
+      "after": "kauft man gleich das Richtige und muss nichts zurückschicken."
+     }
+    ],
+    "question": "Online einkaufen oder im Geschäft?"
+   }
+  }
+ ]
+}

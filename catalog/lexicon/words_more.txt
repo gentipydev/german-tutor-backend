@@ -3,6 +3,8 @@ Dativ
 Fragewort
 Fragewörter
 Genus
+Gruppenchat
+Gruppenreise
 Hauptsatz
 Hauptsätze
 Hilfsverb

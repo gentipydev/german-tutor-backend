@@ -36,9 +36,33 @@ Difficulty before (level, topic, difficulty, mean sentence, dialogue lines or te
   over", is not touched by this branch; it passed three times out of three when run
   alone. The machine was under heavy load then (two sessions testing).
 
-## Next
+- The level check belongs to a level's first four units; more units are extra (own
+  commit in the app, with tests).
 
-- Phase 1: the B1 pilot `online_einkaufen`, then the A1 pilot `restaurant`.
+- **B1** (`reisen`, `auto_bahn`, `online_einkaufen`, `haustiere`): content, drawings, seed, fixtures,
+  tests. Backend 3,198 passed, 2 skipped, 0 failed; both linters, `seed --check` and `app-data --check`
+  right. App: `dart analyze` no issues; 7,777 passed, 3 skipped, 1 failed: `test/live/come_back_test.dart`
+  "and is back while a try is still on its way" (real sockets and waits of 100 ms; neither it nor `lib/live`
+  is touched by this branch; two sessions were testing at once). Alone it passed five times out of five.
+
+## Now
+
+- All 28 topics are written and reviewed; what is left are single sentences (REVIEW.md).
+- The drawings are through five rounds with strangers.
+- They are made by small modules outside the repo
+  (`~/tools/more_topics_session/content/*.py`, `drawings/*.py`), which write the files.
+- Next: one commit per level in each repo (B2, C1, C2, then A0, A1, A2). Migration
+  `topics_b1_to_c2` grows with the first four, `units_a0_to_a2` with the last three.
+
+## Steps for one level (from the B1 pilot)
+
+1. Only this level's (and earlier committed) new files in `content/topics`, sorted `_order.json`.
+2. New words the spelling list lacks into `catalog/lexicon/words_more.txt`, new nouns into `nouns.json`.
+3. Drawings into `topic_drawings_data.dart` (and `word_drawings_data.dart` for units).
+4. Snapshot, migration under the phase's name, `app-data`; then the counts in the tests of both repos.
+5. Compare every existing topic's file and served answer byte for byte, only then `FREEZE=1`.
+6. Backend: tests, `pieces_catalog.py lint`, `grammar_path.py lint`, `seed --check`. App: `dart analyze`, drawings' goldens looked at in light and dark, all tests.
+7. Units also: `path.json` (the card's step), `personal_order.dart` (`affinities`), `record_units.py` (`SCENES`, `SAY`), `word_drawings.dart` (`_ofWord`).
 
 ## Open
 
