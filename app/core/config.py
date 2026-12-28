@@ -57,7 +57,8 @@ class Settings(BaseSettings):
     # Say it again (app/say_again/): the tutor's own voice reads the learner's
     # corrected sentences after a conversation (one short GPT-Live session,
     # only when an app asks), and what listens to each clip before it counts.
-    # Off: the phone's own voice reads them.
+    # Off: there are none to say (until 2026-12-28 the phone's own voice read
+    # them, and in an older app it still does).
     say_again_voice: bool = True
     transcribe_model: str = "gpt-transcribe"
     # The course (Themen as a course, 2026-12-17). The levels whose learners

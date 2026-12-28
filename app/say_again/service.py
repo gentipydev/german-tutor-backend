@@ -49,7 +49,7 @@ async def read_aloud(session_id: UUID, reading: Reading, repo: SentenceRepositor
 
 
 def get_voice(settings: Annotated[Settings, Depends(get_settings)]) -> Voice | None:
-    """None with SAY_AGAIN_VOICE off: the phone's own voice reads them."""
+    """None with SAY_AGAIN_VOICE off: then no sentence has a clip."""
     return OpenAIVoice(settings) if settings.say_again_voice else None
 
 
