@@ -24,16 +24,12 @@ from app.brain.base import thinking
 from app.brain.next_call import offers_a_call
 from app.live.extras import Extra, Moment
 from app.sessions.transcript import Turn
-from app.tutor.persona import exam_soon
+from app.tutor.persona import exam_soon, names_an_exam
 
 if TYPE_CHECKING:
     from app.brain.analyzer import Analysis
     from app.brain.session import LiveSessionBrain
 
-# How anybody brings an exam up, in German or English.
-_EXAM = re.compile(
-    r"\bprüfung|\bexam(?:s|en|ens)?\b|\b(?:dtz|goethe|telc|testdaf|ösd|dsh)\b|"
-    r"\b(?:deutsch|sprach|b1|b2|c1)-?test\b|\bzertifikat", re.IGNORECASE)
 # The learner is about to go. A plain "Tschüss" isn't in it: then it is too late.
 _LEAVING = re.compile(
     r"\bmuss (?:\w+ ){0,3}(?:los|gehen|weg|aufhören|schluss machen)\b|\bbis (?:bald|morgen|"
@@ -97,7 +93,7 @@ class Reminder:
 
     def _look(self, turns: list[Turn], theirs: bool) -> None:
         now = turns[-1]
-        if self.exam and _EXAM.search(now.text):
+        if self.exam and names_an_exam(now.text):
             self.exam = None  # one of them has brought it up
         if self.next_call and (self.brain.next_call is not None or (
                 now.speaker == "tutor" and offers_a_call(now.text))):
@@ -136,7 +132,7 @@ class ReminderExtra(Extra):
         if m.call.scripted:
             return None
         exam = exam_soon(m.learner, m.now.date())
-        if exam and _EXAM.search(m.history.last_notes or ""):
+        if names_an_exam(m.history.last_notes):
             exam = None
         next_call = "call" in m.call.can and m.history.offer_call
         return Reminder(exam, next_call) if exam or next_call else None
