@@ -40,6 +40,16 @@ _OFFERED = re.compile(
     r"\bwieder (?:sprechen|hören|reden|treffen)", re.IGNORECASE)
 
 
+# The learner wants to be called.
+_WISHED = re.compile(
+    r"\bruf(?:e|st)? (?:du )?mich\b.{0,40}\ban\b|\bdu (?:\w+ )?mich\b.{0,40}\banruf|"
+    r"\bcall me\b", re.IGNORECASE)
+
+
+def wishes_a_call(text: str) -> bool:
+    return _WISHED.search(" ".join(text.split())) is not None
+
+
 def about_a_call(text: str) -> bool:
     return _ABOUT_A_CALL.search(" ".join(text.split())) is not None
 
