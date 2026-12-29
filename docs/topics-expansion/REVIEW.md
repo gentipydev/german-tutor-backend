@@ -1,7 +1,7 @@
 # More topics: what the reviews found
 
 Every topic was read by reviewers who knew nothing of the work and saw only what is
-named here:
+named here. They were AI agents; no person has read the texts yet.
 
 1. **Blind solver**: the topic without its key, options shuffled. Solves everything
    and names each option that could also be right.
@@ -86,8 +86,8 @@ and the level reviewer's last verdict beside the four existing topics.
 | nostalgie | no expression for the comforting side; an exercise at B1 level; "sich etwas schönreden" wrongly translated | −1 | better |
 | perfektionismus | a right answer marked as wrong; two caricatures; the doctor's last sentence took sides; a conclusion that didn't follow | 0 | as good |
 
-**Drawings.** Strangers saw each one without its label, together with four possible
-meanings. What they missed, or what looked weaker than the old ones, was drawn again:
+**Drawings.** Strangers (agents again) saw each one without its label, together with four
+possible meanings. What they missed, or what looked weaker than the old ones, was drawn again:
 six rounds, until the last versions of all 28 topic drawings and all 84 new word
 drawings were recognised.
 

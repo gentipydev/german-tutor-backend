@@ -87,21 +87,25 @@ Difficulty before (level, topic, difficulty, mean sentence, dialogue lines or te
   comments and documents that count topics (`AUTHORING.md`, `DECISIONS_LOG.md` D44 to D47) and the integration tests'
   new totals.
 
-## Now (2026-12-29)
+- **The final check** (2026-12-29), on the committed state with all 56 topics:
+  - App: `flutter analyze` no issues; 8,014 passed, 3 skipped, 0 failed (252 files).
+  - Backend: 3,497 passed, 2 skipped, 0 failed; both linters, `seed --check` and `app-data --check` right.
+  - Integration tests, on the job's own Postgres: 162 passed, 7 failed; `test_pieces_move.py` was not run. The same 7 fail
+    there on `main`: plain Postgres lacks `pg_jsonschema`, `auth.identities` and Supabase's list of migrations.
+  - The two migrations on a database in use: the learners' rows, all 575 old pieces and every composition are the same
+    afterwards; of the 28 old topics only the place in the list moves.
+  - The real app on a simulator: one topic per level played from card to Fertig once more with the last texts (`wetter`,
+    `weg`, `reparatur`, `haustiere`, `bargeld`, `kulturfoerderung`, `uebersetzen`; three light, four dark), every page looked
+    at. A learner who had finished units 1 to 4 of A2 finds the level check open, in Heute and on the Themen page. Before
+    that, all 28 were played, and the Themen page was looked at 360 and 440 px wide, light, dark, text scale 1 and 1.6.
+  - Merging, in throwaway clones: no conflict with `feature/grammar-exercise-polish` (ead363e) or
+    `lane/settings-notebook/1-repair`; with the older branches only the conflicts that `main` has as well. Merged with
+    the grammar branch the app's analyzer is clean, and 3,590 tests pass (`grammar`, `exercise`, `course`, `topics`, `pieces`).
 
-S is `~/tools/more_topics_session`. Nothing is pushed.
+## State (2026-12-29)
 
-- **Committed in both repos:** everything: phase 0, the level check, B1 to C2 with their corrections, A0, A1, A2.
-- **Still to do:** the final check (section 9 of the brief) and REPORT.md.
-- **Integration tests on the job's own Postgres, with all 56 topics:** 162 passed, 1 skipped, 7 failed. The same 7 fail there
-  on `main` too: plain Postgres lacks `pg_jsonschema`, `auth.identities` and Supabase's list of migrations.
-- **A database in use, before and after the two migrations** (`S/look/upgrade.sh`): learners' rows, all 575 pieces and every
-  composition are identical; of the 28 topics only the place in the list moves.
-- **The look in the real app:** all 28 new topics played from card to Fertig and looked at. The Themen page with eight
-  cards was looked at 360 and 440 px wide, light, dark, text scale 1 and 1.6.
-- **At the end:** section 9 of the brief, REPORT.md (draft with places for the numbers: `S/docs/REPORT.md`).
-- **A decision of the owner's:** a learner's level ends at C1, and the Themen page shows that level alone, so nobody can
-  open a C2 topic in the app, neither the four old nor the four new ones.
+Done. Everything is committed on `feature/more-topics` in both repos, nothing is pushed. REPORT.md has the results, the
+way to release it, and one decision that is the owner's: nobody can open a C2 topic in the app.
 
 ## Steps for one level (from the B1 pilot)
 
