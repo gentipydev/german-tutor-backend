@@ -82,7 +82,7 @@ class AppointmentsExtra(Extra):
             return made
 
         return Play("mission", rehearsal(a.situation, mission, m.learner, m.tutor),
-                    first_turn(mission, m.learner, m.tutor), result=result)
+                    first_turn(mission, m.learner, m.tutor), result=result, private=True)
 
     def opening(self, m: Moment) -> str | None:
         found = m.brought(self)

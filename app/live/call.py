@@ -26,6 +26,9 @@ class Play:
     # What is kept of it (`tutor_sessions.mission_result`), from the learner's
     # turns and the seconds.
     result: Callable[[list[str], float], dict | None] | None = None
+    # `instructions` has words of the learner's own that they were told nobody
+    # keeps: the stored prompt goes without it.
+    private: bool = False
 
 
 @dataclass(frozen=True)

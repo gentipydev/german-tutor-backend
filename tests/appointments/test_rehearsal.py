@@ -233,6 +233,29 @@ def test_the_stored_result_has_none_of_its_words(client, repo, model, fake_relay
         assert text not in kept
 
 
+def test_the_stored_prompt_has_none_of_its_words(client, repo, model, fake_relay,  # noqa: F811
+                                                 calls, monkeypatch):
+    """The app: "Gespeichert wird der Text nur auf diesem Handy." The prompt had it."""
+    rows, opens = [], calls.open
+
+    async def open(learner_id, week, now, decide, row):
+        rows.append(row)
+        return await opens(learner_id, week, now, decide, row)
+
+    monkeypatch.setattr(calls, "open", open)
+    model.reply(DOCTOR)
+    a = put(client, where="arzt", matter="Ich habe seit drei Tagen Rückenschmerzen.").json()
+    _call(client, f"?play=appointments&item={a['id']}", MIA)
+    told, kept = fake_relay["start"]["session"]["instructions"], rows[0]["instructions"]
+    # What says whose it was, who they are and how he listens stays.
+    assert kept.startswith(NICO.opening) and "About the learner:" in kept
+    assert "Interruption policy:" in kept
+    for text in (*(p["de"] for p in a["phrases"]), *a["scene"].values()):
+        assert text in told and text not in kept
+    _call(client, "", MIA)  # every other conversation's is kept as it was told
+    assert rows[1]["instructions"] == fake_relay["start"]["session"]["instructions"]
+
+
 @pytest.mark.parametrize("address, form", [(None, "Du hast"), (Address.SIE, "Sie haben")])
 def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
     """Whatever the model writes: the corrections stay, the matter doesn't."""

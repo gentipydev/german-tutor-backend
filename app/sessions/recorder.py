@@ -53,17 +53,19 @@ class CallMeta:
 
 
 def session_row(learner: Learner, start_event: dict, *, topic_id: str | None,
-                mode: str, review: bool) -> dict:
+                mode: str, review: bool, leave_out: str = "") -> dict:
     """What `tutor_sessions` keeps of a call as it starts; whose it is and its
     limit are added there (`CallLog.open`). With `review` the brain reviews
-    it when it ends (app/brain/review.py)."""
+    it when it ends (app/brain/review.py). `leave_out`: what of the prompt isn't
+    kept (`Play.private`)."""
     s = start_event["session"]
+    prompt = s.get("instructions")
     row = {
         "id": uuid4(),  # chosen here: known before the database has answered
         "model": s["model"],
         "voice": s["audio"]["output"]["voice"],
         "level": str(learner.level),
-        "instructions": s.get("instructions"),
+        "instructions": prompt.replace(leave_out, "") if prompt and leave_out else prompt,
         "topic_id": topic_id,
         "mode": mode,
     }
