@@ -42,7 +42,8 @@ _OFFERED = re.compile(
 
 # The learner wants to be called.
 _WISHED = re.compile(
-    r"\bruf(?:e|st)? (?:du )?mich\b.{0,40}\ban\b|\bdu (?:\w+ )?mich\b.{0,40}\banruf|"
+    r"\b(?:ruf(?:e|st)? (?:du )?|rufen sie )mich\b.{0,40}\ban\b|"
+    r"\b(?:du|können sie|könnten sie) (?:\w+ )?mich\b.{0,40}\banruf|"
     r"\bcall me\b", re.IGNORECASE)
 
 
