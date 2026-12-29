@@ -312,6 +312,8 @@ def test_what_he_is_told_about_every_place(s):
     assert s.mission.role.m in text and s.mission.role.f in text
     assert all(f.de in text for f in s.facts)
     assert "advice centre" in text and "State nothing else as a fact" in text
+    # ("Was kostet das Konto?" - "Steht in Ihrem Brief oder wir sagen es Ihnen hier.")
+    assert "answer as that person would, but without it" in text and "their letter" not in text
     sie = script(s, address=Address.SIE, level=CefrLevel.C1,
                  explanation_amount=ExplanationAmount.GERMAN_ONLY)
     openings = [line for line in sie.splitlines() if "Wir üben" in line]

@@ -36,8 +36,8 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         "- What is checked about such an appointment: "
         + " ".join(f.de for f in situation.facts),
         "- State nothing else as a fact: no other paper, fee, deadline, opening hours or "
-        "rule. If they ask for one, say in your role that it is in their letter or that "
-        "the place itself tells them.",
+        "rule. If they ask for one, answer as that person would, but without it, for "
+        "example: \"Das steht alles auf diesem Blatt. Das gebe ich Ihnen mit.\"",
         "- Give no advice about rights, duties or money. For such a question, step out of "
         "your role for one sentence: the office itself or an advice centre answers that.",
         "- Ask for no real personal details; an invented answer is fine.",
