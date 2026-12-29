@@ -53,9 +53,9 @@ def test_every_word_then_every_line_of_a0_to_a2_from_the_content(ru):
     items = ru.items()
     words = [i for i in items if i.kind == "word"]
     lines = [i for i in items if i.kind != "word"]
-    assert (len(words), len(lines)) == (116, 120)
+    assert (len(words), len(lines)) == (148, 160)
     assert items == words + lines, "the words first, then the lines"
-    assert len({i.key for i in items}) == 236
+    assert len({i.key for i in items}) == 308
     assert [i.level for i in lines] == sorted(
         (i.level for i in lines), key=ru.LEVELS.index)
     for item in items:

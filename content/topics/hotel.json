@@ -1,0 +1,402 @@
+{
+ "id": "hotel",
+ "level": "A1",
+ "title_de": "Im Hotel",
+ "title_en": "At the hotel",
+ "blurb_de": "Einchecken und Fragen stellen",
+ "blurb_en": "Checking in and asking questions",
+ "drawing": "hotel",
+ "minutes": 4,
+ "course": {
+  "unit": 7,
+  "mission": {
+   "role": {
+    "m": "Rezeptionist",
+    "f": "Rezeptionistin",
+    "en": "receptionist"
+   },
+   "situation": {
+    "de": "Du kommst im Hotel an und hast ein paar Fragen.",
+    "en": "You arrive at the hotel and have a few questions."
+   },
+   "phrases": [
+    {
+     "de": "Ich habe eine Reservierung.",
+     "en": "I have a reservation."
+    },
+    {
+     "de": "Gibt es hier …?",
+     "en": "Is there … here?"
+    },
+    {
+     "de": "Mein Koffer ist so schwer.",
+     "en": "My suitcase is so heavy."
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Du kommst ins Hotel, und ich arbeite dort.",
+    "f": "Wir spielen: Du kommst ins Hotel, und ich arbeite dort."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "hotel.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "schluessel",
+      "de": "Schlüssel",
+      "pos": "noun",
+      "en": "key",
+      "drawing": "key",
+      "article": "der",
+      "plural": "Schlüssel"
+     },
+     {
+      "id": "zimmer",
+      "de": "Zimmer",
+      "pos": "noun",
+      "en": "room",
+      "drawing": "room",
+      "article": "das",
+      "plural": "Zimmer"
+     },
+     {
+      "id": "fruehstueck",
+      "de": "Frühstück",
+      "pos": "noun",
+      "en": "breakfast",
+      "drawing": "breakfast",
+      "article": "das"
+     },
+     {
+      "id": "wlan",
+      "de": "WLAN",
+      "pos": "noun",
+      "en": "Wi-Fi",
+      "drawing": "wifi",
+      "article": "das"
+     },
+     {
+      "id": "aufzug",
+      "de": "Aufzug",
+      "pos": "noun",
+      "en": "lift, elevator",
+      "drawing": "lift",
+      "article": "der",
+      "plural": "Aufzüge"
+     },
+     {
+      "id": "koffer",
+      "de": "Koffer",
+      "pos": "noun",
+      "en": "suitcase",
+      "drawing": "suitcase",
+      "article": "der",
+      "plural": "Koffer"
+     },
+     {
+      "id": "schwer",
+      "de": "schwer",
+      "pos": "adjective",
+      "en": "heavy",
+      "drawing": "heavy",
+      "example": {
+       "de": "Mein Koffer ist so schwer.",
+       "en": "My suitcase is so heavy."
+      }
+     },
+     {
+      "id": "gibt_es",
+      "de": "Gibt es …?",
+      "pos": "phrase",
+      "en": "Is there …?",
+      "drawing": "is_there",
+      "example": {
+       "de": "Gibt es auch Frühstück?",
+       "en": "Is there breakfast as well?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "hotel.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "hotel.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Rezeptionist",
+     "en": "Receptionist"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Abend und herzlich willkommen! Wie ist Ihr Name, bitte?",
+      "en": "Good evening and welcome! What's your name, please?"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Guten Abend! Mein Name ist Silva, ich habe eine Reservierung.",
+        "en": "Good evening! My name is Silva and I have a reservation."
+       },
+       {
+        "de": "Guten Abend! Einen Tee mit Milch, bitte.",
+        "en": "Good evening! A tea with milk, please."
+       },
+       {
+        "de": "Guten Abend! Meine Schwester ist zwölf.",
+        "en": "Good evening! My sister is twelve."
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "Ja, ein Zimmer für zwei Nächte. Hier ist Ihr Schlüssel.",
+      "en": "Yes, a room for two nights. Here's your key."
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Danke! Gibt es auch Frühstück?",
+        "en": "Thanks! Is there breakfast as well?"
+       },
+       {
+        "de": "Danke! Der Film beginnt um acht.",
+        "en": "Thanks! The film starts at eight."
+       },
+       {
+        "de": "Danke! Ich kaufe noch Äpfel.",
+        "en": "Thanks! I'll get some apples too."
+       }
+      ]
+     },
+     {
+      "id": "l5",
+      "who": "partner",
+      "de": "Ja, Frühstück gibt es von sieben bis zehn Uhr.",
+      "en": "Yes, breakfast is from seven to ten."
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Sehr gut. Und gibt es hier WLAN?",
+        "en": "Very good. And is there Wi-Fi here?"
+       },
+       {
+        "de": "Sehr gut. Und wie alt ist Ihr Bruder?",
+        "en": "Very good. And how old is your brother?"
+       },
+       {
+        "de": "Sehr gut. Mein Vater ist Lehrer.",
+        "en": "Very good. My father is a teacher."
+       }
+      ]
+     },
+     {
+      "id": "l7",
+      "who": "partner",
+      "de": "Ja, natürlich, und es kostet nichts.",
+      "en": "Yes, of course, and it doesn't cost anything."
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Super! Gibt es auch einen Aufzug? Mein Koffer ist so schwer.",
+        "en": "Great! Is there a lift too? My suitcase is so heavy."
+       },
+       {
+        "de": "Super! Haben Sie auch eine Schwester? Meine Schwester ist so nett.",
+        "en": "Great! Do you have a sister too? My sister is so nice."
+       },
+       {
+        "de": "Super! Wo ist die Kasse? Ich habe nur drei Eier.",
+        "en": "Great! Where is the checkout? I've only got three eggs."
+       }
+      ]
+     },
+     {
+      "id": "l9",
+      "who": "partner",
+      "de": "Leider gibt es keinen Aufzug. Aber ich nehme Ihren Koffer!",
+      "en": "I'm afraid there's no lift. But I'll take your suitcase!"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "de": "Oh, das ist sehr nett, vielen Dank!",
+      "en": "Oh, that's very kind, thank you very much!"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hotel.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "phrase.es_gibt",
+   "data": {
+    "sentence": "Neben dem Hotel gibt es ___ Park.",
+    "options": [
+     "einen",
+     "ein",
+     "eine"
+    ],
+    "en": "There's a park next to the hotel."
+   }
+  },
+  {
+   "id": "hotel.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Aufzug",
+    "article": "der",
+    "en": "the lift"
+   }
+  },
+  {
+   "id": "hotel.build.1",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "phrase.es_gibt",
+   "data": {
+    "sentence": "Gibt ___ ___ ___ Restaurant?",
+    "tiles": [
+     "es",
+     "hier",
+     "ein"
+    ],
+    "en": "Is there a restaurant here?"
+   }
+  },
+  {
+   "id": "hotel.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l5",
+    "options": [
+     "Ja, Frühstück gibt es von sieben bis zehn Uhr.",
+     "Ja, Frühstück gibt es von sechs bis zehn Uhr.",
+     "Ja, Frühstück gibt es von sieben bis elf Uhr."
+    ],
+    "en": "Yes, breakfast is from seven to ten."
+   }
+  },
+  {
+   "id": "hotel.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pairs": [
+     {
+      "de": "der Koffer",
+      "en": "suitcase"
+     },
+     {
+      "de": "das Zimmer",
+      "en": "room"
+     },
+     {
+      "de": "der Schlüssel",
+      "en": "key"
+     },
+     {
+      "de": "schwer",
+      "en": "heavy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "hotel.gap.2",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "time.clock_date",
+   "data": {
+    "sentence": "Ich arbeite hier ___ acht bis vier Uhr.",
+    "options": [
+     "von",
+     "um",
+     "am"
+    ],
+    "en": "I work here from eight to four."
+   }
+  },
+  {
+   "id": "hotel.article.2",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Frühstück",
+    "article": "das",
+    "en": "the breakfast"
+   }
+  },
+  {
+   "id": "hotel.build.2",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "phrase.es_gibt",
+   "data": {
+    "sentence": "Im Zimmer ___ ___ ___.",
+    "tiles": [
+     "gibt",
+     "es",
+     "zwei Betten"
+    ],
+    "en": "There are two beds in the room."
+   }
+  },
+  {
+   "id": "hotel.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l6",
+    "sentence": "Sehr gut. ___ ___ ___?",
+    "tiles": [
+     "Und gibt",
+     "es",
+     "hier WLAN"
+    ],
+    "en": "Very good. And is there Wi-Fi here?"
+   }
+  },
+  {
+   "id": "hotel.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "pattern": "phrase.es_gibt"
+   }
+  }
+ ]
+}

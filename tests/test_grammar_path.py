@@ -33,7 +33,7 @@ def test_each_unit_exercise_names_its_rule(live):
     body = live.get(PATH, headers=bearer() | NEW).json()
     wanted = {p.id: p.pattern_key for t in repo_topics() for p in t.pieces
               if p.pattern_key is not None and p.type != "grammar"}
-    assert body["exercises"] == wanted and len(wanted) == 65
+    assert body["exercises"] == wanted and len(wanted) == 89
     assert body["exercises"]["hallo.gap.1"] == "conjugation.ending"
     assert body["exercises"]["baecker.article.1"] == "gender.noun"
     # Not what asks for a word, what is heard, or the unit's card itself.

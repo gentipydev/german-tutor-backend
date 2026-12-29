@@ -1,0 +1,409 @@
+{
+ "id": "mein_tag",
+ "level": "A1",
+ "title_de": "Mein Tag",
+ "title_en": "My day",
+ "blurb_de": "Über deinen Alltag sprechen",
+ "blurb_en": "Talking about your daily routine",
+ "drawing": "mein_tag",
+ "minutes": 4,
+ "course": {
+  "unit": 8,
+  "mission": {
+   "role": {
+    "m": "Mitbewohner",
+    "f": "Mitbewohnerin",
+    "en": "flatmate"
+   },
+   "situation": {
+    "de": "Du wohnst in einer WG und erzählst von deinem Tag.",
+    "en": "You share a flat and talk about your day."
+   },
+   "phrases": [
+    {
+     "de": "Ich stehe um … auf, denn …",
+     "en": "I get up at … because …"
+    },
+    {
+     "de": "Um … habe ich Feierabend.",
+     "en": "I finish work at …"
+    },
+    {
+     "de": "Am Sonntag habe ich frei.",
+     "en": "I'm off on Sunday."
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Wir wohnen in einer WG und sprechen über deinen Tag.",
+    "f": "Wir spielen: Wir wohnen in einer WG und sprechen über deinen Tag."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "mein_tag.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "wecker",
+      "de": "Wecker",
+      "pos": "noun",
+      "en": "alarm clock",
+      "drawing": "alarm_clock",
+      "article": "der",
+      "plural": "Wecker"
+     },
+     {
+      "id": "bett",
+      "de": "Bett",
+      "pos": "noun",
+      "en": "bed",
+      "drawing": "bed",
+      "article": "das",
+      "plural": "Betten"
+     },
+     {
+      "id": "feierabend",
+      "de": "Feierabend",
+      "pos": "noun",
+      "en": "end of the working day",
+      "drawing": "end_of_work",
+      "article": "der"
+     },
+     {
+      "id": "aufstehen",
+      "de": "aufstehen",
+      "pos": "verb",
+      "en": "to get up",
+      "drawing": "get_up",
+      "example": {
+       "de": "Stehst du immer so früh auf?",
+       "en": "Do you always get up so early?"
+      }
+     },
+     {
+      "id": "lesen",
+      "de": "lesen",
+      "pos": "verb",
+      "en": "to read",
+      "drawing": "read",
+      "example": {
+       "de": "Dann lese ich ein Buch.",
+       "en": "Then I read a book."
+      }
+     },
+     {
+      "id": "kochen",
+      "de": "kochen",
+      "pos": "verb",
+      "en": "to cook",
+      "drawing": "cook",
+      "example": {
+       "de": "Oder ich koche etwas für uns beide.",
+       "en": "Or I cook something for both of us."
+      }
+     },
+     {
+      "id": "muede",
+      "de": "müde",
+      "pos": "adjective",
+      "en": "tired",
+      "drawing": "tired",
+      "example": {
+       "de": "Gern, aber um zehn bin ich immer sehr müde.",
+       "en": "I'd love to, but by ten I'm always very tired."
+      }
+     },
+     {
+      "id": "freihaben",
+      "de": "freihaben",
+      "pos": "verb",
+      "en": "to have the day off",
+      "drawing": "day_off",
+      "example": {
+       "de": "Am Sonntag habe ich frei.",
+       "en": "I'm off on Sunday."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "mein_tag.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "mein_tag.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Timo",
+     "en": "Timo, your flatmate"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Morgen! Stehst du immer so früh auf?",
+      "en": "Good morning! Do you always get up so early?"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, ich stehe um sechs auf, denn mein Bus kommt um sieben.",
+        "en": "Yes, I get up at six because my bus comes at seven."
+       },
+       {
+        "de": "Ja, die Eier sind dort, neben der Milch.",
+        "en": "Yes, the eggs are over there, next to the milk."
+       },
+       {
+        "de": "Nein, ich habe keine Schwester.",
+        "en": "No, I don't have a sister."
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "Oh! Um sechs gehe ich erst ins Bett.",
+      "en": "Oh! I don't go to bed until six."
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Wirklich? Arbeitest du nachts?",
+        "en": "Really? Do you work at night?"
+       },
+       {
+        "de": "Wirklich? Ist das dein Bruder?",
+        "en": "Really? Is that your brother?"
+       },
+       {
+        "de": "Wirklich? Das ist billig!",
+        "en": "Really? That's cheap!"
+       }
+      ]
+     },
+     {
+      "id": "l5",
+      "who": "partner",
+      "de": "Ja, ich arbeite in einer Bar. Und wann hast du Feierabend?",
+      "en": "Yes, I work in a bar. And when do you finish work?"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "de": "Um vier. Dann lese ich ein Buch. Oder ich koche etwas für uns beide.",
+      "en": "At four. Then I read a book. Or I cook something for both of us."
+     },
+     {
+      "id": "l7",
+      "who": "partner",
+      "de": "Und am Abend? Kommst du mal in die Bar?",
+      "en": "And in the evening? Do you want to come to the bar sometime?"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Gern, aber um zehn bin ich immer sehr müde.",
+        "en": "I'd love to, but by ten I'm always very tired."
+       },
+       {
+        "de": "Gern, aber das ist nicht mein Koffer.",
+        "en": "I'd love to, but that isn't my suitcase."
+       },
+       {
+        "de": "Gern, mit Milch und Zucker, bitte.",
+        "en": "Yes, please, with milk and sugar."
+       }
+      ]
+     },
+     {
+      "id": "l9",
+      "who": "partner",
+      "de": "Schade! Und was machst du am Sonntag?",
+      "en": "What a pity! And what are you doing on Sunday?"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Am Sonntag habe ich frei. Frühstücken wir dann zusammen? Aber bitte ohne Wecker!",
+        "en": "I'm off on Sunday. Shall we have breakfast together then? But no alarm clock, please!"
+       },
+       {
+        "de": "Dort ist die Kasse. Ich zahle mit Karte.",
+        "en": "The checkout is over there. I'm paying by card."
+       },
+       {
+        "de": "Der Käse ist sehr gut. Ich nehme zwei Stück.",
+        "en": "The cheese is very good. I'll take two pieces."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "mein_tag.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "connector.main",
+   "data": {
+    "sentence": "Ich koche heute nicht, ___ ich habe keine Zeit.",
+    "options": [
+     "denn",
+     "dann",
+     "oder"
+    ],
+    "en": "I'm not cooking today because I don't have time."
+   }
+  },
+  {
+   "id": "mein_tag.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Feierabend",
+    "article": "der",
+    "en": "the end of the working day"
+   }
+  },
+  {
+   "id": "mein_tag.build.1",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "separable.prefix",
+   "data": {
+    "sentence": "Ich ___ ___ ___.",
+    "tiles": [
+     "stehe",
+     "immer früh",
+     "auf"
+    ],
+    "en": "I always get up early."
+   }
+  },
+  {
+   "id": "mein_tag.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l3",
+    "options": [
+     "Oh! Um sechs gehe ich erst ins Bett.",
+     "Oh! Um sieben gehe ich erst ins Bett.",
+     "Oh! Um sechs gehe ich erst ins Kino."
+    ],
+    "en": "Oh! I don't go to bed until six."
+   }
+  },
+  {
+   "id": "mein_tag.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pairs": [
+     {
+      "de": "der Wecker",
+      "en": "alarm clock"
+     },
+     {
+      "de": "aufstehen",
+      "en": "to get up"
+     },
+     {
+      "de": "müde",
+      "en": "tired"
+     },
+     {
+      "de": "freihaben",
+      "en": "to have the day off"
+     }
+    ]
+   }
+  },
+  {
+   "id": "mein_tag.gap.2",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "connector.main",
+   "data": {
+    "sentence": "Arbeitest du heute ___ hast du frei?",
+    "options": [
+     "oder",
+     "aber",
+     "denn"
+    ],
+    "en": "Are you working today or do you have the day off?"
+   }
+  },
+  {
+   "id": "mein_tag.article.2",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Bett",
+    "article": "das",
+    "en": "the bed"
+   }
+  },
+  {
+   "id": "mein_tag.build.2",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "word_order.verb_second",
+   "data": {
+    "sentence": "Um vier Uhr ___ ___ ___.",
+    "tiles": [
+     "habe",
+     "ich",
+     "Feierabend"
+    ],
+    "en": "I finish work at four o'clock."
+   }
+  },
+  {
+   "id": "mein_tag.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l9",
+    "sentence": "Schade! ___ ___ ___ am Sonntag?",
+    "tiles": [
+     "Und was",
+     "machst",
+     "du"
+    ],
+    "en": "What a pity! And what are you doing on Sunday?"
+   }
+  },
+  {
+   "id": "mein_tag.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "pattern": "connector.main"
+   }
+  }
+ ]
+}

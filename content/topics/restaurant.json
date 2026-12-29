@@ -1,0 +1,404 @@
+{
+ "id": "restaurant",
+ "level": "A1",
+ "title_de": "Im Restaurant",
+ "title_en": "At the restaurant",
+ "blurb_de": "Essen bestellen und bezahlen",
+ "blurb_en": "Ordering food and paying",
+ "drawing": "restaurant",
+ "minutes": 4,
+ "course": {
+  "unit": 5,
+  "mission": {
+   "role": {
+    "m": "Kellner",
+    "f": "Kellnerin",
+    "en": "waiter"
+   },
+   "situation": {
+    "de": "Du bist mit deiner Schwester im Restaurant. Du bestellst und bezahlst.",
+    "en": "You're at a restaurant with your sister. You order and you pay."
+   },
+   "phrases": [
+    {
+     "de": "Könnten wir am Fenster sitzen?",
+     "en": "Could we sit by the window?"
+    },
+    {
+     "de": "Ich hätte gern …",
+     "en": "I'd like …"
+    },
+    {
+     "de": "Könnten wir bitte … haben?",
+     "en": "Could we have …, please?"
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Du bist im Restaurant, ich bin der Kellner.",
+    "f": "Wir spielen: Du bist im Restaurant, ich bin die Kellnerin."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "restaurant.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "tisch",
+      "de": "Tisch",
+      "pos": "noun",
+      "en": "table",
+      "drawing": "table",
+      "article": "der",
+      "plural": "Tische"
+     },
+     {
+      "id": "speisekarte",
+      "de": "Speisekarte",
+      "pos": "noun",
+      "en": "menu",
+      "drawing": "menu",
+      "article": "die",
+      "plural": "Speisekarten"
+     },
+     {
+      "id": "bestellen",
+      "de": "bestellen",
+      "pos": "verb",
+      "en": "to order",
+      "drawing": "order_food",
+      "example": {
+       "de": "Oder möchten Sie schon bestellen?",
+       "en": "Or are you ready to order?"
+      }
+     },
+     {
+      "id": "fisch",
+      "de": "Fisch",
+      "pos": "noun",
+      "en": "fish",
+      "drawing": "fish",
+      "article": "der",
+      "plural": "Fische"
+     },
+     {
+      "id": "gemuese",
+      "de": "Gemüse",
+      "pos": "noun",
+      "en": "vegetables",
+      "drawing": "vegetables",
+      "article": "das"
+     },
+     {
+      "id": "suppe",
+      "de": "Suppe",
+      "pos": "noun",
+      "en": "soup",
+      "drawing": "soup",
+      "article": "die",
+      "plural": "Suppen"
+     },
+     {
+      "id": "rechnung",
+      "de": "Rechnung",
+      "pos": "noun",
+      "en": "bill",
+      "drawing": "bill",
+      "article": "die",
+      "plural": "Rechnungen"
+     },
+     {
+      "id": "guten_appetit",
+      "de": "Guten Appetit",
+      "pos": "phrase",
+      "en": "enjoy your meal",
+      "drawing": "enjoy_meal",
+      "example": {
+       "de": "So, einmal Fisch und einmal Suppe. Guten Appetit!",
+       "en": "Here we are: one fish and one soup. Enjoy your meal!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "restaurant.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "restaurant.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Kellner",
+     "en": "Waiter"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Abend! Einen Tisch für zwei Personen?",
+      "en": "Good evening! A table for two?"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, bitte. Könnten wir dort am Fenster sitzen?",
+        "en": "Yes, please. Could we sit over there by the window?"
+       },
+       {
+        "de": "Ja, am Samstag habe ich Zeit.",
+        "en": "Yes, I'm free on Saturday."
+       },
+       {
+        "de": "Nein, ich brauche keine Tüte.",
+        "en": "No, I don't need a bag."
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "Natürlich, hier ist die Speisekarte. Oder möchten Sie schon bestellen?",
+      "en": "Of course, here's the menu. Or are you ready to order?"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, ich hätte gern den Fisch mit Gemüse. Und meine Schwester nimmt die Suppe.",
+        "en": "Yes, I'd like the fish with vegetables. And my sister will have the soup."
+       },
+       {
+        "de": "Ja, ich gehe am Wochenende gern ins Kino. Und meine Schwester liebt Picknicks.",
+        "en": "Yes, I like going to the cinema at the weekend. And my sister loves picnics."
+       },
+       {
+        "de": "Ja, das ist mein Bruder Leo. Er wohnt in Köln.",
+        "en": "Yes, this is my brother Leo. He lives in Cologne."
+       }
+      ]
+     },
+     {
+      "id": "l5",
+      "who": "partner",
+      "de": "So, einmal Fisch und einmal Suppe. Guten Appetit!",
+      "en": "Here we are: one fish and one soup. Enjoy your meal!"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "de": "Vielen Dank, das sieht sehr gut aus!",
+      "en": "Thank you, that looks really good!"
+     },
+     {
+      "id": "l7",
+      "who": "partner",
+      "de": "Alles gut? Möchten Sie noch einen Kaffee?",
+      "en": "Is everything all right? Would you like a coffee?"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Nein, danke. Könnten wir bitte die Rechnung haben?",
+        "en": "No, thank you. Could we have the bill, please?"
+       },
+       {
+        "de": "Nein, danke. Das Foto ist sehr alt.",
+        "en": "No, thank you. The photo is very old."
+       },
+       {
+        "de": "Ja, mein Vater arbeitet in Köln.",
+        "en": "Yes, my father works in Cologne."
+       }
+      ]
+     },
+     {
+      "id": "l9",
+      "who": "partner",
+      "de": "Gern. Zahlen Sie zusammen oder getrennt?",
+      "en": "Of course. Are you paying together or separately?"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Zusammen, bitte. Heute bezahle ich!",
+        "en": "Together, please. I'm paying today!"
+       },
+       {
+        "de": "Um acht, bitte. Vor dem Kino!",
+        "en": "At eight, please. Outside the cinema!"
+       },
+       {
+        "de": "Links, bitte. Neben der Milch.",
+        "en": "On the left, please. Next to the milk."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "restaurant.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "phrase.polite_request",
+   "data": {
+    "sentence": "___ Sie bitte noch Wasser bringen?",
+    "options": [
+     "Könnten",
+     "Könntet",
+     "Könntest"
+    ],
+    "en": "Could you bring some more water, please?"
+   }
+  },
+  {
+   "id": "restaurant.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Rechnung",
+    "article": "die",
+    "en": "the bill"
+   }
+  },
+  {
+   "id": "restaurant.build.1",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "phrase.polite_request",
+   "data": {
+    "sentence": "___ ___ bitte ___ haben?",
+    "tiles": [
+     "Könnten",
+     "wir",
+     "die Speisekarte"
+    ],
+    "en": "Could we have the menu, please?"
+   }
+  },
+  {
+   "id": "restaurant.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l7",
+    "options": [
+     "Alles gut? Möchten Sie noch einen Kaffee?",
+     "Alles gut? Möchten Sie noch einen Apfel?",
+     "Alles gut? Möchten Sie noch einen Tee?"
+    ],
+    "en": "Is everything all right? Would you like a coffee?"
+   }
+  },
+  {
+   "id": "restaurant.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pairs": [
+     {
+      "de": "der Tisch",
+      "en": "table"
+     },
+     {
+      "de": "der Fisch",
+      "en": "fish"
+     },
+     {
+      "de": "das Gemüse",
+      "en": "vegetables"
+     },
+     {
+      "de": "die Suppe",
+      "en": "soup"
+     }
+    ]
+   }
+  },
+  {
+   "id": "restaurant.gap.2",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "preposition.choice",
+   "data": {
+    "sentence": "Ich nehme den Fisch ___ zwölf Euro.",
+    "options": [
+     "für",
+     "vor",
+     "von"
+    ],
+    "en": "I'll have the fish for twelve euros."
+   }
+  },
+  {
+   "id": "restaurant.article.2",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Gemüse",
+    "article": "das",
+    "en": "the vegetables"
+   }
+  },
+  {
+   "id": "restaurant.build.2",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "word_order.verb_second",
+   "data": {
+    "sentence": "Heute ___ ___ ___.",
+    "tiles": [
+     "nehme",
+     "ich",
+     "die Suppe"
+    ],
+    "en": "Today I'll have the soup."
+   }
+  },
+  {
+   "id": "restaurant.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l9",
+    "sentence": "Gern. ___ ___ ___ ___?",
+    "tiles": [
+     "Zahlen",
+     "Sie",
+     "zusammen",
+     "oder getrennt"
+    ],
+    "en": "Of course. Are you paying together or separately?"
+   }
+  },
+  {
+   "id": "restaurant.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "pattern": "phrase.polite_request"
+   }
+  }
+ ]
+}

@@ -1,0 +1,509 @@
+{
+ "id": "restaurant",
+ "level": "A1",
+ "title_de": "Im Restaurant",
+ "title_en": "At the restaurant",
+ "blurb_de": "Essen bestellen und bezahlen",
+ "blurb_en": "Ordering food and paying",
+ "drawing": "restaurant",
+ "minutes": 4,
+ "course": {
+  "unit": 5,
+  "mission": {
+   "role": {
+    "f": "Kellnerin",
+    "m": "Kellner",
+    "en": "waiter"
+   },
+   "opening": {
+    "f": "Wir spielen: Du bist im Restaurant, ich bin die Kellnerin.",
+    "m": "Wir spielen: Du bist im Restaurant, ich bin der Kellner."
+   },
+   "phrases": [
+    {
+     "de": "Könnten wir am Fenster sitzen?",
+     "en": "Could we sit by the window?"
+    },
+    {
+     "de": "Ich hätte gern …",
+     "en": "I'd like …"
+    },
+    {
+     "de": "Könnten wir bitte … haben?",
+     "en": "Could we have …, please?"
+    }
+   ],
+   "situation": {
+    "de": "Du bist mit deiner Schwester im Restaurant. Du bestellst und bezahlst.",
+    "en": "You're at a restaurant with your sister. You order and you pay."
+   }
+  }
+ },
+ "row": {
+  "position": 12,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "restaurant.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "restaurant",
+    "level": "A1",
+    "lemmas": [
+     "Tisch",
+     "Speisekarte",
+     "bestellen",
+     "Fisch",
+     "Gemüse",
+     "Suppe",
+     "Rechnung",
+     "Guten Appetit"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Tisch",
+      "en": "table",
+      "id": "tisch",
+      "pos": "noun",
+      "plural": "Tische",
+      "article": "der",
+      "drawing": "table"
+     },
+     {
+      "de": "Speisekarte",
+      "en": "menu",
+      "id": "speisekarte",
+      "pos": "noun",
+      "plural": "Speisekarten",
+      "article": "die",
+      "drawing": "menu"
+     },
+     {
+      "de": "bestellen",
+      "en": "to order",
+      "id": "bestellen",
+      "pos": "verb",
+      "drawing": "order_food",
+      "example": {
+       "de": "Oder möchten Sie schon bestellen?",
+       "en": "Or are you ready to order?"
+      }
+     },
+     {
+      "de": "Fisch",
+      "en": "fish",
+      "id": "fisch",
+      "pos": "noun",
+      "plural": "Fische",
+      "article": "der",
+      "drawing": "fish"
+     },
+     {
+      "de": "Gemüse",
+      "en": "vegetables",
+      "id": "gemuese",
+      "pos": "noun",
+      "article": "das",
+      "drawing": "vegetables"
+     },
+     {
+      "de": "Suppe",
+      "en": "soup",
+      "id": "suppe",
+      "pos": "noun",
+      "plural": "Suppen",
+      "article": "die",
+      "drawing": "soup"
+     },
+     {
+      "de": "Rechnung",
+      "en": "bill",
+      "id": "rechnung",
+      "pos": "noun",
+      "plural": "Rechnungen",
+      "article": "die",
+      "drawing": "bill"
+     },
+     {
+      "de": "Guten Appetit",
+      "en": "enjoy your meal",
+      "id": "guten_appetit",
+      "pos": "phrase",
+      "drawing": "enjoy_meal",
+      "example": {
+       "de": "So, einmal Fisch und einmal Suppe. Guten Appetit!",
+       "en": "Here we are: one fish and one soup. Enjoy your meal!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "restaurant.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "restaurant",
+    "level": "A1"
+   },
+   "data": {}
+  },
+  {
+   "id": "restaurant.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "restaurant",
+    "level": "A1"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Guten Abend! Einen Tisch für zwei Personen?",
+      "en": "Good evening! A table for two?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, bitte. Könnten wir dort am Fenster sitzen?",
+        "en": "Yes, please. Could we sit over there by the window?"
+       },
+       {
+        "de": "Ja, am Samstag habe ich Zeit.",
+        "en": "Yes, I'm free on Saturday."
+       },
+       {
+        "de": "Nein, ich brauche keine Tüte.",
+        "en": "No, I don't need a bag."
+       }
+      ]
+     },
+     {
+      "de": "Natürlich, hier ist die Speisekarte. Oder möchten Sie schon bestellen?",
+      "en": "Of course, here's the menu. Or are you ready to order?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, ich hätte gern den Fisch mit Gemüse. Und meine Schwester nimmt die Suppe.",
+        "en": "Yes, I'd like the fish with vegetables. And my sister will have the soup."
+       },
+       {
+        "de": "Ja, ich gehe am Wochenende gern ins Kino. Und meine Schwester liebt Picknicks.",
+        "en": "Yes, I like going to the cinema at the weekend. And my sister loves picnics."
+       },
+       {
+        "de": "Ja, das ist mein Bruder Leo. Er wohnt in Köln.",
+        "en": "Yes, this is my brother Leo. He lives in Cologne."
+       }
+      ]
+     },
+     {
+      "de": "So, einmal Fisch und einmal Suppe. Guten Appetit!",
+      "en": "Here we are: one fish and one soup. Enjoy your meal!",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "de": "Vielen Dank, das sieht sehr gut aus!",
+      "en": "Thank you, that looks really good!",
+      "id": "l6",
+      "who": "learner"
+     },
+     {
+      "de": "Alles gut? Möchten Sie noch einen Kaffee?",
+      "en": "Is everything all right? Would you like a coffee?",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Nein, danke. Könnten wir bitte die Rechnung haben?",
+        "en": "No, thank you. Could we have the bill, please?"
+       },
+       {
+        "de": "Nein, danke. Das Foto ist sehr alt.",
+        "en": "No, thank you. The photo is very old."
+       },
+       {
+        "de": "Ja, mein Vater arbeitet in Köln.",
+        "en": "Yes, my father works in Cologne."
+       }
+      ]
+     },
+     {
+      "de": "Gern. Zahlen Sie zusammen oder getrennt?",
+      "en": "Of course. Are you paying together or separately?",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Zusammen, bitte. Heute bezahle ich!",
+        "en": "Together, please. I'm paying today!"
+       },
+       {
+        "de": "Um acht, bitte. Vor dem Kino!",
+        "en": "At eight, please. Outside the cinema!"
+       },
+       {
+        "de": "Links, bitte. Neben der Milch.",
+        "en": "On the left, please. Next to the milk."
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Kellner",
+     "en": "Waiter"
+    }
+   }
+  },
+  {
+   "id": "restaurant.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "en": "Could you bring some more water, please?",
+    "options": [
+     "Könnten",
+     "Könntet",
+     "Könntest"
+    ],
+    "sentence": "___ Sie bitte noch Wasser bringen?"
+   }
+  },
+  {
+   "id": "restaurant.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Rechnung"
+    ]
+   },
+   "data": {
+    "en": "the bill",
+    "noun": "Rechnung",
+    "article": "die"
+   }
+  },
+  {
+   "id": "restaurant.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "en": "Could we have the menu, please?",
+    "tiles": [
+     "Könnten",
+     "wir",
+     "die Speisekarte"
+    ],
+    "sentence": "___ ___ bitte ___ haben?"
+   }
+  },
+  {
+   "id": "restaurant.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "restaurant",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Is everything all right? Would you like a coffee?",
+    "line": "l7",
+    "options": [
+     "Alles gut? Möchten Sie noch einen Kaffee?",
+     "Alles gut? Möchten Sie noch einen Apfel?",
+     "Alles gut? Möchten Sie noch einen Tee?"
+    ]
+   }
+  },
+  {
+   "id": "restaurant.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "der Tisch",
+      "en": "table"
+     },
+     {
+      "de": "der Fisch",
+      "en": "fish"
+     },
+     {
+      "de": "das Gemüse",
+      "en": "vegetables"
+     },
+     {
+      "de": "die Suppe",
+      "en": "soup"
+     }
+    ]
+   }
+  },
+  {
+   "id": "restaurant.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "preposition.choice"
+   },
+   "data": {
+    "en": "I'll have the fish for twelve euros.",
+    "options": [
+     "für",
+     "vor",
+     "von"
+    ],
+    "sentence": "Ich nehme den Fisch ___ zwölf Euro."
+   }
+  },
+  {
+   "id": "restaurant.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Gemüse"
+    ]
+   },
+   "data": {
+    "en": "the vegetables",
+    "noun": "Gemüse",
+    "article": "das"
+   }
+  },
+  {
+   "id": "restaurant.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.verb_second"
+   },
+   "data": {
+    "en": "Today I'll have the soup.",
+    "tiles": [
+     "nehme",
+     "ich",
+     "die Suppe"
+    ],
+    "sentence": "Heute ___ ___ ___."
+   }
+  },
+  {
+   "id": "restaurant.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "restaurant",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Of course. Are you paying together or separately?",
+    "line": "l9",
+    "tiles": [
+     "Zahlen",
+     "Sie",
+     "zusammen",
+     "oder getrennt"
+    ],
+    "sentence": "Gern. ___ ___ ___ ___?"
+   }
+  },
+  {
+   "id": "restaurant.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "phrase.polite_request"
+   },
+   "data": {
+    "pattern": "phrase.polite_request"
+   }
+  }
+ ]
+}

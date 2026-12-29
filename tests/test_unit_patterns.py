@@ -25,7 +25,7 @@ PREPOSITIONS = {"mit", "von", "aus", "seit", "für", "um", "nach", "ins", "im", 
 
 
 def test_every_exercise_that_tests_grammar_names_its_rule():
-    assert len(UNITS) == 16 and len(EXERCISES) == 68
+    assert len(UNITS) == 20 and len(EXERCISES) == 92
     unnamed = [p.id for p in EXERCISES if (p.pattern_key is None) != ("vocabulary" in p.tags)]
     assert unnamed == []
     # Asked for a word alone.

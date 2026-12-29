@@ -39,8 +39,8 @@ def test_the_path_and_the_units_are_right():
 
 def test_every_card_has_its_place():
     assert {s.pattern for s in STEPS} == CARDS and len(STEPS) == len(CARDS) == 42
-    # Nine units have a Grammatik; the other rules are steps between them.
-    assert sum(s.station for s in STEPS) == 9
+    # Thirteen units have a Grammatik; the other rules are steps between them.
+    assert sum(s.station for s in STEPS) == 13
 
 
 def test_each_level_has_its_core_rules():
@@ -49,8 +49,11 @@ def test_each_level_has_its_core_rules():
             for level in (A0, A1, A2)}
     assert {level: len(keys) for level, keys in core.items()} == {
         A0: 6, A1: 16, A2: 10}
-    # Every unit's Grammatik is one; words that look like English ones aren't.
-    assert all(s.core for s in STEPS if s.station)
+    # The Grammatik of each of a level's first four units is one (what the level's
+    # check stands on; units 5 to 8 are extra); words that look like English ones aren't.
+    first_four = {u.id for u in UNITS if u.place <= 4}
+    assert all(s.core for s in STEPS if s.station and s.topic in first_four)
+    assert not any(s.core for s in STEPS if s.station and s.topic not in first_four)
     assert not any(s.core for s in STEPS if s.pattern.startswith("word_choice"))
     # A core rule never needs one that isn't, but for "und, aber, oder, denn".
     by = {s.pattern: s for s in STEPS}

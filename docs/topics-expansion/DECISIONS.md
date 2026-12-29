@@ -33,12 +33,13 @@ Each with its reason and what was rejected.
    keep theirs.
 7. **`haustiere` keeps its question** (a pet in the city), although its text is about
    a dog; the arguments are about any pet.
-8. **Connectors of the new debates.** A list needs a real opener: B1 and B2 use
-   "Erstens / Zweitens / Deshalb (Daher)", C1 and C2 open the second side with
-   "Zunächst einmal". `kulturfoerderung` has connectors of its own ("Vor allem /
-   Zudem / Somit", "Zum einen / Zum anderen / Aus diesem Grund"), because its points
-   don't read as a numbered list. The existing topics keep theirs, among them
-   "Erstens … Außerdem" and "In erster Linie", which read a little oddly.
+8. **Connectors of the new debates.** A list needs a real opener. One side has "Erstens /
+   Zweitens / Deshalb" (C1 "Daher"), the other "Zunächst einmal / Außerdem / Darum" (C1 and C2
+   "Darüber hinaus", "Überdies" and "Folglich"; B2 "Zum einen / Zum anderen / Daher"); at C2 the
+   first is "Vor allem / Zudem / Somit". `kulturfoerderung` has "Vor allem / Zudem / Somit" and
+   "Zum einen / Zum anderen / Aus diesen Gründen", because its points don't read as a numbered
+   list. The existing topics keep theirs, among them "Erstens … Außerdem" and "In erster
+   Linie", which read a little oddly.
 9. **The level check moved first.** The app's change (core of four, "Mehr Themen",
    the check before the further units) doesn't depend on the content, so it is a
    commit of its own before the units.

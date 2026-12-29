@@ -34,7 +34,7 @@ from app.pieces.store import Checking, PieceStore
 log = logging.getLogger(__name__)
 Json = dict[str, Any]
 
-BATCH = 500  # rows checked per round: more than the whole course holds today
+BATCH = 500  # rows checked per round; what is left over is the next one's, a minute later
 
 # The rules are code: when app/pieces/checks.py changes, everything is
 # checked again, as when the catalog's files change.
