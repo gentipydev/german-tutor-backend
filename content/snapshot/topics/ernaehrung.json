@@ -256,14 +256,14 @@
     ],
     "points": [
      {
-      "de": "Jeder Mensch hat andere Bedürfnisse und Vorlieben.",
+      "de": "Es hängt von Alter, Gesundheit und Arbeit ab, was der Körper braucht.",
       "id": "a",
-      "after": "hat jeder Mensch andere Bedürfnisse und Vorlieben."
+      "after": "hängt es von Alter, Gesundheit und Arbeit ab, was der Körper braucht."
      },
      {
-      "de": "Umweltbewusst essen kann man auch ohne Vorschriften.",
+      "de": "Man kann sich auch ohne Vorschriften umweltbewusst ernähren.",
       "id": "b",
-      "after": "kann man auch ohne Vorschriften umweltbewusst essen."
+      "after": "kann man sich auch ohne Vorschriften umweltbewusst ernähren."
      },
      {
       "de": "Jeder sollte selbst entscheiden, was er isst.",
@@ -271,19 +271,19 @@
       "after": "sollte jeder selbst entscheiden, was er isst."
      },
      {
-      "de": "Die Fleischproduktion verbraucht viel Wasser und Fläche.",
+      "de": "Die Fleischproduktion schadet dem Klima und verbraucht viel Wasser.",
       "id": "d",
-      "after": "verbraucht die Fleischproduktion viel Wasser und Fläche."
+      "after": "schadet die Fleischproduktion dem Klima und verbraucht viel Wasser."
      },
      {
-      "de": "Die Folgen für das Klima treffen auch Menschen, die kein Fleisch essen.",
+      "de": "Der Klimawandel trifft auch Menschen, die kein Fleisch essen.",
       "id": "e",
-      "after": "treffen die Folgen für das Klima auch Menschen, die kein Fleisch essen."
+      "after": "trifft der Klimawandel auch Menschen, die kein Fleisch essen."
      },
      {
-      "de": "Wir sollten alle seltener Fleisch essen.",
+      "de": "Wir sollten insgesamt weniger Fleisch essen.",
       "id": "f",
-      "after": "sollten wir alle seltener Fleisch essen."
+      "after": "sollten wir insgesamt weniger Fleisch essen."
      }
     ],
     "question": "Weniger Fleisch: Privatsache oder Aufgabe für alle?"

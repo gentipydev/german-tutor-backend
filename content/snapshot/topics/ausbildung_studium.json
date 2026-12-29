@@ -269,19 +269,19 @@
       "after": "steht man früh auf eigenen Beinen."
      },
      {
-      "de": "Nach dem Studium verdient man oft mehr.",
+      "de": "Berufe wie Ärztin oder Lehrer setzen ein Studium voraus.",
       "id": "d",
-      "after": "verdient man nach dem Studium oft mehr."
+      "after": "setzen Berufe wie Ärztin oder Lehrer ein Studium voraus."
      },
      {
-      "de": "Viele Berufe setzen ein Studium voraus.",
+      "de": "Für viele Führungspositionen braucht man einen Hochschulabschluss.",
       "id": "e",
-      "after": "setzen viele Berufe ein Studium voraus."
+      "after": "braucht man für viele Führungspositionen einen Hochschulabschluss."
      },
      {
-      "de": "Ein Studium lohnt sich auf lange Sicht.",
+      "de": "Mit einem Studium hat man mehr berufliche Möglichkeiten.",
       "id": "f",
-      "after": "lohnt sich ein Studium auf lange Sicht."
+      "after": "hat man mit einem Studium mehr berufliche Möglichkeiten."
      }
     ],
     "question": "Ausbildung oder Studium?"

@@ -68,12 +68,18 @@ Difficulty before (level, topic, difficulty, mean sentence, dialogue lines or te
   measure real time (other sessions were testing; see the runs with A0). App: 1,197 tests of `test/pieces` and
   `test/topics` passed, 0 failed.
 
+- **The debates held against the brief by a script, then read again** (2026-12-29): in four of them one side's arguments
+  were much longer than the other's, `reisen` had two choices in a row, and in 11 of 32 sides a second sentence could stand
+  as the conclusion (REVIEW.md; DECISIONS.md 36, 37). The arguments of all 16 are written anew, the first migration too.
+  Backend: 3,293 passed, 2 skipped, 1 failed (A0's roles stood in the recording script's table before its units; the runs
+  with A0 pass). App, `test/pieces` and `test/topics`: 1,197 passed, 0 failed.
+
 ## Now (2026-12-29)
 
 S is `~/tools/more_topics_session`. Nothing is pushed.
 
-- **Committed in both repos:** phase 0, the level check, B1, B2, C1, C2, and the corrections of the last proof-read.
-- **Then A0, A1, A2,** one commit per level in each repo, each time with the levels so far (here A0 A1):
+- **Committed in both repos:** phase 0, the level check, B1 to C2 with their corrections.
+- **Then A0, A1, A2,** one commit per level in each repo, each time with the levels so far (here A0 A1; `S/content/phase3.sh`):
   `path_a0a2.py content/path.json A1` (not for A0), `phase3_tests.py A0 A1`,
   `level.sh a0a2 "<modules so far>" "B1=4 B2=4 C1=4 C2=4 A0=4 A1=4"`, `S/drawings/to_app.py words w_a0.json w_a1.json`,
   `phase3_words.py`, `phase3_order.py` and `phase3_app_tests.py` (all in `S/content`, all A0 A1), `dart format` on the

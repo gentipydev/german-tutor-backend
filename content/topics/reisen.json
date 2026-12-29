@@ -90,22 +90,6 @@
    }
   },
   {
-   "id": "reisen.build.1",
-   "type": "build",
-   "v": 1,
-   "data": {
-    "skill": "order",
-    "sentence": "Auf einer Gruppenreise braucht man ___ ___ ___ ___.",
-    "tiles": [
-     "sich",
-     "um nichts",
-     "zu",
-     "kümmern"
-    ],
-    "note": "„Brauchen“ mit „zu“ + Infinitiv benutzt man mit Wörtern wie „nicht“, „nichts“ oder „kein“. Das heißt dann „nicht müssen“: Man muss sich um nichts kümmern."
-   }
-  },
-  {
    "id": "reisen.choice.1",
    "type": "choice",
    "v": 1,
@@ -119,6 +103,22 @@
      "Das sehe ich das Gleiche."
     ],
     "note": "Wenn man der gleichen Meinung ist, sagt man: „Das sehe ich genauso“, „Da stimme ich dir zu“ oder „Das finde ich auch.“"
+   }
+  },
+  {
+   "id": "reisen.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Auf einer Gruppenreise braucht man ___ ___ ___ ___.",
+    "tiles": [
+     "sich",
+     "um nichts",
+     "zu",
+     "kümmern"
+    ],
+    "note": "„Brauchen“ mit „zu“ + Infinitiv benutzt man mit Wörtern wie „nicht“, „nichts“ oder „kein“. Das heißt dann „nicht müssen“: Man muss sich um nichts kümmern."
    }
   },
   {
@@ -156,13 +156,13 @@
      },
      {
       "id": "c",
-      "de": "Allein sieht und erlebt man mehr.",
-      "after": "sieht und erlebt man allein mehr."
+      "de": "Man erlebt mehr, wenn man allein reist.",
+      "after": "erlebt man mehr, wenn man allein reist."
      },
      {
       "id": "d",
-      "de": "Man muss nicht alles selbst planen.",
-      "after": "muss man nicht alles selbst planen."
+      "de": "Bei einer Gruppenreise muss man fast nichts selbst organisieren.",
+      "after": "muss man bei einer Gruppenreise fast nichts selbst organisieren."
      },
      {
       "id": "e",

@@ -118,3 +118,24 @@ Each with its reason and what was rejected.
     that level, so nobody can open a C2 topic in the app. For the look, the job's own
     server told one learner that the C2 topics are C1. The app was not changed: that is
     the owner's decision (REPORT.md).
+34. **Three units have another partner than the brief names.** `wetter`: a taxi driver, not a
+    neighbour, because `hallo` already is a talk with the neighbour. `adresse`: a pizza order on
+    the phone, not a reception desk: „Ihre Adresse“ is above A0, and at a desk learners would give
+    their own details; a pizza chef really does ask „Und die Adresse, bitte?“. `urlaub`: a
+    colleague, not a friend, because `wochenende`, `familie` and `einladung` already are talks
+    between friends.
+35. **An explanation deals with every wrong option,** unless the meaning alone makes it plain ("Was
+    bedeutet der Satz?"). The last proof-readers asked for it where one was left out. "Only with …"
+    is said of an idiom only where no variant exists („mit dem Bad“ and „fünfe gerade sein lassen“
+    do).
+36. **The debates' arguments were written anew at the end.** The page counts a speech as right only
+    if the conclusion stands last. Blind readers could defend another argument in that place in 11
+    of the 32 sides, mostly because one reason followed from the other; and in four debates one side
+    had much longer arguments. So now the two reasons of a side don't build on each other, the
+    conclusion is a piece of advice or a judgement on the whole, and the longer side has at most
+    1.20 times the letters of the shorter (in the old debates 1.21).
+37. **„Somit“, not „Insofern“, in the new C2 debates.** „Insofern“, as in the old ones, means "in
+    that respect"; behind it one can miss that a conclusion is drawn.
+38. **A line must fit both voices.** Nico and Emma both play the partner, so nobody says what they are
+    in a word that only fits a man: in `reparatur` it is „hier ist Kranz vom Hausmeisterdienst“, not
+    „hier ist Kranz, der Hausmeister“. The name above the line stays „Hausmeister“, the word to learn.

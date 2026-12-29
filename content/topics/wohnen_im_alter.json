@@ -199,28 +199,28 @@
      },
      {
       "id": "b",
-      "de": "Man bekommt heute auch zu Hause Hilfe beim Einkaufen, im Haushalt und bei der Pflege.",
-      "after": "bekommt man heute auch zu Hause Hilfe beim Einkaufen, im Haushalt und bei der Pflege."
+      "de": "Unterstützung und Pflege bekommt man heute auch zu Hause.",
+      "after": "bekommt man heute auch zu Hause Unterstützung und Pflege."
      },
      {
       "id": "c",
-      "de": "Zu Hause ist man auch im hohen Alter am besten aufgehoben.",
-      "after": "ist man auch im hohen Alter zu Hause am besten aufgehoben."
+      "de": "Man sollte so lange wie möglich zu Hause wohnen bleiben.",
+      "after": "sollte man so lange wie möglich zu Hause wohnen bleiben."
      },
      {
       "id": "d",
-      "de": "Eine Hausgemeinschaft beugt der Einsamkeit vor.",
-      "after": "beugt eine Hausgemeinschaft der Einsamkeit vor."
+      "de": "Das Leben in Gemeinschaft schützt vor Einsamkeit.",
+      "after": "schützt das Leben in Gemeinschaft vor Einsamkeit."
      },
      {
       "id": "e",
-      "de": "Im Notfall ist sofort jemand zur Stelle.",
-      "after": "ist im Notfall sofort jemand zur Stelle."
+      "de": "Im Notfall ist sofort jemand zur Stelle, der helfen kann.",
+      "after": "ist im Notfall sofort jemand zur Stelle, der helfen kann."
      },
      {
       "id": "f",
-      "de": "In einer Hausgemeinschaft lebt man geselliger und sicherer als allein.",
-      "after": "lebt man in einer Hausgemeinschaft geselliger und sicherer als allein."
+      "de": "Man sollte im Alter lieber in Gemeinschaft wohnen.",
+      "after": "sollte man im Alter lieber in Gemeinschaft wohnen."
      }
     ],
     "sides": [

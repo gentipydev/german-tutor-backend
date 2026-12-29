@@ -225,19 +225,19 @@
       "after": "kann man auch spät am Abend noch vom Sofa aus bestellen."
      },
      {
-      "de": "Die Preise kann man leicht vergleichen.",
+      "de": "Die Preise kann man mit ein paar Klicks vergleichen.",
       "id": "b",
-      "after": "kann man die Preise leicht vergleichen."
+      "after": "kann man die Preise mit ein paar Klicks vergleichen."
      },
      {
-      "de": "Man spart Zeit und Geld.",
+      "de": "Man spart viel Zeit und oft auch Geld.",
       "id": "c",
-      "after": "spart man Zeit und Geld."
+      "after": "spart man viel Zeit und oft auch Geld."
      },
      {
-      "de": "Man kann alles in die Hand nehmen und anprobieren.",
+      "de": "Man kann alles in die Hand nehmen und Kleidung anprobieren.",
       "id": "d",
-      "after": "kann man alles in die Hand nehmen und anprobieren."
+      "after": "kann man alles in die Hand nehmen und Kleidung anprobieren."
      },
      {
       "de": "Man kann sich von den Verkäufern beraten lassen.",
@@ -245,9 +245,9 @@
       "after": "kann man sich von den Verkäufern beraten lassen."
      },
      {
-      "de": "Man kauft gleich das Richtige und muss nichts zurückschicken.",
+      "de": "Man kauft meistens gleich das Richtige.",
       "id": "f",
-      "after": "kauft man gleich das Richtige und muss nichts zurückschicken."
+      "after": "kauft man meistens gleich das Richtige."
      }
     ],
     "question": "Online einkaufen oder im Geschäft?"

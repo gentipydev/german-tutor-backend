@@ -207,13 +207,13 @@
     "points": [
      {
       "id": "a",
-      "de": "Hohe Ansprüche bringen Menschen dazu, über sich hinauszuwachsen.",
-      "after": "bringen hohe Ansprüche Menschen dazu, über sich hinauszuwachsen."
+      "de": "Hohe Ansprüche lassen Menschen über sich hinauswachsen.",
+      "after": "lassen hohe Ansprüche Menschen über sich hinauswachsen."
      },
      {
       "id": "b",
-      "de": "Auf gründliche Arbeit können sich andere verlassen.",
-      "after": "können sich andere auf gründliche Arbeit verlassen."
+      "de": "Bei Brücken oder Herzoperationen reicht „gut genug“ nicht aus.",
+      "after": "reicht bei Brücken oder Herzoperationen „gut genug“ nicht aus."
      },
      {
       "id": "c",
@@ -222,8 +222,8 @@
      },
      {
       "id": "d",
-      "de": "Vor lauter Feinschliff wird manches nie fertig.",
-      "after": "wird vor lauter Feinschliff manches nie fertig."
+      "de": "Vor lauter Feinschliff werden manche Arbeiten nie fertig.",
+      "after": "werden vor lauter Feinschliff manche Arbeiten nie fertig."
      },
      {
       "id": "e",
@@ -248,7 +248,7 @@
       "connectors": [
        "Vor allem",
        "Zudem",
-       "Insofern"
+       "Somit"
       ]
      },
      {

@@ -146,23 +146,23 @@
     "points": [
      {
       "id": "a",
-      "de": "Ein Tier freut sich, wenn man nach Hause kommt.",
-      "after": "freut sich ein Tier, wenn man nach Hause kommt."
+      "de": "Mit einem Tier ist man weniger allein.",
+      "after": "ist man mit einem Tier weniger allein."
      },
      {
       "id": "b",
-      "de": "Man ist mit einem Hund jeden Tag draußen.",
-      "after": "ist man mit einem Hund jeden Tag draußen."
+      "de": "Mit einem Hund ist man jeden Tag an der frischen Luft.",
+      "after": "ist man mit einem Hund jeden Tag an der frischen Luft."
      },
      {
       "id": "c",
-      "de": "Ein Tier tut auch Menschen in der Stadt gut.",
-      "after": "tut ein Tier auch Menschen in der Stadt gut."
+      "de": "Ein Haustier ist auch in der Stadt eine gute Idee.",
+      "after": "ist ein Haustier auch in der Stadt eine gute Idee."
      },
      {
       "id": "d",
-      "de": "In einer Stadtwohnung hat ein Tier wenig Platz.",
-      "after": "hat ein Tier in einer Stadtwohnung wenig Platz."
+      "de": "In einer Stadtwohnung haben viele Tiere wenig Platz.",
+      "after": "haben viele Tiere in einer Stadtwohnung wenig Platz."
      },
      {
       "id": "e",
@@ -171,8 +171,8 @@
      },
      {
       "id": "f",
-      "de": "Ein Tier passt meistens nicht in die Stadt.",
-      "after": "passt ein Tier meistens nicht in die Stadt."
+      "de": "Man sollte in der Stadt lieber kein Haustier halten.",
+      "after": "sollte man in der Stadt lieber kein Haustier halten."
      }
     ],
     "sides": [

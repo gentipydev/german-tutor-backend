@@ -113,28 +113,6 @@
    }
   },
   {
-   "id": "reisen.build.1",
-   "type": "build",
-   "v": 1,
-   "row": {
-    "status": "published",
-    "owner": "repo",
-    "origin": "authored",
-    "level": "B1"
-   },
-   "data": {
-    "note": "„Brauchen“ mit „zu“ + Infinitiv benutzt man mit Wörtern wie „nicht“, „nichts“ oder „kein“. Das heißt dann „nicht müssen“: Man muss sich um nichts kümmern.",
-    "skill": "order",
-    "tiles": [
-     "sich",
-     "um nichts",
-     "zu",
-     "kümmern"
-    ],
-    "sentence": "Auf einer Gruppenreise braucht man ___ ___ ___ ___."
-   }
-  },
-  {
    "id": "reisen.choice.1",
    "type": "choice",
    "v": 1,
@@ -154,6 +132,28 @@
      "Das sehe ich das Gleiche."
     ],
     "sentence": "Wer allein reist, lernt sich selbst besser kennen."
+   }
+  },
+  {
+   "id": "reisen.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "„Brauchen“ mit „zu“ + Infinitiv benutzt man mit Wörtern wie „nicht“, „nichts“ oder „kein“. Das heißt dann „nicht müssen“: Man muss sich um nichts kümmern.",
+    "skill": "order",
+    "tiles": [
+     "sich",
+     "um nichts",
+     "zu",
+     "kümmern"
+    ],
+    "sentence": "Auf einer Gruppenreise braucht man ___ ___ ___ ___."
    }
   },
   {
@@ -231,14 +231,14 @@
       "after": "kommt man allein leichter mit anderen ins Gespräch."
      },
      {
-      "de": "Allein sieht und erlebt man mehr.",
+      "de": "Man erlebt mehr, wenn man allein reist.",
       "id": "c",
-      "after": "sieht und erlebt man allein mehr."
+      "after": "erlebt man mehr, wenn man allein reist."
      },
      {
-      "de": "Man muss nicht alles selbst planen.",
+      "de": "Bei einer Gruppenreise muss man fast nichts selbst organisieren.",
       "id": "d",
-      "after": "muss man nicht alles selbst planen."
+      "after": "muss man bei einer Gruppenreise fast nichts selbst organisieren."
      },
      {
       "de": "Die Gruppe hilft, wenn es Probleme gibt.",

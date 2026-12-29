@@ -213,13 +213,13 @@
      },
      {
       "id": "b",
-      "de": "Gemeinsame Erinnerungen halten Familien und Freundschaften zusammen.",
-      "after": "halten gemeinsame Erinnerungen Familien und Freundschaften zusammen."
+      "de": "Alte Lieder bringen selbst Fremde miteinander ins Gespräch.",
+      "after": "bringen alte Lieder selbst Fremde miteinander ins Gespräch."
      },
      {
       "id": "c",
-      "de": "Man sollte sich den Blick zurück ruhig gönnen.",
-      "after": "sollte man sich den Blick zurück ruhig gönnen."
+      "de": "Man darf sich den Blick zurück durchaus gönnen.",
+      "after": "darf man sich den Blick zurück durchaus gönnen."
      },
      {
       "id": "d",
@@ -228,13 +228,13 @@
      },
      {
       "id": "e",
-      "de": "Neben einer verklärten Vergangenheit wirkt jede Gegenwart grau.",
-      "after": "wirkt neben einer verklärten Vergangenheit jede Gegenwart grau."
+      "de": "Die Werbung nutzt die Sehnsucht nach früher geschickt aus.",
+      "after": "nutzt die Werbung die Sehnsucht nach früher geschickt aus."
      },
      {
       "id": "f",
-      "de": "Sehnsucht nach früher ist ein schlechter Ratgeber.",
-      "after": "ist Sehnsucht nach früher ein schlechter Ratgeber."
+      "de": "Nostalgie ist mit Vorsicht zu genießen.",
+      "after": "ist Nostalgie mit Vorsicht zu genießen."
      }
     ],
     "sides": [
@@ -249,7 +249,7 @@
       "connectors": [
        "Vor allem",
        "Zudem",
-       "Insofern"
+       "Somit"
       ]
      },
      {

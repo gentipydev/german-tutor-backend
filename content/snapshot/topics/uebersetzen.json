@@ -280,7 +280,7 @@
       "connectors": [
        "Vor allem",
        "Zudem",
-       "Insofern"
+       "Somit"
       ]
      },
      {
@@ -300,19 +300,19 @@
     ],
     "points": [
      {
-      "de": "Fremde Bilder zeigen, wie man in einer anderen Sprache denkt.",
+      "de": "Wörtlich übersetzte Redensarten zeigen die Eigenart der anderen Sprache.",
       "id": "a",
-      "after": "zeigen fremde Bilder, wie man in einer anderen Sprache denkt."
+      "after": "zeigen wörtlich übersetzte Redensarten die Eigenart der anderen Sprache."
      },
      {
-      "de": "Aus einer freien Übersetzung wird leicht ein anderes Buch.",
+      "de": "Bei einer freien Übersetzung erfährt man meist nicht, was verändert wurde.",
       "id": "b",
-      "after": "wird aus einer freien Übersetzung leicht ein anderes Buch."
+      "after": "erfährt man bei einer freien Übersetzung meist nicht, was verändert wurde."
      },
      {
-      "de": "Eine gute Übersetzung bleibt so nah am Wortlaut wie möglich.",
+      "de": "Eine gute Übersetzung sollte so nah wie möglich am Wortlaut bleiben.",
       "id": "c",
-      "after": "bleibt eine gute Übersetzung so nah am Wortlaut wie möglich."
+      "after": "sollte eine gute Übersetzung so nah wie möglich am Wortlaut bleiben."
      },
      {
       "de": "Wörtlich übertragene Wortspiele sind oft unverständlich.",
@@ -320,9 +320,9 @@
       "after": "sind wörtlich übertragene Wortspiele oft unverständlich."
      },
      {
-      "de": "Freiere Lösungen kommen der Wirkung des Originals oft näher.",
+      "de": "Fußnoten, die einen Witz erklären, bringen niemanden zum Lachen.",
       "id": "e",
-      "after": "kommen freiere Lösungen der Wirkung des Originals oft näher."
+      "after": "bringen Fußnoten, die einen Witz erklären, niemanden zum Lachen."
      },
      {
       "de": "Eine gute Übersetzung muss sich vom Wortlaut lösen dürfen.",

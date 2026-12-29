@@ -216,8 +216,8 @@
      },
      {
       "id": "c",
-      "de": "Wir haben unseren Erfolg weitgehend selbst in der Hand.",
-      "after": "haben wir unseren Erfolg weitgehend selbst in der Hand."
+      "de": "Man darf mit Fug und Recht stolz auf seinen Erfolg sein.",
+      "after": "darf man mit Fug und Recht stolz auf seinen Erfolg sein."
      },
      {
       "id": "d",
@@ -226,13 +226,13 @@
      },
      {
       "id": "e",
-      "de": "Viele Fleißige scheitern, ohne dass man je von ihnen hört.",
-      "after": "scheitern viele Fleißige, ohne dass man je von ihnen hört."
+      "de": "Man hört selten von den vielen Fleißigen, die scheitern.",
+      "after": "hört man selten von den vielen Fleißigen, die scheitern."
      },
      {
       "id": "f",
-      "de": "Das Glück spielt oft eine größere Rolle als die eigene Leistung.",
-      "after": "spielt das Glück oft eine größere Rolle als die eigene Leistung."
+      "de": "Man sollte Erfolg nicht allein der eigenen Leistung zuschreiben.",
+      "after": "sollte man Erfolg nicht allein der eigenen Leistung zuschreiben."
      }
     ],
     "sides": [
@@ -247,7 +247,7 @@
       "connectors": [
        "Vor allem",
        "Zudem",
-       "Insofern"
+       "Somit"
       ]
      },
      {

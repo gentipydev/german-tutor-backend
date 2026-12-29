@@ -281,7 +281,7 @@
       "connectors": [
        "Vor allem",
        "Zudem",
-       "Insofern"
+       "Somit"
       ]
      },
      {
@@ -306,14 +306,14 @@
       "after": "geben schöne Erinnerungen in schweren Zeiten Halt."
      },
      {
-      "de": "Gemeinsame Erinnerungen halten Familien und Freundschaften zusammen.",
+      "de": "Alte Lieder bringen selbst Fremde miteinander ins Gespräch.",
       "id": "b",
-      "after": "halten gemeinsame Erinnerungen Familien und Freundschaften zusammen."
+      "after": "bringen alte Lieder selbst Fremde miteinander ins Gespräch."
      },
      {
-      "de": "Man sollte sich den Blick zurück ruhig gönnen.",
+      "de": "Man darf sich den Blick zurück durchaus gönnen.",
       "id": "c",
-      "after": "sollte man sich den Blick zurück ruhig gönnen."
+      "after": "darf man sich den Blick zurück durchaus gönnen."
      },
      {
       "de": "Das Gedächtnis blendet vieles aus, was damals schwer war.",
@@ -321,14 +321,14 @@
       "after": "blendet das Gedächtnis vieles aus, was damals schwer war."
      },
      {
-      "de": "Neben einer verklärten Vergangenheit wirkt jede Gegenwart grau.",
+      "de": "Die Werbung nutzt die Sehnsucht nach früher geschickt aus.",
       "id": "e",
-      "after": "wirkt neben einer verklärten Vergangenheit jede Gegenwart grau."
+      "after": "nutzt die Werbung die Sehnsucht nach früher geschickt aus."
      },
      {
-      "de": "Sehnsucht nach früher ist ein schlechter Ratgeber.",
+      "de": "Nostalgie ist mit Vorsicht zu genießen.",
       "id": "f",
-      "after": "ist Sehnsucht nach früher ein schlechter Ratgeber."
+      "after": "ist Nostalgie mit Vorsicht zu genießen."
      }
     ],
     "question": "Nostalgie: Trost oder Selbsttäuschung?"

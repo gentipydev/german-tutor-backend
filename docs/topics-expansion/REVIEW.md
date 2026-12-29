@@ -19,8 +19,22 @@ possessives that could mean two people, a „zunächst einmal bleiben“ that re
 now", and a subordinate clause in an A1 short text. All of them were put right, and so
 were two more explanations of the same kind that the author found.
 
+Last, a script held all 28 against every rule of the brief that can be counted: numbers,
+order, ids, sentence lengths, the unit's own words in `article` and `match`, the exact
+lines in `hear_*`, the length of both sides. It found what no reader had said: in four
+debates one side's arguments were up to 1.41 times as long as the other's (now at most
+1.20), and `reisen` had two choices in a row.
+
+So the arguments were read again on their own, by readers who had to put each side in
+order without its key, as a learner does. They always named the conclusion the app
+counts, but in 11 of the 32 sides they could defend a second sentence in its place,
+which the app would have marked as wrong. The arguments of all 16 debates were written
+anew. Eight readers went through them in four rounds. The last one read all 16 and found
+one possible conclusion on every side, no wrong German, no false claim, and no side
+better founded than the other.
+
 **Result:** no topic has a serious finding left. The solver had every answer right,
-and no text or list of points leans to a side by more than 1.
+no text leans to a side by more than 1, and no list of arguments by 2 or more.
 
 ## The rounds
 
@@ -38,10 +52,10 @@ round → last round. What the last round still found was fixed too.
 
 ## Topic by topic
 
-What had to be put right (the serious things only), how far text and points lean, and
-the level reviewer's last verdict beside the four existing topics.
+What had to be put right (the serious things only), how far the text leans (−5 to +5),
+and the level reviewer's last verdict beside the four existing topics.
 
-| Topic | What had to be put right | Text / points | Beside the old four |
+| Topic | What had to be put right | The text leans | Beside the old four |
 |---|---|---|---|
 | **A0** deutschkurs | the first exchange was too long and wrongly translated; the role play gave the learner the teacher's sentence | | as good, a little flat |
 | uhrzeit | the key question didn't follow from the line before; a role-play phrase was the partner's | | as good |
@@ -55,22 +69,22 @@ the level reviewer's last verdict beside the four existing topics.
 | reparatur | wrong replies without any situation; the only "trotzdem" exercise was weak; role-play phrases that couldn't stand alone | | better |
 | urlaub | nothing serious | | better |
 | einladung | the first line was too hard; a choice and a gap with a second answer; "eine Freundin", though the tutor may be a man | | as good, the gentlest of the new ones |
-| **B1** online_einkaufen | two exercises whose answer stood somewhere else on the screens; a scene too close to stadt_land | −1 / 0 | better |
-| haustiere | it prepared for a dog and debated pets; an expression ehrenamt already has; a right answer with a word above B1 | −1 / −1 | as good, with the thinnest case against |
-| auto_bahn | no words for the environment argument; an idiom above B1 in a wrong option | +1 / 0 | better |
-| reisen | two exercises too close to old ones; a question the text didn't answer; arguments above B1 | 0 / 0 | better |
-| **B2** ernaehrung | an argument that named no consequence; joke and ending as in handy_schule; the present tense contradicted the end of the story | 0 / −1 | better |
-| ausbildung_studium | too little to say for the degree; the text favoured one of the two people; a false rule about "aufhören" | −1 / 0 | as good |
-| bargeld | no expression for the digital side; "nach der Arbeit … Feierabend" | −1 / 0 | as good |
-| handy_schule | the ending rested on a wrong fact about schools; an argument that didn't hold; two exercises too close to old ones | +1 / 0 | better |
-| **C1** erreichbarkeit | an "es sei denn" without its comma, and its rule; two exercises below C1 | +1 / −1 | better |
-| tourismus | a false rule about signs; "wegen zwei lauter Gäste"; what "trotz" and "anstatt" need; a note that denied a variant of its idiom | +1 / 0 | as good |
-| kulturfoerderung | a gap with a second answer; a sentence that had lost the roof it was about | −1 / 0 | better |
-| wohnen_im_alter | "sich etwas anhören müssen" without its "etwas"; "das Thema mit den Eltern ansprechen" | 0 / +1 | as good |
-| **C2** uebersetzen | a question one could answer without the text; two wrong options nobody would pick | 0 / 0 | as good |
-| erfolg | an exercise that printed its own answer; a question one could guess; a caricature as the wrong option | 0 / 0 | better |
-| nostalgie | no expression for the comforting side; an exercise at B1 level; "sich etwas schönreden" wrongly translated | −1 / −1 | better |
-| perfektionismus | a right answer marked as wrong; two caricatures; the doctor's last sentence took sides; a conclusion that didn't follow | 0 / 0 | as good |
+| **B1** online_einkaufen | two exercises whose answer stood somewhere else on the screens; a scene too close to stadt_land | −1 | better |
+| haustiere | it prepared for a dog and debated pets; an expression ehrenamt already has; a right answer with a word above B1 | −1 | as good, with the thinnest case against |
+| auto_bahn | no words for the environment argument; an idiom above B1 in a wrong option | +1 | better |
+| reisen | two exercises too close to old ones; a question the text didn't answer; arguments above B1 | 0 | better |
+| **B2** ernaehrung | an argument that named no consequence; joke and ending as in handy_schule; the present tense contradicted the end of the story | 0 | better |
+| ausbildung_studium | too little to say for the degree; the text favoured one of the two people; a false rule about "aufhören" | −1 | as good |
+| bargeld | no expression for the digital side; "nach der Arbeit … Feierabend" | −1 | as good |
+| handy_schule | the ending rested on a wrong fact about schools; an argument that didn't hold; two exercises too close to old ones | +1 | better |
+| **C1** erreichbarkeit | an "es sei denn" without its comma, and its rule; two exercises below C1 | +1 | better |
+| tourismus | a false rule about signs; "wegen zwei lauter Gäste"; what "trotz" and "anstatt" need; a note that denied a variant of its idiom | +1 | as good |
+| kulturfoerderung | a gap with a second answer; a sentence that had lost the roof it was about | −1 | better |
+| wohnen_im_alter | "sich etwas anhören müssen" without its "etwas"; "das Thema mit den Eltern ansprechen" | 0 | as good |
+| **C2** uebersetzen | a question one could answer without the text; two wrong options nobody would pick | 0 | as good |
+| erfolg | an exercise that printed its own answer; a question one could guess; a caricature as the wrong option | 0 | better |
+| nostalgie | no expression for the comforting side; an exercise at B1 level; "sich etwas schönreden" wrongly translated | −1 | better |
+| perfektionismus | a right answer marked as wrong; two caricatures; the doctor's last sentence took sides; a conclusion that didn't follow | 0 | as good |
 
 **Drawings.** Strangers saw each one without its label, together with four possible
 meanings. What they missed, or what looked weaker than the old ones, was drawn again:
@@ -87,6 +101,7 @@ Right as far as I can tell. These are the ones I would show a colleague.
 | restaurant, dialogue | „Natürlich, hier ist die Speisekarte. Oder möchten Sie schon bestellen?“ | the waiter hands over the menu and offers to take the order in one breath |
 | restaurant, dialogue | „Alles gut? Möchten Sie noch einen Kaffee?“ | heard every day; some find "Alles gut?" too casual for a waiter |
 | auto_bahn, note on "doppelt so lange wie" | „Nach ‚so‘ kommt ‚wie‘, nicht ‚als‘.“ | the right rule for learners; the Duden also knows a rare "als" here |
+| reparatur, dialogue | „Guten Tag, hier ist Kranz vom Hausmeisterdienst. Sie haben uns angerufen?“ | changed after the last reading, so that Emma can say it too; no second reader has seen it |
 | wohnen_im_alter, "Welcher Satz …?" | „Habt ihr euch etwa immer noch nicht überlegt, wie ihr später wohnen möchtet?“ | a wrong option, reproachful on purpose; with "etwa immer noch nicht" it is long |
 | erfolg, sentence to build | „So talentiert man auch sein mag, ohne Übung bleibt man Durchschnitt.“ | "Durchschnitt bleiben" without an article is right but terse |
 
@@ -100,6 +115,8 @@ Nothing there was changed; it was out of scope.
   sentence begins with it („Ich gehe deshalb nach Hause“).
 - „Zunächst“ alone before a general statement (B1, C1) can read as "at first". „In
   erster Linie“ (C2) and „Erstens … Außerdem“ open a list a little oddly.
+- „Insofern“ opens a conclusion in all four C2 topics. It means "in that respect";
+  „Somit“ says "therefore", which is what the exercise asks for.
 - At A2, about 14 of the 20 gaps and sentences to build repeat a sentence or a phrase
   of the unit's own dialogue. In the new units none does.
 - On phones 360 to 375 px wide the title „Das Bewerbungsgespräch“ (B2) breaks in the

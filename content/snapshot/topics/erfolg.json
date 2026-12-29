@@ -279,7 +279,7 @@
       "connectors": [
        "Vor allem",
        "Zudem",
-       "Insofern"
+       "Somit"
       ]
      },
      {
@@ -309,9 +309,9 @@
       "after": "lassen sich mit Ausdauer auch Rückschläge überwinden."
      },
      {
-      "de": "Wir haben unseren Erfolg weitgehend selbst in der Hand.",
+      "de": "Man darf mit Fug und Recht stolz auf seinen Erfolg sein.",
       "id": "c",
-      "after": "haben wir unseren Erfolg weitgehend selbst in der Hand."
+      "after": "darf man mit Fug und Recht stolz auf seinen Erfolg sein."
      },
      {
       "de": "Elternhaus und Geburtsort kann sich niemand aussuchen.",
@@ -319,14 +319,14 @@
       "after": "kann sich niemand Elternhaus und Geburtsort aussuchen."
      },
      {
-      "de": "Viele Fleißige scheitern, ohne dass man je von ihnen hört.",
+      "de": "Man hört selten von den vielen Fleißigen, die scheitern.",
       "id": "e",
-      "after": "scheitern viele Fleißige, ohne dass man je von ihnen hört."
+      "after": "hört man selten von den vielen Fleißigen, die scheitern."
      },
      {
-      "de": "Das Glück spielt oft eine größere Rolle als die eigene Leistung.",
+      "de": "Man sollte Erfolg nicht allein der eigenen Leistung zuschreiben.",
       "id": "f",
-      "after": "spielt das Glück oft eine größere Rolle als die eigene Leistung."
+      "after": "sollte man Erfolg nicht allein der eigenen Leistung zuschreiben."
      }
     ],
     "question": "Erfolg: Verdienst oder Glück?"

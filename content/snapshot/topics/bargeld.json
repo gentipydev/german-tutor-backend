@@ -256,29 +256,29 @@
     ],
     "points": [
      {
-      "de": "Beim Bezahlen mit Bargeld entstehen keine Daten.",
+      "de": "Beim Bezahlen mit Bargeld werden keine persönlichen Daten gespeichert.",
       "id": "a",
-      "after": "entstehen beim Bezahlen mit Bargeld keine Daten."
+      "after": "werden beim Bezahlen mit Bargeld keine persönlichen Daten gespeichert."
      },
      {
-      "de": "Bargeld funktioniert auch ohne Strom und Internet.",
+      "de": "Bargeld funktioniert auch dann, wenn der Strom oder das Internet ausfällt.",
       "id": "b",
-      "after": "funktioniert Bargeld auch ohne Strom und Internet."
+      "after": "funktioniert Bargeld auch dann, wenn der Strom oder das Internet ausfällt."
      },
      {
-      "de": "Mit Bargeld bleibt man unabhängiger.",
+      "de": "Mit Bargeld ist man freier und unabhängiger.",
       "id": "c",
-      "after": "bleibt man mit Bargeld unabhängiger."
+      "after": "ist man mit Bargeld freier und unabhängiger."
      },
      {
-      "de": "Man muss kein Geld mehr abheben, zählen oder zur Bank bringen.",
+      "de": "Man muss kein Geld mehr abheben und nicht mehr nach Kleingeld suchen.",
       "id": "d",
-      "after": "muss man kein Geld mehr abheben, zählen oder zur Bank bringen."
+      "after": "muss man kein Geld mehr abheben und nicht mehr nach Kleingeld suchen."
      },
      {
-      "de": "Eine verlorene Karte kann man sperren lassen, verlorenes Bargeld dagegen ist weg.",
+      "de": "Eine verlorene Karte kann man sperren lassen, aber verlorenes Bargeld ist weg.",
       "id": "e",
-      "after": "kann man eine verlorene Karte sperren lassen, verlorenes Bargeld dagegen ist weg."
+      "after": "kann man eine verlorene Karte sperren lassen, aber verlorenes Bargeld ist weg."
      },
      {
       "de": "Das Bezahlen wird bequemer und sicherer.",

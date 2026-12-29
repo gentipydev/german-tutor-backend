@@ -175,13 +175,13 @@
     "points": [
      {
       "id": "a",
-      "de": "Jeder Mensch hat andere Bedürfnisse und Vorlieben.",
-      "after": "hat jeder Mensch andere Bedürfnisse und Vorlieben."
+      "de": "Es hängt von Alter, Gesundheit und Arbeit ab, was der Körper braucht.",
+      "after": "hängt es von Alter, Gesundheit und Arbeit ab, was der Körper braucht."
      },
      {
       "id": "b",
-      "de": "Umweltbewusst essen kann man auch ohne Vorschriften.",
-      "after": "kann man auch ohne Vorschriften umweltbewusst essen."
+      "de": "Man kann sich auch ohne Vorschriften umweltbewusst ernähren.",
+      "after": "kann man sich auch ohne Vorschriften umweltbewusst ernähren."
      },
      {
       "id": "c",
@@ -190,18 +190,18 @@
      },
      {
       "id": "d",
-      "de": "Die Fleischproduktion verbraucht viel Wasser und Fläche.",
-      "after": "verbraucht die Fleischproduktion viel Wasser und Fläche."
+      "de": "Die Fleischproduktion schadet dem Klima und verbraucht viel Wasser.",
+      "after": "schadet die Fleischproduktion dem Klima und verbraucht viel Wasser."
      },
      {
       "id": "e",
-      "de": "Die Folgen für das Klima treffen auch Menschen, die kein Fleisch essen.",
-      "after": "treffen die Folgen für das Klima auch Menschen, die kein Fleisch essen."
+      "de": "Der Klimawandel trifft auch Menschen, die kein Fleisch essen.",
+      "after": "trifft der Klimawandel auch Menschen, die kein Fleisch essen."
      },
      {
       "id": "f",
-      "de": "Wir sollten alle seltener Fleisch essen.",
-      "after": "sollten wir alle seltener Fleisch essen."
+      "de": "Wir sollten insgesamt weniger Fleisch essen.",
+      "after": "sollten wir insgesamt weniger Fleisch essen."
      }
     ],
     "sides": [

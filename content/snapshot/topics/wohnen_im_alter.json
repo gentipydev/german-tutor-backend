@@ -286,29 +286,29 @@
       "after": "bestimmt man in den eigenen vier Wänden selbst über seinen Tagesablauf."
      },
      {
-      "de": "Man bekommt heute auch zu Hause Hilfe beim Einkaufen, im Haushalt und bei der Pflege.",
+      "de": "Unterstützung und Pflege bekommt man heute auch zu Hause.",
       "id": "b",
-      "after": "bekommt man heute auch zu Hause Hilfe beim Einkaufen, im Haushalt und bei der Pflege."
+      "after": "bekommt man heute auch zu Hause Unterstützung und Pflege."
      },
      {
-      "de": "Zu Hause ist man auch im hohen Alter am besten aufgehoben.",
+      "de": "Man sollte so lange wie möglich zu Hause wohnen bleiben.",
       "id": "c",
-      "after": "ist man auch im hohen Alter zu Hause am besten aufgehoben."
+      "after": "sollte man so lange wie möglich zu Hause wohnen bleiben."
      },
      {
-      "de": "Eine Hausgemeinschaft beugt der Einsamkeit vor.",
+      "de": "Das Leben in Gemeinschaft schützt vor Einsamkeit.",
       "id": "d",
-      "after": "beugt eine Hausgemeinschaft der Einsamkeit vor."
+      "after": "schützt das Leben in Gemeinschaft vor Einsamkeit."
      },
      {
-      "de": "Im Notfall ist sofort jemand zur Stelle.",
+      "de": "Im Notfall ist sofort jemand zur Stelle, der helfen kann.",
       "id": "e",
-      "after": "ist im Notfall sofort jemand zur Stelle."
+      "after": "ist im Notfall sofort jemand zur Stelle, der helfen kann."
      },
      {
-      "de": "In einer Hausgemeinschaft lebt man geselliger und sicherer als allein.",
+      "de": "Man sollte im Alter lieber in Gemeinschaft wohnen.",
       "id": "f",
-      "after": "lebt man in einer Hausgemeinschaft geselliger und sicherer als allein."
+      "after": "sollte man im Alter lieber in Gemeinschaft wohnen."
      }
     ],
     "question": "Im Alter: zu Hause oder in Gemeinschaft wohnen?"

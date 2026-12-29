@@ -280,7 +280,7 @@
       "connectors": [
        "Vor allem",
        "Zudem",
-       "Insofern"
+       "Somit"
       ]
      },
      {
@@ -300,14 +300,14 @@
     ],
     "points": [
      {
-      "de": "Hohe Ansprüche bringen Menschen dazu, über sich hinauszuwachsen.",
+      "de": "Hohe Ansprüche lassen Menschen über sich hinauswachsen.",
       "id": "a",
-      "after": "bringen hohe Ansprüche Menschen dazu, über sich hinauszuwachsen."
+      "after": "lassen hohe Ansprüche Menschen über sich hinauswachsen."
      },
      {
-      "de": "Auf gründliche Arbeit können sich andere verlassen.",
+      "de": "Bei Brücken oder Herzoperationen reicht „gut genug“ nicht aus.",
       "id": "b",
-      "after": "können sich andere auf gründliche Arbeit verlassen."
+      "after": "reicht bei Brücken oder Herzoperationen „gut genug“ nicht aus."
      },
      {
       "de": "Es lohnt sich, nach Perfektion zu streben.",
@@ -315,9 +315,9 @@
       "after": "lohnt es sich, nach Perfektion zu streben."
      },
      {
-      "de": "Vor lauter Feinschliff wird manches nie fertig.",
+      "de": "Vor lauter Feinschliff werden manche Arbeiten nie fertig.",
       "id": "d",
-      "after": "wird vor lauter Feinschliff manches nie fertig."
+      "after": "werden vor lauter Feinschliff manche Arbeiten nie fertig."
      },
      {
       "de": "Die Angst vor Fehlern kostet Schlaf und Nerven.",
