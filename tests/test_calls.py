@@ -31,6 +31,7 @@ from app.learners.schemas import (
 from app.live.guard import (
     ANSWER_THEM,
     ASK_IDLE,
+    BEGIN,
     GOODBYE,
     MAKE_EASIER,
     CallGuard,
@@ -472,7 +473,8 @@ def _on_its_own_clock(monkeypatch, says, plan=None):
                 _TELLS[who](guard)
                 continue
             kind = {"learner": "input_transcript.delta", "tutor": "output_transcript.delta",
-                    "delegation": "delegation.created", "answer": "commentary.appended"}[who]
+                    "delegation": "delegation.created", "answer": "commentary.appended",
+                    "ready": "started"}[who]
             guard.observe(json.dumps({"type": f"session.{kind}", "delta": word}))
 
     async def send_event(event: dict) -> str:
@@ -809,6 +811,30 @@ AGREED = (500, 500.25, "agreed", "!")
 HIS_BYE = (510, 516, "tutor", "Genau, so machen wir es. Du bekommst dann eine Nachricht von mir. "
                               "Bis dann.")
 THEIR_BYE = (520, 522, "learner", "Tschüss, Emma. Bis morgen!")
+
+
+# ---- He opens the call (twice in 27 he said nothing for 14 seconds, 2026-12-29) --------------
+
+READY = (2, 2.25, "ready", "!")
+
+
+def _begins(monkeypatch, *more, until=40):
+    """What he is told in the first seconds, and when."""
+    *_, told = _on_its_own_clock(monkeypatch, _spoken(READY, *more), BEGINNER)
+    return [(round(at), text) for at, text in told if at < until]
+
+
+def test_a_tutor_who_doesnt_begin_is_told_to(monkeypatch):
+    # Twice at most. And his silence isn't theirs: nothing is made easier for them.
+    assert _begins(monkeypatch, until=29) == [(5, BEGIN), (8, BEGIN)]
+    assert _begins(monkeypatch, (6, 9, "tutor", "Hallo, Mia! Wie war dein Tag?"), until=30) == [
+        (5, BEGIN), (26, MAKE_EASIER)]
+
+
+def test_a_tutor_who_begins_isnt_told_to(monkeypatch):
+    assert _begins(monkeypatch, (4, 7, "tutor", "Hallo, Mia! Wie war dein Tag?"), until=20) == []
+    # They were first: that is what he answers.
+    assert _begins(monkeypatch, (3, 4, "learner", "Hallo?"), until=17) == []
 
 
 def test_who_has_said_goodbye_isnt_looking_for_words(monkeypatch):
