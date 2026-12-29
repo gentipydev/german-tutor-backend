@@ -40,6 +40,8 @@ watches the clock and the learner's words, and ends the call calmly.
   waited to be called by his name, so when the learner has said something and
   nothing of his has come for `ANSWER_WITHIN` seconds, he is reminded to answer
   (`ANSWER_THEM`), once for each tap.
+- **Without one** the learner may only be looking for the next word, so after `STILL_QUIET`
+  seconds he is asked to see whose turn it is (`IS_IT_YOURS`), once for each of their turns.
 
 A silent note cancels what he is just having looked up, so all of them wait for
 the answer to that.
@@ -172,6 +174,12 @@ _HIS_VOICE_AFTER = 6.0  # goes on for so long at most, once his words are there
 ANSWER_WITHIN = 6.0
 ANSWER_THEM = (
     "The learner has finished and is waiting for you: answer what they have just said.")
+# Of 309 recorded answers all but one began within 5 s of their last word. That one took 15,
+# as one in a real call had, and both came only because the learner asked.
+STILL_QUIET = 8.0
+IS_IT_YOURS = (
+    "The learner spoke last and has been quiet for a while. If that was a whole sentence or a "
+    "question, answer it now. If they broke off in the middle, say nothing and go on waiting.")
 
 
 class CallGuard:
@@ -213,7 +221,7 @@ class CallGuard:
         self._away = False
         self._lookup_since: float | None = None
         self._stopped = False  # by a tap, and he hasn't answered what they said since
-        self._unanswered: float | None = None  # when the last word of that came
+        self._unanswered: float | None = None  # when their last word came, till he speaks
         self._last_words = ""  # his, since the end is near
         self._goodbye = False  # he has said it
         self._parting = Parting()
@@ -252,8 +260,7 @@ class CallGuard:
         self._ready = None
         if event.get("type") == _LEARNER:
             self._they_are_there(now)
-            if self._stopped:
-                self._unanswered = now
+            self._unanswered = now
             self._turns.add("learner", delta)
             self._parting.add("learner", delta, now)
         elif event.get("type") == _TUTOR:
@@ -377,6 +384,17 @@ class CallGuard:
     def _looking_up(self, now: float) -> bool:
         return self._lookup_since is not None and now - self._lookup_since < LOOKUP_MOST
 
+    def _owes(self, now: float) -> str | None:
+        """What he is told when their words have had no answer for too long."""
+        if self._unanswered is None or self._told or self._looking_up(now):
+            return None
+        if self._stopped:
+            return ANSWER_THEM if now - self._unanswered >= ANSWER_WITHIN else None
+        if self._parting.said_by("tutor"):
+            return None
+        quiet = now - max(self._unanswered, self._heard_them)
+        return IS_IT_YOURS if quiet >= STILL_QUIET else None
+
     def _needs_help(self, now: float) -> bool:
         """The learner has looked for words for so long that an easier question helps."""
         after = self.plan.idle_help
@@ -421,10 +439,9 @@ class CallGuard:
                     and now - self._heard_them >= AFTER_A_SOUND):
                 self._begins, self._ready = self._begins - 1, now
                 await self._tell(send_event, BEGIN)
-            if (self._unanswered is not None and not self._told and not self._looking_up(now)
-                    and now - self._unanswered >= ANSWER_WITHIN):
+            if reminder := self._owes(now):
                 self._answered()
-                await self._tell(send_event, ANSWER_THEM)
+                await self._tell(send_event, reminder)
             quiet = now - self._quiet_since
             if plan.idle_end is not None and quiet >= plan.idle_end:
                 reason = "idle"
