@@ -16,7 +16,7 @@ from counting twice whatever happens to it."""
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator, Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable, Iterable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 from typing import Any, TypeVar
@@ -29,11 +29,23 @@ from app.brain.new_words import only_new
 from app.brain.repository import MemoryRepository
 from app.chat.models import Kept, Line, Talk
 from app.chat.repository import ChatRepository, NewLines
-from app.chat.script import answer_of, messages_for, opening_named, prompt_for, rather_not
+from app.chat.script import (
+    Opening,
+    answer_of,
+    messages_for,
+    opening_asking,
+    opening_for,
+    opening_named,
+    prompt_for,
+    rather_not,
+)
 from app.core.config import Settings
+from app.core.features import is_on
 from app.core.idempotency import Idem
 from app.learners.repository import LearnerRepository
 from app.learners.schemas import CefrLevel, Corrections, History, Learner
+from app.live.call import CallSpec
+from app.live.extras import Extra, Extras, Moment, safely
 from app.notebook.repository import FindingRow, TurnRow
 from app.notebook.rules import marks_of, shown_mistakes
 from app.notebook.schemas import Mark
@@ -149,6 +161,8 @@ class Writer:
     model: WritingModel
     checker: TextModel
     now: Callable[[], datetime] = field(default=lambda: datetime.now(UTC))
+    # What features know of the learner (app/live/extras.py): here as in a call.
+    extras: Extras = ()
 
     async def prepare(self, learner: Learner, asked: Asked) -> "Plan":
         if (kept := await self.chats.kept(asked.idem)) is not None:
@@ -161,12 +175,30 @@ class Writer:
         quiet = timedelta(hours=self.settings.chat_quiet_hours)
         if talk is not None and not talk.quiet_since(now, quiet) and talk.tutor == learner.tutor:
             return Plan(asked, now, talk=talk, left=left)
-        history = await _within(self.learners.history(learner.id), History(loaded=False))
-        memory = await _within(self.memories.load(learner.id), None)
-        first = opening_named(asked.opening, learner)
-        talk = Talk(uuid4(), prompt_for(learner, history, memory, now),
+        extras = self._on(learner)
+        history, memory, *brought = await asyncio.gather(
+            _within(self.learners.history(learner.id), History(loaded=False)),
+            _within(self.memories.load(learner.id), None),
+            *(_within(e.load(learner, None), None) for e in extras))
+        m = _moment(learner, now, extras, brought, history, memory)
+        asker = next((e for e in extras if e.name == asked.opening), None)
+        first = _asks(asker, m) if asker else opening_named(asked.opening, learner)
+        talk = Talk(uuid4(), prompt_for(learner, history, memory, now, call=m.call,
+                                        extras=extras),
                     (Line(0, "tutor", first.text, now),) if first else ())
-        return Plan(asked, now, talk=talk, new=True, left=left)
+        return Plan(asked, now, talk=talk, new=True, left=left,
+                    answered=(lambda: asker.answered(m)) if asker and first else None)
+
+    async def opening(self, learner: Learner, now: datetime) -> Opening:
+        """His first line on a page where no conversation is open."""
+        extras = self._on(learner)
+        brought = await asyncio.gather(*(_within(e.load(learner, None), None) for e in extras))
+        m = _moment(learner, now, extras, brought)
+        return next((first for e in extras if (first := _asks(e, m)) is not None),
+                    opening_for(learner, now))
+
+    def _on(self, learner: Learner) -> list[Extra]:
+        return [e for e in self.extras if is_on(e.name, self.settings, learner)]
 
     async def left(self, learner: Learner, now: datetime) -> int:
         """How many messages they may still write today, on their clock."""
@@ -194,6 +226,8 @@ class Writer:
         out.tell("done", **done(kept, plan.left - 1))
         stored()
         note(learner.id, "chat.sent")
+        if plan.answered is not None:
+            await _within(plan.answered(), None)
         try:
             if plan.new:
                 await self._note_minutes(learner)
@@ -269,6 +303,19 @@ class Plan:
     new: bool = False  # it begins with this message
     kept: Kept | None = None
     left: int = 0
+    # It answers what a feature's first line asked: that feature is told.
+    answered: Callable[[], Awaitable[None]] | None = None
+
+
+def _moment(learner: Learner, now: datetime, extras: Extras, brought: Iterable[object],
+            history: History = History(), memory: object = None) -> Moment:
+    call = CallSpec("text", brought={e.name: b for e, b in zip(extras, brought, strict=True)})
+    return Moment(learner, history, memory, call, learner.tutor, now)
+
+
+def _asks(extra: Extra, m: Moment) -> Opening | None:
+    asks = safely(f"{extra.name}: its first line", lambda: extra.first_line(m), None)
+    return opening_asking(extra.name, asks, m.learner) if asks else None
 
 
 async def _within(loading: Awaitable[T], without: T) -> T:

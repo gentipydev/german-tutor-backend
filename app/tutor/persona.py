@@ -328,7 +328,7 @@ def instructions_for(
         _continuity(history, now, tutor),
         "" if role_play else _HONEST,
         _app(learner, role_play, backend and calls),
-        *(safely(f"{e.name}: its lines", lambda e=e: e.section(m), "") for e in extras),
+        *_sections(extras, m),
         _mission(topic, learner, tutor) if role_play else _topic(topic),
         _LISTENING,
         _delegation(backend, calls, history.offer_call),
@@ -346,15 +346,23 @@ def scripted_for(learner: Learner, script: str, tutor: Tutor | None = None,
 
 def written_for(learner: Learner, script: str, history: History = History(),
                 memory: object = None, tutor: Tutor | None = None,
-                now: datetime | None = None) -> str:
+                now: datetime | None = None, *, call: CallSpec | None = None,
+                extras: Extras = ()) -> str:
     """The prompt of a conversation in writing: who he is and what he knows of them,
     then how he writes (`script`). It begins as every prompt does, so the stored
     session says whose it was."""
     tutor = tutor or learner.tutor
+    m = Moment(learner, history, memory, call or CallSpec("text"), tutor,
+               now or datetime.now(UTC))
     parts = [_who(tutor), _about(learner, now, start=starts_at(learner, history)),
-             _memory(memory, learner),
-             _continuity(history, now, tutor), script]
+             _memory(memory, learner), _continuity(history, now, tutor),
+             *_sections(extras, m), script]
     return "\n".join(p for p in parts if p)
+
+
+def _sections(extras: Extras, m: Moment) -> list[str]:
+    """What the features add of their own (app/live/extras.py)."""
+    return [safely(f"{e.name}: its lines", lambda e=e: e.section(m), "") for e in extras]
 
 
 def is_mission(topic: TopicContent | None, mission: bool) -> bool:

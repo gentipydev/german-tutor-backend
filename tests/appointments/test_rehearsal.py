@@ -15,7 +15,7 @@ from app.appointments.kept import is_rehearsal
 from app.appointments.models import Appointment
 from app.appointments.personal import Tries, Wordings, get_tries, get_wordings
 from app.appointments.repository import InMemoryAppointments, get_appointments
-from app.appointments.script import first_turn, rehearsal
+from app.appointments.script import first_turn, rehearsal, to_come
 from app.appointments.situations import SITUATIONS
 from app.brain.repository import InMemoryMemories, StoredFinding
 from app.brain.review import SessionReview, review_session
@@ -317,6 +317,47 @@ def test_what_he_is_told_about_every_place(s):
     openings = [line for line in sie.splitlines() if "Wir üben" in line]
     assert openings and not any(w in line for line in openings
                                 for w in ("dein", "Du ", "dich"))
+
+
+# ---- The one to come --------------------------------------------------------
+
+def test_he_knows_the_next_one_but_not_what_it_is_about(client, repo, model, learners,
+                                                        fake_relay):  # noqa: F811
+    learners.histories[MIA] = BACK
+    model.reply(DOCTOR)
+    at = datetime.now(UTC) + timedelta(days=1)
+    a = put(client, where="arzt", at=at,
+            matter="Ich habe seit drei Tagen Rückenschmerzen.").json()
+    _call(client, "", MIA)
+    text = fake_relay["start"]["session"]["instructions"]
+    assert f"They have an appointment tomorrow at {at:%-H:%M} (Arztpraxis, Doctor's)" in text
+    assert '"Termin üben"' in text and "never ask why they go there" in text
+    for words in (*(p["de"] for p in a["phrases"]), *a["scene"].values(), "Rücken"):
+        assert words not in text
+    # He opens as he always does, and in a role play he is somebody else.
+    assert "Termin" not in fake_relay["start"]["session"]["input"][0]["content"][0]["text"]
+    for query in (f"?play=appointments&item={a['id']}", "?topic=baecker&mode=mission"):
+        _call(client, query, MIA)
+        assert "They have an appointment" not in fake_relay["start"]["session"]["instructions"]
+
+
+MONDAY = datetime(2026, 12, 28, 21, 30, tzinfo=UTC)  # 22:30 in Berlin, Tuesday in Tokyo
+
+
+@pytest.mark.parametrize("ahead, more, zone, when", [
+    (timedelta(minutes=-30), {}, "Europe/Berlin", "today at 22:00"),  # it may still run
+    (timedelta(hours=11), {}, "Europe/Berlin", "tomorrow at 9:30"),
+    (timedelta(hours=11), {}, "Asia/Tokyo", "today at 17:30"),
+    (timedelta(hours=13, minutes=30), {"day_only": True}, "Europe/Berlin", "tomorrow (Bank)"),
+    (timedelta(days=3), {}, None, "on Thursday at 21:30"),
+    (timedelta(days=14), {}, "Europe/Berlin", "on Monday, 11 January at 22:30"),
+])
+def test_the_day_is_the_one_on_their_clock(ahead, more, zone, when):
+    at = MONDAY + ahead
+    a = Appointment(uuid4(), "bank", new_fact("plan", "Termin bei der Bank", MONDAY,
+                                              happens_at=at, ours=True, **more))
+    text = to_come(a, Learner(id=MIA, timezone=zone), MONDAY)
+    assert f"They have an appointment {when}" in text and "Bank, Bank" not in text
 
 
 # ---- The question afterwards ------------------------------------------------

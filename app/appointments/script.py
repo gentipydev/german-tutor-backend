@@ -77,21 +77,47 @@ def first_turn(mission: Mission, learner: Learner, tutor: Tutor) -> str:
 
 QUESTION = "Wie war der Termin?"
 INTERVIEW_QUESTION = "Wie war das Vorstellungsgespräch?"
+_NOTHING_PRIVATE = ("Don't ask why they were there or about anything private, and give no "
+                    "advice about rights.")
+
+
+def asks(a: Appointment) -> str:
+    """The question afterwards, in his words."""
+    return INTERVIEW_QUESTION if a.situation_id == "vorstellungsgespraech" else QUESTION
 
 
 def question(a: Appointment, learner: Learner, now: datetime) -> str:
     """How he opens the first talk after the appointment."""
-    asks = INTERVIEW_QUESTION if a.situation_id == "vorstellungsgespraech" else QUESTION
     return (f"They had an appointment {_when(a, learner, now)} ({a.situation.name_en}) that you "
-            f"two may have rehearsed. Open with the question '{asks}' Then pause and listen. "
-            "React warmly to what they tell you and go on from there. Don't ask why they were "
-            "there or about anything private, and give no advice about rights.")
+            f"two may have rehearsed. Open with the question '{asks(a)}' Then pause and listen. "
+            f"React warmly to what they tell you and go on from there. {_NOTHING_PRIVATE}")
+
+
+def has_asked(a: Appointment, learner: Learner, now: datetime) -> str:
+    """The same where the two write: his first line has asked already."""
+    return (f"They had an appointment {_when(a, learner, now)} ({a.situation.name_en}) that you "
+            "two may have rehearsed, and your first line asks how it was. React warmly to what "
+            f"they tell you and go on from there. {_NOTHING_PRIVATE}\n")
+
+
+def to_come(a: Appointment, learner: Learner, now: datetime) -> str:
+    """What he knows of the next one: the day and the kind of place, never the reason,
+    which the app keeps for itself."""
+    place = ", ".join(dict.fromkeys((a.situation.name_de, a.situation.name_en)))
+    return (f"They have an appointment {_when(a, learner, now)} ({place}). Come to it only when "
+            'it fits. They can rehearse it with you in the app, under "Termin üben". You don\'t '
+            "know what it is about: never ask why they go there or about anything private, and "
+            "give no advice about rights.\n")
 
 
 def _when(a: Appointment, learner: Learner, now: datetime) -> str:
-    """On the learner's own clock."""
+    """On the learner's own clock; one still to come with its time, if that is known."""
     zone = clock_of(learner) or UTC
     there, here = a.at.astimezone(zone), now.astimezone(zone)
-    days = (here.date() - there.date()).days
-    return {0: "today", 1: "yesterday"}.get(days, f"on {there:%A}" if days < 7
-                                            else f"{days} days ago")
+    days = (there.date() - here.date()).days
+    if a.over_at <= now:
+        return {0: "today", -1: "yesterday"}.get(days, f"on {there:%A}" if days > -7
+                                                 else f"{-days} days ago")
+    day = {0: "today", 1: "tomorrow"}.get(days, f"on {there:%A}" if days < 7
+                                          else f"on {there:%A, %-d %B}")
+    return day if a.fact.day_only else f"{day} at {there:%-H:%M}"

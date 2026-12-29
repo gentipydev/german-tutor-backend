@@ -36,11 +36,11 @@ from app.chat.answers import (
 )
 from app.chat.models import Speaker
 from app.chat.repository import ChatRepository, get_chats
-from app.chat.script import opening_for
 from app.core.config import Settings, get_settings
 from app.core.idempotency import Idem, KeyReused, fingerprint, idempotency_key
 from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import Learner
+from app.live.extras import Extras, get_extras
 from app.notebook.repository import TurnRow
 from app.notebook.schemas import Mark
 from app.sessions.allowance import CallLog, get_call_log
@@ -65,8 +65,9 @@ def get_writer(
     memories: Annotated[MemoryRepository, Depends(get_memory_repo)],
     calls: Annotated[CallLog, Depends(get_call_log)],
     model: Annotated[OpenAITextModel, Depends(get_chat_model)],
+    extras: Annotated[Extras, Depends(get_extras)] = (),
 ) -> Writer:
-    return Writer(settings, chats, learners, memories, calls, model, model)
+    return Writer(settings, chats, learners, memories, calls, model, model, extras=extras)
 
 
 Writes = Annotated[Writer, Depends(get_writer)]
@@ -111,7 +112,7 @@ async def chat(learner: Me, chats: Chats, writer: Writes) -> ChatOut:
                  and f.turn_seq in written]
         for mark in marks_for(learner, mine, found):
             marks.setdefault((session_id, mark.turn_seq), []).append(mark)
-    first = None if goes_on else opening_for(learner, now)
+    first = None if goes_on else await writer.opening(learner, now)
     return ChatOut(
         tutor=learner.tutor.id,
         lines=[LineOut(conversation=i, seq=x.seq, speaker=x.speaker, text=x.text, at=x.at,
