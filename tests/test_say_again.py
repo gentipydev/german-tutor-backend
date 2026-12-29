@@ -21,13 +21,15 @@ from app.brain.review import get_jobs
 from app.learners.schemas import CefrLevel, Learner
 from app.main import app
 from app.say_again import repository as say_again_repository
+from app.say_again import service
 from app.say_again import voice as voices
+from app.say_again.heard import letters
 from app.say_again.models import Sentence
 from app.say_again.pick import pick
 from app.say_again.repository import InMemorySentences, get_sentences
 from app.say_again.service import get_voice, read_aloud
 from app.say_again.sound import pack, trimmed, unpack, wav
-from app.say_again.voice import OpenAIVoice, letters
+from app.say_again.voice import OpenAIVoice
 from app.tutor.persona import instructions_for
 from app.tutor.registry import EMMA
 from tests.conftest import FakeTextModel, bearer, make_token, settings
@@ -222,21 +224,53 @@ def test_heard_right_goes_by_the_letters_alone():
     assert letters("mit der Karte") != letters("mit die Karte")
 
 
+@pytest.mark.parametrize("sentence, heard", [
+    ("Ich stehe um sieben Uhr auf.", "Ich stehe um 7 Uhr auf."),
+    ("Der Zug fährt um sieben Uhr dreißig.", "Der Zug fährt um 7:30 Uhr."),
+    ("Ich komme um ein Uhr.", "Ich komme um 1 Uhr."),
+    ("Um neunzehn Uhr esse ich.", "Um 19.00 Uhr esse ich."),
+    ("Wir treffen uns um halb acht.", "Wir treffen uns um halb 8."),
+    ("Ich habe am dritten Mai Geburtstag.", "Ich habe am 3. Mai Geburtstag."),
+    ("Das Brot kostet zwei Euro fünfzig.", "Das Brot kostet 2,50 €."),
+    ("Ich bin einundzwanzig Jahre alt.", "Ich bin 21 Jahre alt."),
+    ("Ich wohne seit zweitausendeins hier.", "Ich wohne seit 2001 hier."),
+    ("Die Miete ist fünfhundertzwanzig Euro.", "Die Miete ist 520 Euro."),
+])
+def test_a_number_is_the_same_as_a_word_and_as_digits(sentence, heard):
+    """The recogniser writes digits: the clip was right, and the sentence was lost."""
+    assert letters(sentence) == letters(heard)
+
+
+@pytest.mark.parametrize("sentence, heard", [
+    ("Ich stehe um sieben Uhr auf.", "Ich stehe um 8 Uhr auf."),
+    ("Ich habe einen Bruder.", "Ich habe 1 Bruder."),
+    ("Am dritten Mai habe ich frei.", "Am 13. Mai habe ich frei."),
+    ("Ich habe zwei Kinder.", "Ich habe zwölf Kinder."),
+])
+def test_another_number_is_still_another_sentence(sentence, heard):
+    assert letters(sentence) != letters(heard)
+
+
 # ---- One reading -------------------------------------------------------------------------
 
 class FakeVoice:
-    def __init__(self, wrong: tuple[str, ...] = (), breaks: bool = False) -> None:
-        self.wrong, self.breaks, self.reads = wrong, breaks, 0
+    """`wrong`: never read as written; `once`: not the first time; `breaks`: the
+    session ends after each first sentence."""
+
+    def __init__(self, wrong: tuple[str, ...] = (), breaks: bool = False,
+                 once: tuple[str, ...] = ()) -> None:
+        self.wrong, self.breaks, self.once = wrong, breaks, once
+        self.asked: list[list[str]] = []
 
     async def read(self, tutor, voice, sentences):
-        self.reads += 1
+        self.asked.append(sentences)
         for i in range(len(sentences)):
             if self.breaks and i:
                 raise ConnectionError("gone")
             yield i, tone(0.2)
 
     async def heard_right(self, sentence, pcm):
-        return sentence not in self.wrong
+        return sentence not in self.wrong + (self.once if len(self.asked) == 1 else ())
 
 
 def kept(*sentences: str) -> tuple[InMemorySentences, UUID, UUID]:
@@ -245,12 +279,14 @@ def kept(*sentences: str) -> tuple[InMemorySentences, UUID, UUID]:
     return repo, who, sid
 
 
-@pytest.mark.parametrize("voice, states", [
-    (FakeVoice(), ["ready"] * 3),
-    (FakeVoice(wrong=(THREE[1],)), ["ready", "none", "ready"]),
-    (FakeVoice(breaks=True), ["ready", "none", "none"]),
+@pytest.mark.parametrize("voice, states, asked", [
+    (FakeVoice(), ["ready"] * 3, [THREE]),
+    (FakeVoice(once=(THREE[1],)), ["ready"] * 3, [THREE, THREE[1:2]]),
+    (FakeVoice(wrong=(THREE[1],)), ["ready", "none", "ready"], [THREE, THREE[1:2]]),
+    (FakeVoice(breaks=True), ["ready", "ready", "none"], [THREE, THREE[1:]]),
 ])
-def test_every_sentence_ends_ready_or_without(voice, states):
+def test_every_sentence_ends_ready_or_without(voice, states, asked):
+    """One that failed is read once more, and only that one."""
     repo, who, sid = kept(*THREE)
 
     async def go():
@@ -261,6 +297,20 @@ def test_every_sentence_ends_ready_or_without(voice, states):
         return await repo.of(who, sid)
 
     assert [k.voice for k in asyncio.run(go())] == states
+    assert voice.asked == asked
+
+
+def test_no_second_try_once_the_app_has_stopped_waiting(monkeypatch):
+    monkeypatch.setattr(service, "AGAIN_WITHIN", 0.0)
+    repo, who, sid = kept(*THREE)
+    voice = FakeVoice(once=(THREE[1],))
+
+    async def go():
+        await read_aloud(sid, await repo.claim(who, sid), repo, voice)
+        return await repo.of(who, sid)
+
+    assert [k.voice for k in asyncio.run(go())] == ["ready", "none", "ready"]
+    assert voice.asked == [THREE]
 
 
 # ---- The routes ----------------------------------------------------------------------------
