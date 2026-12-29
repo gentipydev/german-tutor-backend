@@ -1,0 +1,257 @@
+{
+ "id": "deutschkurs",
+ "level": "A0",
+ "title_de": "Im Deutschkurs",
+ "title_en": "In the German class",
+ "blurb_de": "Nach einem Wort fragen",
+ "blurb_en": "Asking what something is called",
+ "drawing": "deutschkurs",
+ "minutes": 2,
+ "course": {
+  "unit": 5,
+  "mission": {
+   "role": {
+    "m": "Lehrer",
+    "f": "Lehrerin",
+    "en": "teacher"
+   },
+   "situation": {
+    "de": "Du bist im Deutschkurs und fragst nach einem Wort.",
+    "en": "You're in your German class and ask what something is called."
+   },
+   "phrases": [
+    {
+     "de": "Ich habe eine Frage.",
+     "en": "I have a question."
+    },
+    {
+     "de": "Wie heißt … auf Deutsch?",
+     "en": "What's … in German?"
+    },
+    {
+     "de": "Ah, ein Heft! Vielen Dank!",
+     "en": "Ah, an exercise book! Thank you very much!"
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Du bist im Deutschkurs, ich bin der Lehrer.",
+    "f": "Wir spielen: Du bist im Deutschkurs, ich bin die Lehrerin."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "deutschkurs.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "frage",
+      "de": "Frage",
+      "pos": "noun",
+      "en": "question",
+      "drawing": "question",
+      "article": "die",
+      "plural": "Fragen"
+     },
+     {
+      "id": "heft",
+      "de": "Heft",
+      "pos": "noun",
+      "en": "exercise book",
+      "drawing": "exercise_book",
+      "article": "das",
+      "plural": "Hefte"
+     },
+     {
+      "id": "buch",
+      "de": "Buch",
+      "pos": "noun",
+      "en": "book",
+      "drawing": "book",
+      "article": "das",
+      "plural": "Bücher"
+     },
+     {
+      "id": "stift",
+      "de": "Stift",
+      "pos": "noun",
+      "en": "pen, pencil",
+      "drawing": "pen",
+      "article": "der",
+      "plural": "Stifte"
+     },
+     {
+      "id": "tafel",
+      "de": "Tafel",
+      "pos": "noun",
+      "en": "board",
+      "drawing": "board",
+      "article": "die",
+      "plural": "Tafeln"
+     },
+     {
+      "id": "auf_deutsch",
+      "de": "auf Deutsch",
+      "pos": "phrase",
+      "en": "in German",
+      "drawing": "in_german",
+      "example": {
+       "de": "Wie heißt das auf Deutsch, bitte?",
+       "en": "What's this called in German, please?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "deutschkurs.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "deutschkurs.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Lehrerin",
+     "en": "Teacher"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Morgen! Hast du eine Frage?",
+      "en": "Good morning! Do you have a question?"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja! Wie heißt das auf Deutsch, bitte?",
+        "en": "Yes! What's this called in German, please?"
+       },
+       {
+        "de": "Ja! Zwei Kaffee mit Milch, bitte.",
+        "en": "Yes! Two coffees with milk, please."
+       },
+       {
+        "de": "Ja! Ich komme aus Spanien.",
+        "en": "Yes! I'm from Spain."
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "Das ist ein Heft. Hier, bitte!",
+      "en": "That's an exercise book. Here you are!"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ah, ein Heft! Vielen Dank!",
+        "en": "Ah, an exercise book! Thank you very much!"
+       },
+       {
+        "de": "Ah, ein Tee! Vielen Dank!",
+        "en": "Ah, a tea! Thank you very much!"
+       },
+       {
+        "de": "Ah, zwei Euro! Vielen Dank!",
+        "en": "Ah, two euros! Thank you very much!"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "deutschkurs.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "word": "heft",
+    "options": [
+     "heft",
+     "buch",
+     "stift"
+    ]
+   }
+  },
+  {
+   "id": "deutschkurs.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Heft",
+    "article": "das",
+    "en": "the exercise book"
+   }
+  },
+  {
+   "id": "deutschkurs.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pictures": true,
+    "pairs": [
+     {
+      "de": "das Buch",
+      "en": "book",
+      "drawing": "book"
+     },
+     {
+      "de": "der Stift",
+      "en": "pen",
+      "drawing": "pen"
+     },
+     {
+      "de": "die Tafel",
+      "en": "board",
+      "drawing": "board"
+     }
+    ]
+   }
+  },
+  {
+   "id": "deutschkurs.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "conjugation.sein_haben",
+   "data": {
+    "sentence": "Ich ___ eine Frage.",
+    "options": [
+     "habe",
+     "hast",
+     "haben"
+    ],
+    "en": "I have a question."
+   }
+  },
+  {
+   "id": "deutschkurs.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l3",
+    "options": [
+     "Das ist ein Heft. Hier, bitte!",
+     "Das ist ein Buch. Hier, bitte!",
+     "Das ist ein Stift. Hier, bitte!"
+    ],
+    "en": "That's an exercise book. Here you are!"
+   }
+  }
+ ]
+}

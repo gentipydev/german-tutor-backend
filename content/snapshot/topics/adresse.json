@@ -1,0 +1,326 @@
+{
+ "id": "adresse",
+ "level": "A0",
+ "title_de": "Adresse und Telefonnummer",
+ "title_en": "Address and phone number",
+ "blurb_de": "Eine Pizza am Telefon bestellen",
+ "blurb_en": "Ordering a pizza by phone",
+ "drawing": "adresse",
+ "minutes": 2,
+ "course": {
+  "unit": 8,
+  "mission": {
+   "role": {
+    "f": "Pizzabäckerin",
+    "m": "Pizzabäcker",
+    "en": "pizza chef"
+   },
+   "opening": {
+    "f": "Wir spielen: Du bestellst eine Pizza, ich bin die Pizzabäckerin.",
+    "m": "Wir spielen: Du bestellst eine Pizza, ich bin der Pizzabäcker."
+   },
+   "phrases": [
+    {
+     "de": "Eine Pizza, bitte!",
+     "en": "A pizza, please!"
+    },
+    {
+     "de": "Gartenstraße fünf.",
+     "en": "Number five, Gartenstraße."
+    },
+    {
+     "de": "Null acht null, zwei fünf acht.",
+     "en": "Zero eight zero, two five eight."
+    }
+   ],
+   "situation": {
+    "de": "Du wohnst in der Gartenstraße fünf und bestellst am Telefon eine Pizza.",
+    "en": "You live at number five, Gartenstraße, and order a pizza by phone."
+   }
+  }
+ },
+ "row": {
+  "position": 7,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "adresse.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "adresse",
+    "level": "A0",
+    "lemmas": [
+     "Adresse",
+     "Straße",
+     "Haus",
+     "Handy",
+     "Telefonnummer",
+     "null"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Adresse",
+      "en": "address",
+      "id": "adresse",
+      "pos": "noun",
+      "plural": "Adressen",
+      "article": "die",
+      "drawing": "address"
+     },
+     {
+      "de": "Straße",
+      "en": "street, road",
+      "id": "strasse",
+      "pos": "noun",
+      "plural": "Straßen",
+      "article": "die",
+      "drawing": "street"
+     },
+     {
+      "de": "Haus",
+      "en": "house",
+      "id": "haus",
+      "pos": "noun",
+      "plural": "Häuser",
+      "article": "das",
+      "drawing": "house"
+     },
+     {
+      "de": "Handy",
+      "en": "mobile phone",
+      "id": "handy",
+      "pos": "noun",
+      "plural": "Handys",
+      "article": "das",
+      "drawing": "phone"
+     },
+     {
+      "de": "Telefonnummer",
+      "en": "phone number",
+      "id": "telefonnummer",
+      "pos": "noun",
+      "plural": "Telefonnummern",
+      "article": "die",
+      "drawing": "phone_number"
+     },
+     {
+      "de": "null",
+      "en": "zero",
+      "id": "null",
+      "pos": "other",
+      "drawing": "zero",
+      "example": {
+       "de": "Null acht null, zwei fünf acht.",
+       "en": "Zero eight zero, two five eight."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "adresse.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "adresse",
+    "level": "A0"
+   },
+   "data": {}
+  },
+  {
+   "id": "adresse.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "adresse",
+    "level": "A0"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Eine Pizza, gern! Und die Adresse, bitte?",
+      "en": "One pizza, certainly! And the address, please?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Gartenstraße fünf.",
+        "en": "Number five, Gartenstraße."
+       },
+       {
+        "de": "Fünf Uhr? Vielen Dank!",
+        "en": "Five o'clock? Thank you very much!"
+       },
+       {
+        "de": "Fünf Tassen, bitte!",
+        "en": "Five cups, please!"
+       }
+      ]
+     },
+     {
+      "de": "Danke! Und die Telefonnummer?",
+      "en": "Thank you! And the phone number?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Null acht null, zwei fünf acht.",
+        "en": "Zero eight zero, two five eight."
+       },
+       {
+        "de": "Es ist jetzt acht Uhr.",
+        "en": "It's eight o'clock now."
+       },
+       {
+        "de": "Ja, mit Milch und Zucker.",
+        "en": "Yes, with milk and sugar."
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Pizzabäcker",
+     "en": "Pizza chef"
+    }
+   }
+  },
+  {
+   "id": "adresse.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "adresse",
+    "level": "A0"
+   },
+   "data": {
+    "word": "strasse",
+    "options": [
+     "strasse",
+     "haus",
+     "adresse"
+    ]
+   }
+  },
+  {
+   "id": "adresse.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Haus"
+    ]
+   },
+   "data": {
+    "en": "the house",
+    "noun": "Haus",
+    "article": "das"
+   }
+  },
+  {
+   "id": "adresse.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "die Telefonnummer",
+      "en": "phone number",
+      "drawing": "phone_number"
+     },
+     {
+      "de": "die Straße",
+      "en": "street",
+      "drawing": "street"
+     },
+     {
+      "de": "das Handy",
+      "en": "mobile phone",
+      "drawing": "phone"
+     }
+    ],
+    "pictures": true
+   }
+  },
+  {
+   "id": "adresse.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "conjugation.ending"
+   },
+   "data": {
+    "en": "Where do you live?",
+    "options": [
+     "wohnen",
+     "wohne",
+     "wohnst"
+    ],
+    "sentence": "Wo ___ Sie?"
+   }
+  },
+  {
+   "id": "adresse.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "adresse",
+    "level": "A0"
+   },
+   "data": {
+    "en": "Zero eight zero, two five eight.",
+    "line": "l4",
+    "options": [
+     "Null acht null, zwei fünf acht.",
+     "Null fünf null, zwei fünf acht.",
+     "Null acht null, zwei fünf zwei."
+    ]
+   }
+  }
+ ]
+}

@@ -56,11 +56,12 @@ def sql(statement) -> str:
 
 # ---- The units -----------------------------------------------------------------------------
 
-def test_the_course_is_a0_to_a2_four_units_a_level_in_order():
-    assert [t.level.value for t in UNITS] == ["A0"] * 4 + ["A1"] * 4 + ["A2"] * 4
+def test_the_course_is_a0_to_a2_its_units_in_order():
+    assert [t.level.value for t in UNITS] == ["A0"] * 8 + ["A1"] * 4 + ["A2"] * 4
     assert all(t.format == "prepare" for t in OTHERS) and len(OTHERS) == 32
     for level in ("A0", "A1", "A2"):
-        assert [t.course.unit for t in UNITS if t.level.value == level] == [1, 2, 3, 4]
+        units = [t.course.unit for t in UNITS if t.level.value == level]
+        assert units == list(range(1, len(units) + 1))
 
 
 @pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
@@ -93,9 +94,9 @@ def test_every_word_and_line_has_its_id_for_its_recording(topic):
         assert line.said and line.said_en
 
 
-def test_the_course_has_92_words_and_104_lines_to_record():
-    assert sum(len(t.words) for t in UNITS) == 92
-    assert sum(len(t.lines) for t in UNITS) == 104
+def test_the_course_has_116_words_and_120_lines_to_record():
+    assert sum(len(t.words) for t in UNITS) == 116
+    assert sum(len(t.lines) for t in UNITS) == 120
 
 
 @pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
@@ -133,10 +134,11 @@ def test_its_grammar_card_is_a_pattern_of_the_catalog(topic):
     assert topic.steps[-1].kind == "grammar"
 
 
-def test_three_a0_units_have_no_card_and_no_pattern_twice():
+def test_seven_a0_units_have_no_card_and_no_pattern_twice():
     patterns = [t.grammar for t in UNITS if t.grammar]
     assert len(patterns) == len(set(patterns)) == 9
-    assert [t.id for t in UNITS if t.grammar is None] == ["hallo", "cafe", "zahlen"]
+    assert [t.id for t in UNITS if t.grammar is None] == [
+        "hallo", "cafe", "zahlen", "deutschkurs", "uhrzeit", "wetter", "adresse"]
 
 
 @pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
@@ -241,7 +243,7 @@ def test_the_course_set_is_everything(client):
     assert body == course_body_of(TOPICS).model_dump(mode="json")
     assert r.headers["etag"] == f'"{body["version"]}"'
     by_id = {t["id"]: t for t in body["topics"]}
-    assert len(by_id) == 44
+    assert len(by_id) == 48
     cafe = by_id["cafe"]
     assert [s["kind"] for s in cafe["steps"]] == [
         "words", "listen", "dialogue", "hear_word", "article", "match", "gap", "hear_pick"]

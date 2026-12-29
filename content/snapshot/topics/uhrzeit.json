@@ -1,0 +1,328 @@
+{
+ "id": "uhrzeit",
+ "level": "A0",
+ "title_de": "Wie spät ist es?",
+ "title_en": "What time is it?",
+ "blurb_de": "Nach der Uhrzeit fragen",
+ "blurb_en": "Asking the time",
+ "drawing": "uhrzeit",
+ "minutes": 2,
+ "course": {
+  "unit": 6,
+  "mission": {
+   "role": {
+    "f": "Frau",
+    "m": "Mann",
+    "en": "person at the bus stop"
+   },
+   "opening": {
+    "f": "Wir spielen: Wir warten beide auf den Bus.",
+    "m": "Wir spielen: Wir warten beide auf den Bus."
+   },
+   "phrases": [
+    {
+     "de": "Entschuldigung! Wie spät ist es?",
+     "en": "Excuse me! What time is it?"
+    },
+    {
+     "de": "Schon … Uhr? Vielen Dank!",
+     "en": "… o'clock already? Thank you very much!"
+    },
+    {
+     "de": "Oh, da kommt der Bus!",
+     "en": "Oh, here comes the bus!"
+    }
+   ],
+   "situation": {
+    "de": "Du wartest auf den Bus und fragst nach der Uhrzeit.",
+    "en": "You're waiting for the bus and ask what time it is."
+   }
+  }
+ },
+ "row": {
+  "position": 5,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "uhrzeit.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "uhrzeit",
+    "level": "A0",
+    "lemmas": [
+     "Uhr",
+     "Bus",
+     "Mittag",
+     "Abend",
+     "spät",
+     "Entschuldigung"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Uhr",
+      "en": "clock, watch",
+      "id": "uhr",
+      "pos": "noun",
+      "plural": "Uhren",
+      "article": "die",
+      "drawing": "clock"
+     },
+     {
+      "de": "Bus",
+      "en": "bus",
+      "id": "bus",
+      "pos": "noun",
+      "plural": "Busse",
+      "article": "der",
+      "drawing": "bus"
+     },
+     {
+      "de": "Mittag",
+      "en": "midday, noon",
+      "id": "mittag",
+      "pos": "noun",
+      "plural": "Mittage",
+      "article": "der",
+      "drawing": "midday"
+     },
+     {
+      "de": "Abend",
+      "en": "evening",
+      "id": "abend",
+      "pos": "noun",
+      "plural": "Abende",
+      "article": "der",
+      "drawing": "evening"
+     },
+     {
+      "de": "spät",
+      "en": "late",
+      "id": "spaet",
+      "pos": "adjective",
+      "drawing": "late",
+      "example": {
+       "de": "Oh, es ist schon spät!",
+       "en": "Oh, it's late already!"
+      }
+     },
+     {
+      "de": "Entschuldigung",
+      "en": "excuse me",
+      "id": "entschuldigung",
+      "pos": "phrase",
+      "drawing": "excuse_me",
+      "example": {
+       "de": "Entschuldigung! Wie spät ist es?",
+       "en": "Excuse me! What time is it?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "uhrzeit.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "uhrzeit",
+    "level": "A0"
+   },
+   "data": {}
+  },
+  {
+   "id": "uhrzeit.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "uhrzeit",
+    "level": "A0"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Guten Abend! Oh, es ist schon spät!",
+      "en": "Good evening! Oh, it's late already!",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Entschuldigung! Wie spät ist es?",
+        "en": "Excuse me! What time is it?"
+       },
+       {
+        "de": "Entschuldigung! Was kostet die Tasse?",
+        "en": "Excuse me! How much is the cup?"
+       },
+       {
+        "de": "Entschuldigung! Wo ist der Stift?",
+        "en": "Excuse me! Where's the pen?"
+       }
+      ]
+     },
+     {
+      "de": "Es ist jetzt acht Uhr. Da kommt der Bus!",
+      "en": "It's eight o'clock now. Here comes the bus!",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Acht Uhr? Vielen Dank!",
+        "en": "Eight o'clock? Thank you very much!"
+       },
+       {
+        "de": "Acht Euro? Das ist billig!",
+        "en": "Eight euros? That's cheap!"
+       },
+       {
+        "de": "Zehn Uhr? Vielen Dank!",
+        "en": "Ten o'clock? Thank you very much!"
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Mann",
+     "en": "Man"
+    }
+   }
+  },
+  {
+   "id": "uhrzeit.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "uhrzeit",
+    "level": "A0"
+   },
+   "data": {
+    "word": "bus",
+    "options": [
+     "bus",
+     "mittag",
+     "abend"
+    ]
+   }
+  },
+  {
+   "id": "uhrzeit.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Uhr"
+    ]
+   },
+   "data": {
+    "en": "the clock",
+    "noun": "Uhr",
+    "article": "die"
+   }
+  },
+  {
+   "id": "uhrzeit.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "der Bus",
+      "en": "bus",
+      "drawing": "bus"
+     },
+     {
+      "de": "der Mittag",
+      "en": "midday",
+      "drawing": "midday"
+     },
+     {
+      "de": "der Abend",
+      "en": "evening",
+      "drawing": "evening"
+     }
+    ],
+    "pictures": true
+   }
+  },
+  {
+   "id": "uhrzeit.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A0",
+    "pattern_key": "question.word"
+   },
+   "data": {
+    "en": "What time is it in Tokyo?",
+    "options": [
+     "Wie",
+     "Was",
+     "Wann"
+    ],
+    "sentence": "___ spät ist es in Tokio?"
+   }
+  },
+  {
+   "id": "uhrzeit.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "uhrzeit",
+    "level": "A0"
+   },
+   "data": {
+    "en": "It's eight o'clock now. Here comes the bus!",
+    "line": "l3",
+    "options": [
+     "Es ist jetzt acht Uhr. Da kommt der Bus!",
+     "Es ist jetzt zehn Uhr. Da kommt der Bus!",
+     "Es ist jetzt elf Uhr. Da kommt der Bus!"
+    ]
+   }
+  }
+ ]
+}

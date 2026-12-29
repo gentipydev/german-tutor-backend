@@ -93,7 +93,7 @@ def every_example() -> list[tuple[str, str, dict]]:
 
 def test_every_step_of_todays_content_is_valid_in_both():
     pieces = every_piece()
-    assert len(pieces) == 417 + 104
+    assert len(pieces) == 449 + 104
     for where, kind, data in pieces:
         report = catalog().check_piece(kind, 1, data, CTX)
         assert report.ok, f"{where} ({kind}): {report.as_dict()}"
@@ -226,7 +226,7 @@ def as_pieces(topic) -> tuple[dict, list[Piece]]:
 def test_every_topic_of_today_is_a_valid_composition_without_a_warning():
     """The level's numbers too (tests/test_topics_levels.py holds the content
     to them): not one warning."""
-    assert len(topics()) == 44
+    assert len(topics()) == 48
     for topic in topics():
         fields, pieces = as_pieces(topic)
         report = catalog().check_topic(fields, pieces, Context(
