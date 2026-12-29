@@ -7,7 +7,6 @@ from uuid import UUID, uuid4
 
 import pytest
 
-from app.api.routes.chat import get_writer
 from app.appointments.extra import AppointmentsExtra
 from app.appointments.models import Appointment
 from app.appointments.repository import InMemoryAppointments

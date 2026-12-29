@@ -428,10 +428,26 @@ class Brain:
         asyncio.run(work)
 
 
-def heard(part, *kinds) -> None:
+def heard(part, *kinds, his=("Wie war der Ter", "min?")) -> None:
+    his = iter(his)
     for kind in kinds:
-        part.heard(json.dumps({"type": f"session.{kind}_transcript.delta", "delta": "Gut!"},
+        said = "Gut!" if kind == "input" else next(his)
+        part.heard(json.dumps({"type": f"session.{kind}_transcript.delta", "delta": said},
                               separators=(",", ":")))
+
+
+@pytest.mark.parametrize("his, counts", [
+    (("Hallo, ", "Mia!"), False),  # she cut in, and he went on with something else
+    (("Hallo! Wie war es ", "beim Arzt?"), True),
+    (("Wie war das ", "Vorstellungsgespräch?"), True),
+])
+def test_only_the_question_itself_is_the_question(repo, his, counts):
+    extra, m, found = moment(repo)
+    extra.opening(m)
+    part = extra.part(m)
+    part.attach(Brain())
+    heard(part, "output", "output", "input", his=his)
+    assert (repo.facts.rows[found.to_ask.fact.id][1].asked_at is not None) is counts
 
 
 def test_it_counts_once_they_have_said_something(repo):

@@ -86,6 +86,14 @@ def asks(a: Appointment) -> str:
     return INTERVIEW_QUESTION if a.situation_id == "vorstellungsgespraech" else QUESTION
 
 
+def is_asked(said: str, a: Appointment) -> bool:
+    """Whether his words are that question: he may put it his own way, but not without the
+    appointment or its place in it ("Wie war es bei der Bank?")."""
+    words = said.lower()
+    place = a.situation.name_de.lower().removesuffix("praxis")  # "beim Arzt"
+    return any(w in words for w in ("termin", "vorstellungsgespräch", place))
+
+
 def question(a: Appointment, learner: Learner, now: datetime) -> str:
     """How he opens the first talk after the appointment."""
     return (f"They had an appointment {_when(a, learner, now)} ({a.situation.name_en}) that you "

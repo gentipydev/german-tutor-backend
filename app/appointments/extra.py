@@ -7,14 +7,15 @@
   `tutor_sessions.topic_id` stays empty: there is no topic.
 - **the question afterwards**: the first free conversation once the appointment
   is over opens with "Wie war der Termin?". Asked once, whatever they answer; it
-  counts as asked when they have said something, so hanging up at once, or a
-  question of the tutor's that comes first (the call the two agreed on), doesn't
-  lose it. Where the two write (app/chat/), his first line asks it, and it counts
+  counts as asked when his words were the question and they have said something, so
+  hanging up at once, cutting in on his "Hallo", or a question of the tutor's that
+  comes first (the call the two agreed on), doesn't lose it. Where the two write (app/chat/), his first line asks it, and it counts
   as asked with their first message back;
 - **the one to come**: he knows its day, its time and the kind of place, in a call and
   in writing. The app says so ("Nico merkt sich den Tag und den Ort, nicht den
   Grund")."""
 
+import json
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -30,6 +31,7 @@ from app.appointments.script import (
     asks,
     first_turn,
     has_asked,
+    is_asked,
     question,
     rehearsal,
     to_come,
@@ -146,6 +148,7 @@ class Asking:
         self._learner_id, self._a, self._facts, self._now = learner_id, a, facts, now
         self._brain: LiveSessionBrain | None = None
         self._asked = self._answered = False
+        self._said = ""  # the last of his words; they come in pieces
 
     def attach(self, brain: "LiveSessionBrain") -> None:
         self._brain = brain
@@ -155,8 +158,10 @@ class Asking:
             return
         if not self._asked:
             if _TUTOR in raw:
-                self._asked = True
-                note(self._learner_id, "appointment.asked")
+                self._said = (self._said + (json.loads(raw).get("delta") or ""))[-80:]
+                if is_asked(self._said, self._a):
+                    self._asked = True
+                    note(self._learner_id, "appointment.asked")
             return
         if _LEARNER in raw and self._brain is not None:
             self._answered = True
