@@ -811,6 +811,14 @@ HIS_BYE = (510, 516, "tutor", "Genau, so machen wir es. Du bekommst dann eine Na
 THEIR_BYE = (520, 522, "learner", "Tschüss, Emma. Bis morgen!")
 
 
+def test_who_has_said_goodbye_isnt_looking_for_words(monkeypatch):
+    """He hasn't answered it, and there was no call to agree on."""
+    for word, helped in (("Ich muss jetzt kochen. Tschüss!", False), ("Ich koche Suppe.", True)):
+        _, _, told = _on_its_own_clock(monkeypatch, _spoken(
+            (1, 3, "tutor", "Was machst du heute?"), (5, 7, "learner", word)), BEGINNER)
+        assert (MAKE_EASIER in [text for _, text in told]) is helped, word
+
+
 def test_after_both_goodbyes_the_call_ends_within_seconds(monkeypatch):
     """The next call is agreed, and there is still a minute left."""
     reason, ended_at, told = _on_its_own_clock(

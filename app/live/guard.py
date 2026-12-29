@@ -366,7 +366,7 @@ class CallGuard:
         after = self.plan.idle_help
         if (after is None or self._helped or self._asked or self._told or self._muted
                 or self._looking_up(now) or self._tutor_talking(now)
-                or self._parting.said_by("tutor")):
+                or self._parting.said_by("tutor") or self._parting.said_by("learner")):
             return False
         over = self._voice_until
         if self._last_tutor is not None and (over is None or over < self._last_tutor):
