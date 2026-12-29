@@ -39,8 +39,8 @@ def test_the_path_and_the_units_are_right():
 
 def test_every_card_has_its_place():
     assert {s.pattern for s in STEPS} == CARDS and len(STEPS) == len(CARDS) == 42
-    # Thirteen units have a Grammatik; the other rules are steps between them.
-    assert sum(s.station for s in STEPS) == 13
+    # Seventeen units have a Grammatik; the other rules are steps between them.
+    assert sum(s.station for s in STEPS) == 17
 
 
 def test_each_level_has_its_core_rules():
@@ -53,7 +53,8 @@ def test_each_level_has_its_core_rules():
     # check stands on; units 5 to 8 are extra); words that look like English ones aren't.
     first_four = {u.id for u in UNITS if u.place <= 4}
     assert all(s.core for s in STEPS if s.station and s.topic in first_four)
-    assert not any(s.core for s in STEPS if s.station and s.topic not in first_four)
+    assert {s.pattern for s in STEPS if s.station and s.core and s.topic not in first_four} == {
+        "preposition.verb"}
     assert not any(s.core for s in STEPS if s.pattern.startswith("word_choice"))
     # A core rule never needs one that isn't, but for "und, aber, oder, denn".
     by = {s.pattern: s for s in STEPS}
@@ -67,13 +68,17 @@ def test_the_a1_rules_that_first_came_in_a2_units_come_in_a1():
     before = {t.id: p.pattern_key for t in repo_topics() for p in t.pieces
               if p.type == "grammar" and t.fields["level"] == "A2"}
     assert before == {"arzt": "tense.perfekt_auxiliary", "bahnhof": "conjugation.modal",
-                      "wohnung": "adjective.ending", "telefon": "separable.prefix"}
+                      "wohnung": "adjective.ending", "telefon": "separable.prefix",
+                      "kleidung": "article.dieser", "reparatur": "connector.adverb",
+                      "urlaub": "tense.choice", "einladung": "preposition.verb"}
     learnt = {s.pattern: s.level for s in STEPS}
     for rule in ("tense.perfekt_auxiliary", "conjugation.modal", "separable.prefix"):
         assert learnt[rule] == A1 and CATALOG[rule].min_level == A1
     now = {s.topic: s.pattern for s in STEPS if s.station and s.level == A2}
     assert now == {"arzt": "case.pronoun", "bahnhof": "word_order.verb_final",
-                   "wohnung": "adjective.ending", "telefon": "case.dative_verb"}
+                   "wohnung": "adjective.ending", "telefon": "case.dative_verb",
+                   "kleidung": "article.dieser", "reparatur": "connector.adverb",
+                   "urlaub": "tense.choice", "einladung": "preposition.verb"}
 
 
 def test_an_a2_units_new_rule_is_one_its_dialogue_uses():

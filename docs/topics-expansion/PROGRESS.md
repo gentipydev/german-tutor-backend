@@ -79,24 +79,20 @@ Difficulty before (level, topic, difficulty, mean sentence, dialogue lines or te
   3 skipped, 0 failed.
 
 - **A1** (`restaurant`, `weg`, `hotel`, `mein_tag`): the same, each with its Grammatik. Backend 3,426 passed, 2 skipped,
-  0 failed; app: `dart analyze` no issues, the whole suite with A2 below. Looked at: the drawings, the Themen page with eight cards, A1's
-  Grammatik list (the units' rules come last in it now).
+  0 failed; app: `dart analyze` no issues, 7,950 passed, 3 skipped, 0 failed. Looked at: the drawings, the Themen page
+  with eight cards, A1's Grammatik list (the units' rules come last in it now).
+
+- **A2** (`kleidung`, `reparatur`, `urlaub`, `einladung`): the same. Backend, with all 56 topics, 3,497 passed, 2 skipped,
+  0 failed. Looked at: the drawings, the Themen page with the check before "Mehr Themen", open and passed. With it the
+  comments and documents that count topics (`AUTHORING.md`, `DECISIONS_LOG.md` D44 to D47) and the integration tests'
+  new totals.
 
 ## Now (2026-12-29)
 
 S is `~/tools/more_topics_session`. Nothing is pushed.
 
-- **Committed in both repos:** phase 0, the level check, B1 to C2 with their corrections, A0, A1.
-- **Then A2,** one commit in each repo (`S/content/phase3.sh A0 A1 A2`, which does this):
-  `path_a0a2.py content/path.json A1` (not for A0), `phase3_tests.py A0 A1`,
-  `level.sh a0a2 "<modules so far>" "B1=4 B2=4 C1=4 C2=4 A0=4 A1=4"`, `S/drawings/to_app.py words w_a0.json w_a1.json`,
-  `phase3_words.py`, `phase3_order.py` and `phase3_app_tests.py` (all in `S/content`, all A0 A1), `dart format` on the
-  changed test files, the roles with the editor (`S/content/roles.md`; as in the pair). Pictures to render and look at:
-  `journey_goldens_test`, `rules_page_test` (from A1), `drawing_sheet_test`, `round_two_goldens_test`, `topics_screen_test`.
-  All of it was rehearsed in `S/scratch/pair` (all 56 topics; backend 3,497 passed, 0 failed).
-- **With A2:** `python3 S/content/docs_end.py` (comments, `AUTHORING.md`, `DECISIONS_LOG.md`; tried in the pair), and the three
-  integration test files with new counts from the pair (`test_pieces_service_sql.py`, `test_pieces_tools.py`,
-  `test_serving_sql.py`; never the pair's `conftest.py` or `scripts/pieces.py`, which point at the job's own Postgres).
+- **Committed in both repos:** everything: phase 0, the level check, B1 to C2 with their corrections, A0, A1, A2.
+- **Still to do:** the final check (section 9 of the brief) and REPORT.md.
 - **Integration tests on the job's own Postgres, with all 56 topics:** 162 passed, 1 skipped, 7 failed. The same 7 fail there
   on `main` too: plain Postgres lacks `pg_jsonschema`, `auth.identities` and Supabase's list of migrations.
 - **A database in use, before and after the two migrations** (`S/look/upgrade.sh`): learners' rows, all 575 pieces and every

@@ -54,9 +54,9 @@ def test_the_first_round_checks_the_moved_content_again_and_all_of_it_stays_live
     round_(store)
     assert round_(store).any is False
     assert raw_db.val("select count(*) from public.pieces where checked_with = $1 and "
-                      "owner = 'repo'", STAMP) == 281 + 294
-    assert raw_db.val("select count(*) from public.pieces_live where owner = 'repo'") == 575
-    assert raw_db.val("select count(*) from public.topics_live") == 28
+                      "owner = 'repo'", STAMP) == 561 + 294
+    assert raw_db.val("select count(*) from public.pieces_live where owner = 'repo'") == 855
+    assert raw_db.val("select count(*) from public.topics_live") == 56
     assert raw_db.val("select count(*) from public.grammar_cards_live") == 42
     assert raw_db.val("select count(*) from public.grammar_cards where checked_with = $1",
                       STAMP) == 42
@@ -68,7 +68,7 @@ def test_the_first_round_checks_the_moved_content_again_and_all_of_it_stays_live
     rules = raw_db.rows("select distinct w ->> 'rule' as rule from public.topics t, "
                         "jsonb_array_elements(t.check_report -> 'warnings') w")
     assert {r["rule"] for r in rules} <= {"spelling"}
-    assert len(served(local_sessions)) == 28
+    assert len(served(local_sessions)) == 56
 
 
 def test_a_piece_made_in_the_dashboard_from_draft_to_live(store, raw_db):
@@ -113,7 +113,7 @@ def test_a_topics_piece_edited_by_hand_takes_the_topic_off_until_checked(
         raw_db.exec("update public.pieces set data = jsonb_set(data, '{en}', "
                     "'\"I am called Tom.\"') where id = 'hallo.gap.1'")
         assert "hallo" not in served(local_sessions)  # what the database says is live
-        assert len(served(local_sessions)) == 27
+        assert len(served(local_sessions)) == 55
         done = round_(store)
         assert (done.pieces, done.topics) == (1, 1)
         back = served(local_sessions)["hallo"]
@@ -139,7 +139,7 @@ def test_a_topics_piece_edited_by_hand_takes_the_topic_off_until_checked(
     assert raw_db.val("select data from public.pieces where id = 'hallo.gap.1'") == (
         before["data"])
     round_(store)
-    assert len(served(local_sessions)) == 28
+    assert len(served(local_sessions)) == 56
 
 
 def test_one_instance_checks_at_a_time(store, local_sessions):

@@ -205,7 +205,7 @@ def test_every_topic_of_today_passes_the_backends_check():
     rounds = []  # (one round takes BATCH pieces)
     while (done := asyncio.run(check_round(store, checker()))).any:
         rounds.append(astuple(done))
-    assert Round(*map(sum, zip(*rounds, strict=True))) == Round(pieces=501, topics=52)
+    assert Round(*map(sum, zip(*rounds, strict=True))) == Round(pieces=561, topics=56)
     # No warning but spelling's: a few rare compounds and surnames the word
     # list doesn't have, nearly all in the B1 to C2 texts.
     warned = {t["id"]: {w["rule"] for w in t["check_report"]["warnings"]}

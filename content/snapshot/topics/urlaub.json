@@ -1,0 +1,581 @@
+{
+ "id": "urlaub",
+ "level": "A2",
+ "title_de": "Wie war dein Urlaub?",
+ "title_en": "How was your holiday?",
+ "blurb_de": "Von einer Reise erzählen",
+ "blurb_en": "Talking about a trip",
+ "drawing": "urlaub",
+ "minutes": 5,
+ "course": {
+  "unit": 7,
+  "mission": {
+   "role": {
+    "f": "Kollegin",
+    "m": "Kollege",
+    "en": "colleague"
+   },
+   "opening": {
+    "f": "Wir spielen: Du kommst aus dem Urlaub zurück, ich bin deine Kollegin.",
+    "m": "Wir spielen: Du kommst aus dem Urlaub zurück, ich bin dein Kollege."
+   },
+   "phrases": [
+    {
+     "de": "Ich war in …",
+     "en": "I was in …"
+    },
+    {
+     "de": "Ich habe … gesehen.",
+     "en": "I saw …"
+    },
+    {
+     "de": "Und wie war dein Urlaub?",
+     "en": "And how was your holiday?"
+    }
+   ],
+   "situation": {
+    "de": "Du kommst aus dem Urlaub zurück und erzählst im Büro davon.",
+    "en": "You're back from holiday and are telling people about it at the office."
+   }
+  }
+ },
+ "row": {
+  "position": 22,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "urlaub.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "urlaub",
+    "level": "A2",
+    "lemmas": [
+     "Urlaub",
+     "Meer",
+     "Strand",
+     "Zelt",
+     "Campingplatz",
+     "Sonnenbrille",
+     "fliegen",
+     "regnen",
+     "schwimmen"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Urlaub",
+      "en": "holiday, vacation",
+      "id": "urlaub",
+      "pos": "noun",
+      "plural": "Urlaube",
+      "article": "der",
+      "drawing": "holiday"
+     },
+     {
+      "de": "Meer",
+      "en": "sea",
+      "id": "meer",
+      "pos": "noun",
+      "plural": "Meere",
+      "article": "das",
+      "drawing": "sea"
+     },
+     {
+      "de": "Strand",
+      "en": "beach",
+      "id": "strand",
+      "pos": "noun",
+      "plural": "Strände",
+      "article": "der",
+      "drawing": "beach"
+     },
+     {
+      "de": "Zelt",
+      "en": "tent",
+      "id": "zelt",
+      "pos": "noun",
+      "plural": "Zelte",
+      "article": "das",
+      "drawing": "tent"
+     },
+     {
+      "de": "Campingplatz",
+      "en": "campsite",
+      "id": "campingplatz",
+      "pos": "noun",
+      "plural": "Campingplätze",
+      "article": "der",
+      "drawing": "campsite"
+     },
+     {
+      "de": "Sonnenbrille",
+      "en": "sunglasses",
+      "id": "sonnenbrille",
+      "pos": "noun",
+      "plural": "Sonnenbrillen",
+      "article": "die",
+      "drawing": "sunglasses"
+     },
+     {
+      "de": "fliegen",
+      "en": "to fly",
+      "id": "fliegen",
+      "pos": "verb",
+      "drawing": "fly",
+      "example": {
+       "de": "Ich bin nach Spanien geflogen, aber mein Koffer ist in Köln geblieben.",
+       "en": "I flew to Spain, but my suitcase stayed in Cologne."
+      }
+     },
+     {
+      "de": "regnen",
+      "en": "to rain",
+      "id": "regnen",
+      "pos": "verb",
+      "drawing": "rain",
+      "example": {
+       "de": "Es war schön am Meer, aber es hat drei Tage lang geregnet.",
+       "en": "It was lovely by the sea, but it rained for three days."
+      }
+     },
+     {
+      "de": "schwimmen",
+      "en": "to swim",
+      "id": "schwimmen",
+      "pos": "verb",
+      "drawing": "swim",
+      "example": {
+       "de": "Ja, am letzten Tag sind wir sogar im Meer geschwommen.",
+       "en": "Yes, on the last day we even swam in the sea."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "urlaub.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "urlaub",
+    "level": "A2"
+   },
+   "data": {}
+  },
+  {
+   "id": "urlaub.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "urlaub",
+    "level": "A2"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Schön, dass du wieder da bist! Wie war dein Urlaub?",
+      "en": "It's good to have you back! How was your holiday?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Es war schön am Meer, aber es hat drei Tage lang geregnet.",
+        "en": "It was lovely by the sea, but it rained for three days."
+       },
+       {
+        "de": "Es war voll beim Arzt, aber jetzt habe ich ein Rezept.",
+        "en": "It was busy at the doctor's, but now I have a prescription."
+       },
+       {
+        "de": "Es war teuer beim Friseur, aber meine Haare sind jetzt schön kurz.",
+        "en": "It was expensive at the hairdresser's, but my hair is nice and short now."
+       }
+      ]
+     },
+     {
+      "de": "Oh nein! Was habt ihr denn die ganze Zeit im Hotel gemacht?",
+      "en": "Oh no! What did you do at the hotel all that time?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Welches Hotel? Wir haben im Zelt gesessen und Karten gespielt.",
+        "en": "What hotel? We sat in the tent and played cards."
+       },
+       {
+        "de": "Welches Restaurant? Wir haben zu Hause in der Küche gegessen.",
+        "en": "What restaurant? We ate at home in the kitchen."
+       },
+       {
+        "de": "Welcher Arzt? Wir haben in der Apotheke Tabletten gekauft.",
+        "en": "What doctor? We bought tablets at the pharmacy."
+       }
+      ]
+     },
+     {
+      "de": "Ein Zelt auf dem Campingplatz, wie früher! Ist das Wetter dann besser geworden?",
+      "en": "A tent on a campsite, like in the old days! Did the weather get better after that?",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "de": "Ja, am letzten Tag sind wir sogar im Meer geschwommen. Und wie war dein Urlaub?",
+      "en": "Yes, on the last day we even swam in the sea. And how was your holiday?",
+      "id": "l6",
+      "who": "learner"
+     },
+     {
+      "de": "Ich bin nach Spanien geflogen, aber mein Koffer ist in Köln geblieben.",
+      "en": "I flew to Spain, but my suitcase stayed in Cologne.",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Das ist ja schlimm! Was hast du denn ohne Koffer gemacht?",
+        "en": "That's awful! What did you do without your suitcase?"
+       },
+       {
+        "de": "Das ist ja groß! Wie viele Zimmer hat denn dein Haus?",
+        "en": "That's big! How many rooms does your house have?"
+       },
+       {
+        "de": "Das ist ja lecker! Hast du das alles selbst gekocht?",
+        "en": "That's delicious! Did you cook all that yourself?"
+       }
+      ]
+     },
+     {
+      "de": "Ich habe am Strand ein buntes T-Shirt gekauft und es jeden Tag getragen.",
+      "en": "I bought a colourful T-shirt on the beach and wore it every day.",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "de": "Zum Glück braucht man am Meer nicht viel. Hattest du wenigstens deine Sonnenbrille dabei?",
+      "en": "Luckily you don't need much at the seaside. Did you at least have your sunglasses with you?",
+      "id": "l10",
+      "who": "learner"
+     },
+     {
+      "de": "Ja, die war in meiner Tasche. Und wohin fährst du nächstes Jahr?",
+      "en": "Yes, they were in my bag. And where are you going next year?",
+      "id": "l11",
+      "who": "partner"
+     },
+     {
+      "id": "l12",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Wieder auf den Campingplatz. Aber vorher kaufe ich ein großes Zelt!",
+        "en": "To the campsite again. But I'll buy a big tent first!"
+       },
+       {
+        "de": "Wieder in den Supermarkt. Aber vorher schreibe ich einen Zettel!",
+        "en": "To the supermarket again. But I'll write a list first!"
+       },
+       {
+        "de": "Wieder ins Kino. Aber vorher kaufe ich die Karten!",
+        "en": "To the cinema again. But I'll buy the tickets first!"
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Svenja",
+     "en": "Svenja, your colleague"
+    }
+   }
+  },
+  {
+   "id": "urlaub.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "tense.choice"
+   },
+   "data": {
+    "en": "Last year we were in Italy.",
+    "options": [
+     "waren",
+     "war",
+     "hatten"
+    ],
+    "sentence": "Letztes Jahr ___ wir in Italien."
+   }
+  },
+  {
+   "id": "urlaub.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Strand"
+    ]
+   },
+   "data": {
+    "en": "the beach",
+    "noun": "Strand",
+    "article": "der"
+   }
+  },
+  {
+   "id": "urlaub.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "tense.participle"
+   },
+   "data": {
+    "en": "On the beach I read a book.",
+    "tiles": [
+     "habe",
+     "ich",
+     "ein Buch",
+     "gelesen"
+    ],
+    "sentence": "Am Strand ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "urlaub.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "urlaub",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I flew to Spain, but my suitcase stayed in Cologne.",
+    "line": "l7",
+    "options": [
+     "Ich bin nach Spanien geflogen, aber mein Koffer ist in Köln geblieben.",
+     "Ich bin nach Spanien geflogen, aber mein Koffer ist in Bonn geblieben.",
+     "Ich bin nach Italien geflogen, aber mein Koffer ist in Köln geblieben."
+    ]
+   }
+  },
+  {
+   "id": "urlaub.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "das Meer",
+      "en": "sea"
+     },
+     {
+      "de": "das Zelt",
+      "en": "tent"
+     },
+     {
+      "de": "der Campingplatz",
+      "en": "campsite"
+     },
+     {
+      "de": "schwimmen",
+      "en": "to swim"
+     }
+    ]
+   }
+  },
+  {
+   "id": "urlaub.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "tense.perfekt_auxiliary"
+   },
+   "data": {
+    "en": "In the summer we flew for the first time.",
+    "options": [
+     "sind",
+     "haben",
+     "seid"
+    ],
+    "sentence": "Im Sommer ___ wir zum ersten Mal geflogen."
+   }
+  },
+  {
+   "id": "urlaub.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Meer"
+    ]
+   },
+   "data": {
+    "en": "the sea",
+    "noun": "Meer",
+    "article": "das"
+   }
+  },
+  {
+   "id": "urlaub.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "urlaub",
+    "level": "A2"
+   },
+   "data": {
+    "en": "That's awful! What did you do without your suitcase?",
+    "line": "l8",
+    "tiles": [
+     "Was",
+     "hast",
+     "du denn",
+     "ohne Koffer"
+    ],
+    "sentence": "Das ist ja schlimm! ___ ___ ___ ___ gemacht?"
+   }
+  },
+  {
+   "id": "urlaub.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "word_order.verb_final"
+   },
+   "data": {
+    "en": "We're staying in the tent because it's raining hard.",
+    "tiles": [
+     "weil",
+     "es",
+     "stark",
+     "regnet"
+    ],
+    "sentence": "Wir bleiben im Zelt, ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "urlaub.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "tags": [
+     "vocabulary"
+    ]
+   },
+   "data": {
+    "en": "It's very bright outside. Where are my sunglasses?",
+    "options": [
+     "Sonnenbrille",
+     "Fahrkarte",
+     "Heizung"
+    ],
+    "sentence": "Draußen ist es sehr hell. Wo ist meine ___?"
+   }
+  },
+  {
+   "id": "urlaub.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "urlaub",
+    "level": "A2"
+   },
+   "data": {
+    "en": "I bought a colourful T-shirt on the beach and wore it every day.",
+    "line": "l9",
+    "options": [
+     "Ich habe am Strand ein buntes T-Shirt gekauft und es jeden Tag getragen.",
+     "Ich habe am Strand ein buntes T-Shirt gekauft und es zwei Tage getragen.",
+     "Ich habe am Strand ein buntes Kleid gekauft und es jeden Tag getragen."
+    ]
+   }
+  },
+  {
+   "id": "urlaub.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "tense.choice"
+   },
+   "data": {
+    "pattern": "tense.choice"
+   }
+  }
+ ]
+}

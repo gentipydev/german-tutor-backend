@@ -30,18 +30,18 @@
   {"pattern": "phrase.es_gibt", "level": "A1", "unit": "hotel", "needs": ["case.accusative", "negation.nicht_kein"]},
   {"pattern": "connector.main", "level": "A1", "unit": "mein_tag", "needs": ["word_order.verb_second"]},
   {"pattern": "case.pronoun", "level": "A2", "core": true, "unit": "arzt", "needs": ["case.accusative", "case.dative_preposition"]},
-  {"pattern": "tense.choice", "level": "A2", "after": "arzt", "needs": ["tense.participle", "tense.war_hatte"]},
   {"pattern": "tense.modal_past", "level": "A2", "core": true, "after": "arzt", "needs": ["conjugation.modal", "tense.war_hatte"]},
   {"pattern": "word_order.verb_final", "level": "A2", "core": true, "unit": "bahnhof", "needs": ["connector.main"]},
-  {"pattern": "connector.adverb", "level": "A2", "after": "bahnhof", "needs": ["connector.main", "word_order.verb_second"]},
   {"pattern": "case.two_way_preposition", "level": "A2", "core": true, "after": "bahnhof", "needs": ["case.dative_preposition"]},
   {"pattern": "comparison.form", "level": "A2", "core": true, "after": "bahnhof"},
   {"pattern": "adjective.ending", "level": "A2", "core": true, "unit": "wohnung", "needs": ["case.accusative", "case.dative_preposition"]},
   {"pattern": "case.accusative_preposition", "level": "A2", "core": true, "after": "wohnung", "needs": ["case.accusative"]},
-  {"pattern": "article.dieser", "level": "A2", "after": "wohnung", "needs": ["case.accusative"]},
   {"pattern": "case.dative_verb", "level": "A2", "core": true, "unit": "telefon", "needs": ["case.pronoun"]},
   {"pattern": "reflexive.pronoun", "level": "A2", "core": true, "after": "telefon", "needs": ["case.pronoun"]},
-  {"pattern": "preposition.verb", "level": "A2", "core": true, "after": "telefon", "needs": ["case.two_way_preposition", "reflexive.pronoun"]}
+  {"pattern": "article.dieser", "level": "A2", "unit": "kleidung", "needs": ["case.accusative"]},
+  {"pattern": "connector.adverb", "level": "A2", "unit": "reparatur", "needs": ["connector.main", "word_order.verb_second"]},
+  {"pattern": "tense.choice", "level": "A2", "unit": "urlaub", "needs": ["tense.participle", "tense.war_hatte"]},
+  {"pattern": "preposition.verb", "level": "A2", "core": true, "unit": "einladung", "needs": ["case.two_way_preposition", "reflexive.pronoun"]}
  ],
  "phrases": [
   {"rule": "case.accusative", "unit": "cafe", "why": "„Einen Kaffee, bitte.“ is learnt as a whole, to order something."},

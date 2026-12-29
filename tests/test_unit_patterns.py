@@ -25,12 +25,12 @@ PREPOSITIONS = {"mit", "von", "aus", "seit", "für", "um", "nach", "ins", "im", 
 
 
 def test_every_exercise_that_tests_grammar_names_its_rule():
-    assert len(UNITS) == 20 and len(EXERCISES) == 92
+    assert len(UNITS) == 24 and len(EXERCISES) == 120
     unnamed = [p.id for p in EXERCISES if (p.pattern_key is None) != ("vocabulary" in p.tags)]
     assert unnamed == []
     # Asked for a word alone.
     assert [p.id for p in EXERCISES if p.pattern_key is None] == [
-        "bahnhof.build.2", "wohnung.gap.3", "telefon.gap.2"]
+        "bahnhof.build.2", "wohnung.gap.3", "telefon.gap.2", "urlaub.gap.3"]
 
 
 def test_the_rules_named_have_a_grammar_card():

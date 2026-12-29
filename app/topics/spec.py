@@ -1,6 +1,6 @@
 """How long and how hard each level's topics are, and the numbers that show
 it: each level clearly harder than the one before (words, sentence length,
-dialogue or text length, exercises), and within a level the four topics
+dialogue or text length, exercises), and within a level the topics
 from easier to harder (tests/test_topics_levels.py holds the content to
 it; scripts/topics_report.py prints the table)."""
 
@@ -119,7 +119,7 @@ class Metrics:
 
     @property
     def difficulty(self) -> float:
-        """One number to order a level's four by: sentence length, with long
+        """One number to order a level's topics by: sentence length, with long
         words weighing in."""
         return round(self.sentence * (1 + self.long_words), 3)
 

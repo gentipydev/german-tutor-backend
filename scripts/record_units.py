@@ -138,6 +138,14 @@ SCENES = {
                 "someone viewing a flat to rent"),
     "telefon": ("a friendly hairdresser answering the salon's phone",
                 "a customer phoning a hair salon for an appointment"),
+    "kleidung": ("a friendly shop assistant in a clothes shop",
+                 "a customer in a clothes shop exchanging a jumper"),
+    "reparatur": ("a kind caretaker on the phone with a tenant",
+                  "a tenant telling the caretaker what is broken"),
+    "urlaub": ("a colleague curious about a holiday",
+               "someone back at work telling a colleague about their holiday"),
+    "einladung": ("a friend helping to plan a surprise party",
+                  "someone planning a surprise party for a friend"),
 }
 
 _FLOW = (

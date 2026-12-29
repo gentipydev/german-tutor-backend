@@ -290,3 +290,28 @@ when written (app), and older apps would have seen patterns mastered faster (D7)
 **D43. A conversation counts by when it was held.** If a review comes late, a clean
 conversation from before a slip says nothing, and a slip from before later clean
 ones leaves them.
+
+## More topics (2026-12-28)
+
+28 new topics, eight per level in all. The reasons in full are in
+`docs/topics-expansion/DECISIONS.md`.
+
+**D44. CHECK. A level's check belongs to its first four units.** Units 5 to 8 are
+extra: the check opens after the four, comes before the rest in Heute and on the
+Themen page, and asks from a further unit once that one is finished. Waiting for
+every unit would have closed it again for everyone who had finished four.
+Undo: `LevelCheck.coreUnits` in the app.
+
+**D45. Eight grammar cards belong to a unit now** (`content/path.json`). They were
+steps between units and are the Grammatik of units 5 to 8 of A1 and A2, at the end
+of their level. One of them is a core rule (`preposition.verb`): the A2 check asks
+it once `einladung` is finished, not always as D38 had it.
+
+**D46. The new units have no recordings.** Their listening steps are written, and an
+app without the clips leaves them out. The phone's own voice no longer steps in for
+a missing clip; only the exercise pages still use it, until
+`feature/grammar-exercise-polish` is merged.
+
+**D47. The 28 topics of before are unchanged,** byte for byte, in `content/` and in what
+every route answers; only their positions moved. That was compared before the frozen
+answers were written again with `FREEZE=1`.

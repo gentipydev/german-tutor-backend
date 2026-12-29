@@ -1,0 +1,579 @@
+{
+ "id": "reparatur",
+ "level": "A2",
+ "title_de": "Etwas ist kaputt",
+ "title_en": "Something is broken",
+ "blurb_de": "Mit dem Hausmeister telefonieren",
+ "blurb_en": "Phoning the caretaker",
+ "drawing": "reparatur",
+ "minutes": 5,
+ "course": {
+  "unit": 6,
+  "mission": {
+   "role": {
+    "f": "Hausmeisterin",
+    "m": "Hausmeister",
+    "en": "caretaker"
+   },
+   "opening": {
+    "f": "Wir spielen: In deiner Wohnung ist etwas kaputt, ich bin die Hausmeisterin.",
+    "m": "Wir spielen: In deiner Wohnung ist etwas kaputt, ich bin der Hausmeister."
+   },
+   "phrases": [
+    {
+     "de": "Bei mir ist … kaputt.",
+     "en": "My … is broken."
+    },
+    {
+     "de": "Deshalb kann ich nicht …",
+     "en": "That's why I can't …"
+    },
+    {
+     "de": "Passt es Ihnen morgen?",
+     "en": "Does tomorrow suit you?"
+    }
+   ],
+   "situation": {
+    "de": "Du bittest am Telefon um Hilfe, weil in deiner Wohnung etwas kaputt ist.",
+    "en": "You're asking for help on the phone because something in your flat is broken."
+   }
+  }
+ },
+ "row": {
+  "position": 21,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "reparatur.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "reparatur",
+    "level": "A2",
+    "lemmas": [
+     "Heizung",
+     "Dusche",
+     "Eimer",
+     "Werkzeug",
+     "Hausmeister",
+     "Stock",
+     "tropfen",
+     "reparieren",
+     "kaputt"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Heizung",
+      "en": "heating, radiator",
+      "id": "heizung",
+      "pos": "noun",
+      "plural": "Heizungen",
+      "article": "die",
+      "drawing": "radiator"
+     },
+     {
+      "de": "Dusche",
+      "en": "shower",
+      "id": "dusche",
+      "pos": "noun",
+      "plural": "Duschen",
+      "article": "die",
+      "drawing": "shower"
+     },
+     {
+      "de": "Eimer",
+      "en": "bucket",
+      "id": "eimer",
+      "pos": "noun",
+      "plural": "Eimer",
+      "article": "der",
+      "drawing": "bucket"
+     },
+     {
+      "de": "Werkzeug",
+      "en": "tool, tools",
+      "id": "werkzeug",
+      "pos": "noun",
+      "plural": "Werkzeuge",
+      "article": "das",
+      "drawing": "tools"
+     },
+     {
+      "de": "Hausmeister",
+      "en": "caretaker",
+      "id": "hausmeister",
+      "pos": "noun",
+      "plural": "Hausmeister",
+      "article": "der",
+      "drawing": "caretaker"
+     },
+     {
+      "de": "Stock",
+      "en": "floor, storey",
+      "id": "stock",
+      "pos": "noun",
+      "article": "der",
+      "drawing": "floor"
+     },
+     {
+      "de": "tropfen",
+      "en": "to drip",
+      "id": "tropfen",
+      "pos": "verb",
+      "drawing": "drip",
+      "example": {
+       "de": "Der Eimer steht schon da, aber es tropft sehr laut.",
+       "en": "The bucket is already there, but the dripping is very loud."
+      }
+     },
+     {
+      "de": "reparieren",
+      "en": "to repair",
+      "id": "reparieren",
+      "pos": "verb",
+      "drawing": "repair",
+      "example": {
+       "de": "Dann bringe ich mehr Werkzeug mit und repariere beides.",
+       "en": "Then I'll bring more tools and repair both."
+      }
+     },
+     {
+      "de": "kaputt",
+      "en": "broken",
+      "id": "kaputt",
+      "pos": "adjective",
+      "drawing": "broken",
+      "example": {
+       "de": "Bei mir ist die Heizung kaputt.",
+       "en": "My radiator is broken."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "reparatur.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "reparatur",
+    "level": "A2"
+   },
+   "data": {}
+  },
+  {
+   "id": "reparatur.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "reparatur",
+    "level": "A2"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Guten Tag, hier ist Kranz vom Hausmeisterdienst. Sie haben uns angerufen?",
+      "en": "Hello, this is Kranz from the caretaker service. You called us?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, ich wohne im dritten Stock. Bei mir ist die Heizung kaputt.",
+        "en": "Yes, I live on the third floor. My radiator is broken."
+       },
+       {
+        "de": "Ja, ich fahre nach Hamburg. Mein Zug ist heute pünktlich.",
+        "en": "Yes, I'm going to Hamburg. My train is on time today."
+       },
+       {
+        "de": "Ja, ich nehme den Fisch. Der ist hier immer sehr gut.",
+        "en": "Yes, I'll have the fish. It's always very good here."
+       }
+      ]
+     },
+     {
+      "de": "Oh, das tut mir leid. Was genau ist denn das Problem?",
+      "en": "Oh, I'm sorry about that. What exactly is the problem?",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ich habe sie ausgemacht. Trotzdem tropft sie die ganze Nacht.",
+        "en": "I've turned it off. It still drips all night."
+       },
+       {
+        "de": "Ich habe sie eingeladen. Trotzdem bleibt sie zu Hause.",
+        "en": "I've invited her. She's staying at home anyway."
+       },
+       {
+        "de": "Ich habe sie selbst gekocht. Trotzdem schmeckt sie mir nicht.",
+        "en": "I cooked it myself. I still don't like it."
+       }
+      ]
+     },
+     {
+      "de": "Stellen Sie bitte einen Eimer unter die Heizung.",
+      "en": "Please put a bucket under the radiator.",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "de": "Der Eimer steht schon da, aber es tropft sehr laut. Deshalb kann ich nicht schlafen.",
+      "en": "The bucket is already there, but the dripping is very loud. That's why I can't sleep.",
+      "id": "l6",
+      "who": "learner"
+     },
+     {
+      "de": "Das kann ich gut verstehen. Ist sonst noch etwas kaputt?",
+      "en": "I can quite understand that. Is anything else broken?",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, die Dusche bleibt kalt, deshalb dusche ich im Moment sehr schnell.",
+        "en": "Yes, the shower stays cold, so I'm having very quick showers at the moment."
+       },
+       {
+        "de": "Ja, der Kaffee ist kalt, deshalb trinke ich lieber einen Tee.",
+        "en": "Yes, the coffee is cold, so I'd rather have a tea."
+       },
+       {
+        "de": "Ja, der Film ist sehr lang, deshalb komme ich erst spät nach Hause.",
+        "en": "Yes, the film is very long, so I won't be home until late."
+       }
+      ]
+     },
+     {
+      "de": "Dann bringe ich mehr Werkzeug mit und repariere beides. Passt es Ihnen morgen um acht?",
+      "en": "Then I'll bring more tools and repair both. Does tomorrow at eight suit you?",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Um acht bin ich bei der Arbeit, aber meine Nachbarin hat einen Schlüssel.",
+        "en": "I'll be at work at eight, but my neighbour has a key."
+       },
+       {
+        "de": "Acht Euro sind nicht viel, aber ich habe kein Geld dabei.",
+        "en": "Eight euros isn't much, but I don't have any money on me."
+       },
+       {
+        "de": "Acht Tabletten sind zu viel, ich nehme nur zwei am Tag.",
+        "en": "Eight tablets is too many. I only take two a day."
+       }
+      ]
+     },
+     {
+      "de": "Sehr gut. Dann ist morgen Abend alles wieder in Ordnung.",
+      "en": "Very good. Then everything will be back to normal by tomorrow evening.",
+      "id": "l11",
+      "who": "partner"
+     },
+     {
+      "de": "Vielen Dank! Dann kann ich endlich wieder warm duschen.",
+      "en": "Thank you very much! Then I can finally have a hot shower again.",
+      "id": "l12",
+      "who": "learner"
+     }
+    ],
+    "partner": {
+     "de": "Hausmeister",
+     "en": "Caretaker"
+    }
+   }
+  },
+  {
+   "id": "reparatur.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "connector.adverb"
+   },
+   "data": {
+    "en": "The shower is broken, so I'm having a bath today.",
+    "options": [
+     "deshalb",
+     "weil",
+     "denn"
+    ],
+    "sentence": "Die Dusche ist kaputt, ___ bade ich heute."
+   }
+  },
+  {
+   "id": "reparatur.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Heizung"
+    ]
+   },
+   "data": {
+    "en": "the heating",
+    "noun": "Heizung",
+    "article": "die"
+   }
+  },
+  {
+   "id": "reparatur.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "connector.adverb"
+   },
+   "data": {
+    "en": "The heating is on, but it still isn't getting warm.",
+    "tiles": [
+     "wird",
+     "es",
+     "nicht",
+     "warm"
+    ],
+    "sentence": "Die Heizung ist an. Trotzdem ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "reparatur.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "reparatur",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Please put a bucket under the radiator.",
+    "line": "l5",
+    "options": [
+     "Stellen Sie bitte einen Eimer unter die Heizung.",
+     "Stellen Sie bitte einen Eimer neben die Heizung.",
+     "Stellen Sie bitte einen Eimer auf die Heizung."
+    ]
+   }
+  },
+  {
+   "id": "reparatur.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "der Eimer",
+      "en": "bucket"
+     },
+     {
+      "de": "das Werkzeug",
+      "en": "tool"
+     },
+     {
+      "de": "der Hausmeister",
+      "en": "caretaker"
+     },
+     {
+      "de": "reparieren",
+      "en": "to repair"
+     }
+    ]
+   }
+  },
+  {
+   "id": "reparatur.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "case.two_way_preposition"
+   },
+   "data": {
+    "en": "The bucket is under the radiator.",
+    "options": [
+     "der",
+     "die",
+     "dem"
+    ],
+    "sentence": "Der Eimer steht unter ___ Heizung."
+   }
+  },
+  {
+   "id": "reparatur.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Werkzeug"
+    ]
+   },
+   "data": {
+    "en": "the tool",
+    "noun": "Werkzeug",
+    "article": "das"
+   }
+  },
+  {
+   "id": "reparatur.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "reparatur",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Thank you very much! Then I can finally have a hot shower again.",
+    "line": "l12",
+    "tiles": [
+     "Dann",
+     "kann",
+     "ich",
+     "endlich wieder",
+     "warm duschen"
+    ],
+    "sentence": "Vielen Dank! ___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "reparatur.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "tense.participle"
+   },
+   "data": {
+    "en": "Yesterday I called the caretaker.",
+    "tiles": [
+     "habe",
+     "ich",
+     "den Hausmeister",
+     "angerufen"
+    ],
+    "sentence": "Gestern ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "reparatur.gap.3",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "connector.adverb"
+   },
+   "data": {
+    "en": "The tools are old, but they still work well.",
+    "options": [
+     "trotzdem",
+     "deshalb",
+     "weil"
+    ],
+    "sentence": "Das Werkzeug ist alt, ___ funktioniert es noch gut."
+   }
+  },
+  {
+   "id": "reparatur.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "reparatur",
+    "level": "A2"
+   },
+   "data": {
+    "en": "Very good. Then everything will be back to normal by tomorrow evening.",
+    "line": "l11",
+    "options": [
+     "Sehr gut. Dann ist morgen Abend alles wieder in Ordnung.",
+     "Sehr gut. Dann ist morgen früh alles wieder in Ordnung.",
+     "Sehr gut. Dann ist heute Abend alles wieder in Ordnung."
+    ]
+   }
+  },
+  {
+   "id": "reparatur.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A2",
+    "pattern_key": "connector.adverb"
+   },
+   "data": {
+    "pattern": "connector.adverb"
+   }
+  }
+ ]
+}

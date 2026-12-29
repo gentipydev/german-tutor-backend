@@ -37,7 +37,7 @@ def checker(store):
 
 def test_the_export_of_the_database_is_the_repos_snapshot(store, tmp_path):
     said = run(tools.export(store, tmp_path))
-    assert "wrote 28 topics, 42 grammar cards and 575 pieces" in said[0]
+    assert "wrote 56 topics, 42 grammar cards and 855 pieces" in said[0]
     def names(folder):  # (git keeps no empty folder: no loose pieces, no `pieces/`)
         return sorted(p.name for p in folder.iterdir()) if folder.is_dir() else []
 
@@ -144,7 +144,7 @@ def test_conflicts_names_the_row_and_either_side_can_win(store, raw_db, tmp_path
                     "where id = 'cafe.gap.1'", original)
         raw_db.exec("select set_config('app.pieces_seed', '', false)")
     run(tools.check(store, checker(store)))
-    assert raw_db.val("select count(*) from public.topics_live") == 28
+    assert raw_db.val("select count(*) from public.topics_live") == 56
 
 
 def test_a_topic_or_a_card_reordered_by_hand_can_be_given_back_to_the_repo(store, raw_db):
@@ -243,24 +243,24 @@ def test_usage_counts_each_type_version(store):
     said = run(tools.usage(store, catalog()))
     rows = {line.split()[0]: line.split()[1:] for line in said[1:21]}
     # (The topics' gaps and the grammar cards'.)
-    assert rows["gap@1"][:4] == ["active", "183", "183", "183"]
+    assert rows["gap@1"][:4] == ["active", "245", "245", "245"]
     assert rows["grammar.example@1"][:4] == ["active", "84", "84", "84"]
     assert rows["grammar.scene@1"][:4] == ["active", "42", "42", "42"]
-    assert rows["hear_word@1"] == ["active", "4", "4", "4", "0", "4"]
+    assert rows["hear_word@1"] == ["active", "8", "8", "8", "0", "8"]
     assert len(rows) == 20 and "retired only when no piece uses it" in said[-1]
 
 
 def test_check_everything_rewrites_every_report(store, raw_db):
     said = run(tools.check(store, checker(store), everything=True))
-    assert said[0] == ("checked 575 pieces (0 with errors), 42 grammar cards (0) and "
-                       "28 topics (0)")
+    assert said[0] == ("checked 855 pieces (0 with errors), 42 grammar cards (0) and "
+                       "56 topics (0)")
     one = run(tools.check(store, checker(store), ids=["hallo.gap.1"]))
     assert one[0] == "checked 1 pieces (0 with errors), 0 grammar cards (0) and 1 topics (0)"
     card = run(tools.check(store, checker(store),
                            ids=["grammar.word_order.verb_second.choice.1"]))
     assert card[0] == "checked 1 pieces (0 with errors), 1 grammar cards (0) and 0 topics (0)"
     assert raw_db.val("select count(*) from public.grammar_cards_live") == 42
-    assert raw_db.val("select count(*) from public.topics_live") == 28
+    assert raw_db.val("select count(*) from public.topics_live") == 56
 
 
 def test_the_script_asks_which_database(tmp_path):

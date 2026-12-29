@@ -66,7 +66,7 @@ def german_texts(topic: TopicContent) -> list[str]:
 
 def test_ids_are_unique_and_the_first_four_are_kept():
     ids = [t.id for t in TOPICS]
-    assert len(set(ids)) == len(ids) == 52
+    assert len(set(ids)) == len(ids) == 56
     # Learners' results stay with the 2026-12-15 topics.
     by_id = {t.id: t for t in TOPICS}
     assert [(i, by_id[i].level.value, by_id[i].drawing) for i in

@@ -259,7 +259,7 @@ Its two sentences differ in the article alone.
 
 ## The repo's own pieces
 
-The 28 topics and the 26 grammar cards that came with the app are the
+The course's 56 topics and its 42 grammar cards are the
 repo's (`owner` = `repo`): their source is `content/topics/` and
 `content/grammar/` in the backend repo. You can still edit
 one in the dashboard, e.g. to fix a typo at once. The row is then marked
