@@ -20,7 +20,7 @@
     "content": [
      {
       "type": "input_text",
-      "text": "Speak first: begin now, without waiting for the learner. Greet Mia by name, in German with your question said once more in English. You met in the app a moment ago, where they told you their level and goals, so don't ask about those again. Then start a short first conversation about work with one easy question. Then pause and listen."
+      "text": "Speak first: begin now, without waiting for the learner. Greet Mia by name in a few words, in German. You met in the app a moment ago, where they told you their level and goals, so don't ask about those again. Then open a first conversation about work with one easy question, said once more in English. Ask nothing else in this turn: pause and listen."
      }
     ]
    }

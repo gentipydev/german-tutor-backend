@@ -631,6 +631,17 @@ def test_only_who_has_things_explained_often_hears_the_first_question_twice(leve
     assert ("once more in Turkish" in hello) == once_more and "gloss" not in hello
 
 
+@pytest.mark.parametrize("level, once_more", [(CefrLevel.A2, True), (CefrLevel.B1, False)])
+def test_the_first_greeting_after_onboarding_has_one_question(level, once_more):
+    """He asked how she was, in two languages, and then twice about her exam (2026-12-29):
+    the second language stood beside the greeting, and the question came after it."""
+    first = greeting_for(learner(display_name="Mia", level=level, native_language="tr",
+                                 goals=["exam"], onboarded_at=datetime(2026, 11, 29, tzinfo=UTC)))
+    question = "with one easy question" + (", said once more in Turkish" if once_more else "")
+    assert f"about passing an exam {question}. Ask nothing else in this turn" in first
+    assert first.count("Turkish") == once_more and first.count("question") == 1
+
+
 @pytest.mark.parametrize("own, spoke, simple", [
     (CefrLevel.A1, None, True), (CefrLevel.A2, CefrLevel.A1, True), (CefrLevel.A2, None, False),
     (CefrLevel.B1, None, False)])

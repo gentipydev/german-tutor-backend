@@ -591,13 +591,15 @@ def greeting_for(
         who = f"{name} by name" if name else "the learner warmly"
         ask_name = "" if name else " Ask their name first."
         if learner.onboarded and learner.goals:
-            # They answered the app's questions (onboarding) just before this.
+            # They answered the app's questions (onboarding) just before this. (With the
+            # second language named beside the greeting he asked three questions: how they
+            # were, in both languages, and then two about the exam, 2026-12-29.)
             return (
-                f"Greet {who}, in German{gloss}. You met in the app a moment "
-                "ago, where they told you their level and goals, so don't ask "
-                f"about those again.{ask_name} Then start a short first "
-                f"conversation about {_GOALS[learner.goals[0]]} with one easy "
-                "question. Then pause and listen."
+                f"Greet {who} in a few words, in German{_simple(learner)}. You met in the app "
+                "a moment ago, where they told you their level and goals, so don't ask "
+                f"about those again.{ask_name} Then open a first conversation about "
+                f"{_GOALS[learner.goals[0]]} with one easy question{_again(learner)}. Ask "
+                "nothing else in this turn: pause and listen."
             )
         if learner.onboarded:
             # They only gave their level in the app ("Nur kurz mein Niveau").
@@ -890,3 +892,15 @@ def _gloss(learner: Learner) -> str:
         return ", keeping it simple"
     return (" with your question said once more in "
             f"{language_name(learner.explanation_language)}")
+
+
+def _simple(learner: Learner) -> str:
+    """`_gloss` for a greeting whose question comes later: here nothing of the second
+    language, which stands with the question (`_again`)."""
+    return "" if learner.explanation_amount == ExplanationAmount.OFTEN else ", keeping it simple"
+
+
+def _again(learner: Learner) -> str:
+    if learner.explanation_amount != ExplanationAmount.OFTEN:
+        return ""
+    return f", said once more in {language_name(learner.explanation_language)}"
