@@ -167,7 +167,7 @@
     "level": "B1"
    },
    "data": {
-    "note": "Im Gruppenchat mit Freunden schreibt man „ihr“, nicht „Sie“. Freundlich klingt es, wenn man auch etwas für später vorschlägt.",
+    "note": "Im Gruppenchat mit Freunden schreibt man „ihr“, nicht „Sie“. „Ihr seid mir viel zu langsam“ ist ein Vorwurf; freundlich klingt es, wenn man etwas für später vorschlägt.",
     "skill": "register",
     "prompt": "Du machst mit Freunden Urlaub. Welche Nachricht passt in euren Gruppenchat?",
     "options": [

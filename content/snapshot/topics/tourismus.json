@@ -120,7 +120,7 @@
     "level": "C1"
    },
    "data": {
-    "note": "Amtliche Schilder sind oft im Nominalstil formuliert: „Das Betreten … ist untersagt.“ „Schutz vor den Pflanzen“ hieße, dass die Pflanzen gefährlich sind.",
+    "note": "Amtliche Schilder sind oft im Nominalstil formuliert: „Das Betreten … ist untersagt.“ „Schutz vor den Pflanzen“ hieße, dass die Pflanzen gefährlich sind, und „Runter von der Wiese“ ist zu grob.",
     "skill": "register",
     "prompt": "Am Ufer sollen sich die Pflanzen erholen. Welcher Text passt auf das Schild der Gemeinde?",
     "options": [
@@ -205,7 +205,7 @@
     "level": "C1"
    },
    "data": {
-    "note": "„Das Kind mit dem Bade ausschütten“ heißt, mit dem Schlechten auch das Gute abzuschaffen; die Wendung gibt es nur mit „Bade“.",
+    "note": "„Das Kind mit dem Bade ausschütten“ heißt, mit dem Schlechten auch das Gute abzuschaffen; mit „Wanne“ gibt es die Wendung nicht.",
     "skill": "idiom",
     "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
     "options": [

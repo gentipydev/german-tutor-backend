@@ -56,30 +56,42 @@ Difficulty before (level, topic, difficulty, mean sentence, dialogue lines or te
   2 skipped, 0 failed; app: `dart analyze` no issues, 7,822 passed, 3 skipped, 0 failed. All four played from card to
   Fertig in the real app, two light, two dark, every page looked at.
 
-## Now
+- **C2** (`perfektionismus`, `uebersetzen`, `erfolg`, `nostalgie`): the same. Backend 3,294 passed, 2 skipped,
+  0 failed; app: `dart analyze` no issues, 7,835 passed, 3 skipped, 7 failed, all in `test/live/come_back_test.dart`
+  (three sessions were testing at once; neither it nor `lib/live` is touched by this branch). The next morning that file
+  passed three times out of three on its own, 37 of 37 each time. All four played from card to Fertig in the real app,
+  two light, two dark, every page looked at.
 
-S is `~/tools/more_topics_session`. Committed: phase 0, the level check, B1, B2, C1.
+- **The last proof-read of B1 to C2** (2026-12-29): nine findings of the readers and two of the author's, all small (REVIEW.md);
+  seven topics corrected, the first migration written again. Backend 3,287 passed, 2 skipped, 7 failed: one because A0's
+  roles were in the recording script's table before their units, six in `test_suite.py` and `test_brain_probe.py`, which
+  measure real time (other sessions were testing; see the runs with A0). App: 1,197 tests of `test/pieces` and
+  `test/topics` passed, 0 failed.
 
-- **Texts and drawings** of all 28 topics are finished (`S/content/*.py`, `S/drawings`); see REVIEW.md. Open: the last
-  proof-read of B2 to C2 was stopped before it answered (`S/review/last_b/editor.txt`; the one of A0 to B1 is done).
-- **All of what follows was rehearsed** in a scratch pair of clones, `S/scratch/pair` (chosen with `export WT=…`): 56 topics,
-  backend 3,497 passed, 0 failed; the app's tests adapted, only pictures were left, and those were rendered and looked at.
-- **Next, one commit per level in each repo:**
-  1. C2: `zsh S/content/level.sh b1c2 "b1_online b1_more b2 c1 c2" "B1=4 B2=4 C1=4 C2=4"`, then the steps below. Afterwards the
-     backend's commit goes into `S/content/base_a0a2`, the app's into `S/content/base_app_a0a2` (scripts read them).
-  2. A0, then A1, then A2, each time with the levels so far (here A0 A1): `path_a0a2.py content/path.json A1` (not for A0),
-     `phase3_tests.py A0 A1`, `level.sh a0a2 "<modules so far>" "B1=4 B2=4 C1=4 C2=4 A0=4 A1=4"`, `S/drawings/to_app.py words
-     w_a0.json w_a1.json`, `phase3_words.py`, `phase3_order.py` and `phase3_app_tests.py` (all in `S/content`, all A0 A1), `dart format`
-     on the changed test files, the roles for recording with the editor (`S/content/roles.md`; as they stand in the pair).
-     Pictures to render and look at: `journey_goldens_test`, `rules_page_test` (from A1), `drawing_sheet_test`,
-     `round_two_goldens_test`, `topics_screen_test`.
-  3. The final check, REPORT.md, `catalog/AUTHORING.md` (28 topics, 26 cards), the comments saying "four" (`app/topics/spec.py`,
-     `tests/test_topics_levels.py`, `tests/test_course.py`), `DECISIONS_LOG.md`, the integration tests' counts.
-- **The look in the real app** (`S/look`; the simulator is deleted, `sim.sh up` makes a new one): with `WT` set, `copy.sh`, `db.sh reset`,
-  `sim.sh up`, `playall.sh <learner>:<topic>[:dark] …`. Played and looked at: B1, B2, C1, deutschkurs, uhrzeit, wetter, restaurant.
-  Played, stills not looked at yet: weg, hotel. Not played: adresse with its new word, mein_tag, A2, C2 (learner 7 gets them as C1).
-- **For the report, a decision of the owner's:** a learner's level ends at C1, and the Themen page shows that level alone
-  (since 2026-12-17). So nobody can open the C2 topics in the app: not the four old ones, and not the four new ones.
+## Now (2026-12-29)
+
+S is `~/tools/more_topics_session`. Nothing is pushed.
+
+- **Committed in both repos:** phase 0, the level check, B1, B2, C1, C2, and the corrections of the last proof-read.
+- **Then A0, A1, A2,** one commit per level in each repo, each time with the levels so far (here A0 A1):
+  `path_a0a2.py content/path.json A1` (not for A0), `phase3_tests.py A0 A1`,
+  `level.sh a0a2 "<modules so far>" "B1=4 B2=4 C1=4 C2=4 A0=4 A1=4"`, `S/drawings/to_app.py words w_a0.json w_a1.json`,
+  `phase3_words.py`, `phase3_order.py` and `phase3_app_tests.py` (all in `S/content`, all A0 A1), `dart format` on the
+  changed test files, the roles with the editor (`S/content/roles.md`; as in the pair). Pictures to render and look at:
+  `journey_goldens_test`, `rules_page_test` (from A1), `drawing_sheet_test`, `round_two_goldens_test`, `topics_screen_test`.
+  All of it was rehearsed in `S/scratch/pair` (all 56 topics; backend 3,497 passed, 0 failed).
+- **With A2:** `python3 S/content/docs_end.py` (comments, `AUTHORING.md`, `DECISIONS_LOG.md`; tried in the pair), and the three
+  integration test files with new counts from the pair (`test_pieces_service_sql.py`, `test_pieces_tools.py`,
+  `test_serving_sql.py`; never the pair's `conftest.py` or `scripts/pieces.py`, which point at the job's own Postgres).
+- **Integration tests on the job's own Postgres, with all 56 topics:** 162 passed, 1 skipped, 7 failed. The same 7 fail there
+  on `main` too: plain Postgres lacks `pg_jsonschema`, `auth.identities` and Supabase's list of migrations.
+- **A database in use, before and after the two migrations** (`S/look/upgrade.sh`): learners' rows, all 575 pieces and every
+  composition are identical; of the 28 topics only the place in the list moves.
+- **The look in the real app:** all 28 new topics played from card to Fertig and looked at. The Themen page with eight
+  cards was looked at 360 and 440 px wide, light, dark, text scale 1 and 1.6.
+- **At the end:** section 9 of the brief, REPORT.md (draft with places for the numbers: `S/docs/REPORT.md`).
+- **A decision of the owner's:** a learner's level ends at C1, and the Themen page shows that level alone, so nobody can
+  open a C2 topic in the app, neither the four old nor the four new ones.
 
 ## Steps for one level (from the B1 pilot)
 

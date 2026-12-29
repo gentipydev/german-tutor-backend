@@ -120,7 +120,7 @@
     "level": "C2"
    },
    "data": {
-    "note": "Nach „umso mehr“ leitet „als“ einen besonderen Grund ein: Das freut mich umso mehr, als ich nicht damit gerechnet habe. Die Wendung ist gehoben und heißt: besonders deshalb, weil …",
+    "note": "Nach „umso mehr“ nennt „als“ den Grund, nicht „dass“ oder „wie“: Das freut mich umso mehr, als ich nicht damit gerechnet habe. Das ist gehoben und heißt: besonders deshalb, weil …",
     "skill": "connector",
     "options": [
      "als",
@@ -315,9 +315,9 @@
       "after": "bleibt eine gute Übersetzung so nah am Wortlaut wie möglich."
      },
      {
-      "de": "Wörtlich übertragene Wortspiele bleiben oft unverständlich.",
+      "de": "Wörtlich übertragene Wortspiele sind oft unverständlich.",
       "id": "d",
-      "after": "bleiben wörtlich übertragene Wortspiele oft unverständlich."
+      "after": "sind wörtlich übertragene Wortspiele oft unverständlich."
      },
      {
       "de": "Freiere Lösungen kommen der Wirkung des Originals oft näher.",

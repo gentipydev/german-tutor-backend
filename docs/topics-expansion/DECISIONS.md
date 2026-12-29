@@ -91,9 +91,30 @@ Each with its reason and what was rejected.
     is left, as the backend does. Rejected: raising the number.
 25. **The app's tests say how many topics a level has in one place** (`topicsPerLevel` in
     `test/topics/fake_topics.dart`), instead of "four" in every test.
-26. **`adresse` has "das Handy" instead of "die Hausnummer".** With four "die" words and "null" its words
-    ended 4 px below an ordinary iPhone's page, which `word_field_test.dart` doesn't allow. The rule stayed, the word went.
-27. **The units nobody has recorded are named in one list** (`notRecorded` in the app's `test/course/fake_sound.dart`).
-    The tests ask for a recording of every other unit, as before, and for none of these. Recording one means taking it off the list.
-28. **The level check's tests draw from the core**, as the app does. `preposition.verb`, a core rule, now comes with
-    A2's last unit: the check asks it once that unit is finished.
+26. **`adresse` has "das Handy" instead of "die Hausnummer".** With four "die" words and
+    "null" its words ended 4 px below an ordinary iPhone's page, which
+    `word_field_test.dart` doesn't allow. The rule stayed, the word went.
+27. **The units nobody has recorded are named in one list** (`notRecorded` in the app's
+    `test/course/fake_sound.dart`). The tests ask for a recording of every other unit, as
+    before, and for none of these. Recording one means taking it off the list.
+28. **The level check's tests draw from the core**, as the app does. `preposition.verb`, a
+    core rule, now comes with A2's last unit: the check asks it once that unit is
+    finished.
+29. **The eight cards are also the last ones in the Grammatik list** of A1 and A2. That
+    list follows the path, and on the path they come at the end of their level now.
+30. **Whom a new unit suits** (`PersonalOrder.affinities`) is said in the goals and
+    interests the app already asks for ("travel", "food_and_cooking" …), two for each
+    unit. None was added.
+31. **Phases 2 and 3 were rehearsed first,** in a scratch pair of clones with all 56 topics.
+    So what the tests don't like about the last level was known before the first one was
+    committed.
+32. **The integration tests ran on the job's own Postgres** (number 18), from a scratch
+    clone whose `conftest.py` pointed there; the repo's still says 54322. What needs
+    Supabase itself can't run there: `pg_jsonschema`, `auth.identities`, the list of
+    applied migrations. `test_pieces_move.py` was not run and not changed: it resets a
+    Supabase database, tells the story of the four migrations of 18 December, and its
+    list of later ones was out of date on `main` already.
+33. **C2 was looked at as C1.** A learner's level ends at C1, and the Themen page shows only
+    that level, so nobody can open a C2 topic in the app. For the look, the job's own
+    server told one learner that the C2 topics are C1. The app was not changed: that is
+    the owner's decision (REPORT.md).

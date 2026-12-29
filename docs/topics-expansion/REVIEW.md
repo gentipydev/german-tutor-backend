@@ -11,8 +11,13 @@ named here:
    first side) to +5 (the second).
 
 After each round the findings were worked in and the affected review ran again, until
-nothing serious was left. A proof-reader then read A0 to B1 once more, and so did the
-author. (The same for B2 to C2 is still open.)
+nothing serious was left. At the end proof-readers read all 28 topics once more, and
+so did the author. They found nine small things and no mistake in the German or the
+English of a text or a dialogue: four explanations that left out a wrong option, one
+that claimed too much ("only with ‚Bade‘", though „mit dem Bad“ exists too), two
+possessives that could mean two people, a „zunächst einmal bleiben“ that reads as "for
+now", and a subordinate clause in an A1 short text. All of them were put right, and so
+were two more explanations of the same kind that the author found.
 
 **Result:** no topic has a serious finding left. The solver had every answer right,
 and no text or list of points leans to a side by more than 1.
@@ -41,7 +46,7 @@ the level reviewer's last verdict beside the four existing topics.
 | **A0** deutschkurs | the first exchange was too long and wrongly translated; the role play gave the learner the teacher's sentence | | as good, a little flat |
 | uhrzeit | the key question didn't follow from the line before; a role-play phrase was the partner's | | as good |
 | wetter | a wrong reply was right too; the sun was missing among the words | | as good |
-| adresse | "Ihre" is too early at A0; "Und du?" where it must be "Und Ihnen?"; Mitarbeiter isn't a receptionist | | as good |
+| adresse | "Ihre" is too early at A0; "Und du?" where it must be "Und Ihnen?"; Mitarbeiter isn't a receptionist; at the end "das Handy" for "die Hausnummer", because the words were too tall for an iPhone's page | | as good |
 | **A1** restaurant | a wrong reply was right too; "Ein Tisch …, bitte" (now accusative); nobody had to make a polite request; one sentence had two right orders | | as good |
 | weg | a comma that is wrong in English | | better |
 | hotel | no exercise practised the accusative after "es gibt"; a sentence contradicted the dialogue; a subordinate clause in the short text | | better |
@@ -59,7 +64,7 @@ the level reviewer's last verdict beside the four existing topics.
 | bargeld | no expression for the digital side; "nach der Arbeit … Feierabend" | −1 / 0 | as good |
 | handy_schule | the ending rested on a wrong fact about schools; an argument that didn't hold; two exercises too close to old ones | +1 / 0 | better |
 | **C1** erreichbarkeit | an "es sei denn" without its comma, and its rule; two exercises below C1 | +1 / −1 | better |
-| tourismus | a false rule about signs; "wegen zwei lauter Gäste"; what "trotz" and "anstatt" need | +1 / 0 | as good |
+| tourismus | a false rule about signs; "wegen zwei lauter Gäste"; what "trotz" and "anstatt" need; a note that denied a variant of its idiom | +1 / 0 | as good |
 | kulturfoerderung | a gap with a second answer; a sentence that had lost the roof it was about | −1 / 0 | better |
 | wohnen_im_alter | "sich etwas anhören müssen" without its "etwas"; "das Thema mit den Eltern ansprechen" | 0 / +1 | as good |
 | **C2** uebersetzen | a question one could answer without the text; two wrong options nobody would pick | 0 / 0 | as good |
@@ -95,5 +100,7 @@ Nothing there was changed; it was out of scope.
   sentence begins with it („Ich gehe deshalb nach Hause“).
 - „Zunächst“ alone before a general statement (B1, C1) can read as "at first". „In
   erster Linie“ (C2) and „Erstens … Außerdem“ open a list a little oddly.
-- About 14 of the 20 gaps at A2 are sentences from the unit's own dialogue. The new
-  units have none of these.
+- At A2, about 14 of the 20 gaps and sentences to build repeat a sentence or a phrase
+  of the unit's own dialogue. In the new units none does.
+- On phones 360 to 375 px wide the title „Das Bewerbungsgespräch“ (B2) breaks in the
+  middle of the word. No other word on a card does at the normal text size.

@@ -136,7 +136,7 @@
     "level": "B2"
    },
    "data": {
-    "note": "Kritik klingt höflicher, wenn man sie als Frage im Konjunktiv II formuliert: „Wäre es möglich, … zu …?“",
+    "note": "Höflich klingt Kritik als Frage im Konjunktiv II: „Wäre es möglich, …?“ „Zeug“ und „lasst euch mal“ sind zu umgangssprachlich, und „Ich erwarte, dass …“ klingt wie ein Befehl.",
     "skill": "register",
     "prompt": "Welcher Satz passt in eine E-Mail an die Leitung der Kantine?",
     "options": [
