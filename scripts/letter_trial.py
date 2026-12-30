@@ -76,9 +76,8 @@ def main() -> int:
         samples = [s for s in samples if s["id"] in a.only.split(",")]
     if not a.dry:
         return asyncio.run(run(samples, a.times))
-    learner = Learner(id="00000000-0000-4000-8000-000000000001", level=CefrLevel.B1)
     for s in samples:
-        asked = mark_input(learner, task_of(s["task"]), s["text"], [])
+        asked = mark_input(task_of(s["task"]), s["text"], [])
         print(f"{s['id']}: {len(s['text'].split())} words, {len(pieces(s['text']))} pieces, "
               f"about {(len(MARK_PROMPT) + len(asked)) // 4} tokens for the big model")
     return 0

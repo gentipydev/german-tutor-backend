@@ -18,13 +18,13 @@ import asyncio
 import logging
 import re
 from collections import Counter
-from collections.abc import Collection, Iterable, Sequence
+from collections.abc import Collection, Iterable, Iterator, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Literal
 
 from pydantic import BaseModel
 
-from app.brain.analyzer import Analysis, Mistake, analyze, learner_line
+from app.brain.analyzer import Analysis, Mistake, analyze
 from app.brain.base import one_line, quote
 from app.brain.catalog import CATALOG
 from app.brain.exchanges import Exchange
@@ -83,7 +83,8 @@ MARK_PROMPT = """\
 You mark the writing part of the Deutsch-Test für Zuwanderer (DTZ, levels A2 to B1) as \
 an experienced, fair examiner does. The candidate had 30 minutes to write one letter or \
 e-mail about four given points. Judge only what is written, by the descriptions below, \
-neither kinder nor stricter.
+neither kinder nor stricter. Only German counts: what stands there in another language is as \
+if it weren't there, so a letter in English has every point missing and none for every band.
 
 fits_the_task: false only if the letter has nothing, or almost nothing, to do with the \
 situation. Otherwise true.
@@ -134,9 +135,10 @@ def _safe(text: str) -> str:
     return text.replace("<", "‹").replace(">", "›")
 
 
-def mark_input(learner: Learner, task: LetterTask, text: str,
-               mistakes: Sequence[Mistake]) -> str:
-    lines = [learner_line(learner), "", "<task>", task.situation, task.write,
+def mark_input(task: LetterTask, text: str, mistakes: Sequence[Mistake]) -> str:
+    """What the examiner reads: the task and the letter. Not the learner's level, which would
+    colour the points (an examiner doesn't know it either)."""
+    lines = ["<task>", task.situation, task.write,
              *(f"{i}. {point}" for i, point in enumerate(task.points, 1)), "</task>", "",
              "<letter>", _safe(text), "</letter>", "", "<findings>"]
     lines += [f"{i}: '{_safe(m.said)}' -> '{_safe(m.correct)}' "
@@ -157,6 +159,19 @@ class Piece:
 
 
 _END = re.compile(r"[.!?…]+[\"“”«»)]*(?=\s)|\n+")
+_JOINT = re.compile(r",\s+|\s+(?=(?:und|aber|oder|denn|dann|deshalb)\b)", re.IGNORECASE)
+
+
+def _parts(text: str, a: int, b: int) -> Iterator[tuple[int, int]]:
+    """A sentence; one that goes on and on (many write without a full stop) in parts, cut at
+    a comma or an "und", or else after so many words. In one piece only its beginning would
+    be checked, and at most three mistakes found in all of it."""
+    while len(words := list(re.finditer(r"\S+", text[a:b]))) > PIECE_WORDS:
+        least, most = (a + words[n].start() for n in (PIECE_WORDS // 2, PIECE_WORDS))
+        cut = max((m.end() for m in _JOINT.finditer(text, least, most)), default=most)
+        yield a, cut
+        a = cut
+    yield a, b
 
 
 def pieces(text: str) -> list[Piece]:
@@ -166,9 +181,9 @@ def pieces(text: str) -> list[Piece]:
     sentences: list[tuple[int, int]] = []
     start = 0
     for m in _END.finditer(text):
-        sentences.append((start, m.end()))
+        sentences += _parts(text, start, m.end())
         start = m.end()
-    sentences.append((start, len(text)))
+    sentences += _parts(text, start, len(text))
     out: list[Piece] = []
     begin: int | None = None
     end = 0
@@ -343,7 +358,7 @@ async def mark(model: TextModel, settings: Settings, learner: Learner, task: Let
         try:
             r = await model.parse(
                 LetterReview, model=settings.letters_model, instructions=MARK_PROMPT,
-                input=mark_input(learner, task, text, [m for _, m in mistakes]),
+                input=mark_input(task, text, [m for _, m in mistakes]),
                 effort="medium", timeout=WITHIN, cache_key="letters-mark")
             break
         except Exception as e:

@@ -9,6 +9,7 @@ from app.core.config import Settings
 from app.learners.schemas import CefrLevel, Learner
 from app.letters.marking import (
     MARK_PROMPT,
+    PIECE_WORDS,
     Marked,
     mark,
     pieces,
@@ -77,13 +78,37 @@ def test_what_a_sum_stands_for():
 
 @pytest.mark.parametrize("text", [
     LETTER, "Hallo", "Hallo Daniel!\nDanke... Bis bald?! „Ja.“ Mia", "a " * 200,
-    "\n\n  Hallo Daniel,\n\n\nam 3. Mai um 10.30 Uhr ziehe ich um.  \n"])
+    "\n\n  Hallo Daniel,\n\n\nam 3. Mai um 10.30 Uhr ziehe ich um.  \n",
+    "Ich komme später, " * 40, "ich komme und " * 40])
 def test_the_pieces_are_the_letter(text):
     found = pieces(text)
     assert [p.seq for p in found] == list(range(len(found)))
     for p in found:
         assert text[p.start:p.start + len(p.text)] == p.text
     assert "".join("".join(p.text for p in found).split()) == "".join(text.split())
+
+
+NO_FULL_STOP = """\
+Hallo Frau Berger ich kann nächste Woche nicht kommen weil mein Sohn ist krank und ich muss \
+mit ihm zum Arzt gehen am Montag und am Dienstag, aber am Mittwoch ich komme wieder und ich \
+mache alle Hausaufgaben zu Hause bitte schicken Sie mir die Hausaufgaben dann ich kann lernen \
+mit meiner Schwester sie spricht sehr gut Deutsch viele Grüße Fatima"""
+
+
+def test_a_letter_without_a_full_stop_is_checked_to_its_end():
+    """(In one piece the small model reads its first 600 characters, for three mistakes.)"""
+    found = pieces(NO_FULL_STOP)
+    assert [len(p.text.split()) for p in found] == [27, 19, 15]
+    assert [p.text.split()[0] for p in found[1:]] == ["aber", "dann"]
+    ended = pieces(NO_FULL_STOP + ". Bis bald!")  # (or with one, at the very end)
+    assert [len(p.text.split()) for p in ended] == [27, 19, 17]
+    assert max(len(p.text.split()) for p in pieces("wort " * 200)) == PIECE_WORDS
+    model = Marker()
+    model.slips = [slip("ich komme wieder", "komme ich wieder", "word_order.verb_second"),
+                   slip("ich kann lernen", "kann ich lernen", "word_order.verb_second")]
+    got = marked(model, NO_FULL_STOP)
+    assert [NO_FULL_STOP[m.start:m.end] for m in got.marks] == [
+        "ich komme wieder", "ich kann lernen"]
 
 
 def test_a_piece_is_a_sentence_or_two():
@@ -122,6 +147,18 @@ def test_who_reads_what():
     assert read["model"] == "big" and read["instructions"] == MARK_PROMPT
     assert "Grund für Ihr Schreiben" in read["input"] and LETTER in read["input"]
     assert "0: 'mit mein Sohn' -> 'mit meinem Sohn'" in read["input"]
+
+
+def test_the_examiner_goes_by_the_letter_alone():
+    """The same letter gets the same points, whatever level and language its writer has in
+    the app; and what isn't German doesn't count."""
+    asked = []
+    for level, native in ((CefrLevel.A1, "ar"), (CefrLevel.B1, "en")):
+        model = Marker()
+        marked(model, learner=MIA.model_copy(update={"level": level, "native_language": native}))
+        asked.append(model.read[0]["input"])
+    assert asked[0] == asked[1] and "level" not in asked[0]
+    assert "Only German counts" in MARK_PROMPT and "a letter in English" in MARK_PROMPT
 
 
 def test_the_mistakes_are_where_they_stand_in_the_letter():
