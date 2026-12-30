@@ -56,7 +56,7 @@ def test_he_asks_once_how_a_plan_went(mia, facts, model, fake_relay):  # noqa: F
     move = plan(DAY)
     facts.add(mia.id, move, new_fact("likes", "Kocht gern", datetime.now(UTC)))
     first = mia.page()["opening"]
-    assert first == {"key": "facts", "text": "Hallo, Mia! Wie war es gestern?"}
+    assert first == {"key": "facts", "text": "Hallo, Mia! Gestern hattest du etwas vor. Wie war es?"}
     assert facts.rows[move.id][1].asked_at is None  # read, and not answered yet
     mia.told("Gut, aber anstrengend!", opening="facts")
     assert model.written[-1]["messages"][0].content == first["text"]

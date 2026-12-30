@@ -8,7 +8,8 @@
   A plan still to come isn't asked about, so that its question isn't used up before
   there is anything to tell;
 - **where the two write** (app/chat/) his first line asks it: of a plan alone, for which
-  a ready sentence is enough ("Wie war es am Samstag?"); his lines say what the plan was;
+  a ready sentence is enough ("Am Samstag hattest du etwas vor. Wie war es?"); his lines say
+  what the plan was;
 - **a few lines** tell him what else he knows.
 
 He opens with a thing once, in a call or in writing. The learner's own appointments are
@@ -29,7 +30,7 @@ from app.facts.asking import Asking, asked_first
 from app.facts.learn import WORDS, learn
 from app.facts.models import Fact
 from app.facts.repository import FactRepository, get_facts
-from app.learners.schemas import Learner
+from app.learners.schemas import Address, Learner
 from app.live.extras import BrainPart, Extra, Moment
 
 if TYPE_CHECKING:
@@ -164,9 +165,10 @@ def asks(fact: Fact, learner: Learner, now: datetime) -> str | None:
     if fact.happens_at is None or quote(fact.text_de, max_words=WORDS) is None:
         return None
     day, days = _day(fact.happens_at, learner, now)
-    when = {0: "heute", -1: "gestern"}.get(days) or (
-        f"am {_DAYS[day.weekday()]}" if days > -7 else f"am {day.day}. {_MONTHS[day.month - 1]}")
-    return f"Wie war es {when}?"
+    when = {0: "Heute", -1: "Gestern"}.get(days) or (
+        f"Am {_DAYS[day.weekday()]}" if days > -7 else f"Am {day.day}. {_MONTHS[day.month - 1]}")
+    had = "hatten Sie" if learner.address == Address.SIE else "hattest du"
+    return f"{when} {had} etwas vor. Wie war es?"
 
 
 def has_asked(fact: Fact, learner: Learner, now: datetime) -> str:

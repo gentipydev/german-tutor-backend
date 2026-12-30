@@ -21,7 +21,7 @@ from app.facts.extra import SECTION_CHARS, FactsExtra, asks, lines, to_ask
 from app.facts.learn import FoundFacts
 from app.facts.models import new_fact
 from app.facts.repository import MOST_KEPT, InMemoryFacts
-from app.learners.schemas import CefrLevel, History, Learner
+from app.learners.schemas import Address, CefrLevel, History, Learner, Preferences
 from app.live.call import CallSpec
 from app.live.extras import Moment, get_extras
 from app.main import app
@@ -227,16 +227,19 @@ def test_the_days_are_the_learners():
 
 
 @pytest.mark.parametrize("ago, zone, line", [
-    (timedelta(hours=7), "Europe/Berlin", "Wie war es heute?"),
-    (timedelta(hours=7), "Asia/Tokyo", "Wie war es gestern?"),  # there it is Friday already
-    (2 * DAY, "Europe/Berlin", "Wie war es am Dienstag?"),
-    (6 * DAY, "Europe/Berlin", "Wie war es am Freitag?"),
-    (7 * DAY, "Europe/Berlin", "Wie war es am 17. Dezember?"),
+    (timedelta(hours=7), "Europe/Berlin", "Heute hattest du etwas vor."),
+    (timedelta(hours=7), "Asia/Tokyo", "Gestern hattest du etwas vor."),  # there it is Friday already
+    (2 * DAY, "Europe/Berlin", "Am Dienstag hattest du etwas vor."),
+    (6 * DAY, "Europe/Berlin", "Am Freitag hattest du etwas vor."),
+    (7 * DAY, "Europe/Berlin", "Am 17. Dezember hattest du etwas vor."),
 ])
 def test_in_writing_he_asks_by_the_day_on_their_clock(ago, zone, line):
     now = TALKED + timedelta(hours=9)  # Thursday, 24 December, seven in the evening
     plan = new_fact("plan", "Zieht um", now, happens_at=now - ago)
-    assert asks(plan, MIA.model_copy(update={"timezone": zone}), now) == line
+    mia = MIA.model_copy(update={"timezone": zone})
+    assert asks(plan, mia, now) == f"{line} Wie war es?"
+    formal = mia.model_copy(update={"preferences": Preferences(address=Address.SIE)})
+    assert asks(plan, formal, now) == asks(plan, mia, now).replace("hattest du", "hatten Sie")
 
 
 def test_in_writing_only_what_has_a_day_is_asked_about():
