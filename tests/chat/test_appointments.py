@@ -91,6 +91,10 @@ def test_he_knows_the_next_one(mia, theirs, model):
     text = model.written[0]["instructions"]
     assert "They have an appointment tomorrow at" in text and "(Arztpraxis, Doctor's)" in text
     assert text.index("They have an appointment") < text.index("Now you two are writing")
+    # (He asked three times how the working day was, and "Morgen muss ich früh aufstehen"
+    # didn't remind him of the appointment, 2026-12-30.)
+    assert "Come to it once, where it fits, as when they speak of that day." in text
+    assert "when they don't take it up" in text
 
 
 def test_while_it_is_off_or_cannot_be_read_he_writes_as_ever(mia, theirs, model, monkeypatch,

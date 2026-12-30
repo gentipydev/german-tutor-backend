@@ -112,10 +112,10 @@ def to_come(a: Appointment, learner: Learner, now: datetime) -> str:
     """What he knows of the next one: the day and the kind of place, never the reason,
     which the app keeps for itself."""
     place = ", ".join(dict.fromkeys((a.situation.name_de, a.situation.name_en)))
-    return (f"They have an appointment {_when(a, learner, now)} ({place}). Come to it only when "
-            'it fits. They can rehearse it with you in the app, under "Termin üben". You don\'t '
-            "know what it is about: never ask why they go there or about anything private, and "
-            "give no advice about rights.\n")
+    return (f"They have an appointment {_when(a, learner, now)} ({place}). Come to it once, where "
+            "it fits, as when they speak of that day. They can rehearse it with you in the app, "
+            'under "Termin üben". You don\'t know what it is about: never ask why they go there '
+            "or about anything private, and give no advice about rights.\n")
 
 
 def _when(a: Appointment, learner: Learner, now: datetime) -> str:
