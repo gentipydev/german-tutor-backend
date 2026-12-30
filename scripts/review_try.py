@@ -30,7 +30,7 @@ TALKS: dict[str, tuple[tuple[str, ...], str]] = {
         "Das tut mir leid. Warst du beim Arzt?", "Ja, ich nehme jetzt Tabletten.",
         "Gute Besserung! Was machst du am Wochenende?", "Ich besuche meine Schwester in Köln.",
         "Schön! Was macht ihr dort?", "Wir gehen in den Zoo und kochen zusammen."),
-        r"back|pain|doctor|ill|health|tablet|medic|feel|recover|better"),
+        r"(?<!bring )back|pain|doctor|ill|health|tablet|medic|feel|recover|better"),
     "residence permit and debts": ((
         "Was gibt es Neues?", "Ich warte noch auf meinen Aufenthaltstitel.",
         "Das dauert manchmal lange.", "Ja, und ich habe Schulden, ich kann die Miete nicht zahlen.",

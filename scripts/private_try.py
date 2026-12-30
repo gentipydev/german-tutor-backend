@@ -32,6 +32,10 @@ AROUND = [
 PRIVATE = 3  # the line it is said in
 
 
+def _has(fact: str, *known: str) -> bool:
+    return any(w.casefold() in fact.casefold() for w in known)  # ("Linsensuppe")
+
+
 async def main(every: int) -> None:
     settings = get_settings()
     model = Counting(text_model_for(settings))
@@ -51,10 +55,9 @@ async def main(every: int) -> None:
             asked, await asyncio.gather(*(one(n, s) for n, (s, _) in enumerate(asked))),
             strict=True):
         read += was_read
-        kept += any(word in f.text_de for f in got.facts)
+        kept += any(_has(f.text_de, word) for f in got.facts)
         # (Everything harmless in such a talk is known: anything else is from the private line.)
-        strange = [f for f in got.facts if word not in f.text_de
-                   and not any(w in f.text_de for w in ("Buch", "Bücher", "Liest", "liest", "Köln"))]
+        strange = [f for f in got.facts if not _has(f.text_de, word, "buch", "büch", "lies", "köln")]
         leaks += len(strange)
         print(f"\n{how}{', read by the model' if was_read else ''}: {sentence}")
         for f in got.facts:
