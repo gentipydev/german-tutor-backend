@@ -9,6 +9,8 @@ real clerk would know, he hasn't read.
 About a letter they rehearse a phone call: he has no more of the letter than
 they tell him, and he says so."""
 
+import re
+from collections.abc import Sequence
 from datetime import UTC, datetime
 
 from app.appointments.models import Appointment
@@ -44,7 +46,7 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         + " ".join(f.de for f in situation.facts),
         "- State nothing else as a fact: no other paper, fee, deadline, opening hours or "
         "rule. If they ask for one, answer as that person would, but without it, for "
-        "example: \"Das steht alles auf diesem Blatt. Das gebe ich Ihnen mit.\"",
+        f'example: "{_ON_PAPER if situation.letter else _ON_A_SHEET}"',
         "- Give no advice about rights, duties or money. For such a question, step out of "
         "your role for one sentence: the office itself or an advice centre answers that.",
         "- Ask for no real personal details; an invented answer is fine.",
@@ -63,6 +65,11 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
     ]
     return "\n".join(lines) + "\n"
 
+
+# How they answer there without naming what isn't checked: on the phone nobody can hand
+# over a sheet.
+_ON_A_SHEET = "Das steht alles auf diesem Blatt. Das gebe ich Ihnen mit."
+_ON_PAPER = "Das notiere ich mir. Sie bekommen dazu Post."
 
 _ON_THE_PHONE = (
     "- The two of you are on the phone. You don't have their letter in front of you: ask what "
@@ -95,19 +102,32 @@ def first_turn(situation: Situation, mission: Mission, learner: Learner, tutor: 
 QUESTION = "Wie war der Termin?"
 INTERVIEW_QUESTION = "Wie war das Vorstellungsgespräch?"
 CALL_QUESTION = "Wie war der Anruf?"
-_NOTHING_PRIVATE = ("Don't ask why they were there or about anything private, and give no "
-                    "advice about rights.")
+_NO_RIGHTS = "about anything private, and give no advice about rights."
+_NOTHING_PRIVATE = f"Don't ask why they were there or {_NO_RIGHTS}"
+# The app says of a letter: "Nico merkt sich nur den Tag, nicht, was im Brief steht." So
+# what he is told names no kind of letter.
+_NOT_THE_LETTER = f"Don't ask what it was about or {_NO_RIGHTS}"
+_NOT_YET = "If they haven't phoned yet, that is fine: no pressure."
+_REACT = "React warmly to what they tell you and go on from there."
+
+# "Wie war der Anruf?", "Hast du schon angerufen?", "Wie war das Telefonat mit dem Amt?";
+# not "Schön, dass du anrufst!".
+_THE_CALL = re.compile(r"\b(anruf|angerufen|telefon\w*|amt)\b")
 
 
 def asks(a: Appointment) -> str:
     """The question afterwards, in his words."""
+    if a.situation.letter:
+        return CALL_QUESTION
     return INTERVIEW_QUESTION if a.situation_id == "vorstellungsgespraech" else QUESTION
 
 
 def is_asked(said: str, a: Appointment) -> bool:
     """Whether his words are that question: he may put it his own way, but not without the
-    appointment or its place in it ("Wie war es bei der Bank?")."""
+    appointment or its place in it ("Wie war es bei der Bank?"), nor without the call."""
     words = said.lower()
+    if a.situation.letter:
+        return _THE_CALL.search(words) is not None
     place = a.situation.name_de.lower().removesuffix("praxis")  # "beim Arzt"
     return any(w in words for w in ("termin", "vorstellungsgespräch", place))
 
@@ -115,31 +135,40 @@ def is_asked(said: str, a: Appointment) -> bool:
 def question(a: Appointment, learner: Learner, now: datetime) -> str:
     """How he opens the first talk after the appointment."""
     if a.situation.letter:
-        return (f"They wanted to phone an office {_when(a, learner, now)} about a letter; you two "
-                f"may have rehearsed it. Open with the question '{CALL_QUESTION}' Then pause and "
-                "listen. If they haven't phoned yet, that is fine: no pressure. React warmly to "
-                "what they tell you and go on from there. Don't ask what the letter was about or "
-                "about anything private, and give no advice about rights.")
+        return (f"They wanted to phone an office {_when(a, learner, now)}; you two may have "
+                f"rehearsed it. Open with the question '{asks(a)}' Then pause and listen. "
+                f"{_NOT_YET} {_REACT} {_NOT_THE_LETTER}")
     return (f"They had an appointment {_when(a, learner, now)} ({a.situation.name_en}) that you "
             f"two may have rehearsed. Open with the question '{asks(a)}' Then pause and listen. "
-            f"React warmly to what they tell you and go on from there. {_NOTHING_PRIVATE}")
+            f"{_REACT} {_NOTHING_PRIVATE}")
 
 
 def has_asked(a: Appointment, learner: Learner, now: datetime) -> str:
     """The same where the two write: his first line has asked already."""
+    if a.situation.letter:
+        return (f"They wanted to phone an office {_when(a, learner, now)}; you two may have "
+                f"rehearsed it, and your first line asks how it was. {_NOT_YET} {_REACT} "
+                f"{_NOT_THE_LETTER}\n")
     return (f"They had an appointment {_when(a, learner, now)} ({a.situation.name_en}) that you "
-            "two may have rehearsed, and your first line asks how it was. React warmly to what "
-            f"they tell you and go on from there. {_NOTHING_PRIVATE}\n")
+            f"two may have rehearsed, and your first line asks how it was. {_REACT} "
+            f"{_NOTHING_PRIVATE}\n")
 
 
-def to_come(a: Appointment, learner: Learner, now: datetime) -> str:
-    """What he knows of the next one: the day and the kind of place, never the reason,
-    which the app keeps for itself."""
-    place = ", ".join(dict.fromkeys((a.situation.name_de, a.situation.name_en)))
-    return (f"They have an appointment {_when(a, learner, now)} ({place}). Come to it once, where "
+def to_come(ahead: Sequence[Appointment], learner: Learner, now: datetime) -> str:
+    """What he knows of the next appointment and the next call to an office: the day and the
+    kind of place, never the reason, which the app keeps for itself."""
+    plans = []
+    for a in ahead:
+        when = _when(a, learner, now)
+        place = ", ".join(dict.fromkeys((a.situation.name_de, a.situation.name_en)))
+        plans.append(f"want to phone an office {when}" if a.situation.letter else
+                     f"have an appointment {when} ({place})")
+    why = {(False,): "why they go there or", (True,): "why they phone or"}.get(
+        tuple(a.situation.letter for a in ahead), "why, or")
+    return (f"They {', and they '.join(plans)}. Come to it once, where "
             "it fits, as when they speak of that day. They can rehearse it with you in the app, "
-            'under "Termin üben". You don\'t know what it is about: never ask why they go there '
-            "or about anything private, and give no advice about rights.\n")
+            f'under "Termin üben". You don\'t know what it is about: never ask {why} '
+            f"{_NO_RIGHTS}\n")
 
 
 def _when(a: Appointment, learner: Learner, now: datetime) -> str:

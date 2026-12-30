@@ -12,9 +12,10 @@
   "Hallo", or a question of the tutor's that comes first (the call the two agreed on),
   doesn't lose it. Where the two write (app/chat/), his first line asks it, and it
   counts as asked with their first message back;
-- **the one to come**: he knows its day, its time and the kind of place, in a call and
-  in writing. The app says so ("Nico merkt sich den Tag und den Ort, nicht den
-  Grund")."""
+- **the ones to come**, the next appointment and the next call about a letter: he knows
+  the day, the time and the kind of place, in a call and in writing, and of a letter
+  only the day of the call. The app says so ("Nico merkt sich den Tag und den Ort, nicht
+  den Grund", "… nur den Tag, nicht, was im Brief steht")."""
 
 import logging
 from collections.abc import Callable
@@ -53,7 +54,8 @@ class Found:
     to_ask: Appointment | None = None
     # He opens with it: written as his first turn is made.
     asks: bool = False
-    to_come: Appointment | None = None
+    # The next appointment and the next call, the sooner one first.
+    to_come: tuple[Appointment, ...] = ()
 
 
 class AppointmentsExtra(Extra):
@@ -72,8 +74,12 @@ class AppointmentsExtra(Extra):
         if item is not None:
             return Found(to_play=next((a for a in theirs if str(a.id) == item.lower()), None))
         over = [a for a in theirs if a.over_at <= now and a.fact.asked_at is None]
+        ahead = {}
+        for a in theirs:  # (the sooner first)
+            if a.over_at > now:
+                ahead.setdefault(a.situation.letter, a)
         return Found(to_ask=over[-1] if over else None,  # the latest
-                     to_come=next((a for a in theirs if a.over_at > now), None))
+                     to_come=tuple(ahead.values()))
 
     def play(self, m: Moment, item: str | None) -> Play | None:
         found = m.brought(self)
@@ -100,7 +106,7 @@ class AppointmentsExtra(Extra):
         lines = ""
         if found.asks and m.call.mode == "text":  # (in a call his first turn says it)
             lines = has_asked(found.to_ask, m.learner, m.now)
-        if found.to_come is not None:
+        if found.to_come:
             lines += to_come(found.to_come, m.learner, m.now)
         return lines
 
@@ -121,9 +127,10 @@ class AppointmentsExtra(Extra):
     async def answered(self, m: Moment) -> None:
         found = m.brought(self)
         if isinstance(found, Found) and found.asks:
-            now = self._now()
-            note(m.learner.id, "appointment.asked")
-            note(m.learner.id, "appointment.answered", days=(now - found.to_ask.at).days)
+            now, letter = self._now(), found.to_ask.situation.letter
+            note(m.learner.id, "appointment.asked", letter=letter)
+            note(m.learner.id, "appointment.answered", days=(now - found.to_ask.at).days,
+                 letter=letter)
             await self._facts().asked(m.learner.id, found.to_ask.fact.id, now)
 
     def part(self, m: Moment) -> BrainPart | None:

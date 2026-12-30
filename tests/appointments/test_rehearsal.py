@@ -29,7 +29,14 @@ from app.sessions.transcript import Turn
 from app.tutor.persona import greeting_for
 from app.tutor.registry import EMMA, NICO
 from tests.appointments.invented import INVENTED, INVENTED_LETTERS, made_up
-from tests.conftest import FakeTextModel, MemoryRecorder, bearer, make_token, settings
+from tests.conftest import (
+    FakeTextModel,
+    MemoryRecorder,
+    RecordingBrain,
+    bearer,
+    make_token,
+    settings,
+)
 from tests.test_calls import _call, fake_relay  # noqa: F401  (a fixture)
 
 MIA = uuid4()
@@ -291,10 +298,12 @@ def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
     assert set(memories.patterns[MIA]) == {"case.dative"}
     # A call about a letter: the same, in its own words.
     letter, _ = reviewed(rehearsal="call")
-    said = " ".join((letter["summary"], letter["notes"], letter["recap_de"],
-                     letter["recap_en"]))
+    said = " ".join(letter[x] for x in ("summary", "notes", "recap_de", "recap_en", "title_de",
+                                        "title_en"))
     assert "Anruf" in letter["recap_de"] and letter["recap_de"].startswith(form)
     assert "schmerz" not in said.lower() and "Termin" not in said
+    assert (letter["title_de"], letter["title_en"]) == (
+        "Ihr Anruf" if form.startswith("Sie") else "Dein Anruf", "Your phone call")
     # Every other conversation's is the model's, as before.
     assert reviewed()[0]["summary"] == ill
 
@@ -395,6 +404,31 @@ def test_after_the_day_of_the_call_he_asks_how_it_was(client, repo, learners, fa
     assert "no pressure" in first and "Bescheid" not in first and "decision" not in first
 
 
+@pytest.mark.parametrize("his, counts", [
+    (("Hallo, Mia! Wie war ", "der Anruf?"), True), (("Und, hast du ", "angerufen?"), True),
+    (("Wie war das Telefonat ", "mit dem Amt?"), True),
+    (("Hallo, Mia! Schön, ", "dass du anrufst!"), False),  # she cut in on his greeting
+])
+def test_he_asks_about_the_call_once(client, repo, learners, fake_relay, his, counts):  # noqa: F811
+    learners.histories[MIA] = BACK
+    put(client, where="brief_zahlung", at=datetime.now(UTC) - timedelta(days=1), day_only=True)
+    _call(client, "", MIA)
+    [part] = RecordingBrain.instances[-1].built_with["parts"]
+    part.attach(Brain())
+    heard(part, "output", "output", "input", his=his)
+    _call(client, "", MIA)
+    first = fake_relay["start"]["session"]["input"][0]["content"][0]["text"]
+    assert ("Wie war der Anruf?" not in first) is counts
+
+
+@pytest.mark.parametrize("s", LETTERS, ids=lambda s: s.id)
+def test_on_the_phone_nobody_hands_over_a_sheet(s):
+    text = script(s)
+    assert "auf diesem Blatt" not in text and "Das gebe ich Ihnen mit" not in text
+    assert "Sie bekommen dazu Post." in text
+    assert "auf diesem Blatt" in script(BY_ID["bank"])
+
+
 # ---- The one to come --------------------------------------------------------
 
 def test_he_knows_the_next_one_but_not_what_it_is_about(client, repo, model, learners,
@@ -417,6 +451,35 @@ def test_he_knows_the_next_one_but_not_what_it_is_about(client, repo, model, lea
         assert "They have an appointment" not in fake_relay["start"]["session"]["instructions"]
 
 
+def test_of_a_call_about_a_letter_he_knows_only_the_day(client, repo, learners,
+                                                       fake_relay):  # noqa: F811
+    """The page promises it: "Nico merkt sich nur den Tag, nicht, was im Brief steht."."""
+    learners.histories[MIA] = BACK
+    for s in LETTERS:
+        put(client, where=s.id, at=datetime.now(UTC) + timedelta(days=1), day_only=True)
+        _call(client, "", MIA)
+        text = fake_relay["start"]["session"]["instructions"]
+        assert "They want to phone an office tomorrow." in text and '"Termin üben"' in text
+        for words in (s.name_de, s.name_en, s.id, "an appointment", "a letter"):
+            assert words not in text
+
+
+@pytest.mark.parametrize("call, place, both", [
+    (1, 2, "They want to phone an office tomorrow, and they have an appointment on"),
+    (2, 1, "They have an appointment tomorrow at"),
+])
+def test_a_call_doesnt_hide_the_appointment_behind_it(client, repo, learners, fake_relay,  # noqa: F811
+                                                      call, place, both):
+    learners.histories[MIA] = BACK
+    now = datetime.now(UTC)
+    put(client, where="brief_zahlung", at=now + timedelta(days=call), day_only=True)
+    put(client, where="buergeramt", at=now + timedelta(days=place))
+    _call(client, "", MIA)
+    text = fake_relay["start"]["session"]["instructions"]
+    assert both in text and "Bürgeramt" in text and "to phone an office" in text
+    assert "Zahlung" not in text and text.count("Termin üben") == 1
+
+
 MONDAY = datetime(2026, 12, 28, 21, 30, tzinfo=UTC)  # 22:30 in Berlin, Tuesday in Tokyo
 
 
@@ -432,7 +495,7 @@ def test_the_day_is_the_one_on_their_clock(ahead, more, zone, when):
     at = MONDAY + ahead
     a = Appointment(uuid4(), "bank", new_fact("plan", "Termin bei der Bank", MONDAY,
                                               happens_at=at, ours=True, **more))
-    text = to_come(a, Learner(id=MIA, timezone=zone), MONDAY)
+    text = to_come([a], Learner(id=MIA, timezone=zone), MONDAY)
     assert f"They have an appointment {when}" in text and "Bank, Bank" not in text
 
 
@@ -448,7 +511,6 @@ def test_the_next_free_talk_asks_how_it_was(client, repo, learners, fake_relay):
     _call(client, "", MIA)
     first = fake_relay["start"]["session"]["input"][0]["content"][0]["text"]
     assert "Wie war der Termin?" in first and "Pick up from your notes" not in first
-    from tests.conftest import RecordingBrain
     [part] = RecordingBrain.instances[-1].built_with["parts"]
     assert isinstance(part, Asking)
 

@@ -62,6 +62,8 @@ def review_kept(review: "Review", learner: Learner, what: Rehearsed = "appointme
                          "Du hast einen Anruf geübt. Deine drei Sätze stehen bei deinem Brief."),
             "recap_en": ("You practised a phone call. Your three sentences are with your "
                          "letter."),
+            "title_de": "Ihr Anruf" if sie else "Dein Anruf",
+            "title_en": "Your phone call",
         })
     return review.model_copy(update={
         "summary": "They rehearsed an appointment of their own.",
