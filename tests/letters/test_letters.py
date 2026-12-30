@@ -104,11 +104,31 @@ def test_one_that_cannot_be_marked_costs_nothing(mia, model):
 def test_it_is_not_tried_for_ever(mia, model, letters):
     model.reviews = [TimeoutError()] * 40
     letter_id = mia.hand_in().json()["id"]
+    offered = []
     for _ in range(MAX_ATTEMPTS + 2):
-        result(mia, letter_id, "failed")
+        offered.append(result(mia, letter_id, "failed")["again"])
         mia.again(letter_id)
-    result(mia, letter_id, "failed")
+    failed = result(mia, letter_id, "failed")
     assert len(model.read) == 2 * MAX_ATTEMPTS
+    # Another try is offered as long as there is one, and it has cost nothing.
+    assert offered == [True] * (MAX_ATTEMPTS - 1) + [False] * 3 and failed["again"] is False
+    assert failed["text"] == LETTER and mia.page()["left"] == 1
+
+
+@pytest.mark.parametrize("status", ["waiting", "marking"])
+def test_one_whose_last_try_a_server_took_with_it_is_given_up(mia, letters, status):
+    """It would be "being marked" for ever, count as the free one, and never be forgotten."""
+    import asyncio
+    letter_id = mia.hand_in().json()["id"]
+    result(mia, letter_id)
+    (found,) = letters.letters.values()
+    now = utc_now()
+    for since, then in ((timedelta(seconds=30), status), (LEFT_BEHIND * 2, "failed")):
+        letters.letters[found.id] = replace(found, status=status, sheet=None, points=[], marks=[],
+                                            attempts=MAX_ATTEMPTS, touched_at=now - since)
+        assert asyncio.run(letters.left_behind(now)) == []
+        assert mia.letter(letter_id).json()["status"] == then
+    assert mia.page()["left"] == 1 and mia.letter(letter_id).json()["again"] is False
 
 
 def test_nobody_reads_anothers(mia, phone_of, model):

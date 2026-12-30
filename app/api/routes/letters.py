@@ -32,6 +32,7 @@ from app.letters.desk import Desk
 from app.letters.marking import A2_FROM, B1_FROM, TaskPoint
 from app.letters.models import Letter, Status
 from app.letters.repository import (
+    MAX_ATTEMPTS,
     LetterRepository,
     NewLetter,
     NoneLeft,
@@ -121,8 +122,9 @@ def _brief(x: Letter) -> dict:
 
 
 def _whole(x: Letter) -> LetterOut:
+    again = x.status == "failed" and bool(x.body) and x.attempts < MAX_ATTEMPTS
     return LetterOut(**_brief(x), task=_task(task_of(x.task)), text=x.body,
-                     seconds=x.seconds, again=x.status == "failed" and bool(x.body),
+                     seconds=x.seconds, again=again,
                      task_points=x.points if x.status == "marked" else [],
                      marks=x.marks if x.status == "marked" else [])
 

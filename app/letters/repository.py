@@ -28,7 +28,7 @@ from app.learners.schemas import CefrLevel, Learner
 from app.letters.marking import Marked
 from app.letters.models import Letter, LetterRow
 
-MAX_ATTEMPTS = 6  # tries to mark one letter, with those the learner asks for
+MAX_ATTEMPTS = 6  # tries to mark one letter, with those the learner asks for; then it failed
 LEFT_BEHIND = timedelta(minutes=5)  # a marking takes less than this
 SHOWN = 50
 
@@ -70,7 +70,8 @@ class LetterRepository(Protocol):
         """It wasn't marked: "failed", or "waiting" for the next server."""
 
     async def left_behind(self, now: datetime) -> list[tuple[UUID, Learner]]:
-        """Letters (and whose) that a stopped server didn't finish."""
+        """Letters (and whose) that a stopped server didn't finish. One without a try left
+        is given up here: "failed", so it costs nothing and is forgotten in its time."""
 
 
 # ---- Statements -----------------------------------------------------------------------
@@ -92,10 +93,20 @@ def one_statement(learner_id: UUID, letter_id: UUID):
     return select(r).where(r.id == letter_id, r.learner_id == learner_id)
 
 
-def _left_behind(now: datetime):
+def _unfinished(now: datetime):
     r = LetterRow
-    return and_(r.status.in_(("waiting", "marking")), r.touched_at < now - LEFT_BEHIND,
-                r.attempts < MAX_ATTEMPTS)
+    return and_(r.status.in_(("waiting", "marking")), r.touched_at < now - LEFT_BEHIND)
+
+
+def _left_behind(now: datetime):
+    return and_(_unfinished(now), LetterRow.attempts < MAX_ATTEMPTS)
+
+
+def given_up_statement(now: datetime):
+    r = LetterRow
+    return (update(r).where(_unfinished(now), r.attempts >= MAX_ATTEMPTS)
+            .values(status="failed", touched_at=now)
+            .execution_options(synchronize_session=False))
 
 
 def claim_statement(letter_id: UUID, now: datetime):
@@ -227,6 +238,8 @@ class SqlLetters:
                              .execution_options(synchronize_session=False))
 
     async def left_behind(self, now: datetime) -> list[tuple[UUID, Learner]]:
+        async with self._sessions() as db, db.begin():
+            await db.execute(given_up_statement(now))
         async with self._reads() as db:
             return [(letter_id, Learner.model_validate(row)) for letter_id, row
                     in (await db.execute(left_behind_statement(now))).all()]
@@ -271,8 +284,7 @@ class InMemoryLetters:
 
     @staticmethod
     def _behind(x: Letter, now: datetime) -> bool:
-        return (x.status in ("waiting", "marking") and x.attempts < MAX_ATTEMPTS
-                and x.touched_at < now - LEFT_BEHIND)
+        return x.status in ("waiting", "marking") and x.touched_at < now - LEFT_BEHIND
 
     async def claim(self, letter_id: UUID, now: datetime) -> Letter | None:
         x = self.letters.get(letter_id)
@@ -302,8 +314,11 @@ class InMemoryLetters:
             self.letters[letter.id] = replace(letter, status=status, touched_at=now)
 
     async def left_behind(self, now: datetime) -> list[tuple[UUID, Learner]]:
-        return [(x.id, Learner(id=x.learner_id)) for x in self.letters.values()
-                if self._behind(x, now)]
+        behind = [x for x in self.letters.values() if self._behind(x, now)]
+        for x in behind:
+            if x.attempts >= MAX_ATTEMPTS:
+                self.letters[x.id] = replace(x, status="failed", touched_at=now)
+        return [(x.id, Learner(id=x.learner_id)) for x in behind if x.attempts < MAX_ATTEMPTS]
 
 
 def get_letters() -> LetterRepository:

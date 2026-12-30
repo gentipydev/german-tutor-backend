@@ -13,7 +13,13 @@ from app.core.idempotency import Idem, KeyReused, fingerprint
 from app.learners.repository import SqlLearnerRepository
 from app.learners.schemas import CefrLevel, Learner
 from app.letters.marking import Marked, TaskPoint, sheet_of
-from app.letters.repository import LEFT_BEHIND, NewLetter, NoneLeft, SqlLetters
+from app.letters.repository import (
+    LEFT_BEHIND,
+    MAX_ATTEMPTS,
+    NewLetter,
+    NoneLeft,
+    SqlLetters,
+)
 from app.notebook.repository import SqlNotebookRepository
 from app.sessions.forget import SqlTranscripts
 from tests.letters.conftest import LETTER, review
@@ -129,6 +135,27 @@ def test_one_left_behind_or_not_marked(local_sessions, two):
         assert await repo.again(mia.id, letter.id, LATE)
         third = await repo.claim(letter.id, LATE)
         assert third.attempts == 3 and await repo.keep(third, mia, a_result(), LATE)
+
+    asyncio.run(scenario())
+
+
+def test_one_out_of_tries_is_given_up_and_costs_nothing(raw_db, local_sessions, two):
+    mia, _ = two
+    repo = SqlLetters(local_sessions)
+
+    async def scenario() -> None:
+        letter, _ = await hand_in(repo, mia)
+        for _ in range(MAX_ATTEMPTS - 1):
+            await repo.give_back(await repo.claim(letter.id, NOW), "waiting", NOW)
+        last = await repo.claim(letter.id, NOW)
+        assert last.attempts == MAX_ATTEMPTS
+        await repo.left_behind(NOW)  # (still at work)
+        assert (await repo.one(mia.id, letter.id)).status == "marking"
+        assert letter.id not in {x for x, _ in await repo.left_behind(LATE)}
+        given_up = await repo.one(mia.id, letter.id)
+        assert (given_up.status, given_up.body) == ("failed", LETTER)
+        assert not await repo.again(mia.id, letter.id, LATE)
+        await hand_in(repo, mia, "letter-0002", text=LETTER + " Neu.")  # (the free one)
 
     asyncio.run(scenario())
 
