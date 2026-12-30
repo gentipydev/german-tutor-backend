@@ -3,7 +3,7 @@ English, in their own language), their level, and a rehearsal a model could writ
 for it. Twenty letters, the same way: they phone the office about them. And
 rehearsals with something made up in them, each with what is wrong.
 
-`scripts/appointments_try.py` has real models write the first forty."""
+`scripts/appointments_try.py` has the real model write the forty, or the twenty."""
 
 from app.appointments.personal import Draft, DraftPhrase
 

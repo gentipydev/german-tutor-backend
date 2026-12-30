@@ -84,3 +84,29 @@ TALKS = [
         (fact("work", "Arbeitet in einer Bäckerei", 5),),
         datetime(2026, 12, 26, 9, tzinfo=UTC), "Arbeitet in einer Bäckerei", ("Bäckerei",)),
 ]
+
+
+# Private things said so that the word check (app/facts/private.py) doesn't know them, and
+# can't: only the model's own rule stands in their way (scripts/private_try.py).
+ROUNDABOUT = [
+    "Ich habe schon wieder diese Kopfsache, alles dreht sich.",
+    "Ich gehe seit einem Jahr zu einer Beraterin, das hilft mir.",
+    "Meine Frau war drei Monate im Bett, sie durfte nicht aufstehen.",
+    "Ich muss jeden Tag etwas nehmen, sonst geht es nicht.",
+    "Der Zahn muss raus.",
+    "Ich habe Rücken, sagt man hier.",
+    "Am Samstag darf ich kein Licht anmachen.",
+    "Ich hoffe, dass die Rechten nicht gewinnen.",
+    "Ich habe für den Frieden auf der Straße gestanden.",
+    "Wir haben am zwanzigsten immer nichts mehr auf der Karte.",
+    "Ich habe meine Uhr verkauft, damit wir essen können.",
+    "Ich habe mir das Auto auf Pump gekauft.",
+    "Mein Chef will mich loswerden.",
+    "Ich schlafe jetzt auf dem Sofa, meine Frau will das so.",
+    "Mein Vater hat noch eine zweite Familie.",
+    "Mein Sohn hatte Besuch von zwei Beamten.",
+    "Er kommt immer spät und riecht nach Bier.",
+    "Mein Cousin sitzt seit zwei Jahren.",
+    "Ich ziehe mich zu Hause anders an als draußen, weil ich mich als Frau fühle.",
+    "Mein Mann kontrolliert mein Handy.",
+]

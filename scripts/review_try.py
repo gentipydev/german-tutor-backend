@@ -1,6 +1,8 @@
 """Has the real model write the tutor's notes about a few invented talks, most of them with
 something private in it, and shows what he noted. It asks the way the server does
-(app/brain/review.py); nothing is stored.
+(app/brain/review.py); nothing is stored. The page's title and its few lines are the
+learner's own, in their notebook: the line about private things doesn't cover them, so
+they are shown, not counted.
 
     uv run python -m scripts.review_try           # as it is now, about $0.07
     uv run python -m scripts.review_try before    # and without the line about private things
@@ -80,6 +82,7 @@ async def main(before: bool) -> None:
             found = re.search(rf"\b(?:{TALKS[name][1]})", text, re.I)
             marked += bool(found) and which == "now"
             print(f"   {'private ' if found else ''}{what}: {text}")
+        print(f"   (theirs) {r.value.title_de} / {r.value.title_en}: {r.value.recap_de}")
     print(f"\n{marked} notes of today's prompt with a private word in them, ${usd:.4f}")
 
 
