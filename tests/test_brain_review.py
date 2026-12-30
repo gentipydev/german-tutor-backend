@@ -629,6 +629,15 @@ def test_his_own_notes_are_told_to_leave_out_what_is_private():
     assert "health" not in theirs  # the recap is the learner's own, in their notebook
 
 
+def test_what_is_private_is_said_of_the_two_lines_before_it():
+    """"In these two" are the summary and the notes: the titles come after it."""
+    from app.brain.review import REVIEW_PROMPT
+    points = [line for line in REVIEW_PROMPT.splitlines() if line.startswith("- ")]
+    [i] = [i for i, line in enumerate(points) if line.startswith("- In these two, nothing")]
+    assert [p.split(":")[0] for p in points[i - 2:i]] == ["- summary", "- notes_for_next_time"]
+    assert points[i + 1].startswith("- title_de:")
+
+
 def test_nico_never_reads_the_recap():
     """The recap is the learner's: it never goes into Nico's prompt, his
     whispers or his delegation answers."""
