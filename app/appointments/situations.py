@@ -389,10 +389,11 @@ LETTERS: tuple[Situation, ...] = (
                     "Bundesagentur für Arbeit, Inkasso-Service",
                     "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/"
                     "inkasso-leistungen-zurueckzahlen"),
-            Checked("Schreib die Nummer aus dem Brief in die Überweisung. Sonst weiß das Amt "
-                    "nicht, dass die Zahlung von dir ist.",
-                    "Put the number from the letter into the bank transfer. Otherwise the office "
-                    "can't tell that the payment is yours.",
+            Checked("Schreib in die Überweisung als Verwendungszweck die Nummer, die der Brief "
+                    "dafür nennt. Sonst weiß das Amt nicht, dass die Zahlung von dir ist.",
+                    "In the bank transfer, put the number the letter gives for it as the reference "
+                    "(Verwendungszweck). Otherwise the office can't tell that the payment is "
+                    "yours.",
                     "Bundesagentur für Arbeit, Inkasso-Service",
                     "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/"
                     "inkasso-leistungen-zurueckzahlen"),
@@ -422,10 +423,10 @@ LETTERS: tuple[Situation, ...] = (
                     "The decision also says what you can do if you don't agree, and by when.",
                     "Verwaltungsverfahrensgesetz, § 37",
                     "https://www.gesetze-im-internet.de/vwvfg/__37.html"),
-            Checked("Ein Anruf ist kein Widerspruch. Den reicht man schriftlich ein, oder das Amt "
-                    "schreibt ihn vor Ort auf.",
-                    "A phone call is no formal objection. That is handed in in writing, or the "
-                    "office writes it down for you there.",
+            Checked("Ein Anruf ist kein Widerspruch. Ein Widerspruch muss schriftlich sein, oder "
+                    "jemand im Amt schreibt ihn vor Ort auf.",
+                    "A phone call is no formal objection. An objection has to be in writing, or "
+                    "somebody at the office writes it down for you there.",
                     "Sozialgerichtsgesetz, § 84",
                     "https://www.gesetze-im-internet.de/sgg/__84.html"),
             Checked("Die Migrationsberatung für Erwachsene ist kostenlos. Es gibt sie in vielen "
