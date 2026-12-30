@@ -12,6 +12,8 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.brain.repository import learner_lock
+from app.chat.repository import end_statement
 from app.core.db import get_sessionmaker, read_only
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.core.security import AuthUser
@@ -88,12 +90,19 @@ class SqlLearnerRepository:
                      idem: Idem | None = None,
                      edited_at: datetime | None = None) -> Learner:
         async with self._sessions() as db, db.begin():
+            # (First, as in app/facts/forget.py: two phones at the same moment.)
+            await db.execute(learner_lock(learner_id))
             if (stored := await claim(db, idem)) is not None:
                 return Learner.model_validate(stored)
             row = await db.get(LearnerRow, learner_id, with_for_update=True)
             if row is None:
                 raise LookupError(learner_id)
-            new = patch.apply(Learner.model_validate(row), datetime.now(UTC), edited_at)
+            before = Learner.model_validate(row)
+            new = patch.apply(before, datetime.now(UTC), edited_at)
+            if new.level != before.level:
+                # The tutor would go on writing at the level before: a conversation in
+                # writing has the prompt it began with. The next message begins a new one.
+                await db.execute(end_statement(learner_id))
             for name in _WRITABLE:
                 setattr(row, name, getattr(new, name))
             row.preferences = new.preferences.model_dump(mode="json", exclude_none=True)

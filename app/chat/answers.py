@@ -176,7 +176,7 @@ class Writer:
         talk = await self.chats.open(learner.id)
         quiet = timedelta(hours=self.settings.chat_quiet_hours)
         extras = self._on()
-        if talk is not None and not talk.quiet_since(now, quiet) and talk.tutor == learner.tutor:
+        if talk is not None and not talk.quiet_since(now, quiet) and talk.is_for(learner):
             theirs = [e for e in extras if e.private]
             brought = await asyncio.gather(
                 *(_within(e.load(learner, None), None) for e in theirs))
