@@ -657,10 +657,13 @@ def word_state_of(row: LearnerWordRow) -> WordState:
 
 
 def quoted(examples: Iterable[Any], unquoted: Collection[UUID]) -> tuple[Example, ...]:
-    """The examples of a mistake, as `fold_patterns` keeps them, but for those conversations'."""
+    """The examples of a mistake, as `fold_patterns` keeps them, but for those conversations'
+    and those of an exam letter ("letter", app/letters/repository.py): what stands there is
+    made up for the task, not their life."""
     never = {str(i) for i in unquoted}
     return tuple(Example(str(e.get("said", "")), str(e.get("correct", "")))
-                 for e in examples if isinstance(e, dict) and e.get("session_id") not in never)
+                 for e in examples if isinstance(e, dict) and not e.get("letter")
+                 and e.get("session_id") not in never)
 
 
 def pattern_of(row: LearnerMistakeRow, unquoted: Collection[UUID] = ()) -> PatternMemory:

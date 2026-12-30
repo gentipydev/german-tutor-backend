@@ -162,13 +162,17 @@ def _results(marked: Marked) -> dict:
 def fold(states: dict[str, PatternState], slips: dict[str, list[Example]], letter: Letter,
          level: CefrLevel, now: datetime) -> list[PatternState]:
     """The letter's mistakes, folded as those of a conversation are; the changed ones. A
-    correct use in writing says nothing about speaking, so there is none."""
+    correct use in writing says nothing about speaking, so there is none. The sentences are
+    marked as a letter's: what they tell is made up for the task, so the tutor never hears
+    them (`quoted` in app/brain/repository.py). The learner does, in the notebook."""
     talked = {key: s.last_session_id for key, s in states.items()}
     fold_patterns(states, slips, {}, session_id=letter.id, at=now,
                   spoken_at=letter.handed_in_at, rule=rule_for(level))
     changed = [s for s in states.values() if s.changed]
-    for s in changed:  # (that column is a conversation's)
-        s.last_session_id = talked.get(s.key)
+    for s in changed:
+        s.last_session_id = talked.get(s.key)  # (that column is a conversation's)
+        s.examples = [e | {"letter": True} if e.get("session_id") == str(letter.id) else e
+                      for e in s.examples]
     return changed
 
 

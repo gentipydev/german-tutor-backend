@@ -80,16 +80,19 @@ def test_handed_in_once_and_marked_once(raw_db, local_sessions, two):
         assert (mine.status, mine.marked_at, mine.sheet["part"]) == ("marked", NOW, "letter")
         assert mine.points[0] == {"point": "a", "done": "clear", "said": None, "better": None}
 
-        # In the memory that the tutor and the review read; no conversation out of it.
+        # The tutor knows the mistake, not the sentence: it is made up for the task. The
+        # learner finds it in the notebook. No conversation comes out of a letter.
         memory = await SqlMemoryRepository(local_sessions).load(mia.id)
         (pattern,) = memory.patterns
         assert (pattern.key, pattern.occurrences) == ("case.dative_preposition", 1)
-        assert pattern.examples[0].correct == "mit meinem Sohn"
+        assert pattern.examples == ()
         assert memory.sessions == 0 and memory.last_summary is None
         history = await SqlLearnerRepository(local_sessions).history(mia.id)
         assert history.sessions == 0
         page = await SqlNotebookRepository(local_sessions).overview(mia.id, NOW)
-        assert page.conversations == 0 and len(page.mistakes) == 1
+        assert page.conversations == 0
+        (mistake,) = page.mistakes
+        assert [e["correct"] for e in mistake.examples] == ["mit meinem Sohn"]
 
     asyncio.run(scenario())
     kept = raw_db.val("select response::text from public.idempotency_keys "
