@@ -393,8 +393,10 @@ def test_the_call_to_the_office(client, repo, model, fake_relay):  # noqa: F811
 @pytest.mark.parametrize("s", LETTERS, ids=lambda s: s.id)
 def test_he_decides_nothing_for_the_office(s):
     text = script(s)
-    assert "never tell them what it says" in text and "file number" in text
-    assert "State nothing else as a fact" in text and s.play in text
+    assert "never tell them what it says" in text and s.play in text
+    # He asks for a file number and has none of his own, no more than an amount or a date.
+    assert "tell them to make one up" in text
+    assert "no other paper, fee or amount, deadline, file number, opening hours or rule" in text
     # Not one of the places' scripts has a word of it.
     assert "phone" not in script(BY_ID["bank"])
 

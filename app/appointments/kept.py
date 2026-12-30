@@ -8,7 +8,8 @@ nur auf diesem Handy."
 - **The prompt** (`tutor_sessions.instructions`) is stored without the tutor's
   script (`Play.private`): their three sentences are in it.
 - **The result** (`tutor_sessions.mission_result`) has the numbers of the
-  sentences they used, 0 to 2. The phone has the words.
+  sentences they used, 0 to 2, also in their own words (app/appointments/said.py).
+  The phone has the words.
 - **The review's** summary, notes, recap and title are ours, the same for every
   rehearsal, whatever the model wrote. Its corrections and words stay, as after
   every conversation: they are what the learner practises with."""
@@ -16,6 +17,7 @@ nur auf diesem Handy."
 from typing import TYPE_CHECKING, Literal, TypeVar
 from uuid import UUID
 
+from app.appointments.said import says
 from app.appointments.situations import Situation
 from app.learners.schemas import Address, Learner
 from app.live.mission import result_of
@@ -37,9 +39,9 @@ Rehearsed = Literal["appointment", "call"]
 def result_kept(appointment_id: UUID, situation: Situation, mission: Mission,
                 learner_turns: list[str], seconds: float) -> dict:
     result = result_of(mission, learner_turns, seconds)
-    sentences = [p.de for p in mission.phrases]
-    kept = result | {"used": [sentences.index(p) for p in result["used"]],
-                     _WHOSE: str(appointment_id)}
+    used = [n for n, p in enumerate(mission.phrases)
+            if p.de in result["used"] or says(p.de, learner_turns)]
+    kept = result | {"used": used, _WHOSE: str(appointment_id)}
     return kept | {_LETTER: True} if situation.letter else kept
 
 

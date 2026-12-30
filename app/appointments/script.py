@@ -44,8 +44,9 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         "natural chance to say each one; never read the list out.",
         f"- What is checked about such {'a letter' if situation.letter else 'an appointment'}: "
         + " ".join(f.de for f in situation.facts),
-        "- State nothing else as a fact: no other paper, fee, deadline, opening hours or "
-        "rule. If they ask for one, answer as that person would, but without it, for "
+        "- State nothing else as a fact: no other paper, fee or amount, deadline, file number, "
+        "opening hours or rule. If they ask for one, answer as that person would, but without "
+        "it, for "
         f'example: "{_ON_PAPER if situation.letter else _ON_A_SHEET}"',
         "- Give no advice about rights, duties or money. For such a question, step out of "
         "your role for one sentence: the office itself or an advice centre answers that.",
