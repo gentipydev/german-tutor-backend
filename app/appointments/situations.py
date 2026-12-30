@@ -336,7 +336,7 @@ LETTERS: tuple[Situation, ...] = (
                     "115.de", "https://www.115.de/"),
         ),
         matters=(("Ich kann an dem Tag nicht kommen.", "I can't come on that day"),
-                 ("Ich komme und möchte das sagen.", "I'm coming and want to say so"),
+                 ("Ich möchte sagen, dass ich komme.", "I want to say that I'm coming"),
                  ("Ich weiß nicht, was ich mitbringen soll.", "I don't know what to bring")),
         play="Ask why they are phoning. For another appointment, offer two invented days and "
              "times to choose from, and let them say the one they take once more."),

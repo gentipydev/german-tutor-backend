@@ -46,7 +46,7 @@
       "set": 3,
       "to": "Frau Krüger",
       "situation": "In Ihrem Haus ist es seit einigen Wochen nachts sehr laut. Sie haben schon mit den Nachbarn gesprochen, aber es hat sich nichts geändert.",
-      "write": "Schreiben Sie an die Hausverwaltung, Frau Krüger.",
+      "write": "Schreiben Sie an Frau Krüger von der Hausverwaltung.",
       "points": ["Grund für Ihr Schreiben", "Wann es laut ist", "Warum das ein Problem für Sie ist", "Was die Hausverwaltung tun soll"]
     },
     {
