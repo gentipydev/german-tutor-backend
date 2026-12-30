@@ -44,8 +44,6 @@ _KINDS = (
         "Told {tutor} to ask whether you are still there"),
     _is("answer_them", r"^The learner has finished and is waiting for you",
         "Reminded {tutor} to answer you"),
-    _is("whose_turn", r"^The learner spoke last and has been quiet for a while",
-        "Asked {tutor} to answer you, if you had finished"),
     _is("begin", r"^You haven't said anything yet, and the learner is waiting",
         "Told {tutor} to begin"),
     # The relay (app/live/relay.py).

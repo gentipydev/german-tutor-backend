@@ -5,7 +5,7 @@ import pytest
 
 from app.notebook.clean import Line, clean, neighbours, still_there
 from app.notebook.marks import words
-from app.notebook.sentences import begins, ended, is_question, sentences
+from app.notebook.sentences import begins, ended, is_question, may_go_on, sentences
 from app.sessions.transcript import Turn
 
 T, L = "tutor", "learner"
@@ -276,6 +276,16 @@ def test_missing_signs_are_set():
 
 
 # ---- What must stay ------------------------------------------------------------------------------
+
+def test_whether_somebody_is_still_looking_for_the_next_word():
+    """(While they speak: the call's guard asks, app/live/guard.py.)"""
+    for text in ("Heute Abend telefoniere ich mit", "Ich lerne nicht viel, weil", "Ich möchte",
+                 "Mein Bruder er ist Arzt in", "Ja. Am Abend ich", "Gut, aber,", "Ähm", ""):
+        assert may_go_on(text), text
+    for text in ("Olena fährt jeden Tag Rad", "Mit meiner Nachbarin", "Nein, danke. Ich nehme Tee",
+                 "Ich rufe dich an.", "Gestern", "Weil ich müde war?"):
+        assert not may_go_on(text), text
+
 
 def test_a_mistake_is_never_corrected_and_never_lost():
     said = "ich ich habe gegangen"

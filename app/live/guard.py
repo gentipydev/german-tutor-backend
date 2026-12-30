@@ -40,8 +40,9 @@ watches the clock and the learner's words, and ends the call calmly.
   waited to be called by his name, so when the learner has said something and
   nothing of his has come for `ANSWER_WITHIN` seconds, he is reminded to answer
   (`ANSWER_THEM`), once for each tap.
-- **Without one** the learner may only be looking for the next word, so after `STILL_QUIET`
-  seconds he is asked to see whose turn it is (`IS_IT_YOURS`), once for each of their turns.
+- **Without one** the learner may only be looking for the next word. So he is reminded after
+  `STILL_QUIET` seconds, and only where their sentence can be over (`may_go_on`), once for
+  each of their turns.
 
 A silent note cancels what he is just having looked up, so all of them wait for
 the answer to that.
@@ -58,6 +59,7 @@ from app.brain.base import instructions, parse, thinking
 from app.brain.next_call import offers_a_call
 from app.live.goodbye import GOODBYE, Parting
 from app.live.sound import VOICE_DB, Microphone, loudness, pcm_of
+from app.notebook.sentences import may_go_on
 from app.sessions.allowance import CallPlan
 from app.sessions.transcript import TranscriptAssembler
 from app.watch.reports import report
@@ -174,12 +176,10 @@ _HIS_VOICE_AFTER = 6.0  # goes on for so long at most, once his words are there
 ANSWER_WITHIN = 6.0
 ANSWER_THEM = (
     "The learner has finished and is waiting for you: answer what they have just said.")
-# Of 309 recorded answers all but one began within 5 s of their last word. That one took 15,
-# as one in a real call had, and both came only because the learner asked.
+# In the recorded calls every answer but one in 300 began within 5 s of their last word, and no
+# learner was quiet for so long in the middle of a sentence. (Left to him, "if they broke off,
+# say nothing", he spoke into both sentences that broke off, 2026-12-30.)
 STILL_QUIET = 8.0
-IS_IT_YOURS = (
-    "The learner spoke last and has been quiet for a while. If that was a whole sentence or a "
-    "question, answer it now. If they broke off in the middle, say nothing and go on waiting.")
 
 
 class CallGuard:
@@ -384,16 +384,16 @@ class CallGuard:
     def _looking_up(self, now: float) -> bool:
         return self._lookup_since is not None and now - self._lookup_since < LOOKUP_MOST
 
-    def _owes(self, now: float) -> str | None:
-        """What he is told when their words have had no answer for too long."""
+    def _owes(self, now: float) -> bool:
+        """Their words have had no answer for too long."""
         if self._unanswered is None or self._told or self._looking_up(now):
-            return None
+            return False
         if self._stopped:
-            return ANSWER_THEM if now - self._unanswered >= ANSWER_WITHIN else None
-        if self._parting.said_by("tutor"):
-            return None
-        quiet = now - max(self._unanswered, self._heard_them)
-        return IS_IT_YOURS if quiet >= STILL_QUIET else None
+            return now - self._unanswered >= ANSWER_WITHIN
+        turn = self._turns.peek()
+        return (now - max(self._unanswered, self._heard_them) >= STILL_QUIET
+                and not self._parting.said_by("tutor")
+                and turn is not None and not may_go_on(turn.text))
 
     def _needs_help(self, now: float) -> bool:
         """The learner has looked for words for so long that an easier question helps."""
@@ -439,9 +439,9 @@ class CallGuard:
                     and now - self._heard_them >= AFTER_A_SOUND):
                 self._begins, self._ready = self._begins - 1, now
                 await self._tell(send_event, BEGIN)
-            if reminder := self._owes(now):
+            if self._owes(now):
                 self._answered()
-                await self._tell(send_event, reminder)
+                await self._tell(send_event, ANSWER_THEM)
             quiet = now - self._quiet_since
             if plan.idle_end is not None and quiet >= plan.idle_end:
                 reason = "idle"
