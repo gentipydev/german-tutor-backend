@@ -66,7 +66,7 @@ und oder aber denn weil dass wenn ja nein nicht noch auch nur sehr hier jetzt
 bitte mal einmal nochmal wieder
 zu in an auf mit von bei beim zum zur für aus nach vor über unter um im am
 was wie wer wo wann warum welche welcher welches
-wort wörter satz sätze verb artikel eigentlich genau richtig falsch besser danke
+wort wörter satz sätze verb artikel eigentlich genau richtig falsch besser danke okay
 haben sein werden heute gestern morgen dann danach
 that this the you your mean word it and for
 """.split())
@@ -268,7 +268,9 @@ class WordSpotter:
         self._settled, self._lookup = settled, lookup
         self._seen: set[str] = set()  # as they stood there
         self._known: set[str] = set()  # explained, but they had used it before (new_words.py)
-        self._open: tuple[Hit, Turn, float] | None = None  # at the end of the text
+        # At the end of what a turn says so far, and when it is whole. By their turns: he mostly
+        # answers 0.2 s after their last word, and that adds nothing to it.
+        self._open: dict[int, tuple[Hit, Turn, float]] = {}
         self._question = False  # the learner has just asked for a German word
         self._told: dict[int, set[str]] = {}  # their question, and the words on its card
 
@@ -279,10 +281,10 @@ class WordSpotter:
         if self.brain is None:
             return
         # (Sound comes ten times a second, so this is never far behind.)
-        if self._open is not None and self.brain.clock() >= self._open[2]:
-            hit, turn, _ = self._open
-            self._open = None
-            self._found(hit, turn)
+        for seq, (hit, turn, whole) in list(self._open.items()):
+            if self.brain.clock() >= whole:
+                del self._open[seq]
+                self._found(hit, turn)
         if '_transcript.delta"' in raw and (turns := self.brain.recent(1)):
             self._read(turns[-1])
 
@@ -297,7 +299,7 @@ class WordSpotter:
 
     def _read(self, turn: Turn) -> None:
         text = turn.text
-        self._open = None  # it went on: looked at again as it stands now
+        self._open.pop(turn.seq, None)  # it went on: looked at again as it stands now
         if turn.speaker == "learner":
             self._question = self.rules.wants_german(text)
             hits = self.rules.asked(text)
@@ -308,7 +310,7 @@ class WordSpotter:
                     self._question or hit.source == "asked"):
                 continue
             if hit.end >= len(text.rstrip()):
-                self._open = (hit, turn, self.brain.clock() + self._settled)
+                self._open[turn.seq] = (hit, turn, self.brain.clock() + self._settled)
             else:
                 self._found(hit, turn)
 
