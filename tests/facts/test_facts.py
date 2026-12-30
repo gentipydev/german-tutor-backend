@@ -6,6 +6,8 @@ from uuid import uuid4
 
 import pytest
 
+from app.appointments.models import Appointment
+from app.appointments.repository import InMemoryAppointments
 from app.core.config import get_settings
 from app.facts.models import KINDS, MAX_CHARS, OTHER_KEPT, PLAN_KEPT, new_fact
 from app.facts.private import is_private
@@ -17,6 +19,7 @@ from app.facts.repository import (
     forget_expired_forever,
     get_facts,
 )
+from app.learners.schemas import DELETED
 from app.main import app
 from tests.conftest import bearer, make_token, settings
 
@@ -262,6 +265,23 @@ def test_they_see_theirs_and_delete_them(client, facts):
     assert client.delete(f"/v1/me/facts/{hers.id}", headers=me).status_code == 404
     assert client.get("/v1/me/facts", headers=me).json() == {"facts": []}
     assert his.id in facts.rows
+
+
+def test_only_what_they_delete_counts_as_deleted(facts):
+    """An appointment that is moved, or that another one takes the place of, wasn't."""
+    theirs, now, mia = InMemoryAppointments(facts), datetime.now(UTC), uuid4()
+
+    def at(days: int, i=None) -> Appointment:
+        fact = new_fact("appointment", "Termin bei der Bank", now, ours=True,
+                        happens_at=now + timedelta(days=days))
+        return Appointment(i or uuid4(), "bank", fact)
+
+    first = at(2)
+    for a in (first, at(3, first.id), at(5)):
+        assert asyncio.run(theirs.put(mia, a, now))
+    assert facts.edited == {}
+    [left] = asyncio.run(theirs.of(mia, now))
+    assert asyncio.run(theirs.delete(mia, left.id)) and DELETED in facts.edited[mia]
 
 
 def test_while_it_is_switched_off_nothing_of_it_is_there(client, facts):

@@ -275,6 +275,18 @@ def test_the_plan_is_what_he_told_them():
         learner(topics=["film_tv"]))
 
 
+def test_he_picks_up_only_from_notes_that_say_something():
+    """Once they have deleted something he knew, only their level is left of them
+    (app/facts/forget.py)."""
+    now = datetime(2026, 12, 10, tzinfo=UTC)
+    for notes, picks_up in (("Ask about her job. They spoke at about A2 today.", True),
+                            ("They spoke at about A2 today.", False), ("", False)):
+        history = History(sessions=1, last_started_at=now - timedelta(days=1), last_notes=notes)
+        first = greeting_for(Learner(id=uuid4()), history, now)
+        assert ("Pick up from your notes" in first) is picks_up
+        assert ("Ask how they are" in first) is not picks_up
+
+
 def test_first_greeting_after_onboarding_doesnt_ask_again():
     done = {"goals": ["travel", "work"], "onboarded_at": datetime(2026, 11, 29, tzinfo=UTC)}
     first = greeting_for(learner(display_name="Mia", **done))

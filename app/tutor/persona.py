@@ -660,7 +660,7 @@ def greeting_for(
             return f"Greet {who} warmly, in German{gloss}. {ask}"
     follow_up = (
         " Pick up from your notes from last time."
-        if history.last_notes
+        if history.says_more
         else " Ask how they are."
     )
     return (

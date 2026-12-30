@@ -23,6 +23,7 @@ from app.appointments.models import (
 )
 from app.appointments.situations import BY_ID, Situation, like
 from app.core.db import get_sessionmaker, read_only
+from app.facts.forget import delete_for_good
 from app.facts.models import Fact, LearnerFactRow
 from app.facts.repository import InMemoryFacts, fact_of
 from app.learners.models import LearnerRow
@@ -40,7 +41,9 @@ class AppointmentRepository(Protocol):
         """Writes it, in place of an earlier version and of the one of its sort that
         is still to come. False: the id is another learner's."""
 
-    async def delete(self, learner_id: UUID, appointment_id: UUID) -> bool: ...
+    async def delete(self, learner_id: UUID, appointment_id: UUID) -> bool:
+        """Whether there was one of theirs. Whatever could still name it to the tutor
+        goes with it (app/facts/forget.py)."""
 
 
 def _over(now: datetime):
@@ -126,7 +129,8 @@ class SqlAppointments:
 
     async def delete(self, learner_id: UUID, appointment_id: UUID) -> bool:
         async with self._sessions() as db, db.begin():
-            return await db.scalar(delete_statement(learner_id, appointment_id)) is not None
+            return await delete_for_good(db, learner_id,
+                                         delete_statement(learner_id, appointment_id))
 
 
 class InMemoryAppointments:
@@ -155,7 +159,7 @@ class InMemoryAppointments:
         for old in await self.of(learner_id, now):
             same_sort = old.situation.letter == appointment.situation.letter
             if old.id == appointment.id or (same_sort and old.over_at > now):
-                await self.delete(learner_id, old.id)
+                del self.rows[old.id], self.facts.rows[old.fact.id]  # (they deleted nothing)
         self.facts.add(learner_id, appointment.fact)
         self.rows[appointment.id] = (learner_id, appointment)
         return True

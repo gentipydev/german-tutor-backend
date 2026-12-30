@@ -6,11 +6,12 @@ Vocabulary, grammar and recurring mistakes come later, with the
 post-session analyzer that fills them in."""
 
 import re
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from enum import StrEnum
 from functools import cache
-from typing import Annotated, Literal, Self
+from typing import Annotated, Any, Literal, Self
 from uuid import UUID
 from zoneinfo import available_timezones
 
@@ -497,6 +498,27 @@ CALL_EARLY = timedelta(minutes=30)
 # beside the level they gave themselves.
 SPOKE_AT = "They spoke at about {level} today."
 _SPOKE_AT = re.compile(re.escape(SPOKE_AT).replace(r"\{level\}", "([ABC][0-2])"))
+LEVEL_ALONE = f"({_SPOKE_AT.pattern})"  # as Postgres' `substring` reads it: all of it
+
+
+def level_alone(notes: str | None) -> str:
+    """Of his notes only how well they spoke: nothing of what they told."""
+    found = _SPOKE_AT.search(notes or "")
+    return found[0] if found else ""
+
+
+# When they last deleted something the tutor knew of their life (app/facts/forget.py): it
+# stands beside their other edits, in `learners.edited_at`.
+DELETED = "facts"
+
+
+def deleted_since(edited_at: Mapping[str, Any], since: datetime | None) -> bool:
+    """Whether that was after `since`: then a conversation that began there may be about
+    the thing, and he notes nothing of it. `edited_at`: also as the database has it."""
+    at = edited_at.get(DELETED)
+    if at is None or since is None:
+        return False
+    return (at if isinstance(at, datetime) else datetime.fromisoformat(at)) >= since
 
 
 @dataclass(frozen=True)
@@ -528,6 +550,11 @@ class History:
         """The level they spoke at last time; None: the notes don't say."""
         found = _SPOKE_AT.search(self.last_notes or "")
         return CefrLevel(found[1]) if found and found[1] in list(CefrLevel) else None
+
+    @property
+    def says_more(self) -> bool:
+        """Whether his notes say more than that level."""
+        return bool(_SPOKE_AT.sub("", self.last_notes or "").strip())
 
     def with_tutor(self, tutor: Tutor) -> int:
         """How many conversations they have had with this tutor."""

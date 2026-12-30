@@ -14,8 +14,10 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.db import get_sessionmaker, read_only
+from app.facts.forget import delete_for_good
 from app.facts.models import Fact, LearnerFactRow
 from app.learners.models import LearnerRow
+from app.learners.schemas import DELETED, deleted_since
 
 log = logging.getLogger(__name__)
 
@@ -30,15 +32,17 @@ class FactRepository(Protocol):
         """What is known of them, the newest first."""
 
     async def delete(self, learner_id: UUID, fact_id: UUID) -> bool:
-        """Whether there was one of theirs. Its appointment goes with it."""
+        """Whether there was one of theirs. Its appointment goes with it, and whatever
+        could still name it to him (app/facts/forget.py)."""
 
     async def asked(self, learner_id: UUID, fact_id: UUID, now: datetime) -> None:
         """The tutor has asked about it; the first time counts."""
 
     async def learn(self, learner_id: UUID, new: Sequence[Fact],
-                    replaced: Collection[UUID] = ()) -> None:
+                    replaced: Collection[UUID] = (), since: datetime | None = None) -> None:
         """Keeps `new`, in place of `replaced`, and of the oldest when it gets
-        too much. Never touches an appointment."""
+        too much. Never touches an appointment. `since`: when the conversation began
+        that it comes from; nothing is kept if they have deleted something since."""
 
     async def forget_expired(self, now: datetime) -> int: ...
 
@@ -96,19 +100,21 @@ class SqlFacts:
 
     async def delete(self, learner_id: UUID, fact_id: UUID) -> bool:
         async with self._sessions() as db, db.begin():
-            return await db.scalar(delete_statement(learner_id, fact_id)) is not None
+            return await delete_for_good(db, learner_id, delete_statement(learner_id, fact_id))
 
     async def asked(self, learner_id: UUID, fact_id: UUID, now: datetime) -> None:
         async with self._sessions() as db, db.begin():
             await db.execute(asked_statement(learner_id, fact_id, now))
 
     async def learn(self, learner_id: UUID, new: Sequence[Fact],
-                    replaced: Collection[UUID] = ()) -> None:
+                    replaced: Collection[UUID] = (), since: datetime | None = None) -> None:
         async with self._sessions() as db, db.begin():
             # One of the learner's writes after the other. (Their account may be
             # gone by now: then there is nobody to remember anything of.)
-            if await db.scalar(select(LearnerRow.id).where(LearnerRow.id == learner_id)
-                               .with_for_update(key_share=True)) is None:
+            edited_at = await db.scalar(
+                select(LearnerRow.edited_at).where(LearnerRow.id == learner_id)
+                .with_for_update(key_share=True))
+            if edited_at is None or deleted_since(edited_at, since):
                 return
             if replaced:
                 await db.execute(replaced_statement(learner_id, replaced))
@@ -129,6 +135,7 @@ class InMemoryFacts:
 
     def __init__(self) -> None:
         self.rows: dict[UUID, tuple[UUID, Fact]] = {}
+        self.edited: dict[UUID, dict[str, datetime]] = {}  # when they deleted one
 
     def add(self, learner_id: UUID, *facts: Fact) -> None:
         for fact in facts:
@@ -142,6 +149,7 @@ class InMemoryFacts:
         if self.rows.get(fact_id, (None,))[0] != learner_id:
             return False
         del self.rows[fact_id]
+        self.edited[learner_id] = {DELETED: datetime.now(UTC)}
         return True
 
     async def asked(self, learner_id: UUID, fact_id: UUID, now: datetime) -> None:
@@ -150,7 +158,10 @@ class InMemoryFacts:
             self.rows[fact_id] = (who, replace(fact, asked_at=fact.asked_at or now))
 
     async def learn(self, learner_id: UUID, new: Sequence[Fact],
-                    replaced: Collection[UUID] = ()) -> None:
+                    replaced: Collection[UUID] = (), since: datetime | None = None) -> None:
+        if deleted_since(self.edited.get(learner_id, {}), since):
+            return
+
         def told() -> list[Fact]:
             mine = [f for who, f in self.rows.values()
                     if who == learner_id and f.kind != "appointment"]

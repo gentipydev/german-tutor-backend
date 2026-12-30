@@ -34,7 +34,7 @@ from app.brain.models import LearnerMistakeRow, LearnerWordRow, SessionFindingRo
 from app.core.db import get_sessionmaker
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.learners.models import LearnerRow
-from app.learners.schemas import CefrLevel, Learner
+from app.learners.schemas import CefrLevel, Learner, deleted_since, level_alone
 from app.say_again.models import Sentence
 from app.say_again.repository import add_statement, brought_back_statement
 from app.sessions.allowance import Mode
@@ -124,6 +124,11 @@ class ReviewResult:
     clean_lines: list[dict[str, Any]] | None = None
     # The learner's own sentences to say again (app/say_again/).
     sentences: list[Sentence] = field(default_factory=list)
+
+    def without_notes(self) -> "ReviewResult":
+        """As it is kept when they have deleted something he knew since the conversation
+        began (app/facts/forget.py): he remembers nothing of it but how well they spoke."""
+        return replace(self, summary="", notes=level_alone(self.notes))
 
 
 def tally(findings: list[StoredFinding]) -> tuple[
@@ -544,6 +549,9 @@ class SqlMemoryRepository:
             )).first()
             if owned is None:
                 return False
+            if deleted_since(await db.scalar(select(LearnerRow.edited_at).where(
+                    LearnerRow.id == learner_id)) or {}, owned.started_at):
+                result = result.without_notes()
             if result.rejected:
                 await db.execute(
                     update(SessionFindingRow)
@@ -843,6 +851,8 @@ class InMemoryMemories:
         r = self.reviews[session_id]
         if r["status"] != "running" or r["attempts"] != attempt:
             return False
+        if deleted_since(r["learner"].edited_at, r["started_at"]):
+            result = result.without_notes()
         rows = self.findings.get(session_id, [])
         rows[:] = [replace(f, rejected=True) if f.id in result.rejected else
                    replace(f, payload=_reviewed(f.id, f.payload, result)) for f in rows]

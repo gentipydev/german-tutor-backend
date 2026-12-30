@@ -125,7 +125,7 @@ class FactsExtra(Extra):
         new = await learn(self._model(settings), settings, learner, session.turns, known,
                           session.started_at or now, now, session.tutor)
         if new.facts:
-            await facts.learn(learner.id, new.facts, new.replaced)
+            await facts.learn(learner.id, new.facts, new.replaced, since=session.started_at)
             log.info("%d facts kept of a conversation, %d replaced", len(new.facts),
                      len(new.replaced))
 
