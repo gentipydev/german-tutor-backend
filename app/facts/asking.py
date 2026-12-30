@@ -1,6 +1,8 @@
-"""The tutor opens a conversation with a question about one fact. It counts as asked
-once he has spoken and they have said something: hanging up at once doesn't lose
-it, and after that he never asks again, whatever they answered."""
+"""The tutor opens a conversation with a question of ours: about a fact, or about an
+appointment that is over. It counts as asked once his words were the question
+(`is_asked`) and they have said something. So hanging up at once doesn't lose it, nor
+does cutting in on his "Hallo"; and after that he never asks again, whatever they
+answered."""
 
 import json
 from collections.abc import Callable
@@ -19,12 +21,11 @@ _TUTOR = '"session.output_transcript.delta"'
 
 
 class Asking:
-    """A `BrainPart` (app/live/extras.py). `on_asked`, `on_answered`: what a feature
-    counts of it."""
+    """A `BrainPart` (app/live/extras.py). `is_asked`: whether his last words are the
+    question. `on_asked`, `on_answered`: what a feature counts of it."""
 
     def __init__(self, learner_id: UUID, fact_id: UUID, facts: FactRepository,
-                 now: Callable[[], datetime],
-                 is_asked: Callable[[str], bool] = bool,
+                 now: Callable[[], datetime], is_asked: Callable[[str], bool],
                  on_asked: Callable[[], None] = lambda: None,
                  on_answered: Callable[[], None] = lambda: None) -> None:
         self._learner_id, self._fact_id, self._facts, self._now = learner_id, fact_id, facts, now

@@ -70,7 +70,10 @@ class FactsExtra(Extra):
         found = m.brought(self)
         if not isinstance(found, Found):
             return ""
-        return lines([f for f in found.facts if f is not found.to_ask], m.learner, m.now)
+        # What he opens with stands in his first turn. (Not every time: the appointment may
+        # ask first, and then he knows it from here.)
+        said = found.to_ask if found.asks else None
+        return lines([f for f in found.facts if f is not said], m.learner, m.now)
 
     def opening(self, m: Moment) -> str | None:
         found = m.brought(self)
@@ -84,7 +87,9 @@ class FactsExtra(Extra):
         found = m.brought(self)
         if not isinstance(found, Found) or found.to_ask is None or not found.asks:
             return None
-        return Asking(m.learner.id, found.to_ask.id, self._facts(), self._now)
+        # (He asks in his own words: any question of his is it.)
+        return Asking(m.learner.id, found.to_ask.id, self._facts(), self._now,
+                      lambda said: "?" in said)
 
     async def after(self, session: "SessionForReview", result: "ReviewResult") -> None:
         if session.mode not in ("free", "text") or session.rehearsal:
