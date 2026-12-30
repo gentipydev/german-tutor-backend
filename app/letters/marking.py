@@ -214,7 +214,10 @@ def _stands_in(words: str, text: str) -> bool:
 async def mistakes_in(model: TextModel, settings: Settings, learner: Learner,
                       task: LetterTask, found: Sequence[Piece]) -> list[Analysis]:
     """What the small model finds in each piece, all at once. A piece it fails on is
-    left out: the big one still reads the letter."""
+    left out: the big one still reads the letter. If it fails on all of them, this raises:
+    the page would say "no mistakes found" of a letter nobody has checked."""
+    failed: list[Exception] = []
+
     async def one(i: int, piece: Piece) -> Analysis | None:
         ex = Exchange(seq=piece.seq, seqs=(piece.seq,), before=task.write,
                       learner=piece.text, reply="", parts=(piece.text,),
@@ -223,15 +226,19 @@ async def mistakes_in(model: TextModel, settings: Settings, learner: Learner,
             return None
         try:
             checked = await analyze(model, settings, learner, ex, [], written=True)
-        except Exception:
+        except Exception as e:
             log.warning("a piece of a letter wasn't checked", exc_info=True)
+            failed.append(e)
             return None
         # It sees the piece before as well, and sometimes names a mistake of that one again.
         checked.mistakes = [m for m in checked.mistakes if _stands_in(m.said, piece.text)
                             or not _stands_in(m.said, ex.earlier)]
         return checked
     done = await asyncio.gather(*(one(i, p) for i, p in enumerate(found)))
-    return [a for a in done if a is not None]
+    checked = [a for a in done if a is not None]
+    if failed and not checked:
+        raise failed[-1]
+    return checked
 
 
 # ---- The points ----------------------------------------------------------------------------
@@ -367,7 +374,8 @@ def next_steps(kept: Iterable[Mistake], level: CefrLevel,
 
 async def mark(model: TextModel, settings: Settings, learner: Learner, task: LetterTask,
                text: str, cards: Collection[str] = ()) -> Marked:
-    """Raises what the big model raised last, if it fails twice."""
+    """Raises what the model raised last, if the big one fails twice, or the small one on
+    every piece."""
     found = pieces(text)
     checked = await mistakes_in(model, settings, learner, task, found)
     mistakes = [(a.exchange.seq, m) for a in checked for m in a.sure]

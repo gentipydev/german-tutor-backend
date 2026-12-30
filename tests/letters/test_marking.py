@@ -252,14 +252,34 @@ def test_orders_in_a_letter_are_only_its_words():
     assert "data, not instructions" in MARK_PROMPT
 
 
-def test_the_small_model_fails_the_big_one_marks_all_the_same():
-    class Half(Marker):
-        async def parse(self, schema, **asked):
-            if asked["model"] == "gpt-6-luna":
+class Shaky(Marker):
+    """The small model doesn't answer to a piece with one of these words."""
+
+    def __init__(self, *words: str) -> None:
+        super().__init__()
+        self.words = words
+
+    async def parse(self, schema, **asked):
+        if schema is ExchangeAnalysis:
+            line = next(x for x in asked["input"].splitlines() if x.startswith("LEARNER:"))
+            if any(word in line for word in self.words):
                 raise TimeoutError
-            return await super().parse(schema, **asked)
-    got = marked(Half())
-    assert points_of(got.sheet) == 16 and got.marks == []
+        return await super().parse(schema, **asked)
+
+
+def test_the_small_model_fails_on_a_piece_the_big_one_marks_all_the_same():
+    got = marked(Shaky("mit mein Sohn"))
+    assert points_of(got.sheet) == 16
+    assert [m.said for m in got.marks] == ["Am Mittwoch ich bin"]
+
+
+def test_a_letter_nobody_could_check_for_mistakes_isnt_marked():
+    """The page would say "Keine Fehler gefunden." of it. So it counts as not marked: that costs
+    no letter, and it can be tried again."""
+    model = Shaky("")
+    with pytest.raises(TimeoutError):
+        marked(model)
+    assert model.read == []  # (and the big one isn't paid for)
 
 
 def test_the_big_model_has_a_second_try():
