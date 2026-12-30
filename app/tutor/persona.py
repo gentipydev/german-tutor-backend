@@ -111,6 +111,14 @@ _ADAPT = (
     "get lost, go a step back down, but never below what they have just said by "
     "themselves. Never practise what they can already say.")
 
+# In writing. Told the same as for a call, she wrote to a learner at A1 in long sentences
+# (2026-12-30): they had spoken at A2 last time, and their first right sentence was enough
+# to go "one step up at once".
+_ADAPT_WRITING = (
+    "Then go by what they write, not by the label. When several of their messages are "
+    "clearly above it, or they say that it is too easy, go one step up. When they don't "
+    "understand you, go a step back down.")
+
 _GOALS = {
     Goal.TRAVEL: "travel",
     Goal.EXAM: "passing an exam",
@@ -377,7 +385,8 @@ def written_for(learner: Learner, script: str, history: History = History(),
     m = Moment(learner, history, memory, call or CallSpec("text"), tutor,
                now or datetime.now(UTC))
     parts = [_who(tutor),
-             _about(learner, now, start=starts_at(learner, history), history=history),
+             _about(learner, now, start=writes_at(learner, history), history=history,
+                    adapt=_ADAPT_WRITING),
              _memory(memory, learner), _continuity(history, now, tutor),
              *_sections([e for e in extras if not e.private], m), script]
     return "\n".join(p for p in parts if p)
@@ -680,8 +689,15 @@ def starts_at(learner: Learner, history: History) -> CefrLevel:
     return levels[max(own - 1, min(spoke, own + 1))]
 
 
+def writes_at(learner: Learner, history: History) -> CefrLevel:
+    """The level he begins with in writing: never above their own. Nobody hears that they
+    are lost there, and says it more simply."""
+    return min(learner.level, starts_at(learner, history), key=list(CefrLevel).index)
+
+
 def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
-           start: CefrLevel | None = None, history: History = History()) -> str:
+           start: CefrLevel | None = None, history: History = History(),
+           adapt: str = _ADAPT) -> str:
     start = start or learner.level
     lines = ["About the learner:"]
     formal = learner.address == Address.SIE
@@ -703,8 +719,8 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
     else:
         simple = _SIMPLE if start in (CefrLevel.A0, CefrLevel.A1) else ""
         how = (f"Keep your German at this level{simple}." if mission else
-               f"Start there{simple}. {_ADAPT}" if start == learner.level else
-               f"Last time they spoke more like {start}: start there{simple}. {_ADAPT}")
+               f"Start there{simple}. {adapt}" if start == learner.level else
+               f"Last time they spoke more like {start}: start there{simple}. {adapt}")
         lines.append(
             f"- Their level is {learner.level} ({_level('CEFR', learner)}). {how}"
         )

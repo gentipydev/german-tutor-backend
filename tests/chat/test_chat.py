@@ -26,6 +26,7 @@ from app.chat.script import (
 from app.core.config import get_settings
 from app.core.idempotency import Idem
 from app.learners.schemas import (
+    SPOKE_AT,
     Address,
     CefrLevel,
     Corrections,
@@ -37,6 +38,7 @@ from app.learners.schemas import (
 )
 from app.main import app
 from app.sessions.allowance import InMemoryCallLog, LoggedCall
+from app.tutor.persona import writes_at
 from app.tutor.registry import EMMA, NICO, TutorId, tutor_of_prompt
 from tests.chat.conftest import FakeWriter, events_of, mistake, phone_of
 from tests.conftest import settings
@@ -462,6 +464,7 @@ def test_the_prompt_for_writing():
     assert tutor_of_prompt(prompt) is NICO and prompt.startswith(NICO.opening)
     assert tutor_of_prompt(prompt_for(learner(), History(), None, at, EMMA)) is EMMA
     assert "Write simple German" in prompt and "in Turkish in brackets" in " ".join(prompt.split())
+    assert "explain it in Turkish, not in German, in one or two" in " ".join(prompt.split())
     assert "Friday, 25 December 2026" in prompt  # on the learner's clock
     assert "Ask about the key." in prompt and "Call them Mia." in prompt
     for spoken in ("Interruption policy", "Backchannel", "Speak slowly", "Delegat"):
@@ -471,6 +474,56 @@ def test_the_prompt_for_writing():
     stuck = Preferences(explanation_amount=ExplanationAmount.WHEN_STUCK)
     assert "only when they are stuck" in prompt_for(learner(preferences=stuck), History(), None, at)
     assert "{" not in prompt
+
+
+def spoke_at(level: str) -> History:
+    return History(sessions=2, last_notes=(
+        "Ask about her move to Graz. Practise word order in sentences with dass. Bring back "
+        f"Umzug. {SPOKE_AT.format(level=level)}"))
+
+
+@pytest.mark.parametrize("own, spoke, writes", [
+    ("A1", None, "A1"), ("A1", "A2", "A1"), ("A1", "C1", "A1"), ("A0", "A1", "A0"),
+    ("A2", "A1", "A1"), ("B1", "A2", "A2"), ("B1", "B2", "B1"), ("C2", "C2", "C2")])
+def test_in_writing_he_never_begins_above_their_own_level(own, spoke, writes):
+    """A learner at A1 who had spoken at A2 was written to in long sentences, with two
+    questions in one (2026-12-30): the rule for a call had begun one step up, and gone on."""
+    mia = learner(level=CefrLevel(own))
+    history = spoke_at(spoke) if spoke else History()
+    assert writes_at(mia, history) == writes
+    prompt = " ".join(prompt_for(mia, history, None, NOW).split())
+    assert (f"Last time they spoke more like {writes}: start there" in prompt) == (own != writes)
+    assert "go by what you hear" not in prompt and "one step up at once" not in prompt
+    if own != "A0":  # (whose line says it in its own words)
+        assert "go by what they write" in prompt
+        assert "they say that it is too easy, go one step up" in prompt
+    beginner = "Each is a single main clause of at most eight everyday words"
+    assert (beginner in prompt) == (writes in ("A0", "A1"))
+
+
+@pytest.mark.parametrize("own, spoke, kept", [
+    ("A1", "A2", False), ("A1", "B1", False), ("A0", "A1", False),  # harder than he writes
+    ("A1", "A1", True), ("A2", "A1", True), ("A1", "A0", True),  # that talk was no harder
+    ("A2", "B1", True), ("B1", "B2", True)])  # no beginner
+def test_a_harder_talks_exercises_stay_out_of_a_beginners_chat(own, spoke, kept):
+    """Told to write in main clauses alone, she still wrote "Ich finde, dass": the notes of
+    the last call had asked for it (tried with the real model, 2026-12-30)."""
+    prompt = prompt_for(learner(level=CefrLevel(own)), spoke_at(spoke), None, NOW)
+    assert "Ask about her move to Graz." in prompt and "Bring back Umzug." in prompt
+    assert ("dass" in prompt) == ("They spoke at about" in prompt) == kept
+
+
+def test_notes_that_were_all_exercise_leave_none():
+    only = History(sessions=2, last_notes=f"Practise dass. {SPOKE_AT.format(level='A2')}")
+    prompt = prompt_for(learner(level=CefrLevel.A1), only, None, NOW)
+    assert "talked 2 times" in prompt and "notes from last time" not in prompt
+
+
+@pytest.mark.parametrize("level", list(CefrLevel))
+def test_one_message_asks_one_thing(level):
+    prompt = prompt_for(learner(level=level), History(), None, NOW)
+    assert 'Ask one thing in it, never two joined with "und".' in " ".join(prompt.split())
+    assert "{" not in prompt and "\n\n- " not in prompt
 
 
 def test_a_long_conversation_is_read_from_a_steady_place():
