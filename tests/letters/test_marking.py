@@ -5,6 +5,7 @@ import re
 
 import pytest
 
+from app.brain.analyzer import ExchangeAnalysis
 from app.core.config import Settings
 from app.learners.schemas import CefrLevel, Learner
 from app.letters.marking import (
@@ -172,6 +173,24 @@ def test_the_mistakes_are_where_they_stand_in_the_letter():
     assert {k: [e.said for e in v] for k, v in got.slips.items()} == {
         "case.dative_preposition": ["mit mein Sohn"],
         "word_order.verb_second": ["Am Mittwoch ich bin"]}
+
+
+def test_a_mistake_of_the_piece_before_is_no_second_one():
+    """The small model reads the piece before, too, and sometimes names its mistakes again
+    (3 of 82, 30 December): they were marked twice and practised twice."""
+    class Again(Marker):
+        named = 0
+
+        async def parse(self, schema, **asked):
+            got = await super().parse(schema, **asked)
+            if schema is ExchangeAnalysis:
+                got.value.mistakes = [s for s in self.slips if s.said in asked["input"]]
+                self.named += len(got.value.mistakes)
+            return got
+    once, model = marked(Marker()), Again()
+    twice = marked(model)
+    assert model.named > len(once.marks) == 2
+    assert (twice.marks, twice.slips) == (once.marks, once.slips)
 
 
 def test_a_finding_the_big_model_takes_back_is_gone():

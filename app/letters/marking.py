@@ -197,6 +197,10 @@ def pieces(text: str) -> list[Piece]:
     return [replace(p, seq=i) for i, p in enumerate(p for p in out if p.text.strip())]
 
 
+def _stands_in(words: str, text: str) -> bool:
+    return locate(words, [TurnRow(0, "learner", text)]) is not None
+
+
 async def mistakes_in(model: TextModel, settings: Settings, learner: Learner,
                       task: LetterTask, found: Sequence[Piece]) -> list[Analysis]:
     """What the small model finds in each piece, all at once. A piece it fails on is
@@ -208,10 +212,14 @@ async def mistakes_in(model: TextModel, settings: Settings, learner: Learner,
         if not ex.worth_analysing:
             return None
         try:
-            return await analyze(model, settings, learner, ex, [], written=True)
+            checked = await analyze(model, settings, learner, ex, [], written=True)
         except Exception:
             log.warning("a piece of a letter wasn't checked", exc_info=True)
             return None
+        # It sees the piece before as well, and sometimes names a mistake of that one again.
+        checked.mistakes = [m for m in checked.mistakes if _stands_in(m.said, piece.text)
+                            or not _stands_in(m.said, ex.earlier)]
+        return checked
     done = await asyncio.gather(*(one(i, p) for i, p in enumerate(found)))
     return [a for a in done if a is not None]
 
