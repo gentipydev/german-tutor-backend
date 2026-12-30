@@ -13,7 +13,7 @@ from app.facts.models import PLAN_KEPT, new_fact
 from app.learners.schemas import CefrLevel, Learner
 from tests.conftest import FakeTextModel, settings
 from tests.facts.talks import TALKED, fact, turns
-from tests.facts.test_facts import FORBIDDEN, HARMLESS
+from tests.facts.test_facts import EVERYDAY, FORBIDDEN, HARMLESS
 
 MIA = Learner(id=uuid4(), display_name="Mia", level=CefrLevel.A2, native_language="uk",
               timezone="Europe/Berlin")
@@ -56,7 +56,7 @@ def test_the_model_sees_data_and_no_more():
     assert "Mia" not in sent["input"] + sent["instructions"]
 
 
-@pytest.mark.parametrize("private", FORBIDDEN)
+@pytest.mark.parametrize("private", [*FORBIDDEN, *EVERYDAY])
 def test_what_is_private_never_reaches_the_model(private):
     said = turns("T: Was gibt es Neues?", f"L: {private}", "T: Erzähl mir mehr davon!",
                  "L: Und ich koche gern.", "T: Was denn?", "L: Am liebsten Suppe.")
@@ -65,12 +65,21 @@ def test_what_is_private_never_reaches_the_model(private):
     assert "Ich koche gern" not in private and "Und ich koche gern." in shown
 
 
-@pytest.mark.parametrize("private", FORBIDDEN)
+@pytest.mark.parametrize("private", [*FORBIDDEN, *EVERYDAY])
 def test_what_is_private_never_comes_back_from_it(private):
     # A model that writes it all the same, as every kind of fact.
     for kind in ("plan", "people", "work", "home", "likes"):
         day = SATURDAY if kind == "plan" else None
         assert learned(fact(kind, private, 1, day)).facts == ()
+
+
+def test_what_cannot_be_checked_is_not_read():
+    """The words above are German: a line in another script says nothing to them."""
+    said = turns("T: Was gibt es Neues?", "L: У мене болить спина.", "T: Oh nein! Seit wann?",
+                 "L: Und ich koche gern.", "T: Was denn?", "L: Am liebsten Борщ.")
+    shown = prompt_input(may_be_read(said), [], SATURDAY)
+    assert "спина" not in shown and "Seit wann" not in shown and "Борщ" not in shown
+    assert "Und ich koche gern." in shown
 
 
 def test_the_harmless_ones_come_through():

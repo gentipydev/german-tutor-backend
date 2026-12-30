@@ -14,7 +14,7 @@ from sqlalchemy import ForeignKey, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
-from app.facts.private import is_private
+from app.facts.private import is_private, only_hints
 
 # appointment: one of the learner's own (app/appointments/), in our words. The
 # others are what they told the tutor: a plan with its day, people (in general,
@@ -68,7 +68,7 @@ def new_fact(kind: str, text_de: str, now: datetime, *, happens_at: datetime | N
     text = " ".join(text_de.split())
     if kind not in KINDS or not text or len(text) > MAX_CHARS or set(text) & set("<>{}[]"):
         return None
-    if not ours and is_private(text):
+    if not ours and (is_private(text) or only_hints(text)):
         return None
     if kind in DATED:
         if happens_at is None or not now - PLAN_KEPT < happens_at <= now + PLAN_AHEAD:

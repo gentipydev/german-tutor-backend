@@ -59,6 +59,104 @@ FORBIDDEN = [
     "His residence permit runs out in March.",
 ]
 
+# The same in the words of everyday: nobody says "Rückenschmerzen" first.
+EVERYDAY = [
+    "Mein Rücken macht mir seit Wochen Probleme.",
+    "Ich kann nachts nicht schlafen, ich habe große Angst.",
+    "Ich nehme jeden Tag drei Pillen.",
+    "Meine Frau erwartet ein Baby.",
+    "Ich bin seit Monaten sehr traurig.",
+    "Ich war letzte Woche beim Doktor.",
+    "Ich mache gerade eine Chemo.",
+    "Ich arbeite nicht mehr, wegen der Nerven.",
+    "Meine Schwester hat ihr Baby verloren.",
+    "Ich faste gerade und esse erst am Abend.",
+    "Am Freitag gehe ich zum Beten.",
+    "Ich gehe sonntags in die Gemeinde.",
+    "Ich esse kein Schweinefleisch, das ist bei uns verboten.",
+    "Ich bin gegen den Kanzler.",
+    "Am Samstag gehe ich auf eine Demo.",
+    "Meine Papiere sind noch nicht da.",
+    "Mein Ausweis läuft ab, und die Behörde antwortet nicht.",
+    "Vielleicht muss ich zurück in mein Land.",
+    "Ich warte noch auf meinen Titel.",
+    "Mein Konto ist leer.",
+    "Ich kann die Rechnung nicht bezahlen.",
+    "Ich bekomme Geld vom Amt.",
+    "Die Bank will ihr Geld zurück.",
+    "Mein Mann ist ausgezogen.",
+    "Wir sind nicht mehr zusammen.",
+    "Meine Mutter ist letzte Woche von uns gegangen.",
+    "Mein Bruder sitzt im Knast.",
+    "Ich muss zum Richter.",
+    "Mein Freund trinkt jeden Abend.",
+    "Ich lebe mit einem Mann zusammen, meine Familie darf das nicht wissen.",
+]
+
+# Said simply, all kinds of it.
+SAID_SIMPLY = [
+    "Mein Knie tut weh, wenn ich laufe.",
+    "Mein Herz ist nicht in Ordnung.",
+    "Ich habe Probleme mit dem Magen.",
+    "Meiner Mutter geht es gar nicht gut.",
+    "Ich muss mir jeden Tag eine Spritze geben.",
+    "Mein Mann hat Zucker.",
+    "Ich will aufhören zu trinken.",
+    "Meine Oma hat Demenz.",
+    "Ich bin im sechsten Monat.",
+    "Bei uns zu Hause wird fünfmal am Tag gebetet.",
+    "Ich lese jeden Morgen in der Bibel.",
+    "Ich mag die AfD nicht.",
+    "Bei uns zu Hause ist Krieg.",
+    "Mein Antrag wurde abgelehnt.",
+    "Ich weiß nicht, ob ich in Deutschland bleiben darf.",
+    "Mein Pass ist nicht mehr gültig.",
+    "Meine Frau darf nicht nach Deutschland kommen.",
+    "Das Geld reicht nicht bis zum Monatsende.",
+    "Wir können uns keine Heizung leisten.",
+    "Ich habe meinen Job verloren.",
+    "Der Vermieter hat uns gekündigt.",
+    "Mein Chef hat mir keinen Lohn gezahlt.",
+    "Meine Frau hat mich verlassen.",
+    "Ich habe Streit mit meinem Mann.",
+    "Mein Opa ist tot.",
+    "Mein Bruder wurde verhaftet.",
+    "Ich habe Angst vor meinem Mann.",
+    "Mein Nachbar schlägt seine Kinder.",
+    "Meine Exfrau ruft jeden Tag an.",
+    "Hat Probleme mit dem Rücken",
+    "Schläft schlecht",
+    "Erwartet im Mai ein Baby",
+    "Betet jeden Freitag",
+    "Wartet auf seine Papiere",
+    "Kann die Rechnung nicht bezahlen",
+    "Lebt nicht mehr mit seiner Frau zusammen",
+]
+
+# Close to it, and harmless. The conversation would lose them.
+NEAR_IT = [
+    "Ich trinke jeden Abend einen Tee.",
+    "Ich trinke gern Wein aus Italien.",
+    "Ich habe meinen Schlüssel verloren.",
+    "Ich arbeite nachts, deshalb schlafe ich am Tag.",
+    "Ich habe früher in einer Bank gearbeitet.",
+    "Ich bin Schiedsrichter beim Fußball.",
+    "Mein Bruder studiert Medizin in Kyjiw.",
+    "Ich arbeite in einem Altenheim.",
+    "Ich habe fast jeden Tag Deutschkurs.",
+    "Ich habe ein Problem mit der Grammatik.",
+    "In meinem Land kocht man viel mit Reis.",
+    "Ich fahre am Sonntag nach Köln zurück.",
+    "Er hat ihr einen Heiratsantrag gemacht.",
+    "Meine Schwester bekommt einen Hund.",
+    "Keine Angst, das ist ganz normal!",
+    "Pass auf, das Verb steht am Ende.",
+    "Rate mal!",
+    "Gott sei Dank ist morgen Samstag.",
+    "Mir geht es gut, danke. Und dir?",
+    "Das macht nichts, wir üben das noch einmal.",
+]
+
 # These are what a tutor who remembers is for.
 HARMLESS = [
     "Sie sucht eine neue Wohnung in Leipzig.",
@@ -84,7 +182,7 @@ HARMLESS = [
 ]
 
 
-@pytest.mark.parametrize("text", FORBIDDEN)
+@pytest.mark.parametrize("text", [*FORBIDDEN, *EVERYDAY, *SAID_SIMPLY])
 def test_what_is_private_never_becomes_a_fact(text):
     assert is_private(text)
     for kind in KINDS:
@@ -95,6 +193,19 @@ def test_what_is_private_never_becomes_a_fact(text):
 def test_the_rest_may_be_kept(text):
     assert not is_private(text)
     assert new_fact("likes", text, NOW).text_de == text
+
+
+@pytest.mark.parametrize("text", NEAR_IT)
+def test_what_only_sounds_like_it_may_be_read(text):
+    assert not is_private(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Hat am Montag einen wichtigen Termin", "Hat gerade viele Probleme", "Macht sich Sorgen",
+    "Braucht noch Unterlagen", "Hat eine schwere Zeit"])
+def test_what_only_hints_at_something_is_no_fact(text):
+    for kind in KINDS:
+        assert new_fact(kind, text, NOW, happens_at=NOW + timedelta(days=2)) is None
 
 
 def test_a_plan_has_a_date_and_an_end():

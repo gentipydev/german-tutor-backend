@@ -82,7 +82,8 @@ day); otherwise null.
 
 Never, and not even as a hint that there is something: health, religion, politics, \
 residence status or anything at an office, money trouble, the law, a separation or a \
-death, and other people's private matters.
+death, and other people's private matters; also where they say it in everyday words (a \
+back that hurts, papers that don't come, an empty account). In doubt leave it out.
 Leave out: what the tutor said about himself; what was only an example, an exercise or \
 a joke; their German, their course or their exam; what is known already.
 
@@ -99,10 +100,11 @@ class Learned:
 
 def may_be_read(turns: Sequence[Turn]) -> list[Turn]:
     """The conversation without what is private, and without the line after
-    each such one: the answer to it, or the question about it."""
+    each such one: the answer to it, or the question about it. A line in another
+    script can't be checked, so it isn't read either."""
     out, after_one = [], False
     for t in turns:
-        private = is_private(t.text)
+        private = is_private(t.text) or _OTHER_SCRIPT.search(t.text) is not None
         if not private and not after_one and t.text.strip():
             out.append(t)
         after_one = private
