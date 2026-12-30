@@ -90,34 +90,44 @@ fits_the_task: false only if the letter has nothing, or almost nothing, to do wi
 situation. Otherwise true.
 
 points: each of the four points of the task, in order (number 1 to 4).
-- done: clear if somebody who gets this letter understands what the candidate wants to \
-say about the point; one sentence can be enough. helped if the point is there, but the \
-reader has to guess or add something important. missing if it isn't there, or was \
-misunderstood. The order of the points doesn't matter, and mistakes in the German only \
-count here if they make the meaning unclear.
+- done: clear if the letter says something about the point, directly or indirectly, and \
+somebody who gets it understands what the candidate wants to say. ("Leider" and a reason \
+are an apology, too.) helped if the point is there, but only touched with a word or two, \
+or the reader has to guess or add something important. missing if it isn't there, or if \
+what is there can't be understood. The order of the points doesn't matter, and mistakes \
+in the German only count here if they make the meaning unclear.
 - words: the candidate's own words about it, copied exactly from the letter, one \
 sentence at most. Empty if missing.
 - better: for helped, one natural sentence at B1 that says it clearly. For missing, one \
 such sentence that the letter could have had. Empty for clear.
 
-communication, correctness, vocabulary: for each, decide which level the whole letter \
-shows, then whether it shows it well.
+communication, correctness, vocabulary: for each, the band that fits the whole letter \
+best. They are the exam's five steps, B1 well met (B1_well), B1 met (B1), A2 well met \
+(A2_well), A2 met (A2) and A1; none if there is nothing to judge. A letter can only show \
+what is in it: four or five sentences of a few words each show A1, however clear they are.
 - communication: does it work as a letter to this person? Greeting and ending, polite \
-forms, du or Sie as it fits, and how the sentences hang together. B1: usual phrases for \
-what the writer wants, and short parts joined to a text that reads on. A2: simple \
-requests, information and opinions, sentences joined with und, aber, weil. A1: only \
-greetings and the simplest set phrases, words joined with und or dann.
-- correctness: B1: a generally good command of grammar; there are mistakes, but it stays \
-clear what is meant, and spelling and punctuation are good enough to follow. A2: some \
-simple structures are right, but basic mistakes come again and again (tenses mixed up, \
-verbs that don't match the subject); what is meant is usually clear. A1: only a few \
-simple structures and learnt phrases are right.
-- vocabulary: B1: enough words to write about everyday life, sometimes by describing a \
-thing; mistakes when it gets more complicated. A2: enough for routine, familiar \
-matters, but limited. A1: single words and phrases for concrete things.
-- band: B1_well or B1, A2_well or A2, A1, or none if there is nothing to judge. B1_well \
-is no perfect letter: mistakes are normal at B1. A very short letter can only show what \
-is in it.
+forms, du or Sie as it fits, and how the sentences hang together. B1_well: the usual \
+phrases for what the writer wants, reasons given, a text that reads on. B1: the same, but \
+a phrase doesn't fit, or a place doesn't hang together. A2_well: simple information and \
+requests with a reason or an explanation, joined with words like und, aber, oder, weil or \
+deswegen; greeting and ending are all right. A2: only part of what the writer wants comes \
+across, or hardly anything is joined. A1: only greetings and the simplest set phrases; \
+words or very short sentences side by side, or joined with und or dann.
+- correctness: how far do the mistakes get in the way? B1_well: some mistakes, also in \
+word order after dass or weil, in an article or an ending, but nowhere do they get in \
+the way of understanding. B1: more of them, so that one reads a sentence twice now and \
+then; it stays clear what is meant. A2_well: short sentences are mostly right, but basic \
+mistakes come again and again (tenses mixed up, verbs that don't match the subject, wrong \
+cases); what is meant is usually clear. A2: most sentences have basic mistakes, words are \
+spelled by ear, but one can understand it all. A1: only a few simple structures and \
+learnt phrases are right; some of it can't be understood, or a whole sentence often \
+doesn't come about, words are missing or only stand side by side.
+- vocabulary: B1_well: all that the task asks for is said in words that fit; no limit \
+shows. B1: enough words for it; now and then a way round, or a word that fits less. \
+A2_well: enough for this familiar situation, in simple words. A2: just enough for it, \
+with many words wrong or only nearly right. A1: single words, learnt phrases and short \
+sentences about a few concrete things; the right word is missing even where one can guess \
+it.
 - words: one sentence of the candidate's, copied exactly from the letter, that shows \
 best why you chose this band. For correctness and vocabulary, one that could be better, \
 if there is one.

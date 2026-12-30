@@ -7,7 +7,12 @@ would be sent. All letters are marked at once.
     uv run python scripts/letter_trial.py [--times 2] [--only a2_kurs,b1_laerm]
 
 `--times`: marks each letter so often, to see whether the points stay the same.
-An examiner's file has the same shape: the letter, the task, and four numbers."""
+An examiner's file (`--file`) has the same shape: the letter, the task, and four numbers;
+the task by its id, or written out as in content/letters/dtz.json.
+
+The numbers in our own file are no examiner's. They are our reading of these letters beside
+the three that the exam's public handbook ("Deutsch-Test für Zuwanderer. Prüfungsziele,
+Testbeschreibung", 6.4.1) prints with its examiners' marks: 5, 10 and 20 of 20."""
 
 import argparse
 import asyncio
@@ -22,10 +27,15 @@ from app.core.config import get_settings  # noqa: E402
 from app.learners.schemas import CefrLevel, Learner  # noqa: E402
 from app.letters.marking import MARK_PROMPT, mark, mark_input, pieces  # noqa: E402
 from app.exam.sheet import points_of  # noqa: E402
-from app.letters.tasks import task_of  # noqa: E402
+from app.letters.tasks import LetterTask, task_of  # noqa: E402
 
 SAMPLES = Path(__file__).with_name("letter_samples.json")
 CRITERIA = ("task", "communication", "correctness", "vocabulary")
+
+
+def _task(sample: dict) -> LetterTask:
+    task = sample["task"]
+    return LetterTask(**task) if isinstance(task, dict) else task_of(task)
 
 
 async def run(samples: list[dict], times: int) -> int:
@@ -35,7 +45,7 @@ async def run(samples: list[dict], times: int) -> int:
     async def one(s: dict):
         learner = Learner(id="00000000-0000-4000-8000-000000000001", level=CefrLevel.B1)
         try:
-            return s, await mark(model, settings, learner, task_of(s["task"]), s["text"])
+            return s, await mark(model, settings, learner, _task(s), s["text"])
         except Exception as e:
             return s, e
 
@@ -77,7 +87,7 @@ def main() -> int:
     if not a.dry:
         return asyncio.run(run(samples, a.times))
     for s in samples:
-        asked = mark_input(task_of(s["task"]), s["text"], [])
+        asked = mark_input(_task(s), s["text"], [])
         print(f"{s['id']}: {len(s['text'].split())} words, {len(pieces(s['text']))} pieces, "
               f"about {(len(MARK_PROMPT) + len(asked)) // 4} tokens for the big model")
     return 0

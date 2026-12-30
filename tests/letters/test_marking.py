@@ -162,6 +162,15 @@ def test_the_examiner_goes_by_the_letter_alone():
     assert "Only German counts" in MARK_PROMPT and "a letter in English" in MARK_PROMPT
 
 
+def test_the_examiner_knows_the_five_steps_of_each_criterion():
+    """By their words alone a real model gave the exam's own B1 letter 14 of 20 points, not 20:
+    it counted mistakes that get in nobody's way (30 December)."""
+    for title in ("communication", "correctness", "vocabulary"):
+        [steps] = re.findall(rf"^- {title}: (.*)$", MARK_PROMPT, re.M)
+        assert re.findall(r"\b([AB][12](?:_well)?): ", steps) == [
+            "B1_well", "B1", "A2_well", "A2", "A1"], title
+
+
 def test_the_mistakes_are_where_they_stand_in_the_letter():
     # (The app counts UTF-16: the emoji is two.)
     text = LETTER.replace("Sehr geehrte Frau Berger,", "Liebe Frau Berger 😀,")
