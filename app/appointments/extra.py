@@ -35,7 +35,7 @@ from app.appointments.script import (
     rehearsal,
     to_come,
 )
-from app.facts.asking import Asking
+from app.facts.asking import Asking, asked_first
 from app.facts.repository import FactRepository, get_facts
 from app.learners.schemas import Learner
 from app.live.call import Play
@@ -54,12 +54,15 @@ class Found:
     to_ask: Appointment | None = None
     # He opens with it: written as his first turn is made.
     asks: bool = False
+    # Asked about already.
+    asked: tuple[Appointment, ...] = ()
     # The next appointment and the next call, the sooner one first.
     to_come: tuple[Appointment, ...] = ()
 
 
 class AppointmentsExtra(Extra):
     name = "appointments"
+    private = True
 
     def __init__(self, appointments: Callable[[], AppointmentRepository] = get_appointments,
                  facts: Callable[[], FactRepository] = get_facts,
@@ -79,6 +82,7 @@ class AppointmentsExtra(Extra):
             if a.over_at > now:
                 ahead.setdefault(a.situation.letter, a)
         return Found(to_ask=over[-1] if over else None,  # the latest
+                     asked=tuple(a for a in theirs if a.fact.asked_at is not None),
                      to_come=tuple(ahead.values()))
 
     def play(self, m: Moment, item: str | None) -> Play | None:
@@ -104,8 +108,10 @@ class AppointmentsExtra(Extra):
         if not isinstance(found, Found):
             return ""
         lines = ""
-        if found.asks and m.call.mode == "text":  # (in a call his first turn says it)
-            lines = has_asked(found.to_ask, m.learner, m.now)
+        if m.call.mode == "text":  # (in a call his first turn says it)
+            asked = found.to_ask if found.asks else _first(m, found)
+            if asked is not None:
+                lines = has_asked(asked, m.learner, m.now)
         if found.to_come:
             lines += to_come(found.to_come, m.learner, m.now)
         return lines
@@ -144,3 +150,9 @@ class AppointmentsExtra(Extra):
             lambda: note(me, "appointment.asked", letter=letter),
             lambda: note(me, "appointment.answered", days=(self._now() - a.at).days,
                          letter=letter))
+
+
+def _first(m: Moment, found: Found) -> Appointment | None:
+    """The one his first line of a conversation in writing asked about."""
+    fact = asked_first(m.began, ((a.fact, asks(a)) for a in found.asked))
+    return next((a for a in found.asked if a.fact is fact), None)

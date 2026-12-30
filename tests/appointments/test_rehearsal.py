@@ -261,8 +261,12 @@ def test_the_stored_prompt_has_none_of_its_words(client, repo, model, fake_relay
     assert "Interruption policy:" in kept
     for text in (*(p["de"] for p in a["phrases"]), *a["scene"].values()):
         assert text in told and text not in kept
-    _call(client, "", MIA)  # every other conversation's is kept as it was told
-    assert rows[1]["instructions"] == fake_relay["start"]["session"]["instructions"]
+    # Every other conversation's is kept as it was told, but for the appointment itself:
+    # whoever deletes it has deleted it.
+    _call(client, "", MIA)
+    told, kept = fake_relay["start"]["session"]["instructions"], rows[1]["instructions"]
+    before, _, after = told.partition("They have an appointment ")
+    assert after and kept == before + after.partition("no advice about rights.\n")[2]
 
 
 @pytest.mark.parametrize("address, form", [(None, "Du hast"), (Address.SIE, "Sie haben")])

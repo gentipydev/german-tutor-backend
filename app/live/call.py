@@ -45,6 +45,9 @@ class CallSpec:
     play: Play | None = None
     # How long it may last (the guard ends it then); None: no limit, or not known yet.
     seconds: int | None = None
+    # The lines about the learner's life that his instructions got (`Extra.private`):
+    # noted here as they are written.
+    private: list[str] = field(default_factory=list)
 
     @property
     def scripted(self) -> bool:
@@ -54,6 +57,12 @@ class CallSpec:
     @property
     def mission(self) -> bool:
         return self.mode == "mission"
+
+    @property
+    def not_kept(self) -> list[str]:
+        """What of his instructions the stored prompt goes without."""
+        play = self.play
+        return [*self.private, *([play.instructions] if play and play.private else [])]
 
     @classmethod
     def of(cls, topic: TopicContent | None = None, mission: bool = False,

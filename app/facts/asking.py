@@ -5,19 +5,31 @@ does cutting in on his "Hallo"; and after that he never asks again, whatever the
 answered."""
 
 import json
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import datetime
 from typing import TYPE_CHECKING
 from uuid import UUID
 
+from app.facts.models import Fact
 from app.facts.repository import FactRepository
 
 if TYPE_CHECKING:
     from app.brain.analyzer import Analysis
     from app.brain.session import LiveSessionBrain
+    from app.chat.models import Line
 
 _LEARNER = '"session.input_transcript.delta"'
 _TUTOR = '"session.output_transcript.delta"'
+
+
+def asked_first(began: "Line | None", asked: Iterable[tuple[Fact, str | None]]) -> Fact | None:
+    """What his first line of an open conversation in writing asked about, so that he knows
+    it until its end. `asked`: each fact he has asked about, and how he asks in writing."""
+    if began is None:
+        return None
+    there = [f for f, question in asked if question and question in began.text
+             and f.asked_at is not None and f.asked_at >= began.at]
+    return min(there, key=lambda f: f.asked_at, default=None)
 
 
 class Asking:

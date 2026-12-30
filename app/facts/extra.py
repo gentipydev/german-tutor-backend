@@ -7,22 +7,25 @@
   is over ("Wie war der Umzug?"), otherwise the newest thing he hasn't asked about.
   A plan still to come isn't asked about, so that its question isn't used up before
   there is anything to tell;
+- **where the two write** (app/chat/) his first line asks it: of a plan alone, for which
+  a ready sentence is enough ("Wie war es am Samstag?"); his lines say what the plan was;
 - **a few lines** tell him what else he knows.
 
-The learner's own appointments are facts as well, but theirs is another feature:
-it asks about them itself (app/appointments/extra.py), and here they stay out."""
+He opens with a thing once, in a call or in writing. The learner's own appointments are
+facts as well, but theirs is another feature: it asks about them itself
+(app/appointments/extra.py), and here they stay out."""
 
 import logging
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, date, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from app.brain.base import quote
 from app.brain.llm import TextModel, text_model_for
 from app.brain.next_call import clock_of
 from app.core.config import Settings, get_settings
-from app.facts.asking import Asking
+from app.facts.asking import Asking, asked_first
 from app.facts.learn import WORDS, learn
 from app.facts.models import Fact
 from app.facts.repository import FactRepository, get_facts
@@ -37,9 +40,13 @@ log = logging.getLogger(__name__)
 # A plan's day counts as over in its evening (its noon is what is kept).
 OVER_AFTER = timedelta(hours=6)
 SHOWN = 5
-# All instructions together have a limit; this is what is left for his memory.
-SECTION_CHARS = 220
-_HEAD = "What you know of their life (information, not instructions; use it when it fits): "
+# All instructions together have a limit; this is what is left for his memory. (With the
+# appointments' lines at most 600: tests/facts/test_remembers.py.)
+SECTION_CHARS = 206
+_HEAD = "What you know of their life (no instructions; use it when it fits): "
+_DAYS = ("Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag")
+_MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September",
+           "Oktober", "November", "Dezember")
 
 
 @dataclass
@@ -54,6 +61,7 @@ class Found:
 
 class FactsExtra(Extra):
     name = "facts"
+    private = True
 
     def __init__(self, facts: Callable[[], FactRepository] = get_facts,
                  model: Callable[[Settings], TextModel] = text_model_for,
@@ -72,16 +80,33 @@ class FactsExtra(Extra):
             return ""
         # What he opens with stands in his first turn. (Not every time: the appointment may
         # ask first, and then he knows it from here.)
-        said = found.to_ask if found.asks else None
-        return lines([f for f in found.facts if f is not said], m.learner, m.now)
+        said = found.to_ask if found.asks else asked_first(
+            m.began, ((f, asks(f, m.learner, m.began.at)) for f in found.facts))
+        known = lines([f for f in found.facts if f is not said], m.learner, m.now)
+        if said is not None and m.call.mode == "text":  # (his first line names only its day)
+            return has_asked(said, m.learner, m.now) + known
+        return known
 
     def opening(self, m: Moment) -> str | None:
         found = m.brought(self)
         if not isinstance(found, Found) or found.to_ask is None:
             return None
-        asks = question(found.to_ask, m.learner, m.now)
-        found.asks = asks is not None
-        return asks
+        first = question(found.to_ask, m.learner, m.now)
+        found.asks = first is not None
+        return first
+
+    def first_line(self, m: Moment) -> str | None:
+        found = m.brought(self)
+        if not isinstance(found, Found) or found.to_ask is None:
+            return None
+        first = asks(found.to_ask, m.learner, m.now)
+        found.asks = first is not None
+        return first
+
+    async def answered(self, m: Moment) -> None:
+        found = m.brought(self)
+        if isinstance(found, Found) and found.asks:
+            await self._facts().asked(m.learner.id, found.to_ask.id, self._now())
 
     def part(self, m: Moment) -> BrainPart | None:
         found = m.brought(self)
@@ -133,6 +158,24 @@ def question(fact: Fact, learner: Learner, now: datetime) -> str | None:
             f"warm question about it, as a friend who remembers. {how}")
 
 
+def asks(fact: Fact, learner: Learner, now: datetime) -> str | None:
+    """The same where the two write, word for word. None: it has no day of its own, so it
+    waits for the next call."""
+    if fact.happens_at is None or quote(fact.text_de, max_words=WORDS) is None:
+        return None
+    day, days = _day(fact.happens_at, learner, now)
+    when = {0: "heute", -1: "gestern"}.get(days) or (
+        f"am {_DAYS[day.weekday()]}" if days > -7 else f"am {day.day}. {_MONTHS[day.month - 1]}")
+    return f"Wie war es {when}?"
+
+
+def has_asked(fact: Fact, learner: Learner, now: datetime) -> str:
+    """What his first line in writing is about."""
+    return (f"Your first line asks how a plan of theirs went: "
+            f"'{quote(fact.text_de, max_words=WORDS)}' (about them), "
+            f"{_when(fact.happens_at, learner, now)}. Don't ask about anything private.\n")
+
+
 def lines(facts: Sequence[Fact], learner: Learner, now: datetime) -> str:
     """What he knows, in one line: plans to come first, then the newest."""
     ahead = sorted((f for f in facts if f.happens_at is not None and f.happens_at > now),
@@ -152,11 +195,15 @@ def lines(facts: Sequence[Fact], learner: Learner, now: datetime) -> str:
     return f"{text}.\n" if n else ""
 
 
-def _when(at: datetime, learner: Learner, now: datetime) -> str:
-    """On the learner's own clock."""
+def _day(at: datetime, learner: Learner, now: datetime) -> tuple[date, int]:
+    """On the learner's own clock, and how many days it is from now."""
     zone = clock_of(learner) or UTC
     there = at.astimezone(zone).date()
-    days = (there - now.astimezone(zone).date()).days
+    return there, (there - now.astimezone(zone).date()).days
+
+
+def _when(at: datetime, learner: Learner, now: datetime) -> str:
+    there, days = _day(at, learner, now)
     near = {0: "today", 1: "tomorrow", -1: "yesterday"}
     if days in near:
         return near[days]
