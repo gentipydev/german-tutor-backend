@@ -302,7 +302,7 @@ async def review_session(
     # Outside of the above: the review is written, so whatever happens here, a
     # shutdown too, never gives the session back to be folded a second time.
     for extra in extras:
-        if not is_on(extra.name, settings, data.learner):
+        if not is_on(extra.name, settings):
             continue
         try:
             await extra.after(data, result)

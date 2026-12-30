@@ -123,6 +123,6 @@ async def _brain(settings: Settings) -> tuple[str, str]:
     on = ["checks sentences", "looks things up"]
     if settings.brain_whispers:
         on.append("sends silent notes")
-    features = sorted({*settings.features, *settings.features_early})
+    features = sorted(settings.features)
     return ("ok" if settings.brain_whispers else "look"), (
         f"It {', '.join(on)}. Newer features: {', '.join(features) or 'none'}")

@@ -63,11 +63,11 @@ class Bootstrap(BaseModel):
     features: list[str] | None = Field(None, exclude_if=lambda v: v is None)
 
 
-def features_of(settings: Settings, learner: Learner, can: str | None) -> list[str] | None:
+def features_of(settings: Settings, can: str | None) -> list[str] | None:
     """`can`: what the app asked for; None: it is from before the first of them."""
     if can is None:
         return None
-    return [name for name in sorted(asked_for(can)) if is_on(name, settings, learner)]
+    return [name for name in sorted(asked_for(can)) if is_on(name, settings)]
 
 
 def switches_of(settings: Settings) -> CourseSwitches:
@@ -98,7 +98,7 @@ async def bootstrap(
     body = Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
                      content=await manifest_of(cache, repo, grammar, cards, can),
                      course=switches_of(settings), allowance=allowance,
-                     features=features_of(settings, learner, shows))
+                     features=features_of(settings, shows))
     if can is None:
         return body
     known = catalog()

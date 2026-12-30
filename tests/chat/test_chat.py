@@ -191,7 +191,7 @@ def test_no_words_of_theirs_reach_the_log(mia, model, caplog):
 
 def test_off_means_nothing_of_it_is_there(chat_client, learners, mia, chats):
     answer = mia.told("Hallo!")["done"]["answer"]
-    app.dependency_overrides[get_settings] = lambda: settings()
+    app.dependency_overrides[get_settings] = lambda: settings(features="")
     url = f"/v1/notebook/conversations/{answer['conversation']}/lines/{answer['seq']}/report"
     assert mia.client.post(url, json={"reason": "wrong"},
                            headers=mia.headers).status_code == 404

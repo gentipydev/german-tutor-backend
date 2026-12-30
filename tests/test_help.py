@@ -313,7 +313,7 @@ def test_none_in_an_exam_or_for_an_app_that_cant_show_it():
 
 @pytest.mark.parametrize("on, query, parts", [
     ({"features": ["help"]}, "?can=call,help", 1), ({"features": ["help"]}, "?can_call=1", 0),
-    ({}, "?can=call,help", 0)])
+    ({"features": []}, "?can=call,help", 0)])
 def test_it_is_there_only_while_it_is_on(client, fake_relay, on, query, parts):  # noqa: F811
     app.dependency_overrides[get_settings] = lambda: settings(brain_enabled=True, **on)
     app.dependency_overrides[get_extras] = lambda: [HelpExtra()]
