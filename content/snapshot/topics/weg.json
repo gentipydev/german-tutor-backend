@@ -1,0 +1,513 @@
+{
+ "id": "weg",
+ "level": "A1",
+ "title_de": "Nach dem Weg fragen",
+ "title_en": "Asking the way",
+ "blurb_de": "Den Weg zum Museum finden",
+ "blurb_en": "Finding the way to the museum",
+ "drawing": "weg",
+ "minutes": 4,
+ "course": {
+  "unit": 6,
+  "mission": {
+   "role": {
+    "f": "Passantin",
+    "m": "Passant",
+    "en": "passer-by"
+   },
+   "opening": {
+    "f": "Wir spielen: Du suchst das Museum, und ich bin eine Passantin.",
+    "m": "Wir spielen: Du suchst das Museum, und ich bin ein Passant."
+   },
+   "phrases": [
+    {
+     "de": "Entschuldigung, wie komme ich zum Museum?",
+     "en": "Excuse me, how do I get to the museum?"
+    },
+    {
+     "de": "Bis zur Ampel, gut. Und dann?",
+     "en": "As far as the traffic lights, OK. And then?"
+    },
+    {
+     "de": "Wie lange brauche ich zu Fuß?",
+     "en": "How long does it take on foot?"
+    }
+   ],
+   "situation": {
+    "de": "Du bist neu in der Stadt und suchst das Museum.",
+    "en": "You're new in town and looking for the museum."
+   }
+  }
+ },
+ "row": {
+  "position": 13,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "weg.words.1",
+   "type": "words",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "weg",
+    "level": "A1",
+    "lemmas": [
+     "Ampel",
+     "Brücke",
+     "Kirche",
+     "Museum",
+     "geradeaus",
+     "links",
+     "rechts",
+     "zu Fuß"
+    ]
+   },
+   "data": {
+    "words": [
+     {
+      "de": "Ampel",
+      "en": "traffic lights",
+      "id": "ampel",
+      "pos": "noun",
+      "plural": "Ampeln",
+      "article": "die",
+      "drawing": "traffic_light"
+     },
+     {
+      "de": "Brücke",
+      "en": "bridge",
+      "id": "bruecke",
+      "pos": "noun",
+      "plural": "Brücken",
+      "article": "die",
+      "drawing": "bridge"
+     },
+     {
+      "de": "Kirche",
+      "en": "church",
+      "id": "kirche",
+      "pos": "noun",
+      "plural": "Kirchen",
+      "article": "die",
+      "drawing": "church"
+     },
+     {
+      "de": "Museum",
+      "en": "museum",
+      "id": "museum",
+      "pos": "noun",
+      "plural": "Museen",
+      "article": "das",
+      "drawing": "museum"
+     },
+     {
+      "de": "geradeaus",
+      "en": "straight on",
+      "id": "geradeaus",
+      "pos": "adverb",
+      "drawing": "straight_on",
+      "example": {
+       "de": "Gehen Sie hier geradeaus bis zur Ampel.",
+       "en": "Go straight on here as far as the traffic lights."
+      }
+     },
+     {
+      "de": "links",
+      "en": "left, on the left",
+      "id": "links",
+      "pos": "adverb",
+      "drawing": "left",
+      "example": {
+       "de": "Gehen Sie dort nach links und dann über die Brücke.",
+       "en": "Turn left there and then go over the bridge."
+      }
+     },
+     {
+      "de": "rechts",
+      "en": "right, on the right",
+      "id": "rechts",
+      "pos": "adverb",
+      "drawing": "right",
+      "example": {
+       "de": "Das Museum ist rechts, neben der Kirche.",
+       "en": "The museum is on the right, next to the church."
+      }
+     },
+     {
+      "de": "zu Fuß",
+      "en": "on foot",
+      "id": "zu_fuss",
+      "pos": "phrase",
+      "drawing": "on_foot",
+      "example": {
+       "de": "Wie lange brauche ich zu Fuß?",
+       "en": "How long does it take on foot?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "weg.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "weg",
+    "level": "A1"
+   },
+   "data": {}
+  },
+  {
+   "id": "weg.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "weg",
+    "level": "A1"
+   },
+   "data": {
+    "lines": [
+     {
+      "de": "Hallo! Suchen Sie etwas?",
+      "en": "Hello! Are you looking for something?",
+      "id": "l1",
+      "who": "partner"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, ich bin neu hier. Wie komme ich zum Museum?",
+        "en": "Yes, I'm new here. How do I get to the museum?"
+       },
+       {
+        "de": "Ja, gern! Wann beginnt der Film?",
+        "en": "Yes, I'd love to! When does the film start?"
+       },
+       {
+        "de": "Nein, mein Bruder ist zwölf.",
+        "en": "No, my brother is twelve."
+       }
+      ]
+     },
+     {
+      "de": "Das ist nicht weit. Gehen Sie hier geradeaus bis zur Ampel.",
+      "en": "It isn't far. Go straight on here as far as the traffic lights.",
+      "id": "l3",
+      "who": "partner"
+     },
+     {
+      "de": "Bis zur Ampel, gut. Und dann?",
+      "en": "As far as the traffic lights, OK. And then?",
+      "id": "l4",
+      "who": "learner"
+     },
+     {
+      "de": "Gehen Sie dort nach links und dann über die Brücke.",
+      "en": "Turn left there and then go over the bridge.",
+      "id": "l5",
+      "who": "partner"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Nach links und über die Brücke. Und wo ist das Museum?",
+        "en": "Left and over the bridge. And where is the museum?"
+       },
+       {
+        "de": "Links ist meine Mutter, und rechts bin ich.",
+        "en": "My mother is on the left, and I'm on the right."
+       },
+       {
+        "de": "Am Sonntag machen wir ein Picknick.",
+        "en": "We're having a picnic on Sunday."
+       }
+      ]
+     },
+     {
+      "de": "Das Museum ist rechts, neben der Kirche.",
+      "en": "The museum is on the right, next to the church.",
+      "id": "l7",
+      "who": "partner"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Danke! Wie lange brauche ich zu Fuß?",
+        "en": "Thanks! How long does it take on foot?"
+       },
+       {
+        "de": "Danke! Wie alt ist Ihre Schwester?",
+        "en": "Thanks! How old is your sister?"
+       },
+       {
+        "de": "Danke! Was kostet der Käse?",
+        "en": "Thanks! How much is the cheese?"
+       }
+      ]
+     },
+     {
+      "de": "Nur zehn Minuten. Kommen Sie mit, ich gehe auch ins Museum!",
+      "en": "Only ten minutes. Come with me, I'm going to the museum too!",
+      "id": "l9",
+      "who": "partner"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Oh, super! Vielen Dank für Ihre Hilfe!",
+        "en": "Oh, great! Thank you very much for your help!"
+       },
+       {
+        "de": "Oh nein! Ich trinke keinen Tee.",
+        "en": "Oh no! I don't drink tea."
+       },
+       {
+        "de": "Oh, danke! Ich brauche keine Tüte.",
+        "en": "Oh, thanks! I don't need a bag."
+       }
+      ]
+     }
+    ],
+    "partner": {
+     "de": "Passantin",
+     "en": "Passer-by"
+    }
+   }
+  },
+  {
+   "id": "weg.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "case.dative_preposition"
+   },
+   "data": {
+    "en": "How do I get to the bridge?",
+    "options": [
+     "zur",
+     "zum",
+     "zu"
+    ],
+    "sentence": "Wie komme ich ___ Brücke?"
+   }
+  },
+  {
+   "id": "weg.article.1",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Ampel"
+    ]
+   },
+   "data": {
+    "en": "the traffic lights",
+    "noun": "Ampel",
+    "article": "die"
+   }
+  },
+  {
+   "id": "weg.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.imperative"
+   },
+   "data": {
+    "en": "Turn right here.",
+    "tiles": [
+     "Sie",
+     "hier",
+     "nach"
+    ],
+    "sentence": "Gehen ___ ___ ___ rechts."
+   }
+  },
+  {
+   "id": "weg.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "weg",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Turn left there and then go over the bridge.",
+    "line": "l5",
+    "options": [
+     "Gehen Sie dort nach links und dann über die Brücke.",
+     "Gehen Sie dort nach rechts und dann über die Brücke.",
+     "Gehen Sie dort nach links und dann über die Straße."
+    ]
+   }
+  },
+  {
+   "id": "weg.match.1",
+   "type": "match",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1"
+   },
+   "data": {
+    "pairs": [
+     {
+      "de": "die Brücke",
+      "en": "bridge"
+     },
+     {
+      "de": "die Kirche",
+      "en": "church"
+     },
+     {
+      "de": "geradeaus",
+      "en": "straight on"
+     },
+     {
+      "de": "zu Fuß",
+      "en": "on foot"
+     }
+    ]
+   }
+  },
+  {
+   "id": "weg.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.imperative"
+   },
+   "data": {
+    "en": "It's a very long way on foot. Take the bus!",
+    "options": [
+     "Nehmen",
+     "Nimm",
+     "Nehmt"
+    ],
+    "sentence": "Zu Fuß ist es sehr weit. ___ Sie den Bus!"
+   }
+  },
+  {
+   "id": "weg.article.2",
+   "type": "article",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "gender.noun",
+    "lemmas": [
+     "Museum"
+    ]
+   },
+   "data": {
+    "en": "the museum",
+    "noun": "Museum",
+    "article": "das"
+   }
+  },
+  {
+   "id": "weg.build.2",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "word_order.question"
+   },
+   "data": {
+    "en": "How far is it to the church?",
+    "tiles": [
+     "es",
+     "bis",
+     "zur Kirche"
+    ],
+    "sentence": "Wie weit ist ___ ___ ___?"
+   }
+  },
+  {
+   "id": "weg.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "topic_id": "weg",
+    "level": "A1"
+   },
+   "data": {
+    "en": "Yes, I'm new here. How do I get to the museum?",
+    "line": "l2",
+    "tiles": [
+     "Wie",
+     "komme",
+     "ich"
+    ],
+    "sentence": "Ja, ich bin neu hier. ___ ___ ___ zum Museum?"
+   }
+  },
+  {
+   "id": "weg.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "A1",
+    "pattern_key": "conjugation.imperative"
+   },
+   "data": {
+    "pattern": "conjugation.imperative"
+   }
+  }
+ ]
+}

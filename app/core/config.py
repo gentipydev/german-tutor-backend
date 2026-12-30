@@ -57,7 +57,8 @@ class Settings(BaseSettings):
     # Say it again (app/say_again/): the tutor's own voice reads the learner's
     # corrected sentences after a conversation (one short GPT-Live session,
     # only when an app asks), and what listens to each clip before it counts.
-    # Off: the phone's own voice reads them.
+    # Off: there are none to say (until 2026-12-28 the phone's own voice read
+    # them, and in an older app it still does).
     say_again_voice: bool = True
     transcribe_model: str = "gpt-transcribe"
     # The course (Themen as a course, 2026-12-17). The levels whose learners
@@ -75,8 +76,10 @@ class Settings(BaseSettings):
     # UTC without one), counted over every call (app/sessions/allowance.py);
     # a Sprechzeit's length by level ("A0=180,A1=240,A2=300"; a level not
     # named gets MISSION_SECONDS_OTHER); a free conversation's longest; and
-    # the idle guard (the tutor asks once after IDLE_ASK_SECONDS without a
-    # word from the learner, the call ends after IDLE_END_SECONDS). A call
+    # the idle guard (up to A2 the tutor makes his question easier after
+    # IDLE_HELP_SECONDS without a word from the learner, 0: never; he asks once
+    # whether they are there after IDLE_ASK_SECONDS; the call ends after
+    # IDLE_END_SECONDS). A call
     # is closed warmly CALL_CLOSING_SECONDS before its end, and none starts
     # with less than MIN_CALL_SECONDS left of the week.
     free_weekly_live_seconds: int = Field(600, ge=0)
@@ -84,6 +87,7 @@ class Settings(BaseSettings):
         CefrLevel.A0: 180, CefrLevel.A1: 240, CefrLevel.A2: 300}
     mission_seconds_other: int = Field(300, ge=30)
     free_call_seconds: int = Field(900, ge=30)
+    idle_help_seconds: float = Field(14.0, ge=0)
     idle_ask_seconds: float = Field(30.0, gt=0)
     idle_end_seconds: float = Field(75.0, gt=0)
     call_closing_seconds: float = Field(20.0, ge=0)
@@ -123,6 +127,20 @@ class Settings(BaseSettings):
     # The speaking exams (app/exam/).
     # Our own numbers, and what is bought (app/numbers/, app/shop/).
     # The sound of what a learner said (app/hearing/).
+    # Watching a call while it runs (app/watch/): /watch in a browser, with this
+    # key. Without it nothing is watched, and the page isn't there.
+    watch_key: SecretStr | None = None
+    # Whose calls: those of ADMIN_USER_IDS, or everybody's.
+    watch_everyone: bool = False
+    # A folder that keeps them, with both voices (WATCH_AUDIO); without one, the
+    # last 20 stay in the server's memory.
+    watch_dir: str | None = None
+    watch_audio: bool = True
+    # A small model's opinion on every answer of the tutor's (about 1.5 cents for
+    # ten minutes). It can be switched on the page as well.
+    watch_judge: bool = False
+    # What this server is called on the page.
+    watch_name: str = "the server"
 
     @field_validator("live_voices", mode="before")
     @classmethod
@@ -161,7 +179,8 @@ class Settings(BaseSettings):
             raise ValueError("a Sprechzeit lasts at least 30 seconds")
         return v
 
-    @field_validator("live_ack_delay_ms", "keep_transcripts_days", mode="before")
+    @field_validator("live_ack_delay_ms", "keep_transcripts_days", "watch_key", "watch_dir",
+                     mode="before")
     @classmethod
     def _empty_is_none(cls, v: object) -> object:
         if isinstance(v, str) and not v.strip():

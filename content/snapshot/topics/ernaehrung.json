@@ -1,0 +1,293 @@
+{
+ "id": "ernaehrung",
+ "level": "B2",
+ "title_de": "Weniger Fleisch essen?",
+ "title_en": "Should we eat less meat?",
+ "blurb_de": "Ernährung zwischen Privatsache und Verantwortung",
+ "blurb_en": "What we eat: a private matter or a shared responsibility?",
+ "drawing": "ernaehrung",
+ "minutes": 7,
+ "row": {
+  "position": 37,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "ernaehrung.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "text": "Im Frühjahr hat die Kantine einer Ulmer Maschinenfabrik einen fleischfreien Donnerstag eingeführt. Auf dem Speiseplan standen dann zum Beispiel Linsencurry, Käsespätzle oder Gemüselasagne. Beim Mittagessen gab es bald nur noch ein Thema.\n\nDie Idee kam von Stefan Wirth aus dem Lager. Die Fleischproduktion belaste die Umwelt, sagt er, weil sie so viel Wasser und Fläche brauche, und vielen Tieren gehe es in den Ställen schlecht. Ein einziger Tag in der Woche sei ein guter Anfang. Außerdem habe er dadurch Gerichte entdeckt, die er sonst nie probiert hätte.\n\nNele Hoffmann, die in der Buchhaltung arbeitet, brachte von da an donnerstags ihr eigenes Essen mit. Sie lasse sich beim Essen ungern Vorschriften machen, erklärt sie, und ein vegetarisches Gericht habe es auch vorher schon jeden Tag gegeben. Wer sein Mittagessen bezahle, solle es auch selbst auswählen dürfen.\n\nNach einer Umfrage im Betrieb gibt es donnerstags nun doch wieder Fleisch, aber nur auf Bestellung. Am ersten Donnerstag saß auch Nele Hoffmann wieder in der Kantine. Auf ihrem Teller lagen Käsespätzle.",
+    "title": "Streit in der Kantine",
+    "questions": [
+     {
+      "options": [
+       "Die Fleischproduktion schade der Umwelt und den Tieren.",
+       "Vegetarische Gerichte seien für die Firma billiger.",
+       "Weniger Fleisch sei gesünder für alle im Betrieb."
+      ],
+      "question": "Wie begründet Stefan Wirth seinen Vorschlag?"
+     },
+     {
+      "options": [
+       "Dass andere bestimmen, was sie isst.",
+       "Dass ihr vegetarisches Essen nicht schmeckt.",
+       "Dass das Mittagessen teurer geworden ist."
+      ],
+      "question": "Was stört Nele Hoffmann?"
+     },
+     {
+      "options": [
+       "Nele isst freiwillig ein Gericht ohne Fleisch.",
+       "Nele bringt donnerstags weiter ihr eigenes Essen mit.",
+       "Donnerstags kommt niemand mehr in die Kantine."
+      ],
+      "question": "Was überrascht am Ende der Geschichte?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ernaehrung.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "sich ausgewogen ernähren",
+      "en": "to eat a balanced diet",
+      "example": "Auch mit wenig Fleisch kann man sich ausgewogen ernähren."
+     },
+     {
+      "de": "jemandem Vorschriften machen",
+      "en": "to tell someone what to do",
+      "example": "Beim Essen lasse ich mir von niemandem Vorschriften machen."
+     },
+     {
+      "de": "die Umwelt belasten",
+      "en": "to harm the environment",
+      "example": "Lange Transportwege belasten die Umwelt."
+     },
+     {
+      "de": "mit gutem Beispiel vorangehen",
+      "en": "to set a good example",
+      "example": "Wenn die Eltern mit gutem Beispiel vorangehen, machen die Kinder oft mit."
+     },
+     {
+      "de": "in den sauren Apfel beißen",
+      "en": "to bite the bullet",
+      "example": "Für die Umwelt muss man manchmal in den sauren Apfel beißen."
+     },
+     {
+      "de": "Das muss jeder selbst wissen.",
+      "en": "That's up to the individual.",
+      "example": "Ob man Fleisch isst oder nicht, muss jeder selbst wissen."
+     },
+     {
+      "de": "Es spricht einiges dafür, … zu …",
+      "en": "There is quite a lot to be said for …",
+      "example": "Es spricht einiges dafür, öfter selbst zu kochen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "ernaehrung.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Nach „allerdings“ steht hier direkt das Verb. Nach „aber“ bleibt die normale Wortstellung (aber er macht …), und nach „obwohl“ steht das Verb am Ende.",
+    "skill": "connector",
+    "options": [
+     "allerdings",
+     "aber",
+     "obwohl"
+    ],
+    "sentence": "Der Salat schmeckt gut, ___ macht er nicht lange satt."
+   }
+  },
+  {
+   "id": "ernaehrung.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Höflich klingt Kritik als Frage im Konjunktiv II: „Wäre es möglich, …?“ „Zeug“ und „lasst euch mal“ sind zu umgangssprachlich, und „Ich erwarte, dass …“ klingt wie ein Befehl.",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in eine E-Mail an die Leitung der Kantine?",
+    "options": [
+     "Wäre es möglich, die vegetarischen Gerichte etwas abwechslungsreicher zu gestalten?",
+     "Das vegetarische Zeug schmeckt echt nach nichts, lasst euch mal was Neues einfallen!",
+     "Ich erwarte, dass Sie ab morgen endlich vernünftig kochen."
+    ],
+    "sentence": "Das vegetarische Essen ist langweilig."
+   }
+  },
+  {
+   "id": "ernaehrung.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„Raten“ steht mit Dativ und „zu“; „beraten“ steht mit Akkusativ (sie hat ihn beraten), und „verraten“ heißt: ein Geheimnis weitersagen.",
+    "skill": "synonym",
+    "options": [
+     "geraten",
+     "beraten",
+     "verraten"
+    ],
+    "sentence": "Die Ärztin hat ihm dringend ___, weniger Fleisch zu essen."
+   }
+  },
+  {
+   "id": "ernaehrung.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "Es gibt zwei verschiedene Subjekte (die Köchin, die Gäste). Deshalb steht „ohne dass“ und nicht „ohne … zu“, und das Verb kommt ans Ende.",
+    "skill": "order",
+    "tiles": [
+     "dass",
+     "die Gäste",
+     "etwas",
+     "gemerkt",
+     "haben"
+    ],
+    "sentence": "Die Köchin hat das Fleisch weggelassen, ohne ___ ___ ___ ___ ___."
+   }
+  },
+  {
+   "id": "ernaehrung.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "note": "„In den sauren Apfel beißen“ heißt: etwas Unangenehmes tun, weil es nicht anders geht.",
+    "skill": "idiom",
+    "prompt": "Was bedeutet der Satz?",
+    "options": [
+     "Wir müssen etwas Unangenehmes tun.",
+     "Wir müssen uns gesünder ernähren.",
+     "Wir müssen endlich die Wahrheit sagen."
+    ],
+    "sentence": "Da müssen wir wohl in den sauren Apfel beißen."
+   }
+  },
+  {
+   "id": "ernaehrung.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B2"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Ernährung ist Privatsache",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Daher"
+      ]
+     },
+     {
+      "view": "Ernährung geht alle an",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Es hängt von Alter, Gesundheit und Arbeit ab, was der Körper braucht.",
+      "id": "a",
+      "after": "hängt es von Alter, Gesundheit und Arbeit ab, was der Körper braucht."
+     },
+     {
+      "de": "Man kann sich auch ohne Vorschriften umweltbewusst ernähren.",
+      "id": "b",
+      "after": "kann man sich auch ohne Vorschriften umweltbewusst ernähren."
+     },
+     {
+      "de": "Jeder sollte selbst entscheiden, was er isst.",
+      "id": "c",
+      "after": "sollte jeder selbst entscheiden, was er isst."
+     },
+     {
+      "de": "Die Fleischproduktion schadet dem Klima und verbraucht viel Wasser.",
+      "id": "d",
+      "after": "schadet die Fleischproduktion dem Klima und verbraucht viel Wasser."
+     },
+     {
+      "de": "Der Klimawandel trifft auch Menschen, die kein Fleisch essen.",
+      "id": "e",
+      "after": "trifft der Klimawandel auch Menschen, die kein Fleisch essen."
+     },
+     {
+      "de": "Wir sollten insgesamt weniger Fleisch essen.",
+      "id": "f",
+      "after": "sollten wir insgesamt weniger Fleisch essen."
+     }
+    ],
+    "question": "Weniger Fleisch: Privatsache oder Aufgabe für alle?"
+   }
+  }
+ ]
+}

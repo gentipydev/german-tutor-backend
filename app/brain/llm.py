@@ -16,6 +16,7 @@ from openai import AsyncOpenAI
 from pydantic import BaseModel
 
 from app.core.config import Settings
+from app.watch.reports import report
 
 T = TypeVar("T", bound=BaseModel)
 
@@ -119,22 +120,30 @@ class OpenAITextModel:
     ) -> Parsed[T]:
         began = time.monotonic()
         extra = {"prompt_cache_key": cache_key} if cache_key else {}
-        async with asyncio.timeout(timeout):
-            async with self._gate:
-                response = await self._client.responses.parse(
-                    model=model,
-                    instructions=instructions,
-                    input=input,
-                    text_format=schema,
-                    reasoning={"effort": effort},
-                    store=False,
-                    timeout=timeout,
-                    **extra,
-                )
-        value = response.output_parsed
-        if value is None:
-            raise ModelFailed(f"{model} gave no parsed output")
-        return Parsed(value, usage_of(response, model), time.monotonic() - began)
+        try:
+            async with asyncio.timeout(timeout):
+                async with self._gate:
+                    response = await self._client.responses.parse(
+                        model=model,
+                        instructions=instructions,
+                        input=input,
+                        text_format=schema,
+                        reasoning={"effort": effort},
+                        store=False,
+                        timeout=timeout,
+                        **extra,
+                    )
+            value = response.output_parsed
+            if value is None:
+                raise ModelFailed(f"{model} gave no parsed output")
+        except Exception as e:
+            report("model", what=schema.__name__, model=model, ok=False,
+                   s=time.monotonic() - began, error=repr(e)[:300])
+            raise
+        usage, seconds = usage_of(response, model), time.monotonic() - began
+        report("model", what=schema.__name__, model=model, ok=True, s=seconds,
+               usd=usage.cost_usd if usage else None)
+        return Parsed(value, usage, seconds)
 
     async def write(
         self,

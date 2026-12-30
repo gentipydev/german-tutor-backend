@@ -30,6 +30,7 @@ from app.core.db import get_sessionmaker, read_only
 from app.learners.schemas import Learner
 from app.sessions.models import SessionTurnRow, TutorSessionRow
 from app.sessions.transcript import SessionLog, Turn
+from app.watch.reports import report
 
 log = logging.getLogger(__name__)
 
@@ -52,17 +53,19 @@ class CallMeta:
 
 
 def session_row(learner: Learner, start_event: dict, *, topic_id: str | None,
-                mode: str, review: bool) -> dict:
+                mode: str, review: bool, leave_out: str = "") -> dict:
     """What `tutor_sessions` keeps of a call as it starts; whose it is and its
     limit are added there (`CallLog.open`). With `review` the brain reviews
-    it when it ends (app/brain/review.py)."""
+    it when it ends (app/brain/review.py). `leave_out`: what of the prompt isn't
+    kept (`Play.private`)."""
     s = start_event["session"]
+    prompt = s.get("instructions")
     row = {
         "id": uuid4(),  # chosen here: known before the database has answered
         "model": s["model"],
         "voice": s["audio"]["output"]["voice"],
         "level": str(learner.level),
-        "instructions": s.get("instructions"),
+        "instructions": prompt.replace(leave_out, "") if prompt and leave_out else prompt,
         "topic_id": topic_id,
         "mode": mode,
     }
@@ -144,8 +147,9 @@ class SessionRecorder:
             if result is not None:
                 end["mission_result"] = result
             await self._flush(**end)
-        except Exception:
+        except Exception as e:
             log.exception("could not save the end of session %s", self._id)
+            report("saved", what="the end", ok=False, error=repr(e))
 
     async def _has_row(self, within: float | None = None) -> bool:
         """Waits for a row that is still on its way. What is said meanwhile is
@@ -153,14 +157,18 @@ class SessionRecorder:
         if self._opening is not None:
             # (Not `wait_for`: that would wait for a hanging database to give up.)
             await asyncio.wait({self._opening}, timeout=within)
+            why = "the database did not take its entry"
             try:
                 self._id = self._opening.result().session_id
-            except (Exception, asyncio.CancelledError):  # it failed, or takes too long
+            except (Exception, asyncio.CancelledError) as e:  # it failed, or takes too long
                 log.warning("session %s: its row never came; nothing is recorded",
                             self._id, exc_info=True)
+                why = repr(e)
                 self._opening.cancel()
                 self._id = None
             self._opening = None
+            if self._id is None:
+                report("saved", what="this call", ok=False, error=why)
         return self._id is not None
 
     async def _flush_loop(self, on_replaced: Callable[[], None]) -> None:
@@ -174,8 +182,9 @@ class SessionRecorder:
                 if not replaced and await self._has_ended():
                     replaced = True
                     on_replaced()
-            except Exception:
+            except Exception as e:
                 log.warning("session %s: flush failed, will retry", self._id, exc_info=True)
+                report("saved", what="turns", ok=False, error=repr(e))
 
     async def _has_ended(self) -> bool:
         """Whether its row has an end while it runs: only a newer call of the
@@ -220,6 +229,7 @@ class SessionRecorder:
                 )
         del self._pending[: len(batch)]
         self._written = meta
+        report("saved", what="turns", ok=True, count=len(batch))
 
 
 RecorderFactory = Callable[..., Recorder]  # (learner, start_event, call=CallMeta)

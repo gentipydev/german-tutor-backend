@@ -13,10 +13,11 @@ import asyncio
 import logging
 import time
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from typing import Annotated, Any, Protocol, TypeVar
 from uuid import UUID
+from zoneinfo import ZoneInfo
 
 from fastapi import Depends
 
@@ -34,22 +35,33 @@ from app.brain.base import (
     thinking,
 )
 from app.brain import next_call
-from app.brain.analyzer import Analysis, analyze, findings_of
+from app.brain.analyzer import Analysis, analyze, findings_of, word_row
 from app.brain.catalog import OTHER, describe
-from app.brain.coach import CoachRules, CoachState, Whisper, next_whisper
+from app.brain.coach import (
+    CoachRules,
+    CoachState,
+    Whisper,
+    next_whisper,
+    says_too_easy,
+    why_silent,
+)
 from app.brain.desk import DelegationDesk, DeskTiming, said_block
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
 from app.brain.mastery import GRAMMAR_LEVELS
-from app.brain.memory import UNLOADED, LearnerMemory, Today
+from app.brain.memory import UNLOADED, LearnerMemory, Today, WordMemory
+from app.brain.new_words import how_new, only_new
 from app.brain.repository import MemoryRepository, get_memory_repo
+from app.brain.slower import SlowerPlease
 from app.core.config import Settings, get_settings
 from app.learners.missed_calls import is_kept
 from app.learners.schemas import History, Learner
 from app.live.call import CallSpec
 from app.live.extras import BrainPart
+from app.live.guard import WIND_DOWN_BEFORE
 from app.numbers.events import note as count
 from app.sessions.transcript import SessionLog, Turn
+from app.watch.reports import report
 
 log = logging.getLogger(__name__)
 
@@ -63,6 +75,10 @@ _RATIO_MARKS = (0.5, 0.75, 0.9)
 _ASK_AGAIN_AFTER = 4
 _QUESTIONS = 5  # at most, per conversation
 _QUESTION_TURNS = 40
+
+# Where a word that had its card stands among a turn's: never in the place of one that the
+# model finds in that turn.
+_CARD_ROWS = 100
 
 # What goes on after its call has ended (`_finish_the_wish`): the loop itself
 # holds a task only weakly.
@@ -120,7 +136,8 @@ class LiveSessionBrain:
         # A unit's Sprechzeit (the course): its whispers keep to the role play.
         self.mission = call.scripted if call is not None else mission
         self.call = call or CallSpec()
-        self.parts = list(parts)  # the extras' work in this call (app/live/extras.py)
+        # The extras' work in this call (app/live/extras.py), and what every call has.
+        self.parts: list[BrainPart] = [SlowerPlease(), *parts]
         self.history = history
         self.memory = memory
         self.session_id = session_id
@@ -138,10 +155,12 @@ class LiveSessionBrain:
         self._covered: set[int] = set()  # learner turns queued or passed over
         self._queue: asyncio.Queue[Exchange] | None = None
         self._pending: list = []  # findings not yet written
+        self._kept: set[str] = set()  # the lemmas kept of this call
         self.coach_rules = coach
         self.coach = CoachState()
         self.whispers: list[dict] = []  # what was whispered, for the probe and logs
         self.noted_at: float | None = None  # when the last silent note went out
+        self._began: float | None = None
         self.tasks = Tasks("brain")
         self._delegations: set[asyncio.Task] = set()  # being answered
         self._writing: asyncio.Task | None = None  # the next call's question
@@ -156,6 +175,7 @@ class LiveSessionBrain:
 
     def attach(self, send: SendEvent, send_app: SendApp, note: Note) -> None:
         self._send, self._send_app, self._note = send, send_app, note
+        self._began = self.clock()
         self.tasks = Tasks("brain", note)
         if is_kept(self.history.call_at, self.now()):
             count(self.learner.id, "call.kept")
@@ -197,6 +217,8 @@ class LiveSessionBrain:
             if ours:
                 self._note(f"BRAIN event {ours} refused: {raw[:300]}")
                 self.tasks.spawn(self.desk.on_refusal(ours), "follow-up")
+        elif '"session.thinking.appended"' in raw:
+            self.noted_at = self.clock()  # whoever sent it: the guard has notes, too
         elif '"session.usage.updated"' in raw:
             self._usage(raw)
 
@@ -264,16 +286,31 @@ class LiveSessionBrain:
         current = self.log.transcript.peek()
         return [*self.turns[-turns:], *([current] if current else [])]
 
+    def _talk(self) -> list[Turn]:
+        return self.recent(len(self.turns) or 1)
+
+    def how_new(self, word: WordMemory) -> str | None:
+        """Whether a word is new to them by now, and if they asked for it (for the parts;
+        app/brain/new_words.py)."""
+        return how_new(word, self._talk())
+
     async def to_tutor(self, event: dict) -> str | None:
         """One of our events for GPT-Live (for the parts); None: he has gone."""
         if event["type"] == "session.thinking.append":
             self.noted_at = self.clock()
         return await self._send(event) if self._send is not None else None
 
+    @property
+    def nearly_over(self) -> bool:
+        """The call's last moments: the guard tells him how to end it then
+        (app/live/guard.py), and nobody else asks anything of him."""
+        return (self.call.seconds is not None and self._began is not None
+                and self.clock() - self._began >= self.call.seconds - WIND_DOWN_BEFORE - 10)
+
     def may_note(self, gap: float) -> bool:
         """Whether a silent note may go out that can as well wait: none while the desk
-        answers him, and none so soon after another one."""
-        return (self.desk is not None and not self.desk.busy
+        answers him, none so soon after another one, and none at the very end."""
+        return (self.desk is not None and not self.desk.busy and not self.nearly_over
                 and (self.noted_at is None or self.clock() - self.noted_at >= gap))
 
     def note_to_tutor(self, text: str, what: str) -> None:
@@ -292,6 +329,7 @@ class LiveSessionBrain:
         tutor hears of it. Kept first: he promises nothing that isn't."""
         assert self.calls is not None and self._send_app is not None
         now, zone = self.now(), next_call.clock_of(self.learner)
+        wished = None
         if cancel:
             at = None
         elif zone is None:
@@ -300,6 +338,7 @@ class LiveSessionBrain:
             at = next_call.time_of(wish, now, zone)
             if isinstance(at, str):
                 return at
+            wished, at = at, self._with_minutes(at, zone)
         try:
             await self.repo.plan_call(self.learner.id, self.session_id, at, now)
         except Exception:
@@ -313,7 +352,17 @@ class LiveSessionBrain:
         self._questions = 0
         self._ask_for_question()
         return next_call.set_text(self.learner.display_name or "the learner", at, now, zone,
-                                  self.calls.minutes_back)
+                                  self.calls.minutes_back, wished)
+
+    def _with_minutes(self, at: datetime, zone: ZoneInfo) -> datetime:
+        """`at`, or with the week's minutes nearly used up by this call the same time of day
+        once there are new ones. Earlier in the call it stays as they wish: there may be
+        minutes left by then."""
+        back, seconds = self.calls.minutes_back, self.call.seconds
+        if back is None or at >= back or seconds is None or self._began is None:
+            return at
+        left = seconds - (self.clock() - self._began)
+        return next_call.once_back(at, back, zone) if left < next_call.MINUTES_GONE else at
 
     def _open_wish(self) -> tuple[set[asyncio.Task], bool]:
         """They hung up on a wish for the next call ("Ruf mich morgen um sechs
@@ -411,6 +460,8 @@ class LiveSessionBrain:
                 continue
             if len(self.analysed) + self._queue.qsize() >= self.analysis.max_analyses:
                 self.analysed.append({"seq": part.seq, "skipped": "session cap"})
+                report("found", seq=part.seq, seqs=part.seqs,
+                       failed=f"only {self.analysis.max_analyses} are checked in a call")
                 continue
             self._queue.put_nowait(part)
 
@@ -426,6 +477,7 @@ class LiveSessionBrain:
                 # Only this exchange's findings are lost; the review retries it.
                 log.warning("analysis of turn %s failed: %r", ex.seq, e)
                 self.analysed.append({"seq": ex.seq, "failed": repr(e)})
+                report("found", seq=ex.seq, seqs=ex.seqs, failed=repr(e))
                 continue
             self._apply(result)
 
@@ -450,18 +502,23 @@ class LiveSessionBrain:
         return list(dict.fromkeys([*self._shown, *self._watched, *self.today.slips]))
 
     def _apply(self, a: Analysis) -> None:
+        listed = [w.lemma for w in a.words]
+        a.words = only_new(a.words, [t for t in self._talk()
+                                     if t.seq <= a.exchange.last_seq + 1])
+        used = [w for w in listed if all(w != new.lemma for new in a.words)]
         for part in list(self.parts):
             a = self._part(part, lambda p, a=a: p.analysed(a)) or a
         today, only_watched = self.today, set(self._watched) - set(self._asked())
         today.exchanges += 1
+        today.spoke(a.level)
+        today.too_easy = today.too_easy or says_too_easy(a.exchange.learner)
         for m in a.sure:
             today.slip(m.key, m.example)
         for key in a.right:
             today.right(key)
-        for word in a.words:
-            today.met(word)
+        kept = [w for w in a.words if self._keep(w)]
         if self.session_id is not None:
-            self._pending.extend(findings_of(a, only_watched=only_watched))
+            self._pending.extend(findings_of(replace(a, words=kept), only_watched=only_watched))
         self.analysed.append({
             "seq": a.exchange.seq, "seqs": list(a.exchange.seqs),
             "mistakes": [(m.key, m.confidence, m.said, m.correct, m.tutor_corrected)
@@ -470,6 +527,14 @@ class LiveSessionBrain:
             "seconds": round(a.seconds, 2),
             "cost_usd": a.usage.cost_usd if a.usage else None,
         })
+        report("found", lambda: {
+            "seq": a.exchange.seq, "seqs": a.exchange.seqs, "level": a.level,
+            "doubt": a.asr_doubt, "s": a.seconds, "words": [w.lemma for w in a.words],
+            "not_new": used,
+            "right": [describe(key) for key in a.right],
+            "mistakes": [{"key": m.key, "about": describe(m.key), "said": m.said,
+                          "correct": m.correct, "sure": m.confidence,
+                          "fixed": m.tutor_corrected} for m in a.mistakes]})
         for m in a.sure:
             if m.key != OTHER:
                 self.tasks.spawn(self.to_app({
@@ -478,19 +543,41 @@ class LiveSessionBrain:
                     "description": describe(m.key), "confidence": round(m.confidence, 2),
                     "tutor_corrected": m.tutor_corrected,
                 }), "app event")
-        for w in a.words:
-            self.tasks.spawn(self.to_app({
-                "type": "tutor.word", "lemma": w.lemma, "article": w.article,
-                "gloss": w.gloss, "source": w.source,
-            }), "app event")
+        for w in kept:
+            self._show(w)
         self._ask_again()
         if self.settings.brain_whispers:
             self._coach(a)
 
+    # ---- New words ------------------------------------------------------------
+
+    def card(self, seq: int, word: WordMemory) -> None:
+        """A word's card, the moment it is explained (app/brain/table.py), in turn `seq`.
+        From then on the word is theirs, whether the small model lists it as well or not."""
+        if self._keep(word) and self.session_id is not None:
+            self._pending.append(word_row(seq, _CARD_ROWS + len(self._kept), word, None))
+        self._show(word)
+
+    def _keep(self, word: WordMemory) -> bool:
+        """Each word is kept once in a call; whether this is the time."""
+        if word.lemma in self._kept:
+            return False
+        self._kept.add(word.lemma)
+        self.today.met(word)
+        return True
+
+    def _show(self, w: WordMemory) -> None:
+        self.tasks.spawn(self.to_app({
+            "type": "tutor.word", "lemma": w.lemma, "article": w.article,
+            "gloss": w.gloss, "source": w.source,
+        }), "app event")
+
     # ---- Whispers ------------------------------------------------------------
 
     def _coach(self, a: Analysis) -> None:
-        if self.desk is None or self.desk.busy:
+        if self.desk is None or self.desk.busy or self.nearly_over:
+            report("coach", seq=a.exchange.seq, silent="the call is nearly over"
+                   if self.nearly_over else "something is being looked up")
             return
         now = self.clock()
         if self.noted_at is not None:  # another's note: the coach keeps its distance, too
@@ -501,6 +588,9 @@ class LiveSessionBrain:
         if whisper is not None:
             self.coach.record(whisper, now)
             self.tasks.spawn(self._whisper(whisper), "whisper")
+        else:
+            report("coach", lambda: {"seq": a.exchange.seq, "silent": why_silent(
+                a, learner=self.learner, state=self.coach, now=now, rules=self.coach_rules)})
 
     async def _whisper(self, w: Whisper) -> None:
         # Checked again: a delegation may have come in since.
@@ -523,11 +613,13 @@ class LiveSessionBrain:
         batch = list(self._pending)
         try:
             await self.repo.add_findings(self.session_id, self.learner.id, batch)
-        except Exception:
+        except Exception as e:
             log.warning("session %s: findings not written, will retry", self.session_id,
                         exc_info=True)
+            report("saved", what="findings", ok=False, error=repr(e))
             return
         del self._pending[: len(batch)]
+        report("saved", what="findings", ok=True, count=len(batch))
 
     # ---- Housekeeping ------------------------------------------------------
 

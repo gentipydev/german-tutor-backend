@@ -88,7 +88,7 @@ def test_an_app_that_cant_draw_an_optional_piece_gets_the_topic_without_it(clien
     body = get(client, "/v1/content/topics?v=3", CLASSIC).json()
     classic = frozen("content_topics_v2")["topics"]
     assert [{k: v for k, v in t.items() if k != "course"} for t in stripped(body)] == classic
-    assert len(body["topics"]) == 28
+    assert len(body["topics"]) == 56
 
 
 def test_an_app_that_cant_draw_a_needed_piece_doesnt_get_the_topic(client):

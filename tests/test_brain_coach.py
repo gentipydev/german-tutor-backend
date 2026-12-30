@@ -7,13 +7,14 @@ import re
 from uuid import uuid4
 
 from app.brain.analyzer import Analysis, ExchangeAnalysis, Mistake, MistakeOut
-from app.brain.coach import CoachRules, CoachState, next_whisper
+from app.brain.coach import CoachRules, CoachState, next_whisper, says_too_easy
 from app.brain.desk import DeskTiming
 from app.brain.exchanges import Exchange
 from app.brain.memory import LearnerMemory, PatternMemory, Today
 from app.brain.repository import InMemoryMemories
 from app.brain.session import AnalysisTiming, LiveSessionBrain
 from app.learners.schemas import CefrLevel, History, Learner, Preferences
+from app.live.call import CallSpec
 from tests.conftest import FakeTextModel, settings
 
 EX = Exchange(3, (3,), "Und dann?", "Dann ich bin nach Hause gegangen.", "Ah, dann bist du…")
@@ -53,6 +54,14 @@ def test_a_recurring_uncorrected_mistake_gets_a_whisper():
                              "Mia got this wrong: the plural form of a noun")
     # A first slip of something new: nothing.
     assert whisper(analysis(slip("plural.noun")), memory=LearnerMemory()) is None
+
+
+def test_what_they_are_getting_better_at_isnt_called_a_frequent_mistake():
+    """His instructions had it under "Getting better at", and the note said "often"."""
+    better = LearnerMemory(improving=(PatternMemory(VERB2, 4, 2, status="improving"),))
+    assert whisper(analysis(slip()), memory=better) is None  # one slip
+    w = whisper(analysis(slip()), memory=better, today=Today(slips={VERB2: 2}))
+    assert "Twice today Mia got this wrong" in w.text and "often" not in w.text
 
 
 def test_a_mistake_nico_already_corrected_gets_none():
@@ -107,20 +116,77 @@ def test_beginners_get_no_mistake_whispers():
         patterns=(PatternMemory("relative.pronoun", 4, 2),))) is None
 
 
-def test_one_level_whisper_after_four_consistent_exchanges():
-    state = CoachState()
-    results = []
-    for i, level in enumerate(["above", "at", "above", "above", "above", "above", "above"]):
-        w = whisper(analysis(level=level), state=state, now=1000.0 * i)
+def _heard(*levels: str, **kw) -> Today:
+    today = Today(**kw)
+    for level in levels:
+        today.spoke(level)
+    return today
+
+
+def test_half_of_the_last_answers_above_their_level_are_enough():
+    """Four in a row were asked for, and in a talk of 33 answers never came."""
+    today, state, results = Today(), CoachState(), []
+    for i, level in enumerate(["at", "above", "unclear", "at", "above", "at", "above", "above"]):
+        today.spoke(level)
+        w = whisper(analysis(level=level), today=today, state=state, now=1000.0 * i)
         if w:
             state.record(w, 1000.0 * i)
         results.append(w.kind if w else None)
-    assert results == [None, None, None, None, None, "level", None]
-    assert state.by_pattern == {} and state.level_sent
-    below = CoachState(levels=["below"] * 3)
-    w = whisper(analysis(level="below"), state=below)
-    assert w.text == ("Background note for you only: Mia finds A2 hard today. Use shorter, "
-                      "simpler sentences and more English support.")
+    assert results == [None] * 6 + ["level", None]  # once
+    assert state.by_pattern == {} and state.levels_sent == {"above"}
+    # One answer the other way, or too few of them, and nothing is said.
+    assert _heard("above", "above", "above", "below").leaning is None
+    assert _heard("above", "above").leaning is None
+    assert _heard(*["above"] * 3, *["at"] * 6).leaning is None  # long ago
+
+
+def test_what_a_level_whisper_says():
+    up = whisper(analysis(), today=_heard(*["above"] * 3))
+    assert up.text == (
+        "Background note for you only: Mia speaks above A2 today, more like B1. For the rest of "
+        "this call talk with them as with somebody at B1: longer sentences, new words, open "
+        "questions about what they think. Leave out what they can already do.")
+    down = whisper(analysis(), today=_heard(*["below"] * 3))
+    assert down.text == ("Background note for you only: Mia finds A2 hard today. Use shorter, "
+                         "simpler sentences and more English support.")
+    # Up first, and down later if that was too much.
+    state = CoachState()
+    state.record(up, 0.0)
+    assert whisper(analysis(), today=_heard(*["above"] * 3), state=state) is None
+    assert whisper(analysis(), today=_heard(*["below"] * 3), state=state).way == "below"
+    top = MIA.model_copy(update={"level": CefrLevel.C2})
+    assert "copes easily at C2" in whisper(analysis(), learner=top,
+                                           today=_heard(*["above"] * 3)).text
+
+
+def test_who_says_that_it_is_too_easy_is_believed_at_once():
+    for said in ("Das war ziemlich einfach heute.", "Die Fragen sind zu leicht für mich.",
+                 "Das finde ich sehr einfach.", "Das ist für mich sehr leicht.",
+                 "Ich bin schon weiter als A1, glaube ich.", "Ich kann mehr als ein Schüler in A1",
+                 "This is too easy.", "It's easy for me."):
+        assert says_too_easy(said), said
+    for said in ("Das ist nicht so sehr einfach.", "Das ist nicht sehr leicht für mich.",
+                 "Die Tasche ist sehr leicht.", "Das Rezept ist sehr einfach.", "Das ist schwer.",
+                 "Ich arbeite mehr als du.", "Mein Deutsch ist nicht besser als A1.",
+                 "Das ist nicht zu einfach.", "It's not easy for me."):
+        assert not says_too_easy(said), said
+    today = Today(too_easy=True)
+    w = whisper(analysis(), today=today)
+    assert w.way == "above" and w.text.startswith(  # what they said, and nothing measured
+        "Background note for you only: Mia has told you that this is too easy for them. For the "
+        "rest of this call talk with them as with somebody at B1:")
+    # It comes before a mistake (that one can wait), and doesn't bar the way back down.
+    assert whisper(analysis(slip()), today=today).kind == "level"
+    sent = CoachState(levels_sent={"above"})
+    assert whisper(analysis(slip()), today=today, state=sent).kind == "mistake"
+    hard = _heard(*["below"] * 3, too_easy=True)
+    assert whisper(analysis(), today=hard, state=sent).way == "below"
+
+
+def test_in_a_role_play_a_step_up_stays_small():
+    w = next_whisper(analysis(), learner=MIA, memory=LearnerMemory(), now=1000.0,
+                     today=_heard(*["above"] * 3), state=CoachState(), mission=True)
+    assert "slightly longer sentences and a few new words" in w.text and "B1" not in w.text
 
 
 def test_whispers_never_ask_him_to_speak():
@@ -128,8 +194,8 @@ def test_whispers_never_ask_him_to_speak():
         whisper(analysis(slip())).text,
         whisper(analysis(slip("plural.noun")), memory=LearnerMemory(),
                 today=Today(slips={"plural.noun": 3})).text,
-        whisper(analysis(level="above"), state=CoachState(levels=["above"] * 3)).text,
-        whisper(analysis(level="below"), state=CoachState(levels=["below"] * 3)).text,
+        whisper(analysis(), today=_heard(*["above"] * 3)).text,
+        whisper(analysis(), today=_heard(*["below"] * 3)).text,
     ]
     for text in texts:
         assert text.startswith("Background note for you only")
@@ -209,6 +275,35 @@ def test_no_whisper_while_the_desk_is_busy():
     whispers = [e for e in sent if e["type"] == "session.thinking.append"]
     assert len(whispers) == 1 and whispers[0]["delegation_id"] is None
     assert whispers[0]["content"].startswith("Background note for you only")
+
+
+def _whispered(*analyses: Analysis, seconds: int | None = None) -> list[str]:
+    b, sent, send, send_app = lesson_brain()
+    b.call = CallSpec(seconds=seconds)
+
+    async def go() -> None:
+        b.attach(send, send_app, lambda s: None)
+        for a in analyses:
+            b._apply(a)
+            await asyncio.sleep(0.005)
+        await b.detach()
+
+    asyncio.run(go())
+    return [e["content"] for e in sent if e["type"] == "session.thinking.append"]
+
+
+def test_a_learner_who_can_do_more_is_noticed_during_the_call():
+    up = "Background note for you only: Mia speaks above A2 today, more like B1."
+    above, plain = Analysis(EX, level="above"), Analysis(EX, level="at")
+    assert _whispered(above, plain, above) == []
+    [note] = _whispered(above, plain, above, above, above)
+    assert note.startswith(up)
+    # In their own words: at once.
+    easy = Exchange(3, (3,), "Wie war die Übung?", "Das war ziemlich einfach heute.", "Gut!")
+    [note] = _whispered(Analysis(easy, level="at"), plain)
+    assert "Mia has told you that this is too easy for them." in note
+    # In the last moments the guard alone tells him what to do.
+    assert _whispered(above, above, above, seconds=40) == []
 
 
 def test_whispers_follow_the_flag():

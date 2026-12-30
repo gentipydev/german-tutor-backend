@@ -1,0 +1,272 @@
+{
+ "id": "uebersetzen",
+ "level": "C2",
+ "title_de": "Übersetzen",
+ "title_en": "Translating",
+ "blurb_de": "Zwischen Worttreue und Freiheit",
+ "blurb_en": "Between faithfulness and freedom",
+ "drawing": "uebersetzen",
+ "minutes": 9,
+ "pieces": [
+  {
+   "id": "uebersetzen.reading.1",
+   "type": "reading",
+   "v": 1,
+   "data": {
+    "title": "Affen oder Bier?",
+    "text": "Ein kleiner Verlag in Tübingen hat sich auf ein ungewöhnliches Experiment eingelassen: Zwei Übersetzerinnen haben unabhängig voneinander denselben polnischen Roman ins Deutsche gebracht, und beide Fassungen stehen nun nebeneinander im Regal. Schon auf der ersten Seite gehen die beiden getrennte Wege. Wo die Hauptfigur im Original mit einer Redensart erklärt, die Sache gehe sie nichts an, heißt es in der einen Ausgabe „Nicht mein Zirkus, nicht meine Affen“, in der anderen hingegen „Das ist nicht mein Bier“.\n\nFür die wörtliche Lösung hat sich Marlene Sommer entschieden. Wer ein Buch aus einem anderen Land aufschlage, wolle diesem Land schließlich auch begegnen, sagt sie, und ein fremdes Bild dürfe den Leser ruhig einen Augenblick lang stolpern lassen. Glätte man jede Eigenart, so klängen am Ende alle Bücher der Welt, als kämen sie aus derselben Straße.\n\nIhre Kollegin Renate Szymanski hält dem entgegen, dass in Warschau niemand über die Affen stolpere, weil dort jedes Kind die Wendung kenne. Wer am Wortlaut klebe, verliere womöglich gerade das, worauf es ankomme. Treu sei eine Übersetzung erst dann, wenn sie bei ihren Lesern dasselbe auslöse wie das Original bei den seinen, und sei es mit ganz anderen Worten. Eine Fußnote, die einen Witz erkläre, habe jedenfalls noch niemanden zum Lachen gebracht.\n\nDer Literaturwissenschaftler Tomasz Krall hat beide Fassungen gemeinsam mit seinen Studierenden verglichen. Die wörtliche habe viele neugierig gemacht, berichtet er, einige allerdings verwirrt; die freiere hätten alle in einem Zug gelesen, aber auch schneller vergessen. Hier würden sich die Geister wohl immer scheiden, und an einen heiteren Dialog müsse man ohnehin andere Maßstäbe anlegen als an ein Gedicht oder einen Vertrag. Ausgerechnet der Satz mit dem Zirkus tauge übrigens kaum noch als Streitfall, denn er stehe inzwischen auch auf deutschen Kaffeetassen.\n\nVerkauft haben sich beide Fassungen bislang nahezu gleich gut, was wohl auch daran liegt, dass etliche Kunden beide mitnehmen. Für den zweiten Band liegen dem Verlag inzwischen zwei Titelvorschläge vor, und jede der Übersetzerinnen hält den der anderen für unmöglich.",
+    "questions": [
+     {
+      "question": "Warum lässt Marlene Sommer das fremde Bild stehen?",
+      "options": [
+       "Man soll beim Lesen merken, dass das Buch von anderswo kommt.",
+       "Im Deutschen fehlt ein Ausdruck mit derselben Bedeutung.",
+       "Sie fand die deutsche Wendung zu umgangssprachlich."
+      ]
+     },
+     {
+      "question": "Wann ist eine Übersetzung für Renate Szymanski gelungen?",
+      "options": [
+       "Wenn sie genauso wirkt wie der ursprüngliche Text.",
+       "Wenn schwierige Stellen in Fußnoten erklärt werden.",
+       "Wenn sie dem Wortlaut möglichst genau folgt."
+      ]
+     },
+     {
+      "question": "Was hat der Vergleich laut Tomasz Krall gezeigt?",
+      "options": [
+       "Das Ungewohnte blieb den Studierenden länger im Gedächtnis.",
+       "Was sich mühelos lesen ließ, prägte sich besonders gut ein.",
+       "Die wörtliche Fassung legten die meisten vorzeitig weg."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "uebersetzen.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "data": {
+    "items": [
+     {
+      "de": "dem Original treu bleiben",
+      "en": "to stay faithful to the original",
+      "example": "Wer dem Original treu bleiben will, darf seinen Lesern auch Fremdes zumuten."
+     },
+     {
+      "de": "etwas sinngemäß übersetzen",
+      "en": "to translate the sense rather than the words",
+      "example": "Sprichwörter sollte man lieber sinngemäß übersetzen."
+     },
+     {
+      "de": "etwas eins zu eins übertragen",
+      "en": "to carry something over exactly as it is",
+      "example": "Wortspiele lassen sich nur selten eins zu eins übertragen."
+     },
+     {
+      "de": "am Wortlaut kleben",
+      "en": "to cling to the exact wording",
+      "example": "Wer am Wortlaut klebt, verliert leicht den Humor des Originals."
+     },
+     {
+      "de": "den richtigen Ton treffen",
+      "en": "to strike the right note",
+      "example": "Gerade in Dialogen ist es schwer, den richtigen Ton zu treffen."
+     },
+     {
+      "de": "auf der Strecke bleiben",
+      "en": "to fall by the wayside",
+      "example": "Wenn man zu frei übersetzt, bleibt der Stil des Autors auf der Strecke."
+     },
+     {
+      "de": "sich Freiheiten herausnehmen",
+      "en": "to take liberties",
+      "example": "Beim letzten Kapitel hat sich die Übersetzerin zu viele Freiheiten herausgenommen."
+     },
+     {
+      "de": "Daran scheiden sich die Geister.",
+      "en": "Opinions are divided on that.",
+      "example": "Soll man Namen übersetzen? Daran scheiden sich die Geister."
+     }
+    ]
+   }
+  },
+  {
+   "id": "uebersetzen.gap.1",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "connector",
+    "sentence": "Der Erfolg der Neuübersetzung überrascht umso mehr, ___ kaum jemand dafür geworben hat.",
+    "options": [
+     "als",
+     "dass",
+     "wie"
+    ],
+    "note": "Nach „umso mehr“ nennt „als“ den Grund, nicht „dass“ oder „wie“: Das freut mich umso mehr, als ich nicht damit gerechnet habe. Das ist gehoben und heißt: besonders deshalb, weil …"
+   }
+  },
+  {
+   "id": "uebersetzen.choice.1",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "register",
+    "prompt": "Wie bittet man einen Verlag förmlich um mehr Zeit?",
+    "options": [
+     "Für eine Verlängerung der Frist bis zum Monatsende wäre ich Ihnen sehr verbunden.",
+     "Für eine Verlängerung der Frist bis zum Monatsende wäre ich Ihnen sehr verpflichtend.",
+     "Könnten Sie mir bis zum Monatsende noch etwas Luft lassen?"
+    ],
+    "note": "„Jemandem verbunden sein“ heißt in förmlichen Briefen, ihm dankbar zu sein. „Verpflichtend“ ist dagegen etwas, was man tun muss, und „Luft lassen“ ist zwar freundlich, aber umgangssprachlich."
+   }
+  },
+  {
+   "id": "uebersetzen.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Auf fast jeder Seite wartet ein ___ ___ ___ ___.",
+    "tiles": [
+     "kaum",
+     "zu",
+     "übersetzendes",
+     "Wortspiel"
+    ],
+    "note": "„Zu“ + Partizip I vor einem Nomen drückt aus, was getan werden kann oder muss. Ein „kaum zu übersetzendes Wortspiel“ ist also eines, das sich kaum übersetzen lässt."
+   }
+  },
+  {
+   "id": "uebersetzen.gap.2",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "synonym",
+    "sentence": "Das passende Wort zu finden, war die ___ Suche nach der Nadel im Heuhaufen.",
+    "options": [
+     "sprichwörtliche",
+     "wörtliche",
+     "wortgetreue"
+    ],
+    "note": "„Sprichwörtlich“ ist, was man aus einer festen Wendung kennt. „Wörtlich“ genommen ginge es um eine echte Nadel, und „wortgetreu“ kann nur eine Wiedergabe sein, etwa eine Übersetzung."
+   }
+  },
+  {
+   "id": "uebersetzen.choice.2",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Vom Witz des Romans ist im Film nichts übrig, er ist auf der Strecke geblieben.",
+     "Vom Witz des Romans ist im Film nichts übrig, er ist auf der Straße geblieben.",
+     "Der Witz des Romans ist auf der Strecke geblieben, der ganze Saal hat gelacht."
+    ],
+    "note": "Was „auf der Strecke“ (nicht „auf der Straße“) bleibt, geht unterwegs verloren oder kommt zu kurz. Lacht der ganze Saal, ist der Witz also gerade nicht auf der Strecke geblieben."
+   }
+  },
+  {
+   "id": "uebersetzen.gap.3",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "expression",
+    "sentence": "Mit der letzten Fähre sind wir gestern zur Insel ___.",
+    "options": [
+     "übergesetzt",
+     "übersetzt",
+     "umgesetzt"
+    ],
+    "note": "Mit Betonung auf „über“ ist das Verb trennbar: Die Fähre setzt über, wir sind übergesetzt. Texte dagegen übersetzt man, man hat sie übersetzt, und Pläne setzt man um."
+   }
+  },
+  {
+   "id": "uebersetzen.choice.3",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "style",
+    "prompt": "Welcher Satz passt in eine Buchbesprechung und ist stilistisch einwandfrei?",
+    "options": [
+     "Der Übersetzerin gelingt es, den trockenen Ton des Originals zu bewahren.",
+     "Der Übersetzerin gelingt es, den trockenen Ton des Originals bewahren zu können.",
+     "Den trockenen Ton des Originals kriegt die Übersetzerin wunderbar hin."
+    ],
+    "note": "„Gelingen“ drückt das Können schon aus, „bewahren zu können“ wäre also doppelt gesagt. „Hinkriegen“ ist Umgangssprache und passt nicht in eine Buchbesprechung."
+   }
+  },
+  {
+   "id": "uebersetzen.argue.1",
+   "type": "argue",
+   "v": 1,
+   "data": {
+    "question": "Übersetzen: dem Wort treu oder dem Sinn?",
+    "points": [
+     {
+      "id": "a",
+      "de": "Wörtlich übersetzte Redensarten zeigen die Eigenart der anderen Sprache.",
+      "after": "zeigen wörtlich übersetzte Redensarten die Eigenart der anderen Sprache."
+     },
+     {
+      "id": "b",
+      "de": "Bei einer freien Übersetzung erfährt man meist nicht, was verändert wurde.",
+      "after": "erfährt man bei einer freien Übersetzung meist nicht, was verändert wurde."
+     },
+     {
+      "id": "c",
+      "de": "Eine gute Übersetzung sollte so nah wie möglich am Wortlaut bleiben.",
+      "after": "sollte eine gute Übersetzung so nah wie möglich am Wortlaut bleiben."
+     },
+     {
+      "id": "d",
+      "de": "Wörtlich übertragene Wortspiele sind oft unverständlich.",
+      "after": "sind wörtlich übertragene Wortspiele oft unverständlich."
+     },
+     {
+      "id": "e",
+      "de": "Fußnoten, die einen Witz erklären, bringen niemanden zum Lachen.",
+      "after": "bringen Fußnoten, die einen Witz erklären, niemanden zum Lachen."
+     },
+     {
+      "id": "f",
+      "de": "Eine gute Übersetzung muss sich vom Wortlaut lösen dürfen.",
+      "after": "muss sich eine gute Übersetzung vom Wortlaut lösen dürfen."
+     }
+    ],
+    "sides": [
+     {
+      "view": "Dem Wort treu bleiben",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Vor allem",
+       "Zudem",
+       "Somit"
+      ]
+     },
+     {
+      "view": "Dem Sinn treu bleiben",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst einmal",
+       "Überdies",
+       "Folglich"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

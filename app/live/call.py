@@ -26,6 +26,9 @@ class Play:
     # What is kept of it (`tutor_sessions.mission_result`), from the learner's
     # turns and the seconds.
     result: Callable[[list[str], float], dict | None] | None = None
+    # `instructions` has words of the learner's own that they were told nobody
+    # keeps: the stored prompt goes without it.
+    private: bool = False
 
 
 @dataclass(frozen=True)
@@ -40,6 +43,8 @@ class CallSpec:
     # What each extra loaded for it, by the extra's name (app/live/extras.py).
     brought: Mapping[str, object] = field(default_factory=dict)
     play: Play | None = None
+    # How long it may last (the guard ends it then); None: no limit, or not known yet.
+    seconds: int | None = None
 
     @property
     def scripted(self) -> bool:

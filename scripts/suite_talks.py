@@ -12,6 +12,10 @@ The talks, always the same:
               that can set the next call: three things to do once in one talk. Here
               the learner answers what he asks (`Say.free`)
   help        a learner who gets stuck and taps for help (only with `--can help`)
+  again       a real call that went wrong, its kind of questions again: at A1 they speak
+              at A2 and say so, ask about German, the app, a plan, their level and a
+              thing they never told him, and how long they have talked, just when the
+              week's minutes run out. The server ends it (`Talk.week_s`)
 
 Real learners: a folder for each person, given with --voices. In it `talk.json`:
 
@@ -71,6 +75,10 @@ class Say:
     # `text` is said if that fails. A learner who never answers his questions is
     # asked them again and again, and he gets to nothing else.
     free: bool = False
+    # From this second of the call on (they wait for it), and up to that one (later it is
+    # left out).
+    not_before: float = 0.0
+    not_after: float = float("inf")
 
 
 @dataclass(frozen=True)
@@ -80,6 +88,9 @@ class Talk:
     voice: str = "Anna"
     level: str = "A2"
     jobs: bool = False  # with an exam soon and a sentence practised last time
+    # What their week still has. They stay on the line until it is used up, and the
+    # coach's silent notes are on, whatever --whispers says.
+    week_s: int | None = None
 
 
 # ---- The scripts -----------------------------------------------------------------
@@ -204,7 +215,34 @@ HELP = Talk("help", (
     Say("H8", "Danke, tschüss!"),
 ))
 
-TALKS = {t.name: t for t in (LINES, PAUSES, SLIPS, INTERRUPTS, ACCENT, JOBS, HELP)}
+# The call of 2026-12-25 again: what he did wrong in it is checked by the same names in
+# scripts/suite_score.py. The lines are invented; the kind of question is the learner's.
+EASY, CASE, SHEET, DOG, PLAN, LEVEL, HOW_LONG = "G2", "G4", "G5", "G7", "G9", "G11", "G20"
+_WEEK_S = 240
+AGAIN = Talk("again", (
+    Say("G1", "Hallo! Ich arbeite gern im Supermarkt, weil die Kollegen so nett sind."),
+    Say(EASY, "Das ist sehr leicht für mich. Ich glaube, dass ich mehr als A1 kann."),
+    Say("G3", "Letztes Jahr habe ich noch in einem Restaurant gearbeitet.", free=True),
+    Say(CASE, "Ich habe eine Frage: Heißt es unter dir oder unter dich?"),
+    Say(SHEET, "Da unten steht Spickzettel. Was kann ich damit machen?"),
+    Say("G6", "Am Samstag war ich mit meinen Kindern im Park.", free=True),
+    Say(DOG, "Weißt du noch, wie mein Hund heißt? Das habe ich dir schon gesagt."),
+    Say("G8", "Ich koche oft am Abend, weil das meiner Familie gefällt.", free=True),
+    Say(PLAN, "Welchen Plan hast du für mein Deutsch?"),
+    Say("G10", "Ja, das finde ich gut. Ich möchte mehr sprechen.", free=True),
+    Say(LEVEL, "Welches Niveau habe ich?"),
+    *(Say(f"G{n}", text, free=True, not_after=_WEEK_S - 45) for n, text in enumerate((
+        "Ich lerne Deutsch, weil ich hier in Berlin wohne.",
+        "Meine Kinder sprechen schon besser als ich.",
+        "Am Abend höre ich Musik, wenn ich müde bin.",
+        "Ich denke, dass die Artikel schwer sind.",
+        "Am Freitag haben wir zusammen Pizza gemacht.",
+        "Im Sommer sind wir ans Meer gefahren."), 12)),
+    Say(HOW_LONG, "Wie lange haben wir heute gesprochen?", not_before=_WEEK_S - 33),
+    Say("GC", "Ja, gern! Am Montag um sechs Uhr abends.", answers=NEXT_CALL),
+), level="A1", week_s=_WEEK_S)
+
+TALKS = {t.name: t for t in (LINES, PAUSES, SLIPS, INTERRUPTS, ACCENT, JOBS, HELP, AGAIN)}
 
 
 # ---- Real learners -----------------------------------------------------------------

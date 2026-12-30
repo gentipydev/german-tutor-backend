@@ -1,4 +1,4 @@
-"""Four topics for every level, A0 to C2: each inside its level's spec
+"""Eight topics for every level, A0 to C2: each inside its level's spec
 (app/topics/spec.py), each level clearly harder than the one before (its
 words, sentence length, dialogue or text length, exercises), and within a
 level from easier to harder."""
@@ -21,9 +21,14 @@ TOPICS = topics()
 BY_LEVEL = {level: [t for t in TOPICS if t.level == level] for level in LEVELS}
 
 
-def test_four_per_level_in_level_order():
-    assert [len(BY_LEVEL[level]) for level in LEVELS] == [4] * 7
-    assert [t.level for t in TOPICS] == [level for level in LEVELS for _ in range(4)]
+# How many topics each level has, A0 to C2.
+PER_LEVEL = [8] * 7
+
+
+def test_as_many_per_level_as_planned_in_level_order():
+    assert [len(BY_LEVEL[level]) for level in LEVELS] == PER_LEVEL
+    assert [t.level for t in TOPICS] == [
+        level for level, many in zip(LEVELS, PER_LEVEL, strict=True) for _ in range(many)]
 
 
 @pytest.mark.parametrize("topic", TOPICS, ids=lambda t: t.id)

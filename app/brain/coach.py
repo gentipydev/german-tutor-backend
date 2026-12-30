@@ -6,6 +6,7 @@ while the delegation desk isn't busy (a note would cancel his "Moment").
 A whisper is a fact, never a request to speak: its wording avoids anything
 that reads as "say this now"."""
 
+import re
 from dataclasses import dataclass, field
 
 from app.brain.analyzer import Analysis, Mistake
@@ -13,7 +14,15 @@ from app.brain.base import quote
 from app.brain.catalog import OTHER, describe, worth_pointing_out
 from app.brain.memory import LearnerMemory, Today
 from app.learners.languages import language_name
-from app.learners.schemas import CefrLevel, Corrections, Learner
+from app.learners.schemas import CefrLevel, Corrections, Learner, next_level
+
+# The learner says themselves that it is too easy for them. (A bag is "sehr leicht", too.)
+_TOO_EASY = re.compile(
+    r"(?<!nicht )\bzu (?:einfach|leicht)\b|"
+    r"\b(?:das|es|alles|deutsch) (?:ist|war|finde ich) (?:(?!nicht\b)\w+ ){0,2}"
+    r"(?:ziemlich|sehr) (?:einfach|leicht)\b|"
+    r"(?<!nicht )\b(?:besser|mehr|höher|weiter) als (?:\w+ ){0,3}[abc][0-2]\b|"
+    r"(?<!not )\b(?:too easy|easy for me)\b", re.IGNORECASE)
 
 CLEAR = 0.9  # a first slip is whispered about only this sure, and only when thorough
 
@@ -28,7 +37,6 @@ class CoachRules:
     pattern_gap: float = 300.0  # between two about the same pattern
     per_pattern: int = 2
     per_session: int = 6
-    level_after: int = 4  # exchanges judged alike before a note about the level
 
 
 @dataclass(frozen=True)
@@ -36,6 +44,7 @@ class Whisper:
     kind: str  # mistake, level
     key: str | None
     text: str
+    way: str = ""  # a level's: above, below
 
 
 @dataclass
@@ -43,8 +52,7 @@ class CoachState:
     last_at: float | None = None
     sent: int = 0
     by_pattern: dict[str, list[float]] = field(default_factory=dict)
-    levels: list[str] = field(default_factory=list)  # each exchange: below, at, above
-    level_sent: bool = False
+    levels_sent: set[str] = field(default_factory=set)  # above, below: each once
 
     def record(self, w: Whisper, now: float) -> None:
         self.last_at = now
@@ -52,7 +60,11 @@ class CoachState:
         if w.key:
             self.by_pattern.setdefault(w.key, []).append(now)
         if w.kind == "level":
-            self.level_sent = True
+            self.levels_sent.add(w.way)
+
+
+def says_too_easy(text: str) -> bool:
+    return _TOO_EASY.search(text) is not None
 
 
 def next_whisper(
@@ -71,13 +83,14 @@ def next_whisper(
     keeps to the role play: a mistake is recast within the role, never
     explained, and a learner who finds it hard gets two answers to choose
     from."""
-    if a.level in ("below", "at", "above"):
-        state.levels.append(a.level)
     if state.sent >= rules.per_session:
         return None
     if state.last_at is not None and now - state.last_at < rules.gap:
         return None
     who = learner.display_name or "the learner"
+    # First: it changes the rest of the call, and between mistakes it never got its turn.
+    if (w := _level_whisper(learner, who, today, state, mission)) is not None:
+        return w
     if learner.level != CefrLevel.A0:
         for m in a.sure:
             if _worth_it(m, learner, memory, today, state, now, rules):
@@ -85,11 +98,28 @@ def next_whisper(
                 if mission:
                     text = text.replace("recast it gently, once.", IN_ROLE)
                 return Whisper("mistake", m.key, text)
-    w = _level_whisper(learner, who, state, rules)
-    if w is not None and mission and "finds" in w.text:
-        w = Whisper(w.kind, w.key, w.text.rstrip(".") + ", and offer two answers to "
-                    "choose from.")
-    return w
+    return None
+
+
+def why_silent(a: Analysis, *, learner: Learner, state: CoachState, now: float,
+               rules: CoachRules = CoachRules()) -> str:
+    """Why `next_whisper` had nothing to say about a mistake, for whoever watches the call
+    (app/watch/). Empty: there was no sure one."""
+    if not a.sure:
+        return ""
+    m = a.sure[0]
+    if m.tutor_corrected:
+        return "{tutor} has corrected it already"
+    if learner.level == CefrLevel.A0 or m.key == OTHER or not worth_pointing_out(
+            m.key, learner.level):
+        return f"too small to matter at {learner.level}"
+    if state.sent >= rules.per_session:
+        return f"all {rules.per_session} notes of this call are used"
+    if state.last_at is not None and now - state.last_at < rules.gap:
+        return f"the last note was less than {rules.gap:.0f} s ago"
+    if state.by_pattern.get(m.key):
+        return "{tutor} has had a note about this already"
+    return "it was the first time; a note comes when it happens again"
 
 
 def _worth_it(m: Mistake, learner: Learner, memory: LearnerMemory, today: Today,
@@ -110,9 +140,11 @@ def _worth_it(m: Mistake, learner: Learner, memory: LearnerMemory, today: Today,
 
 
 def _earlier(memory: LearnerMemory, key: str):
+    """What they get wrong again and again. What they are getting better at (his
+    instructions say so) isn't that any more: a slip of it counts as a new one."""
     if not memory.loaded:
         return None
-    return next((p for p in (*memory.patterns, *memory.improving) if p.key == key), None)
+    return next((p for p in memory.patterns if p.key == key), None)
 
 
 def _mistake_text(m: Mistake, who: str, memory: LearnerMemory, today: Today) -> str:
@@ -131,22 +163,27 @@ def _mistake_text(m: Mistake, who: str, memory: LearnerMemory, today: Today) -> 
             "When it comes up again, recast it gently, once.")
 
 
-def _level_whisper(learner: Learner, who: str, state: CoachState,
-                   rules: CoachRules) -> Whisper | None:
-    if state.level_sent or len(state.levels) < rules.level_after:
+def _level_whisper(learner: Learner, who: str, today: Today, state: CoachState,
+                   mission: bool) -> Whisper | None:
+    way = next((x for x in ("above" if today.too_easy else None, today.leaning)
+                if x is not None and x not in state.levels_sent), None)
+    if way is None:
         return None
-    last = state.levels[-rules.level_after:]
     level = str(learner.level)
-    if all(x == "above" for x in last):
-        return Whisper("level", None, (
-            f"Background note for you only: {who} copes easily at {level}. You can use "
-            "slightly longer sentences and a few new words."))
-    if all(x == "below" for x in last):
+    if way == "below":
         language = language_name(learner.explanation_language)
-        return Whisper("level", None, (
-            f"Background note for you only: {who} finds {level} hard today. Use shorter, "
-            f"simpler sentences and more {language} support."))
-    return None
+        text = (f"{who} finds {level} hard today. Use shorter, simpler sentences and more "
+                f"{language} support{', and offer two answers to choose from' if mission else ''}.")
+    elif mission or (higher := next_level(learner.level)) is None:
+        text = (f"{who} copes easily at {level}. You can use slightly longer sentences and a "
+                "few new words.")
+    else:
+        why = (f"speaks above {level} today, more like {higher}" if today.leaning == "above"
+               else "has told you that this is too easy for them")
+        text = (f"{who} {why}. For the rest of this call talk with them as with somebody at "
+                f"{higher}: longer sentences, new words, open questions about what they "
+                "think. Leave out what they can already do.")
+    return Whisper("level", None, f"Background note for you only: {text}", way)
 
 
 def _cap(text: str) -> str:

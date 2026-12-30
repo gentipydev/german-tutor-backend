@@ -11,10 +11,14 @@ import pytest
 from sqlalchemy import select
 
 from app.api.routes import live as live_route
+from app.brain.repository import SqlMemoryRepository
 from app.learners.models import LearnerRow
 from app.learners.schemas import Learner
 from app.live.relay import session_start
+from app.notebook.repository import SqlNotebookRepository
 from app.sessions.allowance import SqlCallLog, allowance_for, open_call, week_of
+from app.sessions.length import lasted, seconds_of
+from app.sessions.models import TutorSessionRow
 from app.sessions.recorder import SessionRecorder, session_row
 from tests.conftest import settings
 from tests.test_weekly_minutes import Server, until, with_gpt_live
@@ -69,6 +73,27 @@ def test_the_database_counts_the_week_and_the_day_as_the_rules_say(raw_db, mia, 
     assert (a.left_seconds, a.today_seconds) in (
         (450, 50), (450, 150))  # (on a Monday the first of the week is today's too)
     assert a.today_seconds == (150 if week.starts == week.day_starts else 50)
+
+
+@pytest.mark.parametrize(("ended", "billed", "seconds"), [
+    (585, 767, 585), (585, 400, 400), (585, None, 585), (None, 312.5, 312.5), (None, None, None),
+    (0, 12, 0), (585, 0, 0)])
+def test_the_database_and_python_agree_how_long_a_call_was(raw_db, mia, local_sessions, ended,
+                                                           billed, seconds):
+    began = NOW - timedelta(hours=3)
+    end = None if ended is None else began + timedelta(seconds=ended)
+    sid = past_call(raw_db, mia.id, began, ended=end, billed=billed)
+
+    async def read() -> float | None:
+        async with local_sessions() as db:
+            return await db.scalar(select(seconds_of()).where(TutorSessionRow.id == sid))
+
+    found = asyncio.run(read())
+    assert lasted(began, end, billed) == seconds == (None if found is None else float(found))
+    notebook = asyncio.run(SqlNotebookRepository(local_sessions).overview(mia.id, NOW))
+    assert notebook.seconds == 0  # nothing was said in it: no conversation
+    memory = asyncio.run(SqlMemoryRepository(local_sessions).load(mia.id))
+    assert memory.minutes == round((seconds or 0) / 60, 1)
 
 
 @pytest.mark.parametrize("ago", [timedelta(minutes=2), timedelta(hours=5)])
@@ -156,7 +181,7 @@ def test_a_newer_call_counts_the_running_one_and_ends_it(raw_db, mia, log):
 
 
 def test_a_call_that_may_not_start_writes_nothing(raw_db, mia, log):
-    past_call(raw_db, mia.id, datetime.now(UTC) - timedelta(seconds=1), billed=590)
+    past_call(raw_db, mia.id, datetime.now(UTC) - timedelta(seconds=590), billed=590)
     opened = asyncio.run(opening(log, mia))
     assert opened.plan is None and opened.session_id is None
     [running] = rows(raw_db, mia)
@@ -172,8 +197,8 @@ def test_a_call_cut_off_long_ago_keeps_its_minute(raw_db, mia, log):
 
 def test_a_call_that_cant_be_written_starts_with_what_is_left(raw_db, mia, log):
     """The count was read, so its limit holds; the call itself isn't recorded."""
-    past_call(raw_db, mia.id, datetime.now(UTC) - timedelta(seconds=1), ended=datetime.now(UTC),
-              billed=400)
+    past_call(raw_db, mia.id, datetime.now(UTC) - timedelta(seconds=400), ended=datetime.now(UTC),
+              billed=520)
     opened = asyncio.run(opening(log, mia, model=None))
     assert opened.plan.limit_seconds == 200 and opened.session_id is None
     assert len(rows(raw_db, mia)) == 1

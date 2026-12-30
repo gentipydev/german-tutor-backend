@@ -1,9 +1,10 @@
 """Forgets what was said in conversations older than KEEP_TRANSCRIPTS_DAYS.
 
-The wording goes: the text of every turn, and the prompt the conversation
-started with, which repeated what the tutor had noted before. What the review
-made of the conversation stays until the account is deleted: its recap,
-summary and notes for the next time, the corrections with the sentence each is
+The wording goes: the text of every turn, the same words written down as a
+dialogue (`clean_lines`), and the prompt the conversation started with, which
+repeated what the tutor had noted before. What the review made of the
+conversation stays until the account is deleted: its title, recap, summary and
+notes for the next time, the corrections with the sentence each is
 about, and the words. So does how long it was. The tutor's voice reading
 those sentences (app/say_again/) goes with the wording. An exam letter
 (app/letters/) is forgotten the same way: its text goes, its result stays.
@@ -78,6 +79,7 @@ def session_statement(ids: list):
     return (update(s).where(s.id.in_(ids))
             .values(instructions=case(*((s.instructions.startswith(t.opening), t.opening)
                                         for t in TUTORS.values()), else_=null()),
+                    clean_lines=null(),
                     analysis_status=case((_owed(), "skipped"), else_=s.analysis_status))
             .execution_options(synchronize_session=False))
 

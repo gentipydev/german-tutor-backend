@@ -76,8 +76,9 @@ def review_of(written: bool) -> tuple[InMemoryMemories, FakeTextModel, dict]:
         mine = [f.id for f in repo.findings[sid] if f.kind == "mistake"]
         return SessionReview(
             summary="Mia looked for her key.", notes_for_next_time="Ask about the key.",
+            title_de="Der Schlüssel", title_en="The key",
             recap_de="Du hast deinen Schlüssel gesucht.", recap_en="You looked for your key.",
-            rejected_findings=[], level="A2",
+            rejected_findings=[], wrong_words=[], confirmed_findings=[], level="A2",
             say_again=[SentenceToSay(finding=mine[0], sentence="Ich suche den Schlüssel.")])
 
     model = (FakeTextModel().reply(found(mistake())).reply(found()).reply(verdict))
@@ -92,6 +93,9 @@ def test_the_small_model_reviews_what_was_written():
     assert "speech" not in asked["instructions"] and "in writing" in asked["instructions"]
     assert "Do flag a wrong ending" in model.calls[0]["instructions"]
     assert review["recap_de"] == "Du hast deinen Schlüssel gesucht."
+    assert review["title_de"] == "Der Schlüssel"
+    # Nothing to write down: it is written.
+    assert model.copy_calls == [] and review["clean_lines"] is None
     # The slip counts like one in speaking; there is nothing to say again.
     assert repo.patterns[MIA.id]["case.accusative"].occurrences == 1
     assert review["sentences"] == []

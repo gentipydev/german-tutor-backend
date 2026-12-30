@@ -33,10 +33,12 @@ def talk(db, who: UUID, ended: datetime | None, status: str | None = "done", *,
     started = started or ended - timedelta(minutes=3)
     sid = db.val(
         "insert into public.tutor_sessions (learner_id, model, voice, level, instructions, "
-        "started_at, ended_at, analysis_status, analysis_attempts, analysis_at, recap_de) "
+        "started_at, ended_at, analysis_status, analysis_attempts, analysis_at, recap_de, "
+        "title_de, title_en, clean_lines) "
         "values ($1, 'gpt-live-1.1', 'marin', 'A2', $2, $3, $4, $5, $6, $7, 'Du warst in "
-        "Berlin.') returning id", who, prompt, started, ended, status, attempts,
-        analysis_at or ended or started)
+        "Berlin.', 'In Berlin', 'In Berlin', '[{\"seqs\": [0], \"speaker\": \"tutor\", "
+        "\"text\": \"Hallo Mia!\"}]') returning id", who, prompt, started, ended, status,
+        attempts, analysis_at or ended or started)
     db.exec("insert into public.session_turns (session_id, seq, speaker, text) values "
             "($1, 0, 'tutor', 'Hallo Mia!'), ($1, 1, 'learner', 'Ich habe nach Berlin "
             "gefahrt.')", sid)
@@ -57,8 +59,8 @@ def forget(sessions, keep: timedelta = KEEP) -> int:
 
 
 def session(db, sid: UUID) -> dict:
-    return db.row("select instructions, analysis_status, recap_de from public.tutor_sessions "
-                  "where id = $1", sid)
+    return db.row("select instructions, analysis_status, recap_de, title_de, "
+                  "clean_lines is null as unwritten from public.tutor_sessions where id = $1", sid)
 
 
 def test_only_what_was_said_goes_and_only_when_it_is_old(raw_db, local_sessions, mia):
@@ -71,14 +73,16 @@ def test_only_what_was_said_goes_and_only_when_it_is_old(raw_db, local_sessions,
     assert words(raw_db, fresh) == ["Hallo Mia!", "Ich habe nach Berlin gefahrt."]
     # The prompt had the tutor's notes in it; how it starts says whose it was.
     assert session(raw_db, old) == {"instructions": EMMA.opening, "analysis_status": "done",
-                                    "recap_de": "Du warst in Berlin."}
+                                    "recap_de": "Du warst in Berlin.", "title_de": "In Berlin",
+                                    "unwritten": True}
+    assert not untouched["unwritten"]
     assert session(raw_db, fresh) == untouched
 
     after = asyncio.run(book.overview(mia, NOW))
     assert (after.conversations, after.seconds) == (before.conversations, before.seconds)
     assert after.conversations == 2
     kept = asyncio.run(book.conversation(mia, old))
-    assert kept.turns == [] and kept.session.tutor == EMMA.id
+    assert kept.turns == [] and kept.clean_lines is None and kept.session.tutor == EMMA.id
     assert [f.payload["said"] for f in kept.findings] == ["Ich habe nach Berlin gefahrt"]
     assert forget(local_sessions) == 0  # nothing is left to forget
 

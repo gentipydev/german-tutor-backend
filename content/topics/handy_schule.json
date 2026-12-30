@@ -1,0 +1,238 @@
+{
+ "id": "handy_schule",
+ "level": "B2",
+ "title_de": "Handys in der Schule",
+ "title_en": "Phones at school",
+ "blurb_de": "Für und gegen ein Handyverbot in der Schule",
+ "blurb_en": "For and against banning phones in schools",
+ "drawing": "handy_schule",
+ "minutes": 7,
+ "pieces": [
+  {
+   "id": "handy_schule.reading.1",
+   "type": "reading",
+   "v": 1,
+   "data": {
+    "title": "Die Kiste auf dem Lehrerpult",
+    "text": "Jeden Morgen um kurz vor acht wandern in der Klasse 8b einer Potsdamer Schule achtundzwanzig Handys in eine Holzkiste. Erst nach der letzten Stunde bekommen die Jugendlichen sie zurück.\n\nDie Schulleiterin Karin Voss hat diese Regel vor einem Jahr eingeführt. Seitdem werde auf dem Pausenhof wieder mehr geredet, gespielt und manchmal auch gestritten, erzählt sie. Im Unterricht könnten sich viele besser konzentrieren, weil nicht ständig neue Nachrichten ankämen.\n\nDie Klassensprecherin Lina Aksoy hält wenig von der Kiste. An ihrer früheren Schule habe man das Handy im Unterricht oft gezielt eingesetzt, sagt sie, etwa für digitale Karten oder kurze Filme, und abgelenkt habe das kaum jemanden. Wer den vernünftigen Umgang mit dem Gerät lernen solle, müsse es in der Schule auch benutzen dürfen.\n\nSeit letzter Woche liegen neunundzwanzig Handys in der Kiste. Die 8b hatte verlangt, dass die Regel für alle gilt. Nun gibt auch Karin Voss jeden Morgen ihres ab. Ob die Kiste im nächsten Schuljahr bleibt, ist trotzdem noch offen.",
+    "questions": [
+     {
+      "question": "Was hat sich laut Karin Voss verändert?",
+      "options": [
+       "Die Jugendlichen beschäftigen sich in den Pausen mehr miteinander.",
+       "Die Jugendlichen kommen morgens pünktlicher zur Schule.",
+       "Auf dem Pausenhof gibt es keinen Streit mehr."
+      ]
+     },
+     {
+      "question": "Was meint Lina Aksoy?",
+      "options": [
+       "In der Schule soll man lernen, das Handy sinnvoll zu nutzen.",
+       "Im Unterricht ist das Handy nur ein Spielzeug.",
+       "Jeder soll sein Handy in der Pause zurückbekommen."
+      ]
+     },
+     {
+      "question": "Warum liegt jetzt ein Handy mehr in der Kiste?",
+      "options": [
+       "Weil die Regel auch für die Schulleiterin gilt.",
+       "Weil eine neue Schülerin in die Klasse gekommen ist.",
+       "Weil jemand zwei Geräte mitgebracht hat."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "handy_schule.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "data": {
+    "items": [
+     {
+      "de": "sich leicht ablenken lassen",
+      "en": "to be easily distracted",
+      "example": "Beim Lernen lasse ich mich leicht vom Handy ablenken."
+     },
+     {
+      "de": "ganz bei der Sache sein",
+      "en": "to be fully focused",
+      "example": "Nach der Pause waren alle wieder ganz bei der Sache."
+     },
+     {
+      "de": "etwas gezielt einsetzen",
+      "en": "to use something for a specific purpose",
+      "example": "Gute Lehrkräfte setzen Filme gezielt im Unterricht ein."
+     },
+     {
+      "de": "klare Regeln aufstellen",
+      "en": "to set clear rules",
+      "example": "Am ersten Schultag stellt die Klasse gemeinsam klare Regeln auf."
+     },
+     {
+      "de": "jemandem ein Dorn im Auge sein",
+      "en": "to be a thorn in someone's side",
+      "example": "Klingelnde Handys im Unterricht sind vielen Lehrkräften ein Dorn im Auge."
+     },
+     {
+      "de": "den Umgang mit etwas lernen",
+      "en": "to learn how to handle something",
+      "example": "Kinder müssen den Umgang mit Geld erst lernen."
+     },
+     {
+      "de": "Ich halte wenig davon, … zu …",
+      "en": "I don't think much of the idea of …",
+      "example": "Ich halte wenig davon, alles sofort zu verbieten."
+     }
+    ]
+   }
+  },
+  {
+   "id": "handy_schule.gap.1",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "connector",
+    "sentence": "Mein Akku war leer, ___ ich niemanden anrufen konnte.",
+    "options": [
+     "sodass",
+     "damit",
+     "indem"
+    ],
+    "note": "„Sodass“ nennt eine Folge, „damit“ ein Ziel und „indem“ das Mittel, mit dem man etwas erreicht."
+   }
+  },
+  {
+   "id": "handy_schule.choice.1",
+   "type": "choice",
+   "v": 1,
+   "data": {
+    "skill": "register",
+    "prompt": "Welche Nachricht passt in den Klassenchat?",
+    "sentence": "Die sechste Stunde entfällt morgen.",
+    "options": [
+     "Leute, morgen fällt die sechste Stunde aus!",
+     "Hiermit teile ich euch mit, dass die sechste Stunde morgen entfällt.",
+     "Sehr geehrte Mitschülerinnen und Mitschüler, morgen entfällt die sechste Stunde."
+    ],
+    "note": "Im Klassenchat schreibt man kurz und locker. „Hiermit teile ich mit“ und „Sehr geehrte …“ gehören in offizielle Briefe."
+   }
+  },
+  {
+   "id": "handy_schule.gap.2",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "synonym",
+    "sentence": "Unter dem Tisch hat er ___ eine Nachricht geschrieben.",
+    "options": [
+     "heimlich",
+     "geheim",
+     "geheimnisvoll"
+    ],
+    "note": "„Heimlich“ tut man etwas, das niemand merken soll. „Geheim“ ist zum Beispiel ein Passwort, und „geheimnisvoll“ ist, was rätselhaft wirkt."
+   }
+  },
+  {
+   "id": "handy_schule.build.1",
+   "type": "build",
+   "v": 1,
+   "data": {
+    "skill": "order",
+    "sentence": "Die Schule ___ ___ ___ ___.",
+    "tiles": [
+     "hätte",
+     "uns vorher",
+     "fragen",
+     "sollen"
+    ],
+    "note": "So sagt man, was in der Vergangenheit besser gewesen wäre: „hätte“ auf Platz zwei und am Ende zwei Infinitive, das Modalverb zuletzt."
+   }
+  },
+  {
+   "id": "handy_schule.gap.3",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "skill": "idiom",
+    "sentence": "Das Graffiti an der Turnhalle ist dem Hausmeister ein ___ im Auge.",
+    "options": [
+     "Dorn",
+     "Nagel",
+     "Stein"
+    ],
+    "note": "Was einem „ein Dorn im Auge“ ist, das ärgert einen so sehr, dass man es loswerden möchte; die Wendung gibt es nur mit „Dorn“."
+   }
+  },
+  {
+   "id": "handy_schule.argue.1",
+   "type": "argue",
+   "v": 1,
+   "data": {
+    "question": "Handys in der Schule: verbieten oder nutzen?",
+    "points": [
+     {
+      "id": "a",
+      "de": "Nachrichten und Spiele lenken vom Unterricht ab.",
+      "after": "lenken Nachrichten und Spiele vom Unterricht ab."
+     },
+     {
+      "id": "b",
+      "de": "Ohne Handys wird niemand heimlich fotografiert oder gefilmt.",
+      "after": "wird ohne Handys niemand heimlich fotografiert oder gefilmt."
+     },
+     {
+      "id": "c",
+      "de": "Von einem Verbot profitiert die ganze Klasse.",
+      "after": "profitiert die ganze Klasse von einem Verbot."
+     },
+     {
+      "id": "d",
+      "de": "In fast jedem Beruf braucht man heute digitale Kenntnisse.",
+      "after": "braucht man heute in fast jedem Beruf digitale Kenntnisse."
+     },
+     {
+      "id": "e",
+      "de": "Den richtigen Umgang mit dem Handy lernt man vor allem durch Übung.",
+      "after": "lernt man den richtigen Umgang mit dem Handy vor allem durch Übung."
+     },
+     {
+      "id": "f",
+      "de": "Das Handy gehört als Werkzeug in den Unterricht.",
+      "after": "gehört das Handy als Werkzeug in den Unterricht."
+     }
+    ],
+    "sides": [
+     {
+      "view": "Handys verbieten",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Daher"
+      ]
+     },
+     {
+      "view": "Handys nutzen",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

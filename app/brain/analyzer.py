@@ -77,7 +77,8 @@ The text comes from speech recognition:
 sentence confirms it: the recognizer often gets those wrong. If you suspect the \
 recognizer changed what the learner said, set asr_doubt.
 - Words in English or in the learner's own language, style preferences and \
-regional variants are not mistakes.
+regional variants are not mistakes. Neither is a question about German itself \
+("Ist Butter der oder die?").
 
 mistakes: at most 3 real mistakes in the LEARNER's words, most important first. \
 For each:
@@ -86,15 +87,27 @@ For each:
 - pattern_key: the one key from the list below that fits best; other.misc if none does.
 - detail: for gender.noun the noun; otherwise null.
 - confidence: from 0 to 1, how sure you are that it is a real mistake.
-- tutor_corrected: true if Nico's reply already says the correct form or corrects it.
+- tutor_corrected: true only if the corrected words themselves stand in Nico's reply, in \
+whatever person ("kochst du" for "koche ich"), or if Nico corrects it. False if Nico only \
+repeats another part of the sentence, or repeats the mistake.
 - blocks_meaning: true if the mistake makes the sentence hard to understand.
 got_right: keys from KNOWN that the learner used correctly in this exchange.
 words: at most 5 German words or phrases that Nico taught or explained, or that \
 the learner asked about; not every word Nico used. lemma in dictionary form, \
 nouns capitalised, with article; gloss at most 4 words in the learner's \
 explanation language; source taught or asked.
-level: whether the learner's German here is below, at or above their level, or \
-unclear.
+level: whether what the learner says here is below, at or above their level. Go by \
+how they build it, not by their mistakes: something harder that they try counts, even \
+if it goes wrong. What is usual at each level:
+- A0: single words and set phrases.
+- A1: short main clauses in the present, joined with "und" or "aber".
+- A2: clauses with "weil", "dass" or "wenn", the perfect tense, a few linked \
+sentences about their own life.
+- B1: reasons, opinions and events in connected speech, with "obwohl", "damit", "da", \
+"nachdem", relative clauses or "würde".
+- B2 and higher: precise, idiomatic and flowing, also about abstract things.
+unclear: only a word or two, a set phrase, something read out or repeated after Nico, \
+or not German.
 
 Keys:
 {_catalog_lines()}
@@ -217,7 +230,14 @@ def clean(raw: ExchangeAnalysis, ex: Exchange, watched: Collection[str] = ()) ->
 
 def _same(a: str, b: str) -> bool:
     norm = lambda s: re.sub(r"[^\wäöüß]+", " ", s.lower()).split()  # noqa: E731
-    return norm(a) == norm(b)
+    return norm(a) == norm(b) or _turned_round(norm(a), norm(b))
+
+
+def _turned_round(a: list[str], b: list[str]) -> bool:
+    """"die oder der" for "der oder die"."""
+    return any(b == [*a[:at - n], *a[at + 1:at + 1 + n], a[at], *a[at - n:at], *a[at + 1 + n:]]
+               for at, w in enumerate(a) if w in ("oder", "und")
+               for n in range(1, min(at, len(a) - at - 1) + 1))
 
 
 async def analyze(
@@ -269,6 +289,13 @@ class Finding:
     model: str | None
 
 
+def word_row(seq: int, ord: int, w: WordMemory, model: str | None) -> Finding:
+    return Finding(seq, ord, "word", None, {
+        "lemma": w.lemma, "pos": w.pos, "article": w.article, "gloss": w.gloss,
+        "source": w.source,
+    }, None, model)
+
+
 def findings_of(a: Analysis, only_watched: Collection[str] = ()) -> list[Finding]:
     """All rows for one analysed exchange; written together, so an `exchange`
     row always means the whole exchange is in.
@@ -291,10 +318,7 @@ def findings_of(a: Analysis, only_watched: Collection[str] = ()) -> list[Finding
         "said": m.said, "correct": m.correct, "detail": m.detail,
         "tutor_corrected": m.tutor_corrected, "blocks_meaning": m.blocks_meaning,
     }, m.confidence, model) for i, m in enumerate(a.mistakes)]
-    rows += [Finding(seq, i, "word", None, {
-        "lemma": w.lemma, "pos": w.pos, "article": w.article, "gloss": w.gloss,
-        "source": w.source,
-    }, None, model) for i, w in enumerate(a.words)]
+    rows += [word_row(seq, i, w, model) for i, w in enumerate(a.words)]
     rows += [Finding(seq, i, "correct_use", key, {}, None, model)
              for i, key in enumerate(k for k in a.right if k not in also)]
     return rows

@@ -46,6 +46,11 @@ class TutorSessionRow(Base):
     # read by Nico). Deferred: loading a whole row never selects them.
     recap_de: Mapped[str | None] = mapped_column(Text, deferred=True)
     recap_en: Mapped[str | None] = mapped_column(Text, deferred=True)
+    # A title for it, and what was said as one reads a dialogue: also for the
+    # notebook alone, also by the review (app/brain/clean_copy.py).
+    title_de: Mapped[str | None] = mapped_column(Text, deferred=True)
+    title_en: Mapped[str | None] = mapped_column(Text, deferred=True)
+    clean_lines: Mapped[list | None] = mapped_column(JSONB(none_as_null=True), deferred=True)
     # The next call, agreed in this one (app/brain/next_call.py), and what the
     # tutor asks then. Deferred, as the recap.
     next_call_at: Mapped[datetime | None] = mapped_column(deferred=True)

@@ -1,11 +1,15 @@
 """What stays of a rehearsal once it is over. The appointment itself goes two
 weeks after its date, or when the learner deletes it, but a conversation's
-result and what its review writes stay until the account is deleted. So neither
-says what the appointment is about: it may be an illness, the residence, money.
+prompt, its result and what its review writes may stay until the account is
+deleted. So none of them says what the appointment is about: it may be an
+illness, the residence, money. The app promises it: "Gespeichert wird der Text
+nur auf diesem Handy."
 
+- **The prompt** (`tutor_sessions.instructions`) is stored without the tutor's
+  script (`Play.private`): their three sentences are in it.
 - **The result** (`tutor_sessions.mission_result`) has the numbers of the
   sentences they used, 0 to 2. The phone has the words.
-- **The review's** summary, notes and recap are ours, the same for every
+- **The review's** summary, notes, recap and title are ours, the same for every
   rehearsal, whatever the model wrote. Its corrections and words stay, as after
   every conversation: they are what the learner practises with."""
 
@@ -68,4 +72,6 @@ def review_kept(review: "Review", learner: Learner, what: Rehearsed = "appointme
                      "deinem Termin."),
         "recap_en": ("You practised for your appointment. Your three sentences are with "
                      "your appointment."),
+        "title_de": "Ihr Termin" if sie else "Dein Termin",
+        "title_en": "Your appointment",
     })

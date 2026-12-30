@@ -28,9 +28,9 @@ class MistakePattern:
     key: str
     description: str
     # The level from which it is worth pointing out. None: never whispered or
-    # listed (OTHER), only kept.
+    # listed (OTHER), only kept, and shown where it was said.
     min_level: CefrLevel | None
-    # The notebook's German name and explanation (empty for OTHER, never shown).
+    # The notebook's German name and explanation (OTHER has neutral ones).
     label_de: str = ""
     description_de: str = ""
     # Whether the analyzer may pick it (KEYS). False: only a grammar card.
@@ -177,7 +177,9 @@ _PATTERNS = [
                    label_de="Konjunktiv II",
                    description_de="würde, hätte, wäre und könnte für Wünsche und höfliche "
                    "Bitten."),
-    MistakePattern(OTHER, "another mistake", None),
+    MistakePattern(OTHER, "another mistake", None,
+                   label_de="Kleine Korrektur",
+                   description_de="So sagt man es auf Deutsch."),
     # ---- For their grammar cards alone (heard=False) ----
     MistakePattern("conjugation.sein_haben", "the forms of sein and haben: 'ich bin', "
                    "'du hast'", A0, heard=False,

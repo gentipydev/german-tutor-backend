@@ -1,0 +1,460 @@
+{
+ "id": "einladung",
+ "level": "A2",
+ "title_de": "Eine Einladung",
+ "title_en": "An invitation",
+ "blurb_de": "Eine Geburtstagsfeier planen",
+ "blurb_en": "Planning a birthday party",
+ "drawing": "einladung",
+ "minutes": 5,
+ "course": {
+  "unit": 8,
+  "mission": {
+   "role": {
+    "m": "Freund",
+    "f": "Freundin",
+    "en": "friend"
+   },
+   "situation": {
+    "de": "Du planst eine Überraschung für Paul, denn er hat bald Geburtstag.",
+    "en": "You're planning a surprise for Paul because it's his birthday soon."
+   },
+   "phrases": [
+    {
+     "de": "Ich kümmere mich um …",
+     "en": "I'll take care of …"
+    },
+    {
+     "de": "Kannst du … mitbringen?",
+     "en": "Can you bring …?"
+    },
+    {
+     "de": "Ich freue mich schon auf sein Gesicht!",
+     "en": "I can't wait to see his face!"
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Paul hat bald Geburtstag, und wir planen zusammen seine Feier.",
+    "f": "Wir spielen: Paul hat bald Geburtstag, und wir planen zusammen seine Feier."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "einladung.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "einladung",
+      "de": "Einladung",
+      "pos": "noun",
+      "en": "invitation",
+      "drawing": "invitation",
+      "article": "die",
+      "plural": "Einladungen"
+     },
+     {
+      "id": "ueberraschung",
+      "de": "Überraschung",
+      "pos": "noun",
+      "en": "surprise",
+      "drawing": "surprise",
+      "article": "die",
+      "plural": "Überraschungen"
+     },
+     {
+      "id": "gast",
+      "de": "Gast",
+      "pos": "noun",
+      "en": "guest",
+      "drawing": "guest",
+      "article": "der",
+      "plural": "Gäste"
+     },
+     {
+      "id": "garten",
+      "de": "Garten",
+      "pos": "noun",
+      "en": "garden",
+      "drawing": "garden",
+      "article": "der",
+      "plural": "Gärten"
+     },
+     {
+      "id": "torte",
+      "de": "Torte",
+      "pos": "noun",
+      "en": "cake, gateau",
+      "drawing": "gateau",
+      "article": "die",
+      "plural": "Torten"
+     },
+     {
+      "id": "kerze",
+      "de": "Kerze",
+      "pos": "noun",
+      "en": "candle",
+      "drawing": "candle",
+      "article": "die",
+      "plural": "Kerzen"
+     },
+     {
+      "id": "feiern",
+      "de": "feiern",
+      "pos": "verb",
+      "en": "to celebrate",
+      "drawing": "celebrate",
+      "example": {
+       "de": "Wir feiern am Samstag bei mir im Garten, aber er weiß nichts davon.",
+       "en": "We're celebrating in my garden on Saturday, but he doesn't know anything about it."
+      }
+     },
+     {
+      "id": "mitbringen",
+      "de": "mitbringen",
+      "pos": "verb",
+      "en": "to bring along",
+      "drawing": "bring_along",
+      "example": {
+       "de": "Die Gäste bringen Salate mit, und ich kümmere mich um das Fleisch.",
+       "en": "The guests are bringing salads, and I'll take care of the meat."
+      }
+     },
+     {
+      "id": "sich_freuen_auf",
+      "de": "sich freuen auf",
+      "pos": "phrase",
+      "en": "to look forward to",
+      "drawing": "look_forward",
+      "example": {
+       "de": "Ich freue mich schon auf sein Gesicht!",
+       "en": "I'm already looking forward to seeing his face!"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "einladung.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "einladung.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Selma",
+     "en": "Selma, a friend"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Weißt du eigentlich, dass Paul nächsten Samstag dreißig wird?",
+      "en": "Did you know that Paul is turning thirty next Saturday?"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Natürlich! Ich plane schon seit Tagen eine Überraschung für ihn.",
+        "en": "Of course! I've been planning a surprise for him for days."
+       },
+       {
+        "de": "Natürlich! Ich warte schon seit Tagen auf den Hausmeister.",
+        "en": "Of course! I've been waiting for the caretaker for days."
+       },
+       {
+        "de": "Natürlich! Ich habe schon seit Tagen Husten und Fieber.",
+        "en": "Of course! I've had a cough and a temperature for days."
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "Eine Überraschung? Das klingt gut, erzähl mir mehr von deiner Idee!",
+      "en": "A surprise? That sounds good. Tell me more about your idea!"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Wir feiern am Samstag bei mir im Garten, aber er weiß nichts davon.",
+        "en": "We're celebrating in my garden on Saturday, but he doesn't know anything about it."
+       },
+       {
+        "de": "Das Gemüse kommt aus Spanien, aber es ist heute sehr teuer.",
+        "en": "The vegetables come from Spain, but they're very expensive today."
+       },
+       {
+        "de": "Ich suche schon seit Wochen eine Wohnung, aber alle sind zu teuer.",
+        "en": "I've been looking for a flat for weeks, but they're all too expensive."
+       }
+      ]
+     },
+     {
+      "id": "l5",
+      "who": "partner",
+      "de": "Klasse! Dann kümmere ich mich um die Torte und die Kerzen.",
+      "en": "Great! Then I'll take care of the cake and the candles."
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "de": "Danke! Ich schreibe heute noch die Einladungen und warte dann auf die Antworten.",
+      "en": "Thanks! I'll write the invitations today and then wait for the replies."
+     },
+     {
+      "id": "l7",
+      "who": "partner",
+      "de": "Und was gibt es für die Gäste zu essen?",
+      "en": "And what will there be for the guests to eat?"
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Die Gäste bringen Salate mit, und ich kümmere mich um das Fleisch.",
+        "en": "The guests are bringing salads, and I'll take care of the meat."
+       },
+       {
+        "de": "Die Gäste bleiben zwei Nächte, und ich gebe ihnen den Schlüssel.",
+        "en": "The guests are staying two nights, and I'll give them the key."
+       },
+       {
+        "de": "Die Gäste steigen in Köln um, und ich hole sie am Bahnhof ab.",
+        "en": "The guests are changing trains in Cologne, and I'll pick them up at the station."
+       }
+      ]
+     },
+     {
+      "id": "l9",
+      "who": "partner",
+      "de": "Und wenn Paul am Samstag schon andere Pläne hat? Was sagen wir ihm?",
+      "en": "And what if Paul already has other plans for Saturday? What do we tell him?"
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "de": "Er denkt, er muss mir im Garten helfen. Darauf freut er sich gar nicht!",
+      "en": "He thinks he has to help me in the garden. He's not looking forward to that at all!"
+     },
+     {
+      "id": "l11",
+      "who": "partner",
+      "de": "Das ist eine gute Idee. Hoffentlich sagt ihm niemand etwas!",
+      "en": "That's a good idea. I hope nobody tells him anything!"
+     },
+     {
+      "id": "l12",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Keine Sorge, das schreibe ich in die Einladungen. Ich freue mich schon auf sein Gesicht!",
+        "en": "Don't worry, I'll put that in the invitations. I'm already looking forward to seeing his face!"
+       },
+       {
+        "de": "Keine Sorge, alle Zimmer sind hell. Ich freue mich schon auf die Wohnung!",
+        "en": "Don't worry, all the rooms are bright. I'm already looking forward to the flat!"
+       },
+       {
+        "de": "Keine Sorge, alle Züge sind pünktlich. Ich freue mich schon auf die Reise!",
+        "en": "Don't worry, all the trains are on time. I'm already looking forward to the trip!"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "einladung.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "preposition.verb",
+   "data": {
+    "sentence": "Kannst du dich bitte ___ die Musik kümmern?",
+    "options": [
+     "um",
+     "für",
+     "auf"
+    ],
+    "en": "Can you take care of the music, please?"
+   }
+  },
+  {
+   "id": "einladung.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Einladung",
+    "article": "die",
+    "en": "the invitation"
+   }
+  },
+  {
+   "id": "einladung.build.1",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "reflexive.pronoun",
+   "data": {
+    "sentence": "Alle Gäste ___ ___ ___ ___.",
+    "tiles": [
+     "freuen",
+     "sich",
+     "auf",
+     "die Party"
+    ],
+    "en": "All the guests are looking forward to the party."
+   }
+  },
+  {
+   "id": "einladung.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l5",
+    "options": [
+     "Klasse! Dann kümmere ich mich um die Torte und die Kerzen.",
+     "Klasse! Dann kümmere ich mich um die Torte und die Karten.",
+     "Klasse! Dann kümmere ich mich um die Musik und die Kerzen."
+    ],
+    "en": "Great! Then I'll take care of the cake and the candles."
+   }
+  },
+  {
+   "id": "einladung.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pairs": [
+     {
+      "de": "die Überraschung",
+      "en": "surprise"
+     },
+     {
+      "de": "der Gast",
+      "en": "guest"
+     },
+     {
+      "de": "die Kerze",
+      "en": "candle"
+     },
+     {
+      "de": "feiern",
+      "en": "to celebrate"
+     }
+    ]
+   }
+  },
+  {
+   "id": "einladung.gap.2",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "case.pronoun",
+   "data": {
+    "sentence": "Paul hat Geburtstag. Wir schenken ___ ein Buch.",
+    "options": [
+     "ihm",
+     "ihn",
+     "er"
+    ],
+    "en": "It's Paul's birthday. We're giving him a book."
+   }
+  },
+  {
+   "id": "einladung.article.2",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Garten",
+    "article": "der",
+    "en": "the garden"
+   }
+  },
+  {
+   "id": "einladung.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l11",
+    "sentence": "Das ist eine gute Idee. ___ ___ ___ ___!",
+    "tiles": [
+     "Hoffentlich",
+     "sagt",
+     "ihm niemand",
+     "etwas"
+    ],
+    "en": "That's a good idea. I hope nobody tells him anything!"
+   }
+  },
+  {
+   "id": "einladung.build.2",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "separable.prefix",
+   "data": {
+    "sentence": "Ich ___ ___ ___ ___.",
+    "tiles": [
+     "bringe",
+     "viele",
+     "kalte Getränke",
+     "mit"
+    ],
+    "en": "I'm bringing lots of cold drinks."
+   }
+  },
+  {
+   "id": "einladung.gap.3",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "preposition.verb",
+   "data": {
+    "sentence": "Denkst du morgen bitte ___ das Geschenk?",
+    "options": [
+     "an",
+     "auf",
+     "um"
+    ],
+    "en": "Will you remember the present tomorrow, please?"
+   }
+  },
+  {
+   "id": "einladung.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l9",
+    "options": [
+     "Und wenn Paul am Samstag schon andere Pläne hat? Was sagen wir ihm?",
+     "Und wenn Paul am Sonntag schon andere Pläne hat? Was sagen wir ihm?",
+     "Und wenn Paul am Samstag schon andere Gäste hat? Was sagen wir ihm?"
+    ],
+    "en": "And what if Paul already has other plans for Saturday? What do we tell him?"
+   }
+  },
+  {
+   "id": "einladung.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "pattern": "preposition.verb"
+   }
+  }
+ ]
+}

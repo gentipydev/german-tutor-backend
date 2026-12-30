@@ -2,6 +2,7 @@
 the app, the question in the notification, and how the next call opens."""
 
 import asyncio
+import json
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
 from zoneinfo import ZoneInfo
@@ -10,12 +11,20 @@ import pytest
 
 from app.brain import next_call
 from app.brain.desk import CallRequest, DelegationRequest, DeskTiming
-from app.brain.next_call import CallQuestion, CallTime, about_a_call, question_of, time_of
+from app.brain.next_call import (
+    CallQuestion,
+    CallTime,
+    about_a_call,
+    offers_a_call,
+    question_of,
+    time_of,
+)
 from app.brain.repository import InMemoryMemories
 from app.brain.session import LiveSessionBrain, NextCalls
 from app.learners.repository import AgreedCall, happened
 from app.learners.schemas import CefrLevel, History, Learner
-from app.live.guard import OFFER_CALL, CallGuard
+from app.live.call import CallSpec
+from app.live.guard import CallGuard
 from app.live.relay import session_start
 from app.core.config import get_settings
 from app.main import app
@@ -94,11 +103,13 @@ def test_what_is_about_a_call():
 # ---- In a conversation ---------------------------------------------------------
 
 def a_brain(model: FakeTextModel, memories: InMemoryMemories | None = None, *,
-            learner: Learner = MIA, calls: NextCalls | None = NextCalls()):
+            learner: Learner = MIA, calls: NextCalls | None = NextCalls(),
+            now: datetime = NOW, seconds: int | None = None):
     b = LiveSessionBrain(
         learner=learner, history=History(sessions=1), memory=RECORDS,
         session_id=uuid4(), repo=memories or InMemoryMemories(), model=model,
-        settings=settings(brain_enabled=True), timing=FAST, calls=calls, now=lambda: NOW)
+        settings=settings(brain_enabled=True), timing=FAST, calls=calls, now=lambda: now,
+        call=CallSpec(seconds=seconds))
     return b, Upstream()
 
 
@@ -224,6 +235,18 @@ def test_a_wish_that_fails_at_the_end_hurts_nobody():
     assert memories.calls == {}
 
 
+def test_agreeing_on_a_call_doesnt_end_this_one():
+    """She said "Bis Montag!" with a minute and a half to go (2026-12-26)."""
+    b, up = a_brain(FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=18))))
+    ask(b, up, "Ruf mich bitte morgen um 18 Uhr an.")
+    assert "unless you have been told that the time is nearly up, ask your next question" in (
+        up.answers()[0])
+    for _, e in _offers_heard(600):
+        assert e["content"].endswith("go on talking: you will be told when the time is up.")
+    prompt = instructions_for(MIA, backend=True, calls=True)
+    assert "Either way this conversation goes on" in prompt
+
+
 def test_the_app_asks_what_was_agreed_at_the_end(client, learners):
     sub = uuid4()
     h = bearer(make_token(sub))
@@ -320,6 +343,75 @@ def test_he_says_so_when_the_minutes_may_be_gone_by_then():
         b, up = a_brain(model, calls=NextCalls(minutes_back=monday))
         ask(b, up, "Ruf mich dann an!")
         assert ("the app moves the call to Monday" in up.answers()[0]) is moved
+
+
+# A Saturday, 21:00 in Berlin; the week's minutes come back on Monday.
+SATURDAY = datetime(2026, 12, 26, 20, 0, tzinfo=UTC)
+BACK = NextCalls(minutes_back=datetime(2026, 12, 27, 23, 0, tzinfo=UTC))
+
+
+@pytest.mark.parametrize(("left", "monday"), [(600, False), (185, False), (175, True), (40, True)])
+def test_with_the_weeks_minutes_nearly_gone_the_call_is_set_for_monday(left, monday):
+    """She agreed on "tomorrow", and the app moved it once the call was over (2026-12-25).
+    With three minutes or more left there may be some tomorrow, too."""
+    model = FakeTextModel().reply(request("plan_call", wish(in_days=1, hour=17)))
+    b, up = a_brain(model, memories := InMemoryMemories(), calls=BACK, now=SATURDAY, seconds=600)
+    attach = b.attach
+
+    def later(*args) -> None:
+        attach(*args)
+        b._began -= 600 - left
+
+    b.attach = later
+    ask(b, up, "Ruf mich morgen um fünf an!")
+    [answer] = up.answers()
+    at = datetime(2026, 12, 28 if monday else 27, 16, 0, tzinfo=UTC)
+    assert memories.calls[MIA.id][0] == at
+    assert [e["at"] for e in up.app] == [at.isoformat()]
+    if monday:
+        assert answer.startswith("Tomorrow isn't possible")
+        assert "set for Monday, 28 December at 17:00" in answer
+        assert "ask whether that suits them" in answer
+        assert "tomorrow" not in answer and "may be used up" not in answer
+    else:
+        assert "set for tomorrow at 17:00" in answer
+        assert "the app moves the call to Monday" in answer
+
+
+def test_from_monday_on_it_stays_as_they_wish():
+    model = FakeTextModel().reply(request("plan_call", wish(weekday="tuesday", hour=17)))
+    b, up = a_brain(model, memories := InMemoryMemories(), calls=BACK, now=SATURDAY, seconds=100)
+    ask(b, up, "Ruf mich am Dienstag um fünf an!")
+    assert memories.calls[MIA.id][0] == datetime(2026, 12, 29, 16, 0, tzinfo=UTC)
+    assert "isn't possible" not in up.answers()[0]
+
+
+def test_on_a_sunday_monday_is_tomorrow():
+    sunday = SATURDAY - timedelta(hours=5) + timedelta(days=1)
+    model = FakeTextModel().reply(request("plan_call", wish(in_days=0, hour=20)))
+    b, up = a_brain(model, calls=BACK, now=sunday, seconds=100)
+    ask(b, up, "Ruf mich heute Abend um acht an!")
+    assert up.answers()[0].startswith("Today isn't possible")
+    assert "set for tomorrow, Monday, 28 December at 20:00" in up.answers()[0]
+
+
+@pytest.mark.parametrize(("wished", "back", "at"), [
+    # Over the change of the year.
+    ("2027-01-01 09:30", "2027-01-04 00:00", "Mon 2027-01-04 09:30 +0100"),
+    # Summer time begins on the wished day, or ends before Monday: the clock time stays.
+    ("2026-03-29 18:00", "2026-03-30 00:00", "Mon 2026-03-30 18:00 +0200"),
+    ("2026-10-24 18:00", "2026-10-26 00:00", "Mon 2026-10-26 18:00 +0100"),
+    # Midnight itself has the new minutes; and a week that begins later in the day (they
+    # have been to another time zone): not before them.
+    ("2026-12-27 00:00", "2026-12-28 00:00", "Mon 2026-12-28 00:00 +0100"),
+    ("2026-12-27 05:00", "2026-12-28 06:00", "Tue 2026-12-29 05:00 +0100"),
+])
+def test_the_same_time_of_day_once_the_minutes_are_back(wished, back, at):
+    """As the app does it (`TutorCalls.fit`)."""
+    wished, back = (datetime.fromisoformat(x).replace(tzinfo=BERLIN).astimezone(UTC)
+                    for x in (wished, back))
+    moved = next_call.once_back(wished, back, BERLIN)
+    assert f"{moved.astimezone(BERLIN):%a %Y-%m-%d %H:%M %z}" == at
 
 
 def test_an_app_that_cant_call_gets_what_it_always_got():
@@ -420,17 +512,17 @@ def test_he_is_reminded_to_offer_one_only_if_he_may(client, learners, fake_relay
     assert ("never offer it yourself" in told) is not offer
 
 
-@pytest.mark.parametrize(("limit", "mode", "offer", "told"), [
-    (240, "free", True, True), (240, "free", False, False), (240, "mission", True, False),
-    (120, "free", True, False)])
-def test_near_the_end_he_hears_that_he_may_offer(limit, mode, offer, told):
+def _offers_heard(limit: int, mode: str = "free", offer: bool = True, says: dict | None = None,
+                  ends_by: str = "limit") -> list[tuple[int, dict]]:
+    """The notes about the next call, with the seconds left. `says`: his words, by
+    the seconds left."""
     clock = [0.0]
-    guard = CallGuard(CallPlan(mode=mode, limit_seconds=limit, ends_by="limit", closing=20),
+    guard = CallGuard(CallPlan(mode=mode, limit_seconds=limit, ends_by=ends_by, closing=20),
                       clock=lambda: clock[0], tick=0.001, tail=0.0, offer_call=offer)
     sent = []
 
     async def send(event):
-        sent.append(event)
+        sent.append((round(limit - clock[0]), event))
         return "nb_1"
 
     async def to_app(event):
@@ -438,12 +530,47 @@ def test_near_the_end_he_hears_that_he_may_offer(limit, mode, offer, told):
 
     async def go():
         run = asyncio.create_task(guard.run(send, to_app))
-        for t in (limit - 100, limit - 80, limit - 50, limit + 1):
-            clock[0] = t
+        for left in (*(x for x in (150, 125, 119, 100, 80, 69, 40, 34) if x < limit), -1):
+            clock[0] = limit - left
+            if left in (says or {}):
+                guard.observe(json.dumps({"type": "session.output_transcript.delta",
+                                          "delta": says[left]}))
             await asyncio.sleep(0.01)
+        clock[0] += 60
         await run
 
     asyncio.run(go())
-    offers = [e for e in sent if e["content"] == OFFER_CALL]
-    assert len(offers) == (1 if told else 0)
-    assert all(e["type"] == "session.thinking.append" for e in offers)
+    return [(left, e) for left, e in sent if "offered your next call" in e["content"]]
+
+
+@pytest.mark.parametrize(("limit", "mode", "offer", "told"), [
+    (240, "free", True, [119, 69]), (240, "free", False, []), (240, "mission", True, []),
+    (200, "free", True, [])])
+def test_near_the_end_he_hears_that_he_may_offer(limit, mode, offer, told):
+    """Two minutes before the end, and once more if he still hasn't: in time to agree
+    on a day and an hour before he says goodbye."""
+    heard = _offers_heard(limit, mode, offer)
+    assert [left for left, _ in heard] == told
+    assert all(e["type"] == "session.thinking.append" for _, e in heard)
+
+
+def test_who_has_offered_hears_nothing_of_it_again():
+    assert [left for left, _ in _offers_heard(600, says={150: "Soll ich dich anrufen? "})] == []
+    assert [left for left, _ in _offers_heard(600, says={
+        100: "Wollen wir am Montag wieder sprechen? "})] == [119]
+    assert [left for left, _ in _offers_heard(600, says={100: "Was machst du? "})] == [119, 69]
+
+
+def test_once_the_weeks_minutes_are_used_up_he_offers_a_day_from_monday_on():
+    [(_, first), (_, second)] = _offers_heard(600, ends_by="allowance")
+    assert "About two minutes are left" in first["content"]
+    assert "About a minute is left" in second["content"]
+    for text in (first["content"], second["content"]):
+        # Monday first: at the end of the note it wasn't followed (2026-12-25).
+        assert text.index("new ones come on Monday") < text.index("offer to call them again")
+        assert "on Monday or later, and ask only for the time" in text
+        assert "which day and time" not in text
+        # (Said as it stands there, the guard and the call log know it for the offer.)
+        assert offers_a_call(text[text.index('"Ab Montag'):])
+    for _, e in _offers_heard(600):
+        assert "Monday" not in e["content"] and "which day and time" in e["content"]

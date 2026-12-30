@@ -5,6 +5,7 @@ JSONB column validated here, so adding a preference needs no migration.
 Vocabulary, grammar and recurring mistakes come later, with the
 post-session analyzer that fills them in."""
 
+import re
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from enum import StrEnum
@@ -35,6 +36,11 @@ class CefrLevel(StrEnum):
     B2 = "B2"
     C1 = "C1"
     C2 = "C2"
+
+
+def next_level(level: CefrLevel) -> CefrLevel | None:
+    levels = list(CefrLevel)
+    return next(iter(levels[levels.index(level) + 1:]), None)
 
 
 class LevelSource(StrEnum):
@@ -487,6 +493,12 @@ class LearnerPatch(BaseModel):
 CALL_EARLY = timedelta(minutes=30)
 
 
+# How the review's notes for next time end (app/brain/review.py): how they really spoke,
+# beside the level they gave themselves.
+SPOKE_AT = "They spoke at about {level} today."
+_SPOKE_AT = re.compile(re.escape(SPOKE_AT).replace(r"\{level\}", "([ABC][0-2])"))
+
+
 @dataclass(frozen=True)
 class History:
     """What the tutor needs to know about earlier sessions."""
@@ -510,6 +522,12 @@ class History:
     # Whether he may offer another one by himself: not after two in a row that
     # nobody took (app/learners/missed_calls.py).
     offer_call: bool = True
+
+    @property
+    def spoke_at(self) -> CefrLevel | None:
+        """The level they spoke at last time; None: the notes don't say."""
+        found = _SPOKE_AT.search(self.last_notes or "")
+        return CefrLevel(found[1]) if found and found[1] in list(CefrLevel) else None
 
     def with_tutor(self, tutor: Tutor) -> int:
         """How many conversations they have had with this tutor."""

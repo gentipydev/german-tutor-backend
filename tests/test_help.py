@@ -205,6 +205,7 @@ def test_slower_and_back_again(caplog):
         update={"speaking_pace": Pace.NATURAL})})
     desk = played(play, lambda: Desk(learner=natural))
     assert desk.told[0] == SLOWER
+    assert "until the end of this call" in SLOWER and "one short sentence at a time" in SLOWER
     assert "natural native pace" in desk.told[1] and "Say nothing about it" in desk.told[1]
     assert desk.log == []  # nobody has to say anything to that
     noted = [r.getMessage() for r in caplog.records]

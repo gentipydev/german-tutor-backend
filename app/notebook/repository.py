@@ -19,6 +19,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.brain.models import LearnerMistakeRow, LearnerWordRow, SessionFindingRow
 from app.brain.repository import LOST_AFTER
 from app.core.db import concurrently, get_sessionmaker, read_only
+from app.sessions.length import lasted, seconds_of
 from app.sessions.models import SessionTurnRow, TutorSessionRow, session_tutor
 from app.tutor.registry import TutorId
 
@@ -50,6 +51,8 @@ class SessionRow:
     analysis_at: datetime | None = None
     recap_de: str | None = None
     recap_en: str | None = None
+    title_de: str | None = None
+    title_en: str | None = None
     # When its newest turn was written: only read for open sessions, to tell
     # a call that just ended (its end is written a few seconds later) from
     # one whose server died.
@@ -114,6 +117,14 @@ class TurnRow:
     seq: int
     speaker: str  # tutor or learner
     text: str
+    # When it was said; none for what was written.
+    start_ms: int | None = None
+    end_ms: int | None = None
+
+    @property
+    def seqs(self) -> tuple[int, ...]:
+        """It is a line by itself (`Line`, app/notebook/clean.py)."""
+        return (self.seq,)
 
 
 @dataclass(frozen=True)
@@ -141,9 +152,20 @@ class Overview:
 
 
 @dataclass(frozen=True)
+class WordTalk:
+    """The conversation a word was first met in."""
+
+    title: str | None  # in German
+    # As the page shows it (app/brain/clean_copy.py); None: a rough or a forgotten one.
+    clean_lines: list[dict[str, Any]] | None = None
+    findings: list[FindingRow] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
 class Words:
     rows: list[WordRow]  # up to limit + 1: one more means there is a next page
     latest_id: UUID | None  # the newest reviewed conversation, for "new"
+    talks: dict[UUID, WordTalk] = field(default_factory=dict)  # by their first_session_id
 
 
 @dataclass(frozen=True)
@@ -159,6 +181,9 @@ class Conversation:
     turns: list[TurnRow]
     findings: list[FindingRow]  # every kind, exchanges included
     saved: list[SavedWordRow]
+    # The turns as one reads a dialogue, written once after the call
+    # (`Line.stored`, app/notebook/clean.py); None: there is no such version.
+    clean_lines: list[dict[str, Any]] | None = None
 
 
 class NotebookRepository(Protocol):
@@ -187,16 +212,14 @@ def _is_conversation():
 def _session_columns() -> tuple:
     s = TutorSessionRow
     return (s.id, s.started_at, s.ended_at, s.billed_seconds, s.analysis_status,
-            s.analysis_attempts, s.analysis_at, s.recap_de, s.recap_en, s.mode)
+            s.analysis_attempts, s.analysis_at, s.recap_de, s.recap_en, s.title_de,
+            s.title_en, s.mode)
 
 
 def totals_statement(learner_id: UUID):
-    """How many conversations, and how long they were in all: billed seconds,
-    else from start to end."""
+    """How many conversations, and how long they were in all (app/sessions/length.py)."""
     s = TutorSessionRow
-    seconds = func.coalesce(s.billed_seconds,
-                            func.extract("epoch", s.ended_at - s.started_at), 0)
-    return (select(func.count(), func.coalesce(func.sum(seconds), 0))
+    return (select(func.count(), func.coalesce(func.sum(seconds_of()), 0))
             .select_from(s)
             .where(s.learner_id == learner_id, _is_conversation()))
 
@@ -297,7 +320,7 @@ def session_statement(learner_id: UUID, session_id: UUID):
     """One conversation, only if it is this learner's: someone else's is the
     same as one that doesn't exist."""
     s = TutorSessionRow
-    return (select(*_session_columns())
+    return (select(*_session_columns(), s.clean_lines)
             .where(s.id == session_id, s.learner_id == learner_id, _is_conversation()))
 
 
@@ -305,7 +328,7 @@ def turns_statement(learner_id: UUID, session_id: UUID):
     """The lines of a conversation: none once they are forgotten
     (app/sessions/forget.py)."""
     t, s = SessionTurnRow, TutorSessionRow
-    return (select(t.seq, t.speaker, t.text)
+    return (select(t.seq, t.speaker, t.text, t.start_ms, t.end_ms)
             .join(s, s.id == t.session_id)
             .where(t.session_id == session_id, s.learner_id == learner_id, t.text != "")
             .order_by(t.seq))
@@ -323,6 +346,14 @@ def tutors_statement(learner_id: UUID, session_ids: list[UUID]):
     s = TutorSessionRow
     return (select(s.id, session_tutor())
             .where(s.learner_id == learner_id, s.id.in_(session_ids)))
+
+
+def word_talks_statement(learner_id: UUID, session_ids: list[UUID]):
+    """The conversations a page of words was first met in. (A word can be kept in a
+    session that never became one: there is none to open then.)"""
+    s = TutorSessionRow
+    return (select(s.id, s.title_de, s.clean_lines)
+            .where(s.learner_id == learner_id, s.id.in_(session_ids), _is_conversation()))
 
 
 # ---- The database -----------------------------------------------------------------
@@ -345,7 +376,7 @@ def _session(r) -> SessionRow:
         billed_seconds=float(r.billed_seconds) if r.billed_seconds is not None else None,
         status=r.analysis_status, attempts=r.analysis_attempts or 0,
         analysis_at=r.analysis_at,
-        recap_de=getattr(r, "recap_de", None), recap_en=getattr(r, "recap_en", None),
+        recap_de=r.recap_de, recap_en=r.recap_en, title_de=r.title_de, title_en=r.title_en,
         last_turn_at=getattr(r, "last_turn_at", None), written=r.mode == "text",
     )
 
@@ -402,7 +433,15 @@ class SqlNotebookRepository:
             rows = (await db.execute(words_statement(
                 learner_id, saved_only=saved_only, limit=limit, before=before))).all()
             latest = (await db.execute(latest_statement(learner_id, done=True))).first()
-            tutors = await _tutors(db, learner_id, [r.first_session_id for r in rows])
+            ids = list({r.first_session_id for r in rows if r.first_session_id})
+            tutors = await _tutors(db, learner_id, ids)
+            talks = {}
+            if ids:
+                talks = {t.id: WordTalk(t.title_de, t.clean_lines) for t in (
+                    await db.execute(word_talks_statement(learner_id, ids))).all()}
+                for f in (await db.execute(page_findings_statement(learner_id, ids))).all():
+                    if f.session_id in talks:
+                        talks[f.session_id].findings.append(_finding(f))
         return Words(
             rows=[_with_tutor(
                       WordRow(r.id, r.lemma, r.pos, r.article, r.gloss, r.source,
@@ -411,6 +450,7 @@ class SqlNotebookRepository:
                       tutors, r.first_session_id)
                   for r in rows],
             latest_id=latest.id if latest else None,
+            talks=talks,
         )
 
     async def mistakes(self, learner_id: UUID) -> list[MistakeRow]:
@@ -448,9 +488,10 @@ class SqlNotebookRepository:
             tutors = await _tutors(db, learner_id, [session_id])
         return Conversation(
             session=_with_tutor(_session(row), tutors, session_id),
-            turns=[TurnRow(t.seq, t.speaker, t.text) for t in turns],
+            turns=[TurnRow(t.seq, t.speaker, t.text, t.start_ms, t.end_ms) for t in turns],
             findings=[_finding(f) for f in findings],
             saved=[_saved(w) for w in saved],
+            clean_lines=row.clean_lines,
         )
 
 
@@ -486,6 +527,7 @@ class _Stored:
     row: SessionRow
     turns: list[TurnRow] = field(default_factory=list)
     findings: list[FindingRow] = field(default_factory=list)
+    clean_lines: list[dict[str, Any]] | None = None
 
 
 class InMemoryNotebook:
@@ -510,13 +552,16 @@ class InMemoryNotebook:
                                                           ("learner", "Hallo, Nico.")),
                     session_id: UUID | None = None,
                     last_turn_at: datetime | None = None,
-                    tutor: TutorId = TutorId.NICO, written: bool = False) -> UUID:
+                    tutor: TutorId = TutorId.NICO, written: bool = False,
+                    title_de: str | None = None, title_en: str | None = None,
+                    clean_lines: list[dict[str, Any]] | None = None) -> UUID:
         sid = session_id or uuid4()
         row = SessionRow(sid, started_at, ended_at, billed_seconds, status, attempts,
-                         analysis_at, recap_de, recap_en,
+                         analysis_at, recap_de, recap_en, title_de, title_en,
                          last_turn_at or ended_at or started_at, tutor, written)
         self.sessions[sid] = _Stored(learner_id, row, [
-            TurnRow(seq, speaker, text) for seq, (speaker, text) in enumerate(turns)])
+            TurnRow(seq, speaker, text) for seq, (speaker, text) in enumerate(turns)],
+            clean_lines=clean_lines)
         return sid
 
     def set_session(self, session_id: UUID, **changes) -> None:
@@ -527,6 +572,7 @@ class InMemoryNotebook:
         """What app/sessions/forget.py leaves of a conversation's lines."""
         stored = self.sessions[session_id]
         stored.turns = [replace(t, text="") for t in stored.turns]
+        stored.clean_lines = None
 
     def add_finding(self, session_id: UUID, turn_seq: int, kind: str,
                     pattern_key: str | None = None, *, ord: int = 0,
@@ -584,10 +630,7 @@ class InMemoryNotebook:
         seconds = 0.0
         for s in talks:
             r = s.row
-            if r.billed_seconds is not None:
-                seconds += r.billed_seconds
-            elif r.ended_at is not None:
-                seconds += (r.ended_at - r.started_at).total_seconds()
+            seconds += lasted(r.started_at, r.ended_at, r.billed_seconds) or 0
         words = self.words_of.get(learner_id, [])
         done = [s for s in talks if s.row.status == "done"]
         return Overview(
@@ -612,7 +655,10 @@ class InMemoryNotebook:
                             w.first_session_id) for w in rows]
         rows.sort(key=lambda w: (w.last_seen_at, w.id), reverse=True)
         done = [s for s in self._conversations(learner_id) if s.row.status == "done"]
-        return Words(rows=rows[:limit + 1], latest_id=done[0].row.id if done else None)
+        return Words(rows=rows[:limit + 1], latest_id=done[0].row.id if done else None,
+                     talks={s.row.id: WordTalk(s.row.title_de, s.clean_lines, [
+                         f for f in s.findings if f.kind in ("mistake", "word")])
+                            for s in self._conversations(learner_id)})
 
     async def mistakes(self, learner_id: UUID) -> list[MistakeRow]:
         return list(self.mistakes_of.get(learner_id, []))
@@ -640,6 +686,7 @@ class InMemoryNotebook:
             turns=[t for t in stored.turns if t.text],
             findings=sorted(stored.findings, key=lambda f: (f.turn_seq, f.kind, f.ord)),
             saved=self._saved_during(learner_id, stored),
+            clean_lines=stored.clean_lines,
         )
 
 

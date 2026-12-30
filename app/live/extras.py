@@ -81,6 +81,14 @@ class Extra:
         that has something to ask."""
         return None
 
+    def first_line(self, m: Moment) -> str | None:
+        """The same where the two write (app/chat/): what he has written when no
+        conversation is open, word for word. No model is asked for it."""
+        return None
+
+    async def answered(self, m: Moment) -> None:
+        """They have written back to that line, and it is stored."""
+
     def part(self, m: Moment) -> BrainPart | None:
         return None
 

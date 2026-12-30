@@ -12,7 +12,7 @@ The app says which help is wanted (`call.help`), never any words of its own:
   waits. What the learner then only reads out says nothing about what they can
   do by themselves (`HelpPart.analysed`).
 - `pace` (`on`): the tutor speaks more slowly for the rest of the call, or as
-  the learner's settings have it again.
+  the learner's settings have it again. (Asked aloud: app/brain/slower.py.)
 - `explain`: the tutor explains what they have just said in the learner's
   language of explanations.
 
@@ -176,10 +176,12 @@ def say_slowly(answer: str) -> str:
     )
 
 
+# (There is no setting for the speed of his voice: OpenAI's guide says to ask for it.)
+SLOWLY = ("speak very slowly and clearly, at half your usual speed: one short sentence at a "
+          "time, a clear pause after it, and no more than two in a turn.")
 SLOWER = (
-    "The learner asked you to speak more slowly. From now on, speak very slowly and "
-    "clearly, at about half your usual speed, with short sentences and a short pause "
-    "between phrases. Now say your last sentence again that way, then wait."
+    "The learner asked you to speak more slowly. From now on, until the end of this call, "
+    f"{SLOWLY} Now say your last sentence again that way, then wait."
 )
 
 

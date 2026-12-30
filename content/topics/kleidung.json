@@ -1,0 +1,461 @@
+{
+ "id": "kleidung",
+ "level": "A2",
+ "title_de": "Kleidung kaufen",
+ "title_en": "Buying clothes",
+ "blurb_de": "Etwas anprobieren und umtauschen",
+ "blurb_en": "Trying things on and exchanging them",
+ "drawing": "kleidung",
+ "minutes": 5,
+ "course": {
+  "unit": 5,
+  "mission": {
+   "role": {
+    "m": "Verkäufer",
+    "f": "Verkäuferin",
+    "en": "shop assistant"
+   },
+   "situation": {
+    "de": "Du möchtest einen Pullover umtauschen und suchst etwas Neues.",
+    "en": "You want to exchange a jumper and are looking for something new."
+   },
+   "phrases": [
+    {
+     "de": "Ich möchte diesen Pullover umtauschen.",
+     "en": "I'd like to exchange this jumper."
+    },
+    {
+     "de": "Kann ich das in Größe … anprobieren?",
+     "en": "Can I try this on in size …?"
+    },
+    {
+     "de": "Welche Hose passt dazu?",
+     "en": "Which trousers go with it?"
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Du bist in einem Modegeschäft, ich bin der Verkäufer.",
+    "f": "Wir spielen: Du bist in einem Modegeschäft, ich bin die Verkäuferin."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "kleidung.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "pullover",
+      "de": "Pullover",
+      "pos": "noun",
+      "en": "jumper, sweater",
+      "drawing": "jumper",
+      "article": "der",
+      "plural": "Pullover"
+     },
+     {
+      "id": "hemd",
+      "de": "Hemd",
+      "pos": "noun",
+      "en": "shirt",
+      "drawing": "shirt",
+      "article": "das",
+      "plural": "Hemden"
+     },
+     {
+      "id": "hose",
+      "de": "Hose",
+      "pos": "noun",
+      "en": "trousers",
+      "drawing": "trousers",
+      "article": "die",
+      "plural": "Hosen"
+     },
+     {
+      "id": "kassenbon",
+      "de": "Kassenbon",
+      "pos": "noun",
+      "en": "receipt",
+      "drawing": "receipt",
+      "article": "der",
+      "plural": "Kassenbons"
+     },
+     {
+      "id": "umkleidekabine",
+      "de": "Umkleidekabine",
+      "pos": "noun",
+      "en": "changing room",
+      "drawing": "changing_room",
+      "article": "die",
+      "plural": "Umkleidekabinen"
+     },
+     {
+      "id": "groesse",
+      "de": "Größe",
+      "pos": "noun",
+      "en": "size",
+      "drawing": "size",
+      "article": "die",
+      "plural": "Größen"
+     },
+     {
+      "id": "anprobieren",
+      "de": "anprobieren",
+      "pos": "verb",
+      "en": "to try on",
+      "drawing": "try_on",
+      "example": {
+       "de": "Kann ich es gleich anprobieren?",
+       "en": "Can I try it on now?"
+      }
+     },
+     {
+      "id": "umtauschen",
+      "de": "umtauschen",
+      "pos": "verb",
+      "en": "to exchange",
+      "drawing": "exchange",
+      "example": {
+       "de": "Ich möchte diesen Pullover umtauschen.",
+       "en": "I'd like to exchange this jumper."
+      }
+     },
+     {
+      "id": "eng",
+      "de": "eng",
+      "pos": "adjective",
+      "en": "tight",
+      "drawing": "tight",
+      "example": {
+       "de": "Ich möchte diesen Pullover umtauschen. Er ist mir leider zu eng.",
+       "en": "I'd like to exchange this jumper. Unfortunately it's too tight for me."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "kleidung.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "kleidung.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Verkäuferin",
+     "en": "Shop assistant"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Tag! Kann ich Ihnen helfen?",
+      "en": "Hello! Can I help you?"
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, bitte. Ich möchte diesen Pullover umtauschen. Er ist mir leider zu eng.",
+        "en": "Yes, please. I'd like to exchange this jumper. Unfortunately it's too tight for me."
+       },
+       {
+        "de": "Ja, bitte. Ich möchte diesen Zug nehmen. Er fährt direkt nach Köln.",
+        "en": "Yes, please. I'd like to take this train. It goes direct to Cologne."
+       },
+       {
+        "de": "Ja, bitte. Ich suche eine Wohnung. Mein Zimmer ist leider zu klein.",
+        "en": "Yes, please. I'm looking for a flat. Unfortunately my room is too small."
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "Kein Problem, haben Sie den Kassenbon noch?",
+      "en": "No problem, do you still have the receipt?"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "de": "Ja, hier ist er. Haben Sie den Pullover auch in Größe L?",
+      "en": "Yes, here it is. Do you have the jumper in size L as well?"
+     },
+     {
+      "id": "l5",
+      "who": "partner",
+      "de": "Leider nicht mehr. Aber wie gefällt Ihnen dieses blaue Hemd?",
+      "en": "Not any more, I'm afraid. But how do you like this blue shirt?"
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Das ist wirklich schön. Kann ich es gleich anprobieren?",
+        "en": "It's really nice. Can I try it on now?"
+       },
+       {
+        "de": "Das ist wirklich schön. Hat es auch einen Balkon?",
+        "en": "It's really nice. Does it have a balcony too?"
+       },
+       {
+        "de": "Das ist wirklich schön. Kann es schon laufen?",
+        "en": "It's really lovely. Can it walk yet?"
+       }
+      ]
+     },
+     {
+      "id": "l7",
+      "who": "partner",
+      "de": "Natürlich, die Umkleidekabine ist dort hinten neben der Kasse.",
+      "en": "Of course, the changing room is back there next to the till."
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "So, das Hemd passt mir gut. Welche Hose passt dazu?",
+        "en": "Right, the shirt fits me well. Which trousers go with it?"
+       },
+       {
+        "de": "So, das Hemd passt mir gut. Welches Gemüse ist heute frisch?",
+        "en": "Right, the shirt fits me well. Which vegetables are fresh today?"
+       },
+       {
+        "de": "So, das Hemd passt mir gut. Welcher Film läuft heute Abend?",
+        "en": "Right, the shirt fits me well. Which film is on tonight?"
+       }
+      ]
+     },
+     {
+      "id": "l9",
+      "who": "partner",
+      "de": "Probieren Sie doch mal diese graue Hose an, sie ist heute günstiger.",
+      "en": "Why don't you try on these grey trousers? They're cheaper today."
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "de": "Die Farbe gefällt mir, aber die Hose ist mir zu lang.",
+      "en": "I like the colour, but the trousers are too long for me."
+     },
+     {
+      "id": "l11",
+      "who": "partner",
+      "de": "Wir können die Hose bis Freitag kürzer machen, das kostet nichts.",
+      "en": "We can shorten the trousers by Friday. It won't cost you anything."
+     },
+     {
+      "id": "l12",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Nein, danke, ich nehme nur das Hemd. Es passt ja zu jeder Hose!",
+        "en": "No, thank you, I'll just take the shirt. It goes with any trousers!"
+       },
+       {
+        "de": "Nein, danke, ich nehme nur die Suppe. Fisch esse ich nicht.",
+        "en": "No, thank you, I'll just have the soup. I don't eat fish."
+       },
+       {
+        "de": "Nein, danke, ich nehme keine Tablette. Mir geht es schon besser.",
+        "en": "No, thank you, I won't take a tablet. I'm feeling better already."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "kleidung.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "article.dieser",
+   "data": {
+    "sentence": "Wie gefällt dir ___ Pullover?",
+    "options": [
+     "dieser",
+     "diesen",
+     "dieses"
+    ],
+    "en": "How do you like this jumper?"
+   }
+  },
+  {
+   "id": "kleidung.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Größe",
+    "article": "die",
+    "en": "the size"
+   }
+  },
+  {
+   "id": "kleidung.build.1",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "word_order.verb_final",
+   "data": {
+    "sentence": "Er tauscht die Hose um, ___ ___ ___ ___.",
+    "tiles": [
+     "weil",
+     "sie",
+     "zu eng",
+     "ist"
+    ],
+    "en": "He's exchanging the trousers because they're too tight."
+   }
+  },
+  {
+   "id": "kleidung.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l9",
+    "options": [
+     "Probieren Sie doch mal diese graue Hose an, sie ist heute günstiger.",
+     "Probieren Sie doch mal diese blaue Hose an, sie ist heute günstiger.",
+     "Probieren Sie doch mal diese graue Hose an, sie ist morgen günstiger."
+    ],
+    "en": "Why don't you try on these grey trousers? They're cheaper today."
+   }
+  },
+  {
+   "id": "kleidung.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pairs": [
+     {
+      "de": "der Pullover",
+      "en": "jumper"
+     },
+     {
+      "de": "die Größe",
+      "en": "size"
+     },
+     {
+      "de": "der Kassenbon",
+      "en": "receipt"
+     },
+     {
+      "de": "die Umkleidekabine",
+      "en": "changing room"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kleidung.gap.2",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "article.dieser",
+   "data": {
+    "sentence": "___ Größe haben Sie, M oder L?",
+    "options": [
+     "Welche",
+     "Welcher",
+     "Was"
+    ],
+    "en": "What size are you, M or L?"
+   }
+  },
+  {
+   "id": "kleidung.article.2",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Hemd",
+    "article": "das",
+    "en": "the shirt"
+   }
+  },
+  {
+   "id": "kleidung.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l6",
+    "sentence": "Das ist wirklich schön. ___ ___ ___ ___ ___?",
+    "tiles": [
+     "Kann",
+     "ich",
+     "es",
+     "gleich",
+     "anprobieren"
+    ],
+    "en": "It's really nice. Can I try it on now?"
+   }
+  },
+  {
+   "id": "kleidung.build.2",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "separable.prefix",
+   "data": {
+    "sentence": "Im Geschäft ___ ___ ___ ___.",
+    "tiles": [
+     "probiert",
+     "sie",
+     "jedes Kleid",
+     "an"
+    ],
+    "en": "In the shop she tries on every dress."
+   }
+  },
+  {
+   "id": "kleidung.gap.3",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "case.pronoun",
+   "data": {
+    "sentence": "Die Schuhe passen ___ leider nicht.",
+    "options": [
+     "mir",
+     "mich",
+     "ich"
+    ],
+    "en": "Unfortunately the shoes don't fit me."
+   }
+  },
+  {
+   "id": "kleidung.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l11",
+    "options": [
+     "Wir können die Hose bis Freitag kürzer machen, das kostet nichts.",
+     "Wir können die Hose bis Freitag länger machen, das kostet nichts.",
+     "Wir können die Hose bis Montag kürzer machen, das kostet nichts."
+    ],
+    "en": "We can shorten the trousers by Friday. It won't cost you anything."
+   }
+  },
+  {
+   "id": "kleidung.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "pattern": "article.dieser"
+   }
+  }
+ ]
+}

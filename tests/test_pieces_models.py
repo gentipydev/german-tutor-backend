@@ -28,7 +28,7 @@ from app.pieces.catalog import catalog
 from app.pieces.checks import Context, Piece
 from app.topics.content import topics
 from app.topics.schemas import Step, TopicContent
-from app.pieces.content import course_content, step_content
+from app.pieces.content import course_content, repo_cards, step_content
 
 STEP = TypeAdapter(Step)
 PATTERNS = {key: (p.min_level.value if p.min_level else None) for key, p in CATALOG.items()}
@@ -93,7 +93,7 @@ def every_example() -> list[tuple[str, str, dict]]:
 
 def test_every_step_of_todays_content_is_valid_in_both():
     pieces = every_piece()
-    assert len(pieces) == 281 + 104
+    assert len(pieces) == 561 + 104
     for where, kind, data in pieces:
         report = catalog().check_piece(kind, 1, data, CTX)
         assert report.ok, f"{where} ({kind}): {report.as_dict()}"
@@ -226,11 +226,11 @@ def as_pieces(topic) -> tuple[dict, list[Piece]]:
 def test_every_topic_of_today_is_a_valid_composition_without_a_warning():
     """The level's numbers too (tests/test_topics_levels.py holds the content
     to them): not one warning."""
-    assert len(topics()) == 28
+    assert len(topics()) == 56
     for topic in topics():
         fields, pieces = as_pieces(topic)
         report = catalog().check_topic(fields, pieces, Context(
-            patterns=PATTERNS, cards=frozenset(c["key"] for c in GRAMMAR["cards"])))
+            patterns=PATTERNS, cards=frozenset(c.pattern_key for c in repo_cards())))
         assert report.ok and not report.warnings, f"{topic.id}: {report.as_dict()}"
 
 

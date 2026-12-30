@@ -1,0 +1,256 @@
+{
+ "id": "wetter",
+ "level": "A0",
+ "title_de": "Das Wetter heute",
+ "title_en": "Today's weather",
+ "blurb_de": "Über das Wetter sprechen",
+ "blurb_en": "Talking about the weather",
+ "drawing": "wetter",
+ "minutes": 2,
+ "course": {
+  "unit": 7,
+  "mission": {
+   "role": {
+    "m": "Taxifahrer",
+    "f": "Taxifahrerin",
+    "en": "taxi driver"
+   },
+   "situation": {
+    "de": "Du sitzt im Taxi und sprichst über das Wetter.",
+    "en": "You're in a taxi, talking about the weather."
+   },
+   "phrases": [
+    {
+     "de": "Heute ist es …",
+     "en": "It's … today."
+    },
+    {
+     "de": "Und morgen? Regen?",
+     "en": "And tomorrow? Rain?"
+    },
+    {
+     "de": "Oh, wie schön!",
+     "en": "Oh, how lovely!"
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Du sitzt im Taxi, ich bin der Fahrer.",
+    "f": "Wir spielen: Du sitzt im Taxi, ich bin die Fahrerin."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "wetter.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "regen",
+      "de": "Regen",
+      "pos": "noun",
+      "en": "rain",
+      "drawing": "rain",
+      "article": "der"
+     },
+     {
+      "id": "schnee",
+      "de": "Schnee",
+      "pos": "noun",
+      "en": "snow",
+      "drawing": "snow",
+      "article": "der"
+     },
+     {
+      "id": "wind",
+      "de": "Wind",
+      "pos": "noun",
+      "en": "wind",
+      "drawing": "wind",
+      "article": "der",
+      "plural": "Winde"
+     },
+     {
+      "id": "sonne",
+      "de": "Sonne",
+      "pos": "noun",
+      "en": "sun",
+      "drawing": "sun",
+      "article": "die"
+     },
+     {
+      "id": "kalt",
+      "de": "kalt",
+      "pos": "adjective",
+      "en": "cold",
+      "drawing": "cold",
+      "example": {
+       "de": "Heute ist es kalt.",
+       "en": "It's cold today."
+      }
+     },
+     {
+      "id": "warm",
+      "de": "warm",
+      "pos": "adjective",
+      "en": "warm",
+      "drawing": "warm",
+      "example": {
+       "de": "Aber morgen ist es warm.",
+       "en": "But it'll be warm tomorrow."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wetter.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "wetter.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Taxifahrerin",
+     "en": "Taxi driver"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Tag! Heute ist es kalt.",
+      "en": "Hello! It's cold today."
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Ja, der Wind ist kalt!",
+        "en": "Yes, the wind is cold!"
+       },
+       {
+        "de": "Ja, die Tasse ist billig!",
+        "en": "Yes, the cup is cheap!"
+       },
+       {
+        "de": "Ja, das ist ein Stift!",
+        "en": "Yes, that's a pen!"
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "Aber morgen ist es warm. Die Sonne scheint!",
+      "en": "But it'll be warm tomorrow. The sun will be shining!"
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Warm? Oh, wie schön!",
+        "en": "Warm? Oh, how lovely!"
+       },
+       {
+        "de": "Milch? Ja, bitte!",
+        "en": "Milk? Yes, please!"
+       },
+       {
+        "de": "Tom? Ich heiße Lena!",
+        "en": "Tom? My name is Lena!"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "wetter.hear_word.1",
+   "type": "hear_word",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "word": "regen",
+    "options": [
+     "regen",
+     "schnee",
+     "wind"
+    ]
+   }
+  },
+  {
+   "id": "wetter.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Wind",
+    "article": "der",
+    "en": "the wind"
+   }
+  },
+  {
+   "id": "wetter.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pictures": true,
+    "pairs": [
+     {
+      "de": "der Regen",
+      "en": "rain",
+      "drawing": "rain"
+     },
+     {
+      "de": "der Schnee",
+      "en": "snow",
+      "drawing": "snow"
+     },
+     {
+      "de": "die Sonne",
+      "en": "sun",
+      "drawing": "sun"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wetter.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "conjugation.sein_haben",
+   "data": {
+    "sentence": "In Berlin ___ es heute warm.",
+    "options": [
+     "ist",
+     "sind",
+     "bin"
+    ],
+    "en": "It's warm in Berlin today."
+   }
+  },
+  {
+   "id": "wetter.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l3",
+    "options": [
+     "Aber morgen ist es warm. Die Sonne scheint!",
+     "Aber morgen ist es kalt. Die Sonne scheint!",
+     "Aber heute ist es warm. Die Sonne scheint!"
+    ],
+    "en": "But it'll be warm tomorrow. The sun will be shining!"
+   }
+  }
+ ]
+}

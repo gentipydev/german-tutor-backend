@@ -32,7 +32,8 @@ class SentenceOut(BaseModel):
     ord: int
     said: str
     sentence: str
-    # coming: ask again in a moment; none: the phone's own voice reads it.
+    # coming: ask again in a moment; none: the app leaves the sentence out (one
+    # from before 2026-12-28 has the phone's own voice read it).
     voice: Literal["coming", "ready", "none"]
     clip: Clip | None = None
 

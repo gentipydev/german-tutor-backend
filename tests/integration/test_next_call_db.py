@@ -124,7 +124,9 @@ def test_two_calls_planned_and_missed_quiet_the_tutor(raw_db, mia, local_session
         learner, history = asyncio.run(both())
         return instructions_for(learner, history, backend=True, calls=True)
 
-    for days in (9, 4):
+    # (Not a whole number of days apart: on a Friday the second one would be on the Monday to
+    # which the app moves the first call, at its time of day, and so take it.)
+    for days in (9, 4.2):
         assert "offer once to call" in told()
         then = NOW - timedelta(days=days)
         s = session(raw_db, mia, then)

@@ -135,24 +135,36 @@ class MemoryRecorder:
 
 class FakeTextModel:
     """Stands in for gpt-6-luna/sol: queued replies, each a value (or a
-    function of the input), an exception to raise, and how long it takes."""
+    function of the input), an exception to raise, and how long it takes. The
+    clean copy of a call is asked for beside its review, so its replies and
+    calls have a queue of their own; without a reply there is none, and nothing
+    else changes."""
 
     def __init__(self) -> None:
         self.replies: list[tuple[object, Exception | None, float]] = []
         self.calls: list[dict] = []
+        self.copies: list[tuple[object, Exception | None, float]] = []
+        self.copy_calls: list[dict] = []
 
     def reply(self, value=None, *, error: Exception | None = None,
               delay: float = 0.0) -> "FakeTextModel":
         self.replies.append((value, error, delay))
         return self
 
+    def copy(self, value=None, *, error: Exception | None = None,
+             delay: float = 0.0) -> "FakeTextModel":
+        self.copies.append((value, error, delay))
+        return self
+
     async def parse(self, schema, *, model, instructions, input, effort, timeout,
                     cache_key=None):
         from app.brain.llm import ModelFailed, Parsed, Usage
 
-        self.calls.append({"schema": schema, "model": model, "instructions": instructions,
-                           "input": input, "effort": effort, "timeout": timeout})
-        value, error, delay = (self.replies.pop(0) if self.replies
+        calls, replies = ((self.copy_calls, self.copies) if schema.__name__ == "CleanCopy"
+                          else (self.calls, self.replies))
+        calls.append({"schema": schema, "model": model, "instructions": instructions,
+                      "input": input, "effort": effort, "timeout": timeout})
+        value, error, delay = (replies.pop(0) if replies
                                else (None, ModelFailed("no reply queued"), 0.0))
         async with asyncio.timeout(timeout):
             await asyncio.sleep(delay)

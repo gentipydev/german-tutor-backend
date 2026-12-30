@@ -41,7 +41,7 @@ def test_the_database_gives_each_step_its_piece_and_each_topic_its_rev(sql_clien
             assert (step["id"], step["type"], step["v"], step["rev"]) == (
                 row["id"], row["type"], row["v"], row["rev"])
             served += 1
-    assert served == 281
+    assert served == 561
 
 
 def test_the_database_gives_each_card_its_rev_and_each_of_its_pieces(sql_client, db):
@@ -100,10 +100,10 @@ def test_naming_an_exercises_rule_changes_nothing_that_is_served(db):
             "order by p.id")
 
     named = state()
-    assert len(named) == 60
+    assert len(named) == 120
     ids = [r["id"] for r in named]
     assert db.val("select count(*) from public.pieces where id = any($1) "
-                  "and pattern_key is not null", ids) == 57
+                  "and pattern_key is not null", ids) == 116
     db.as_seed()
     db.exec("update public.pieces set pattern_key = null, tags = '{}' where id = any($1)", ids)
     assert state() == named  # without it, as with it

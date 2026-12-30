@@ -14,6 +14,7 @@ from app.brain.catalog import KEYS
 from app.brain.mastery import standing
 from app.brain.models import LearnerMistakeRow
 from app.brain.repository import ReviewResult, SqlMemoryRepository, state_of, watched_of
+from app.notebook.repository import SqlNotebookRepository
 
 KEY = "case.accusative"
 NOW = datetime.now(UTC)
@@ -57,6 +58,73 @@ USE = Finding(3, 0, "correct_use", KEY, {}, None, "m")
 
 def by_evidence(row) -> str:
     return standing(SimpleNamespace(**dict(row)))
+
+
+def test_a_mistake_the_review_confirmed_is_marked_and_not_remembered(raw_db, local_sessions, mia):
+    repo, sid = SqlMemoryRepository(local_sessions), talk(raw_db, mia, 1)
+    unsure = [Finding(1, i, "mistake", KEY, {"said": "ein Hund", "correct": "einen Hund"}, sure, "m")
+              for i, sure in enumerate((0.78, 0.7))]
+
+    async def go():
+        await repo.add_findings(sid, mia, unsure)
+        first, _ = (await repo.load_session(sid)).findings
+        assert await repo.apply_review(sid, mia, ReviewResult("s", "n", confirmed=[first.id]),
+                                       NOW, 1)
+        return (await repo.load_session(sid)).findings
+
+    first, second = asyncio.run(go())
+    assert first.payload == {"said": "ein Hund", "correct": "einen Hund", "confirmed": True}
+    assert "confirmed" not in second.payload and not (first.rejected or second.rejected)
+    assert raw_db.val("select count(*) from public.learner_mistakes where learner_id = $1", mia) == 0
+
+
+def test_a_word_is_kept_with_the_meaning_the_review_gave_it(raw_db, local_sessions, mia):
+    repo, sid = SqlMemoryRepository(local_sessions), talk(raw_db, mia, 1)
+    found = [Finding(1, i, "word", None, {"lemma": lemma, "pos": "verb", "article": None,
+                                          "gloss": gloss, "source": "asked"}, None, "m")
+             for i, (lemma, gloss) in enumerate((("scheinen", "to seem"), ("backen", "to bake")))]
+
+    async def go():
+        await repo.add_findings(sid, mia, found)
+        first, _ = (await repo.load_session(sid)).findings
+        assert await repo.apply_review(
+            sid, mia, ReviewResult("s", "n", meanings={first.id: "to shine"}), NOW, 1)
+        return [f.payload["gloss"] for f in (await repo.load_session(sid)).findings]
+
+    assert asyncio.run(go()) == ["to shine", "to bake"]
+    assert {w["lemma"]: w["gloss"] for w in raw_db.rows(
+        "select lemma, gloss from public.learner_words where learner_id = $1", mia)} == {
+        "scheinen": "to shine", "backen": "to bake"}
+
+
+def test_the_title_and_the_clean_lines_come_with_the_recap(raw_db, local_sessions, mia):
+    """And without them the column is empty: the notebook then goes by the rules."""
+    repo, book = SqlMemoryRepository(local_sessions), SqlNotebookRepository(local_sessions)
+    lines = [{"seqs": [0, 2], "speaker": "learner", "text": "Ich spiele „Schach“."}]
+    first, second = (talk(raw_db, mia, days) for days in (2, 1))
+    raw_db.exec("insert into public.session_turns (session_id, seq, speaker, text, start_ms, "
+                "end_ms) values ($1, 0, 'learner', 'Ich spiele', 0, 900), ($1, 1, 'tutor', "
+                "'Mhm.', 950, 1000), ($1, 2, 'learner', 'Schach', null, null)", first)
+    raw_db.exec("insert into public.session_turns (session_id, seq, speaker, text) "
+                "values ($1, 0, 'learner', 'Hallo')", second)
+
+    async def go():
+        for sid, result in ((first, ReviewResult("s", "n", recap_de="Du spielst Schach.",
+                                                 title_de="Schach", title_en="Chess",
+                                                 clean_lines=lines)),
+                            (second, ReviewResult("s", "n"))):
+            assert await repo.apply_review(sid, mia, result, NOW, 1)
+        return [await book.conversation(mia, sid) for sid in (first, second)]
+
+    clean, bare = asyncio.run(go())
+    assert (clean.session.title_de, clean.session.title_en) == ("Schach", "Chess")
+    assert clean.clean_lines == lines
+    assert [(t.seq, t.start_ms, t.end_ms) for t in clean.turns] == [
+        (0, 0, 900), (1, 950, 1000), (2, None, None)]
+    assert (bare.session.title_de, bare.clean_lines) == (None, None)
+    assert [r["empty"] for r in raw_db.rows(
+        "select clean_lines is null as empty from public.tutor_sessions where learner_id = $1 "
+        "order by started_at", mia)] == [False, True]
 
 
 def test_a_pattern_is_mastered_over_days_and_watched_until_then(raw_db, local_sessions, mia):

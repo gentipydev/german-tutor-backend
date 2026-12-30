@@ -8,7 +8,6 @@ import asyncio
 import base64
 import json
 import logging
-import re
 import time
 from collections.abc import AsyncIterator
 from contextlib import suppress
@@ -18,6 +17,7 @@ import websockets
 from openai import AsyncOpenAI
 
 from app.core.config import Settings
+from app.say_again.heard import letters
 from app.say_again.sound import RATE, is_loud, trimmed, wav
 from app.tutor.registry import Tutor
 
@@ -46,10 +46,6 @@ def _read(sentence: str) -> str:
     """OpenAI's own wording for text to be read word for word."""
     return ("Read the following exactly, without an introduction or explanation: "
             f"<say>{sentence}</say>")
-
-
-def letters(text: str) -> str:
-    return re.sub(r"[\W_]+", "", text.lower().replace("ß", "ss"))
 
 
 class Voice(Protocol):

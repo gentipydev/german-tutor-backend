@@ -12,11 +12,10 @@ A learner has one running call: `CallLog.open` counts, decides, ends the call
 before and writes the new one in one step per learner, so calls started
 together share one allowance.
 
-What a call used is GPT-Live's own count (`billed_seconds`, written while it
-runs). A call without one counts by the wall clock: from its start to its
-end, or, while it has no end, to now (a call running now, before its first
-count). One without an end that started longer ago than any call can last
-was cut off (the server stopped): it counts what was billed, or a minute."""
+What a call used is its time by the clock, never what OpenAI counts beyond it
+(app/sessions/length.py): from its start to its end, or, while it runs, to now.
+One without an end that started longer ago than any call can last was cut off
+(the server stopped): it counts what was billed, or a minute."""
 
 import logging
 from collections.abc import Callable
@@ -28,13 +27,14 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import Depends
 from pydantic import BaseModel
-from sqlalchemy import Float, and_, case, cast, func, insert, literal, select, update
+from sqlalchemy import and_, case, func, insert, literal, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.config import Settings, get_settings
 from app.core.db import get_sessionmaker, read_only
 from app.learners.models import LearnerRow
-from app.learners.schemas import Learner
+from app.learners.schemas import CefrLevel, Learner
+from app.sessions.length import lasted, seconds_of
 from app.sessions.models import TutorSessionRow
 
 log = logging.getLogger(__name__)
@@ -43,6 +43,9 @@ log = logging.getLogger(__name__)
 Mode = Literal["free", "mission", "text", "exam"]
 EndsBy = Literal["limit", "allowance"]
 Period = Literal["week"]
+
+# Up to here an easier question comes before "Bist du noch da?" (app/live/guard.py).
+_HELPED_UP_TO = (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2)
 
 # A call without an end or a count of its own, started longer ago than this
 # beyond the longest call, was cut off: it counts this much.
@@ -97,6 +100,7 @@ class CallPlan:
     mode: Mode
     limit_seconds: int | None = None
     ends_by: EndsBy | None = None
+    idle_help: float | None = None  # for beginners, before they are asked
     idle_ask: float | None = None
     idle_end: float | None = None
     closing: float = 0.0
@@ -216,6 +220,8 @@ def plan_call(settings: Settings, learner: Learner, mode: Mode,
         mode=mode,
         limit_seconds=min(own, left),
         ends_by="allowance" if left < own else "limit",
+        idle_help=(settings.idle_help_seconds or None
+                   if learner.level in _HELPED_UP_TO and mode != "exam" else None),
         idle_ask=settings.idle_ask_seconds,
         idle_end=settings.idle_end_seconds,
         closing=settings.call_closing_seconds,
@@ -240,13 +246,9 @@ def _running(now: datetime, longest: float):
 def used_statement(learner_id: UUID, week: Week, now: datetime, longest: float):
     """The seconds the learner's calls of that week used, and those of today."""
     t = TutorSessionRow
-    wall_to_now = func.extract("epoch", literal(now) - t.started_at)
     seconds = case(
-        (_running(now, longest),
-         func.greatest(func.coalesce(cast(t.billed_seconds, Float), 0.0), wall_to_now)),
-        (t.billed_seconds.is_not(None), cast(t.billed_seconds, Float)),
-        (t.ended_at.is_not(None), func.extract("epoch", t.ended_at - t.started_at)),
-        else_=CUT_OFF_SECONDS,
+        (_running(now, longest), func.extract("epoch", literal(now) - t.started_at)),
+        else_=func.coalesce(seconds_of(), CUT_OFF_SECONDS),
     )
     today = func.sum(seconds).filter(t.started_at >= week.day_starts)
     return (select(func.coalesce(func.sum(seconds), 0.0).label("period"),
@@ -382,12 +384,9 @@ class InMemoryCallLog:
 
     def _seconds(self, c: LoggedCall, now: datetime) -> float:
         if self._running(c, now):
-            return max(c.billed_seconds or 0.0, (now - c.started_at).total_seconds())
-        if c.billed_seconds is not None:
-            return c.billed_seconds
-        if c.ended_at is not None:
-            return (c.ended_at - c.started_at).total_seconds()
-        return CUT_OFF_SECONDS
+            return (now - c.started_at).total_seconds()
+        seconds = lasted(c.started_at, c.ended_at, c.billed_seconds)
+        return CUT_OFF_SECONDS if seconds is None else seconds
 
     async def used(self, learner_id: UUID, week: Week, now: datetime) -> Used:
         if self.fail is not None:

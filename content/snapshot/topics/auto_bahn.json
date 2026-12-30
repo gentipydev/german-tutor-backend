@@ -1,0 +1,257 @@
+{
+ "id": "auto_bahn",
+ "level": "B1",
+ "title_de": "Auto, Bus oder Bahn?",
+ "title_en": "Car, bus or train?",
+ "blurb_de": "Für und gegen ein eigenes Auto",
+ "blurb_en": "For and against having your own car",
+ "drawing": "auto_bahn",
+ "minutes": 6,
+ "row": {
+  "position": 27,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "auto_bahn.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "text": "Carla und ihr Nachbar Mehdi teilen sich ein Auto. Seit Montag steht es in der Werkstatt. Die Reparatur ist teuer, aber das Auto ist erst sechs Jahre alt.\n\nMehdi würde es am liebsten verkaufen. Er fährt jeden Morgen mit der Straßenbahn ins Büro und liest dabei die Zeitung. So muss er keinen Parkplatz suchen und steht nie im Stau. Eine Monatskarte kostet auch weniger als Benzin und Versicherung.\n\nCarla möchte das Auto lieber behalten. Sie arbeitet in einer Bäckerei und fängt schon um vier Uhr morgens an. Um diese Zeit fährt in ihrem Viertel nur selten eine Straßenbahn. Am Wochenende besucht sie oft ihre Eltern, die in einem kleinen Dorf wohnen. Mit dem Bus würde sie dorthin fast zwei Stunden brauchen.\n\nMorgen früh ruft die Werkstatt an, und dann müssen die beiden sagen, ob sie das Auto noch reparieren lassen.",
+    "title": "Das Auto in der Werkstatt",
+    "questions": [
+     {
+      "options": [
+       "Er kann unterwegs etwas anderes machen.",
+       "Er kann morgens länger schlafen.",
+       "Er muss die Fahrkarte nicht selbst bezahlen."
+      ],
+      "question": "Was findet Mehdi an der Straßenbahn gut?"
+     },
+     {
+      "options": [
+       "Weil ihre Arbeit zu einer ungewöhnlichen Zeit beginnt.",
+       "Weil die Bäckerei in einem kleinen Dorf liegt.",
+       "Weil sie für die Arbeit viele Sachen mitnehmen muss."
+      ],
+      "question": "Warum ist die Straßenbahn für Carla nicht so praktisch?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "auto_bahn.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "im Stau stehen",
+      "en": "to be stuck in traffic",
+      "example": "Heute Morgen habe ich eine halbe Stunde im Stau gestanden."
+     },
+     {
+      "de": "vom Fahrplan abhängig sein",
+      "en": "to depend on the timetable",
+      "example": "Ohne Auto ist man immer vom Fahrplan abhängig."
+     },
+     {
+      "de": "den Anschluss verpassen",
+      "en": "to miss a connection",
+      "example": "Mein Zug hatte Verspätung, und ich habe den Anschluss verpasst."
+     },
+     {
+      "de": "das Auto stehen lassen",
+      "en": "to leave the car at home",
+      "example": "In die Innenstadt nehme ich die Straßenbahn und lasse das Auto stehen."
+     },
+     {
+      "de": "umweltfreundlich sein",
+      "en": "to be environmentally friendly",
+      "example": "Die Bahn ist umweltfreundlicher als das Auto."
+     },
+     {
+      "de": "Es kommt darauf an, ob …",
+      "en": "It depends on whether …",
+      "example": "Es kommt darauf an, ob man in der Stadt oder auf dem Dorf wohnt."
+     }
+    ]
+   }
+  },
+  {
+   "id": "auto_bahn.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "„Damit“ nennt ein Ziel, und das Verb steht am Ende, nicht wie bei „deshalb“ gleich danach. „Um … zu“ geht nur, wenn das Subjekt gleich bleibt; hier sind es zwei: ich und du.",
+    "skill": "connector",
+    "options": [
+     "damit",
+     "um",
+     "deshalb"
+    ],
+    "sentence": "Ich fahre dich zum Bahnhof, ___ du den Zug nicht verpasst."
+   }
+  },
+  {
+   "id": "auto_bahn.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "So vergleicht man: doppelt so lange wie …, halb so teuer wie … Nach „so“ kommt „wie“, nicht „als“.",
+    "skill": "order",
+    "tiles": [
+     "doppelt",
+     "so",
+     "lange",
+     "wie"
+    ],
+    "sentence": "Mit dem Bus brauche ich ___ ___ ___ ___ mit dem Auto."
+   }
+  },
+  {
+   "id": "auto_bahn.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Man ärgert sich „über“ etwas. Bei Dingen fragt man deshalb: „Worüber …?“ Bei Personen fragt man: „Über wen …?“",
+    "skill": "expression",
+    "options": [
+     "Worüber",
+     "Worauf",
+     "Was"
+    ],
+    "sentence": "___ ärgerst du dich auf dem Weg zur Arbeit am meisten? – Ich finde nie einen Parkplatz!"
+   }
+  },
+  {
+   "id": "auto_bahn.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "note": "Einer Kundin schreibt man höflich und mit „Sie“. Ein Zug „hat Verspätung“, und am besten schreibt man gleich dazu, wann man da ist.",
+    "skill": "register",
+    "prompt": "Du kommst zu spät zu einer Kundin. Welche Nachricht passt?",
+    "options": [
+     "Leider hat mein Zug Verspätung. Ich bin in etwa zwanzig Minuten bei Ihnen.",
+     "Der Zug ist schon wieder zu spät, warte bitte kurz auf mich!",
+     "Mein Zug ist zu spät, das ist nicht meine Schuld. Sie müssen warten."
+    ],
+    "sentence": "Der Zug ist zu spät. Warten Sie!"
+   }
+  },
+  {
+   "id": "auto_bahn.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "B1"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für das Auto",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Erstens",
+       "Zweitens",
+       "Deshalb"
+      ]
+     },
+     {
+      "view": "Für Bus und Bahn",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zunächst einmal",
+       "Außerdem",
+       "Darum"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Man kann jederzeit losfahren.",
+      "id": "a",
+      "after": "kann man jederzeit losfahren."
+     },
+     {
+      "de": "Man kommt auch dorthin, wo kein Bus fährt.",
+      "id": "b",
+      "after": "kommt man auch dorthin, wo kein Bus fährt."
+     },
+     {
+      "de": "Man kann oft nicht auf das Auto verzichten.",
+      "id": "c",
+      "after": "kann man oft nicht auf das Auto verzichten."
+     },
+     {
+      "de": "Man muss keinen Parkplatz suchen.",
+      "id": "d",
+      "after": "muss man keinen Parkplatz suchen."
+     },
+     {
+      "de": "Bus und Bahn sind umweltfreundlicher.",
+      "id": "e",
+      "after": "sind Bus und Bahn umweltfreundlicher."
+     },
+     {
+      "de": "Man sollte das Auto öfter stehen lassen.",
+      "id": "f",
+      "after": "sollte man das Auto öfter stehen lassen."
+     }
+    ],
+    "question": "Auto oder öffentliche Verkehrsmittel?"
+   }
+  }
+ ]
+}

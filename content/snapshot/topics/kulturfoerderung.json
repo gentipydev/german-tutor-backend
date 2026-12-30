@@ -1,0 +1,317 @@
+{
+ "id": "kulturfoerderung",
+ "level": "C1",
+ "title_de": "Geld für Kultur?",
+ "title_en": "Public money for the arts?",
+ "blurb_de": "Für und gegen die öffentliche Förderung von Kultur",
+ "blurb_en": "For and against public funding of the arts",
+ "drawing": "kulturfoerderung",
+ "minutes": 8,
+ "row": {
+  "position": 43,
+  "status": "published",
+  "owner": "repo"
+ },
+ "pieces": [
+  {
+   "id": "kulturfoerderung.reading.1",
+   "type": "reading",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "text": "Als es im Januar im Theater einer norddeutschen Kleinstadt mitten in einer Premiere auf die dritte Reihe tropfte, hielten das viele im Publikum zunächst für einen Einfall der Regie. Inzwischen steht fest, dass das Haus ein neues Dach braucht, und dafür müsste die Stadt zwei Millionen Euro bereitstellen.\n\nDer Intendant Oliver Reimers wirbt seit Wochen für die Sanierung. Der Kartenverkauf decke nur einen Teil der Kosten, sagt er, doch genau darin liege der Sinn der Förderung: Auch wer wenig verdiene, solle sich einen Abend im Theater leisten können. Außerdem besuche sein Ensemble regelmäßig Schulen, an denen es weder eine Theatergruppe noch einen Chor gebe.\n\nDer Stadtrat Henrik Paulsen bestreitet das nicht, verweist aber auf leere Kassen. Das Theater werde von allen bezahlt, besucht werde es jedoch nur von wenigen. Er wolle Kultur und Sport nicht gegeneinander ausspielen, sagt er, doch solange im Hallenbad immer wieder die Heizung ausfalle, müsse die Stadt Prioritäten setzen. Zuerst solle man es daher mit privaten Spenden versuchen.\n\nAm Samstag diskutierten die beiden auf dem Marktplatz, umringt von Leuten, die eigentlich nur Gemüse kaufen wollten. Ein junger Vater erzählte, er habe im Theater seine Frau kennengelernt. Eine Rentnerin erwiderte, sie gehe nun einmal lieber schwimmen. Abgestimmt wird im Mai; bis dahin stehen in der dritten Reihe Eimer, und im Hallenbad ist das Wasser mal warm, mal kalt.",
+    "title": "Eimer in Reihe drei",
+    "questions": [
+     {
+      "options": [
+       "Sie dachten, das Wasser gehöre zum Stück.",
+       "Sie dachten, jemand habe etwas verschüttet.",
+       "Sie dachten, die Heizung sei kaputt."
+      ],
+      "question": "Wie erklärten sich viele Zuschauer die Tropfen bei der Premiere?"
+     },
+     {
+      "options": [
+       "Theater solle auch mit kleinem Einkommen bezahlbar sein.",
+       "Das Theater sei ein wichtiger Arbeitgeber in der Stadt.",
+       "Ein saniertes Theater locke mehr Gäste in die Stadt."
+      ],
+      "question": "Womit begründet Oliver Reimers die Förderung?"
+     },
+     {
+      "options": [
+       "Zunächst nach anderen Geldquellen zu suchen.",
+       "Die Eintrittspreise für alle deutlich zu erhöhen.",
+       "Theater und Hallenbad gemeinsam zu renovieren."
+      ],
+      "question": "Was schlägt Henrik Paulsen vor?"
+     }
+    ]
+   }
+  },
+  {
+   "id": "kulturfoerderung.expressions.1",
+   "type": "expressions",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "items": [
+     {
+      "de": "öffentliche Gelder bereitstellen",
+      "en": "to provide public funds",
+      "example": "Für die neue Bibliothek hat die Stadt öffentliche Gelder bereitgestellt."
+     },
+     {
+      "de": "sich finanziell selbst tragen",
+      "en": "to be self-supporting",
+      "example": "Kaum ein Museum trägt sich finanziell selbst."
+     },
+     {
+      "de": "kulturelle Teilhabe ermöglichen",
+      "en": "to give people access to culture",
+      "example": "Günstige Karten ermöglichen auch Menschen mit wenig Geld kulturelle Teilhabe."
+     },
+     {
+      "de": "den Rotstift ansetzen",
+      "en": "to make cuts",
+      "example": "Im neuen Haushalt wird an vielen Stellen der Rotstift angesetzt."
+     },
+     {
+      "de": "ein Fass ohne Boden sein",
+      "en": "to be a bottomless pit",
+      "example": "Die Renovierung des alten Kinos war ein Fass ohne Boden."
+     },
+     {
+      "de": "zwei Dinge gegeneinander ausspielen",
+      "en": "to play two things off against each other",
+      "example": "Man sollte Sport und Musik nicht gegeneinander ausspielen."
+     },
+     {
+      "de": "über den Tellerrand schauen",
+      "en": "to look beyond your own little world",
+      "example": "Gute Romane laden dazu ein, über den Tellerrand zu schauen."
+     },
+     {
+      "de": "Mir leuchtet nicht ein, warum …",
+      "en": "I fail to see why …",
+      "example": "Mir leuchtet nicht ein, warum alle für die Oper zahlen sollen."
+     }
+    ]
+   }
+  },
+  {
+   "id": "kulturfoerderung.gap.1",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Ungeachtet“ steht mit dem Genitiv und bedeutet „trotz“. „Mangels“ sagt, dass etwas fehlt, und „zugunsten“ heißt „zum Vorteil von“.",
+    "skill": "connector",
+    "options": [
+     "Ungeachtet",
+     "Mangels",
+     "Zugunsten"
+    ],
+    "sentence": "___ der hohen Kosten will die Stadt am Bau des Museums festhalten."
+   }
+  },
+  {
+   "id": "kulturfoerderung.choice.1",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Man beantragt etwas bei jemandem, aber man bittet jemanden um etwas. Umgangssprache wie „Kohle“ und „saukalt“ gehört nicht in einen Antrag.",
+    "skill": "register",
+    "prompt": "Welcher Satz passt in einen Antrag auf Förderung?",
+    "options": [
+     "Hiermit beantragen wir Fördermittel für einen neuen Ofen im Probenraum.",
+     "Hiermit beantragen wir Sie um Fördermittel für einen neuen Ofen im Probenraum.",
+     "Wir bräuchten dringend ein bisschen Kohle, im Probenraum ist es nämlich saukalt."
+    ]
+   }
+  },
+  {
+   "id": "kulturfoerderung.build.1",
+   "type": "build",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Ein Partizip kann wie ein Adjektiv vor dem Nomen stehen; was zu ihm gehört, steht noch davor: das vom Hagel beschädigte Dach.",
+    "skill": "order",
+    "tiles": [
+     "vom Hagel",
+     "beschädigte",
+     "Dach",
+     "des Theaters"
+    ],
+    "sentence": "Das ___ ___ ___ ___ muss dringend erneuert werden."
+   }
+  },
+  {
+   "id": "kulturfoerderung.choice.2",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Zwecks“ ist Amtsdeutsch, steht mit dem Genitiv und nennt ein Ziel. Im Verbalstil wird daraus „damit“ oder „um … zu“; „falls“ nennt eine Bedingung, „weil“ einen Grund.",
+    "skill": "style",
+    "prompt": "Welcher Satz sagt dasselbe in einfachem Verbalstil?",
+    "options": [
+     "Das Hallenbad bleibt im Mai geschlossen, damit die Heizung erneuert werden kann.",
+     "Das Hallenbad bleibt im Mai geschlossen, falls die Heizung erneuert werden muss.",
+     "Das Hallenbad bleibt im Mai geschlossen, weil die Heizung nicht erneuert worden ist."
+    ],
+    "sentence": "Zwecks Erneuerung der Heizung bleibt das Hallenbad im Mai geschlossen."
+   }
+  },
+  {
+   "id": "kulturfoerderung.gap.2",
+   "type": "gap",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "Einen Zuschuss bekommt man zu den Kosten. Ein Ausschuss ist eine Gruppe von Personen, die etwas berät, und ein Überschuss bleibt am Ende übrig.",
+    "skill": "synonym",
+    "options": [
+     "Zuschuss",
+     "Ausschuss",
+     "Überschuss"
+    ],
+    "sentence": "Zu den Fahrtkosten bekommt der Chor von der Gemeinde einen ___."
+   }
+  },
+  {
+   "id": "kulturfoerderung.choice.3",
+   "type": "choice",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "note": "„Ein Fass ohne Boden“ ist etwas, das immer mehr Geld kostet und nie fertig wird; die Wendung gibt es nur mit „Fass“.",
+    "skill": "idiom",
+    "prompt": "In welchem Satz ist die Redewendung richtig verwendet?",
+    "options": [
+     "Jeden Monat kommt eine neue Rechnung dazu, das alte Haus ist ein Fass ohne Boden.",
+     "Jeden Monat kommt eine neue Rechnung dazu, das alte Haus ist ein Eimer ohne Boden.",
+     "Das Geld hat genau gereicht, die Renovierung war also ein Fass ohne Boden."
+    ]
+   }
+  },
+  {
+   "id": "kulturfoerderung.argue.1",
+   "type": "argue",
+   "v": 1,
+   "row": {
+    "status": "published",
+    "owner": "repo",
+    "origin": "authored",
+    "level": "C1"
+   },
+   "data": {
+    "sides": [
+     {
+      "view": "Für die Förderung",
+      "points": [
+       "a",
+       "b",
+       "c"
+      ],
+      "conclusion": "c",
+      "connectors": [
+       "Vor allem",
+       "Zudem",
+       "Somit"
+      ]
+     },
+     {
+      "view": "Gegen die Förderung",
+      "points": [
+       "d",
+       "e",
+       "f"
+      ],
+      "conclusion": "f",
+      "connectors": [
+       "Zum einen",
+       "Zum anderen",
+       "Aus diesen Gründen"
+      ]
+     }
+    ],
+    "points": [
+     {
+      "de": "Ohne Förderung könnten sich viele den Eintritt nicht mehr leisten.",
+      "id": "a",
+      "after": "könnten sich viele ohne Förderung den Eintritt nicht mehr leisten."
+     },
+     {
+      "de": "Theater beleben die Innenstadt und arbeiten oft mit Schulen zusammen.",
+      "id": "b",
+      "after": "beleben Theater die Innenstadt und arbeiten oft mit Schulen zusammen."
+     },
+     {
+      "de": "Kulturförderung ist eine Aufgabe der ganzen Gesellschaft.",
+      "id": "c",
+      "after": "ist Kulturförderung eine Aufgabe der ganzen Gesellschaft."
+     },
+     {
+      "de": "Jeder Euro, der in die Kultur fließt, fehlt an anderer Stelle, etwa bei den Schulen.",
+      "id": "d",
+      "after": "fehlt jeder Euro, der in die Kultur fließt, an anderer Stelle, etwa bei den Schulen."
+     },
+     {
+      "de": "Viele bezahlen für ein Angebot, das sie nie nutzen.",
+      "id": "e",
+      "after": "bezahlen viele für ein Angebot, das sie nie nutzen."
+     },
+     {
+      "de": "Kultur sollte sich möglichst selbst finanzieren.",
+      "id": "f",
+      "after": "sollte sich Kultur möglichst selbst finanzieren."
+     }
+    ],
+    "question": "Kultur mit öffentlichem Geld fördern?"
+   }
+  }
+ ]
+}

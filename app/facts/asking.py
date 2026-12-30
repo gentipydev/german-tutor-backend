@@ -2,6 +2,7 @@
 once he has spoken and they have said something: hanging up at once doesn't lose
 it, and after that he never asks again, whatever they answered."""
 
+import json
 from collections.abc import Callable
 from datetime import datetime
 from typing import TYPE_CHECKING
@@ -23,12 +24,15 @@ class Asking:
 
     def __init__(self, learner_id: UUID, fact_id: UUID, facts: FactRepository,
                  now: Callable[[], datetime],
+                 is_asked: Callable[[str], bool] = bool,
                  on_asked: Callable[[], None] = lambda: None,
                  on_answered: Callable[[], None] = lambda: None) -> None:
         self._learner_id, self._fact_id, self._facts, self._now = learner_id, fact_id, facts, now
+        self._is_asked = is_asked
         self._on_asked, self._on_answered = on_asked, on_answered
         self._brain: LiveSessionBrain | None = None
         self._asked = self._answered = False
+        self._said = ""  # the last of his words; they come in pieces
 
     def attach(self, brain: "LiveSessionBrain") -> None:
         self._brain = brain
@@ -38,8 +42,10 @@ class Asking:
             return
         if not self._asked:
             if _TUTOR in raw:
-                self._asked = True
-                self._on_asked()
+                self._said = (self._said + (json.loads(raw).get("delta") or ""))[-80:]
+                if self._is_asked(self._said):
+                    self._asked = True
+                    self._on_asked()
             return
         if _LEARNER in raw and self._brain is not None:
             self._answered = True
