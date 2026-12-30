@@ -11,16 +11,23 @@ nur auf diesem Handy."
   sentences they used, 0 to 2, also in their own words (app/appointments/said.py).
   The phone has the words.
 - **The review's** summary, notes, recap and title are ours, the same for every
-  rehearsal, whatever the model wrote. Its corrections and words stay, as after
-  every conversation: they are what the learner practises with."""
+  rehearsal, whatever the model wrote.
+
+What the two said, the corrections and the words stay in the learner's notebook, as after
+every conversation: they are what the learner practises with, and the page says so. The
+tutor himself is never quoted from them later (`totals_statement` in
+app/brain/repository.py)."""
 
 from typing import TYPE_CHECKING, Literal, TypeVar
 from uuid import UUID
+
+from sqlalchemy import func
 
 from app.appointments.said import says
 from app.appointments.situations import Situation
 from app.learners.schemas import Address, Learner
 from app.live.mission import result_of
+from app.sessions.models import TutorSessionRow
 from app.topics.schemas import Mission
 
 if TYPE_CHECKING:
@@ -50,6 +57,11 @@ def rehearsed(result: dict | None) -> Rehearsed | None:
     if not result or _WHOSE not in result:
         return None
     return "call" if result.get(_LETTER) else "appointment"
+
+
+def is_rehearsal():
+    """The same as a condition on `tutor_sessions`."""
+    return func.coalesce(TutorSessionRow.mission_result.has_key(_WHOSE), False)
 
 
 def review_kept(review: "Review", learner: Learner, what: Rehearsed = "appointment") -> "Review":

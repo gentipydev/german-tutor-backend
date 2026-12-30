@@ -4,18 +4,17 @@ WebSocket never holds a pooled connection. Writes about one learner take the
 same advisory lock, so a review and a word saved mid-session never collide."""
 
 import asyncio
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from typing import Any, Literal, Protocol
 from uuid import UUID
 
-from sqlalchemy import or_
-from sqlalchemy import and_, func, not_, or_, select, tuple_, update
+from sqlalchemy import DateTime, and_, cast, func, not_, or_, select, tuple_, update
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.appointments.kept import Rehearsed, rehearsed
+from app.appointments.kept import Rehearsed, is_rehearsal, rehearsed
 from app.brain.catalog import OTHER
 from app.brain.mastery import OVER_DAYS, mastered, rule_for
 from app.brain.memory import (
@@ -34,7 +33,7 @@ from app.brain.models import LearnerMistakeRow, LearnerWordRow, SessionFindingRo
 from app.core.db import get_sessionmaker
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.learners.models import LearnerRow
-from app.learners.schemas import CefrLevel, Learner, deleted_since, level_alone
+from app.learners.schemas import DELETED, CefrLevel, Learner, deleted_since, level_alone
 from app.say_again.models import Sentence
 from app.say_again.repository import add_statement, brought_back_statement
 from app.sessions.allowance import Mode
@@ -375,6 +374,19 @@ def save_word_statement(learner_id: UUID, session_id: UUID | None, word: NewWord
     )
 
 
+def totals_statement(learner_id: UUID):
+    """How many conversations and how long, and which of them the tutor is never quoted from
+    later: a rehearsal of their own appointment ("Nico merkt sich nur den Tag, nicht, was im
+    Brief steht"), and what they said before they deleted something he knew ("Was du löschst,
+    weiß Nico nicht mehr"). In the learner's notebook all of it stays."""
+    s = TutorSessionRow
+    deleted = cast(LearnerRow.edited_at[DELETED].astext, DateTime(timezone=True))
+    return (select(func.count(), func.coalesce(func.sum(seconds_of()), 0),
+                   func.array_agg(s.id).filter(or_(is_rehearsal(), s.started_at <= deleted)))
+            .join(LearnerRow, LearnerRow.id == s.learner_id)
+            .where(s.learner_id == learner_id))
+
+
 def drop_calls_statement(learner_id: UUID, now: datetime):
     s = TutorSessionRow
     return (update(s).where(s.learner_id == learner_id, s.next_call_at > now)
@@ -396,9 +408,14 @@ class SqlMemoryRepository:
                 .order_by(LearnerMistakeRow.last_seen_at.desc())
                 .limit(40)
             )).all()
+            sessions, seconds, unquoted = (
+                await db.execute(totals_statement(learner_id))).one()
+            unquoted = frozenset(unquoted or ())
             words = (await db.scalars(
                 select(LearnerWordRow)
-                .where(LearnerWordRow.learner_id == learner_id, from_conversations())
+                .where(LearnerWordRow.learner_id == learner_id, from_conversations(),
+                       or_(LearnerWordRow.first_session_id.is_(None),
+                           LearnerWordRow.first_session_id.not_in(unquoted)))
                 .order_by(LearnerWordRow.last_seen_at.desc())
                 .limit(MAX_WORDS)
             )).all()
@@ -406,10 +423,6 @@ class SqlMemoryRepository:
                 select(func.count()).select_from(LearnerWordRow)
                 .where(LearnerWordRow.learner_id == learner_id, from_conversations())
             )
-            sessions, seconds = (await db.execute(
-                select(func.count(), func.coalesce(func.sum(seconds_of()), 0))
-                .where(TutorSessionRow.learner_id == learner_id)
-            )).one()
             last = (await db.execute(
                 select(TutorSessionRow.summary, TutorSessionRow.started_at)
                 .where(TutorSessionRow.learner_id == learner_id,
@@ -417,9 +430,9 @@ class SqlMemoryRepository:
                 .order_by(TutorSessionRow.started_at.desc())
                 .limit(1)
             )).first()
-            say_again = await db.scalar(brought_back_statement(learner_id))
+            say_again = await db.scalar(brought_back_statement(learner_id, unquoted))
         return snapshot(
-            [pattern_of(r) for r in mistakes],
+            [pattern_of(r, unquoted) for r in mistakes],
             [word_of(r) for r in words],
             word_count=word_count or 0,
             sessions=sessions or 0,
@@ -643,14 +656,18 @@ def word_state_of(row: LearnerWordRow) -> WordState:
     )
 
 
-def pattern_of(row: LearnerMistakeRow) -> PatternMemory:
-    examples = tuple(
-        Example(str(e.get("said", "")), str(e.get("correct", "")))
-        for e in (row.examples or []) if isinstance(e, dict)
-    )
+def quoted(examples: Iterable[Any], unquoted: Collection[UUID]) -> tuple[Example, ...]:
+    """The examples of a mistake, as `fold_patterns` keeps them, but for those conversations'."""
+    never = {str(i) for i in unquoted}
+    return tuple(Example(str(e.get("said", "")), str(e.get("correct", "")))
+                 for e in examples if isinstance(e, dict) and e.get("session_id") not in never)
+
+
+def pattern_of(row: LearnerMistakeRow, unquoted: Collection[UUID] = ()) -> PatternMemory:
     return PatternMemory(
         key=row.pattern_key, occurrences=row.occurrences, sessions_seen=row.sessions_seen,
-        status=row.status, examples=examples, last_seen_at=row.last_seen_at,
+        status=row.status, examples=quoted(row.examples or (), unquoted),
+        last_seen_at=row.last_seen_at,
     )
 
 
@@ -692,7 +709,8 @@ class InMemoryMemories:
         count, seconds = self.sessions.get(learner_id, (0, 0.0))
         summary = self.summaries.get(learner_id)
         return snapshot(
-            [_pattern_memory(p) for p in self.patterns.get(learner_id, {}).values()], words,
+            [_pattern_memory(p, [i for i, r in self.reviews.items() if r["rehearsal"]])
+             for p in self.patterns.get(learner_id, {}).values()], words,
             word_count=len(words), sessions=count, seconds=seconds,
             last_summary=summary[0] if summary else None,
             last_summary_at=summary[1] if summary else None,
@@ -887,14 +905,13 @@ def _pattern_state(x: PatternMemory | PatternState) -> PatternState:
     )
 
 
-def _pattern_memory(x: PatternMemory | PatternState) -> PatternMemory:
+def _pattern_memory(x: PatternMemory | PatternState,
+                    unquoted: Collection[UUID] = ()) -> PatternMemory:
     if isinstance(x, PatternMemory):
         return x
     return PatternMemory(
         key=x.key, occurrences=x.occurrences, sessions_seen=x.sessions_seen, status=x.status,
-        examples=tuple(Example(str(e.get("said", "")), str(e.get("correct", "")))
-                       for e in x.examples),
-        last_seen_at=x.last_seen_at,
+        examples=quoted(x.examples, unquoted), last_seen_at=x.last_seen_at,
     )
 
 

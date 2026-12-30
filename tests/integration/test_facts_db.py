@@ -1,6 +1,7 @@
 """What the tutor remembers of a learner's life, on a real database."""
 
 import asyncio
+import json
 from datetime import UTC, datetime, timedelta
 from uuid import UUID, uuid4
 
@@ -231,3 +232,41 @@ def test_an_edit_of_the_profile_keeps_when_they_deleted(raw_db, local_sessions, 
         assert await facts.of(mia, NOW) == []
 
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("deleted", [None, timedelta(days=2)])
+def test_he_is_never_quoted_from_a_rehearsal_nor_from_before_a_deletion(
+        raw_db, local_sessions, two, deleted):
+    """Their mistakes' examples, the newest words, the sentence they said again: all of it
+    stays in the notebook, and none of it goes into his next prompt."""
+    mia, _ = two
+    old = talked(raw_db, mia, timedelta(days=3))
+    practised = talked(raw_db, mia, timedelta(days=1), mode="mission",
+                       mission_result=json.dumps({"used": [], "appointment": str(uuid4())}))
+    new = talked(raw_db, mia, timedelta(hours=1))
+    raw_db.exec("insert into public.learner_mistakes (learner_id, pattern_key, category, "
+                "occurrences, sessions_seen, last_seen_at, examples) values "
+                "($1, 'plural.noun', 'plural', 3, 3, $2, $3)", mia, NOW, json.dumps([
+                    {"said": f"said in {name}", "correct": f"right in {name}",
+                     "session_id": str(i), "at": NOW.isoformat()}
+                    for name, i in (("old", old), ("new", new), ("practised", practised))]))
+    for lemma, i in (("Umzug", old), ("Rezept", practised), ("Suppe", new), ("Garten", None)):
+        raw_db.exec("insert into public.learner_words (learner_id, lemma, lemma_key, source, "
+                    "first_session_id) values ($1, $2, lower($2), 'taught', $3)", mia, lemma, i)
+    for ord, (sentence, i) in enumerate((("Ich brauche ein Rezept.", practised),
+                                         ("Ich ziehe um.", old))):
+        raw_db.exec("insert into public.session_sentences (session_id, learner_id, ord, "
+                    "pattern_key, said, sentence, practised_at) values "
+                    "($1, $2, 0, 'plural.noun', 'x', $3, $4)", i, mia, sentence,
+                    NOW - timedelta(minutes=ord))
+    if deleted is not None:
+        raw_db.exec("update public.learners set edited_at = jsonb_build_object('facts', $2::text) "
+                    "where id = $1", mia, (NOW - deleted).isoformat())
+    memory = asyncio.run(SqlMemoryRepository(local_sessions).load(mia))
+    [pattern] = memory.patterns
+    before = deleted is None
+    assert [e.said for e in pattern.examples] == ["said in old"] * before + ["said in new"]
+    assert {w.lemma for w in memory.words} == {"Suppe", "Garten"} | ({"Umzug"} if before else set())
+    assert memory.say_again == ("Ich ziehe um." if before else None)
+    # How much they have learned hasn't changed.
+    assert (memory.word_count, memory.sessions, pattern.occurrences) == (4, 3, 3)

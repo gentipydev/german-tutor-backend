@@ -1,6 +1,7 @@
 """The sentences of a conversation, in the database and (for tests) in memory.
 Every statement names the learner: nobody reaches another's."""
 
+from collections.abc import Collection
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import Protocol
@@ -67,13 +68,15 @@ def add_statement(session_id: UUID, learner_id: UUID, sentences: list[Sentence])
             .on_conflict_do_nothing(index_elements=["session_id", "ord"]))
 
 
-def brought_back_statement(learner_id: UUID):
+def brought_back_statement(learner_id: UUID, unquoted: Collection[UUID] = ()):
     """A sentence said again since their last conversation began: the next one
-    may bring it back, and only the next one."""
+    may bring it back, and only the next one. None of the conversations that he is never
+    quoted from (app/brain/repository.py, `totals_statement`)."""
     r, s = SentenceRow, TutorSessionRow
     last = select(func.max(s.started_at)).where(s.learner_id == learner_id).scalar_subquery()
     return (select(r.sentence)
-            .where(r.learner_id == learner_id, r.practised_at >= last)
+            .where(r.learner_id == learner_id, r.practised_at >= last,
+                   r.session_id.not_in(unquoted))
             .order_by(r.practised_at.desc(), r.ord)
             .limit(1))
 
