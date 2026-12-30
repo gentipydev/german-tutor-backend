@@ -10,7 +10,8 @@ count as one. Two thirds of them are enough, in any order, if
 
 - "nicht" or "kein" is in both or in neither;
 - a question was asked where the sentence asks, and with the same question word;
-- it was said in one go: in one part of a sentence, or in two that follow each other."""
+- it was said in one go: in one part of a sentence, or in two that follow each other (in
+  more, if it has more itself)."""
 
 import re
 from collections.abc import Iterable
@@ -37,7 +38,8 @@ _NOT = re.compile(r"nicht|nichts|nie|niemals|niemand|kein(?:e[nmrs]?|s)?")
 
 # (Before the words are taken apart.)
 _SAID_AS = (
-    (re.compile(r"\bgute[nr]? (?:tag|morgen|abend)\b|\bauf wieder\w+\b"), " "),
+    (re.compile(r"\bgute[nr]? (?:tag|morgen|abend)\b|\bauf wieder\w+\b|"
+                r"\bwie geht(?: es|['’]?s)? (?:ihnen|dir|euch)\b"), " "),
     (re.compile(r"\bfür was\b|\bwas (?:ist|sind) (?:das|denn das) für\b|\b(?:warum|wieso|weshalb|wozu)\b"),
      " wofür "),
     (re.compile(r"\bwie ?viel\b"), " was "),
@@ -50,6 +52,8 @@ _SAID_AS = (
 _ASKS_WITH = {"wann": "wann", "wer": "wer", "wem": "wer", "wen": "wer", "wo": "wo", "woher": "wo",
               "wohin": "wo", "wofür": "wofür", "was": "was", "welche": "was", "welchen": "was",
               "welcher": "was", "welches": "was", "welchem": "was"}
+# "Ist das möglich?", "Geht das?": small words that say it all when nothing else is there.
+_IS_POSSIBLE = {"möglich", "geht", "ginge"}
 # Said as a wish it is asked for, too: "Ich brauche einen anderen Termin".
 _WISHES = re.compile(r"\bich (?:brauche?|bräuchte|möchte|hätte|will|würde)\b")
 
@@ -99,6 +103,8 @@ class _Said:
         self.denies = any(_NOT.fullmatch(w) for w in found)
         self.carried = {_stem(w) for w in found if not (
             w in _SMALL or w in _ASKS_WITH or _SMALL_FORMS.fullmatch(w) or _NOT.fullmatch(w))}
+        if not self.carried and _IS_POSSIBLE & set(found):
+            self.carried = {"möglich"}
         # "Können Sie …", "Erklären Sie …": the verb is first; "Ich …", "Der Termin …": not.
         first = next((w for w in found if w not in ("und", "aber", "bitte", "ja", "nein")), "")
         self.asks = (text.rstrip().endswith("?") or bool(self.asks_with)
@@ -110,16 +116,21 @@ class _Said:
 _PARTS = re.compile(r"(?<=[.!?;,])\s+|\s+(?=(?:und|aber|weil|denn|oder)\s)", re.IGNORECASE)
 
 
+def _parts(text: str) -> list[str]:
+    return [p for p in _PARTS.split(text) if p.strip()]
+
+
 def says(sentence: str, turns: Iterable[str]) -> bool:
     """Whether one of `turns` says what `sentence` says."""
     wanted = _Said(sentence)
     if not wanted.carried:
         return False
+    longest = max(2, len(_parts(sentence)))
     for turn in turns:
-        parts = [p for p in _PARTS.split(turn) if p.strip()]
-        for i, part in enumerate(parts):
-            if _same(wanted, _Said(part)) or _same(wanted, _Said(" ".join(parts[i:i + 2]))):
-                return True
+        parts = _parts(turn)
+        if any(_same(wanted, _Said(" ".join(parts[i:i + n])))
+               for i in range(len(parts)) for n in range(1, longest + 1)):
+            return True
     return False
 
 

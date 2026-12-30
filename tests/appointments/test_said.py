@@ -120,6 +120,23 @@ def test_a_sentence_of_the_letters_counts_in_their_own_words(sentence, said):
     assert says(sentence, ["Guten Tag, hier ist Mia.", said])
 
 
+@pytest.mark.parametrize("sentence", [
+    "Ist das möglich?",
+    "Geht das?",
+    "Wir wohnen zu dritt. Können Sie mir sagen, wie das berücksichtigt wird?",
+    "Wir wohnen zu dritt und möchten wissen, wie der Rundfunkbeitrag für uns gilt.",
+])
+def test_whatever_is_written_for_them_can_be_counted(sentence):
+    """As a real model wrote them (30 December): said word for word they counted for nothing."""
+    assert says(sentence, ["Guten Tag, hier ist Mia. Ich rufe wegen Ihres Briefs an.", sentence])
+    assert not says(sentence, ["Guten Tag, wie geht es Ihnen?", "Ja, das geht.", "Danke!"])
+
+
+@pytest.mark.parametrize("said", ["Geht das?", "Wäre das denn möglich?", "Ist das auch möglich?"])
+def test_small_words_say_it_when_nothing_else_is_there(said):
+    assert says("Ist das möglich?", [said])
+
+
 def test_elsewhere_most_ways_count():
     ways = [(s, said) for s, all_of_them in ELSEWHERE.items() for said in all_of_them]
     counted = [says(s, [said]) for s, said in ways]
