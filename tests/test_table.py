@@ -125,7 +125,8 @@ def test_what_the_tutor_explains(said, word, article):
     "Kaufst du gern Brötchen?", "Der Kaffee ist eine gute Idee.", "Mein Bruder heißt Tom.",
     "Ein Kaffee ist eine gute Idee!", "Sag bitte: „Ich habe eine Katze.“",
     "Es heißt „mit dem Bus“.", "Das bedeutet viel für mich.", "Mein Name is Nico.",
-    "Zum Beispiel „heute“ oder „gestern“.", "Verb nach „einen“ und „meiner“."])
+    "Zum Beispiel „heute“ oder „gestern“.", "Verb nach „einen“ und „meiner“.",
+    "Sag einfach: „okay“ oder „nein“."])
 def test_a_word_that_is_only_used_gets_no_card(said):
     assert Rules(WORDS).taught(said) == []
 
@@ -185,6 +186,13 @@ def test_a_word_at_the_end_of_what_is_written_so_far_waits_until_it_is_whole():
     cards = talk("M: Was heißt Brot", "N: Ein Moment.", spotter=WordSpotter(WORDS, settled=9))
     assert cards == []  # it could have gone on: "Brotzeit"
     assert [c["lemma"] for c in talk("M: Was heißt Brot", "N: Ein Moment.")] == ["Brot"]
+
+
+def test_his_quick_answer_doesnt_take_the_card_away():
+    """He begins 0.2 s after their last word: three of four such cards were lost (2026-12-30)."""
+    cards = talk("M: Was heißt Brötchen", "N: Das ist ein kleines Brot.",
+                 spotter=WordSpotter(WORDS, settled=0.05))
+    assert [c["lemma"] for c in cards] == ["Brötchen"]
 
 
 def test_a_word_is_looked_up_in_the_sentence_they_have_it_from():

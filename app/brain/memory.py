@@ -48,11 +48,15 @@ class WordMemory:
     saved_at: datetime | None = None
     last_seen_at: datetime | None = None
 
+    @property
+    def german(self) -> str:
+        """"das Brötchen"."""
+        return f"{self.article} {self.lemma}" if self.article else self.lemma
+
     def shown(self) -> str:
         """"das Brötchen (bread roll)"."""
-        word = f"{self.article} {self.lemma}" if self.article else self.lemma
         gloss = quote(self.gloss, max_words=6) if self.gloss else None
-        return f"{word} ({gloss})" if gloss else word
+        return f"{self.german} ({gloss})" if gloss else self.german
 
 
 @dataclass(frozen=True)

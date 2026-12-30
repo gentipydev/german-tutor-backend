@@ -52,6 +52,7 @@ TEXTS = {
     "idle": [guard.ASK_IDLE],
     "interrupted": [relay.INTERRUPTED, "The learner interrupted you. Stop talking now and listen."],
     "answer_them": [guard.ANSWER_THEM],
+    "begin": [guard.BEGIN],
     "back": [relay.back_again(4.2, ""), relay.back_again(12, "Und was machst du heute?"),
              relay.back_again(4.2, "", asked=True)],
     "exam": [reminder.exam_note("in three weeks")],

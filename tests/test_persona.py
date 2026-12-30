@@ -4,6 +4,7 @@ from uuid import uuid4
 
 import pytest
 
+from app.brain.help_extra import HelpExtra
 from app.learners.schemas import (
     SPOKE_AT,
     CefrLevel,
@@ -19,6 +20,7 @@ from app.learners.schemas import (
     PlacementStatus,
     Preferences,
 )
+from app.live.call import CallSpec
 from app.live.relay import session_start
 from app.topics.content import topics as authored
 from app.tutor.persona import greeting_for, instructions_for, starts_at
@@ -68,6 +70,11 @@ def test_an_exam_soon_is_mentioned_once():
     text = about_exam(42)
     assert "pass the DTZ (Deutsch-Test für Zuwanderer, A2 to B1) by February 2027" in text
     assert "Their exam is in about 6 weeks. Mention it once" in text
+    assert "Never promise that they will pass." in text
+    # They spoke of it last time: that is looked up, and not left to him.
+    noted = about_exam(42, history=History(sessions=2, last_notes="Ask how the DTZ went."))
+    assert "Their exam is in about 6 weeks. You talked about it last time, so wait" in noted
+    assert "Mention it once" not in noted and "Never promise that they will pass." in noted
     assert "Their exam is today." in about_exam(0)
     assert "Their exam is tomorrow." in about_exam(1)
     assert "Their exam is in 13 days." in about_exam(13)
@@ -209,8 +216,8 @@ def test_level_and_styles_set_the_corrections():
 
 
 def test_the_plan_is_what_he_told_them():
-    """Nico's reply to the level picked, kept in the live prompt, with topics
-    from their goals."""
+    """Nico's reply to the level picked, kept in the live prompt. What it is about comes from
+    their goals and what they like."""
     for level, promise in {
         CefrLevel.A0: "start from scratch, relaxed",
         CefrLevel.A1: "step by step",
@@ -223,11 +230,15 @@ def test_the_plan_is_what_he_told_them():
         text = instructions_for(learner(level=level))
         assert text.count("Your plan with them: ") == 1
         assert promise in text
-        assert "Take topics" not in text
+        assert "take topics" not in text
+    take = "take topics, situations and examples from there."
     one = instructions_for(learner(goals=["travel"]))
-    assert "Take topics and situations from travel.\n" in one
-    three = instructions_for(learner(goals=["work", "daily_life", "curiosity"]))
-    assert "from work, everyday life and curiosity, for the fun of it." in three
+    assert f"- They are learning German mainly for travel: {take}\n" in one
+    both = instructions_for(learner(goals=["work", "daily_life"], topics=["film_tv"]))
+    assert (f"- They are learning German mainly for work (also everyday life) and interested in "
+            f"film tv: {take}\n") in both
+    assert f"- They are interested in film tv: {take}\n" in instructions_for(
+        learner(topics=["film_tv"]))
 
 
 def test_first_greeting_after_onboarding_doesnt_ask_again():
@@ -268,14 +279,13 @@ def memory(**kw) -> LearnerMemory:
 def test_with_the_backend_he_delegates_for_records_only():
     on = instructions_for(learner(), backend=True)
     assert "Delegation policy:" in on
-    assert "Learner records: how the learner is doing" in on
+    assert "Learner records: their progress, mistakes and words" in on
     assert "remember, save or note a word" in on
     flat = " ".join(on.split())
     # A question about German, his plan or the app got "Ich schaue kurz in meine Notizen".
-    assert ("which form is right, or how a grammar rule works. Explain it yourself, at "
-            "once.") in flat
     # "Was macht man in Deutschland an Weihnachten?" was looked up, and nothing could be found.
-    assert ("about you, about the app, what your plan is, or about Germany and the world "
+    assert ("about German itself (what a word means, how to say something, which form is right, "
+            "how a rule works), about you, the app or your plan, or about Germany and the world "
             '("Wie feiert man Ostern?"). Answer that yourself, at once.') in flat
     assert ("Only when you delegate may you say that you are looking in your notes, never "
             "before an answer of your own. Never mention a backend") in flat
@@ -314,8 +324,8 @@ def test_memory_reaches_the_prompt_capped_and_quoted():
     assert "e.g. 'Gestern ich bin sic' for 'Gestern bin ich' (once in 1 conversation)" in section
     assert "ignore" not in section and "(3 times in 3 conversations)" in section
     assert "- Getting better at: the verb ending matches the subject" in section
-    assert ("- Words from recent conversations: das Brötchen (bread roll), der Feierabend "
-            "(end of the working day). Bring one back when it fits.") in section
+    assert ("- Words from recent conversations: das Brötchen, der Feierabend. Bring one back "
+            "when it fits.") in section
     assert '"' not in section
     assert "\n- They" not in section  # test_onboarding_answers_reach_the_prompt counts those
 
@@ -385,8 +395,8 @@ def test_placement_hint_while_it_matches_their_level():
                           self_level=CefrLevel.A1),
     ))
     assert "level is A1 (CEFR, their own estimate" in higher
-    assert "placement check in the app (approximate) put them at about A2" in higher
-    assert "Start at A1, then adapt" in higher
+    assert "placement check in the app (approximate) put them at about A2; they told" in higher
+    assert "Start there, with everyday words" in higher  # at A1, theirs
 
     agreed = instructions_for(learner(
         level=CefrLevel.B1,
@@ -401,7 +411,7 @@ def test_placement_hint_while_it_matches_their_level():
                           self_level=CefrLevel.A0),
     ))
     assert "complete beginner (A0" in beginner
-    assert "put them at about A1. Start at A0" in beginner
+    assert "put them at about A1; they told you nothing" in beginner
 
     # Taken at another level than they have now, declined, or stopped: nothing.
     for prefs in (
@@ -472,13 +482,27 @@ def test_a_role_play_stays_at_the_units_level():
 def test_he_knows_the_app_he_is_in(level):
     """He explained the Spickzettel of a school, and that this was "ein Lernzettel"."""
     text = " ".join(instructions_for(learner(level=level)).split())
-    assert '"Spickzettel" (in newer versions "Hilfe") is a button' in text
-    assert "not what the word means at school" in text
+    assert '"Spickzettel", a button on their screen during a call' in text
+    assert "not what the word means at school" in text and '"Hilfe"' not in text
     assert '"Themen"' in text and '"Notizbuch"' in text and '"Wortschatz"' in text
     # Only who has the course has its Grammatik page.
     assert ('"Grammatik"' in text) == (level in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2))
     assert "Never promise to send, prepare or practise anything between your calls" in text
-    assert "You can't see a clock." in text
+    assert "You can't see a clock" in text
+
+
+def test_the_button_has_the_name_it_has_on_this_phone():
+    """"Hilfe" where the phone can show it and it is switched on, else "Spickzettel"."""
+    def text(can: str, *extras) -> str:
+        return instructions_for(learner(), call=CallSpec.of(can={can}), extras=extras)
+
+    assert '"Hilfe", a button' in text("help", HelpExtra())
+    assert "Spickzettel" not in text("help", HelpExtra())
+    for other in (text("help"), text("call", HelpExtra())):
+        assert '"Spickzettel", a button' in other and '"Hilfe"' not in other
+    unit = CallSpec.of(unit_of(CefrLevel.A1), True, {"help"})
+    in_role = instructions_for(learner(level=CefrLevel.A1), call=unit, extras=[HelpExtra()])
+    assert '"Hilfe", a button' in in_role and "Between your calls" not in in_role
 
 
 def test_the_next_call_is_the_only_thing_he_can_arrange():
@@ -500,7 +524,7 @@ def test_he_never_agrees_to_a_memory_he_does_not_have():
     text = " ".join(instructions_for(learner(preferences=Preferences(placement=Placement(
         status=PlacementStatus.DONE, estimate=CefrLevel.A1, self_level=CefrLevel.A1)),
         level=CefrLevel.A1)).split())
-    assert "which you don't find in it, don't agree: say kindly that you don't know it" in text
+    assert "told you something else, don't agree: say kindly that you don't know it" in text
     assert "they told you nothing about themselves there" in text
 
 
@@ -585,7 +609,9 @@ def test_light_chosen_in_the_settings_is_the_newer_wish():
 def test_a_wrong_sentence_is_never_praised(corrections):
     """"Ja, dein Satz ist auch gut", to a sentence without its article."""
     text = instructions_for(learner(preferences=Preferences(corrections=corrections)))
-    assert "never praise the sentence; praise what they told you" in text
+    assert ("Never praise a sentence that wasn't right" in text) == (corrections == "light")
+    assert ("After a wrong one never praise the sentence" in text) == (corrections != "light")
+    assert text.count("praise what they told you") == 1
 
 
 @pytest.mark.parametrize("corrections", ["normal", "thorough"])
@@ -603,6 +629,17 @@ def test_only_who_has_things_explained_often_hears_the_first_question_twice(leve
     """She said "Hallo Marta - hello auf Englisch" (2026-12-25)."""
     hello = greeting_for(learner(display_name="Mia", level=level, native_language="tr"))
     assert ("once more in Turkish" in hello) == once_more and "gloss" not in hello
+
+
+@pytest.mark.parametrize("level, once_more", [(CefrLevel.A2, True), (CefrLevel.B1, False)])
+def test_the_first_greeting_after_onboarding_has_one_question(level, once_more):
+    """He asked how she was, in two languages, and then twice about her exam (2026-12-29):
+    the second language stood beside the greeting, and the question came after it."""
+    first = greeting_for(learner(display_name="Mia", level=level, native_language="tr",
+                                 goals=["exam"], onboarded_at=datetime(2026, 11, 29, tzinfo=UTC)))
+    question = "with one easy question" + (", said once more in Turkish" if once_more else "")
+    assert f"about passing an exam {question}. Ask nothing else in this turn" in first
+    assert first.count("Turkish") == once_more and first.count("question") == 1
 
 
 @pytest.mark.parametrize("own, spoke, simple", [
@@ -635,7 +672,7 @@ def test_he_speaks_as_germans_do_and_asks_in_many_ways(level):
 
 def test_advanced_learners_are_not_spoken_to_in_simple_german():
     for level in ALL_LEVELS:
-        simple = "simple German at the learner's level" in instructions_for(learner(level=level))
+        simple = "Speak mostly simple German" in instructions_for(learner(level=level))
         assert simple == (level in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2, CefrLevel.B1)), level
 
 
@@ -673,7 +710,10 @@ def test_stumbling_is_not_a_mistake(corrections):
     first "in" (2026-12-22)."""
     text = instructions_for(learner(preferences=Preferences(corrections=corrections)))
     assert "A word said twice or a sentence begun again is the learner thinking" in text
-    assert "never ask them to say a right sentence again" in text
+    after_a_right_one = (
+        'after a right sentence, just answer what they said, without "Fast" or "Besser"'
+        if corrections == "light" else "never ask them to say a right sentence again")
+    assert after_a_right_one in text
 
 
 @pytest.mark.parametrize("level", [CefrLevel.A1, CefrLevel.C1])
@@ -685,6 +725,35 @@ def test_the_tutor_opens_the_conversation(level):
             "content"][0]["text"]
     assert first().startswith("Speak first: begin now, without waiting for the learner. ")
     assert first(topic=unit_of(CefrLevel.A1), mission=True).startswith("Speak first: begin now")
+
+
+FULL = dict(
+    native_language="tr", other_languages=["en"], level_source=LevelSource.SELF_REPORTED,
+    target_level=CefrLevel.B1, exam="dtz", target_date=NOW.date() + timedelta(days=30),
+    goals=["work", "travel"], topics=["football"])
+
+
+@pytest.mark.parametrize("style", [None, *LearningStyle])
+@pytest.mark.parametrize("level", ALL_LEVELS)
+def test_the_prompt_stays_short(level, style):
+    """It grew by half within five days (24 to 29 December 2026), a rule at a time, and said
+    much of it twice. Before a new rule goes in, look for what can go out."""
+    text = instructions_for(learner(
+        display_name="Mia", level=level, preferences=Preferences(
+            learning_styles=[style] if style else []), **FULL),
+        now=NOW, backend=True, calls=True)
+    assert len(text) < 7100
+
+
+@pytest.mark.parametrize("level", ALL_LEVELS)
+def test_he_is_told_everything_once(level):
+    text = instructions_for(learner(display_name="Mia", level=level, preferences=Preferences(
+        learning_styles=list(LearningStyle)), **FULL), now=NOW, backend=True, calls=True)
+    for said in ("for work", "travel", "football", "correct important", "their own estimate",
+                 "gentle corrections", "say their sentence back"):
+        assert text.lower().count(said) <= 1, said
+    lines = [line for line in text.splitlines() if line.startswith("- ")]
+    assert len(set(lines)) == len(lines)
 
 
 def test_he_still_speaks_up_when_the_app_asks_him_to():

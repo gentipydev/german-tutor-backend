@@ -56,6 +56,14 @@ def test_a_recurring_uncorrected_mistake_gets_a_whisper():
     assert whisper(analysis(slip("plural.noun")), memory=LearnerMemory()) is None
 
 
+def test_what_they_are_getting_better_at_isnt_called_a_frequent_mistake():
+    """His instructions had it under "Getting better at", and the note said "often"."""
+    better = LearnerMemory(improving=(PatternMemory(VERB2, 4, 2, status="improving"),))
+    assert whisper(analysis(slip()), memory=better) is None  # one slip
+    w = whisper(analysis(slip()), memory=better, today=Today(slips={VERB2: 2}))
+    assert "Twice today Mia got this wrong" in w.text and "often" not in w.text
+
+
 def test_a_mistake_nico_already_corrected_gets_none():
     assert whisper(analysis(slip(corrected=True))) is None
     assert whisper(analysis(slip(confidence=0.7))) is None  # unsure: never

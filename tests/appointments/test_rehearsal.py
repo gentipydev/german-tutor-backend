@@ -15,7 +15,7 @@ from app.appointments.kept import is_rehearsal
 from app.appointments.models import Appointment
 from app.appointments.personal import Tries, Wordings, get_tries, get_wordings
 from app.appointments.repository import InMemoryAppointments, get_appointments
-from app.appointments.script import first_turn, rehearsal
+from app.appointments.script import first_turn, rehearsal, to_come
 from app.appointments.situations import SITUATIONS
 from app.brain.repository import InMemoryMemories, StoredFinding
 from app.brain.review import SessionReview, review_session
@@ -233,6 +233,29 @@ def test_the_stored_result_has_none_of_its_words(client, repo, model, fake_relay
         assert text not in kept
 
 
+def test_the_stored_prompt_has_none_of_its_words(client, repo, model, fake_relay,  # noqa: F811
+                                                 calls, monkeypatch):
+    """The app: "Gespeichert wird der Text nur auf diesem Handy." The prompt had it."""
+    rows, opens = [], calls.open
+
+    async def open(learner_id, week, now, decide, row):
+        rows.append(row)
+        return await opens(learner_id, week, now, decide, row)
+
+    monkeypatch.setattr(calls, "open", open)
+    model.reply(DOCTOR)
+    a = put(client, where="arzt", matter="Ich habe seit drei Tagen Rückenschmerzen.").json()
+    _call(client, f"?play=appointments&item={a['id']}", MIA)
+    told, kept = fake_relay["start"]["session"]["instructions"], rows[0]["instructions"]
+    # What says whose it was, who they are and how he listens stays.
+    assert kept.startswith(NICO.opening) and "About the learner:" in kept
+    assert "Interruption policy:" in kept
+    for text in (*(p["de"] for p in a["phrases"]), *a["scene"].values()):
+        assert text in told and text not in kept
+    _call(client, "", MIA)  # every other conversation's is kept as it was told
+    assert rows[1]["instructions"] == fake_relay["start"]["session"]["instructions"]
+
+
 @pytest.mark.parametrize("address, form", [(None, "Du hast"), (Address.SIE, "Sie haben")])
 def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
     """Whatever the model writes: the corrections stay, the matter doesn't."""
@@ -289,11 +312,54 @@ def test_what_he_is_told_about_every_place(s):
     assert s.mission.role.m in text and s.mission.role.f in text
     assert all(f.de in text for f in s.facts)
     assert "advice centre" in text and "State nothing else as a fact" in text
+    # ("Was kostet das Konto?" - "Steht in Ihrem Brief oder wir sagen es Ihnen hier.")
+    assert "answer as that person would, but without it" in text and "their letter" not in text
     sie = script(s, address=Address.SIE, level=CefrLevel.C1,
                  explanation_amount=ExplanationAmount.GERMAN_ONLY)
     openings = [line for line in sie.splitlines() if "Wir üben" in line]
     assert openings and not any(w in line for line in openings
                                 for w in ("dein", "Du ", "dich"))
+
+
+# ---- The one to come --------------------------------------------------------
+
+def test_he_knows_the_next_one_but_not_what_it_is_about(client, repo, model, learners,
+                                                        fake_relay):  # noqa: F811
+    learners.histories[MIA] = BACK
+    model.reply(DOCTOR)
+    at = datetime.now(UTC) + timedelta(days=1)
+    a = put(client, where="arzt", at=at,
+            matter="Ich habe seit drei Tagen Rückenschmerzen.").json()
+    _call(client, "", MIA)
+    text = fake_relay["start"]["session"]["instructions"]
+    assert f"They have an appointment tomorrow at {at:%-H:%M} (Arztpraxis, Doctor's)" in text
+    assert '"Termin üben"' in text and "never ask why they go there" in text
+    for words in (*(p["de"] for p in a["phrases"]), *a["scene"].values(), "Rücken"):
+        assert words not in text
+    # He opens as he always does, and in a role play he is somebody else.
+    assert "Termin" not in fake_relay["start"]["session"]["input"][0]["content"][0]["text"]
+    for query in (f"?play=appointments&item={a['id']}", "?topic=baecker&mode=mission"):
+        _call(client, query, MIA)
+        assert "They have an appointment" not in fake_relay["start"]["session"]["instructions"]
+
+
+MONDAY = datetime(2026, 12, 28, 21, 30, tzinfo=UTC)  # 22:30 in Berlin, Tuesday in Tokyo
+
+
+@pytest.mark.parametrize("ahead, more, zone, when", [
+    (timedelta(minutes=-30), {}, "Europe/Berlin", "today at 22:00"),  # it may still run
+    (timedelta(hours=11), {}, "Europe/Berlin", "tomorrow at 9:30"),
+    (timedelta(hours=11), {}, "Asia/Tokyo", "today at 17:30"),
+    (timedelta(hours=13, minutes=30), {"day_only": True}, "Europe/Berlin", "tomorrow (Bank)"),
+    (timedelta(days=3), {}, None, "on Thursday at 21:30"),
+    (timedelta(days=14), {}, "Europe/Berlin", "on Monday, 11 January at 22:30"),
+])
+def test_the_day_is_the_one_on_their_clock(ahead, more, zone, when):
+    at = MONDAY + ahead
+    a = Appointment(uuid4(), "bank", new_fact("plan", "Termin bei der Bank", MONDAY,
+                                              happens_at=at, ours=True, **more))
+    text = to_come(a, Learner(id=MIA, timezone=zone), MONDAY)
+    assert f"They have an appointment {when}" in text and "Bank, Bank" not in text
 
 
 # ---- The question afterwards ------------------------------------------------
@@ -364,10 +430,26 @@ class Brain:
         asyncio.run(work)
 
 
-def heard(part, *kinds) -> None:
+def heard(part, *kinds, his=("Wie war der Ter", "min?")) -> None:
+    his = iter(his)
     for kind in kinds:
-        part.heard(json.dumps({"type": f"session.{kind}_transcript.delta", "delta": "Gut!"},
+        said = "Gut!" if kind == "input" else next(his)
+        part.heard(json.dumps({"type": f"session.{kind}_transcript.delta", "delta": said},
                               separators=(",", ":")))
+
+
+@pytest.mark.parametrize("his, counts", [
+    (("Hallo, ", "Mia!"), False),  # she cut in, and he went on with something else
+    (("Hallo! Wie war es ", "beim Arzt?"), True),
+    (("Wie war das ", "Vorstellungsgespräch?"), True),
+])
+def test_only_the_question_itself_is_the_question(repo, his, counts):
+    extra, m, found = moment(repo)
+    extra.opening(m)
+    part = extra.part(m)
+    part.attach(Brain())
+    heard(part, "output", "output", "input", his=his)
+    assert (repo.facts.rows[found.to_ask.fact.id][1].asked_at is not None) is counts
 
 
 def test_it_counts_once_they_have_said_something(repo):

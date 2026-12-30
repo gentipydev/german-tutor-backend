@@ -140,9 +140,11 @@ def _worth_it(m: Mistake, learner: Learner, memory: LearnerMemory, today: Today,
 
 
 def _earlier(memory: LearnerMemory, key: str):
+    """What they get wrong again and again. What they are getting better at (his
+    instructions say so) isn't that any more: a slip of it counts as a new one."""
     if not memory.loaded:
         return None
-    return next((p for p in (*memory.patterns, *memory.improving) if p.key == key), None)
+    return next((p for p in memory.patterns if p.key == key), None)
 
 
 def _mistake_text(m: Mistake, who: str, memory: LearnerMemory, today: Today) -> str:

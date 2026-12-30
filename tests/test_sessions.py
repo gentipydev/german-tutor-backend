@@ -137,7 +137,7 @@ def test_a_memory_outage_never_stops_a_session(client, learners, memories, fake_
         return fake_relay["start"]["session"]["instructions"]
 
     text = connect()  # remembered: in the prompt, and handed to the brain
-    assert "What you remember" in text and "das Haus (house)" in text
+    assert "What you remember" in text and "das Haus. Bring one" in text
     assert "Delegation policy:" in text
     assert RecordingBrain.instances[-1].built_with["memory"].loaded
 

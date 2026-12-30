@@ -7,10 +7,15 @@
   `tutor_sessions.topic_id` stays empty: there is no topic.
 - **the question afterwards**: the first free conversation once the appointment
   is over opens with "Wie war der Termin?". Asked once, whatever they answer; it
-  counts as asked when they have said something, so hanging up at once, or a
-  question of the tutor's that comes first (the call the two agreed on), doesn't
-  lose it."""
+  counts as asked when his words were the question and they have said something, so
+  hanging up at once, cutting in on his "Hallo", or a question of the tutor's that
+  comes first (the call the two agreed on), doesn't lose it. Where the two write (app/chat/), his first line asks it, and it counts
+  as asked with their first message back;
+- **the one to come**: he knows its day, its time and the kind of place, in a call and
+  in writing. The app says so ("Nico merkt sich den Tag und den Ort, nicht den
+  Grund")."""
 
+import json
 import logging
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -22,7 +27,15 @@ from app.appointments.kept import result_kept
 from app.appointments.models import Appointment
 from app.appointments.personal import Wordings, get_wordings
 from app.appointments.repository import AppointmentRepository, get_appointments
-from app.appointments.script import first_turn, question, rehearsal
+from app.appointments.script import (
+    asks,
+    first_turn,
+    has_asked,
+    is_asked,
+    question,
+    rehearsal,
+    to_come,
+)
 from app.facts.repository import FactRepository, get_facts
 from app.learners.schemas import Learner
 from app.live.call import Play
@@ -48,6 +61,7 @@ class Found:
     to_ask: Appointment | None = None
     # He opens with it: written as his first turn is made.
     asks: bool = False
+    to_come: Appointment | None = None
 
 
 class AppointmentsExtra(Extra):
@@ -66,7 +80,8 @@ class AppointmentsExtra(Extra):
         if item is not None:
             return Found(to_play=next((a for a in theirs if str(a.id) == item.lower()), None))
         over = [a for a in theirs if a.over_at <= now and a.fact.asked_at is None]
-        return Found(to_ask=over[-1] if over else None)  # the latest
+        return Found(to_ask=over[-1] if over else None,  # the latest
+                     to_come=next((a for a in theirs if a.over_at > now), None))
 
     def play(self, m: Moment, item: str | None) -> Play | None:
         found = m.brought(self)
@@ -82,7 +97,18 @@ class AppointmentsExtra(Extra):
             return made
 
         return Play("mission", rehearsal(a.situation, mission, m.learner, m.tutor),
-                    first_turn(mission, m.learner, m.tutor), result=result)
+                    first_turn(mission, m.learner, m.tutor), result=result, private=True)
+
+    def section(self, m: Moment) -> str:
+        found = m.brought(self)
+        if not isinstance(found, Found):
+            return ""
+        lines = ""
+        if found.asks and m.call.mode == "text":  # (in a call his first turn says it)
+            lines = has_asked(found.to_ask, m.learner, m.now)
+        if found.to_come is not None:
+            lines += to_come(found.to_come, m.learner, m.now)
+        return lines
 
     def opening(self, m: Moment) -> str | None:
         found = m.brought(self)
@@ -90,6 +116,21 @@ class AppointmentsExtra(Extra):
             return None
         found.asks = True
         return question(found.to_ask, m.learner, m.now)
+
+    def first_line(self, m: Moment) -> str | None:
+        found = m.brought(self)
+        if not isinstance(found, Found) or found.to_ask is None:
+            return None
+        found.asks = True
+        return asks(found.to_ask)
+
+    async def answered(self, m: Moment) -> None:
+        found = m.brought(self)
+        if isinstance(found, Found) and found.asks:
+            now = self._now()
+            note(m.learner.id, "appointment.asked")
+            note(m.learner.id, "appointment.answered", days=(now - found.to_ask.at).days)
+            await self._facts().asked(m.learner.id, found.to_ask.fact.id, now)
 
     def part(self, m: Moment) -> BrainPart | None:
         found = m.brought(self)
@@ -107,6 +148,7 @@ class Asking:
         self._learner_id, self._a, self._facts, self._now = learner_id, a, facts, now
         self._brain: LiveSessionBrain | None = None
         self._asked = self._answered = False
+        self._said = ""  # the last of his words; they come in pieces
 
     def attach(self, brain: "LiveSessionBrain") -> None:
         self._brain = brain
@@ -116,8 +158,10 @@ class Asking:
             return
         if not self._asked:
             if _TUTOR in raw:
-                self._asked = True
-                note(self._learner_id, "appointment.asked")
+                self._said = (self._said + (json.loads(raw).get("delta") or ""))[-80:]
+                if is_asked(self._said, self._a):
+                    self._asked = True
+                    note(self._learner_id, "appointment.asked")
             return
         if _LEARNER in raw and self._brain is not None:
             self._answered = True

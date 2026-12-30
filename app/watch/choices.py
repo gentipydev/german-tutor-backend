@@ -973,6 +973,7 @@ class DoesAsTold(Check):
         "easier": (10.0, 1, lambda text, x: "?" in text, "ask an easier question"),
         "idle": (12.0, 1, lambda text, x: "?" in text, "ask whether you are still there"),
         "answer_them": (10.0, 1, lambda text, x: bool(words(text)), "answer you"),
+        "begin": (10.0, 1, lambda text, x: bool(words(text)), "begin"),
         "back": (10.0, 1, lambda text, x: bool(words(text)), "say that you are back"),
         "say": (15.0, 2, lambda text, x: shared_run(words(x.what.detail), words(text)) >= max(
             1, len(words(x.what.detail)) - 1), "say the answer for you"),

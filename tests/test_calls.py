@@ -31,6 +31,7 @@ from app.learners.schemas import (
 from app.live.guard import (
     ANSWER_THEM,
     ASK_IDLE,
+    BEGIN,
     GOODBYE,
     MAKE_EASIER,
     CallGuard,
@@ -472,7 +473,8 @@ def _on_its_own_clock(monkeypatch, says, plan=None):
                 _TELLS[who](guard)
                 continue
             kind = {"learner": "input_transcript.delta", "tutor": "output_transcript.delta",
-                    "delegation": "delegation.created", "answer": "commentary.appended"}[who]
+                    "delegation": "delegation.created", "answer": "commentary.appended",
+                    "ready": "started"}[who]
             guard.observe(json.dumps({"type": f"session.{kind}", "delta": word}))
 
     async def send_event(event: dict) -> str:
@@ -619,7 +621,7 @@ def test_asking_whether_they_are_there_does_not_keep_the_call_open(monkeypatch):
     """The tutor's "Bist du noch da?" is no turn of theirs to wait after."""
     def says(t, told):
         if t <= 1:
-            yield "learner", "Hallo. "
+            yield "tutor", "Hallo. "
         elif told and told[0][0] + 1 <= t <= told[0][0] + 4:
             yield "tutor", "Bist du noch da? "
 
@@ -631,7 +633,7 @@ def test_asking_whether_they_are_there_does_not_keep_the_call_open(monkeypatch):
 def test_a_learner_who_answers_gets_the_whole_time_again(monkeypatch):
     def says(t, told):
         if t <= 1:
-            yield "learner", "Hallo. "
+            yield "tutor", "Hallo. "
         elif told and told[0][0] + 1 <= t <= told[0][0] + 3:
             yield "tutor", "Bist du noch da? "
         elif 40 <= t <= 41:
@@ -682,9 +684,36 @@ def test_an_answer_after_a_tap_needs_no_reminder(monkeypatch):
     assert not _reminded(monkeypatch, *A_TAP, THEIR_SENTENCE, (29, 31, "tutor", "Schön! Und du?"))
 
 
-def test_without_a_tap_nobody_is_reminded(monkeypatch):
-    """After their words they may be looking for the next one."""
-    assert not _reminded(monkeypatch, A_TAP[0], THEIR_SENTENCE)
+def test_without_a_tap_he_is_reminded_later(monkeypatch):
+    """Three times in the recorded calls nothing came to a whole sentence for 9 to 15 seconds."""
+    assert _reminded(monkeypatch, A_TAP[0], THEIR_SENTENCE) == [pytest.approx(26 + 8, abs=0.75)]
+
+
+@pytest.mark.parametrize("words", [
+    "Heute Abend telefoniere ich mit", "Ich lerne heute nicht viel, weil", "Ich möchte",
+    "Mein Bruder arbeitet in einer", "Am Wochenende gehe ich,"])
+def test_who_breaks_off_in_the_middle_may_think(monkeypatch, words):
+    """Nobody makes him speak into that; a beginner is helped after 14 seconds, as before."""
+    talk = A_TAP[0], (24, 26, "learner", words)
+    assert not _reminded(monkeypatch, *talk)
+    _, _, told = _on_its_own_clock(monkeypatch, _spoken(*talk), BEGINNER)
+    assert [round(at) for at, text in told if text == MAKE_EASIER] == [pytest.approx(40, abs=1)]
+
+
+@pytest.mark.parametrize("more", [
+    [(31, 33, "tutor", "Schön! Und du?")],  # he answers late, but by himself
+    [(30, 37, "sound", "!")],  # they are heard: words are on their way
+    [(31, 32, "learner", "am Abend"), (36, 38, "tutor", "Schön! Und du?")],  # a long pause
+    [(28, 28.25, "delegation", "?"), (33, 33.25, "answer", "!"), (35, 36, "tutor", "Um acht.")],
+    [(30, 30.25, "help", "!")],  # they read the words on the sheet
+])
+def test_nobody_reminds_him_too_early(monkeypatch, more):
+    assert not [at for at in _reminded(monkeypatch, A_TAP[0], THEIR_SENTENCE, *more) if at < 38]
+
+
+def test_after_his_goodbye_theirs_needs_no_answer(monkeypatch):
+    talk = (14, 19, "tutor", "Alles klar! Tschüss, bis morgen!"), (21, 22, "learner", "Tschüss!")
+    assert not _reminded(monkeypatch, *talk)
 
 
 def test_after_a_tap_they_may_think(monkeypatch):
@@ -693,8 +722,8 @@ def test_after_a_tap_they_may_think(monkeypatch):
 
 def test_he_is_reminded_once_for_each_tap(monkeypatch):
     talk = *A_TAP, THEIR_SENTENCE, (50, 52, "learner", "Tom geht ins Kino")
-    assert len(_reminded(monkeypatch, *talk)) == 1
-    assert len(_reminded(monkeypatch, *talk, (40, 40.25, "tap", "!"))) == 2
+    assert [round(at) for at in _reminded(monkeypatch, *talk)] == [32, 60]  # 6 and 8 s later
+    assert [round(at) for at in _reminded(monkeypatch, *talk, (40, 40.25, "tap", "!"))] == [32, 58]
 
 
 def test_the_reminder_waits_for_what_he_looks_up(monkeypatch):
@@ -780,7 +809,7 @@ def test_who_looks_for_words_is_not_interrupted_either(monkeypatch):
 
 
 def test_a_silent_learner_hears_that_the_time_is_up_and_not_whether_they_are_there(monkeypatch):
-    says = _spoken((540, 548, "tutor", "Und was machst du am Wochenende?"))
+    says = _spoken((534, 548, "tutor", "Und was machst du am Wochenende?"))
     _, _, told = _on_its_own_clock(monkeypatch, says, FREE)
     assert told == [(565, WOUND_DOWN), (580, close_now(FREE))]  # and no ASK_IDLE at 578
 
@@ -809,6 +838,38 @@ AGREED = (500, 500.25, "agreed", "!")
 HIS_BYE = (510, 516, "tutor", "Genau, so machen wir es. Du bekommst dann eine Nachricht von mir. "
                               "Bis dann.")
 THEIR_BYE = (520, 522, "learner", "Tschüss, Emma. Bis morgen!")
+
+
+# ---- He opens the call (twice in 27 he said nothing for 14 seconds, 2026-12-29) --------------
+
+READY = (2, 2.25, "ready", "!")
+
+
+def _begins(monkeypatch, *more, until=40):
+    """What he is told in the first seconds, and when."""
+    *_, told = _on_its_own_clock(monkeypatch, _spoken(READY, *more), BEGINNER)
+    return [(round(at), text) for at, text in told if at < until]
+
+
+def test_a_tutor_who_doesnt_begin_is_told_to(monkeypatch):
+    # Twice at most. And his silence isn't theirs: nothing is made easier for them.
+    assert _begins(monkeypatch, until=29) == [(5, BEGIN), (8, BEGIN)]
+    assert _begins(monkeypatch, (6, 9, "tutor", "Hallo, Mia! Wie war dein Tag?"), until=30) == [
+        (5, BEGIN), (26, MAKE_EASIER)]
+
+
+def test_a_tutor_who_begins_isnt_told_to(monkeypatch):
+    assert _begins(monkeypatch, (4, 7, "tutor", "Hallo, Mia! Wie war dein Tag?"), until=20) == []
+    # They were first: that is what he answers.
+    assert _begins(monkeypatch, (3, 4, "learner", "Hallo?"), until=17) == [(11, ANSWER_THEM)]
+
+
+def test_who_has_said_goodbye_isnt_looking_for_words(monkeypatch):
+    """He hasn't answered it, and there was no call to agree on."""
+    for word, helped in (("Ich muss jetzt kochen. Tschüss!", False), ("Ich koche Suppe.", True)):
+        _, _, told = _on_its_own_clock(monkeypatch, _spoken(
+            (1, 3, "tutor", "Was machst du heute?"), (5, 7, "learner", word)), BEGINNER)
+        assert (MAKE_EASIER in [text for _, text in told]) is helped, word
 
 
 def test_after_both_goodbyes_the_call_ends_within_seconds(monkeypatch):

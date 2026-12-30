@@ -123,6 +123,21 @@ def test_not_if_he_has_offered_it_himself(said):
                 "N: Schön.", "M: Ich muss los.") == []
 
 
+@pytest.mark.parametrize("said, noted", [
+    ("Ruf mich morgen um fünf an, ich muss jetzt gehen!", False),
+    ("Kannst du mich morgen anrufen? Ich muss los.", False),
+    ("Rufen Sie mich bitte am Montag an! Ich muss gehen.", False),
+    ("Können Sie mich morgen anrufen? Ich muss los.", False),
+    ("Meine Eltern rufen mich um acht an, ich muss los.", True),
+    ("Meine Mutter ruft mich um acht an, ich muss los.", True),
+])
+def test_not_if_they_ask_for_a_call_themselves(said, noted):
+    heard = talk(part(mia(None), call=WITH_CALLS), *CHAT, f"M: {said}")
+    assert bool(heard) is noted
+    # And where the wish comes after the goodbye, the note leaves room for it.
+    assert "If they ask for a call themselves, set that one" in NEXT_CALL
+
+
 def test_no_offer_after_two_sentences():
     assert talk(part(mia(None), call=WITH_CALLS), *CHAT[:4], "M: Ich muss los.") == []
 

@@ -10,6 +10,8 @@ from app.brain.llm import Message
 from app.chat.models import Talk
 from app.learners.languages import language_name
 from app.learners.schemas import Address, CefrLevel, ExplanationAmount, History, Learner
+from app.live.call import CallSpec
+from app.live.extras import Extras
 from app.sessions.allowance import zone_of
 from app.tutor.persona import UP_TO_B1, written_for
 from app.tutor.registry import Tutor
@@ -25,7 +27,8 @@ Now you two are writing: this is the chat in the app, and you both type.
   short sentences, then at most one easy question. Plain text: no lists, headings or
   bold type.
 - First answer what they wrote, like someone who is interested in them, then lead the
-  conversation on.
+  conversation on. Ask about something from your notes once; when they don't take it up,
+  leave it.
 - The app shows them their mistakes, corrected, under their own message. So never point
   out, count or list mistakes yourself, and don't repeat their sentence; just use the
   right form when it comes up. When they ask about a mistake or a rule, explain it in one
@@ -57,7 +60,8 @@ _LANGUAGE = {
 
 
 def prompt_for(learner: Learner, history: History, memory: object, now: datetime,
-               tutor: Tutor | None = None) -> str:
+               tutor: Tutor | None = None, *, call: CallSpec | None = None,
+               extras: Extras = ()) -> str:
     tutor = tutor or learner.tutor
     lang = language_name(learner.explanation_language)
     script = _SCRIPT.format(
@@ -66,7 +70,7 @@ def prompt_for(learner: Learner, history: History, memory: object, now: datetime
         name=tutor.name, lang=lang,
         today=f"{now.astimezone(zone_of(learner)):%A, %-d %B %Y}",
     )
-    return written_for(learner, script, history, memory, tutor, now)
+    return written_for(learner, script, history, memory, tutor, now, call=call, extras=extras)
 
 
 # ---- What the model reads and writes --------------------------------------------------
@@ -144,8 +148,16 @@ def opening_named(key: str | None, learner: Learner) -> Opening | None:
     both = _OPENINGS.get(key or "")
     if both is None:
         return None
-    name = f", {learner.display_name}" if learner.display_name else ""
-    return Opening(key, both[learner.address == Address.SIE].format(name=name))
+    return Opening(key, both[learner.address == Address.SIE].format(name=_name(learner)))
+
+
+def opening_asking(key: str, question: str, learner: Learner) -> Opening:
+    """One that asks what a feature wants to know (`Extra.first_line`)."""
+    return Opening(key, f"Hallo{_name(learner)}! {question}")
+
+
+def _name(learner: Learner) -> str:
+    return f", {learner.display_name}" if learner.display_name else ""
 
 
 def opening_for(learner: Learner, now: datetime) -> Opening:
