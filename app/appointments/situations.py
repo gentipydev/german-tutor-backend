@@ -323,8 +323,8 @@ LETTERS: tuple[Situation, ...] = (
             ("Haben Sie einen anderen Termin für mich?",
              "Do you have another appointment for me?")),
         facts=(
-            Checked("Wenn du einen Termin verlegen willst, melde dich rechtzeitig und nenn den "
-                    "Grund.",
+            Checked("Wenn du einen Termin verschieben willst, melde dich rechtzeitig und nenn "
+                    "den Grund.",
                     "If you want to move an appointment, get in touch in good time and give the "
                     "reason.",
                     "Bundesagentur für Arbeit",
@@ -352,7 +352,7 @@ LETTERS: tuple[Situation, ...] = (
             ("Welche Unterlagen fehlen noch?", "Which papers are still missing?"),
             ("Bis wann brauchen Sie die Unterlagen?", "By when do you need the papers?")),
         facts=(
-            Checked("Eine Frist, die ein Amt gesetzt hat, kann das Amt verlängern. Frag danach, "
+            Checked("Das Amt kann eine Frist verlängern, die es selbst gesetzt hat. Frag danach, "
                     "bevor sie vorbei ist.",
                     "An office can extend a deadline it has set. Ask for it before it has passed.",
                     "Verwaltungsverfahrensgesetz, § 31",
