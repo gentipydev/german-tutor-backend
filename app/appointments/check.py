@@ -13,7 +13,9 @@ little: a weekday in it isn't recognised, so the rehearsal goes without one."""
 
 import re
 from collections.abc import Iterable
+from itertools import combinations
 
+from app.appointments.said import alike, says
 from app.appointments.situations import Situation
 from app.learners.schemas import CefrLevel
 from app.topics.schemas import Mission
@@ -57,6 +59,14 @@ _PLAIN = frozenset({"stelle", "stellen", "haltestelle", "baustelle", "spass", "f
                     # verbs
                     "beantragen", "vorstellen", "bestellen", "einstellen", "anstellen",
                     "feststellen", "passen", "aufpassen", "verpassen", "scheinen"})
+
+# Some of them in English, so that the German name isn't taken for made up.
+_IN_ENGLISH = {
+    "application": "antrag", "applied": "antrag", "contract": "vertrag", "bill": "rechnung",
+    "invoice": "rechnung", "receipt": "quittung", "certificate": "bescheinigung",
+    "confirmation": "bestätigung", "proof": "nachweis", "form": "formular", "fee": "gebühr",
+    "deadline": "frist", "passport": "reisepass", "visa": "visum", "statement": "kontoauszug",
+}
 
 # "Wann bekomme ich Bescheid?" asks for an answer, not for a paper.
 _AN_ANSWER = re.compile(r"\b(?:bekomm|krieg|geb|gib|sag)\w*\b(?: \w+){0,2} bescheid\b|"
@@ -135,6 +145,8 @@ def problems(mission: Mission, situation: Situation, matter: str,
     all_de = " ".join(german)
     given = f"{matter} {texts_of(situation)}"
     known = {_stem(w) for w in words(given)}
+    known |= {_stem(_IN_ENGLISH[w]) for word in words(matter)
+              if (w := word.removesuffix("s")) in _IN_ENGLISH}
 
     if mission.role != situation.mission.role or mission.opening != situation.mission.opening:
         out.append("the role or the opening was changed")
@@ -184,3 +196,8 @@ def _sentences(mission: Mission, level: CefrLevel) -> Iterable[str]:
             yield f"at most {longest} words: {p.de}"
         if _INFORMAL.search(p.de):
             yield f"say Sie to them, never du: {p.de}"
+        if not says(p.de, [p.de]):
+            yield f"only small words, say what it is about: {p.de}"
+    for a, b in combinations([p.de for p in mission.phrases], 2):
+        if alike(a, b):
+            yield f"two sentences that say the same: {a} {b}"

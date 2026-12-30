@@ -134,6 +134,14 @@ def says(sentence: str, turns: Iterable[str]) -> bool:
     return False
 
 
+def alike(a: str, b: str) -> bool:
+    """Whether two of a rehearsal's sentences are carried by the same words: "Ich möchte in
+    Raten zahlen." and "Kann ich in Raten zahlen?". One said counts for both, and the learner
+    practises two sentences instead of three."""
+    one, other = _Said(a), _Said(b)
+    return (one.carried, one.denies) == (other.carried, other.denies)
+
+
 def _same(wanted: _Said, said: _Said) -> bool:
     if wanted.denies != said.denies:
         return False

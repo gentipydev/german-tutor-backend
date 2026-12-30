@@ -10,6 +10,7 @@ import pytest
 
 from app.appointments.check import problems
 from app.appointments.personal import (
+    LINE_CHARS,
     MATTER_CHARS,
     Tries,
     Wordings,
@@ -20,12 +21,14 @@ from app.appointments.personal import (
 )
 from app.appointments.situations import BY_ID, LETTERS, SITUATIONS
 from app.learners.schemas import CefrLevel
-from app.topics.schemas import Mission
+from app.topics.schemas import Mission, Phrase
 from tests.appointments.invented import (
     INVENTED,
     INVENTED_LETTERS,
+    SLOWER,
     WRONG,
     WRONG_LETTERS,
+    draft,
     made_up,
 )
 from tests.conftest import FakeTextModel, settings
@@ -75,6 +78,38 @@ def test_a_verb_is_no_paper_and_no_office(where, matter, phrase):
                 if "didn't name" in p]
 
 
+@pytest.mark.parametrize("a, b, same", [
+    ("Ich möchte in Raten zahlen.", "Kann ich auch in Raten zahlen?", True),
+    ("Können Sie mir dabei helfen?", "Wer kann mir dabei helfen?", True),
+    ("Welche Papiere fehlen noch?", "Was bedeutet Unterlagen?", False),
+    ("Kann ich später kommen?", "Ich kann nicht später kommen.", False),
+])
+def test_two_sentences_that_say_the_same_are_one(a, b, same):
+    """As a real model wrote them (30 December)."""
+    made = mission_from(draft(("Du rufst beim Amt an.", "You phone the office."),
+                              (a, "…"), (b, "… …"), SLOWER), BY_ID["brief_zahlung"])
+    found = problems(made, BY_ID["brief_zahlung"], "in Raten zahlen, später", CefrLevel.A2)
+    assert found == ([f"two sentences that say the same: {a} {b}"] if same else [])
+
+
+def test_a_sentence_that_could_never_be_ticked_is_refused():
+    made = mission_from(draft(("Du rufst beim Amt an.", "You phone the office."),
+                              ("Wann ist das?", "When is it?"),
+                              ("Wann ist der Termin?", "When is the appointment?"), SLOWER),
+                        BY_ID["brief_termin"])
+    assert problems(made, BY_ID["brief_termin"], "Termin", CefrLevel.A2) == [
+        "only small words, say what it is about: Wann ist das?"]
+
+
+def test_a_paper_named_in_english_isnt_made_up():
+    def found(matter):
+        made = mission_from(made_up(phrase="Warum haben Sie meinen Antrag abgelehnt?"),
+                            BY_ID["brief_bescheid"])
+        return problems(made, BY_ID["brief_bescheid"], matter, CefrLevel.B1)
+    assert found("They said no to my application") == []
+    assert "antrag" in " ".join(found("They said no"))
+
+
 def ask(model, matter="Ich möchte ein Konto eröffnen.", where="bank"):
     return asyncio.run(personal(model, settings(), BY_ID[where], clean(matter), CefrLevel.A2))
 
@@ -98,6 +133,20 @@ def test_it_may_try_once_more_and_is_told_what_was_wrong():
     assert "<matter>\nIch möchte ein Konto eröffnen.\n</matter>" in second["input"]
 
 
+def test_a_translation_that_is_too_long_is_named():
+    """Unnamed, it cost a learner their own good German sentences (30 December)."""
+    Phrase(de="a" * LINE_CHARS, en="b" * LINE_CHARS)
+    long = "b" * (LINE_CHARS + 1)
+    with pytest.raises(ValueError):
+        Phrase(de="a", en=long)
+    first = GOOD.phrases[0].model_copy(update={"en": long})
+    model = FakeTextModel().reply(
+        GOOD.model_copy(update={"phrases": [first, *GOOD.phrases[1:]]})).reply(GOOD)
+    assert ask(model) is not None
+    assert f"at most {LINE_CHARS} characters" in model.calls[1]["input"]
+    assert long in model.calls[1]["input"]
+
+
 @pytest.mark.parametrize("model", [
     FakeTextModel().reply(BAD).reply(BAD).reply(GOOD),
     FakeTextModel().reply(error=RuntimeError("away")).reply(error=TimeoutError()),
@@ -114,6 +163,8 @@ def test_the_model_hears_that_it_is_a_letter():
     [a], [b] = bank.calls, letter.calls
     assert "has an appointment" in a["instructions"] and "The appointment: Bank" in a["input"]
     assert "phoning them" in b["instructions"] and "The letter: Ein Termin" in b["input"]
+    assert "order of the call" in b["instructions"]
+    assert "order of the call" not in a["instructions"]
     assert "{" not in a["instructions"] + b["instructions"]
 
 
