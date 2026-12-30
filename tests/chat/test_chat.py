@@ -32,6 +32,7 @@ from app.learners.schemas import (
     ExplanationAmount,
     History,
     Learner,
+    LevelSource,
     Preferences,
 )
 from app.main import app
@@ -66,6 +67,14 @@ def test_the_answer_comes_piece_by_piece_and_is_kept(mia, model, chats):
         ("learner", "Ich suche der Schlüssel."), ("tutor", "Oh nein! Wo warst du zuletzt?")]
     assert page["lines"][0]["marks"] == marks["marks"] and page["lines"][1]["marks"] == []
     assert (page["opening"], page["left"], page["tutor"]) == (None, 99, "nico")
+
+
+@pytest.mark.parametrize("source", LevelSource)
+def test_he_answers_wherever_their_level_comes_from(chat_client, learners, model, source):
+    """After the course's level check ("course") no message had an answer any more."""
+    mia = phone_of(chat_client, learners, level_source=source)
+    assert "done" in mia.told("Ich koche heute.")
+    assert "level is A2 (CEFR, " in model.written[0]["instructions"]
 
 
 def test_the_tutor_reads_the_conversation_and_the_learners_words_as_data(mia, model):

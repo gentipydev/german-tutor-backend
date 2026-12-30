@@ -88,7 +88,16 @@ _LEVEL_SOURCE = {
     LevelSource.SELF_REPORTED: "their own estimate",
     LevelSource.PLACEMENT: "from a placement conversation",
     LevelSource.TUTOR: "as you assessed it",
+    LevelSource.COURSE: "reached by passing the app's check of the level before",
 }
+
+
+def _level(label: str, learner: Learner) -> str:
+    """"CEFR, their own estimate". A source without words above leaves only them out: when
+    "course" was missing, its KeyError ended every talk before it began (2026-12-30)."""
+    source = _LEVEL_SOURCE.get(learner.level_source)
+    return f"{label}, {source}" if source else label
+
 
 # "Und er sagt dann etwas, wenn er den Kuchen isst?" was too hard for A1 (2026-12-25).
 _SIMPLE = ", with everyday words and only one main clause in a question"
@@ -674,9 +683,8 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
     if learner.level == start == CefrLevel.A0:
         lang = language_name(learner.explanation_language)
         lines.append(
-            "- They are a complete beginner (A0, "
-            f"{_LEVEL_SOURCE[learner.level_source]}): use single words and very short, "
-            f"simple phrases, and say everything in {lang} too."
+            f"- They are a complete beginner ({_level('A0', learner)}): use single words and "
+            f"very short, simple phrases, and say everything in {lang} too."
             + ("" if mission else " When they manage more than that, go one step up: short "
                f"whole sentences, and less {lang}.")
         )
@@ -686,8 +694,7 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
                f"Start there{simple}. {_ADAPT}" if start == learner.level else
                f"Last time they spoke more like {start}: start there{simple}. {_ADAPT}")
         lines.append(
-            f"- Their level is {learner.level} (CEFR, {_LEVEL_SOURCE[learner.level_source]}). "
-            f"{how}"
+            f"- Their level is {learner.level} ({_level('CEFR', learner)}). {how}"
         )
     # (How they spoke last time says more than that check did.)
     if start == learner.level and (hint := _placement_hint(learner)):
