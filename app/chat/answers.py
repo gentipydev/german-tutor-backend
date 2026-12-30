@@ -17,7 +17,7 @@ from counting twice whatever happens to it."""
 import asyncio
 import logging
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterable
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime, timedelta
 from typing import Any, TypeVar
 from uuid import UUID, uuid4
@@ -38,6 +38,7 @@ from app.chat.script import (
     opening_named,
     prompt_for,
     rather_not,
+    told,
 )
 from app.core.config import Settings
 from app.core.features import is_on
@@ -51,6 +52,7 @@ from app.notebook.rules import marks_of, shown_mistakes
 from app.notebook.schemas import Mark
 from app.numbers.events import note
 from app.sessions.allowance import CallLog, allowance_for, week_of
+from app.tutor.persona import life_of
 
 log = logging.getLogger(__name__)
 T = TypeVar("T")
@@ -173,9 +175,14 @@ class Writer:
             raise TooMany
         talk = await self.chats.open(learner.id)
         quiet = timedelta(hours=self.settings.chat_quiet_hours)
-        if talk is not None and not talk.quiet_since(now, quiet) and talk.tutor == learner.tutor:
-            return Plan(asked, now, talk=talk, left=left)
         extras = self._on(learner)
+        if talk is not None and not talk.quiet_since(now, quiet) and talk.tutor == learner.tutor:
+            theirs = [e for e in extras if e.private]
+            brought = await asyncio.gather(
+                *(_within(e.load(learner, None), None) for e in theirs))
+            m = replace(_moment(learner, now, theirs, brought), began=talk.began)
+            return Plan(asked, now, talk=talk, told=told(talk.instructions, life_of(theirs, m)),
+                        left=left)
         history, memory, *brought = await asyncio.gather(
             _within(self.learners.history(learner.id), History(loaded=False)),
             _within(self.memories.load(learner.id), None),
@@ -187,6 +194,7 @@ class Writer:
                                         extras=extras),
                     (Line(0, "tutor", first.text, now),) if first else ())
         return Plan(asked, now, talk=talk, new=True, left=left,
+                    told=told(talk.instructions, life_of(extras, m)),
                     answered=(lambda: asker.answered(m)) if asker and first else None)
 
     async def opening(self, learner: Learner, now: datetime) -> Opening:
@@ -242,7 +250,7 @@ class Writer:
             pieces: list[str] = []
             try:
                 async for piece in self.model.write(
-                        model=self.settings.chat_model, instructions=plan.talk.instructions,
+                        model=self.settings.chat_model, instructions=plan.told,
                         messages=messages, effort="low", max_tokens=MAX_TOKENS, timeout=WITHIN,
                         cache_key=f"{plan.talk.tutor.id}-chat-{learner.id}"):
                     pieces.append(piece)
@@ -300,6 +308,7 @@ class Plan:
     asked: Asked
     now: datetime
     talk: Talk = Talk(UUID(int=0), "")
+    told: str = ""  # its prompt, with what he knows of their life now: never stored
     new: bool = False  # it begins with this message
     kept: Kept | None = None
     left: int = 0

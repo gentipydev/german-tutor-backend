@@ -13,7 +13,7 @@ import asyncio
 import contextlib
 import logging
 from dataclasses import dataclass
-from collections.abc import Callable
+from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Annotated, Protocol
@@ -53,19 +53,21 @@ class CallMeta:
 
 
 def session_row(learner: Learner, start_event: dict, *, topic_id: str | None,
-                mode: str, review: bool, leave_out: str = "") -> dict:
+                mode: str, review: bool, not_kept: Iterable[str] = ()) -> dict:
     """What `tutor_sessions` keeps of a call as it starts; whose it is and its
     limit are added there (`CallLog.open`). With `review` the brain reviews
-    it when it ends (app/brain/review.py). `leave_out`: what of the prompt isn't
-    kept (`Play.private`)."""
+    it when it ends (app/brain/review.py). `not_kept`: what the prompt goes without
+    (`CallSpec.not_kept`)."""
     s = start_event["session"]
     prompt = s.get("instructions")
+    for text in not_kept:
+        prompt = prompt.replace(text, "")
     row = {
         "id": uuid4(),  # chosen here: known before the database has answered
         "model": s["model"],
         "voice": s["audio"]["output"]["voice"],
         "level": str(learner.level),
-        "instructions": prompt.replace(leave_out, "") if prompt and leave_out else prompt,
+        "instructions": prompt,
         "topic_id": topic_id,
         "mode": mode,
     }

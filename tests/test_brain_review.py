@@ -26,7 +26,7 @@ from app.brain.review import (
     review_session,
     sweep,
 )
-from app.learners.schemas import CefrLevel, History, Learner
+from app.learners.schemas import DELETED, CefrLevel, History, Learner
 from app.sessions.transcript import Turn
 from tests.conftest import FakeTextModel, settings
 
@@ -298,6 +298,24 @@ def test_notes_are_one_safe_line():
     assert len(notes) <= 400 and len(notes.split()) <= 60
     assert notes.startswith("Ask about 'work'. - Practise ‹b›verb second‹/b›.")
     assert "spoke at about" not in notes
+
+
+def test_he_notes_nothing_of_a_talk_once_they_have_deleted_something():
+    """What they deleted may be what it was about (app/facts/forget.py)."""
+    now = datetime.now(UTC)
+    for deleted, summary, notes in (
+        (now, "", "They spoke at about A2 today."),
+        (now - timedelta(hours=1), "They talked about work.",
+         "Ask about her new job. Practise verb second. They spoke at about A2 today."),
+    ):
+        repo, sid = InMemoryMemories(), uuid4()
+        repo.add_session(sid, Learner(id=uuid4(), edited_at={DELETED: deleted}), TURNS,
+                         started_at=now - timedelta(minutes=5))
+        model = FakeTextModel().reply(analysis()).reply(analysis())
+        assert review(repo, model.reply(verdict(summary="They talked about work.")), sid) == "done"
+        r = repo.reviews[sid]
+        assert (r["summary"], r["notes"]) == (summary, notes)
+        assert r["title_de"]  # the notebook's
 
 
 def test_long_notes_never_cut_off_the_level():
@@ -614,6 +632,28 @@ def test_recap_respects_du_and_sie():
     # comes with the input.
     assert "form of address given above the transcript (du or Sie)" in REVIEW_PROMPT
     assert "{" not in REVIEW_PROMPT
+
+
+def test_his_own_notes_are_told_to_leave_out_what_is_private():
+    """They stay until the account is deleted, and he reads them before the next call."""
+    from app.brain.review import REVIEW_PROMPT, review_prompt
+    from app.tutor.registry import TUTORS
+
+    his, theirs = REVIEW_PROMPT.split("- recap_de:")
+    for prompt in (his, *(review_prompt(t, w).split("- recap_de:")[0]
+                          for t in TUTORS.values() for w in (False, True))):
+        for kind in ("health", "religion", "politics", "residence status", "money trouble"):
+            assert kind in " ".join(prompt.split())
+    assert "health" not in theirs  # the recap is the learner's own, in their notebook
+
+
+def test_what_is_private_is_said_of_the_two_lines_before_it():
+    """"In these two" are the summary and the notes: the titles come after it."""
+    from app.brain.review import REVIEW_PROMPT
+    points = [line for line in REVIEW_PROMPT.splitlines() if line.startswith("- ")]
+    [i] = [i for i, line in enumerate(points) if line.startswith("- In these two, nothing")]
+    assert [p.split(":")[0] for p in points[i - 2:i]] == ["- summary", "- notes_for_next_time"]
+    assert points[i + 1].startswith("- title_de:")
 
 
 def test_nico_never_reads_the_recap():

@@ -98,6 +98,10 @@ practised, in the third person ("Mia talked about...").
 - notes_for_next_time: in English, at most 60 words. Two or three short notes to \
 yourself for the next conversation: a topic to come back to, one thing to \
 practise, one word to bring back. Plain sentences, no lists or quotation marks.
+- In these two, nothing about anyone's health, religion, politics, residence \
+status, money trouble, separation or death, not even a hint that it came up: \
+write about the rest of the talk and the German in it. What was only played in a \
+role play may be named.
 - title_de: a title for this page of their notebook, in German: what you talked \
 about, in two to four simple words ("Kuchen und Weihnachten", "Mein neuer Job"). Only \
 the topics, never "Gespräch", "Übung" or your name; no quotation marks, no full stop.
@@ -261,7 +265,8 @@ async def review_session(
                     *(i for i, meaning in meanings.items() if not meaning)]
         unsure = {f.id for f in data.findings if f.kind == "mistake"
                   and UNSURE_FROM <= (f.confidence or 0) < SURE}
-        review = review_kept(r.value, data.learner) if data.rehearsal else r.value
+        review = (review_kept(r.value, data.learner, data.rehearsal) if data.rehearsal
+                  else r.value)
         result = ReviewResult(
             summary=safe_line(review.summary, SUMMARY_WORDS, NOTES_CHARS),
             notes=notes_of(review),

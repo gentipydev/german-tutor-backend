@@ -24,6 +24,7 @@ if TYPE_CHECKING:
     from app.brain.analyzer import Analysis
     from app.brain.repository import ReviewResult, SessionForReview
     from app.brain.session import LiveSessionBrain
+    from app.chat.models import Line
 
 log = logging.getLogger(__name__)
 
@@ -40,6 +41,8 @@ class Moment:
     call: CallSpec
     tutor: Tutor
     now: datetime
+    # His first line, where the two write (app/chat/) and have begun already.
+    began: "Line | None" = None
 
     def brought(self, extra: "Extra") -> object:
         """What the extra's `load` gave; None: nothing, or too late."""
@@ -61,6 +64,10 @@ class BrainPart(Protocol):
 
 class Extra:
     name: ClassVar[str]
+    # Its `section` says something of the learner's life that they can delete: no stored
+    # prompt keeps it (`CallSpec.not_kept`), and where the two write it is read anew for
+    # each message (app/chat/answers.py).
+    private: ClassVar[bool] = False
 
     async def load(self, learner: Learner, item: str | None) -> object:
         """Its records, read beside the learner's own (at most 2 s). `item`: what

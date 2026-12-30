@@ -23,7 +23,14 @@ from app.learners.schemas import (
 from app.live.call import CallSpec
 from app.live.relay import session_start
 from app.topics.content import topics as authored
-from app.tutor.persona import greeting_for, instructions_for, starts_at
+from app.tutor import persona
+from app.tutor.persona import (
+    greeting_for,
+    instructions_for,
+    scripted_for,
+    starts_at,
+    written_for,
+)
 from tests.conftest import settings
 
 
@@ -93,6 +100,33 @@ def test_every_exam_reads_as_a_sentence():
     for exam in Exam:
         assert "Their aim: pass " in about_exam(None, exam=exam)
     assert "pass a German exam." in about_exam(None, exam="other")
+
+
+# ---- Where their level comes from ----
+
+def every_prompt(who: Learner) -> dict[str, str]:
+    """A call, a role play with a script of its own and a text talk."""
+    return {"call": instructions_for(who, now=NOW, backend=True),
+            "role play": scripted_for(who, "Your role: the clerk.", now=NOW),
+            "in writing": written_for(who, "You write with them.", now=NOW)}
+
+
+@pytest.mark.parametrize("level", [CefrLevel.A0, CefrLevel.A2])
+@pytest.mark.parametrize("source", LevelSource)
+def test_wherever_the_level_comes_from_there_is_a_talk(source, level):
+    """After the course's level check nobody could talk to him any more: its source had no
+    words here, and every prompt ended in a KeyError (2026-12-30)."""
+    words = persona._LEVEL_SOURCE[source]
+    for where, text in every_prompt(learner(level=level, level_source=source)).items():
+        assert f"{level}, {words})" in text or f"{level} (CEFR, {words})" in text, where
+
+
+def test_a_source_without_words_stops_no_talk(monkeypatch):
+    monkeypatch.setattr(persona, "_LEVEL_SOURCE", {})
+    for level, said in ((CefrLevel.A0, "a complete beginner (A0): use"),
+                        (CefrLevel.A2, "level is A2 (CEFR). ")):
+        for where, text in every_prompt(learner(level=level)).items():
+            assert said in text, where
 
 
 def test_level_picks_defaults():
@@ -239,6 +273,18 @@ def test_the_plan_is_what_he_told_them():
             f"film tv: {take}\n") in both
     assert f"- They are interested in film tv: {take}\n" in instructions_for(
         learner(topics=["film_tv"]))
+
+
+def test_he_picks_up_only_from_notes_that_say_something():
+    """Once they have deleted something he knew, only their level is left of them
+    (app/facts/forget.py)."""
+    now = datetime(2026, 12, 10, tzinfo=UTC)
+    for notes, picks_up in (("Ask about her job. They spoke at about A2 today.", True),
+                            ("They spoke at about A2 today.", False), ("", False)):
+        history = History(sessions=1, last_started_at=now - timedelta(days=1), last_notes=notes)
+        first = greeting_for(Learner(id=uuid4()), history, now)
+        assert ("Pick up from your notes" in first) is picks_up
+        assert ("Ask how they are" in first) is not picks_up
 
 
 def test_first_greeting_after_onboarding_doesnt_ask_again():

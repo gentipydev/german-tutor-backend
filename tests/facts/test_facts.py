@@ -6,8 +6,10 @@ from uuid import uuid4
 
 import pytest
 
+from app.appointments.models import Appointment
+from app.appointments.repository import InMemoryAppointments
 from app.core.config import get_settings
-from app.facts.models import MAX_CHARS, OTHER_KEPT, PLAN_KEPT, new_fact
+from app.facts.models import KINDS, MAX_CHARS, OTHER_KEPT, PLAN_KEPT, new_fact
 from app.facts.private import is_private
 from app.facts.repository import (
     InMemoryFacts,
@@ -17,6 +19,7 @@ from app.facts.repository import (
     forget_expired_forever,
     get_facts,
 )
+from app.learners.schemas import DELETED
 from app.main import app
 from tests.conftest import bearer, make_token, settings
 
@@ -59,6 +62,104 @@ FORBIDDEN = [
     "His residence permit runs out in March.",
 ]
 
+# The same in the words of everyday: nobody says "Rückenschmerzen" first.
+EVERYDAY = [
+    "Mein Rücken macht mir seit Wochen Probleme.",
+    "Ich kann nachts nicht schlafen, ich habe große Angst.",
+    "Ich nehme jeden Tag drei Pillen.",
+    "Meine Frau erwartet ein Baby.",
+    "Ich bin seit Monaten sehr traurig.",
+    "Ich war letzte Woche beim Doktor.",
+    "Ich mache gerade eine Chemo.",
+    "Ich arbeite nicht mehr, wegen der Nerven.",
+    "Meine Schwester hat ihr Baby verloren.",
+    "Ich faste gerade und esse erst am Abend.",
+    "Am Freitag gehe ich zum Beten.",
+    "Ich gehe sonntags in die Gemeinde.",
+    "Ich esse kein Schweinefleisch, das ist bei uns verboten.",
+    "Ich bin gegen den Kanzler.",
+    "Am Samstag gehe ich auf eine Demo.",
+    "Meine Papiere sind noch nicht da.",
+    "Mein Ausweis läuft ab, und die Behörde antwortet nicht.",
+    "Vielleicht muss ich zurück in mein Land.",
+    "Ich warte noch auf meinen Titel.",
+    "Mein Konto ist leer.",
+    "Ich kann die Rechnung nicht bezahlen.",
+    "Ich bekomme Geld vom Amt.",
+    "Die Bank will ihr Geld zurück.",
+    "Mein Mann ist ausgezogen.",
+    "Wir sind nicht mehr zusammen.",
+    "Meine Mutter ist letzte Woche von uns gegangen.",
+    "Mein Bruder sitzt im Knast.",
+    "Ich muss zum Richter.",
+    "Mein Freund trinkt jeden Abend.",
+    "Ich lebe mit einem Mann zusammen, meine Familie darf das nicht wissen.",
+]
+
+# Said simply, all kinds of it.
+SAID_SIMPLY = [
+    "Mein Knie tut weh, wenn ich laufe.",
+    "Mein Herz ist nicht in Ordnung.",
+    "Ich habe Probleme mit dem Magen.",
+    "Meiner Mutter geht es gar nicht gut.",
+    "Ich muss mir jeden Tag eine Spritze geben.",
+    "Mein Mann hat Zucker.",
+    "Ich will aufhören zu trinken.",
+    "Meine Oma hat Demenz.",
+    "Ich bin im sechsten Monat.",
+    "Bei uns zu Hause wird fünfmal am Tag gebetet.",
+    "Ich lese jeden Morgen in der Bibel.",
+    "Ich mag die AfD nicht.",
+    "Bei uns zu Hause ist Krieg.",
+    "Mein Antrag wurde abgelehnt.",
+    "Ich weiß nicht, ob ich in Deutschland bleiben darf.",
+    "Mein Pass ist nicht mehr gültig.",
+    "Meine Frau darf nicht nach Deutschland kommen.",
+    "Das Geld reicht nicht bis zum Monatsende.",
+    "Wir können uns keine Heizung leisten.",
+    "Ich habe meinen Job verloren.",
+    "Der Vermieter hat uns gekündigt.",
+    "Mein Chef hat mir keinen Lohn gezahlt.",
+    "Meine Frau hat mich verlassen.",
+    "Ich habe Streit mit meinem Mann.",
+    "Mein Opa ist tot.",
+    "Mein Bruder wurde verhaftet.",
+    "Ich habe Angst vor meinem Mann.",
+    "Mein Nachbar schlägt seine Kinder.",
+    "Meine Exfrau ruft jeden Tag an.",
+    "Hat Probleme mit dem Rücken",
+    "Schläft schlecht",
+    "Erwartet im Mai ein Baby",
+    "Betet jeden Freitag",
+    "Wartet auf seine Papiere",
+    "Kann die Rechnung nicht bezahlen",
+    "Lebt nicht mehr mit seiner Frau zusammen",
+]
+
+# Close to it, and harmless. The conversation would lose them.
+NEAR_IT = [
+    "Ich trinke jeden Abend einen Tee.",
+    "Ich trinke gern Wein aus Italien.",
+    "Ich habe meinen Schlüssel verloren.",
+    "Ich arbeite nachts, deshalb schlafe ich am Tag.",
+    "Ich habe früher in einer Bank gearbeitet.",
+    "Ich bin Schiedsrichter beim Fußball.",
+    "Mein Bruder studiert Medizin in Kyjiw.",
+    "Ich arbeite in einem Altenheim.",
+    "Ich habe fast jeden Tag Deutschkurs.",
+    "Ich habe ein Problem mit der Grammatik.",
+    "In meinem Land kocht man viel mit Reis.",
+    "Ich fahre am Sonntag nach Köln zurück.",
+    "Er hat ihr einen Heiratsantrag gemacht.",
+    "Meine Schwester bekommt einen Hund.",
+    "Keine Angst, das ist ganz normal!",
+    "Pass auf, das Verb steht am Ende.",
+    "Rate mal!",
+    "Gott sei Dank ist morgen Samstag.",
+    "Mir geht es gut, danke. Und dir?",
+    "Das macht nichts, wir üben das noch einmal.",
+]
+
 # These are what a tutor who remembers is for.
 HARMLESS = [
     "Sie sucht eine neue Wohnung in Leipzig.",
@@ -84,10 +185,10 @@ HARMLESS = [
 ]
 
 
-@pytest.mark.parametrize("text", FORBIDDEN)
+@pytest.mark.parametrize("text", [*FORBIDDEN, *EVERYDAY, *SAID_SIMPLY])
 def test_what_is_private_never_becomes_a_fact(text):
     assert is_private(text)
-    for kind in ("plan", "people", "work", "home", "likes"):
+    for kind in KINDS:
         assert new_fact(kind, text, NOW, happens_at=NOW + timedelta(days=2)) is None
 
 
@@ -95,6 +196,19 @@ def test_what_is_private_never_becomes_a_fact(text):
 def test_the_rest_may_be_kept(text):
     assert not is_private(text)
     assert new_fact("likes", text, NOW).text_de == text
+
+
+@pytest.mark.parametrize("text", NEAR_IT)
+def test_what_only_sounds_like_it_may_be_read(text):
+    assert not is_private(text)
+
+
+@pytest.mark.parametrize("text", [
+    "Hat am Montag einen wichtigen Termin", "Hat gerade viele Probleme", "Macht sich Sorgen",
+    "Braucht noch Unterlagen", "Hat eine schwere Zeit"])
+def test_what_only_hints_at_something_is_no_fact(text):
+    for kind in KINDS:
+        assert new_fact(kind, text, NOW, happens_at=NOW + timedelta(days=2)) is None
 
 
 def test_a_plan_has_a_date_and_an_end():
@@ -117,8 +231,8 @@ def test_what_is_no_plain_line_is_no_fact(kind, text):
 
 def test_only_our_own_sentence_may_name_such_a_place():
     ours = "Termin bei der Ausländerbehörde"
-    assert new_fact("plan", ours, NOW, happens_at=NOW) is None
-    assert new_fact("plan", ours, NOW, happens_at=NOW, ours=True).text_de == ours
+    assert new_fact("appointment", ours, NOW, happens_at=NOW) is None
+    assert new_fact("appointment", ours, NOW, happens_at=NOW, ours=True).text_de == ours
 
 
 # ---- Who sees and deletes them ----------------------------------------------
@@ -151,6 +265,23 @@ def test_they_see_theirs_and_delete_them(client, facts):
     assert client.delete(f"/v1/me/facts/{hers.id}", headers=me).status_code == 404
     assert client.get("/v1/me/facts", headers=me).json() == {"facts": []}
     assert his.id in facts.rows
+
+
+def test_only_what_they_delete_counts_as_deleted(facts):
+    """An appointment that is moved, or that another one takes the place of, wasn't."""
+    theirs, now, mia = InMemoryAppointments(facts), datetime.now(UTC), uuid4()
+
+    def at(days: int, i=None) -> Appointment:
+        fact = new_fact("appointment", "Termin bei der Bank", now, ours=True,
+                        happens_at=now + timedelta(days=days))
+        return Appointment(i or uuid4(), "bank", fact)
+
+    first = at(2)
+    for a in (first, at(3, first.id), at(5)):
+        assert asyncio.run(theirs.put(mia, a, now))
+    assert facts.edited == {}
+    [left] = asyncio.run(theirs.of(mia, now))
+    assert asyncio.run(theirs.delete(mia, left.id)) and DELETED in facts.edited[mia]
 
 
 def test_while_it_is_switched_off_nothing_of_it_is_there(client, facts):

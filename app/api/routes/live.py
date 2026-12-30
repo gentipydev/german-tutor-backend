@@ -171,8 +171,7 @@ async def live(
                               "first": start["session"]["input"][0]["content"][0]["text"]})
     topic_id = call.topic.id if call.topic else None
     row = session_row(learner, start, topic_id=topic_id, mode=call.mode,
-                      review=settings.brain_enabled,
-                      leave_out=call.play.instructions if call.play and call.play.private else "")
+                      review=settings.brain_enabled, not_kept=call.not_kept)
     line = Line(settings.resume_within_seconds if can_resume else 0)
     async with running.turn(learner.id):
         opening = asyncio.create_task(open_call(settings, calls, learner, call.mode, row,

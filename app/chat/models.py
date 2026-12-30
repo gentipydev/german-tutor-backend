@@ -53,6 +53,11 @@ class Talk:
     def tutor(self) -> Tutor:
         return tutor_of_prompt(self.instructions)
 
+    @property
+    def began(self) -> Line | None:
+        """His first line, if the page began with one."""
+        return self.lines[0] if self.lines and self.lines[0].speaker == "tutor" else None
+
     def quiet_since(self, now: datetime, quiet: timedelta) -> bool:
         """Nobody has written for so long that the next message begins a new one."""
         return bool(self.lines) and self.lines[-1].at <= now - quiet

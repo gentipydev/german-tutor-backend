@@ -1,4 +1,6 @@
-"""The learner's own appointments: what there is to choose from, and theirs.
+"""The learner's own appointments: what there is to choose from, and theirs. The
+letters they phone an office about are made, read and rehearsed the same way, but
+listed apart (`letters`): an app that doesn't know them sees none.
 
 The app chooses an appointment's id. `PUT /v1/appointments/{id}` makes it, moves
 it to another date and writes its rehearsal anew, so a request sent twice never
@@ -31,7 +33,7 @@ from app.appointments.personal import (
     personal,
 )
 from app.appointments.repository import AppointmentRepository, get_appointments
-from app.appointments.situations import BY_ID, SITUATIONS, Situation
+from app.appointments.situations import BY_ID, LETTERS, SITUATIONS, Situation
 from app.brain.llm import TextModel, text_model_for
 from app.core.config import Settings, get_settings
 from app.facts.models import Fact, new_fact
@@ -65,6 +67,7 @@ class CheckedOut(Both):
 
 class SituationOut(BaseModel):
     id: str
+    letter: bool  # they phone the office about it; the day is that of the call
     name: Both
     role: Both  # in the masculine form: the app shows it in a list
     matters: list[Both]
@@ -76,11 +79,13 @@ class SituationOut(BaseModel):
 
 class SituationsOut(BaseModel):
     situations: list[SituationOut]
+    letters: list[SituationOut]
 
 
 class AppointmentOut(BaseModel):
     id: UUID
     situation: str
+    letter: bool
     at: datetime
     day_only: bool
     # When the tutor (and the phone) may ask how it was.
@@ -95,6 +100,7 @@ class AppointmentOut(BaseModel):
 
 class AppointmentsOut(BaseModel):
     appointments: list[AppointmentOut]
+    letters: list[AppointmentOut]
 
 
 class WordingIn(BaseModel):
@@ -125,7 +131,7 @@ class AppointmentIn(BaseModel):
 def _situation_out(s: Situation) -> SituationOut:
     m = s.mission
     return SituationOut(
-        id=s.id, name=Both(de=s.name_de, en=s.name_en), role=Both(de=m.role.m, en=m.role.en),
+        id=s.id, letter=s.letter, name=Both(de=s.name_de, en=s.name_en), role=Both(de=m.role.m, en=m.role.en),
         matters=[Both(de=de, en=en) for de, en in s.matters],
         facts=[CheckedOut(de=f.de, en=f.en, source=f.source, url=f.url, read=f.read)
                for f in s.facts],
@@ -137,22 +143,26 @@ def _out(a: Appointment, held: Wordings) -> AppointmentOut:
     own = a.mission or held.get(a.id)
     m = own or a.situation.mission
     return AppointmentOut(
-        id=a.id, situation=a.situation_id, at=a.at, day_only=a.fact.day_only,
-        over_at=a.over_at, asked=a.fact.asked_at is not None, personal=own is not None,
+        id=a.id, situation=a.situation_id, letter=a.situation.letter, at=a.at,
+        day_only=a.fact.day_only, over_at=a.over_at, asked=a.fact.asked_at is not None, personal=own is not None,
         kept=a.mission is not None, scene=Both(de=m.situation.de, en=m.situation.en),
         phrases=[Both(de=p.de, en=p.en) for p in m.phrases])
 
 
 @router.get("/appointments/situations")
 async def situations(_: Me) -> SituationsOut:
-    """The places, each with its checked facts and where they are from."""
-    return SituationsOut(situations=[_situation_out(s) for s in SITUATIONS])
+    """The places and the letters, each with its checked facts and where they are
+    from."""
+    return SituationsOut(situations=[_situation_out(s) for s in SITUATIONS],
+                         letters=[_situation_out(s) for s in LETTERS])
 
 
 @router.get("/appointments")
 async def my_appointments(learner: Me, repo: Appointments, held: Held) -> AppointmentsOut:
     theirs = await repo.of(learner.id, datetime.now(UTC))
-    return AppointmentsOut(appointments=[_out(a, held) for a in theirs])
+    return AppointmentsOut(
+        appointments=[_out(a, held) for a in theirs if not a.situation.letter],
+        letters=[_out(a, held) for a in theirs if a.situation.letter])
 
 
 @router.put("/appointments/{appointment_id}")
@@ -203,7 +213,7 @@ def _fact(appointment_id: UUID, situation: Situation, body: AppointmentIn,
     """What the tutor will know of it: the date and the kind of place. It keeps
     its id while the appointment lives; moved to another date, it is asked about
     again."""
-    fact = new_fact("plan", situation.fact_de, now, happens_at=body.at.astimezone(UTC),
+    fact = new_fact("appointment", situation.fact_de, now, happens_at=body.at.astimezone(UTC),
                     day_only=body.day_only, ours=True)
     if fact is None:
         return None

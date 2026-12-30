@@ -1,4 +1,5 @@
-"""The rehearsal in the learner's own words: forty invented appointments pass,
+"""The rehearsal in the learner's own words: forty invented appointments and twenty
+letters pass,
 nothing made up does, and without a model there is still a rehearsal."""
 
 import asyncio
@@ -9,6 +10,7 @@ import pytest
 
 from app.appointments.check import problems
 from app.appointments.personal import (
+    LINE_CHARS,
     MATTER_CHARS,
     Tries,
     Wordings,
@@ -17,28 +19,44 @@ from app.appointments.personal import (
     mission_from,
     personal,
 )
-from app.appointments.situations import BY_ID, SITUATIONS
+from app.appointments.situations import BY_ID, LETTERS, SITUATIONS
 from app.learners.schemas import CefrLevel
-from app.topics.schemas import Mission
-from tests.appointments.invented import INVENTED, WRONG, made_up
+from app.topics.schemas import Mission, Phrase
+from tests.appointments.invented import (
+    INVENTED,
+    INVENTED_LETTERS,
+    SLOWER,
+    WRONG,
+    WRONG_LETTERS,
+    draft,
+    made_up,
+)
 from tests.conftest import FakeTextModel, settings
 
 
 def test_there_are_forty_from_every_place():
     assert len(INVENTED) == 40
-    assert {where for where, *_ in INVENTED} == set(BY_ID)
+    assert {where for where, *_ in INVENTED} == {s.id for s in SITUATIONS}
 
 
-@pytest.mark.parametrize("where, matter, level, draft", INVENTED,
-                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(INVENTED)])
+def test_there_are_five_of_every_letter():
+    assert sorted(where for where, *_ in INVENTED_LETTERS) == sorted(
+        s.id for s in LETTERS for _ in range(5))
+
+
+THEIRS, MADE_UP = [*INVENTED, *INVENTED_LETTERS], [*WRONG, *WRONG_LETTERS]
+
+
+@pytest.mark.parametrize("where, matter, level, draft", THEIRS,
+                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(THEIRS)])
 def test_a_rehearsal_in_their_own_words_passes(where, matter, level, draft):
     made = mission_from(draft, BY_ID[where])
     assert isinstance(made, Mission), made
     assert problems(made, BY_ID[where], clean(matter), CefrLevel(level)) == []
 
 
-@pytest.mark.parametrize("where, matter, draft, wrong", WRONG,
-                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(WRONG)])
+@pytest.mark.parametrize("where, matter, draft, wrong", MADE_UP,
+                         ids=[f"{i}-{w}" for i, (w, *_) in enumerate(MADE_UP)])
 def test_nothing_made_up_passes(where, matter, draft, wrong):
     made = mission_from(draft, BY_ID[where])
     assert isinstance(made, Mission), made
@@ -58,6 +76,38 @@ def test_a_verb_is_no_paper_and_no_office(where, matter, phrase):
     made = mission_from(made_up(phrase=phrase), BY_ID[where])
     assert not [p for p in problems(made, BY_ID[where], matter, CefrLevel.B1)
                 if "didn't name" in p]
+
+
+@pytest.mark.parametrize("a, b, same", [
+    ("Ich möchte in Raten zahlen.", "Kann ich auch in Raten zahlen?", True),
+    ("Können Sie mir dabei helfen?", "Wer kann mir dabei helfen?", True),
+    ("Welche Papiere fehlen noch?", "Was bedeutet Unterlagen?", False),
+    ("Kann ich später kommen?", "Ich kann nicht später kommen.", False),
+])
+def test_two_sentences_that_say_the_same_are_one(a, b, same):
+    """As a real model wrote them (30 December)."""
+    made = mission_from(draft(("Du rufst beim Amt an.", "You phone the office."),
+                              (a, "…"), (b, "… …"), SLOWER), BY_ID["brief_zahlung"])
+    found = problems(made, BY_ID["brief_zahlung"], "in Raten zahlen, später", CefrLevel.A2)
+    assert found == ([f"two sentences that say the same: {a} {b}"] if same else [])
+
+
+def test_a_sentence_that_could_never_be_ticked_is_refused():
+    made = mission_from(draft(("Du rufst beim Amt an.", "You phone the office."),
+                              ("Wann ist das?", "When is it?"),
+                              ("Wann ist der Termin?", "When is the appointment?"), SLOWER),
+                        BY_ID["brief_termin"])
+    assert problems(made, BY_ID["brief_termin"], "Termin", CefrLevel.A2) == [
+        "only small words, say what it is about: Wann ist das?"]
+
+
+def test_a_paper_named_in_english_isnt_made_up():
+    def found(matter):
+        made = mission_from(made_up(phrase="Warum haben Sie meinen Antrag abgelehnt?"),
+                            BY_ID["brief_bescheid"])
+        return problems(made, BY_ID["brief_bescheid"], matter, CefrLevel.B1)
+    assert found("They said no to my application") == []
+    assert "antrag" in " ".join(found("They said no"))
 
 
 def ask(model, matter="Ich möchte ein Konto eröffnen.", where="bank"):
@@ -83,6 +133,20 @@ def test_it_may_try_once_more_and_is_told_what_was_wrong():
     assert "<matter>\nIch möchte ein Konto eröffnen.\n</matter>" in second["input"]
 
 
+def test_a_translation_that_is_too_long_is_named():
+    """Unnamed, it cost a learner their own good German sentences (30 December)."""
+    Phrase(de="a" * LINE_CHARS, en="b" * LINE_CHARS)
+    long = "b" * (LINE_CHARS + 1)
+    with pytest.raises(ValueError):
+        Phrase(de="a", en=long)
+    first = GOOD.phrases[0].model_copy(update={"en": long})
+    model = FakeTextModel().reply(
+        GOOD.model_copy(update={"phrases": [first, *GOOD.phrases[1:]]})).reply(GOOD)
+    assert ask(model) is not None
+    assert f"at most {LINE_CHARS} characters" in model.calls[1]["input"]
+    assert long in model.calls[1]["input"]
+
+
 @pytest.mark.parametrize("model", [
     FakeTextModel().reply(BAD).reply(BAD).reply(GOOD),
     FakeTextModel().reply(error=RuntimeError("away")).reply(error=TimeoutError()),
@@ -90,6 +154,18 @@ def test_it_may_try_once_more_and_is_told_what_was_wrong():
 ])
 def test_after_two_tries_the_situation_as_it_is_counts(model):
     assert ask(model) is None
+
+
+def test_the_model_hears_that_it_is_a_letter():
+    bank, letter = FakeTextModel().reply(GOOD), FakeTextModel().reply(INVENTED_LETTERS[0][3])
+    assert ask(bank) is not None
+    assert ask(letter, INVENTED_LETTERS[0][1], "brief_termin") is not None
+    [a], [b] = bank.calls, letter.calls
+    assert "has an appointment" in a["instructions"] and "The appointment: Bank" in a["input"]
+    assert "phoning them" in b["instructions"] and "The letter: Ein Termin" in b["input"]
+    assert "order of the call" in b["instructions"]
+    assert "order of the call" not in a["instructions"]
+    assert "{" not in a["instructions"] + b["instructions"]
 
 
 def test_nothing_to_go_by_asks_no_model():
@@ -122,7 +198,7 @@ def test_a_long_story_is_cut():
 
 
 def test_the_reason_is_not_kept_where_it_is_private():
-    for s in SITUATIONS:
+    for s in BY_ID.values():
         assert may_be_kept(s.mission, s) is not s.sensitive
     bank = BY_ID["bank"]
     debts = bank.mission.model_copy(update={"phrases": [

@@ -1,6 +1,8 @@
 """What the tutor is told when the two write, and how a page that is still empty
 begins. The prompt is made once, when a conversation begins, and stored with it:
-the model reads the same start for every message, which is what makes it cheap."""
+the model reads the same start for every message, which is what makes it cheap. What
+he knows of the learner's life is no part of it: that is read anew for each message
+(`told`), so what they delete is gone at once."""
 
 import re
 from dataclasses import dataclass
@@ -71,6 +73,16 @@ def prompt_for(learner: Learner, history: History, memory: object, now: datetime
         today=f"{now.astimezone(zone_of(learner)):%A, %-d %B %Y}",
     )
     return written_for(learner, script, history, memory, tutor, now, call=call, extras=extras)
+
+
+_BEGINS = _SCRIPT.partition("\n")[0]
+
+
+def told(prompt: str, life: str) -> str:
+    """The stored prompt as he reads it for one message: with what he knows of their
+    life now (app/tutor/persona.py, `life_of`), before he hears how he writes."""
+    before, begins, script = prompt.partition(_BEGINS)
+    return f"{before}{life}\n{begins}{script}" if life else prompt
 
 
 # ---- What the model reads and writes --------------------------------------------------

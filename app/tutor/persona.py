@@ -88,7 +88,16 @@ _LEVEL_SOURCE = {
     LevelSource.SELF_REPORTED: "their own estimate",
     LevelSource.PLACEMENT: "from a placement conversation",
     LevelSource.TUTOR: "as you assessed it",
+    LevelSource.COURSE: "reached by passing the app's check of the level before",
 }
+
+
+def _level(label: str, learner: Learner) -> str:
+    """"CEFR, their own estimate". A source without words above leaves only them out: when
+    "course" was missing, its KeyError ended every talk before it began (2026-12-30)."""
+    source = _LEVEL_SOURCE.get(learner.level_source)
+    return f"{label}, {source}" if source else label
+
 
 # "Und er sagt dann etwas, wenn er den Kuchen isst?" was too hard for A1 (2026-12-25).
 _SIMPLE = ", with everyday words and only one main clause in a question"
@@ -362,20 +371,32 @@ def written_for(learner: Learner, script: str, history: History = History(),
                 extras: Extras = ()) -> str:
     """The prompt of a conversation in writing: who he is and what he knows of them,
     then how he writes (`script`). It begins as every prompt does, so the stored
-    session says whose it was."""
+    session says whose it was. It is stored, so what he knows of their life isn't in it
+    (`life_of`)."""
     tutor = tutor or learner.tutor
     m = Moment(learner, history, memory, call or CallSpec("text"), tutor,
                now or datetime.now(UTC))
     parts = [_who(tutor),
              _about(learner, now, start=starts_at(learner, history), history=history),
              _memory(memory, learner), _continuity(history, now, tutor),
-             *_sections(extras, m), script]
+             *_sections([e for e in extras if not e.private], m), script]
     return "\n".join(p for p in parts if p)
+
+
+def life_of(extras: Extras, m: Moment) -> str:
+    """What he knows of the learner's life at this moment; empty: nothing."""
+    return "\n".join(s for s in _sections([e for e in extras if e.private], m) if s)
 
 
 def _sections(extras: Extras, m: Moment) -> list[str]:
     """What the features add of their own (app/live/extras.py)."""
-    return [safely(f"{e.name}: its lines", lambda e=e: e.section(m), "") for e in extras]
+    sections = []
+    for e in extras:
+        lines = safely(f"{e.name}: its lines", lambda e=e: e.section(m), "")
+        if lines and e.private:
+            m.call.private.append(lines)
+        sections.append(lines)
+    return sections
 
 
 def is_mission(topic: TopicContent | None, mission: bool) -> bool:
@@ -639,7 +660,7 @@ def greeting_for(
             return f"Greet {who} warmly, in German{gloss}. {ask}"
     follow_up = (
         " Pick up from your notes from last time."
-        if history.last_notes
+        if history.says_more
         else " Ask how they are."
     )
     return (
@@ -674,9 +695,8 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
     if learner.level == start == CefrLevel.A0:
         lang = language_name(learner.explanation_language)
         lines.append(
-            "- They are a complete beginner (A0, "
-            f"{_LEVEL_SOURCE[learner.level_source]}): use single words and very short, "
-            f"simple phrases, and say everything in {lang} too."
+            f"- They are a complete beginner ({_level('A0', learner)}): use single words and "
+            f"very short, simple phrases, and say everything in {lang} too."
             + ("" if mission else " When they manage more than that, go one step up: short "
                f"whole sentences, and less {lang}.")
         )
@@ -686,8 +706,7 @@ def _about(learner: Learner, now: datetime | None = None, mission: bool = False,
                f"Start there{simple}. {_ADAPT}" if start == learner.level else
                f"Last time they spoke more like {start}: start there{simple}. {_ADAPT}")
         lines.append(
-            f"- Their level is {learner.level} (CEFR, {_LEVEL_SOURCE[learner.level_source]}). "
-            f"{how}"
+            f"- Their level is {learner.level} ({_level('CEFR', learner)}). {how}"
         )
     # (How they spoke last time says more than that check did.)
     if start == learner.level and (hint := _placement_hint(learner)):

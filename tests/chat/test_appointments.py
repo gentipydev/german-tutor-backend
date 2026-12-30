@@ -68,6 +68,18 @@ def test_an_interview_has_its_own_question(mia, theirs):
     assert mia.page()["opening"]["text"] == "Hallo, Mia! Wie war das Vorstellungsgespräch?"
 
 
+def test_a_call_about_a_letter_has_its_own_question_and_its_kind_stays_out(mia, theirs, model):
+    a = has(theirs, mia.id, DAY, "brief_zahlung")
+    first = mia.page()["opening"]
+    assert first == {"key": "appointments", "text": "Hallo, Mia! Wie war der Anruf?"}
+    mia.told("Gut, ich habe alles gesagt.", opening=first["key"])
+    text = model.written[0]["instructions"]
+    assert "They wanted to phone an office yesterday" in text and "no pressure" in text
+    for words in ("Zahlung", "payment", "an appointment", "a letter"):
+        assert words not in text
+    assert asked_at(theirs, a) is not None
+
+
 def test_answered_with_another_first_line_it_is_still_to_be_asked(mia, theirs, model):
     """The page was read before the appointment was over."""
     a = has(theirs, mia.id, DAY)

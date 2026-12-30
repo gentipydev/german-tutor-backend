@@ -26,6 +26,7 @@ from app.learners.schemas import (
     Exam,
     ExplanationAmount,
     Learner,
+    LevelSource,
     Preferences,
 )
 from app.live.guard import (
@@ -244,6 +245,17 @@ def _call(client, query: str, sub=None) -> list[dict]:
             if got[-1]["type"] in ("session.started", "call.refused"):
                 break
     return got
+
+
+@pytest.mark.parametrize("query", ["", "?topic=baecker&mode=mission"])
+@pytest.mark.parametrize("source", LevelSource)
+def test_a_call_begins_wherever_their_level_comes_from(client, fake_relay, learners, source,
+                                                       query):
+    """After the course's level check ("course") every call ended before it began."""
+    who = uuid4()
+    learners.rows[who] = Learner(id=who, level="A1", level_source=source)
+    assert _call(client, query, who)[-1]["type"] == "session.started"
+    assert "level is A1 (CEFR, " in fake_relay["start"]["session"]["instructions"]
 
 
 def test_a_sprechzeit_tells_the_app_its_limits_first(client, fake_relay):
