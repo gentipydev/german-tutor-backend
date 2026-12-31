@@ -38,7 +38,7 @@ def test_a_feature_is_on_unless_it_was_taken_back(given, expected):
 def test_whatever_is_built_is_on():
     """Built is what adds something to a conversation or has a route (`exam` and `shop`
     are empty places). One that has to stay off until it is finished is named here."""
-    unfinished = {"level"}
+    unfinished: set[str] = set()
     hooks = {name for name, hook in vars(Extra).items() if name[0] != "_" and callable(hook)}
     built = {e.name for e in get_extras() if hooks & {*vars(type(e))}}
     built |= {place.router.tags[0]

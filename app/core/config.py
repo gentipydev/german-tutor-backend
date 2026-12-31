@@ -14,7 +14,7 @@ _EVERY_LEVEL = list(CefrLevel)
 # The newer features (app/core/features.py) that are built. One that is finished gets its
 # name in here, and with it it is on for everyone.
 _EVERY_FEATURE = ["appointments", "chat", "check_in", "facts", "help", "invitation",
-                  "letters", "reminder", "table"]
+                  "letters", "level", "reminder", "table"]
 
 
 class Settings(BaseSettings):

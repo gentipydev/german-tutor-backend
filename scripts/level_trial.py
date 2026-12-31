@@ -4,7 +4,7 @@
 this says whether that may be switched on. Nothing is stored.
 
     uv run python -m scripts.level_trial --dry        # free: what would be sent
-    uv run python -m scripts.level_trial              # 24 reviews, about $0.35
+    uv run python -m scripts.level_trial              # 24 reviews, about $0.13
     uv run python -m scripts.level_trial --out FILE   # and every answer, as JSON
 
 The review reads the learner's profile, and may lean on the level there instead of
