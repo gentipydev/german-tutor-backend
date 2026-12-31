@@ -4,18 +4,23 @@ The course counts a phrase of a unit nearly word for word (app/live/mission.py):
 the phrase is what is learned. In a rehearsal the thing counts that they got across:
 "Ich kann am Montag nicht kommen" is "Ich kann an dem Tag nicht kommen".
 
-By rules, without a model, for any sentence, also one written for them: the words that
-carry a sentence are compared by their stems, and those that mean the same at an office
-count as one. Two thirds of them are enough, in any order, if
+By rules, without a model. A ready sentence has its own (app/appointments/heard.py). For any
+other, written for this learner, the words that carry it are compared by their stems, and
+those that mean the same at an office count as one. Two thirds of them are enough, in any
+order, if
 
 - "nicht" or "kein" is in both or in neither;
 - a question was asked where the sentence asks, and with the same question word;
+- what it is about, its nouns, is all there, and no other verb in the place of its own;
+- it is for the same person: "Können Sie mir …" isn't "Kann ich Ihnen …";
 - it was said in one go: in one part of a sentence, or in two that follow each other (in
   more, if it has more itself)."""
 
 import re
 from collections.abc import Iterable
 
+from app.appointments.heard import NOT, is_heard, is_known
+from app.live.mission import fold, uses
 from app.notebook.marks import words
 
 _ENOUGH = 2 / 3
@@ -34,7 +39,6 @@ _SMALL = frozenset("""
     gibt geht zeit gestern heute letzte letzten letzter
     """.split())
 _SMALL_FORMS = re.compile(r"(?:mein|dein|sein|ihr|unser|eur|ein|dies|jed|all)(?:e[nmrs]?|s)?")
-_NOT = re.compile(r"nicht|nichts|nie|niemals|niemand|kein(?:e[nmrs]?|s)?")
 
 # (Before the words are taken apart.)
 _SAID_AS = (
@@ -100,9 +104,16 @@ class _Said:
             plain = pattern.sub(meant, plain)
         found = [w for w, _, _ in words(plain) if len(w) > 1]
         self.asks_with = {_ASKS_WITH[w] for w in found if w in _ASKS_WITH}
-        self.denies = any(_NOT.fullmatch(w) for w in found)
-        self.carried = {_stem(w) for w in found if not (
-            w in _SMALL or w in _ASKS_WITH or _SMALL_FORMS.fullmatch(w) or _NOT.fullmatch(w))}
+        self.denies = any(NOT.fullmatch(w) for w in found)
+        carried = [w for w in found if not (
+            w in _SMALL or w in _ASKS_WITH or _SMALL_FORMS.fullmatch(w) or NOT.fullmatch(w))]
+        self.carried = {_stem(w) for w in carried}
+        # (A sentence's first word is written large, too: whether it is one can't be told.)
+        large = {w.casefold() for w, at, _ in words(text) if w[0].isupper() and at > 0}
+        self.about = {_stem(w) for w in carried if w in large}
+        self.does = {_stem(w) for w in carried if w not in large}
+        self.for_me = bool({"mir", "mich", "uns"} & set(found))
+        self.for_them = "ihnen" in found
         if not self.carried and _IS_POSSIBLE & set(found):
             self.carried = {"möglich"}
         # "Können Sie …", "Erklären Sie …": the verb is first; "Ich …", "Der Termin …": not.
@@ -120,8 +131,23 @@ def _parts(text: str) -> list[str]:
     return [p for p in _PARTS.split(text) if p.strip()]
 
 
+def is_said(sentence: str, turns: list[str]) -> bool:
+    """Whether one of the three was said in one of `turns`."""
+    if is_known(sentence):
+        return is_heard(sentence, turns)
+    return _word_for_word(sentence, turns) or says(sentence, turns)
+
+
+def _word_for_word(sentence: str, turns: list[str]) -> bool:
+    """As the course counts it, also over two turns, but not with a "nicht" in between."""
+    said = [w for turn in turns for w, _, _ in words(turn)]
+    if not NOT.search(sentence.casefold()):
+        said = [x for w in said for x in ([""] * 3 if NOT.fullmatch(w.casefold()) else [w])]
+    return uses(sentence, [fold(w) for w in said])
+
+
 def says(sentence: str, turns: Iterable[str]) -> bool:
-    """Whether one of `turns` says what `sentence` says."""
+    """Whether one of `turns` says what `sentence` says, by the words that carry it."""
     wanted = _Said(sentence)
     if not wanted.carried:
         return False
@@ -147,7 +173,12 @@ def _same(wanted: _Said, said: _Said) -> bool:
         return False
     if wanted.asks != said.asks and (wanted.asks_with or not (wanted.wishes or said.wishes)):
         return False
-    if wanted.asks_with and said.asks_with and not wanted.asks_with & said.asks_with:
+    if wanted.asks_with and not wanted.asks_with & said.asks_with:
+        return False
+    if (wanted.for_me and said.for_them and not said.for_me
+            or wanted.for_them and said.for_me and not said.for_them):
+        return False
+    if wanted.about - said.carried or wanted.carried - said.carried and said.does - wanted.carried:
         return False
     needed = len(wanted.carried) + len(wanted.asks_with) + wanted.denies
     there = (len(wanted.carried & said.carried) + len(wanted.asks_with & said.asks_with)
