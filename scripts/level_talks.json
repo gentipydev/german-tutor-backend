@@ -1,0 +1,357 @@
+[
+ {
+  "id": "a0_kennenlernen", "level": "A0", "wrong": "A1", "name": "Amir", "native": "fa", "tutor": "nico",
+  "turns": [
+   "Hallo Amir! Wie geht's dir heute?",
+   "Gut, gut. Danke.",
+   "Schön! Woher kommst du?",
+   "Iran.",
+   "Ah, aus dem Iran! Und wo wohnst du jetzt?",
+   "Äh, wohne... Hamburg.",
+   "In Hamburg, toll! Welche Sprachen sprichst du?",
+   "Farsi, Englisch. Deutsch, klein.",
+   "Ein bisschen Deutsch! Das ist ein guter Anfang. Was trinkst du gern, Kaffee oder Tee?",
+   "Tee. Tee ist gut.",
+   "Lecker! Mit Zucker?",
+   "Zucker? Sorry, what is Zucker?",
+   "Zucker ist sugar. Trinkst du Tee mit Zucker?",
+   "Ah! Ja, ja. Zwei Zucker.",
+   "Zwei Zucker, sehr süß! Und was isst du gern?",
+   "Reis. Und, äh, chicken?",
+   "Hähnchen. Reis und Hähnchen.",
+   "Reis und Hähnchen, ja.",
+   "Sehr gut, Amir! Bis bald!",
+   "Danke. Tschüss!"
+  ],
+  "mistakes": [
+   [7, "word_choice.other", "Deutsch, klein", "ein bisschen Deutsch"]
+  ],
+  "words": [
+   [13, "der", "Zucker", "sugar"],
+   [17, "das", "Hähnchen", "chicken"]
+  ]
+ },
+ {
+  "id": "a0_familie", "level": "A0", "wrong": "A1", "name": "Maria", "native": "pt", "tutor": "emma",
+  "turns": [
+   "Hallo Maria! Wie geht es dir heute?",
+   "Hallo. Sehr gut, danke. Und du?",
+   "Mir geht es auch gut. Hast du Geschwister?",
+   "Geschwister? Ich verstehe nicht.",
+   "Geschwister sind Brüder und Schwestern. Hast du einen Bruder?",
+   "Ah, ja! Zwei Bruder.",
+   "Zwei Brüder, wie schön! Wie heißen sie?",
+   "João und Pedro.",
+   "Und wie alt sind sie?",
+   "João, zwanzig. Pedro, äh... fifteen?",
+   "Fünfzehn. Pedro ist fünfzehn.",
+   "Fünfzehn, ja.",
+   "Wohnen sie auch in Deutschland?",
+   "Nein, nein. Brasilien. Ich Deutschland.",
+   "Du wohnst in Deutschland, und sie wohnen in Brasilien. Telefoniert ihr oft?",
+   "Ja. Jeden Tag Telefon.",
+   "Jeden Tag, das ist schön! Was machst du heute noch?",
+   "Heute... Supermarkt. Brot, Milch, Kaffee.",
+   "Dann viel Spaß im Supermarkt, Maria!",
+   "Danke schön. Auf Wiedersehen!"
+  ],
+  "mistakes": [
+   [5, "plural.noun", "Zwei Bruder", "Zwei Brüder"],
+   [13, "conjugation.ending", "Ich Deutschland", "Ich wohne in Deutschland"]
+  ],
+  "words": [
+   [4, "die", "Geschwister", "siblings"]
+  ]
+ },
+ {
+  "id": "a1_wochenende", "level": "A1", "wrong": "A2", "name": "Olena", "native": "uk", "tutor": "nico",
+  "turns": [
+   "Hallo Olena! Was machst du gern am Wochenende?",
+   "Am Wochenende ich schlafe lange. Ich bin immer müde.",
+   "Das verstehe ich! Und nach dem Frühstück?",
+   "Ich gehe in Park mit mein Hund. Er heißt Bobik.",
+   "Wie süß! Wie alt ist Bobik?",
+   "Er ist drei Jahre alt. Er ist klein, aber er hat viel Energie.",
+   "Geht ihr jeden Tag in den Park?",
+   "Ja, jeden Tag eine Stunde.",
+   "Und was machst du am Sonntag?",
+   "Sonntag ich koche mit meine Schwester. Wir machen Borschtsch.",
+   "Lecker! Was kommt in den Borschtsch?",
+   "Fleisch, Kartoffeln, Kohl und... wie heißt das, rot?",
+   "Rote Bete!",
+   "Ja, rote Bete. Das schmeckt sehr gut. Mein Sohn mag das nicht.",
+   "Oh! Was isst dein Sohn gern?",
+   "Er esst immer Pizza. Pizza und Nudeln.",
+   "Wie so viele Kinder! Arbeitest du auch am Wochenende?",
+   "Nein, ich arbeite Montag bis Freitag. Ich arbeite in ein Hotel.",
+   "Was machst du dort?",
+   "Ich mache die Zimmer. Die Arbeit ist schwer, aber die Kollegen sind nett."
+  ],
+  "mistakes": [
+   [1, "word_order.verb_second", "Am Wochenende ich schlafe lange", "Am Wochenende schlafe ich lange"],
+   [3, "case.dative_preposition", "mit mein Hund", "mit meinem Hund"],
+   [9, "word_order.verb_second", "Sonntag ich koche", "Am Sonntag koche ich"],
+   [15, "conjugation.stem_change", "Er esst", "Er isst"],
+   [17, "case.two_way_preposition", "in ein Hotel", "in einem Hotel"]
+  ],
+  "words": [
+   [12, "die", "Rote Bete", "beetroot"]
+  ]
+ },
+ {
+  "id": "a1_alltag", "level": "A1", "wrong": "A0", "name": "Carlos", "native": "es", "tutor": "emma",
+  "turns": [
+   "Hallo Carlos! Wo wohnst du?",
+   "Ich wohne in Köln. Meine Wohnung ist klein, zwei Zimmer.",
+   "Wohnst du allein?",
+   "Nein, ich wohne mit meine Freundin. Sie kommt auch aus Spanien.",
+   "Schön! Was macht ihr am Abend?",
+   "Wir kochen und wir sehen Fernsehen. Manchmal wir spielen Karten.",
+   "Wer kocht besser, du oder deine Freundin?",
+   "Ich! Sie kocht nicht gern.",
+   "Und was kochst du gern?",
+   "Ich koche gern Paella, aber der Fisch in Köln ist teuer.",
+   "Das stimmt. Wo kaufst du ein?",
+   "Ich kaufe im Supermarkt, und am Samstag ich gehe auf dem Markt. Der Markt ist sehr schön.",
+   "Wann stehst du morgens auf?",
+   "Ich aufstehe um sechs Uhr. Ich fahre mit dem Bus zu Arbeit.",
+   "So früh! Was bist du von Beruf?",
+   "Ich bin Koch. Ich arbeite in ein Restaurant.",
+   "Ach, deshalb kochst du so gern! Hast du am Wochenende frei?",
+   "Samstag muss ich arbeiten. Sonntag habe ich frei.",
+   "Und was machst du am Sonntag?",
+   "Ich spiele Fußball mit meine Freunde. Wir sind nicht gut, aber es macht Spaß."
+  ],
+  "mistakes": [
+   [3, "case.dative_preposition", "mit meine Freundin", "mit meiner Freundin"],
+   [5, "word_order.verb_second", "Manchmal wir spielen Karten", "Manchmal spielen wir Karten"],
+   [11, "word_order.verb_second", "am Samstag ich gehe", "am Samstag gehe ich"],
+   [13, "separable.prefix", "Ich aufstehe um sechs Uhr", "Ich stehe um sechs Uhr auf"],
+   [15, "case.two_way_preposition", "in ein Restaurant", "in einem Restaurant"]
+  ],
+  "words": []
+ },
+ {
+  "id": "a2_urlaub", "level": "A2", "wrong": "B1", "name": "Ayşe", "native": "tr", "tutor": "nico",
+  "turns": [
+   "Hallo Ayşe! Wie war dein Urlaub?",
+   "Sehr schön! Ich bin mit meinem Mann in die Türkei gefahren. Wir haben meine Eltern besucht.",
+   "Wie lange wart ihr dort?",
+   "Zwei Wochen. Am Anfang das Wetter war nicht so gut, aber dann war es richtig heiß.",
+   "Und was habt ihr gemacht?",
+   "Wir haben viel gegessen! Und wir sind ans Meer gefahren. Mein Sohn hat dort schwimmen gelernt.",
+   "Toll! Wie alt ist er?",
+   "Er ist sechs. Er hatte ein bisschen Angst, weil die Wellen waren groß.",
+   "Wer hat ihm geholfen?",
+   "Mein Vater. Ich glaube, dass er ist ein guter Lehrer.",
+   "Das ist schön. Was hat dir am besten gefallen?",
+   "Das Essen! Wenn ich bei meine Mutter bin, muss ich nicht kochen.",
+   "Das ist Urlaub! Und jetzt arbeitest du wieder?",
+   "Ja, seit Montag. Ich habe viele E-Mails bekommen und ich bin schon wieder müde.",
+   "Oje. Was machst du bei der Arbeit?",
+   "Ich arbeite in einem Büro. Ich schreibe Rechnungen und telefoniere mit den Kunden. Das ist schwer, weil sie so schnell sprechen.",
+   "Was machst du, wenn du etwas nicht verstehst?",
+   "Dann sage ich: Können Sie das bitte wiederholen? Die meisten sind nett.",
+   "Sehr gut! Und wohin fahrt ihr nächstes Jahr?",
+   "Wir möchten nach Italien fahren, wenn wir haben genug Geld."
+  ],
+  "mistakes": [
+   [3, "word_order.verb_second", "Am Anfang das Wetter war", "Am Anfang war das Wetter"],
+   [7, "word_order.verb_final", "weil die Wellen waren groß", "weil die Wellen groß waren"],
+   [9, "word_order.verb_final", "dass er ist ein guter Lehrer", "dass er ein guter Lehrer ist"],
+   [11, "case.dative_preposition", "bei meine Mutter", "bei meiner Mutter"],
+   [19, "word_order.verb_final", "wenn wir haben genug Geld", "wenn wir genug Geld haben"]
+  ],
+  "words": []
+ },
+ {
+  "id": "a2_umzug", "level": "A2", "wrong": "A1", "name": "Piotr", "native": "pl", "tutor": "emma",
+  "turns": [
+   "Hallo Piotr! Was gibt es Neues?",
+   "Ich bin letzte Woche umgezogen. Jetzt habe ich eine Wohnung mit Balkon.",
+   "Glückwunsch! Warum bist du umgezogen?",
+   "Weil die alte Wohnung war zu klein. Und der Nachbar hat immer laut Musik gehört.",
+   "Das ist anstrengend. Wer hat dir geholfen?",
+   "Zwei Kollegen haben mir geholfen. Danach habe ich für alle Pizza bestellt.",
+   "Eine gute Idee! Ist schon alles fertig?",
+   "Nein, noch nicht. Ich muss noch eine Lampe kaufen, und die Waschmaschine ist kaputt.",
+   "Oh nein! Was machst du jetzt?",
+   "Ich habe der Vermieter angerufen. Er hat gesagt, dass er kommt am Freitag.",
+   "Gut! Gefällt dir die neue Straße?",
+   "Ja, sehr. Es gibt ein Park und viele Geschäfte. Wenn das Wetter gut ist, gehe ich zu Fuß zur Arbeit.",
+   "Wie lange brauchst du?",
+   "Zwanzig Minuten. Früher habe ich mit dem Bus gefahren und das war eine Stunde.",
+   "Das ist viel besser! Hast du schon Nachbarn kennengelernt?",
+   "Ja, eine alte Frau. Sie hat mir Kuchen gebracht. Sie ist nett, aber ich habe nicht alles verstanden.",
+   "Warum nicht?",
+   "Sie spricht Bayerisch! Ich habe immer nur ja gesagt.",
+   "Das kenne ich! Und was machst du am Wochenende?",
+   "Ich mache eine kleine Party. Ich möchte alle Kollegen einladen, weil sie haben so viel gearbeitet."
+  ],
+  "mistakes": [
+   [3, "word_order.verb_final", "Weil die alte Wohnung war zu klein", "Weil die alte Wohnung zu klein war"],
+   [9, "case.accusative", "Ich habe der Vermieter angerufen", "Ich habe den Vermieter angerufen"],
+   [9, "word_order.verb_final", "dass er kommt am Freitag", "dass er am Freitag kommt"],
+   [13, "tense.perfekt_auxiliary", "habe ich mit dem Bus gefahren", "bin ich mit dem Bus gefahren"],
+   [19, "word_order.verb_final", "weil sie haben so viel gearbeitet", "weil sie so viel gearbeitet haben"]
+  ],
+  "words": []
+ },
+ {
+  "id": "b1_beruf", "level": "B1", "wrong": "B2", "name": "Dmitri", "native": "ru", "tutor": "nico",
+  "turns": [
+   "Hallo Dmitri! Du wolltest mir von deiner Arbeit erzählen.",
+   "Ja, genau. Ich überlege, ob ich meinen Job wechseln soll. Ich arbeite seit drei Jahren in einem Lager, obwohl ich eigentlich Elektriker bin.",
+   "Warum arbeitest du nicht als Elektriker?",
+   "Mein Diplom wurde hier am Anfang nicht anerkannt. Ich musste viele Papiere übersetzen lassen, und das hat fast ein Jahr gedauert.",
+   "Und jetzt?",
+   "Jetzt habe ich die Anerkennung bekommen und mich bei zwei Firmen beworben. Bei der eine Firma hatte ich letzte Woche ein Gespräch.",
+   "Wie ist es gelaufen?",
+   "Eigentlich ganz gut. Aber ich war so nervös, dass ich ein paar Wörter vergessen habe, die ich eigentlich kenne.",
+   "Das passiert uns allen. Was haben sie gefragt?",
+   "Sie wollten wissen, warum ich wechseln möchte und was kann ich gut. Ich habe gesagt, dass ich sehr genau arbeite.",
+   "Was würdest du machen, wenn dich beide Firmen wollen?",
+   "Dann würde ich die kleinere nehmen, weil dort die Leute freundlicher waren. Das Gehalt ist ein bisschen niedriger, aber das ist für mich nicht so wichtig.",
+   "Was ist für dich wichtig?",
+   "Dass ich wieder in meinem Beruf arbeiten kann. Und die Zeiten. Im Moment ich habe Schichtarbeit, und wenn ich nach Hause komme, schlafen meine Kinder schon.",
+   "Das ist nicht leicht. Was sagt deine Frau dazu?",
+   "Sie findet, dass ich es versuchen soll. Sie hat mir auch mit der Bewerbung geholfen, damit keine Fehler drin sind.",
+   "Wann bekommst du die Antwort?",
+   "In zwei Wochen, haben sie gesagt. Wenn sie nein sagen, bin ich natürlich traurig, aber dann suche ich weiter.",
+   "Das ist eine gute Einstellung! Und wie lernst du die Fachwörter?",
+   "Ich habe ein Buch, das mir ein Kollege gegeben hat. Das ist ganz anders wie das Deutsch, das wir im Kurs gelernt haben."
+  ],
+  "mistakes": [
+   [5, "case.dative_preposition", "Bei der eine Firma", "Bei der einen Firma"],
+   [9, "word_order.verb_final", "was kann ich gut", "was ich gut kann"],
+   [13, "word_order.verb_second", "Im Moment ich habe Schichtarbeit", "Im Moment habe ich Schichtarbeit"],
+   [19, "word_choice.other", "ganz anders wie das Deutsch", "ganz anders als das Deutsch"]
+  ],
+  "words": []
+ },
+ {
+  "id": "b1_dorf", "level": "B1", "wrong": "A2", "name": "Sofia", "native": "it", "tutor": "emma",
+  "turns": [
+   "Sofia, du möchtest aufs Land ziehen, oder?",
+   "Ja, mein Mann und ich denken seit ein paar Monaten darüber nach. In der Stadt ist alles so teuer, und wir hätten gern einen Garten für die Kinder.",
+   "Was würdest du auf dem Land vermissen?",
+   "Ich glaube, die Cafés. Und dass man alles zu Fuß machen kann. Auf dem Land man braucht für alles ein Auto, das finde ich nicht so gut.",
+   "Habt ihr schon ein Haus angeschaut?",
+   "Ja, letzten Sonntag waren wir in einem Dorf, das ungefähr vierzig Minuten von hier ist. Das Haus war schön, aber man muss viel renovieren.",
+   "Zum Beispiel?",
+   "Das Dach ist alt, und das Bad gefällt mir überhaupt nicht. Mein Bruder könnte uns helfen, weil er auf dem Bau arbeitet. Trotzdem habe ich Angst, dass es am Ende zu viel kostet.",
+   "Das verstehe ich. Was sagen die Kinder?",
+   "Die Kleine freut sich, weil wir ihr einen Hund versprochen haben. Der Große ist dagegen, er will seine Freunde nicht verlieren.",
+   "Und was sagt ihr ihm?",
+   "Wir haben ihm erklärt, dass er kann mit der Bahn zu seinen Freunden fahren. Aber er ist dreizehn, er hört nicht so gern zu.",
+   "Das kenne ich! Wann wollt ihr euch entscheiden?",
+   "Bis zum Sommer, denke ich. Nachdem wir mit der Bank gesprochen haben, wissen wir mehr.",
+   "Hast du früher schon auf dem Land gewohnt?",
+   "Ja, als ich ein Kind war, habe ich in einem kleinen Dorf gelebt. Damals fand ich es langweilig, aber jetzt ich wünsche mir mehr Ruhe.",
+   "Und was wäre der größte Vorteil?",
+   "Dass die Kinder draußen spielen können, ohne dass ich immer aufpassen muss. Und die Luft ist natürlich besser.",
+   "Das klingt schön!",
+   "Ja. Aber wenn es nicht klappt, bleiben wir hier und suchen eine größere Wohnung."
+  ],
+  "mistakes": [
+   [3, "word_order.verb_second", "Auf dem Land man braucht", "Auf dem Land braucht man"],
+   [11, "word_order.verb_final", "dass er kann mit der Bahn zu seinen Freunden fahren", "dass er mit der Bahn zu seinen Freunden fahren kann"],
+   [15, "word_order.verb_second", "jetzt ich wünsche mir", "jetzt wünsche ich mir"]
+  ],
+  "words": []
+ },
+ {
+  "id": "b2_homeoffice", "level": "B2", "wrong": "C1", "name": "Rania", "native": "ar", "tutor": "nico",
+  "turns": [
+   "Rania, bei euch im Büro gibt es Streit über das Homeoffice, oder?",
+   "Ja, und zwar ziemlich viel. Die Geschäftsführung möchte, dass wir ab Januar wieder vier Tage pro Woche ins Büro kommen, und viele Kollegen verstehen das als Zeichen von Misstrauen.",
+   "Und wie siehst du das?",
+   "Ich kann beide Seiten nachvollziehen. Einerseits arbeite ich zu Hause viel konzentrierter, weil mich niemand unterbricht. Andererseits merkt man schon, dass neue Mitarbeiter länger brauchen, um sich einzuarbeiten, wenn sie die anderen nur vom Bildschirm kennen.",
+   "Was wäre deiner Meinung nach die beste Lösung?",
+   "Ich hätte es besser gefunden, wenn die Teams das selbst entscheiden dürften. In der Buchhaltung spielt es kaum eine Rolle, wo man sitzt, während die Entwickler sich ständig absprechen müssen.",
+   "Hast du das deiner Chefin gesagt?",
+   "Ja, ich habe das in der letzten Besprechung angesprochen. Sie hat zwar zugehört, aber ich hatte den Eindruck, dass die Entscheidung schon gefallen war. Darüber habe ich mich ehrlich gesagt geärgert.",
+   "Was hat dich am meisten gestört?",
+   "Weniger die Regel selbst als die Art, wie sie uns mitgeteilt wurde. Wir wurden per E-Mail informiert, ohne irgendeinen Grund. Wenn man das Vertrauen von den Mitarbeitern gewinnen will, sollte man anders vorgehen.",
+   "Welcher Grund hätte dich denn überzeugt?",
+   "Zum Beispiel konkrete Zahlen. Wenn sich gezeigt hätte, dass die Projekte seitdem länger dauern, könnte ich das akzeptieren. So bleibt der Verdacht, dass es vor allem um die leere Büros geht, für die die Firma weiter Miete bezahlt.",
+   "Denkst du daran, die Stelle zu wechseln?",
+   "Daran gedacht habe ich schon. Aber ich würde ungern alles aufgeben, was ich mir in den letzten Jahren aufgebaut habe. Ich warte erst mal ab, wie sich das entwickelt.",
+   "Und wenn sich nichts ändert?",
+   "Dann würde ich mich zumindest umschauen. Es gibt inzwischen genug Firmen, die mit flexiblen Arbeitszeiten werben, und in meinem Bereich werden gerade viele Leute gesucht."
+  ],
+  "mistakes": [
+   [9, "preposition.choice", "das Vertrauen von den Mitarbeitern", "das Vertrauen der Mitarbeiter"],
+   [11, "adjective.ending", "um die leere Büros", "um die leeren Büros"]
+  ],
+  "words": []
+ },
+ {
+  "id": "b2_innenstadt", "level": "B2", "wrong": "B1", "name": "Julien", "native": "fr", "tutor": "emma",
+  "turns": [
+   "Julien, deine Stadt will die Autos aus dem Zentrum verbannen. Was hältst du davon?",
+   "Grundsätzlich bin ich dafür. Die Luft im Zentrum ist schlecht, und man hat ja in anderen Städten gesehen, dass die Leute lieber einkaufen gehen, wenn sie nicht ständig auf den Verkehr achten müssen.",
+   "Die Geschäfte sehen das anders, oder?",
+   "Ja, viele Ladenbesitzer befürchten, dass die Kunden dann ins Einkaufszentrum am Stadtrand fahren. Diese Sorge kann ich verstehen, aber ich halte sie für ein bisschen übertrieben. Die meisten Kunden kommen sowieso mit der Bahn.",
+   "Und was ist mit Leuten, die nicht gut laufen können?",
+   "Das ist tatsächlich ein wichtiger Punkt. Für ältere oder behinderte Menschen müsste es Ausnahmen geben, und die Krankenwagen und die Lieferungen dürfen natürlich auch nicht verboten werden. Man müsste das gut planen, statt einfach nur Schilder aufzustellen.",
+   "Fährst du selbst mit dem Auto?",
+   "Nur wenn es nicht anders geht. Seitdem der Radweg am Fluss gebaut worden ist, fahre ich fast immer mit dem Rad ins Büro. Das hat mein Leben verändert, weil ich morgens nicht mehr im Stau stehe und besser gelaunt ankomme.",
+   "Was müsste die Stadt noch tun?",
+   "Sie sollte vor allem in den öffentlichen Verkehr investieren. Solange die Busse nur alle halbe Stunde fahren, wird niemand auf sein Auto verzichten. Außerdem sind die Tickets im Vergleich mit anderen Städten ziemlich teuer.",
+   "Woher soll das Geld kommen?",
+   "Das ist die schwierige Frage. Man könnte zum Beispiel die Parkgebühren erhöhen, wobei das vor allem die Leute trifft, die sowieso wenig Geld haben. Ideal wäre eine Lösung, bei der jeder nach seinem Einkommen bezahlt, aber ich weiß nicht, ob das realistisch ist.",
+   "Glaubst du, dass der Plan durchkommt?",
+   "Ich bin eher skeptisch. Im Stadtrat gibt es dafür zwar eine Mehrheit, aber nächstes Jahr sind Wahlen, und kein Politiker möchte sich unbeliebt machen. Wahrscheinlich wird am Ende einen Kompromiss gefunden, mit dem niemand richtig zufrieden ist.",
+   "Das klingt ein bisschen müde.",
+   "Nein, müde bin ich nicht. Ich finde nur, dass man bei solchen Themen mehr Geduld braucht, als man am Anfang denkt."
+  ],
+  "mistakes": [
+   [9, "preposition.choice", "im Vergleich mit anderen Städten", "im Vergleich zu anderen Städten"],
+   [13, "case.accusative", "wird am Ende einen Kompromiss gefunden", "wird am Ende ein Kompromiss gefunden"]
+  ],
+  "words": []
+ },
+ {
+  "id": "c1_sprachen", "level": "C1", "wrong": "B2", "name": "Katarzyna", "native": "pl", "tutor": "nico",
+  "turns": [
+   "Katarzyna, du hast neulich gesagt, dass du auf Deutsch ein anderer Mensch bist. Wie meintest du das?",
+   "Das war vielleicht etwas zugespitzt, aber es ist schon etwas Wahres dran. Auf Polnisch bin ich schlagfertig, da kommt mir die Pointe, bevor ich überhaupt nachgedacht habe. Auf Deutsch hingegen wäge ich ab, und bis ich den Satz beisammenhabe, ist der Moment meistens vorbei.",
+   "Empfindest du das als Verlust?",
+   "Früher ja, inzwischen sehe ich es differenzierter. Diese Verzögerung zwingt mich nämlich, genauer hinzuhören. Ich habe mir im Deutschen eine Zurückhaltung angewöhnt, die mir in manchen Besprechungen durchaus zugutekommt, auch wenn sie mir gelegentlich als Desinteresse ausgelegt wird.",
+   "Das ist interessant. Woran liegt das deiner Meinung nach?",
+   "Ich vermute, es hat weniger mit der Grammatik zu tun als mit den unausgesprochenen Regeln. Wie viel Ironie ein Gespräch verträgt, wann man widersprechen darf, ohne unhöflich zu wirken, das steht ja in keinem Lehrbuch. So etwas eignet man sich nur an, indem man immer wieder danebengreift.",
+   "Hast du ein Beispiel dafür?",
+   "Oh ja. In meinem ersten Jahr hier habe ich einen Kollegen gefragt, wie es ihm geht, und er hat mir zwanzig Minuten lang von seinem Rücken erzählt. Im Nachhinein muss ich darüber lachen, aber damals stand ich da und wusste beim besten Willen nicht, wie ich aus der Nummer wieder herauskomme.",
+   "Und deine Kinder? Wachsen sie zweisprachig auf?",
+   "Mehr oder weniger. Wir hatten uns fest vorgenommen, zu Hause ausschließlich Polnisch zu sprechen, doch spätestens seit der Einschulung lässt sich das kaum noch durchhalten. Sie antworten mir auf Deutsch, und zwar nicht aus Trotz, sondern weil ihnen für vieles, was sie den Tag über erleben, schlicht die polnischen Wörter fehlen.",
+   "Macht dich das traurig?",
+   "Es versetzt mir manchmal einen Stich, das will ich gar nicht abstreiten. Andererseits wäre es vermessen, von ihnen zu verlangen, dass sie eine Heimat vermissen, die sie nur aus den Ferien kennen. Mir ist wichtiger, dass sie die Sprache nicht als Pflicht empfinden, sonst wenden sie sich irgendwann ganz davon ab.",
+   "Was würdest du anderen Eltern raten?",
+   "Mit Ratschlägen halte ich mich lieber zurück, jede Familie tickt da anders. Wenn überhaupt, dann würde ich sagen: Lieber eine Geschichte am Abend, auf die sich alle freuen, als Regeln, die bei der ersten Müdigkeit über Bord geworfen werden."
+  ],
+  "mistakes": [],
+  "words": []
+ },
+ {
+  "id": "c1_kunst", "level": "C1", "wrong": "B2", "name": "David", "native": "en", "tutor": "emma",
+  "turns": [
+   "David, du arbeitest im Museum. Wie verändert die künstliche Intelligenz deine Arbeit?",
+   "Weniger, als man angesichts der ganzen Schlagzeilen meinen könnte. Bei der Erfassung der Bestände nimmt sie uns eine Menge Routinearbeit ab. Sobald es aber darum geht, ein Werk einzuordnen, stößt sie schnell an ihre Grenzen, weil sie Zusammenhänge behauptet, wo gar keine sind.",
+   "Ihr zeigt gerade Bilder, die ein Computer erzeugt hat. Ist das für dich Kunst?",
+   "Ich tue mich schwer mit der Frage, weil sie so tut, als gäbe es eine Instanz, die das ein für alle Mal entscheidet. Mir scheint es fruchtbarer, darüber zu reden, was ein Bild bei den Leuten auslöst. Dass keine Hand den Pinsel geführt hat, hat man schließlich auch der Fotografie jahrzehntelang vorgeworfen.",
+   "Viele Künstler sind trotzdem wütend.",
+   "Und das völlig zu Recht, wenn auch aus einem anderen Grund, als oft angeführt wird. Es geht ja nicht in erster Linie um gekränkte Eitelkeit, sondern darum, dass ihre Werke ungefragt verwertet worden sind. Wer davon lebt, dass sein Stil unverwechselbar ist, dem wird damit buchstäblich die Grundlage entzogen.",
+   "Müsste der Staat eingreifen?",
+   "Er wird wohl kaum darum herumkommen, wobei ich bezweifle, dass sich das national regeln lässt. Man bräuchte zumindest eine Kennzeichnungspflicht und eine Vergütung, die diesen Namen auch verdient. Alles andere läuft darauf hinaus, dass man die Verantwortung auf den Einzelnen abwälzt.",
+   "Wie reagiert denn das Publikum auf die Ausstellung?",
+   "Erstaunlich gespalten. Die einen verlassen den Raum nach zwei Minuten, fast schon beleidigt, die anderen verwickeln unsere Aufsichten in stundenlange Diskussionen. Genau das hatten wir uns erhofft, obwohl ich gestehen muss, dass ich den Aufwand dahinter gnadenlos unterschätzt habe.",
+   "Was hat dich selbst am meisten überrascht?",
+   "Dass ausgerechnet die älteren Besucher am wenigsten Berührungsängste haben. Eine Dame hat zu mir gesagt, sie habe in ihrem Leben schon so vielen Weltuntergängen beigewohnt, dass es auf einen mehr auch nicht ankomme. Dem hatte ich, ehrlich gestanden, nichts entgegenzusetzen.",
+   "Eine wunderbare Antwort! Und wie geht es weiter?",
+   "Im Herbst wollen wir das Thema noch einmal von der anderen Seite aufrollen und zeigen, wie viel Handwerk in vermeintlich mühelosen Bildern steckt. Ob uns das Geld dafür bewilligt wird, steht allerdings in den Sternen."
+  ],
+  "mistakes": [],
+  "words": []
+ }
+]

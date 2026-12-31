@@ -10,6 +10,7 @@ format of the catalog this server knows. An app that doesn't gets the answer
 it always got. The same with `?can=chat,exam`: what of that this learner's app
 may show (`features`)."""
 
+import asyncio
 import logging
 from typing import Annotated
 
@@ -19,12 +20,13 @@ from pydantic import BaseModel, Field
 
 from app.api.deps import current_learner
 from app.api.routes.content import Can, CardCache, Cards, manifest_of
+from app.api.routes.level import Talks, offer_at_start
 from app.api.routes.me import Me, me_of
 from app.content.topics import HEADER, ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
 from app.core.features import is_on
 from app.core.security import AuthUser, auth_user
-from app.learners.schemas import CefrLevel, Learner
+from app.learners.schemas import CefrLevel, Learner, LevelOffer
 from app.live.call import asked_for
 from app.pieces.catalog import catalog
 from app.sessions.allowance import Allowance, CallLog, allowance_for, get_call_log
@@ -61,6 +63,9 @@ class Bootstrap(BaseModel):
     # (`?can=chat,exam`): a name that isn't here is switched off, or this server
     # doesn't have it. Left out for an app that didn't ask.
     features: list[str] | None = Field(None, exclude_if=lambda v: v is None)
+    # Another level that fits them better, if there is one (app/level_offer/), for an
+    # app that can ask about it.
+    level_offer: LevelOffer | None = Field(None, exclude_if=lambda v: v is None)
 
 
 def features_of(settings: Settings, can: str | None) -> list[str] | None:
@@ -86,19 +91,28 @@ async def bootstrap(
     grammar: CardCache,
     cards: Cards,
     can: Can,
+    talks: Talks,
     shows: Annotated[str | None, Query(alias="can")] = None,
 ) -> Bootstrap:
     """The learner, their tutor, the content versions, the course's
     switches and the week's live minutes; with `X-Pieces`, the catalog too."""
-    try:
-        allowance = await allowance_for(settings, calls, learner)
-    except Exception:  # the app then asks GET /v1/me/allowance later
-        log.warning("could not read the learner's allowance", exc_info=True)
-        allowance = None
+    async def minutes() -> Allowance | None:
+        try:
+            return await allowance_for(settings, calls, learner)
+        except Exception:  # the app then asks GET /v1/me/allowance later
+            log.warning("could not read the learner's allowance", exc_info=True)
+            return None
+
+    features = features_of(settings, shows)
+    offer = None
+    if "level" in (features or ()):
+        allowance, offer = await asyncio.gather(minutes(), offer_at_start(learner, talks))
+    else:
+        allowance = await minutes()
     body = Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
                      content=await manifest_of(cache, repo, grammar, cards, can),
                      course=switches_of(settings), allowance=allowance,
-                     features=features_of(settings, shows))
+                     features=features, level_offer=offer)
     if can is None:
         return body
     known = catalog()

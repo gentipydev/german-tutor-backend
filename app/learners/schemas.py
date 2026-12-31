@@ -20,6 +20,8 @@ from pydantic import (
     ConfigDict,
     Field,
     StringConstraints,
+    ValidationError,
+    ValidatorFunctionWrapHandler,
     computed_field,
     field_validator,
     model_validator,
@@ -199,6 +201,76 @@ class VoiceConsentPatch(VoiceConsent):
     model_config = ConfigDict(extra="forbid")
 
 
+class LevelStep(StrEnum):
+    """Which way a suggested level lies."""
+
+    UP = "up"
+    DOWN = "down"
+    BACK = "back"  # down again, to where they were before they tried a higher one
+
+
+class LevelOffer(BaseModel):
+    """Another level, suggested to them (app/level_offer/). It never changes by
+    itself: the app asks, and the answer names the suggestion."""
+
+    model_config = ConfigDict(frozen=True)
+
+    kind: LevelStep
+    level: CefrLevel  # the one they have
+    to: CefrLevel
+    # Since when they have it (in seconds; 0: always), and how often they have said
+    # no to this step since. With them the name is another one once it is another
+    # suggestion, and only then.
+    since: Annotated[int, Field(ge=0, exclude=True)]
+    noes: Annotated[int, Field(ge=0, exclude=True)]
+
+    @computed_field
+    @property
+    def name(self) -> str:
+        return f"{self.kind}-{self.level}-{self.to}-{self.since}-{self.noes}"
+
+    @classmethod
+    def named(cls, name: str) -> Self:
+        """The one with that name; a ValueError if it is none."""
+        parts = name.split("-")
+        if len(parts) != 5:
+            raise ValueError("not the name of a suggested level")
+        return cls.model_validate(dict(zip(("kind", "level", "to", "since", "noes"), parts)))
+
+
+class LevelNo(BaseModel):
+    """One no to a suggested level."""
+
+    up: bool
+    at: datetime
+
+
+class LevelAnswer(BaseModel):
+    """What they said to the last level suggested to them. When, and what was
+    before, is the server's to write."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    offer: Annotated[str, StringConstraints(max_length=60)]
+    taken: bool
+    at: datetime | None = None
+    noes: list[LevelNo] = []
+    # Where they were before the last step up that they took: the way back.
+    came_from: CefrLevel | None = None
+
+
+class LevelAnswerPatch(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    offer: Annotated[str, StringConstraints(max_length=60)]
+    taken: bool
+
+    @field_validator("offer")
+    @classmethod
+    def _is_one(cls, v: str) -> str:
+        return LevelOffer.named(v).name
+
+
 class Preferences(BaseModel):
     """How they like to be taught. `None` everywhere means "automatic": a
     default chosen from their level, resolved by the `Learner` properties.
@@ -225,6 +297,7 @@ class Preferences(BaseModel):
     # None: not asked yet (left out of what the app reads, too).
     voice_consent: VoiceConsent | None = Field(None, exclude_if=lambda v: v is None)
     writing_consent: VoiceConsent | None = Field(None, exclude_if=lambda v: v is None)
+    level_offer: LevelAnswer | None = Field(None, exclude_if=lambda v: v is None)
 
     @field_validator("learning_styles")
     @classmethod
@@ -238,6 +311,15 @@ class Preferences(BaseModel):
         reads as none chosen, never as a learner who can't be read."""
         return v if v is None or tutor_named(str(v)) else None
 
+    @field_validator("level_offer", mode="wrap")
+    @classmethod
+    def _readable(cls, v: object, read: ValidatorFunctionWrapHandler) -> object:
+        """The same: what can't be read counts as nothing said."""
+        try:
+            return read(v)
+        except ValidationError:
+            return None
+
 
 class PreferencesPatch(Preferences):
     """Only the keys sent change; an explicit `null` resets one to automatic."""
@@ -248,11 +330,17 @@ class PreferencesPatch(Preferences):
     tutor: TutorId | None = None
     voice_consent: VoiceConsentPatch | None = None
     writing_consent: VoiceConsentPatch | None = None
+    level_offer: LevelAnswerPatch | None = None
 
     @field_validator("tutor", mode="before")
     @classmethod
     def _known_tutor(cls, v: object) -> object:
         return v  # an unknown one is refused, not ignored
+
+    @field_validator("level_offer", mode="wrap")
+    @classmethod
+    def _readable(cls, v: object, read: ValidatorFunctionWrapHandler) -> object:
+        return read(v)
 
 
 class Automatic(BaseModel):
@@ -377,9 +465,40 @@ class Learner(BaseModel):
             address=bare.address,
         )
 
+    def noes(self, kind: LevelStep) -> list[datetime]:
+        """When they said no to a level suggested that way, since they have had theirs."""
+        said, since = self.preferences.level_offer, self.edited_at.get("level")
+        return [no.at for no in (said.noes if said else ())
+                if no.up == (kind is LevelStep.UP) and (since is None or no.at >= since)]
+
+    def offered(self, kind: LevelStep, to: CefrLevel) -> LevelOffer:
+        """That suggestion, as it would be made to them now."""
+        since = self.edited_at.get("level")
+        return LevelOffer(kind=kind, level=self.level, to=to,
+                          since=int(since.timestamp()) if since else 0,
+                          noes=len(self.noes(kind)))
+
+    def answered(self, answer: LevelAnswerPatch, at: datetime) -> LevelAnswer | None:
+        """Their answer as it is kept; None if what it answers is gone: they have
+        another level by now, or have said it already (twice, or on another phone)."""
+        offer = LevelOffer.named(answer.offer)
+        if offer != self.offered(offer.kind, offer.to):
+            return None
+        up, before = offer.kind is LevelStep.UP, self.preferences.level_offer
+        if answer.taken:
+            return LevelAnswer(offer=offer.name, taken=True, at=at,
+                               came_from=self.level if up else None)
+        noes = [LevelNo(up=kind is LevelStep.UP, at=no)
+                for kind in (LevelStep.UP, LevelStep.DOWN) for no in self.noes(kind)]
+        return LevelAnswer(offer=offer.name, taken=False, at=at,
+                           noes=[*noes, LevelNo(up=up, at=at)],
+                           came_from=before.came_from if before else None)
+
 
 # Fields that are NOT NULL in the table, so a patch can't send `null` for them.
 _NOT_NULL = {"level", "other_languages", "goals", "topics", "preferences", "onboarded"}
+# What the answer to a suggested level says (as in `edited_at`).
+_ANSWERED = ("level", "preferences.level_offer")
 
 
 class LearnerPatch(BaseModel):
@@ -393,9 +512,10 @@ class LearnerPatch(BaseModel):
     other_languages: Annotated[list[LanguageCode], Field(max_length=10)] | None = None
     timezone: str | None = None
     level: CefrLevel | None = None
-    # With `level` only: the level comes from the course's level check
-    # ("course"). Without it, a level sent is the learner's own word.
-    level_source: Literal[LevelSource.COURSE] | None = None
+    # With `level` only: the level comes from the course's level check ("course"), or
+    # they took the one suggested to them ("tutor", with the answer that says so in
+    # `preferences.level_offer`). Without it, a level sent is the learner's own word.
+    level_source: Literal[LevelSource.COURSE, LevelSource.TUTOR] | None = None
     target_level: CefrLevel | None = None
     target_date: date | None = None
     goals: Annotated[list[Goal], Field(max_length=len(Goal))] | None = None
@@ -425,6 +545,10 @@ class LearnerPatch(BaseModel):
                 raise ValueError(f"{name} cannot be null")
         if self.level_source is not None and self.level is None:
             raise ValueError("level_source says where `level` comes from: send both")
+        answer = self.preferences.level_offer if self.preferences else None
+        taken = LevelOffer.named(answer.offer).to if answer and answer.taken else None
+        if taken != (self.level if self.level_source == LevelSource.TUTOR else None):
+            raise ValueError("a suggested level goes with the answer that takes it")
         return self
 
     def apply(self, learner: Learner, now: datetime,
@@ -437,11 +561,15 @@ class LearnerPatch(BaseModel):
         edits from two devices (or from one that was offline) arrive in."""
         at = min(edited_at or now, now)
         times = dict(learner.edited_at)
-        patch = self._newer_than(times, at)
+        answer = self.preferences.level_offer if self.preferences else None
+        if answer and learner.answered(answer, at):
+            # They were asked after all of this, whatever their phone's clock says.
+            at = max([at, *(times[name] for name in _ANSWERED if name in times)])
+        patch = self._that_counts(learner, at)
         changes = patch.model_dump(exclude_unset=True,
                                    exclude={"preferences", "onboarded", "level_source"})
         if "level" in changes:
-            # Their own word, unless the course's level check set it.
+            # Their own word, unless the patch names who it came from.
             changes["level_source"] = patch.level_source or LevelSource.SELF_REPORTED
         if patch.preferences is not None:
             merged = learner.preferences.model_dump(exclude_none=True) | (
@@ -451,6 +579,8 @@ class LearnerPatch(BaseModel):
                 if merged.get(name) and name in patch.preferences.model_fields_set:
                     # When it was taken, or said, is the server's to say.
                     merged[name] = merged[name] | {"at": now}
+            if answer := patch.preferences.level_offer:
+                merged["level_offer"] = learner.answered(answer, at)
             changes["preferences"] = Preferences.model_validate(merged)
         if patch.onboarded is True and learner.onboarded_at is None:
             changes["onboarded_at"] = now
@@ -465,12 +595,15 @@ class LearnerPatch(BaseModel):
         # Re-validate so the result is exactly what a fresh read would give.
         return Learner.model_validate(learner.model_dump() | changes)
 
-    def _newer_than(self, times: dict[str, datetime], at: datetime) -> "LearnerPatch":
-        """This patch without what was edited after `at`."""
+    def _that_counts(self, learner: Learner, at: datetime) -> "LearnerPatch":
+        """This patch without what was edited after `at`, and without the answer to a
+        suggested level that is gone."""
+        answer = self.preferences.level_offer if self.preferences else None
+        gone = _ANSWERED if answer and learner.answered(answer, at) is None else ()
 
         def later(name: str) -> bool:
-            edited = times.get(name)
-            return edited is not None and edited > at
+            edited = learner.edited_at.get(name)
+            return name in gone or (edited is not None and edited > at)
 
         # `level_source` goes where `level` goes.
         fields = {name: getattr(self, name) for name in self.model_fields_set
@@ -505,6 +638,12 @@ def level_alone(notes: str | None) -> str:
     """Of his notes only how well they spoke: nothing of what they told."""
     found = _SPOKE_AT.search(notes or "")
     return found[0] if found else ""
+
+
+def level_heard(notes: str | None) -> CefrLevel | None:
+    """The level his notes say they spoke at; None: they don't say."""
+    found = _SPOKE_AT.search(notes or "")
+    return CefrLevel(found[1]) if found and found[1] in list(CefrLevel) else None
 
 
 # When they last deleted something the tutor knew of their life (app/facts/forget.py): it
@@ -548,8 +687,7 @@ class History:
     @property
     def spoke_at(self) -> CefrLevel | None:
         """The level they spoke at last time; None: the notes don't say."""
-        found = _SPOKE_AT.search(self.last_notes or "")
-        return CefrLevel(found[1]) if found and found[1] in list(CefrLevel) else None
+        return level_heard(self.last_notes)
 
     @property
     def says_more(self) -> bool:

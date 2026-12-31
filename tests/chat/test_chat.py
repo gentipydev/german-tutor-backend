@@ -316,6 +316,25 @@ def test_the_other_tutor_has_a_page_of_their_own(mia, model, chats, learners):
     assert [x["text"] for x in mia.page()["lines"]] == ["Hallo Nico!", "Schön!"]
 
 
+@pytest.mark.parametrize("more", [{}, {"level_source": "course"}, {
+    "level_source": "tutor",
+    "preferences": {"level_offer": {"offer": "up-A2-B1-0-0", "taken": True}}}])
+def test_at_a_new_level_a_new_one_begins(mia, model, chats, more):
+    """The prompt is written as a conversation begins, for the level they had then: the
+    open one would go on with it."""
+    mia.told("Hallo Nico!")
+    assert mia.client.patch("/v1/me", json={"level": "B1"} | more,
+                            headers=mia.headers).status_code == 200
+    mia.told("Und jetzt?")
+    mia.told("Weiter!")
+    before, after, again = (w["instructions"] for w in model.written)
+    assert "level is A2 (CEFR, " in before and "level is B1 (CEFR, " in after
+    assert again == after
+    first, second = chats.talks.values()
+    assert first.ended_at is not None and second.ended_at is None
+    assert [x.text for x in second.talk.lines] == ["Und jetzt?", "Schön!", "Weiter!", "Schön!"]
+
+
 def test_quiet_conversations_end_by_themselves(chats):
     now = datetime.now(UTC)
     asked = []

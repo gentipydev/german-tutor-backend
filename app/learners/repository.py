@@ -12,12 +12,15 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
+from app.brain.repository import learner_lock
+from app.chat.repository import end_statement
 from app.core.db import get_sessionmaker, read_only
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.core.security import AuthUser
 from app.learners.models import LearnerRow
 from app.learners.missed_calls import still_offers
 from app.learners.schemas import CALL_EARLY, History, Learner, LearnerPatch, first_name
+from app.level_offer.noted import note_level
 from app.sessions.models import TutorSessionRow, session_tutor
 from app.tutor.registry import TutorId
 
@@ -88,12 +91,19 @@ class SqlLearnerRepository:
                      idem: Idem | None = None,
                      edited_at: datetime | None = None) -> Learner:
         async with self._sessions() as db, db.begin():
+            # (First, as in app/facts/forget.py: two phones at the same moment.)
+            await db.execute(learner_lock(learner_id))
             if (stored := await claim(db, idem)) is not None:
                 return Learner.model_validate(stored)
             row = await db.get(LearnerRow, learner_id, with_for_update=True)
             if row is None:
                 raise LookupError(learner_id)
-            new = patch.apply(Learner.model_validate(row), datetime.now(UTC), edited_at)
+            before = Learner.model_validate(row)
+            new = patch.apply(before, datetime.now(UTC), edited_at)
+            if new.level != before.level:
+                # The tutor would go on writing at the level before: a conversation in
+                # writing has the prompt it began with. The next message begins a new one.
+                await db.execute(end_statement(learner_id))
             for name in _WRITABLE:
                 setattr(row, name, getattr(new, name))
             row.preferences = new.preferences.model_dump(mode="json", exclude_none=True)
@@ -102,7 +112,8 @@ class SqlLearnerRepository:
             await db.refresh(row)  # picks up updated_at from the trigger
             updated = Learner.model_validate(row)
             await remember(db, idem, updated.model_dump(mode="json"))
-            return updated
+        note_level(before, updated)
+        return updated
 
     async def history(self, learner_id: UUID) -> History:
         async with self._reads() as db:
@@ -219,13 +230,15 @@ class InMemoryLearners:
                      edited_at: datetime | None = None) -> Learner:
         if (stored := self.keys.claim(idem)) is not None:
             return Learner.model_validate(stored)
+        before = self.rows[learner_id]
         try:
-            new = patch.apply(self.rows[learner_id], datetime.now(UTC), edited_at)
+            new = patch.apply(before, datetime.now(UTC), edited_at)
         except Exception:
             self.keys.forget(idem)
             raise
         self.rows[learner_id] = new
         self.keys.remember(idem, new.model_dump(mode="json"))
+        note_level(before, new)
         return new
 
     async def history(self, learner_id: UUID) -> History:

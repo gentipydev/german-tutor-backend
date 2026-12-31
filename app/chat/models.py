@@ -11,6 +11,7 @@ from sqlalchemy import BigInteger, ForeignKey, Identity, Text, func
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.core.db import Base
+from app.learners.schemas import Learner
 from app.notebook.repository import FindingRow
 from app.tutor.registry import Tutor, tutor_of_prompt
 
@@ -48,6 +49,7 @@ class Talk:
     id: UUID
     instructions: str
     lines: tuple[Line, ...] = ()
+    level: str | None = None  # the learner's when it was stored: its prompt is for that one
 
     @property
     def tutor(self) -> Tutor:
@@ -61,6 +63,12 @@ class Talk:
     def quiet_since(self, now: datetime, quiet: timedelta) -> bool:
         """Nobody has written for so long that the next message begins a new one."""
         return bool(self.lines) and self.lines[-1].at <= now - quiet
+
+    def is_for(self, learner: Learner) -> bool:
+        """Whether its prompt still fits them: the same tutor, at their level. (A new
+        level ends the open one, `SqlLearnerRepository.update`. An answer that was on its
+        way just then is stored in a new one, with the prompt of the level before.)"""
+        return self.tutor == learner.tutor and self.level in (None, learner.level)
 
 
 @dataclass(frozen=True)

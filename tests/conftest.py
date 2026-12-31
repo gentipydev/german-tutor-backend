@@ -38,6 +38,7 @@ from app.core.idempotency import InMemoryKeys
 from app.core.security import TokenVerifier, get_verifier
 from app.learners.repository import InMemoryLearners, get_learner_repo
 from app.learners.schemas import Learner
+from app.level_offer.talks import InMemoryLevelTalks, get_level_talks
 from app.live.extras import get_extras
 from app.main import app
 from app.notebook import repository as notebook_repository
@@ -290,6 +291,11 @@ def calls() -> InMemoryCallLog:
 
 
 @pytest.fixture
+def level_talks() -> InMemoryLevelTalks:
+    return InMemoryLevelTalks()
+
+
+@pytest.fixture
 def course_state() -> InMemoryCourseState:
     return InMemoryCourseState()
 
@@ -310,7 +316,7 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
            notebook: InMemoryNotebook, topics: InMemoryTopics,
            content_cache: ContentCache, calls: InMemoryCallLog,
            course_state: InMemoryCourseState, grammar_cards: InMemoryGrammar,
-           grammar_cache: GrammarCache):
+           grammar_cache: GrammarCache, level_talks: InMemoryLevelTalks):
     MemoryRecorder.instances.clear()
     RecordingBrain.instances.clear()
     app.dependency_overrides[get_settings] = lambda: settings(live_voices="cedar,marin")
@@ -325,6 +331,7 @@ def client(learners: FakeLearners, memories: InMemoryMemories, reviews: list,
     app.dependency_overrides[get_call_log] = lambda: calls
     app.dependency_overrides[get_content_cache] = lambda: content_cache
     app.dependency_overrides[get_course_state] = lambda: course_state
+    app.dependency_overrides[get_level_talks] = lambda: level_talks
     app.dependency_overrides[get_grammar_repo] = lambda: grammar_cards
     app.dependency_overrides[get_grammar_cache] = lambda: grammar_cache
     app.dependency_overrides[get_extras] = lambda: ()  # a feature's own tests bring theirs
