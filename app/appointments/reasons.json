@@ -4559,7 +4559,7 @@
    "de": "Hier fehlt noch Ihre Unterschrift.",
    "en": "Your signature is still missing here.",
    "say": {"de": "Oh, Entschuldigung. Wo soll ich unterschreiben?", "en": "Oh, sorry. Where should I sign?"},
-   "fits": ["buergeramt", "jobcenter", "auslaenderbehoerde", "arzt", "kita", "vermieter", "bank"],
+   "fits": ["buergeramt", "jobcenter", "auslaenderbehoerde", "kita", "vermieter", "bank"],
    "not_for": ["vermieter.heizung", "vermieter.besichtigung", "bank.frage_konto", "kita.eingewoehnung", "kita.wie_es_geht"]
   },
   {
@@ -4576,7 +4576,6 @@
     "buergeramt",
     "jobcenter",
     "auslaenderbehoerde",
-    "arzt",
     "kita",
     "bank",
     "brief_termin",
@@ -4614,15 +4613,8 @@
     "en": "My name is … I have an appointment at … o'clock. Here is the confirmation."
    },
    "say_phone": {"de": "Mein Name ist … Der Termin ist am … um … Uhr.", "en": "My name is … The appointment is on … at … o'clock."},
-   "fits": ["buergeramt", "jobcenter", "auslaenderbehoerde", "arzt", "bank", "brief_termin"],
-   "not_for": [
-    "jobcenter.unterlagen_fehlen",
-    "auslaenderbehoerde.unterlagen_abgeben",
-    "arzt.schmerzen",
-    "arzt.rezept",
-    "bank.karte_verloren",
-    "bank.frage_konto"
-   ]
+   "fits": ["buergeramt", "jobcenter", "auslaenderbehoerde", "bank", "brief_termin"],
+   "not_for": ["jobcenter.unterlagen_fehlen", "auslaenderbehoerde.unterlagen_abgeben", "bank.karte_verloren", "bank.frage_konto"]
   },
   {
    "id": "name",
