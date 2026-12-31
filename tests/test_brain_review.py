@@ -656,6 +656,22 @@ def test_what_is_private_is_said_of_the_two_lines_before_it():
     assert points[i + 1].startswith("- title_de:")
 
 
+def test_the_level_is_heard_in_what_they_say_not_read_in_their_profile():
+    """The review reads that one, too, and mostly only said it again: a wrong one changed
+    what it heard in 10 of 12 talks (scripts/level_trial.py, 2026-12-31)."""
+    from typing import get_args
+
+    from app.brain.review import SessionReview, review_prompt
+    from app.tutor.registry import TUTORS
+
+    for tutor in TUTORS.values():
+        for written in (False, True):
+            level = review_prompt(tutor, written).split("\n- level: ")[1].split("\n\n")[0]
+            assert "as if no level were given above the transcript" in " ".join(level.split())
+            for heard in get_args(SessionReview.model_fields["level"].annotation):
+                assert f"\n  {heard}: " in level  # what it means
+
+
 def test_nico_never_reads_the_recap():
     """The recap is the learner's: it never goes into Nico's prompt, his
     whispers or his delegation answers."""
