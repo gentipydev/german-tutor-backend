@@ -25,6 +25,7 @@ from app.api.routes import (
     facts,
     health,
     letters,
+    level,
     live,
     me,
     notebook,
@@ -178,7 +179,7 @@ def create_app() -> FastAPI:
     app.include_router(calls.router, prefix="/v1")
     app.include_router(course_state.router, prefix="/v1")
     app.include_router(admin.router, prefix="/v1")
-    for feature in (appointments, chat, exam, facts, letters, numbers, shop):
+    for feature in (appointments, chat, exam, facts, letters, level, numbers, shop):
         app.include_router(feature.router, prefix="/v1")
     return app
 

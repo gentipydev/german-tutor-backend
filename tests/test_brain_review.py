@@ -3,6 +3,7 @@ session is reviewed exactly once, whatever happens to the server."""
 
 import asyncio
 from datetime import UTC, datetime, timedelta
+from typing import get_args
 from uuid import uuid4
 
 import pytest
@@ -27,6 +28,7 @@ from app.brain.review import (
     sweep,
 )
 from app.learners.schemas import DELETED, CefrLevel, History, Learner
+from app.sessions.allowance import Mode
 from app.sessions.transcript import Turn
 from tests.conftest import FakeTextModel, settings
 
@@ -334,6 +336,18 @@ def test_long_notes_never_cut_off_the_level():
         "They spoke at about A1 today.")
     for silent in (None, "", "Ask about her job.", "They spoke at about B0 today."):
         assert History(last_notes=silent).spoke_at is None
+
+
+@pytest.mark.parametrize("mode", get_args(Mode))
+def test_only_a_free_call_says_how_well_they_speak(mode):
+    """The next talk starts at that level: after a role play or a chat it is their own."""
+    repo = InMemoryMemories()
+    sid = session(repo, turns=TURNS[:4], mode=mode, written=mode == "text")
+    repo.findings[sid] = [finding(1, 1, "exchange", seqs=[1]), finding(2, 3, "exchange", seqs=[3])]
+    assert review(repo, FakeTextModel().reply(verdict(level="A1")), sid) == "done"
+    notes = repo.reviews[sid]["notes"]
+    assert notes.startswith("Ask about her new job. Practise verb second.")
+    assert History(last_notes=notes).spoke_at == (CefrLevel.A1 if mode == "free" else None)
 
 
 def test_the_level_is_never_written():
@@ -654,6 +668,20 @@ def test_what_is_private_is_said_of_the_two_lines_before_it():
     [i] = [i for i, line in enumerate(points) if line.startswith("- In these two, nothing")]
     assert [p.split(":")[0] for p in points[i - 2:i]] == ["- summary", "- notes_for_next_time"]
     assert points[i + 1].startswith("- title_de:")
+
+
+def test_the_level_is_heard_in_what_they_say_not_read_in_their_profile():
+    """The review reads that one, too, and mostly only said it again: a wrong one changed
+    what it heard in 10 of 12 talks (scripts/level_trial.py, 2026-12-31)."""
+    from app.brain.review import SessionReview, review_prompt
+    from app.tutor.registry import TUTORS
+
+    for tutor in TUTORS.values():
+        for written in (False, True):
+            level = review_prompt(tutor, written).split("\n- level: ")[1].split("\n\n")[0]
+            assert "as if no level were given above the transcript" in " ".join(level.split())
+            for heard in get_args(SessionReview.model_fields["level"].annotation):
+                assert f"\n  {heard}: " in level  # what it means
 
 
 def test_nico_never_reads_the_recap():

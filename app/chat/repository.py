@@ -4,9 +4,10 @@
   one transaction with the message's idempotency key: sent again, it is answered from
   there and counts once. So a conversation never has a message without an answer.
 - One conversation is open per learner (the index `tutor_sessions_writing`). It ends
-  when nobody has written for CHAT_QUIET_HOURS (`close_quiet`), or when the next message
-  begins a new one: with the other tutor, or after such a silence. `ended_at` is then
-  the time of its last line, and the review takes it (app/brain/review.py, `sweep`).
+  when nobody has written for CHAT_QUIET_HOURS (`close_quiet`), with a new level of the
+  learner's (app/learners/repository.py), or when the next message begins a new one: with
+  the other tutor, or after such a silence. `ended_at` is then the time of its last line,
+  and the review takes it (app/brain/review.py, `sweep`).
 - Every statement names the learner: nobody reads or reports another's."""
 
 import asyncio
@@ -105,7 +106,8 @@ def _is_open():
 
 def open_statement(learner_id: UUID):
     s = TutorSessionRow
-    return select(s.id, s.instructions).where(s.learner_id == learner_id, _is_open())
+    return (select(s.id, s.instructions, s.level)
+            .where(s.learner_id == learner_id, _is_open()))
 
 
 def lines_statement(session_id: UUID):
@@ -207,7 +209,7 @@ class SqlChats:
             if row is None:
                 return None
             lines = (await db.execute(lines_statement(row.id))).all()
-        return Talk(row.id, row.instructions or "", tuple(Line(*x) for x in lines))
+        return Talk(row.id, row.instructions or "", tuple(Line(*x) for x in lines), row.level)
 
     async def written_since(self, learner_id: UUID, since: datetime) -> int:
         async with self._reads() as db:
@@ -338,7 +340,7 @@ class InMemoryChats:
         if mine is None or mine.talk.id != new.talk.id:
             if mine is not None:
                 mine.ended_at = mine.talk.lines[-1].at
-            talk = Talk(uuid4(), new.talk.instructions)
+            talk = Talk(uuid4(), new.talk.instructions, level=learner.level)
             mine = self.talks[talk.id] = _Stored(learner.id, talk, review=review)
         lines = _added(new, len(mine.talk.lines), now)
         mine.talk = replace(mine.talk, lines=(*mine.talk.lines, *lines))

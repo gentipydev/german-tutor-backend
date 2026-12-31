@@ -10,7 +10,7 @@ from fastapi.testclient import TestClient
 
 from app import main as server
 from app.api.deps import only_if_on
-from app.api.routes import appointments, chat, exam, facts, letters, shop
+from app.api.routes import appointments, chat, exam, facts, letters, level, shop
 from app.core.config import get_settings
 from app.core.features import is_on
 from app.learners.schemas import CefrLevel, History, Learner
@@ -41,7 +41,8 @@ def test_whatever_is_built_is_on():
     unfinished: set[str] = set()
     hooks = {name for name, hook in vars(Extra).items() if name[0] != "_" and callable(hook)}
     built = {e.name for e in get_extras() if hooks & {*vars(type(e))}}
-    built |= {place.router.tags[0] for place in (appointments, chat, exam, facts, letters, shop)
+    built |= {place.router.tags[0]
+              for place in (appointments, chat, exam, facts, letters, level, shop)
               if place.router.routes}
     assert {"chat", "facts", "help"} <= built and "exam" not in built
     assert built - unfinished <= {*settings().features}
