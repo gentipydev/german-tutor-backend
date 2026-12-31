@@ -68,9 +68,10 @@ from app.brain.next_call import offers_a_call
 from app.live.call import Scene
 from app.live.goodbye import GOODBYE, Parting
 from app.live.sound import VOICE_DB, Microphone, loudness, pcm_of
+from app.notebook.clean import joined
 from app.notebook.sentences import may_go_on
 from app.sessions.allowance import CallPlan
-from app.sessions.transcript import TranscriptAssembler
+from app.sessions.transcript import TranscriptAssembler, Turn
 from app.watch.reports import report
 
 SendEvent = Callable[[dict], Awaitable[str | None]]
@@ -222,7 +223,7 @@ class CallGuard:
         self._tail = tail  # after `call.end`, for his last sounds to reach the app
         self._after_goodbye = after_goodbye
         self._turns = TranscriptAssembler()
-        self._said: list[str] = []
+        self._said: list[Turn] = []  # both, as far as their turns are over
         self.started = clock()
         self._last_learner = self.started
         self._last_tutor: float | None = None
@@ -281,7 +282,7 @@ class CallGuard:
         if event.get("type") == _LEARNER:
             self._they_are_there(now)
             self._unanswered = now
-            self._turns.add("learner", delta)
+            self._turns.add("learner", delta, *self._at(now))
             self._parting.add("learner", delta, now)
         elif event.get("type") == _TUTOR:
             self._last_tutor = now
@@ -290,7 +291,7 @@ class CallGuard:
             if not self._asked and not self._helped:  # (what he asks then gives no new time)
                 most = self.plan.idle_end
                 self._quiet_since = now if most is None else min(now, self._last_learner + most)
-            self._turns.add("tutor", delta)
+            self._turns.add("tutor", delta, *self._at(now))
             self._parting.add("tutor", delta, now)
             self._hear_him(now, delta)
 
@@ -437,12 +438,19 @@ class CallGuard:
 
     def learner_turns(self) -> list[str]:
         """What the learner said so far, turn by turn (a peek: the turn being
-        spoken is included and stays open)."""
-        done = [t.text for t in self._turns.take_completed() if t.speaker == "learner"]
-        self._said += done
+        spoken is included and stays open). In a scene that is over once their
+        sentences are said, one that the transcript cut in two is one turn again:
+        "Wie hoch sind die", his first word "Die", "Nebenkosten" (one turn in twenty)."""
+        self._said += self._turns.take_completed()
         open_turn = self._turns.peek()
-        tail = [open_turn.text] if open_turn and open_turn.speaker == "learner" else []
-        return [*self._said, *tail]
+        turns = [*self._said, *([open_turn] if open_turn else [])]
+        return [t.text for t in (turns if self._scene is None else joined(turns))
+                if t.speaker == "learner"]
+
+    def _at(self, now: float) -> tuple[int, int]:
+        """When a word came, in milliseconds of the call."""
+        at = round((now - self.started) * 1000)
+        return at, at
 
     def _tutor_talking(self, now: float) -> bool:
         return self._last_tutor is not None and now - self._last_tutor < self._quiet

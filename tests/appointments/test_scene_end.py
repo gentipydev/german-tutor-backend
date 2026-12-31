@@ -2,6 +2,7 @@
 goodbye in the scene ended nothing: both had said it after 43 seconds, and the call went on
 to 118, an eighth of a free week (tried on 30 December)."""
 
+import json
 from dataclasses import replace
 from uuid import uuid4
 
@@ -12,7 +13,7 @@ from app.appointments.script import NORMAL, REAL, SETTLE, SLOWLY, easier, step_o
 from app.appointments.situations import SURPRISES, named
 from app.learners.schemas import CefrLevel, Learner
 from app.live.call import Scene
-from app.live.guard import ASK_IDLE, MAKE_EASIER, close_now, wind_down
+from app.live.guard import ASK_IDLE, MAKE_EASIER, CallGuard, close_now, wind_down
 from app.sessions.allowance import CallPlan
 from app.tutor.registry import NICO
 from tests.test_calls import _on_its_own_clock, _spoken
@@ -206,6 +207,35 @@ def test_no_note_cancels_what_he_looks_up(monkeypatch):
     told, *_ = _ends(monkeypatch, *THEIRS, (27, 27.25, "delegation", "?"),
                      (33, 33.25, "answer", "!"))
     assert _at(told, SETTLE) == pytest.approx(33, abs=0.5)  # (at most six seconds)
+
+
+# Emma's first word came before the last one of theirs (call c, 2026-12-31): the transcript has
+# the sentence in two pieces.
+CUT = ((26, 29, "learner", "Zöllner. Und wann kommt die"), (29, 29.25, "tutor", "Die"),
+       (29.25, 29.5, "learner", "neue Karte"),
+       (29.5, 35, "tutor", "Karte kommt mit der Post. Auf Wiedersehen, Frau Zöllner!"))
+
+
+def test_a_sentence_that_the_transcript_cut_in_two_counts(monkeypatch):
+    told, _, reason, scene = _ends(
+        monkeypatch, *THEIRS[:4], *CUT, (38, 39, "learner", "Danke, tschüss!"))
+    assert [text for _, text in told] == [SETTLE, OUT] and scene.over and reason == "idle"
+
+
+def test_what_the_guard_hands_on_is_whole_in_a_scene_alone():
+    """The course's Sprechzeit counts its turns as it always did."""
+    def heard(scene):
+        guard = CallGuard(PLAN, scene=scene)
+        for who, words in (("learner", "Wie hoch sind die"), ("tutor", " Die"),
+                           ("learner", " Nebenkosten"), ("tutor", " Nebenkosten stehen hier."),
+                           ("learner", "Ab wann ist die Wohnung frei")):
+            kind = {"learner": "input", "tutor": "output"}[who]
+            guard.observe(json.dumps({"type": f"session.{kind}_transcript.delta", "delta": words}))
+        return guard.learner_turns()
+
+    assert heard(Scene(all_said(CARD.mission), SETTLE, OUT)) == [
+        "Wie hoch sind die Nebenkosten", "Ab wann ist die Wohnung frei"]
+    assert heard(None) == ["Wie hoch sind die", "Nebenkosten", "Ab wann ist die Wohnung frei"]
 
 
 def test_the_course_has_no_such_end(monkeypatch):
