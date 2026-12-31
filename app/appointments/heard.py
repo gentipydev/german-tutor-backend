@@ -25,7 +25,7 @@ import re
 from collections.abc import Iterable
 from functools import cache
 
-from app.appointments.situations import BY_ID, HEARD, HEARD_WORDS, every
+from app.appointments.situations import BY_ID, HEARD, HEARD_WORDS, PEOPLE, every
 
 NOT = re.compile(r"\b(?:nicht|nichts|nie|niemals|niemand|kein(?:e[nmrs]?|s)?)\b")
 _NUMBER = (r"\d+|\w*(?:zehn|zwanzig|dreissig|vierzig|fünfzig|sechzig|siebzig|achtzig|neunzig|"
@@ -33,6 +33,9 @@ _NUMBER = (r"\d+|\w*(?:zehn|zwanzig|dreissig|vierzig|fünfzig|sechzig|siebzig|ac
 _NAMED = re.compile(r"\b(Frau|Herrn?|Doktor|Dr\.?) [A-ZÄÖÜ][\w-]*")
 _CLAUSE = re.compile(r"(?<=[.!?;,:])\s+|\s+(?=(?:und|aber|weil|denn|oder|sondern)\s)", re.IGNORECASE)
 _MOST = 3  # clauses
+# "Fühlt sich Jona hier wohl?": the child goes by the name on their screen, too, as the
+# transcript spells it ("Noah").
+_WORDS = {**HEARD_WORDS, "kind": "/".join([HEARD_WORDS["kind"], *(p.child for p in PEOPLE)])}
 
 _FIRST = r"^(?:(?:und|aber|ja|nein|okay|ok|gut|danke|bitte|also|entschuldigung|oder) )*"
 # "Was brauchen Sie", not "…, was Sie brauchen".
@@ -70,7 +73,7 @@ def _one_of(group: str) -> str:
     found = []
     for word in group.split("/"):
         if word.startswith("@"):
-            found.append(_one_of(HEARD_WORDS[word[1:]]))
+            found.append(_one_of(_WORDS[word[1:]]))
             continue
         bare = re.escape(word.strip("*.").casefold()).replace("_", " ")
         found.append(("" if word.startswith("*") else r"\b") + bare
@@ -126,7 +129,7 @@ def _written() -> dict[str, set[str]]:
 def _ways(sentence: str) -> tuple[_Way, ...]:
     lines = HEARD.get(sentence, ())
     more = [w for line in lines if line.startswith("+") for w in line[1:].split()]
-    known = {*HEARD_WORDS["common"].split(), *_written().get(sentence, ())}
+    known = {*_WORDS["common"].split(), *_written().get(sentence, ())}
     harmless = _one_of("/".join([*(f"{w}." for w in sorted(known)), *more]))
     return tuple(_Way(line, harmless) for line in lines if not line.startswith("+"))
 

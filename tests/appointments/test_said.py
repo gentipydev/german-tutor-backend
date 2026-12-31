@@ -17,9 +17,10 @@ from app.appointments import situations
 from app.appointments.heard import clauses, is_asked, is_heard, is_known
 from app.appointments.kept import result_kept
 from app.appointments.said import is_said, says
-from app.appointments.situations import BY_ID, every, named
+from app.appointments.situations import BY_ID, PEOPLE, every, named
 from app.live.mission import result_of
 
+THE_CHILD = [p.de for s in every("kita") for p in s.mission.phrases if "mein Kind" in p.de]
 ANOTHER_WAY: dict[str, dict[str, list[str]]] = json.loads(
     Path(__file__).with_name("said_another_way.json").read_text(encoding="utf-8"))
 ALL = [s for i in BY_ID for s in every(i)]
@@ -206,6 +207,14 @@ def test_what_they_fill_in_may_be_any_word():
     assert is_heard(known, ["Es heißt Xarelto."])
     assert not is_heard(known, ["Ich nehme das seit drei Jahren."])  # (nothing filled in)
     assert is_heard("Ich suche Arbeit als …", ["Ich möchte gern als Imker arbeiten."])
+
+
+@pytest.mark.parametrize("sentence", THE_CHILD)
+def test_the_child_may_go_by_its_name(sentence):
+    """The screen says "Kind: Jona"; the transcript may write "Noah" for our Noa."""
+    for name in (*(p.child for p in PEOPLE), "Noah"):
+        assert is_said(sentence, [sentence.replace("mein Kind", name)]), name
+    assert not is_said("Hat mein Kind schon Freunde?", ["Wie lange schläft Jona?"])
 
 
 @pytest.mark.parametrize("sentence, said", [

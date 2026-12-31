@@ -46,10 +46,10 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         "there do.",
         *([_ON_THE_PHONE] if s.letter else []),
         "- Three sentences are theirs to say, never yours, not even as a question: "
-        f"{_quoted(p.de for p in mission.phrases)}. Give them a chance for each: if one is still "
-        'missing at the end, only ask "Gibt es sonst noch etwas?"',
+        f"{_quoted(p.de for p in mission.phrases)}. Give them a chance for each: if one is "
+        'missing at the end, only ask once "Gibt es sonst noch etwas?"',
         "- Ask these questions in this order and in these words, each once and where it fits; "
-        "leave out what they have told you already: "
+        "leave out what is answered already: "
         + _quoted(q.de for q in (s.second if round == NORMAL else s.questions)),
         "- When they ask or want something, react to that first, briefly, as that person would.",
         _who_they_are(s, person),
@@ -178,9 +178,10 @@ SETTLE = (
     "The learner has now said all three sentences. Stay in your role: first answer what they "
     "have just said or asked, and what they asked before that, if you haven't yet. Then bring "
     "the scene to its natural end. If you have asked fewer than three of your questions, ask one "
-    "or two more, one at a time, but none whose answer you know already. At last close the "
+    "or two more, one at a time, but none that is answered already. At last close the "
     "matter as that person would, in one or two short sentences, and say goodbye in your role. "
-    "If they say goodbye before that, only say goodbye back.")
+    "If they say goodbye before that, only say goodbye back; what they asked with it you answer "
+    "first.")
 
 
 def step_out(situation: Situation, learner: Learner) -> str:
@@ -199,7 +200,7 @@ def easier(round: int) -> str:
     (`MAKE_EASIER` in app/live/guard.py)."""
     how = {
         SLOWLY: "Say your question again more simply, in one short sentence at their level, with "
-                "two answers to choose from; only how a name is spelt you never say.",
+                "two answers to choose from; only a name you never offer or spell.",
         NORMAL: "Say your last question once more, more simply, in one short sentence at their "
                 "level. Offer no answers to choose from.",
         REAL: "Say your last sentence once more, as that person would. Offer no answers to "

@@ -73,6 +73,12 @@ def test_he_answers_their_goodbye_as_the_person_he_plays(monkeypatch):
     assert _at(told, OUT) == pytest.approx(41 + 3, abs=0.75) and ended_at - 38 < 30
 
 
+def test_what_they_ask_with_their_goodbye_is_answered():
+    """"Was muss ich dafür bezahlen? Danke, auf Wiedersehen." had only his goodbye."""
+    assert SETTLE.endswith(
+        "only say goodbye back; what they asked with it you answer first.")
+
+
 @pytest.mark.parametrize("turns, waits", [
     # Nothing of his comes.
     ([(33, 35, "learner", "Danke. Auf Wiedersehen!")], 35 + 2.5),
@@ -199,8 +205,9 @@ def test_only_the_first_round_helps_with_a_choice_of_answers(monkeypatch, round)
     assert told[0][1] == easier(round)
     assert ("with two answers to choose from" in easier(round)) == (round == SLOWLY)
     assert ("Offer no answers" in easier(round)) == (round != SLOWLY)
-    # "Bitte buchstabieren Sie: L-ü-t-t-k-e oder L-u-t-t-k-e?" is no question any more.
-    assert "how a name is spelt you never say" in easier(SLOWLY)
+    # "Bitte buchstabieren Sie: L-ü-t-t-k-e oder L-u-t-t-k-e?" is no question any more, nor
+    # "Sie können Müller oder Schmidt sagen."
+    assert "only a name you never offer or spell" in easier(SLOWLY)
 
 
 def test_no_note_cancels_what_he_looks_up(monkeypatch):

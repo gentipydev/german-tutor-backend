@@ -690,7 +690,7 @@
      "second": "13245",
      "papers": ["versichertenkarte", "medikamentenliste", "befunde"],
      "facts": ["aufschreiben", "wichtigstes_zuerst", "nachfragen"],
-     "play": "First you are at the reception, for your first question and whether they have been here before. Then say that the doctor is ready, ask the rest as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: only if it doesn't get better. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
+     "play": "First you are at the reception, for your first question and whether they have been here before. Then say that the doctor is ready, ask the rest as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again or do anything else: only come again if it doesn't get better. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     },
     {
      "id": "kontrolle",
