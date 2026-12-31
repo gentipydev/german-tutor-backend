@@ -191,11 +191,14 @@ def test_who_is_quiet_in_the_scene_is_helped_and_asked_as_before(monkeypatch):
     assert reason == "idle" and not scene.over
 
 
-@pytest.mark.parametrize("round", [NORMAL, REAL])
-def test_in_the_later_rounds_help_is_no_choice_of_answers(monkeypatch, round):
-    assert easier(SLOWLY) is None  # there it is as in every conversation
+@pytest.mark.parametrize("round", [SLOWLY, NORMAL, REAL])
+def test_only_the_first_round_helps_with_a_choice_of_answers(monkeypatch, round):
     told, *_ = _ends(monkeypatch, *THEIRS[:2], easier=easier(round))
-    assert told[0][1] == easier(round) and "Offer no answers" in easier(round)
+    assert told[0][1] == easier(round)
+    assert ("with two answers to choose from" in easier(round)) == (round == SLOWLY)
+    assert ("Offer no answers" in easier(round)) == (round != SLOWLY)
+    # "Bitte buchstabieren Sie: L-ü-t-t-k-e oder L-u-t-t-k-e?" is no question any more.
+    assert "how a name is spelt you never say" in easier(SLOWLY)
 
 
 def test_no_note_cancels_what_he_looks_up(monkeypatch):
@@ -212,4 +215,4 @@ def test_the_course_has_no_such_end(monkeypatch):
 
 
 def test_the_surprise_comes_before_the_end():
-    assert "halfway" in settle(SURPRISES[0]) and "halfway" not in SETTLE
+    assert "surprise" in settle(SURPRISES[0]) and "surprise" not in SETTLE

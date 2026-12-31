@@ -134,7 +134,7 @@ def test_an_offered_reason_is_ready_at_once(client, repo, model, fake_relay, s):
         first = start["input"][0]["content"][0]["text"]
         opening = getattr(s.mission.opening, "f" if tutor is EMMA else "m")
         assert f'"{opening}"' in first and f'"{s.first_words.de}"' in first
-        assert all(f.de in start["instructions"] for f in s.facts)
+        assert all((f.de in start["instructions"]) == (not f.tip) for f in s.facts)
 
 
 def test_before_a_rehearsal_the_app_of_today_brings_an_offered_reason_again(client, repo, model):
@@ -340,7 +340,7 @@ def test_the_round_they_asked_for(client, repo, fake_relay, opened, where, more,
     # As the app shows it, so he plays it.
     assert ("give two answers to choose from" in told or "offer two answers" in told) == (
         round == 1)
-    assert ("Once, about halfway, this comes up" in told) == (round == 3)
+    assert ("A surprise: after your second question say only this, once" in told) == (round == 3)
     result = MemoryRecorder.instances[-1].result
     assert (result["round"], result["appointment"]) == (round, a["id"])
     row = opened[0]["mission_result"]
@@ -531,14 +531,30 @@ def script(s, level=CefrLevel.A1, tutors=(NICO, EMMA), round=1, person=None, sur
         + first_turn(s, who, t) for t in tutors)
 
 
+def test_a_tip_is_for_the_learner_alone(client, repo):
+    """What to do before they go stands on their page, and never among what he may say: the
+    person he plays would send them from his own office to the office."""
+    page = client.get("/v1/appointments/situations", headers=ME).json()
+    shown = {f["de"] for p in page["situations"] + page["letters"]
+             for r in [*p["reasons"], p["general"]] for f in r["facts"]}
+    tips = {f.de for s in ALL for f in s.facts if f.tip}
+    assert "Frag am Ende, wann du eine Antwort bekommst." in tips and tips <= shown
+    his = {f.de for s in ALL for f in s.facts if not f.tip}
+    assert not [f for f in his if re.search(r"\b[Ff]rag (einfach|das Amt|die Praxis|am Ende)", f)]
+
+
 @each
 def test_what_he_is_told_about_every_reason(s):
     text = script(s)
     assert s.mission.role.m in text and s.mission.role.f in text
-    assert all(f.de in text for f in s.facts) and all(q.de in text for q in s.questions)
-    assert "advice centre" in text and "State nothing else as a fact" in text
-    # ("Was kostet das Konto?" - "Steht in Ihrem Brief oder wir sagen es Ihnen hier.")
-    assert "answer as that person would, but without it" in text
+    assert all((f.de in text) == (not f.tip) for f in s.facts)
+    assert all(q.de in text for q in s.questions)
+    assert "State nothing else as a fact" in text and "Only when they ask for one, say" in text
+    # Their rights are nothing the one he plays could answer: he says so as himself.
+    assert '"Kurz als Nico: Das kann ich nicht beantworten.' in text and "Beratungsstelle" in text
+    # What they ask comes before what he still wants to ask, and their sentences stay theirs.
+    assert "When they ask you something, answer that first" in text
+    assert "theirs to say, never yours, not even as a question" in text
     assert s.letter or "their letter" not in text  # (whoever is there has none)
     # The papers, but not where the office decides case by case what it needs.
     named_there = all(p.de in text for p in s.papers) and "Papers people bring" in text
@@ -550,13 +566,13 @@ def test_what_he_is_told_about_every_reason(s):
 @each
 @pytest.mark.parametrize("address", Address)
 def test_he_opens_with_the_very_sentence_we_wrote(s, address):
-    """In the tutor's form and in the learner's, twice: in the script and as his first turn."""
+    """In the tutor's form and in the learner's, once: as his first turn."""
     for t in (NICO, EMMA):
         both = s.opening_sie if address == Address.SIE else s.mission.opening
         text = script(s, tutors=(t,), address=address)
-        assert text.count(f'"{both.f if t is EMMA else both.m}"') == 2
+        assert text.count(f'"{both.f if t is EMMA else both.m}"') == 1
         openings = [line for line in text.splitlines() if "Wir üben" in line]
-        assert len(openings) == 2
+        assert len(openings) == 1
         if address == Address.SIE:
             assert not any(re.search(r"\b(?:du|dich|dir|dein\w*)\b", line, re.IGNORECASE)
                            for line in openings)
@@ -573,7 +589,8 @@ def test_how_he_speaks_in_each_round():
         script(s, round=r, explanation_amount=ExplanationAmount.WHEN_STUCK) for r in ROUNDS)
     assert "slowly and simply" in slow and "two answers to choose from" in slow
     assert "at the normal speed for their level" in normal and "more simply" in normal
-    assert "short, friendly and quick" in real and "say it once more" in real
+    assert "friendly and quick" in real and "only repeat your last sentence" in real
+    assert "never say what they could say" in real
     for text in (normal, real):
         assert "slowly and simply" not in text and "two answers" not in text
     # The language they asked for helps in the first two; there nobody speaks it.
@@ -619,7 +636,8 @@ def test_he_has_the_invented_name_spelt(s):
     for p in PEOPLE:
         text = script(s, person=p)
         assert f"{p.first} {p.family}, born {p.born}, {p.address}, phone {p.phone}" in text
-        assert "Have the family name spelt once" in text
+        assert "After their first answer ask for the family name alone: have it spelt" in text
+        assert "never say or spell any of it for them" in text
         assert "If they say another name, take it" in text
         # The number on their letter is that person's; a place has none of it.
         assert (f"file number {p.file}" in text) is s.letter
@@ -689,7 +707,9 @@ def test_the_call_to_the_office(client, repo, model, fake_relay):  # noqa: F811
     assert "never say whether they have to pay" in text
     assert "Wir üben deinen Anruf" in first and "answer the phone" in first
     result = MemoryRecorder.instances[-1].result
-    assert rehearsed(result) == "call" and "240" not in json.dumps(result)
+    # ("240" can stand in a random id.)
+    assert rehearsed(result) == "call"
+    assert "240" not in json.dumps({**result, "appointment": None})
 
 
 @pytest.mark.parametrize("s", [s for s in ALL if s.letter], ids=lambda s: f"{s.id}.{s.reason}")

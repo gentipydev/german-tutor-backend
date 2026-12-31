@@ -62,7 +62,7 @@
      "second": "53421",
      "papers": ["ausweis_alle", "vermieter_bestaetigung", "titel_anmeldung", "urkunden"],
      "facts": ["zwei_wochen", "selbe_stadt", "eine_fuer_alle"],
-     "play": "At the question for the landlord's confirmation, say the office's own word once, too: Wohnungsgeberbestätigung."
+     "play": "At the question for the landlord's confirmation, say the office's own word once, too: Wohnungsgeberbestätigung. Asked to speak more slowly, say once more which papers you need, one by one, in very short sentences."
     },
     {
      "id": "meldebescheinigung",
@@ -396,7 +396,7 @@
      "second": "34215",
      "papers": ["ausweis_jobcenter", "titel_jobcenter", "brief_jobcenter", "kopien_fehlend"],
      "facts": ["kopien_jobcenter", "nachreichen", "app_hochladen"],
-     "play": "Take the papers, and give them a confirmation if they ask for one. Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Take the papers, and give them a confirmation if they ask for one. Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     }
    ],
    "general": {
@@ -547,7 +547,7 @@
      "second": "24531",
      "papers": ["pass_zeigen", "titel_zeigen", "alles_im_schreiben"],
      "facts": ["schreiben_frist", "uebersetzung"],
-     "play": "Take the papers, and give them a confirmation if they ask for one. Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Take the papers, and give them a confirmation if they ask for one. Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
      "id": "neue_adresse",
@@ -690,7 +690,7 @@
      "second": "13245",
      "papers": ["versichertenkarte", "medikamentenliste", "befunde"],
      "facts": ["aufschreiben", "wichtigstes_zuerst", "nachfragen"],
-     "play": "First you are at the reception, for the first of your five questions and whether they have been here before. Then say that the doctor is ready for them, and go on as the doctor with the others. Name no illness and no medicine, and give no medical advice: you will have a look. If they ask whether they must come again: only if it doesn't get better. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
+     "play": "First you are at the reception, for the first of your five questions and whether they have been here before. Then say that the doctor is ready, ask the others as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig.” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: only if it doesn't get better. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     },
     {
      "id": "kontrolle",
@@ -749,7 +749,7 @@
      "second": "23154",
      "papers": ["versichertenkarte", "impfpass", "medikamentenliste"],
      "facts": ["checkup_wann", "nuechtern", "checkup_was"],
-     "play": "First you are at the reception, for the first three of your five questions. Then say that the doctor is ready for them, and go on as the doctor with the others: they aren't ill. Name no illness and no medicine, and give no medical advice: you will have a look. For the next check-up name no day. If what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
+     "play": "First you are at the reception, for the first three of your five questions. Then say that the doctor is ready, ask the others as the doctor (they aren't ill), and then say “Ich untersuche Sie jetzt … So, fertig.” Name no illness and no medicine, and give no medical advice. For the next check-up name no day. If what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     },
     {
      "id": "rezept",
@@ -850,7 +850,7 @@
     "second": "23145",
     "papers": ["versichertenkarte", "medikamentenliste", "befunde", "ueberweisung"],
     "facts": ["wichtigstes_zuerst", "fragen_aufschreiben", "nachfragen"],
-    "play": "First you are at the reception, for the first three of your five questions. Then say that the doctor is ready for them, and go on as the doctor with the others. Name no illness and no medicine, and give no medical advice: you will have a look. If they ask whether they must come again: if they are ill, only if it doesn't get better; otherwise the reception will tell them. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
+    "play": "First you are at the reception, for the first three of your five questions. Then say that the doctor is ready, ask the others as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig.” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: if they are ill, only if it doesn't get better; otherwise the reception will tell them. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
    }
   },
   {
@@ -1427,7 +1427,7 @@
      "second": "21345",
      "papers": [],
      "facts": ["pin", "tan", "kontoauszug"],
-     "play": "Ask which payment or which word they mean, and explain the word in easy German. Never ask for a PIN, a TAN or a password."
+     "play": "Ask which payment or which word they mean, and explain the word in easy German. What a payment is, you can't see now: you look it up and write to them. Never ask for a PIN, a TAN or a password."
     }
    ],
    "general": {
@@ -1855,7 +1855,7 @@
      "second": "21435",
      "papers": ["brief", "stift_telefon"],
      "facts": ["beistand", "nummer115"],
-     "play": "Let them say the day and the time, and say both back slowly. If they ask for the room, make up a simple number."
+     "play": "Let them say the day and the time, and say both back slowly. If they ask for the room, make up a simple number. If they don't know where the office is: “Die Adresse steht in unserem Brief.”"
     },
     {
      "id": "mitbringen",
@@ -1910,7 +1910,7 @@
      "second": "34215",
      "papers": ["brief", "stift_telefon"],
      "facts": ["amt_sagt_unterlagen", "beistand"],
-     "play": "When they have a pen, dictate your name, Weber, and your extension (Durchwahl), 214, so that they can call again. Name no paper yourself: they get a list by post, and it says whether copies are enough."
+     "play": "When they have a pen, dictate your name, Weber, and your extension (Durchwahl), 214, so that they can call again. Name no paper yourself: you send them a list by post, and it says whether copies are enough."
     }
    ],
    "general": {
@@ -2017,7 +2017,7 @@
      "second": "32145",
      "papers": ["brief", "stift_telefon"],
      "facts": ["amt_sagt_unterlagen", "kopien", "frist"],
-     "play": "When they have a pen, dictate your name, Weber, and your extension (Durchwahl), 214, so that they can call again. Name no paper and set no date yourself: they get a list by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "When they have a pen, dictate your name, Weber, and your extension (Durchwahl), 214, so that they can call again. Name no paper and set no date yourself: you send them a list by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
      "id": "mehr_zeit",
@@ -2067,7 +2067,7 @@
      "second": "34215",
      "papers": ["brief", "stift_telefon"],
      "facts": ["frist", "kopien"],
-     "play": "Say neither yes nor no, and set no date yourself: you note what they ask for, and they get an answer by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Say neither yes nor no, and set no date yourself: you note what they ask for, and they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
      "id": "schon_geschickt",
@@ -2130,7 +2130,7 @@
      "second": "43215",
      "papers": ["brief", "stift_telefon"],
      "facts": ["vollstaendig", "kopien"],
-     "play": "Say that you can't see the papers at the moment, and that this is why you ask for them again, as copies. Name no paper yourself. They hear from you by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Say that you can't see the papers at the moment. If they ask whether to send them again: yes, please, as copies. Name no paper yourself. They hear from you by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     }
    ],
    "general": {
@@ -2257,7 +2257,7 @@
      "second": "14532",
      "papers": ["brief_zahlung", "stift_telefon"],
      "facts": ["warum_zahlen", "nummer_brief"],
-     "play": "Ask what the letter says. Name no amount and no reason, and never say whether they have to pay: you note the question, and they get an answer by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Ask what the letter says. Name no amount and no reason, and never say whether they have to pay: you note the question, and they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
      "id": "raten",
@@ -2319,7 +2319,7 @@
      "second": "23415",
      "papers": ["brief_zahlung", "stift_telefon"],
      "facts": ["raten_frueh", "raten_antrag"],
-     "play": "Name no amount, and never say that instalments are fine or not: ask them to send the request in writing, and they get an answer by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Name no amount, and never say that instalments are fine or not: ask them to send the request in writing, and they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
      "id": "schon_bezahlt",
@@ -2442,7 +2442,7 @@
     "second": "41532",
     "papers": ["brief_zahlung", "stift_telefon"],
     "facts": ["warum_zahlen", "nummer_brief", "raten_frueh"],
-    "play": "Ask what the letter says. Name no amount, and never say whether they have to pay or that instalments are fine: you note the question, and they get an answer by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+    "play": "Ask what the letter says. Name no amount, and never say whether they have to pay or that instalments are fine: you note the question, and they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
    }
   },
   {
@@ -2549,7 +2549,7 @@
      "second": "34215",
      "papers": ["brief", "stift_telefon"],
      "facts": ["schreibfehler", "nicht_einverstanden", "kein_widerspruch"],
-     "play": "Write down what isn't right and how it should be, and say it back slowly. Don't ask again what they have already told you. Never say whether the decision is wrong: they get an answer by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Write down what isn't right and how it should be, and say it back slowly. Don't ask again what they have already told you. Never say whether the decision is wrong: they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
      "id": "wie_weiter",
@@ -2598,7 +2598,7 @@
      "second": "51432",
      "papers": ["brief", "stift_telefon"],
      "facts": ["begruendung", "nicht_einverstanden", "migrationsberatung"],
-     "play": "Ask what exactly they want to know, and note it. Never say what it means for them or what they should do: they get an answer by post. Say once: “Bis dahin gilt die Frist in unserem letzten Brief.”"
+     "play": "Ask what exactly they want to know. When they ask how it goes on or whether they must do something now, stay in your role and say neither yes nor no: you have noted it, and they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     }
    ],
    "general": {
@@ -4054,21 +4054,24 @@
    "en": "Write down beforehand: what hurts, since when, and which medicines you take.",
    "source": "gesund.bund.de",
    "url": "https://gesund.bund.de/arztbesuch-vorbereiten",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "wichtigstes_zuerst": {
    "de": "Sag das Wichtigste zuerst. Die Zeit in der Praxis ist oft knapp.",
    "en": "Say the most important thing first. Time at the practice is often short.",
    "source": "gesund.bund.de",
    "url": "https://gesund.bund.de/arztbesuch-vorbereiten",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "nachfragen": {
    "de": "Frag nach, wenn du etwas nicht verstehst.",
    "en": "Ask if there is something you don't understand.",
    "source": "gesund.bund.de",
    "url": "https://gesund.bund.de/arztbesuch-vorbereiten",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "checkup_wann": {
    "de": "Wenn du gesetzlich versichert bist, bekommst du den Check-up zwischen 18 und 34 Jahren einmal und ab 35 alle drei Jahre.",
@@ -4082,7 +4085,8 @@
    "en": "Come to the check-up with an empty stomach: eat nothing beforehand. Ask the practice when to stop eating and what you may drink.",
    "source": "gesund.bund.de",
    "url": "https://gesund.bund.de/gesundheits-check-up-fuer-erwachsene",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "checkup_was": {
    "de": "Beim Check-up misst man auch den Blutdruck und prüft, welche Impfungen fehlen.",
@@ -4117,7 +4121,8 @@
    "en": "Write down beforehand what you want to ask, and take the note with you.",
    "source": "gesund.bund.de",
    "url": "https://gesund.bund.de/arztbesuch-vorbereiten",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "kita_online": {
    "de": "In vielen Städten kannst du dein Kind online anmelden. Frag die Kita, wie das in deiner Stadt geht.",
@@ -4180,35 +4185,40 @@
    "en": "Do you have questions? The daycare is happy to answer them.",
    "source": "Bundesfamilienministerium",
    "url": "https://www.bmbfsfj.bund.de/resource/blob/120876/aeb4bd50ba2a811c4d5fb2e0a1a56ef9/herzlich-willkommen-in-unserer-kita-data.pdf",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "kita_name": {
    "de": "Kita heißt auch Kindergarten oder Kindertagesstätte.",
    "en": "A Kita is also called Kindergarten or Kindertagesstätte.",
    "source": "Bundesfamilienministerium",
    "url": "https://www.bmbfsfj.bund.de/resource/blob/120876/aeb4bd50ba2a811c4d5fb2e0a1a56ef9/herzlich-willkommen-in-unserer-kita-data.pdf",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "sofort_sagen": {
    "de": "Wenn in der Wohnung etwas kaputtgeht, sag es dem Vermieter sofort.",
    "en": "If something in the flat breaks, tell the landlord at once.",
    "source": "Bürgerliches Gesetzbuch, § 536c",
    "url": "https://www.gesetze-im-internet.de/bgb/__536c.html",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "auch_schriftlich": {
    "de": "Schreib es dem Vermieter auch. Dann kannst du das später zeigen.",
    "en": "Write to the landlord about it, too. Then you can show it later.",
    "source": "Berliner Mieterverein",
    "url": "https://www.berliner-mieterverein.de/recht/infoblaetter/info-12-wohnungsmaengel-was-der-mieter-dagegen-tun-kann-und-wann-die-miete-gemindert-werden-darf/",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "nebenkosten": {
    "de": "Frag, wie hoch die Nebenkosten sind und wie die Wohnung geheizt wird.",
    "en": "Ask how much the additional costs are and how the flat is heated.",
    "source": "Verbraucherzentrale",
    "url": "https://www.verbraucherzentrale.de/sites/default/files/2019-06/Baustein_5_Wohnungsbesichtigung.pdf",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "energieausweis": {
    "de": "Bei der Besichtigung soll der Vermieter dir den Energieausweis zeigen. Darin steht, wie viel Energie das Haus braucht.",
@@ -4313,7 +4323,8 @@
    "en": "At the end, ask when you will get an answer.",
    "source": "Bundesagentur für Arbeit",
    "url": "https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsgespraech",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "anerkennung": {
    "de": "Für die Arbeit als Pflegefachperson brauchst du eine Anerkennung, wenn du die Ausbildung im Ausland gemacht hast.",
@@ -4334,35 +4345,40 @@
    "en": "Practise at home: talk about your CV without notes.",
    "source": "Bundesagentur für Arbeit",
    "url": "https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsgespraech",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "firma": {
    "de": "Informier dich vorher über die Firma, zum Beispiel im Internet.",
    "en": "Find out about the company beforehand, on the internet for example.",
    "source": "Bundesagentur für Arbeit",
    "url": "https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsgespraech",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "eigene_fragen": {
    "de": "Schreib eigene Fragen auf und nimm sie mit.",
    "en": "Write down questions of your own and take them with you.",
    "source": "Bundesagentur für Arbeit",
    "url": "https://www.arbeitsagentur.de/bildung/bewerbung/bewerbungsgespraech",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "verlegen": {
    "de": "Wenn du einen Termin verschieben willst, melde dich rechtzeitig und nenn den Grund.",
    "en": "If you want to move an appointment, get in touch in good time and give the reason.",
    "source": "Bundesagentur für Arbeit",
    "url": "https://www.arbeitsagentur.de/grundsicherung/termin-jobcenter",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "amt_sagt_unterlagen": {
    "de": "Das Amt sagt dir, welche Unterlagen es braucht. Frag einfach nach.",
    "en": "The office tells you which papers it needs. Just ask.",
    "source": "Verwaltungsverfahrensgesetz, § 25",
    "url": "https://www.gesetze-im-internet.de/vwvfg/__25.html",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "kopien": {
    "de": "Schick nur Kopien und behalte die Originale, wenn im Brief nichts anderes steht.",
@@ -4376,21 +4392,24 @@
    "en": "An office can extend a deadline it has set. Ask for it before it has passed.",
    "source": "Verwaltungsverfahrensgesetz, § 31",
    "url": "https://www.gesetze-im-internet.de/vwvfg/__31.html",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "vollstaendig": {
    "de": "Das Amt kann dir sagen, ob deine Unterlagen vollständig sind.",
    "en": "The office can tell you whether your papers are complete.",
    "source": "Verwaltungsverfahrensgesetz, § 25",
    "url": "https://www.gesetze-im-internet.de/vwvfg/__25.html",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "warum_zahlen": {
    "de": "Du weißt nicht, warum du zahlen sollst? Frag das Amt, das den Bescheid geschickt hat.",
    "en": "Not sure why you should pay? Ask the office that sent the decision.",
    "source": "Bundesagentur für Arbeit, Inkasso-Service",
    "url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/inkasso-leistungen-zurueckzahlen",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "nummer_brief": {
    "de": "Am Telefon brauchst du die Nummer aus dem Brief, zum Beispiel das Kassenzeichen.",
@@ -4404,7 +4423,8 @@
    "en": "If you can't pay everything at once, get in touch as soon as possible. Sometimes you can pay in instalments or later.",
    "source": "Bundesagentur für Arbeit, Inkasso-Service",
    "url": "https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/inkasso-leistungen-zurueckzahlen",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "raten_antrag": {
    "de": "Du möchtest in Raten zahlen? Stell einen Antrag, am besten schriftlich und bevor du zahlen musst.",
@@ -4432,7 +4452,8 @@
    "en": "You don't understand a decision? Ask the office that sent it.",
    "source": "Bundesagentur für Arbeit",
    "url": "https://www.arbeitsagentur.de/grundsicherung/finanziell-absichern/antrag-bescheid",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "migrationsberatung": {
    "de": "Die Migrationsberatung für Erwachsene ist kostenlos. Es gibt sie in vielen Städten.",
@@ -4538,7 +4559,8 @@
    "de": "Hier fehlt noch Ihre Unterschrift.",
    "en": "Your signature is still missing here.",
    "say": {"de": "Oh, Entschuldigung. Wo soll ich unterschreiben?", "en": "Oh, sorry. Where should I sign?"},
-   "fits": ["buergeramt", "jobcenter", "auslaenderbehoerde", "arzt", "kita", "vermieter", "bank"]
+   "fits": ["buergeramt", "jobcenter", "auslaenderbehoerde", "arzt", "kita", "vermieter", "bank"],
+   "not_for": ["vermieter.heizung", "vermieter.besichtigung", "bank.frage_konto", "kita.eingewoehnung", "kita.wie_es_geht"]
   },
   {
    "id": "kollegin",
@@ -4560,7 +4582,8 @@
     "brief_unterlagen",
     "brief_zahlung",
     "brief_bescheid"
-   ]
+   ],
+   "not_for": ["kita.wie_es_geht"]
   },
   {
    "id": "system",
@@ -4636,7 +4659,7 @@
   }
  ],
  "heard_words": {
-  "common": "ich du er sie es wir ihr mich mir dich dir ihn ihm ihnen uns euch man sich selbst der die das den dem des ein eine einen einem einer eines mein meine meinen meinem meiner meines unser unsere unseren unserem unserer ihre ihren ihrem ihrer ihres sein seine seinen seinem seiner dieser diese dieses diesen diesem in im ins an am auf aus bei beim mit von vom zu zum zur für wegen um über dass ob als und oder aber denn weil wenn da hier dann damit dazu dafür davon darüber daran ja bitte auch mal gern gerne leider doch so sehr nur jetzt eigentlich vielleicht einmal also noch gleich heute gestern bisschen kurz genau eben halt gerade wirklich ganz ungefähr okay ok gut nun ach oh ah äh ähm hm na tja hallo entschuldigung danke dank vielen guten tag abend grüß gott moment habe hab haben hat hätte hätten bin ist sind war wäre werde wird werden wurde würde würden kann können könnte könnten möchte möchten will wollte wollen muss müssen müsste darf dürfte dürfen soll sollte sollen etwas alles mehr frau herr herrn doktor eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf halb uhr montag dienstag mittwoch donnerstag freitag samstag sonntag januar februar märz april mai juni juli august september oktober november dezember erste ersten erster zweite zweiten zweiter zweites dritte dritten vierte vierten fünfte fünften sechste sechsten siebte siebten achte achten neunte neunten zehnte zehnten elfte elften zwölfte zwölften kita kindergarten bank filiale praxis amt haus *straße *allee *gasse",
+  "common": "ich du er sie es wir ihr mich mir dich dir ihn ihm ihnen uns euch man sich selbst der die das den dem des ein eine einen einem einer eines mein meine meinen meinem meiner meines unser unsere unseren unserem unserer ihre ihren ihrem ihrer ihres sein seine seinen seinem seiner dieser diese dieses diesen diesem in im ins an am auf aus bei beim mit von vom zu zum zur für wegen um über dass ob als und oder aber denn weil wenn da hier dann damit dazu dafür davon darüber daran ja bitte auch mal gern gerne leider doch so sehr nur jetzt eigentlich vielleicht einmal also noch gleich heute gestern bisschen kurz genau eben halt gerade wirklich ganz ungefähr okay ok gut nun ach oh ah äh ähm hm na tja hallo entschuldigung danke dank vielen guten tag abend grüß gott moment habe hab haben hat hätte hätten bin ist sind war wäre werde wird werden wurde würde würden kann können könnte könnten möchte möchten will wollte wollen muss müssen müsste darf dürfte dürfen soll sollte sollen etwas alles mehr frau herr herrn doktor eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf halb uhr montag dienstag mittwoch donnerstag freitag samstag sonntag januar februar märz april mai juni juli august september oktober november dezember erste ersten erster zweite zweiten zweiter zweites dritte dritten vierte vierten fünfte fünften sechste sechsten siebte siebten achte achten neunte neunten zehnte zehnten elfte elften zwölfte zwölften kita kindergarten bank filiale praxis amt haus *straße *allee *gasse aktenzeichen",
   "papiere": "unterlagen/papier/dokument/formular/nachweis",
   "job": "arbeit/job/stelle/beruf",
   "chef": "chef/arbeitgeber/firma/betrieb",
@@ -4844,10 +4867,11 @@
   ],
   "Mir geht es gut.": [
    ".geht/gehts/fühl/läuft gut./super/prima/bestens/besser/okay/ok./gesund/wohl/fit/ordnung/wunderbar -ihnen",
-   "kein/keine beschwerden/schmerz/problem/krankheit",
+   "kein/keine beschwerden/schmerz/krankheit",
+   "keine probleme",
    "nichts fehlt/weh/schlimm",
    ".bin. gesund/fit/zufrieden/top",
-   ".alles gut./okay/ok./ordnung/bestens/super/prima/normal",
+   ".alles gut./okay/ok./ordnung/bestens/super/prima/normal -wir -dann",
    "+ zurzeit gerade eigentlich soweit alles beschwerden schmerzen richtig wieder probleme sonst ganz"
   ],
   "Wann ist der nächste Check-up?": [
@@ -4872,7 +4896,7 @@
    ".packung/schachtel/name./verpackung/zettel steht/ist./heißt … -wie. -mein_name",
    ".brauch wieder/noch/mein … -rezept -termin -zeit -hilfe -krank -nummer -überweisung",
    ".medikament/tablette/mittel/tropfen/spray geht_um/das_ist/das_sind … -neu. -für_ -gegen",
-   "+ zurzeit täglich morgens abends jeden seit langem packung name schachtel medikament tablette steht hier drauf jahr monat woche tag. tagen tage lange schon"
+   "+ zurzeit täglich morgens abends jeden seit langem packung name schachtel medikament tablette steht hier drauf jahr monat woche tag. tagen tage lange schon vor. nach früh morgen abend mittag nacht essen. frühstück milligramm mg. stück halbe"
   ],
   "Kann ich gleich in die Apotheke gehen?": [
    "?*apotheke gleich/sofort/direkt/jetzt/heute/schon/danach/geh/hol/abhol -wo. -morgen -zahl -kost -war. -ohne -offen -geöffnet -hat_die -gehen_sie -können_sie -für_mich -waren_sie",
@@ -5210,7 +5234,7 @@
    "schwarz_auf_weiß hätt/möcht/können_sie/geb/hab",
    "?das./es. schick können_sie/könnten_sie/würden_sie mir./uns. -@nochmal -unterlagen -geld -soll_ich",
    "bestätigung schick/geb/möcht/hätt/brauch/bekomm mir./ich. -schon -ihnen -brauchen_sie",
-   "+ per. e. mail brief noch auch schicken bestätigen dazu geben post bekommen zuschicken einmal alles"
+   "+ per. e. mail brief noch auch schicken bestätigen dazu geben post bekommen zuschicken einmal alles antwort entscheidung verlängerung fristverlängerung"
   ],
   "Ich habe die Unterlagen schon geschickt.": [
    ".hab/wurd/sind/ist. geschickt/abgeschickt/gesendet/gesandt/gemailt/abgegeben/eingereicht/gebracht/eingeworfen/losgeschickt/verschickt/gefaxt/hochgeladen -sie_haben",
@@ -5396,7 +5420,7 @@
   ],
   "Können Sie das bitte wiederholen?": [
    "wiederhol können_sie/könnten_sie/bitte/würden_sie/kann -ich_wiederhol",
-   "noch_einmal/nochmal/noch_mal/einmal_noch bitte/sag/sprech/können_sie/könnten_sie -schick -komm",
+   "noch_einmal/nochmal/noch_mal/einmal_noch bitte/sag/sprech/können_sie/könnten_sie -schick -komm -ich_sage -sage_ich -ich_sag. -soll_ich",
    "nicht verstanden/versteh/gehört/mitbekommen",
    "wie_bitte",
    "+ langsam leider satz wort richtig ganz alles bitte"

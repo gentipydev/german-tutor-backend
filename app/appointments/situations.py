@@ -37,6 +37,7 @@ class Checked:
     source: str  # who says so
     url: str
     read: date
+    tip: bool = False  # only for the learner: nothing the person he plays would say
 
 
 @dataclass(frozen=True)
@@ -121,7 +122,8 @@ def _both(d: dict | None) -> Example | None:
 
 
 def _checked(d: dict) -> Checked:
-    return Checked(d["de"], d["en"], d["source"], d["url"], date.fromisoformat(d["read"]))
+    return Checked(d["de"], d["en"], d["source"], d["url"], date.fromisoformat(d["read"]),
+                   d.get("tip", False))
 
 
 _PAPERS = {id: _checked(d) for id, d in _TEXTS["papers"].items()}

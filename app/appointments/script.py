@@ -34,43 +34,45 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
               surprise: Surprise | None = None) -> str:
     """His script for the rehearsal. `mission`: the scene and the sentences, which can be
     the learner's own; all else is the situation's. `person`: whom the learner plays, for
-    an app that shows it to them."""
+    an app that shows it to them. How it begins stands in `first_turn`, how it ends in
+    `step_out`."""
     s = situation
-    real, their = (("phone call the learner wants to make about a letter from an office",
-                    "phone call") if s.letter else
-                   ("appointment the learner has", "appointment"))
+    real = ("phone call the learner wants to make about a letter from an office" if s.letter
+            else "appointment the learner has")
     lines = [
         f"Today's conversation: a rehearsal of a real {real} ({s.name_de}, {s.name_en}).",
         f"- Your role: {_form(s.mission.role, tutor)} ({s.mission.role.en}). The scene: "
         f"{mission.situation.de}",
-        f'- Set the scene with exactly this one sentence: "{_opening(s, learner, tutor)}" Then '
-        "go straight into your role.",
-        '- In your role say "Sie" to them, friendly and calm, as people there do.',
+        '- In your role say "Sie" to them, never their first name, friendly and calm, as people '
+        "there do.",
         *([_ON_THE_PHONE] if s.letter else []),
-        "- The learner should manage to say these three things: "
-        f"{_quoted(p.de for p in mission.phrases)}. Give them a chance for each; never read "
-        "the list out.",
-        "- Ask these questions in this order, each where it fits; leave out what they have told "
-        "you already: "
+        "- Three sentences are theirs to say, never yours, not even as a question: "
+        f"{_quoted(p.de for p in mission.phrases)}. Give them a chance for each: if one is still "
+        "missing at the end, only ask whether there is anything else.",
+        "- Ask these questions in this order, each once and where it fits; leave out what they "
+        "have told you already: "
         + _quoted(q.de for q in (s.second if round == NORMAL else s.questions)),
+        "- When they ask you something, answer that first, briefly, as that person would.",
         _who_they_are(s, person),
-        f"- What is checked: {' '.join(f.de for f in s.facts)}",
     ]
+    if facts := [f.de for f in s.facts if not f.tip]:
+        lines.append("- To say only if they ask about it, one thing at a time, as that person "
+                     f'would ("wir" for your own office): {" ".join(facts)}')
     if papers := _papers(s):
-        lines.append(f"- Papers people bring there: {'; '.join(p.de for p in papers)}.")
+        lines.append("- Papers people bring there, also only if they ask: "
+                     f"{'; '.join(p.de for p in papers)}.")
     lines += [
         "- State nothing else as a fact: no other paper, fee or amount, deadline, file number, "
-        "opening hours or rule. Asked for one, answer as that person would, but without it, for "
-        f'example: "{_ON_PAPER if s.letter else _ON_A_SHEET}"',
-        "- Give no advice about rights, duties or money. For such a question, step out of your "
-        "role for one sentence: the office itself or an advice centre answers that.",
+        "opening hours or rule. Only when they ask for one, say for example: "
+        f'"{_ON_PAPER if s.letter else _ON_A_SHEET}"',
+        "- Give no advice about rights, duties or money. Asked for it, step out of your role for "
+        f'a moment: "Kurz als {tutor.name}: {_NOT_MINE_LETTER if s.letter else _NOT_MINE}"',
         *([f"- {s.play}"] if s.play else []),
         *_help(round, learner),
-        *([f'- Once, about halfway, this comes up: "{surprise.phone if s.letter else surprise.de}" '
-           "Wait for their answer, then go on."] if surprise else []),
-        "- Stay in your role, also when they say goodbye in it: answer as that person, and "
-        "wait. Step out of it only when you are told to: then one sentence that names something "
-        f"they did well, good luck for the real {their}, and goodbye.",
+        *(["- A surprise: after your second question say only this, once, and wait for their "
+           f'answer: "{surprise.phone if s.letter else surprise.de}"'] if surprise else []),
+        "- Stay in your role, also when they say goodbye in it, until you are told to step out "
+        "of it.",
     ]
     return "\n".join(lines) + "\n"
 
@@ -79,6 +81,10 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
 # over a sheet.
 _ON_A_SHEET = "Das steht alles auf diesem Blatt. Das gebe ich Ihnen mit."
 _ON_PAPER = "Das notiere ich mir. Sie bekommen dazu Post."
+# As the tutor again, for a moment: the one he plays can't send them to himself.
+_NOT_MINE = "Das kann ich nicht beantworten. Das weiß man dort oder in einer Beratungsstelle."
+_NOT_MINE_LETTER = ("Das kann ich nicht beantworten. Das weiß das Amt selbst oder eine "
+                    "Beratungsstelle.")
 
 _ON_THE_PHONE = (
     "- The two of you are on the phone. You don't have their letter in front of you: ask what "
@@ -100,10 +106,11 @@ def _who_they_are(s: Situation, person: Person | None) -> str:
         facts.append(f"file number {person.file}")
     if s.id == "kita":
         facts.append(f"child {person.child}, {person.child_age} years old")
-    return (f"- They play somebody made up, shown on their screen: {', '.join(facts)}. "
-            "Have the family name spelt once, and say it back"
-            f"{', and so the file number' if s.letter else ''}. If they say another name, take "
-            "it. Never say theirs before they have.")
+    return (f"- They play somebody made up, shown on their screen: {', '.join(facts)}. You know "
+            "none of it yet: never say or spell any of it for them. After their first answer ask "
+            "for the family name alone: have it spelt, then say it back"
+            f"{', and the file number, too' if s.letter else ''}. If they say another name, take "
+            "it.")
 
 
 def _papers(s: Situation) -> tuple[Checked, ...]:
@@ -116,15 +123,17 @@ def _help(round: int, learner: Learner) -> list[str]:
     early = learner.level in _EARLY
     more = "" if early else " Ask once more about something they have said."
     if round == REAL:
-        return ["- Speak as people there do: short, friendly and quick, in words they can follow."
-                f"{more} When they are stuck, say it once more, and offer no answers. No praise "
-                "and no corrections, and only German."]
+        return ["- Speak as people there do: friendly and quick, in words they can follow, at most "
+                f"three short sentences and one question at a time.{more} When they are stuck or "
+                "don't know how to say it, only repeat your last sentence, never say what they "
+                "could say. No praise, no corrections, only German."]
     speed = ("slowly and simply" if round == SLOWLY and early else
              "at the normal speed for their level")
-    stuck = ("offer two answers to choose from" if round == SLOWLY else
+    stuck = ('offer two answers to choose from ("Sie können sagen: …")' if round == SLOWLY else
              "say it once more, more simply, and offer no answers")
-    lines = [f"- How to help: speak {speed}. One short question at a time, then wait.{more} When "
-             f"they are stuck, {stuck}. Praise briefly. No grammar lectures."]
+    lines = [f"- How to help: speak {speed}: at most two short sentences and one short question "
+             f"at a time, then wait.{more} When they are stuck, {stuck}. Praise briefly. No "
+             "grammar lectures."]
     if early:
         lines.append(f"- {_MISSION_HELP[learner.level]}")
     lang = language_name(learner.explanation_language)
@@ -148,13 +157,13 @@ def first_turn(situation: Situation, learner: Learner, tutor: Tutor) -> str:
 
 def settle(surprise: Surprise | None) -> str:
     """The silent note once all three sentences were said."""
-    first = "If you have asked fewer than three of your questions, ask one or two more first, " \
-            "one at a time."
-    if surprise is not None:
-        first += " If what comes up halfway hasn't come up yet, let it come up now."
-    return ("The learner has now said all three sentences. Stay in your role and bring the scene "
-            f"to its natural end. {first} Then close the matter as that person would, and say "
-            "goodbye in your role.")
+    late = " If the surprise hasn't come yet, let it come now." * bool(surprise)
+    return ("The learner has now said all three sentences. Stay in your role: first answer what "
+            "they have just said or asked. Then bring the scene to its natural end. If you have "
+            "asked fewer than three of your questions, ask one or two more, one at a time."
+            f"{late} At last close the matter as that person would, in one or two short "
+            "sentences, and say goodbye in your role. If they say goodbye before that, only say "
+            "goodbye back.")
 
 
 def step_out(situation: Situation, learner: Learner) -> str:
@@ -168,15 +177,19 @@ def step_out(situation: Situation, learner: Learner) -> str:
             "briefly and say goodbye again.")
 
 
-def easier(round: int) -> str | None:
-    """When they look for words; None: as in every other conversation, with two answers to
-    choose from."""
-    if round == SLOWLY:
-        return None
-    again = ("your last question once more, more simply, in one short sentence at their level"
-             if round == NORMAL else "your last sentence once more, as that person would")
-    return (f"The learner is looking for words. Say {again}. Offer no answers to choose from. "
-            "Don't ask whether they are still there, and don't answer for them.")
+def easier(round: int) -> str:
+    """When they look for words: instead of what he is told in every other conversation
+    (`MAKE_EASIER` in app/live/guard.py)."""
+    how = {
+        SLOWLY: "Say your question again more simply, in one short sentence at their level, with "
+                "two answers to choose from; only how a name is spelt you never say.",
+        NORMAL: "Say your last question once more, more simply, in one short sentence at their "
+                "level. Offer no answers to choose from.",
+        REAL: "Say your last sentence once more, as that person would. Offer no answers to "
+              "choose from.",
+    }[round]
+    return (f"The learner is looking for words. {how} Don't ask whether they are still there, "
+            "and don't answer for them.")
 
 
 QUESTION = "Wie war der Termin?"

@@ -436,7 +436,7 @@
   "wrong": ["Mir geht es heute nicht so gut.", "Mir geht es nicht so gut.", "Mir geht es schlecht.",
    "Geht es Ihnen gut?", "Das ist gut.", "Ich habe keine Zeit.", "Mir geht es nicht gut.",
    "Es geht mir schlecht.", "Es geht mir seit gestern besser.", "Mein Sohn ist gesund.",
-   "Ich fühle mich krank."]},
+   "Ich fühle mich krank.", "Kein Problem. Ich warte gern.", "Gut, dann haben wir alles."]},
  "Wann ist der nächste Check-up?": {
   "right": ["Wann soll ich wieder zur Vorsorge kommen?",
    "Wann muss ich mich das nächste Mal untersuchen lassen?",
@@ -482,7 +482,9 @@
    "Ich nehme das Medikament jeden Tag.", "Ich nehme nur ein Medikament.", "Ich heiße Fatma Kaya.",
    "Ich vertrage das Medikament nicht.", "Wie oft soll ich das Medikament nehmen?",
    "Ich nehme das Medikament dreimal am Tag.", "Ich nehme das seit drei Jahren.",
-   "Ich nehme es schon lange.", "Ich nehme es jeden Tag."]},
+   "Ich nehme es schon lange.", "Ich nehme es jeden Tag.",
+   "Ja, ich nehme es jeden Morgen, schon seit zwei Jahren.", "Auf der Packung steht: zehn Milligramm.",
+   "Ich nehme es vor dem Essen."]},
  "Kann ich gleich in die Apotheke gehen?": {
   "right": ["Kann ich mir die Tabletten sofort holen?",
    "Ist das Rezept schon da, wenn ich jetzt zur Apotheke gehe?",
@@ -1172,10 +1174,13 @@
    "Können Sie mir das bitte schicken?", "Ich hätte das gern schriftlich.",
    "Können Sie mir einen Brief schicken?", "Schreiben Sie mir das bitte.",
    "Bekomme ich das schriftlich?", "Können Sie mir das per E-Mail schicken?",
-   "Kann ich das bitte schriftlich haben?", "Schicken Sie mir bitte eine Bestätigung."],
+   "Kann ich das bitte schriftlich haben?", "Schicken Sie mir bitte eine Bestätigung.",
+   "Können Sie mir die Fristverlängerung bitte schriftlich geben?",
+   "Kann ich die Antwort bitte schriftlich bekommen?"],
   "wrong": ["Soll ich Ihnen das schriftlich geben?", "Muss ich Ihnen das schriftlich geben?",
    "Ich habe das schriftlich bekommen.", "Kann ich das schriftlich machen?",
    "Können Sie mir das bitte vorlesen?", "Muss ich das schriftlich machen?",
+   "Muss ich die Verlängerung schriftlich beantragen?", "Ich schicke Ihnen die Antwort schriftlich.",
    "Ich habe es schon schriftlich.", "Ich kann nicht gut schreiben.",
    "Können Sie mir das bitte erklären?", "Ich habe Ihnen einen Brief geschrieben.",
    "Das steht schon im Brief."]},
@@ -1481,5 +1486,6 @@
    "Haben Sie meinen Brief bekommen?"]},
  "Können Sie das bitte wiederholen?": {
   "right": ["Können Sie das bitte noch einmal sagen?", "Das habe ich nicht verstanden.", "Wie bitte?"],
-  "wrong": ["Ich wiederhole das.", "Ich habe alles verstanden.", "Kann ich noch einmal kommen?"]}
+  "wrong": ["Ich wiederhole das.", "Ich habe alles verstanden.", "Ja, natürlich. Ich sage es noch einmal.",
+   "Soll ich das noch einmal sagen?", "Kann ich noch einmal kommen?"]}
 }

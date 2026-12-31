@@ -13,6 +13,7 @@ from uuid import uuid4
 
 import pytest
 
+from app.appointments import situations
 from app.appointments.heard import clauses, is_asked, is_heard, is_known
 from app.appointments.kept import result_kept
 from app.appointments.said import is_said, says
@@ -191,6 +192,15 @@ def test_a_word_that_is_not_known_can_change_it_all():
     assert not is_heard(known, ["Wann bekomme ich die PIN für die Karte?"])
 
 
+@pytest.mark.parametrize("sentence", [p.de for s in ALL if s.letter for p in s.mission.phrases
+                                      if "…" not in p.de])
+def test_on_the_phone_the_file_number_may_stand_in_any_sentence(sentence):
+    said, end = sentence[:-1], sentence[-1]
+    assert is_said(sentence, [f"{said} mit dem Aktenzeichen 27-418{end}"])
+    assert is_said(sentence, [f"Mein Aktenzeichen ist 27-418. {sentence}"])
+    assert not is_said(sentence, ["Mein Aktenzeichen ist 27-418."])
+
+
 def test_what_they_fill_in_may_be_any_word():
     known = "Das Medikament heißt …"
     assert is_heard(known, ["Es heißt Xarelto."])
@@ -239,6 +249,18 @@ def test_each_sentence_counts_as_it_is_and_alone():
             kept = result_kept(uuid4(), situation, situation.mission, [_filled_in(phrase.de)], 70,
                                round=1, over=False)
             assert kept["used"] == [n], (situation.id, phrase.de)
+
+
+def test_our_own_answer_to_a_surprise_is_none_of_the_sentences():
+    """"Kein Problem. Ich warte gern." once was "Mir geht es gut." """
+    texts = json.loads((Path(situations.__file__).parent / "reasons.json").read_text("utf-8"))
+    answers = [_filled_in(s[key]["de"]) for s in texts["surprises"]
+               for key in ("say", "say_phone") if key in s]
+    assert len(answers) == 9
+    for situation in ALL:
+        for phrase in situation.mission.phrases:
+            for answer in answers:
+                assert not is_said(phrase.de, [answer]), (situation.id, phrase.de, answer)
 
 
 def test_what_was_said_apart_is_no_sentence():
