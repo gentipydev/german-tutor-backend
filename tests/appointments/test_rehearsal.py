@@ -2,6 +2,7 @@
 deleted, rehearsed with the tutor, and asked about once afterwards."""
 
 import asyncio
+import itertools
 import json
 import re
 from dataclasses import replace
@@ -555,9 +556,15 @@ def test_what_he_is_told_about_every_reason(s):
     assert "When they ask or want something, react to that first" in text
     assert "theirs to say, never yours, not even as a question" in text
     assert s.letter or "their letter" not in text  # (whoever is there has none)
-    # The papers, but not where the office decides case by case what it needs.
+    # The papers, but not where the office decides case by case what it needs, nor in an
+    # interview: "Bringen Sie bitte die Einladung mit" comes too late there.
     named_there = all(p.de in text for p in s.papers) and "Papers people bring" in text
-    assert named_there is (not s.letter and "Name no paper" not in s.play and bool(s.papers))
+    assert named_there is (not s.letter and s.id != "vorstellungsgespraech"
+                           and "Name no paper" not in s.play and bool(s.papers))
+    # On the phone they may ask where to send what is missing: the address is no secret.
+    assert ('"Die Adresse steht in unserem Brief."' in text) is s.letter
+    # At the doctor's, the reception too, danger to life ends the game.
+    assert ("stop playing and name 112" in text) is (s.id == "arzt")
     # He begins as people there do, not with "what can I do for you?" to an applicant.
     assert f'"{s.first_words.de}"' in text and "ask what you can do for them" not in text
 
@@ -623,12 +630,25 @@ def test_the_second_round_asks_in_another_order(s):
 def test_there_is_a_surprise_for_each_and_his_script_holds_none(s):
     """The guard brings it in between, once (test_scene_end.py)."""
     assert any(x.is_for(s) for x in SURPRISES)
-    for x in SURPRISES:
-        said, told = x.phone if s.letter else x.de, surprising(x, s)
+    for x, tutor in itertools.product(SURPRISES, (NICO, EMMA)):
+        both, told = x.phone if s.letter else x.de, surprising(x, s, tutor)
+        said = both.m if tutor is NICO else both.f
         assert f'exactly this and nothing else: "{said}"' in told
         assert "if they say goodbye, or if somebody may really be in danger" in told
-        assert told.endswith(x.then or "answer that first.")
+        assert told.endswith(x.then or "go on where you were.")
         assert not any(said in script(s, round=r) for r in ROUNDS)
+
+
+def test_the_colleague_who_takes_over_has_his_voice():
+    """With Nico it is a man, and he says hello, so nobody wonders who is speaking now."""
+    colleague = next(x for x in SURPRISES if "Kollegin" in x.de.f)
+    for s, words in ((BY_ID["bank"], colleague.de), (BY_ID["brief_zahlung"], colleague.phone)):
+        assert "meine Kollegin." in words.f and "mein Kollege." in words.m
+        for tutor in (NICO, EMMA):
+            assert "begin with “Guten Tag, ich helfe Ihnen jetzt weiter.”" in surprising(
+                colleague, s, tutor)
+    others = [x for x in SURPRISES if x is not colleague]
+    assert all(b.m == b.f for x in others for b in (x.de, x.phone))
 
 
 @pytest.mark.parametrize("round", ROUNDS)
@@ -639,7 +659,7 @@ def test_only_the_third_round_has_one(round):
     call = CallSpec(brought={extra.name: Found(to_play=a)}, round=round)
     scene = extra.play(Moment(Learner(id=MIA), History(), None, call, NICO, now), str(a.id)).scene
     last = [x for x in SURPRISES if x.is_for(bank)][-1]
-    assert scene.surprise == (surprising(last, bank) if round == REAL else None)
+    assert scene.surprise == (surprising(last, bank, NICO) if round == REAL else None)
 
 
 @each
@@ -648,7 +668,7 @@ def test_he_has_the_invented_name_spelt(s):
         text = script(s, person=p)
         assert f"{p.first} {p.family}, born {p.born}, {p.address}, phone {p.phone}" in text
         assert "After their first answer ask for the family name alone: have it spelt" in text
-        assert "never say or spell any of it for them" in text
+        assert "never say or spell it for them" in text
         assert "If they say another name, take it" in text
         # The number on their letter is that person's; a place has none of it.
         assert (f"file number {p.file}" in text) is s.letter

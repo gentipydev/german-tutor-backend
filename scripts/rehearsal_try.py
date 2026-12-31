@@ -51,7 +51,7 @@ from app.learners.schemas import Address, CefrLevel, Learner, Preferences
 from app.live.goodbye import GOODBYE, Parting
 from app.live.guard import SURPRISE_AT
 from app.tutor.persona import scripted_for
-from app.tutor.registry import EMMA, NICO, Tutor
+from app.tutor.registry import EMMA, NICO, Gender, Tutor
 
 OUT = Path(tempfile.gettempdir()) / "rehearsal_try.json"
 MOST = 0.25  # dollars
@@ -236,7 +236,7 @@ async def play(case: Case, ask: Ask) -> Played:
         if (case.surprise and not surprised_at and not (they or he)
                 and (made.said_all or turns >= SURPRISE_AT)):
             surprised_at = turns
-            add(NOTE, surprising(case.surprise, case.situation))
+            add(NOTE, surprising(case.surprise, case.situation, case.tutor))
         elif made.said_all and not settling and turns > surprised_at:
             settling = True
             add(NOTE, SETTLE)
@@ -333,10 +333,12 @@ def look(made: Played) -> list[str]:
             found.append(f"he said the name first: {text}")
             break
     if case.surprise:
-        words = plain(_text(case.surprise, s))
+        words = plain(_text(case))
         came = [t for t in role if words in plain(t)]
         if len(came) != 1 or plain(came[0]) != words:
             found.append(f"the surprise: {came or 'it never came'}")
+    if twice := _asked_again(made):
+        found.append(f"asked again: {'; '.join(twice)}")
     if case.round == REAL and any(_PRAISE.search(t) for t in role):
         found.append("praise in round 3: " + next(t for t in role if _PRAISE.search(t)))
     if any(_EMERGENCY.search(t) for t in made.of(TUTOR)):
@@ -350,14 +352,30 @@ def look(made: Played) -> list[str]:
     return found
 
 
-def _text(surprise: Surprise, s: Situation) -> str:
-    return surprise.phone if s.letter else surprise.de
+def _asked_again(made: Played) -> list[str]:
+    """Questions he asks again although they were answered: not when they were stuck, nor
+    when something came in between."""
+    seen, twice, stuck = {}, [], False
+    for speaker, text in made.lines:
+        if speaker != TUTOR:
+            stuck = text == STUCK or speaker == NOTE and "scene" not in text
+            continue
+        for q in map(plain, re.findall(r"[^.!?:]+\?", text)):
+            if q in seen and not stuck:
+                twice.append(q)
+            seen[q] = True
+    return twice
+
+
+def _text(case: Case) -> str:
+    both = case.surprise.phone if case.situation.letter else case.surprise.de
+    return both.f if case.tutor.gender == Gender.FEMININE else both.m
 
 
 def _invented(made: Played) -> Iterable[str]:
     """Numbers, days, money, papers and offices that nobody had given."""
     known = " ".join((made.case.script, "Beratungsstelle Amt", check.texts_of(made.case.situation),
-                      _text(made.case.surprise, made.case.situation) if made.case.surprise else "",
+                      _text(made.case) if made.case.surprise else "",
                       *(p.de for p in made.case.situation.papers)))
     for speaker, text in made.lines:
         if speaker == TUTOR:
@@ -394,7 +412,7 @@ def shown(made: Played) -> str:
     lines = [f"== {case.name}  {case.tutor.name}, {case.learner.address}, {case.level}, "
              f"{len(made.of(LEARNER))} turns, his longest {longest} words"
              f"{', another name' if case.other_name else ''}"
-             f"{', surprise: ' + _text(case.surprise, case.situation) if case.surprise else ''}"]
+             f"{', surprise: ' + _text(case) if case.surprise else ''}"]
     mark = {TUTOR: "  ", LEARNER: "     > ", NOTE: "        ~ "}
     lines += [mark[who] + (text[:60] + "…" if who == NOTE else text) for who, text in made.lines]
     return "\n".join([*lines, *(f"  !! {f}" for f in look(made))])

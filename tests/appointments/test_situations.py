@@ -204,7 +204,9 @@ def test_each_reason_has_a_surprise_and_none_names_a_paper():
     for s in ALL:
         assert sum(x.is_for(s) for x in SURPRISES) >= 2, _name(s)
     for x in SURPRISES:
-        assert not re.search(r"ausweis|bescheinigung|unterlagen|frist|gebühr", x.de, re.IGNORECASE)
-        assert not _DU.search(x.de) and set(x.fits) <= set(BY_ID)
+        for de in (x.de.m, x.de.f, x.phone.m, x.phone.f):
+            assert not re.search(r"ausweis|bescheinigung|unterlagen|frist|gebühr", de, re.IGNORECASE)
+            assert not _DU.search(de)
+        assert set(x.fits) <= set(BY_ID)
         for reason in x.not_for:
             assert named(*reason.split(".")) is not None

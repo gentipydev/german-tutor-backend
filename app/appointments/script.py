@@ -47,7 +47,7 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         *([_ON_THE_PHONE] if s.letter else []),
         "- Three sentences are theirs to say, never yours, not even as a question: "
         f"{_quoted(p.de for p in mission.phrases)}. Give them a chance for each: if one is still "
-        "missing at the end, only ask whether there is anything else.",
+        'missing at the end, only ask "Gibt es sonst noch etwas?"',
         "- Ask these questions in this order and in these words, each once and where it fits; "
         "leave out what they have told you already: "
         + _quoted(q.de for q in (s.second if round == NORMAL else s.questions)),
@@ -92,7 +92,8 @@ def _not_mine(s: Situation, learner: Learner) -> str:
 
 _ON_THE_PHONE = (
     "- The two of you are on the phone. You don't have their letter in front of you: ask what "
-    "it says, and never tell them what it says.")
+    "it says, and never tell them what it says. If they ask where to go or where to send "
+    'something: "Die Adresse steht in unserem Brief."')
 
 
 def _quoted(texts: Iterable[str]) -> str:
@@ -111,15 +112,17 @@ def _who_they_are(s: Situation, person: Person | None) -> str:
     if s.id == "kita":
         facts.append(f"child {person.child}, {person.child_age} years old")
     return (f"- They play somebody made up, shown on their screen: {', '.join(facts)}. You know "
-            "none of it yet: never say or spell any of it for them. After their first answer ask "
+            "none of it yet: never say or spell it for them. After their first answer ask "
             "for the family name alone: have it spelt, then say it back"
             f"{', and the file number, too' if s.letter else ''}. If they say another name, take "
             "it.")
 
 
 def _papers(s: Situation) -> tuple[Checked, ...]:
-    """Those he may name: on the phone, and where an office decides case by case, none."""
-    return () if s.letter or "Name no paper" in s.play else s.papers
+    """Those he may name: none on the phone, nor where an office decides case by case, nor at an
+    interview, where they have them with them."""
+    none = s.letter or s.id == "vorstellungsgespraech" or "Name no paper" in s.play
+    return () if none else s.papers
 
 
 def _help(round: int, learner: Learner) -> list[str]:
@@ -160,23 +163,24 @@ def first_turn(situation: Situation, learner: Learner, tutor: Tutor) -> str:
 # ---- What the guard tells him on the way and at the end (app/live/guard.py)
 
 
-def surprising(surprise: Surprise, situation: Situation) -> str:
+def surprising(surprise: Surprise, situation: Situation, tutor: Tutor) -> str:
     """The silent note with which the third round's surprise comes in between, once."""
-    words = surprise.phone if situation.letter else surprise.de
+    words = _form(surprise.phone if situation.letter else surprise.de, tutor)
     return ("Now something comes in between, only this once. Whatever they have just said, your "
             f'whole next turn is exactly this and nothing else: "{words}" (Leave it out only if '
             "they say goodbye, or if somebody may really be in danger.) Then wait for their "
-            "answer. After that go on where you were; if they had asked you something, answer "
-            f"that first. {surprise.then}").rstrip()
+            "answer. After that first answer what they had asked you before it, if you haven't "
+            f"yet, and go on where you were. {surprise.then}").rstrip()
 
 
 # The silent note once all three sentences were said.
 SETTLE = (
     "The learner has now said all three sentences. Stay in your role: first answer what they "
-    "have just said or asked. Then bring the scene to its natural end. If you have asked fewer "
-    "than three of your questions, ask one or two more, one at a time. At last close the matter "
-    "as that person would, in one or two short sentences, and say goodbye in your role. If they "
-    "say goodbye before that, only say goodbye back.")
+    "have just said or asked, and what they asked before that, if you haven't yet. Then bring "
+    "the scene to its natural end. If you have asked fewer than three of your questions, ask one "
+    "or two more, one at a time, but none whose answer you know already. At last close the "
+    "matter as that person would, in one or two short sentences, and say goodbye in your role. "
+    "If they say goodbye before that, only say goodbye back.")
 
 
 def step_out(situation: Situation, learner: Learner) -> str:

@@ -103,10 +103,11 @@ class Person:
 
 @dataclass(frozen=True)
 class Surprise:
-    """What can come in between, as it does there: it names no paper and no rule."""
+    """What can come in between, as it does there: it names no paper and no rule. Both forms:
+    the colleague who takes over speaks with the tutor's voice."""
 
-    de: str
-    phone: str  # the same on the phone
+    de: BothForms
+    phone: BothForms  # the same on the phone
     fits: tuple[str, ...]
     not_for: tuple[str, ...]  # reasons: "bank.karte_verloren"
     then: str = ""  # how he goes on after it
@@ -158,6 +159,13 @@ def _version(place: dict, r: dict, matters: list[tuple[str, str]]) -> Situation:
         matters=tuple(matters), play=r.get("play", ""))
 
 
+def _surprise(s: dict) -> Surprise:
+    said, phone, his = s["de"], s.get("phone", s)["de"], s.get("m", {})
+    return Surprise(BothForms(m=his.get("de", said), f=said),
+                    BothForms(m=his.get("phone", phone), f=phone),
+                    tuple(s["fits"]), tuple(s.get("not_for", ())), s.get("then", ""))
+
+
 def _matters(r: dict) -> list[tuple[str, str]]:
     m = r["matter"]
     return [(m["de"], m["en"]), *([(m["before"], m["en"])] if "before" in m else [])]
@@ -180,10 +188,7 @@ REASONS: dict[str, tuple[Situation, ...]] = {
     for p in (*_TEXTS["places"], *_TEXTS["letters"])}
 
 PEOPLE: tuple[Person, ...] = tuple(Person(**p) for p in _TEXTS["people"])
-SURPRISES: tuple[Surprise, ...] = tuple(
-    Surprise(s["de"], s.get("phone", s)["de"], tuple(s["fits"]), tuple(s.get("not_for", ())),
-             s.get("then", ""))
-    for s in _TEXTS["surprises"])
+SURPRISES: tuple[Surprise, ...] = tuple(map(_surprise, _TEXTS["surprises"]))
 
 # How a ready sentence is known when it is said in another way (app/appointments/heard.py).
 HEARD_WORDS: dict[str, str] = _TEXTS["heard_words"]

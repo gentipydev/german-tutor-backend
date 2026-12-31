@@ -111,7 +111,7 @@ class AppointmentsExtra(Extra):
         surprises = [s for s in SURPRISES if s.is_for(reason)] if round == REAL else []
         surprise = self._one_of(surprises) if surprises else None
         scene = Scene(all_said(mission), SETTLE, step_out(reason, m.learner), easier(round),
-                      surprising(surprise, reason) if surprise else None)
+                      surprising(surprise, reason, m.tutor) if surprise else None)
 
         def result(turns: list[str], seconds: float) -> dict:
             made = result_kept(a.id, a.situation, mission, turns, seconds, round=round,

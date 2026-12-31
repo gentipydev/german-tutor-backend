@@ -690,7 +690,7 @@
      "second": "13245",
      "papers": ["versichertenkarte", "medikamentenliste", "befunde"],
      "facts": ["aufschreiben", "wichtigstes_zuerst", "nachfragen"],
-     "play": "First you are at the reception, for the first of your five questions and whether they have been here before. Then say that the doctor is ready, ask the others as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig.” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: only if it doesn't get better. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
+     "play": "First you are at the reception, for your first question and whether they have been here before. Then say that the doctor is ready, ask the rest as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: only if it doesn't get better. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     },
     {
      "id": "kontrolle",
@@ -749,7 +749,7 @@
      "second": "23154",
      "papers": ["versichertenkarte", "impfpass", "medikamentenliste"],
      "facts": ["checkup_wann", "nuechtern", "checkup_was"],
-     "play": "First you are at the reception, for the first three of your five questions. Then say that the doctor is ready, ask the others as the doctor (they aren't ill), and then say “Ich untersuche Sie jetzt … So, fertig.” Name no illness and no medicine, and give no medical advice. For the next check-up name no day. If what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
+     "play": "First you are at the reception, for your first three questions. Then say that the doctor is ready, ask the rest as the doctor (they aren't ill), and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. For the next check-up name no day. If what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     },
     {
      "id": "rezept",
@@ -800,7 +800,7 @@
      "second": "34125",
      "papers": ["versichertenkarte", "packung"],
      "facts": ["erezept_karte", "erezept_druck", "erezept_familie"],
-     "play": "You are only at the reception, and nobody has to be ill. Name no medicine yourself and give no medical advice. If they ask whether they can go straight to the pharmacy: yes, as soon as the doctor has signed."
+     "play": "You are only at the reception, and nobody has to be ill. Name no medicine yourself and give no medical advice. If they ask whether they can go straight to the pharmacy: yes, as soon as the doctor has signed. If what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     }
    ],
    "general": {
@@ -850,7 +850,7 @@
     "second": "23145",
     "papers": ["versichertenkarte", "medikamentenliste", "befunde", "ueberweisung"],
     "facts": ["wichtigstes_zuerst", "fragen_aufschreiben", "nachfragen"],
-    "play": "First you are at the reception, for the first three of your five questions. Then say that the doctor is ready, ask the others as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig.” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: if they are ill, only if it doesn't get better; otherwise the reception will tell them. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
+    "play": "First you are at the reception, for your first three questions. Then say that the doctor is ready, ask the rest as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: if they are ill, only if it doesn't get better; otherwise the reception will tell them. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
    }
   },
   {
@@ -1427,7 +1427,7 @@
      "second": "21345",
      "papers": [],
      "facts": ["pin", "tan", "kontoauszug"],
-     "play": "Ask which payment or which word they mean, and explain the word in easy German. What a payment is, you can't see now: you look it up and write to them. Never ask for a PIN, a TAN or a password."
+     "play": "Ask which payment or which word they mean, and wait. A word you explain in easy German. What a payment is, you can't see now: once they have named it, you look it up and write to them. Never ask for a PIN, a TAN or a password."
     }
    ],
    "general": {
@@ -1533,7 +1533,7 @@
      "second": "31425",
      "papers": ["einladung", "bewerbung", "titel_arbeit", "bescheinigung_kueche"],
      "facts": ["gesundheitsamt", "probearbeiten", "wann_antwort"],
-     "play": "You may make up simple working hours, but name no wage. Never ask where they are from, or about religion, family, children or illnesses."
+     "play": "You may make up simple working hours, but name no wage. If they ask when they get an answer: soon, by phone or by e-mail. Never ask where they are from, or about religion, family, children or illnesses."
     },
     {
      "id": "pflege",
@@ -1596,7 +1596,7 @@
      "second": "31245",
      "papers": ["einladung", "bewerbung", "zertifikate", "titel_arbeit", "anerkennung"],
      "facts": ["anerkennung", "masern_krankenhaus", "wann_antwort"],
-     "play": "You may make up simple working hours, but name no wage. Never ask where they are from, or about religion, family, children or illnesses."
+     "play": "You may make up simple working hours, but name no wage. If they ask when they get an answer: soon, by phone or by e-mail. Never ask where they are from, or about religion, family, children or illnesses."
     },
     {
      "id": "buero",
@@ -1855,7 +1855,7 @@
      "second": "21435",
      "papers": ["brief", "stift_telefon"],
      "facts": ["beistand", "nummer115"],
-     "play": "Let them say the day and the time, and repeat both. If they ask for the room, make up a simple number. If they don't know where the office is: “Die Adresse steht in unserem Brief.”"
+     "play": "Let them say the day and the time, and repeat both. If they ask for the room, make up a simple number."
     },
     {
      "id": "mitbringen",
@@ -2377,7 +2377,7 @@
      "second": "34215",
      "papers": ["brief_zahlung", "beleg", "stift_telefon"],
      "facts": ["beleg", "nummer_ueberweisung"],
-     "play": "Name no amount, and never say whether the money has arrived: you will look, and they get an answer by post."
+     "play": "Name no amount, and never say whether the money has arrived: you will look, and they get an answer by post. If they offer to send the receipt, say yes, please, and don't ask for it any more."
     }
    ],
    "general": {
@@ -4019,7 +4019,8 @@
    "en": "The letter from the office says which papers it needs and by when.",
    "source": "Migrationsamt Bremen",
    "url": "https://www.service.bremen.de/dienstleistungen/aufenthaltserlaubnis-verlaengern-9926",
-   "read": "2026-12-30"
+   "read": "2026-12-30",
+   "tip": true
   },
   "uebersetzung": {
    "de": "Wenn ein Papier nicht auf Deutsch ist, kann die Behörde eine Übersetzung verlangen.",
@@ -4571,7 +4572,11 @@
     "de": "Das macht meine Kollegin. Einen Moment, ich verbinde Sie.",
     "en": "My colleague does that. One moment, I'll put you through."
    },
-   "then": "You are that colleague then: greet them in a few words, and ask nothing they have told already.",
+   "m": {
+    "de": "Das macht mein Kollege. Einen Moment, bitte.",
+    "phone": "Das macht mein Kollege. Einen Moment, ich verbinde Sie."
+   },
+   "then": "You are that colleague then: begin with “Guten Tag, ich helfe Ihnen jetzt weiter.”, and ask nothing they have told already.",
    "fits": [
     "buergeramt",
     "jobcenter",

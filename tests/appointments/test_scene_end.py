@@ -14,6 +14,7 @@ from app.learners.schemas import CefrLevel, Learner
 from app.live.call import Scene
 from app.live.guard import ASK_IDLE, MAKE_EASIER, close_now, wind_down
 from app.sessions.allowance import CallPlan
+from app.tutor.registry import NICO
 from tests.test_calls import _on_its_own_clock, _spoken
 
 CARD = named("bank", "karte_verloren")
@@ -216,16 +217,16 @@ def test_the_course_has_no_such_end(monkeypatch):
 
 # ---- What comes in between, in the third round ---------------------------------------
 
-PHONE = next(x for x in SURPRISES if x.is_for(CARD) and "Telefon" in x.de)
-RINGS = surprising(PHONE, CARD)
-HE_SAYS_IT, THEY_WAIT = ((31, 34, "tutor", PHONE.de), (36, 38, "learner", "Ja, natürlich."))
+PHONE = next(x for x in SURPRISES if x.is_for(CARD) and "Telefon" in x.de.m)
+RINGS = surprising(PHONE, CARD, NICO)
+HE_SAYS_IT, THEY_WAIT = ((31, 34, "tutor", PHONE.de.m), (36, 38, "learner", "Ja, natürlich."))
 
 
 def test_the_surprise_comes_with_their_fourth_turn(monkeypatch):
     """Left to him it was part of a question of his, or came three times."""
     talk = (*THEIRS[:3], (19, 21, "tutor", "Ja, das mache ich. Wie ist Ihr Name?"),
             (24, 26, "learner", "Zöllner."), (27, 28, "tutor", "Wo wohnen Sie?"),
-            (31, 33, "learner", "In Köln."), (34, 37, "tutor", PHONE.de),
+            (31, 33, "learner", "In Köln."), (34, 37, "tutor", PHONE.de.m),
             (39, 40, "learner", "Kein Problem."), (42, 44, "tutor", "So, jetzt. Noch etwas?"),
             (47, 50, "learner", "Ja. Wann kommt die neue Karte?"),
             (52, 55, "tutor", "In ein paar Tagen. Auf Wiedersehen!"),
