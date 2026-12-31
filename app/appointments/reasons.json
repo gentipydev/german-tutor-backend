@@ -1855,7 +1855,7 @@
      "second": "21435",
      "papers": ["brief", "stift_telefon"],
      "facts": ["beistand", "nummer115"],
-     "play": "Let them say the day and the time, and say both back slowly. If they ask for the room, make up a simple number. If they don't know where the office is: “Die Adresse steht in unserem Brief.”"
+     "play": "Let them say the day and the time, and repeat both. If they ask for the room, make up a simple number. If they don't know where the office is: “Die Adresse steht in unserem Brief.”"
     },
     {
      "id": "mitbringen",
@@ -2549,7 +2549,7 @@
      "second": "34215",
      "papers": ["brief", "stift_telefon"],
      "facts": ["schreibfehler", "nicht_einverstanden", "kein_widerspruch"],
-     "play": "Write down what isn't right and how it should be, and say it back slowly. Don't ask again what they have already told you. Never say whether the decision is wrong: they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
+     "play": "When they tell you what isn't right and how it should be, only repeat it. Don't ask again what they have already told you. Never say whether the decision is wrong: they get an answer by post. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
      "id": "wie_weiter",
@@ -4571,6 +4571,7 @@
     "de": "Das macht meine Kollegin. Einen Moment, ich verbinde Sie.",
     "en": "My colleague does that. One moment, I'll put you through."
    },
+   "then": "You are that colleague then: greet them in a few words, and ask nothing they have told already.",
    "fits": [
     "buergeramt",
     "jobcenter",

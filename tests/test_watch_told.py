@@ -55,7 +55,9 @@ TEXTS = {
     "offer_call": [guard.offer_note(plan(ends_by=e), s) for e in ("limit", "allowance")
                    for s in (480, 530)] + [reminder.NEXT_CALL],
     "easier": [guard.MAKE_EASIER, *map(script.easier, script.ROUNDS)],
-    "scene_ends": [script.settle(None), *map(script.settle, SURPRISES)],
+    "surprise": [script.surprising(x, BY_ID[place]) for x in SURPRISES
+                 for place in ("bank", "brief_zahlung")],
+    "scene_ends": [script.SETTLE],
     "step_out": [script.step_out(BY_ID[place], them) for place in ("arzt", "brief_zahlung")
                  for them in (learner_at(CefrLevel.A1), their_sie())],
     "idle": [guard.ASK_IDLE],

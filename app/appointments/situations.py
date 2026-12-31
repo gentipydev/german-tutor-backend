@@ -109,6 +109,7 @@ class Surprise:
     phone: str  # the same on the phone
     fits: tuple[str, ...]
     not_for: tuple[str, ...]  # reasons: "bank.karte_verloren"
+    then: str = ""  # how he goes on after it
 
     def is_for(self, s: Situation) -> bool:
         return s.id in self.fits and f"{s.id}.{s.reason}" not in self.not_for
@@ -180,7 +181,8 @@ REASONS: dict[str, tuple[Situation, ...]] = {
 
 PEOPLE: tuple[Person, ...] = tuple(Person(**p) for p in _TEXTS["people"])
 SURPRISES: tuple[Surprise, ...] = tuple(
-    Surprise(s["de"], s.get("phone", s)["de"], tuple(s["fits"]), tuple(s.get("not_for", ())))
+    Surprise(s["de"], s.get("phone", s)["de"], tuple(s["fits"]), tuple(s.get("not_for", ())),
+             s.get("then", ""))
     for s in _TEXTS["surprises"])
 
 # How a ready sentence is known when it is said in another way (app/appointments/heard.py).

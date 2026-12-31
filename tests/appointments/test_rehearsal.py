@@ -17,7 +17,7 @@ from app.appointments.kept import rehearsed
 from app.appointments.models import Appointment
 from app.appointments.personal import Tries, Wordings, get_tries, get_wordings
 from app.appointments.repository import InMemoryAppointments, get_appointments
-from app.appointments.script import ROUNDS, first_turn, rehearsal, to_come
+from app.appointments.script import ROUNDS, first_turn, rehearsal, surprising, to_come
 from app.appointments.situations import (
     BY_ID,
     LETTERS,
@@ -340,7 +340,6 @@ def test_the_round_they_asked_for(client, repo, fake_relay, opened, where, more,
     # As the app shows it, so he plays it.
     assert ("give two answers to choose from" in told or "offer two answers" in told) == (
         round == 1)
-    assert ("A surprise: after your second question say only this, once" in told) == (round == 3)
     result = MemoryRecorder.instances[-1].result
     assert (result["round"], result["appointment"]) == (round, a["id"])
     row = opened[0]["mission_result"]
@@ -522,12 +521,12 @@ ALL = [s for p in BY_ID for s in every(p)]
 each = pytest.mark.parametrize("s", ALL, ids=lambda s: f"{s.id}.{s.reason}")
 
 
-def script(s, level=CefrLevel.A1, tutors=(NICO, EMMA), round=1, person=None, surprise=None,
-           mission=None, **preferences) -> str:
+def script(s, level=CefrLevel.A1, tutors=(NICO, EMMA), round=1, person=None, mission=None,
+           **preferences) -> str:
     who = Learner(id=MIA, display_name="Mia", level=level, explanation_language="en",
                   preferences=Preferences(**preferences))
     return "\n".join(
-        rehearsal(s, mission or s.mission, who, t, round=round, person=person, surprise=surprise)
+        rehearsal(s, mission or s.mission, who, t, round=round, person=person)
         + first_turn(s, who, t) for t in tutors)
 
 
@@ -553,7 +552,7 @@ def test_what_he_is_told_about_every_reason(s):
     # Their rights are nothing the one he plays could answer: he says so as himself.
     assert '"Kurz als Nico: Das kann ich nicht beantworten.' in text and "Beratungsstelle" in text
     # What they ask comes before what he still wants to ask, and their sentences stay theirs.
-    assert "When they ask you something, answer that first" in text
+    assert "When they ask or want something, react to that first" in text
     assert "theirs to say, never yours, not even as a question" in text
     assert s.letter or "their letter" not in text  # (whoever is there has none)
     # The papers, but not where the office decides case by case what it needs.
@@ -621,14 +620,26 @@ def test_the_second_round_asks_in_another_order(s):
 
 
 @each
-def test_the_third_round_brings_one_surprise(s):
-    fit = [x for x in SURPRISES if x.is_for(s)]
+def test_there_is_a_surprise_for_each_and_his_script_holds_none(s):
+    """The guard brings it in between, once (test_scene_end.py)."""
+    assert any(x.is_for(s) for x in SURPRISES)
     for x in SURPRISES:
-        said = x.phone if s.letter else x.de
-        text = script(s, round=REAL, surprise=x)
-        assert text.count(said) == 2  # (one for each tutor)
-        assert said not in script(s, round=REAL)
-    assert fit
+        said, told = x.phone if s.letter else x.de, surprising(x, s)
+        assert f'exactly this and nothing else: "{said}"' in told
+        assert "if they say goodbye, or if somebody may really be in danger" in told
+        assert told.endswith(x.then or "answer that first.")
+        assert not any(said in script(s, round=r) for r in ROUNDS)
+
+
+@pytest.mark.parametrize("round", ROUNDS)
+def test_only_the_third_round_has_one(round):
+    now, bank = datetime.now(UTC), BY_ID["bank"]
+    a = Appointment(uuid4(), "bank", new_fact("plan", "Termin bei der Bank", now, happens_at=now))
+    extra = AppointmentsExtra(one_of=lambda fits: fits[-1])
+    call = CallSpec(brought={extra.name: Found(to_play=a)}, round=round)
+    scene = extra.play(Moment(Learner(id=MIA), History(), None, call, NICO, now), str(a.id)).scene
+    last = [x for x in SURPRISES if x.is_for(bank)][-1]
+    assert scene.surprise == (surprising(last, bank) if round == REAL else None)
 
 
 @each
@@ -658,9 +669,8 @@ def test_his_whole_script_stays_short(s):
             who = Learner(id=MIA, level=level, explanation_language="pt", preferences=Preferences(
                 address=Address.SIE, explanation_amount=amount))
             for r in ROUNDS:
-                for x in [x for x in SURPRISES if x.is_for(s)] if r == REAL else [None]:
-                    text = rehearsal(s, long, who, EMMA, round=r, person=PEOPLE[2], surprise=x)
-                    assert len(text) < 3600
+                text = rehearsal(s, long, who, EMMA, round=r, person=PEOPLE[2])
+                assert len(text) < 3600
 
 
 # ---- A letter: they phone the office ------------------------------------------
@@ -718,7 +728,8 @@ def test_he_decides_nothing_for_the_office(s):
     assert "never tell them what it says" in text and s.play in text
     # He asks for a file number and has none of his own, no more than an amount or a date.
     assert "tell them to make one up" in text
-    assert "no other paper, fee or amount, deadline, file number, opening hours or rule" in text
+    assert ("no other paper, price, fee or amount, deadline, file number, opening hours or rule"
+            in text)
     # Not one of the places' scripts has a word of it.
     assert "phone" not in script(BY_ID["bank"])
 

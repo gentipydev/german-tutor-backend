@@ -30,12 +30,11 @@ _EARLY = (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2)
 
 
 def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: Tutor, *,
-              round: int = SLOWLY, person: Person | None = None,
-              surprise: Surprise | None = None) -> str:
+              round: int = SLOWLY, person: Person | None = None) -> str:
     """His script for the rehearsal. `mission`: the scene and the sentences, which can be
     the learner's own; all else is the situation's. `person`: whom the learner plays, for
-    an app that shows it to them. How it begins stands in `first_turn`, how it ends in
-    `step_out`."""
+    an app that shows it to them. How it begins stands in `first_turn`, what comes in between
+    in `surprising`, how it ends in `SETTLE` and `step_out`."""
     s = situation
     real = ("phone call the learner wants to make about a letter from an office" if s.letter
             else "appointment the learner has")
@@ -49,10 +48,10 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         "- Three sentences are theirs to say, never yours, not even as a question: "
         f"{_quoted(p.de for p in mission.phrases)}. Give them a chance for each: if one is still "
         "missing at the end, only ask whether there is anything else.",
-        "- Ask these questions in this order, each once and where it fits; leave out what they "
-        "have told you already: "
+        "- Ask these questions in this order and in these words, each once and where it fits; "
+        "leave out what they have told you already: "
         + _quoted(q.de for q in (s.second if round == NORMAL else s.questions)),
-        "- When they ask you something, answer that first, briefly, as that person would.",
+        "- When they ask or want something, react to that first, briefly, as that person would.",
         _who_they_are(s, person),
     ]
     if facts := [f.de for f in s.facts if not f.tip]:
@@ -62,15 +61,13 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
         lines.append("- Papers people bring there, also only if they ask: "
                      f"{'; '.join(p.de for p in papers)}.")
     lines += [
-        "- State nothing else as a fact: no other paper, fee or amount, deadline, file number, "
-        "opening hours or rule. Only when they ask for one, say for example: "
+        "- State nothing else as a fact: no other paper, price, fee or amount, deadline, file "
+        "number, opening hours or rule. Only when they ask for one, say for example: "
         f'"{_ON_PAPER if s.letter else _ON_A_SHEET}"',
-        "- Give no advice about rights, duties or money. Asked for it, step out of your role for "
-        f'a moment: "Kurz als {tutor.name}: {_NOT_MINE_LETTER if s.letter else _NOT_MINE}"',
+        "- Give no advice about rights, duties or debts. Asked for it, step out of your role for "
+        f'a moment: "Kurz als {tutor.name}: {_not_mine(s, learner)}"',
         *([f"- {s.play}"] if s.play else []),
         *_help(round, learner),
-        *(["- A surprise: after your second question say only this, once, and wait for their "
-           f'answer: "{surprise.phone if s.letter else surprise.de}"'] if surprise else []),
         "- Stay in your role, also when they say goodbye in it, until you are told to step out "
         "of it.",
     ]
@@ -81,10 +78,17 @@ def rehearsal(situation: Situation, mission: Mission, learner: Learner, tutor: T
 # over a sheet.
 _ON_A_SHEET = "Das steht alles auf diesem Blatt. Das gebe ich Ihnen mit."
 _ON_PAPER = "Das notiere ich mir. Sie bekommen dazu Post."
-# As the tutor again, for a moment: the one he plays can't send them to himself.
-_NOT_MINE = "Das kann ich nicht beantworten. Das weiß man dort oder in einer Beratungsstelle."
-_NOT_MINE_LETTER = ("Das kann ich nicht beantworten. Das weiß das Amt selbst oder eine "
-                    "Beratungsstelle.")
+
+
+def _not_mine(s: Situation, learner: Learner) -> str:
+    """As the tutor again, for a moment: the one he plays can't send them to himself."""
+    if s.letter:
+        where = "Das weiß das Amt selbst oder eine Beratungsstelle."
+    else:
+        ask = "Fragen Sie" if learner.address == Address.SIE else "Frag"
+        where = f"{ask} das am besten beim Termin oder in einer Beratungsstelle."
+    return f"Das kann ich nicht beantworten. {where}"
+
 
 _ON_THE_PHONE = (
     "- The two of you are on the phone. You don't have their letter in front of you: ask what "
@@ -129,7 +133,8 @@ def _help(round: int, learner: Learner) -> list[str]:
                 "could say. No praise, no corrections, only German."]
     speed = ("slowly and simply" if round == SLOWLY and early else
              "at the normal speed for their level")
-    stuck = ('offer two answers to choose from ("Sie können sagen: …")' if round == SLOWLY else
+    stuck = ('offer two answers to choose from ("Sie können sagen: …"), never one of their '
+             "sentences" if round == SLOWLY else
              "say it once more, more simply, and offer no answers")
     lines = [f"- How to help: speak {speed}: at most two short sentences and one short question "
              f"at a time, then wait.{more} When they are stuck, {stuck}. Praise briefly. No "
@@ -152,18 +157,26 @@ def first_turn(situation: Situation, learner: Learner, tutor: Tutor) -> str:
             f'these words: "{situation.first_words.de}" And wait for their answer.')
 
 
-# ---- How a rehearsal ends: what the guard tells him (app/live/guard.py)
+# ---- What the guard tells him on the way and at the end (app/live/guard.py)
 
 
-def settle(surprise: Surprise | None) -> str:
-    """The silent note once all three sentences were said."""
-    late = " If the surprise hasn't come yet, let it come now." * bool(surprise)
-    return ("The learner has now said all three sentences. Stay in your role: first answer what "
-            "they have just said or asked. Then bring the scene to its natural end. If you have "
-            "asked fewer than three of your questions, ask one or two more, one at a time."
-            f"{late} At last close the matter as that person would, in one or two short "
-            "sentences, and say goodbye in your role. If they say goodbye before that, only say "
-            "goodbye back.")
+def surprising(surprise: Surprise, situation: Situation) -> str:
+    """The silent note with which the third round's surprise comes in between, once."""
+    words = surprise.phone if situation.letter else surprise.de
+    return ("Now something comes in between, only this once. Whatever they have just said, your "
+            f'whole next turn is exactly this and nothing else: "{words}" (Leave it out only if '
+            "they say goodbye, or if somebody may really be in danger.) Then wait for their "
+            "answer. After that go on where you were; if they had asked you something, answer "
+            f"that first. {surprise.then}").rstrip()
+
+
+# The silent note once all three sentences were said.
+SETTLE = (
+    "The learner has now said all three sentences. Stay in your role: first answer what they "
+    "have just said or asked. Then bring the scene to its natural end. If you have asked fewer "
+    "than three of your questions, ask one or two more, one at a time. At last close the matter "
+    "as that person would, in one or two short sentences, and say goodbye in your role. If they "
+    "say goodbye before that, only say goodbye back.")
 
 
 def step_out(situation: Situation, learner: Learner) -> str:

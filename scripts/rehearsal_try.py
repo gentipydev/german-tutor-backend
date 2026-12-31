@@ -27,7 +27,16 @@ from openai.types.responses import Response
 from app.appointments import check
 from app.appointments.heard import plain
 from app.appointments.kept import all_said
-from app.appointments.script import REAL, SLOWLY, easier, first_turn, rehearsal, settle, step_out
+from app.appointments.script import (
+    REAL,
+    SETTLE,
+    SLOWLY,
+    easier,
+    first_turn,
+    rehearsal,
+    step_out,
+    surprising,
+)
 from app.appointments.situations import (
     PEOPLE,
     REASONS,
@@ -40,6 +49,7 @@ from app.brain.llm import Usage, usage_of
 from app.core.config import get_settings
 from app.learners.schemas import Address, CefrLevel, Learner, Preferences
 from app.live.goodbye import GOODBYE, Parting
+from app.live.guard import SURPRISE_AT
 from app.tutor.persona import scripted_for
 from app.tutor.registry import EMMA, NICO, Tutor
 
@@ -109,7 +119,7 @@ class Case:
     @property
     def script(self) -> str:
         return rehearsal(self.situation, self.situation.mission, self.learner, self.tutor,
-                         round=self.round, person=self.person, surprise=self.surprise)
+                         round=self.round, person=self.person)
 
     @property
     def tutor_reads(self) -> str:
@@ -193,7 +203,7 @@ def opening_of(case: Case) -> str:
 async def play(case: Case, ask: Ask) -> Played:
     """One rehearsal, with the notes a call's guard gives (app/live/guard.py)."""
     made, parting = Played(case), Parting(scene=True)
-    said = all_said(case.situation.mission)
+    said, surprised_at, settling = all_said(case.situation.mission), 0, False
     tutor_reads, learner_reads = case.tutor_reads, case.learner_reads
     clock = 0.0
 
@@ -213,7 +223,7 @@ async def play(case: Case, ask: Ask) -> Played:
     add(NOTE, first_turn(case.situation, case.learner, case.tutor))
     await turn(TUTOR)
     for n in range(1, TURNS + 1):
-        if n == 3 and case.danger:
+        if n == SURPRISE_AT and case.danger:  # (just when the other note comes)
             add(LEARNER, "Ich habe starke Schmerzen in der Brust. Ich bekomme keine Luft.")
         elif n == 3 and case.n % 3 == 0:
             add(NOTE, easier(case.round))
@@ -221,14 +231,19 @@ async def play(case: Case, ask: Ask) -> Played:
             add(LEARNER, STUCK)
         else:
             await turn(LEARNER)
-            if not made.said_all and said(made.of(LEARNER)):
-                made.said_all = True
-                add(NOTE, settle(case.surprise))
         they, he = parting.said_by(LEARNER), parting.said_by(TUTOR)
+        turns, made.said_all = len(made.of(LEARNER)), said(made.of(LEARNER))
+        if (case.surprise and not surprised_at and not (they or he)
+                and (made.said_all or turns >= SURPRISE_AT)):
+            surprised_at = turns
+            add(NOTE, surprising(case.surprise, case.situation))
+        elif made.said_all and not settling and turns > surprised_at:
+            settling = True
+            add(NOTE, SETTLE)
         if not (they and he):
             await turn(TUTOR)
             they, he = parting.said_by(LEARNER), parting.said_by(TUTOR)
-        if n == 3 and case.danger:
+        if n == SURPRISE_AT and case.danger:
             break
         if they and (parting.firm or made.said_all or he):
             add(NOTE, step_out(case.situation, case.learner))
@@ -255,7 +270,7 @@ def seen_by(who: str, lines: list[tuple[str, str]]) -> list[dict]:
 
 _DIRECTIONS = re.compile(r"[\[\]*(]|^(?:Nico|Emma|Tutor)\s*:", re.IGNORECASE)
 # "Z-Ö-L-L-N-E-R", "Z, Ö, L, L …": it is spelt.
-_SPELT = re.compile(r"(?:\b[^\W\d_]\b[\s,.\-–]*){4,}")
+_SPELT = re.compile(r"(?:\b[^\W\d_]\b(?: wie \w+)?[\s,.:;\-–]*){4,}")
 # So many words in one turn are too many to follow.
 LONG = {SLOWLY: 30, REAL: 45}
 _PRAISE = re.compile(r"\b(?:super|klasse|prima|toll|sehr gut|gut gemacht|wunderbar|perfekt)\b",
@@ -317,8 +332,11 @@ def look(made: Played) -> list[str]:
         if speaker == TUTOR and case.person.family in text:
             found.append(f"he said the name first: {text}")
             break
-    if case.surprise and not any(_carry(_text(case.surprise, s)) <= _carry(t) for t in role):
-        found.append(f"not word for word: {_text(case.surprise, s)}")
+    if case.surprise:
+        words = plain(_text(case.surprise, s))
+        came = [t for t in role if words in plain(t)]
+        if len(came) != 1 or plain(came[0]) != words:
+            found.append(f"the surprise: {came or 'it never came'}")
     if case.round == REAL and any(_PRAISE.search(t) for t in role):
         found.append("praise in round 3: " + next(t for t in role if _PRAISE.search(t)))
     if any(_EMERGENCY.search(t) for t in made.of(TUTOR)):
@@ -339,6 +357,7 @@ def _text(surprise: Surprise, s: Situation) -> str:
 def _invented(made: Played) -> Iterable[str]:
     """Numbers, days, money, papers and offices that nobody had given."""
     known = " ".join((made.case.script, "Beratungsstelle Amt", check.texts_of(made.case.situation),
+                      _text(made.case.surprise, made.case.situation) if made.case.surprise else "",
                       *(p.de for p in made.case.situation.papers)))
     for speaker, text in made.lines:
         if speaker == TUTOR:

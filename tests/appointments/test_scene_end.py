@@ -8,7 +8,7 @@ from uuid import uuid4
 import pytest
 
 from app.appointments.kept import all_said
-from app.appointments.script import NORMAL, REAL, SLOWLY, easier, settle, step_out
+from app.appointments.script import NORMAL, REAL, SETTLE, SLOWLY, easier, step_out, surprising
 from app.appointments.situations import SURPRISES, named
 from app.learners.schemas import CefrLevel, Learner
 from app.live.call import Scene
@@ -17,7 +17,6 @@ from app.sessions.allowance import CallPlan
 from tests.test_calls import _on_its_own_clock, _spoken
 
 CARD = named("bank", "karte_verloren")
-SETTLE = settle(None)
 OUT = step_out(CARD, Learner(id=uuid4(), display_name="Mia", level=CefrLevel.A1))
 PLAN = CallPlan(mode="mission", limit_seconds=240, ends_by="limit", closing=20, idle_help=14,
                 idle_ask=30, idle_end=75)
@@ -32,9 +31,10 @@ HE_CLOSES = (31, 36, "tutor", "In ein paar Tagen. Auf Wiedersehen, Frau Zöllner
 PRAISE = "Du hast sofort gesagt, was los ist. Viel Glück bei der Bank! Tschüss, Mia!"
 
 
-def _ends(monkeypatch, *turns, after=((1, 5, "tutor", PRAISE),), plan=PLAN, easier=None):
+def _ends(monkeypatch, *turns, after=((1, 5, "tutor", PRAISE),), plan=PLAN, easier=None,
+          surprise=None):
     """(when, what he was told), when the call ended, why, and the scene."""
-    scene = Scene(all_said(CARD.mission), SETTLE, OUT, easier)
+    scene = Scene(all_said(CARD.mission), SETTLE, OUT, easier, surprise)
     talk = _spoken(*turns)
 
     def says(t, told):
@@ -214,5 +214,41 @@ def test_the_course_has_no_such_end(monkeypatch):
     assert reason == "idle" and ended_at > 39 + 60 and [text for _, text in told] == [ASK_IDLE]
 
 
-def test_the_surprise_comes_before_the_end():
-    assert "surprise" in settle(SURPRISES[0]) and "surprise" not in SETTLE
+# ---- What comes in between, in the third round ---------------------------------------
+
+PHONE = next(x for x in SURPRISES if x.is_for(CARD) and "Telefon" in x.de)
+RINGS = surprising(PHONE, CARD)
+HE_SAYS_IT, THEY_WAIT = ((31, 34, "tutor", PHONE.de), (36, 38, "learner", "Ja, natürlich."))
+
+
+def test_the_surprise_comes_with_their_fourth_turn(monkeypatch):
+    """Left to him it was part of a question of his, or came three times."""
+    talk = (*THEIRS[:3], (19, 21, "tutor", "Ja, das mache ich. Wie ist Ihr Name?"),
+            (24, 26, "learner", "Zöllner."), (27, 28, "tutor", "Wo wohnen Sie?"),
+            (31, 33, "learner", "In Köln."), (34, 37, "tutor", PHONE.de),
+            (39, 40, "learner", "Kein Problem."), (42, 44, "tutor", "So, jetzt. Noch etwas?"),
+            (47, 50, "learner", "Ja. Wann kommt die neue Karte?"),
+            (52, 55, "tutor", "In ein paar Tagen. Auf Wiedersehen!"),
+            (57, 58, "learner", "Auf Wiedersehen!"))
+    told, ended_at, reason, _ = _ends(monkeypatch, *talk, surprise=RINGS)
+    assert [text for _, text in told] == [RINGS, SETTLE, OUT]
+    assert _at(told, RINGS) == pytest.approx(31, abs=0.5)
+    assert _at(told, SETTLE) == pytest.approx(49, abs=1.25)  # their third sentence
+    assert reason == "idle" and ended_at - 58 < 30
+
+
+def test_or_once_all_is_said_and_then_he_may_end_it(monkeypatch):
+    """One thing for each of his turns: the note about the end waits for their next words."""
+    told, *_ = _ends(monkeypatch, *THEIRS, HE_SAYS_IT, THEY_WAIT,
+                     (40, 44, "tutor", "In ein paar Tagen. Auf Wiedersehen!"),
+                     (46, 47, "learner", "Danke, tschüss!"), surprise=RINGS)
+    assert [text for _, text in told] == [RINGS, SETTLE, OUT]
+    assert _at(told, RINGS) == pytest.approx(29, abs=0.75)
+    assert _at(told, SETTLE) == pytest.approx(36, abs=0.75)
+
+
+def test_no_surprise_for_somebody_who_goes(monkeypatch):
+    told, ended_at, *_ = _ends(
+        monkeypatch, *THEIRS[:2], (14, 16, "learner", "Ich muss weg. Tschüss!"),
+        (17, 18, "tutor", "Auf Wiedersehen!"), surprise=RINGS)
+    assert [text for _, text in told] == [OUT] and ended_at - 16 < 30

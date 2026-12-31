@@ -20,8 +20,10 @@ watches the clock and the learner's words, and ends the call calmly.
   after `AFTER_BOTH` quiet seconds. One more "Tschüss" doesn't begin them again,
   a sentence or a question does. With time left the reason is "idle": the app
   says then that the conversation is over, not that its time is up.
-- **A scene with an end of its own** (`Scene`, app/live/call.py: a rehearsal). Once the
-  learner has said all they came to say, a silent note lets him bring it to its natural end.
+- **A scene with an end of its own** (`Scene`, app/live/call.py: a rehearsal). Where it has a
+  surprise, a silent note lets it come in between: with the learner's `SURPRISE_AT`th turn, or
+  once they have said all they came to say (left to him, he put it into his own question or
+  said it three times). When all is said, the next note lets him bring it to its natural end.
   When they have said goodbye in it and he has answered as the person he plays, or only he has
   and nothing comes back, he is told to step out of his role. A goodbye in the scene ends no
   call: only his own after that does, after `AFTER_BOTH` quiet seconds (`after_goodbye`, if he
@@ -182,6 +184,8 @@ _HIS_VOICE_AFTER = 6.0  # goes on for so long at most, once his words are there
 # In a scene, the longest wait for an answer to a goodbye: his to theirs, theirs to his; and
 # for one to what he still asks them after theirs.
 HE_ANSWERS, THEY_ANSWER, THEY_THINK = 2.5, 5.0, 8.0
+# What they want, their name, and an answer or two: then the scene is well under way.
+SURPRISE_AT = 4
 
 ANSWER_WITHIN = 6.0
 ANSWER_THEM = (
@@ -199,6 +203,7 @@ class CallGuard:
                  offer_call: bool = False, scene: Scene | None = None) -> None:
         self.plan = plan
         self._scene = scene
+        self._surprised_at = 0  # in which of their turns he was told of the surprise
         self._settling = False  # he has been told that all is said
         self._looked_at = 0.0  # up to which word of theirs that was looked for
         self._out_since: float | None = None  # when he was told to step out of the scene
@@ -558,11 +563,16 @@ class CallGuard:
             await self._tell(send_event, close_now(self.plan))
 
     async def _follow_the_scene(self, send_event: SendEvent, now: float) -> None:
-        """Tells him when it comes to its end, each thing once; not once he knows that the
-        time is up: that takes him out of his role, too."""
+        """Tells him of its surprise and when it comes to its end, each thing once; not once he
+        knows that the time is up: that takes him out of his role, too."""
         if self._told or self._looking_up(now):
             return
-        if not self._settling and self._all_said():
+        turns, said = len(self.learner_turns()), not self._settling and self._all_said()
+        if (self._scene.surprise and not self._surprised_at and not any(self._goodbyes())
+                and (said or turns >= SURPRISE_AT)):
+            self._surprised_at = turns
+            await self._note(send_event, self._scene.surprise)
+        elif said and turns > self._surprised_at:  # (one thing for each of his turns)
             self._settling = True
             await self._note(send_event, self._scene.settle)
         if self._leaves_the_scene(now):

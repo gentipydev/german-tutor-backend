@@ -32,6 +32,7 @@ from app.appointments.repository import AppointmentRepository, get_appointments
 from app.appointments.script import (
     REAL,
     ROUNDS,
+    SETTLE,
     SLOWLY,
     asks,
     easier,
@@ -40,8 +41,8 @@ from app.appointments.script import (
     is_asked,
     question,
     rehearsal,
-    settle,
     step_out,
+    surprising,
     to_come,
 )
 from app.appointments.situations import PEOPLE, SURPRISES, Person, Situation, Surprise, played
@@ -109,8 +110,8 @@ class AppointmentsExtra(Extra):
         person = PEOPLE[(a.id.int + round) % len(PEOPLE)] if "scene" in m.call.can else None
         surprises = [s for s in SURPRISES if s.is_for(reason)] if round == REAL else []
         surprise = self._one_of(surprises) if surprises else None
-        scene = Scene(all_said(mission), settle(surprise), step_out(reason, m.learner),
-                      easier(round))
+        scene = Scene(all_said(mission), SETTLE, step_out(reason, m.learner), easier(round),
+                      surprising(surprise, reason) if surprise else None)
 
         def result(turns: list[str], seconds: float) -> dict:
             made = result_kept(a.id, a.situation, mission, turns, seconds, round=round,
@@ -121,8 +122,7 @@ class AppointmentsExtra(Extra):
             return made
 
         return Play("mission",
-                    rehearsal(reason, mission, m.learner, m.tutor, round=round, person=person,
-                              surprise=surprise),
+                    rehearsal(reason, mission, m.learner, m.tutor, round=round, person=person),
                     first_turn(reason, m.learner, m.tutor), result=result, private=True,
                     begun=begun(a.id, a.situation, round), scene=scene,
                     tells=_shown(person, round, reason) if person else None)

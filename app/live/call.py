@@ -23,6 +23,8 @@ class Scene:
     step_out: str
     # When the learner looks for words; None: the guard's own.
     easier: str | None = None
+    # Something that comes in between, once: what he is told then, silently.
+    surprise: str | None = None
     # He was told to step out: the scene came to its end.
     over: bool = False
 
