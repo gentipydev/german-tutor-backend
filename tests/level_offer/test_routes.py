@@ -77,6 +77,15 @@ def test_the_start_up_call_never_waits_or_fails_for_it(client, mia, level_talks,
         assert time.monotonic() - began < 5
 
 
+def test_an_answer_counts_though_it_was_switched_off_meanwhile(client, mia):
+    """A phone that was offline sends what its learner said: they go by it already."""
+    app.dependency_overrides[get_settings] = lambda: settings(features="help")
+    me = client.patch("/v1/me", headers=bearer(make_token(mia)), json={
+        "level": "A2", "level_source": "tutor",
+        "preferences": {"level_offer": {"offer": OFFER["name"], "taken": True}}}).json()
+    assert (me["level"], me["level_source"]) == ("A2", "tutor")
+
+
 def test_nobody_hears_of_somebody_elses(client, mia):
     assert client.get("/v1/me/level-offer").status_code == 401
     assert client.get("/v1/me/level-offer", headers=bearer()).json() == {"offer": None}
