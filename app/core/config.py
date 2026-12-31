@@ -11,6 +11,10 @@ from app.learners.schemas import CefrLevel
 
 _BEGINNERS = [CefrLevel.A0, CefrLevel.A1, CefrLevel.A2]
 _EVERY_LEVEL = list(CefrLevel)
+# The newer features (app/core/features.py) that are built. One that is finished gets its
+# name in here, and with it it is on for everyone.
+_EVERY_FEATURE = ["appointments", "chat", "check_in", "facts", "help", "invitation",
+                  "letters", "reminder", "table"]
 
 
 class Settings(BaseSettings):
@@ -108,10 +112,9 @@ class Settings(BaseSettings):
     pieces_check_seconds: float = Field(60.0, ge=0)
     admin_user_ids: Annotated[list[UUID], NoDecode] = []
     allowed_licences: Annotated[list[str], NoDecode] = []
-    # The newer features that are on (app/core/features.py), by name, comma lists:
-    # for everyone, and first only for the people in `admin_user_ids`.
-    features: Annotated[list[str], NoDecode] = []
-    features_early: Annotated[list[str], NoDecode] = []
+    # The newer features that are on (app/core/features.py), by name, a comma list. Every
+    # learner has the same ones: all that are built, unless this names fewer.
+    features: Annotated[list[str], NoDecode] = _EVERY_FEATURE
     # The settings of the features built next, each under its own line:
     # Help in a call (app/brain/help_extra.py).
     # Text talk and the exam letter (app/chat/, app/letters/).
@@ -149,8 +152,7 @@ class Settings(BaseSettings):
             return [s.strip() for s in v.split(",") if s.strip()]
         return v
 
-    @field_validator("admin_user_ids", "allowed_licences", "features", "features_early",
-                     mode="before")
+    @field_validator("admin_user_ids", "allowed_licences", "features", mode="before")
     @classmethod
     def _split_list(cls, v: object) -> object:
         if isinstance(v, str):

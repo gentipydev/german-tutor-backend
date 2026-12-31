@@ -285,7 +285,7 @@ def test_only_what_they_delete_counts_as_deleted(facts):
 
 
 def test_while_it_is_switched_off_nothing_of_it_is_there(client, facts):
-    app.dependency_overrides[get_settings] = lambda: settings()
+    app.dependency_overrides[get_settings] = lambda: settings(features="")
     for ask in (client.get("/v1/me/facts", headers=bearer()),
                 client.delete(f"/v1/me/facts/{uuid4()}", headers=bearer())):
         assert ask.status_code == 404

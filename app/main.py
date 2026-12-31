@@ -39,6 +39,7 @@ from app.brain.review import get_jobs, spawner, sweep_forever
 from app.chat.repository import close_quiet_forever, get_chats
 from app.core.config import get_settings
 from app.core.db import dispose_engine
+from app.core.features import is_on
 from app.core.http_cache import ConditionalGet
 from app.facts.repository import forget_expired_forever, get_facts
 from app.content.topics import get_content_cache
@@ -118,16 +119,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         forgetting = asyncio.create_task(forget_forever(
             transcripts, timedelta(days=settings.keep_transcripts_days)))
     expiring = None
-    if {"facts", "appointments"} & {*settings.features, *settings.features_early}:
+    if is_on("facts", settings) or is_on("appointments", settings):
         facts = app.dependency_overrides.get(get_facts, get_facts)()
         expiring = asyncio.create_task(forget_expired_forever(facts))
     closing = None
-    if "chat" in {*settings.features, *settings.features_early}:
+    if is_on("chat", settings):
         chats = app.dependency_overrides.get(get_chats, get_chats)()
         closing = asyncio.create_task(close_quiet_forever(
             chats, timedelta(hours=settings.chat_quiet_hours)))
     marking = None
-    if "letters" in {*settings.features, *settings.features_early}:
+    if is_on("letters", settings):
         marking = asyncio.create_task(mark_left_behind_forever(Desk(
             settings, app.dependency_overrides.get(get_letters, get_letters)(),
             text_model_for(settings), get_jobs(),

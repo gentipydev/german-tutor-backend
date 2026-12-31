@@ -28,9 +28,8 @@ async def current_learner(
 def only_if_on(feature: str) -> Callable[..., None]:
     """For all of a feature's routes: while it is switched off, they aren't there."""
 
-    def check(learner: Annotated[Learner, Depends(current_learner)],
-              settings: Annotated[Settings, Depends(get_settings)]) -> None:
-        if not is_on(feature, settings, learner):
+    def check(settings: Annotated[Settings, Depends(get_settings)]) -> None:
+        if not is_on(feature, settings):
             raise HTTPException(status.HTTP_404_NOT_FOUND)
 
     return check

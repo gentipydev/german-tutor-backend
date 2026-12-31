@@ -175,7 +175,7 @@ class Writer:
             raise TooMany
         talk = await self.chats.open(learner.id)
         quiet = timedelta(hours=self.settings.chat_quiet_hours)
-        extras = self._on(learner)
+        extras = self._on()
         if talk is not None and not talk.quiet_since(now, quiet) and talk.tutor == learner.tutor:
             theirs = [e for e in extras if e.private]
             brought = await asyncio.gather(
@@ -199,14 +199,14 @@ class Writer:
 
     async def opening(self, learner: Learner, now: datetime) -> Opening:
         """His first line on a page where no conversation is open."""
-        extras = self._on(learner)
+        extras = self._on()
         brought = await asyncio.gather(*(_within(e.load(learner, None), None) for e in extras))
         m = _moment(learner, now, extras, brought)
         return next((first for e in extras if (first := _asks(e, m)) is not None),
                     opening_for(learner, now))
 
-    def _on(self, learner: Learner) -> list[Extra]:
-        return [e for e in self.extras if is_on(e.name, self.settings, learner)]
+    def _on(self) -> list[Extra]:
+        return [e for e in self.extras if is_on(e.name, self.settings)]
 
     async def left(self, learner: Learner, now: datetime) -> int:
         """How many messages they may still write today, on their clock."""

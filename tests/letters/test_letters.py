@@ -151,7 +151,7 @@ def test_what_is_refused(mia, api):
     assert mia.page()["left"] == 1
 
 
-@pytest.mark.parametrize("config", [{}, {"features": "chat"}])
+@pytest.mark.parametrize("config", [{"features": ""}, {"features": "chat"}])
 def test_switched_off_nothing_of_it_is_there(mia, config):
     assert mia.hand_in().status_code == 404
     assert mia.letter("00000000-0000-4000-8000-000000000001").status_code == 404

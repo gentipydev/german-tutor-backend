@@ -282,7 +282,7 @@ def test_what_can_not_be_an_appointment(client, repo, body):
 
 def test_while_it_is_switched_off_nothing_of_it_is_there(client, repo, fake_relay):  # noqa: F811
     a = put(client).json()
-    app.dependency_overrides[get_settings] = lambda: settings()
+    app.dependency_overrides[get_settings] = lambda: settings(features="")
     assert put(client).status_code == 404
     for path in ("/v1/appointments", "/v1/appointments/situations"):
         assert client.get(path, headers=ME).status_code == 404

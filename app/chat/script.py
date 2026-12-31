@@ -5,17 +5,24 @@ he knows of the learner's life is no part of it: that is read anew for each mess
 (`told`), so what they delete is gone at once."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 
 from app.brain.llm import Message
 from app.chat.models import Talk
 from app.learners.languages import language_name
-from app.learners.schemas import Address, CefrLevel, ExplanationAmount, History, Learner
+from app.learners.schemas import (
+    SPOKE_AT,
+    Address,
+    CefrLevel,
+    ExplanationAmount,
+    History,
+    Learner,
+)
 from app.live.call import CallSpec
 from app.live.extras import Extras
 from app.sessions.allowance import zone_of
-from app.tutor.persona import UP_TO_B1, written_for
+from app.tutor.persona import UP_TO_B1, writes_at, written_for
 from app.tutor.registry import Tutor
 
 # So much of a long conversation the model reads: the newest lines. The start moves
@@ -26,15 +33,15 @@ ANSWER_CHARS = 1500
 _SCRIPT = """\
 Now you two are writing: this is the chat in the app, and you both type.
 - Write {german} German at their level, as people write in a messenger: one to three
-  short sentences, then at most one easy question. Plain text: no lists, headings or
-  bold type.
-- First answer what they wrote, like someone who is interested in them, then lead the
+  short sentences, then at most one easy question. Ask one thing in it, never two joined
+  with "und". Plain text: no lists, headings or bold type.
+{beginner}- First answer what they wrote, like someone who is interested in them, then lead the
   conversation on. Ask about something from your notes once; when they don't take it up,
   leave it.
 - The app shows them their mistakes, corrected, under their own message. So never point
   out, count or list mistakes yourself, and don't repeat their sentence; just use the
-  right form when it comes up. When they ask about a mistake or a rule, explain it in one
-  or two sentences with one example.
+  right form when it comes up. When they ask about a mistake or a rule, explain it
+  {explain} in one or two sentences with one German example.
 - {language}
 - When they write in another language, answer in German and give them the German words
   they were missing.
@@ -51,6 +58,15 @@ Now you two are writing: this is the chat in the app, and you both type.
 - For them it is {today}.
 """
 
+# For who begins at A0 or A1. Without it a learner at A1 got two long sentences and then
+# two questions joined with "und" (2026-12-30).
+_BEGINNER = """\
+- As long as you write at A0 or A1, your message is one or two sentences and then one
+  question. Each is a single main clause of at most eight everyday words, never with a
+  side clause ("Ich koche heute." - "Oh, lecker! Was kochst du?"). From your notes take
+  only the topic, one small step at a time.
+"""
+
 _LANGUAGE = {
     ExplanationAmount.OFTEN: "After a new or hard word, put its meaning in {lang} in "
     "brackets.",
@@ -60,14 +76,40 @@ _LANGUAGE = {
     "simply instead of translating.",
 }
 
+# In which language a rule is explained, as in a call.
+_EXPLAIN = {
+    ExplanationAmount.OFTEN: "in {lang}, not in German,",
+    ExplanationAmount.WHEN_STUCK: "in simple German",
+    ExplanationAmount.GERMAN_ONLY: "in German",
+}
+
+_SENTENCES = re.compile(r"(?<=[.!?])\s+")
+_EXERCISE = re.compile(r"\bpracti[sc](?:e[sd]?|ing)\b", re.IGNORECASE)
+
+
+def _without_exercises(history: History) -> History:
+    """The notes of a talk that was harder than what he writes now, without its level and
+    what it was to practise. Told to leave "dass" alone, she still built it in: the notes
+    had asked for it (tried with the real model, 2026-12-30)."""
+    level = SPOKE_AT.partition("{")[0]
+    notes = [s for s in _SENTENCES.split(history.last_notes or "")
+             if not s.startswith(level) and not _EXERCISE.search(s)]
+    return replace(history, last_notes=" ".join(notes) or None)
+
 
 def prompt_for(learner: Learner, history: History, memory: object, now: datetime,
                tutor: Tutor | None = None, *, call: CallSpec | None = None,
                extras: Extras = ()) -> str:
     tutor = tutor or learner.tutor
     lang = language_name(learner.explanation_language)
+    level = writes_at(learner, history)
+    beginner = level in (CefrLevel.A0, CefrLevel.A1)
+    if beginner and history.spoke_at and history.spoke_at > level:  # (they sort by name)
+        history = _without_exercises(history)
     script = _SCRIPT.format(
         german="simple" if learner.level in UP_TO_B1 else "natural",
+        beginner=_BEGINNER if beginner else "",
+        explain=_EXPLAIN[learner.explanation_amount].format(lang=lang),
         language=_LANGUAGE[learner.explanation_amount].format(lang=lang),
         name=tutor.name, lang=lang,
         today=f"{now.astimezone(zone_of(learner)):%A, %-d %B %Y}",

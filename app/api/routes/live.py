@@ -153,7 +153,7 @@ async def live(
         })
     watched = (watched_calls.begin(settings, learner, websocket.headers)
                if watched_calls is not None else None)
-    extras = [e for e in extras if is_on(e.name, settings, learner)]
+    extras = [e for e in extras if is_on(e.name, settings)]
     history, memory, on_topic, *brought = await asyncio.gather(
         _load("session history", learners.history(learner.id), History(loaded=False)),
         _load("memory", memories.load(learner.id), UNLOADED)

@@ -39,7 +39,8 @@ def test_nothing_is_forgotten_until_a_period_is_chosen():
 
 def serve(told: Told, until, **kw) -> None:
     """Runs the server until something is so (at most 2 s)."""
-    app.dependency_overrides[get_settings] = lambda: settings(pieces_check_seconds=0, **kw)
+    app.dependency_overrides[get_settings] = lambda: settings(
+        pieces_check_seconds=0, features="", **kw)
     app.dependency_overrides[forget.get_transcripts] = lambda: told
     try:
         with TestClient(app) as c:
