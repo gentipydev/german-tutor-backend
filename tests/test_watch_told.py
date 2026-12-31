@@ -5,10 +5,12 @@ from uuid import uuid4
 
 import pytest
 
+from app.appointments import script
+from app.appointments.situations import BY_ID, SURPRISES
 from app.brain import base, check_in, coach, desk, help, reminder, slower
 from app.brain.analyzer import Mistake
 from app.brain.memory import LearnerMemory, PatternMemory, Today, WordMemory
-from app.learners.schemas import CefrLevel, Learner
+from app.learners.schemas import Address, CefrLevel, Learner
 from app.live import guard, relay
 from app.sessions.allowance import CallPlan
 from app.watch.told import told
@@ -16,6 +18,10 @@ from app.watch.told import told
 
 def learner_at(level: CefrLevel) -> Learner:
     return Learner(id=uuid4(), display_name="Mia", level=level)
+
+
+def their_sie() -> Learner:
+    return learner_at(CefrLevel.A2).model_copy(update={"address": Address.SIE})
 
 
 def plan(mode="free", ends_by="limit") -> CallPlan:
@@ -48,7 +54,10 @@ TEXTS = {
                   for e in ("limit", "allowance")],
     "offer_call": [guard.offer_note(plan(ends_by=e), s) for e in ("limit", "allowance")
                    for s in (480, 530)] + [reminder.NEXT_CALL],
-    "easier": [guard.MAKE_EASIER],
+    "easier": [guard.MAKE_EASIER, script.easier(script.NORMAL), script.easier(script.REAL)],
+    "scene_ends": [script.settle(None), *map(script.settle, SURPRISES)],
+    "step_out": [script.step_out(BY_ID[place], them) for place in ("arzt", "brief_zahlung")
+                 for them in (learner_at(CefrLevel.A1), their_sie())],
     "idle": [guard.ASK_IDLE],
     "interrupted": [relay.INTERRUPTED, "The learner interrupted you. Stop talking now and listen."],
     "answer_them": [guard.ANSWER_THEM],

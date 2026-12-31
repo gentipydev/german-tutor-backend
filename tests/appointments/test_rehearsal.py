@@ -3,6 +3,7 @@ deleted, rehearsed with the tutor, and asked about once afterwards."""
 
 import asyncio
 import json
+import re
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from uuid import uuid4
@@ -10,13 +11,23 @@ from uuid import uuid4
 import pytest
 
 from app.api.routes.appointments import get_appointments_model
+from app.appointments.check import LONGEST, LONGEST_OTHER
 from app.appointments.extra import AppointmentsExtra, Asking, Found
 from app.appointments.kept import rehearsed
 from app.appointments.models import Appointment
 from app.appointments.personal import Tries, Wordings, get_tries, get_wordings
 from app.appointments.repository import InMemoryAppointments, get_appointments
-from app.appointments.script import first_turn, rehearsal, to_come
-from app.appointments.situations import BY_ID, LETTERS, SITUATIONS
+from app.appointments.script import ROUNDS, first_turn, rehearsal, to_come
+from app.appointments.situations import (
+    BY_ID,
+    LETTERS,
+    PEOPLE,
+    REASONS,
+    SITUATIONS,
+    SURPRISES,
+    every,
+    named,
+)
 from app.brain.repository import InMemoryMemories, StoredFinding
 from app.brain.review import SessionReview, review_session
 from app.core.config import get_settings
@@ -26,6 +37,7 @@ from app.live.call import CallSpec
 from app.live.extras import Moment, get_extras
 from app.main import app
 from app.sessions.transcript import Turn
+from app.topics.schemas import Example, Phrase
 from app.tutor.persona import greeting_for
 from app.tutor.registry import EMMA, NICO
 from tests.appointments.invented import INVENTED, INVENTED_LETTERS, made_up
@@ -84,11 +96,66 @@ def test_the_places_come_with_their_facts_and_sources(client, repo):
     assert all(f["url"].startswith("https://") and f["read"] for f in bank["facts"])
 
 
+def test_everything_of_a_reason_comes_with_its_place(client, repo):
+    got = client.get("/v1/appointments/situations", headers=ME).json()
+    assert got["rounds"] == 3
+    for s, out in zip((*SITUATIONS, *LETTERS), (*got["situations"], *got["letters"]),
+                      strict=True):
+        assert out["private"] is s.sensitive
+        assert [r["id"] for r in out["reasons"]] == [r.reason for r in REASONS[s.id]]
+        assert (out["general"]["id"], out["general"]["matter"]) == ("general", None)
+        # What an app from before reads fits whatever was chosen.
+        assert out["matters"] == [r["matter"] for r in out["reasons"]]
+        for old, new in (("facts", "facts"), ("situation", "scene")):
+            assert out[old] == out["general"][new]
+        for r, reason in zip((*out["reasons"], out["general"]), every(s.id), strict=True):
+            assert [p["de"] for p in r["phrases"]] == [p.de for p in reason.mission.phrases]
+            assert all(p["other"] for p in r["phrases"]) and len(r["questions"]) == 5
+            assert all(q["short"]["de"] and q["full"]["en"] for q in r["questions"])
+            assert len(r["papers"]) == len(reason.papers) and r["first_words"]["de"]
+            # How he plays it isn't theirs to read.
+            assert reason.play not in str(r) or not reason.play
+
+
+@pytest.mark.parametrize("s", [s for p in BY_ID for s in REASONS[p]],
+                         ids=lambda s: f"{s.id}.{s.reason}")
+def test_an_offered_reason_is_ready_at_once(client, repo, model, fake_relay, s):  # noqa: F811
+    """The app of today sends the words that were tapped, and nothing else. No model is
+    asked, and the scene, the sentences and the facts are the ones of that reason."""
+    i = uuid4()
+    for matter in (de for de, _ in s.matters):
+        a = put(client, i, s.id, matter=matter).json()
+        assert (a["reason"], a["personal"], a["kept"]) == (s.reason, True, not s.sensitive)
+        assert [p["de"] for p in a["phrases"]] == [p.de for p in s.mission.phrases]
+    assert model.calls == [] and (repo.rows[i][1].mission is None) is s.sensitive
+    for tutor, address in ((NICO, Address.DU), (EMMA, Address.SIE)):
+        _call(client, f"?play=appointments&item={i}&tutor={tutor.id}", MIA)
+        start = fake_relay["start"]["session"]
+        first = start["input"][0]["content"][0]["text"]
+        opening = getattr(s.mission.opening, "f" if tutor is EMMA else "m")
+        assert f'"{opening}"' in first and f'"{s.first_words.de}"' in first
+        assert all(f.de in start["instructions"] for f in s.facts)
+
+
+def test_before_a_rehearsal_the_app_of_today_brings_an_offered_reason_again(client, repo, model):
+    """Where nothing of it is kept: with the wording it has, but without its reason."""
+    i, tapped = uuid4(), named("arzt", "rezept").matters[0][0]
+    a = put(client, i, "arzt", matter=tapped).json()
+    assert (a["reason"], a["kept"]) == ("rezept", False)
+    repo.held.put(i, None)  # the server started anew
+    assert client.get("/v1/appointments", headers=ME).json()["appointments"][0]["reason"] == (
+        "general")
+    again = put(client, i, "arzt", at=datetime.fromisoformat(a["at"]), matter=tapped,
+                wording={"scene": a["scene"], "phrases": a["phrases"]}).json()
+    assert again == a and model.calls == []
+
+
 def test_in_their_own_words(client, repo, model):
     model.reply(BANK)
     i = uuid4()
     a = put(client, i, matter="Konto eröffnen, ich bin neu in Deutschland").json()
     assert a["personal"] and a["kept"] and a["id"] == str(i)
+    assert a["reason"] == "konto_eroeffnen"  # the one that comes nearest
     assert a["scene"]["de"].startswith("Du bist neu in Deutschland")
     assert client.get("/v1/appointments", headers=ME).json()["appointments"] == [a]
     # What the tutor knows of it: the date and the kind of place.
@@ -106,18 +173,25 @@ def test_the_reason_for_the_doctor_is_not_kept(client, repo, model):
     assert [f.text_de for _, f in repo.facts.rows.values()] == ["Termin beim Arzt"]
     repo.held.put(i, None)  # the server started anew
     a = client.get("/v1/appointments", headers=ME).json()["appointments"][0]
-    assert not a["personal"] and a["phrases"][0]["de"] == "Seit … geht es mir nicht gut."
+    assert not a["personal"] and a["reason"] == "general"
+    assert a["phrases"][0]["de"] == BY_ID["arzt"].mission.phrases[0].de
 
 
 def test_the_phone_brings_its_three_sentences_back(client, repo, model):
     model.reply(DOCTOR)
     i, matter = uuid4(), "Ich habe seit drei Tagen Rückenschmerzen."
     a = put(client, i, "arzt", matter=matter).json()
+    assert a["reason"] == "schmerzen"
     repo.held.put(i, None)  # the server started anew
-    wording = {"scene": a["scene"], "phrases": a["phrases"]}
+    wording = {"scene": a["scene"], "phrases": a["phrases"], "reason": a["reason"]}
     again = put(client, i, "arzt", at=datetime.fromisoformat(a["at"]), matter=matter,
                 wording=wording).json()
     assert again == a and len(model.calls) == 1  # no model was asked again
+    # An app from before doesn't say which reason it was: while we hold the wording we know.
+    del wording["reason"]
+    again = put(client, i, "arzt", at=datetime.fromisoformat(a["at"]), matter=matter,
+                wording=wording).json()
+    assert again == a and len(model.calls) == 1
     # What a phone sends is checked as a model's words are.
     model.reply(DOCTOR)
     wording["phrases"][0]["de"] = "Ich habe Anspruch auf Antibiotika."
@@ -125,10 +199,29 @@ def test_the_phone_brings_its_three_sentences_back(client, repo, model):
     assert "Anspruch" not in str(b) and len(model.calls) == 2
 
 
+@pytest.mark.parametrize("sentences, reason", [
+    # Two sentences of ours beside one of their own.
+    (["Mein Rücken tut weh.", "Hier tut es weh.", "Muss ich noch einmal kommen?"], "schmerzen"),
+    # One that two reasons share, and one that none has.
+    (["Mein Rücken tut weh.", "Muss ich noch einmal kommen?", "Darf ich sitzen?"], "general"),
+    (["Mein Rücken tut weh.", "Darf ich sitzen?", "Darf ich liegen?"], "general"),
+])
+def test_a_wording_without_its_reason_finds_the_nearest_one(client, repo, model, sentences,
+                                                            reason):
+    """From an app of today, after the server started anew."""
+    wording = {"scene": {"de": "Du bist beim Arzt, weil dein Rücken weh tut.", "en": "…"},
+               "phrases": [{"de": s, "en": "…"} for s in sentences]}
+    a = put(client, where="arzt", matter="Mein Rücken tut weh. Darf ich sitzen oder liegen?",
+            wording=wording).json()
+    assert model.calls == [] and [p["de"] for p in a["phrases"]] == sentences
+    assert a["reason"] == reason
+
+
 def test_without_a_model_there_is_still_a_rehearsal(client, repo, model):
     model.reply(made_up(phrase="Ich habe Anspruch auf ein Konto.")).reply(error=TimeoutError())
     a = put(client, matter="Konto eröffnen").json()
-    assert not a["personal"] and a["phrases"][0]["de"] == "Ich möchte ein Konto eröffnen."
+    assert (a["personal"], a["reason"]) == (False, "general")
+    assert a["phrases"][0]["de"] == BY_ID["bank"].mission.phrases[0].de
     app.dependency_overrides[get_appointments_model] = lambda: None
     assert put(client, matter="Konto eröffnen").status_code == 200
 
@@ -213,7 +306,106 @@ def test_the_call_is_their_appointment(client, repo, model, fake_relay):  # noqa
     result = MemoryRecorder.instances[-1].result
     said = [p["de"] for p in a["phrases"]].index("Ich möchte ein Konto eröffnen.")
     assert result == {"used": [said], "turns": 1, "seconds": result["seconds"],
-                      "done": False, "appointment": a["id"]}
+                      "done": False, "appointment": a["id"], "round": 1}
+
+
+@pytest.fixture
+def opened(calls, monkeypatch) -> list[dict]:
+    """The rows of `tutor_sessions` as a call writes them when it starts."""
+    rows, opens = [], calls.open
+
+    async def open(learner_id, week, now, decide, row):
+        rows.append(row)
+        return await opens(learner_id, week, now, decide, row)
+
+    monkeypatch.setattr(calls, "open", open)
+    return rows
+
+
+@pytest.mark.parametrize("round", [1, 2, 3])
+@pytest.mark.parametrize("where, more", [("bank", set()), ("kita", {"child", "child_age"}),
+                                         ("brief_zahlung", {"file"})])
+def test_the_round_they_asked_for(client, repo, fake_relay, opened, where, more,  # noqa: F811
+                                  round):
+    a = put(client, where=where, matter=REASONS[where][0].matters[0][0]).json()
+    sent = _call(client, f"?play=appointments&item={a['id']}&round={round}&can=scene,no_play", MIA)
+    told = fake_relay["start"]["session"]["instructions"]
+    scene = next(e for e in sent if e["type"] == "call.scene")
+    # After what the app has always been told first, and before he speaks.
+    assert [e["type"] for e in sent] == ["call.limits", "call.scene", "session.started"]
+    who = scene["person"]
+    assert scene["round"] == round
+    assert set(who) == {"first", "family", "born", "address", "phone"} | more
+    assert all(str(v) in told for v in who.values())
+    # As the app shows it, so he plays it.
+    assert ("give two answers to choose from" in told or "offer two answers" in told) == (
+        round == 1)
+    assert ("Once, about halfway, this comes up" in told) == (round == 3)
+    result = MemoryRecorder.instances[-1].result
+    assert (result["round"], result["appointment"]) == (round, a["id"])
+    row = opened[0]["mission_result"]
+    assert row == {"appointment": a["id"], "round": round, "begun": True} | (
+        {"letter": True} if where.startswith("brief") else {})
+
+
+def test_another_person_in_each_round(client, repo, fake_relay):  # noqa: F811
+    a = put(client).json()
+    names = {next(e for e in _call(client, f"?play=appointments&item={a['id']}&round={r}&can=scene",
+                                   MIA) if e["type"] == "call.scene")["person"]["family"]
+             for r in (1, 2, 3)}
+    assert len(names) == 3
+
+
+@pytest.mark.parametrize("query", ["", "&round=0", "&round=9", "&can=call"])
+def test_the_app_of_today_gets_the_first_round(client, repo, fake_relay, query):  # noqa: F811
+    """It knows no rounds and can't show whom the learner plays."""
+    a = put(client).json()
+    sent = _call(client, f"?play=appointments&item={a['id']}{query}", MIA)
+    assert [e["type"] for e in sent] == ["call.limits", "session.started"]
+    told = fake_relay["start"]["session"]["instructions"]
+    assert "Ask for no real personal details" in told and "made up, shown" not in told
+    assert MemoryRecorder.instances[-1].result["round"] == 1
+    # But the scene comes to its end by itself there, too.
+    assert fake_relay["guard"]._scene is not None
+
+
+def test_a_round_that_came_to_its_end_is_done(client, repo, fake_relay):  # noqa: F811
+    a = put(client, matter="Ein Konto eröffnen").json()
+    says = ["Ich möchte ein Konto eröffnen.", "Kim Zöllner.", "Danke, auf Wiedersehen!"]
+
+    def feed(over):
+        def play(guard):
+            guard.learner_turns = lambda: says
+            guard._scene.over = over
+        return play
+
+    for over in (False, True):
+        fake_relay["feed"] = feed(over)
+        _call(client, f"?play=appointments&item={a['id']}", MIA)
+        result = MemoryRecorder.instances[-1].result
+        assert result["seconds"] < 60 and result["done"] is over
+
+
+# ---- Without the appointment ------------------------------------------------
+
+@pytest.mark.parametrize("query", [
+    f"play=appointments&item={uuid4()}",  # deleted, or not sent yet
+    "play=appointments",
+    "play=exam&item=dtz.1",  # another feature's, which this server doesn't have
+])
+def test_no_ordinary_talk_starts_in_its_place(client, repo, fake_relay, opened, query):  # noqa: F811
+    """An app that can say so is told, and nothing starts: no row, no minute, no tutor.
+    An older one takes any refusal for "your minutes are used up"."""
+    sent = _call(client, f"?{query}&can=no_play", MIA)
+    assert sent == [{"type": "call.refused", "reason": "play"}]
+    assert not opened and "start" not in fake_relay and not MemoryRecorder.instances
+    assert _call(client, f"?{query}", MIA)[-1]["type"] == "session.started"
+    assert "How to teach them:" in fake_relay["start"]["session"]["instructions"]
+
+
+def test_every_other_talk_starts_as_before_in_the_new_app(client, repo, fake_relay):  # noqa: F811
+    for query in ("?can=no_play,scene", "?topic=baecker&mode=mission&can=no_play,scene"):
+        assert _call(client, query, MIA)[-1]["type"] == "session.started"
 
 
 def test_the_wording_that_isnt_kept_is_rehearsed_too(client, repo, model, fake_relay):  # noqa: F811
@@ -243,15 +435,9 @@ def test_the_stored_result_has_none_of_its_words(client, repo, model, fake_relay
 
 
 def test_the_stored_prompt_has_none_of_its_words(client, repo, model, fake_relay,  # noqa: F811
-                                                 calls, monkeypatch):
+                                                 opened):
     """The app: "Gespeichert wird der Text nur auf diesem Handy." The prompt had it."""
-    rows, opens = [], calls.open
-
-    async def open(learner_id, week, now, decide, row):
-        rows.append(row)
-        return await opens(learner_id, week, now, decide, row)
-
-    monkeypatch.setattr(calls, "open", open)
+    rows = opened
     model.reply(DOCTOR)
     a = put(client, where="arzt", matter="Ich habe seit drei Tagen Rückenschmerzen.").json()
     _call(client, f"?play=appointments&item={a['id']}", MIA)
@@ -259,8 +445,9 @@ def test_the_stored_prompt_has_none_of_its_words(client, repo, model, fake_relay
     # What says whose it was, who they are and how he listens stays.
     assert kept.startswith(NICO.opening) and "About the learner:" in kept
     assert "Interruption policy:" in kept
-    for text in (*(p["de"] for p in a["phrases"]), *a["scene"].values()):
+    for text in (*(p["de"] for p in a["phrases"]), a["scene"]["de"]):
         assert text in told and text not in kept
+    assert "Rücken" not in kept and "hurt" not in kept
     # Every other conversation's is kept as it was told, but for the appointment itself:
     # whoever deletes it has deleted it.
     _call(client, "", MIA)
@@ -281,7 +468,10 @@ def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
              Turn(3, "learner", "Ja, genau.")]
     found = [StoredFinding(1, 1, 0, "exchange", None, {"seqs": [1, 3]}, None),
              StoredFinding(2, 1, 0, "mistake", "case.dative",
-                           {"said": "seit drei Tage", "correct": "seit drei Tagen"}, 0.9)]
+                           {"said": "seit drei Tage", "correct": "seit drei Tagen"}, 0.9),
+             StoredFinding(3, 1, 0, "word", None, {
+                 "lemma": "Rückenschmerzen", "pos": "noun", "article": "die",
+                 "gloss": "back pain", "source": "taught"}, None)]
 
     def reviewed(**kw) -> tuple[dict, InMemoryMemories]:
         memories, sid = InMemoryMemories(), uuid4()
@@ -300,6 +490,12 @@ def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
     assert all(texts) and "schmerz" not in " ".join(texts).lower()
     assert r["recap_de"].startswith(form) and "They spoke at about A2" in r["notes"]
     assert set(memories.patterns[MIA]) == {"case.dative"}
+    # The word is in their notebook, and he doesn't bring it up: as the database has it.
+    def remembered(m: InMemoryMemories):
+        return asyncio.run(m.load(MIA))
+
+    assert ([w.lemma for w in remembered(memories).words], remembered(memories).word_count) == (
+        [], 1)
     # A call about a letter: the same, in its own words.
     letter, _ = reviewed(rehearsal="call")
     said = " ".join(letter[x] for x in ("summary", "notes", "recap_de", "recap_en", "title_de",
@@ -309,7 +505,9 @@ def test_the_review_keeps_nothing_of_what_it_was_about(address, form):
     assert (letter["title_de"], letter["title_en"]) == (
         "Ihr Anruf" if form.startswith("Sie") else "Dein Anruf", "Your phone call")
     # Every other conversation's is the model's, as before.
-    assert reviewed()[0]["summary"] == ill
+    r, memories = reviewed()
+    assert r["summary"] == ill
+    assert [w.lemma for w in remembered(memories).words] == ["Rückenschmerzen"]
 
 
 @pytest.mark.parametrize("who, item", [(MIA, str(uuid4())), (uuid4(), None), (MIA, "x'; drop")])
@@ -320,27 +518,131 @@ def test_one_that_isnt_theirs_is_a_usual_conversation(client, repo, fake_relay, 
     assert "How to teach them:" in text and "rehearsal" not in text
 
 
-def script(s, level=CefrLevel.A1, **preferences) -> str:
-    who = Learner(id=MIA, display_name="Mia", level=level,
+ALL = [s for p in BY_ID for s in every(p)]
+each = pytest.mark.parametrize("s", ALL, ids=lambda s: f"{s.id}.{s.reason}")
+
+
+def script(s, level=CefrLevel.A1, tutors=(NICO, EMMA), round=1, person=None, surprise=None,
+           mission=None, **preferences) -> str:
+    who = Learner(id=MIA, display_name="Mia", level=level, explanation_language="en",
                   preferences=Preferences(**preferences))
-    return "\n".join(f(*args) for t in (NICO, EMMA) for f, args in (
-        (rehearsal, (s, s.mission, who, t)), (first_turn, (s, s.mission, who, t))))
+    return "\n".join(
+        rehearsal(s, mission or s.mission, who, t, round=round, person=person, surprise=surprise)
+        + first_turn(s, who, t) for t in tutors)
 
 
-@pytest.mark.parametrize("s", BY_ID.values(), ids=lambda s: s.id)
-def test_what_he_is_told_about_every_place(s):
+@each
+def test_what_he_is_told_about_every_reason(s):
     text = script(s)
     assert s.mission.role.m in text and s.mission.role.f in text
-    assert all(f.de in text for f in s.facts)
+    assert all(f.de in text for f in s.facts) and all(q.de in text for q in s.questions)
     assert "advice centre" in text and "State nothing else as a fact" in text
     # ("Was kostet das Konto?" - "Steht in Ihrem Brief oder wir sagen es Ihnen hier.")
     assert "answer as that person would, but without it" in text
     assert s.letter or "their letter" not in text  # (whoever is there has none)
-    sie = script(s, address=Address.SIE, level=CefrLevel.C1,
-                 explanation_amount=ExplanationAmount.GERMAN_ONLY)
-    openings = [line for line in sie.splitlines() if "Wir üben" in line]
-    assert openings and not any(w in line for line in openings
-                                for w in ("dein", "Du ", "dich"))
+    # The papers, but not where the office decides case by case what it needs.
+    named_there = all(p.de in text for p in s.papers) and "Papers people bring" in text
+    assert named_there is (not s.letter and "Name no paper" not in s.play and bool(s.papers))
+    # He begins as people there do, not with "what can I do for you?" to an applicant.
+    assert f'"{s.first_words.de}"' in text and "ask what you can do for them" not in text
+
+
+@each
+@pytest.mark.parametrize("address", Address)
+def test_he_opens_with_the_very_sentence_we_wrote(s, address):
+    """In the tutor's form and in the learner's, twice: in the script and as his first turn."""
+    for t in (NICO, EMMA):
+        both = s.opening_sie if address == Address.SIE else s.mission.opening
+        text = script(s, tutors=(t,), address=address)
+        assert text.count(f'"{both.f if t is EMMA else both.m}"') == 2
+        openings = [line for line in text.splitlines() if "Wir üben" in line]
+        assert len(openings) == 2
+        if address == Address.SIE:
+            assert not any(re.search(r"\b(?:du|dich|dir|dein\w*)\b", line, re.IGNORECASE)
+                           for line in openings)
+
+
+# ---- The three rounds ---------------------------------------------------------
+
+SLOW, NORMAL, REAL = 1, 2, 3
+
+
+def test_how_he_speaks_in_each_round():
+    s = named("buergeramt", "wohnung_anmelden")
+    slow, normal, real = (
+        script(s, round=r, explanation_amount=ExplanationAmount.WHEN_STUCK) for r in ROUNDS)
+    assert "slowly and simply" in slow and "two answers to choose from" in slow
+    assert "at the normal speed for their level" in normal and "more simply" in normal
+    assert "short, friendly and quick" in real and "say it once more" in real
+    for text in (normal, real):
+        assert "slowly and simply" not in text and "two answers" not in text
+    # The language they asked for helps in the first two; there nobody speaks it.
+    for text in (slow, normal):
+        assert "use English only when they are stuck" in text
+    assert "English" not in real and "only German" in real
+
+
+@pytest.mark.parametrize("level", CefrLevel)
+def test_from_b1_on_the_first_round_is_not_slow_either(level):
+    s, early = BY_ID["bank"], level in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2)
+    text = script(s, level)
+    assert ("slowly and simply" in text) is early
+    assert ("Ask once more about something they have said." in text) is not early
+    assert ("Expect short whole sentences" in text) is (level == CefrLevel.A2)
+
+
+@each
+def test_the_second_round_asks_in_another_order(s):
+    def order(text):
+        return sorted(s.questions, key=lambda q: text.index(f'"{q.de}"'))
+    assert order(script(s)) == list(s.questions) == order(script(s, round=REAL))
+    assert order(script(s, round=NORMAL)) == list(s.second) != list(s.questions)
+    # What closes a talk still closes it.
+    last = s.questions[-1].de
+    if last.startswith(("Kann ich sonst noch", "Haben Sie noch Fragen")):
+        assert s.second[-1].de == last
+
+
+@each
+def test_the_third_round_brings_one_surprise(s):
+    fit = [x for x in SURPRISES if x.is_for(s)]
+    for x in SURPRISES:
+        said = x.phone if s.letter else x.de
+        text = script(s, round=REAL, surprise=x)
+        assert text.count(said) == 2  # (one for each tutor)
+        assert said not in script(s, round=REAL)
+    assert fit
+
+
+@each
+def test_he_has_the_invented_name_spelt(s):
+    for p in PEOPLE:
+        text = script(s, person=p)
+        assert f"{p.first} {p.family}, born {p.born}, {p.address}, phone {p.phone}" in text
+        assert "Have the family name spelt once" in text
+        assert "If they say another name, take it" in text
+        # The number on their letter is that person's; a place has none of it.
+        assert (f"file number {p.file}" in text) is s.letter
+        assert (f"child {p.child}, {p.child_age} years old" in text) is (s.id == "kita")
+        assert "make one up" not in text
+    assert "an invented answer is fine" in script(s)  # their app shows them nobody
+
+
+@each
+def test_his_whole_script_stays_short(s):
+    """Also with sentences of their own that are as long as the check allows."""
+    for level in CefrLevel:
+        words = " ".join(["Bescheid"] * (LONGEST.get(level, LONGEST_OTHER) - 1))[:76]
+        long = s.mission.model_copy(update={
+            "situation": Example(de=" ".join(["Wohnen"] * 20) + ".", en="…"),
+            "phrases": [Phrase(de=f"{n} {words}.", en="…") for n in range(3)]})
+        for amount in ExplanationAmount:
+            who = Learner(id=MIA, level=level, explanation_language="pt", preferences=Preferences(
+                address=Address.SIE, explanation_amount=amount))
+            for r in ROUNDS:
+                for x in [x for x in SURPRISES if x.is_for(s)] if r == REAL else [None]:
+                    text = rehearsal(s, long, who, EMMA, round=r, person=PEOPLE[2], surprise=x)
+                    assert len(text) < 3600
 
 
 # ---- A letter: they phone the office ------------------------------------------
@@ -390,7 +692,7 @@ def test_the_call_to_the_office(client, repo, model, fake_relay):  # noqa: F811
     assert rehearsed(result) == "call" and "240" not in json.dumps(result)
 
 
-@pytest.mark.parametrize("s", LETTERS, ids=lambda s: s.id)
+@pytest.mark.parametrize("s", [s for s in ALL if s.letter], ids=lambda s: f"{s.id}.{s.reason}")
 def test_he_decides_nothing_for_the_office(s):
     text = script(s)
     assert "never tell them what it says" in text and s.play in text
@@ -427,7 +729,7 @@ def test_he_asks_about_the_call_once(client, repo, learners, fake_relay, his, co
     assert ("Wie war der Anruf?" not in first) is counts
 
 
-@pytest.mark.parametrize("s", LETTERS, ids=lambda s: s.id)
+@pytest.mark.parametrize("s", [s for s in ALL if s.letter], ids=lambda s: f"{s.id}.{s.reason}")
 def test_on_the_phone_nobody_hands_over_a_sheet(s):
     text = script(s)
     assert "auf diesem Blatt" not in text and "Das gebe ich Ihnen mit" not in text

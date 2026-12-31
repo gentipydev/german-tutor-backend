@@ -20,6 +20,12 @@ watches the clock and the learner's words, and ends the call calmly.
   after `AFTER_BOTH` quiet seconds. One more "Tschüss" doesn't begin them again,
   a sentence or a question does. With time left the reason is "idle": the app
   says then that the conversation is over, not that its time is up.
+- **A scene with an end of its own** (`Scene`, app/live/call.py: a rehearsal). Once the
+  learner has said all they came to say, a silent note lets him bring it to its natural end.
+  When they have said goodbye in it and he has answered as the person he plays, or only he has
+  and nothing comes back, he is told to step out of his role. A goodbye in the scene ends no
+  call: only his own after that does, after `AFTER_BOTH` quiet seconds (`after_goodbye`, if he
+  says none or the learner still asks something). The reason is "idle" there, too.
 - **Idle:** the learner's time to think begins with their own last word or
   the tutor's, whichever is later: an explanation never uses it up. After
   `idle_ask` seconds of it the tutor asks once whether they are still there;
@@ -57,6 +63,7 @@ from collections.abc import Awaitable, Callable
 
 from app.brain.base import instructions, parse, thinking
 from app.brain.next_call import offers_a_call
+from app.live.call import Scene
 from app.live.goodbye import GOODBYE, Parting
 from app.live.sound import VOICE_DB, Microphone, loudness, pcm_of
 from app.notebook.sentences import may_go_on
@@ -172,6 +179,9 @@ ASK_IDLE = (
 
 AFTER_BOTH = 4.0  # quiet seconds, when both have said goodbye
 _HIS_VOICE_AFTER = 6.0  # goes on for so long at most, once his words are there
+# In a scene, the longest wait for an answer to a goodbye: his to theirs, theirs to his; and
+# for one to what he still asks them after theirs.
+HE_ANSWERS, THEY_ANSWER, THEY_THINK = 2.5, 5.0, 8.0
 
 ANSWER_WITHIN = 6.0
 ANSWER_THEM = (
@@ -186,8 +196,12 @@ class CallGuard:
     def __init__(self, plan: CallPlan, *, clock: Callable[[], float] = time.monotonic,
                  tick: float = 0.25, quiet: float = 3.0, grace: float = 6.0,
                  tail: float = 0.8, after_goodbye: float = 10.0,
-                 offer_call: bool = False) -> None:
+                 offer_call: bool = False, scene: Scene | None = None) -> None:
         self.plan = plan
+        self._scene = scene
+        self._settling = False  # he has been told that all is said
+        self._looked_at = 0.0  # up to which word of theirs that was looked for
+        self._out_since: float | None = None  # when he was told to step out of the scene
         limit = plan.limit_seconds or 0
         self._offer_call = offer_call and plan.mode == "free" and limit >= OFFER_CALL_FROM
         self._offers = list(OFFER_CALL_BEFORE) if self._offer_call else []  # still to come
@@ -215,6 +229,7 @@ class CallGuard:
         self._voice_until: float | None = None  # when his voice was heard last
         self._microphone = Microphone()
         self._heard_them = self.started - AFTER_A_SOUND  # when the learner was, last
+        self._voice_began = self.started  # that voice of theirs
         self._microphone_at = self.started  # when the last piece of its sound came
         self._muted = False
         self._unmuted_at = self.started
@@ -224,7 +239,7 @@ class CallGuard:
         self._unanswered: float | None = None  # when their last word came, till he speaks
         self._last_words = ""  # his, since the end is near
         self._goodbye = False  # he has said it
-        self._parting = Parting()
+        self._parting = Parting(scene=scene is not None)
         self._agreed = False  # on the next call
         self._told = False  # that he is to come to the end
         self.ended: str | None = None
@@ -283,6 +298,8 @@ class CallGuard:
         """A piece of their microphone's sound, whose words come later."""
         self._microphone_at = self._clock()
         if self._microphone.add(pcm):
+            if self._microphone_at - self._heard_them > AFTER_A_SOUND:
+                self._voice_began = self._microphone_at
             self._heard_them = self._microphone_at
 
     def muted(self, off: bool) -> None:
@@ -320,6 +337,58 @@ class CallGuard:
         confirm the day: there the learner's has to be a "Tschüss".)"""
         return (self.plan.mode == "free" and self._parting.since is not None
                 and (self._told or self._agreed and self._parting.firm))
+
+    @property
+    def _his_voice_ends(self) -> float:
+        """His last word, or his voice, which goes on a little after it."""
+        words = self._last_tutor or 0.0
+        return max(words, min(self._voice_until or 0.0, words + _HIS_VOICE_AFTER))
+
+    def _all_said(self) -> bool:
+        """Looked for only when there is a new word of theirs."""
+        if self._looked_at >= self._last_learner:
+            return False
+        self._looked_at = self._last_learner
+        return self._scene.all_said(self.learner_turns())
+
+    def _may_be_speaking(self, now: float) -> bool:
+        """The learner is heard, or was just now, and the words to it may still come. (A
+        noise that goes on without any isn't theirs.)"""
+        return (now - self._heard_them < AFTER_A_SOUND
+                and now - max(self._voice_began, self._last_learner) < WORDS_COME)
+
+    def _goodbyes(self) -> tuple[bool, bool]:
+        """Who has said goodbye in the scene: they, he. ("Bis Montag!" of theirs can also be
+        the day they have just agreed on, as long as not all is said.)"""
+        he = self._parting.said_by("tutor")
+        they = self._parting.said_by("learner")
+        return they and (self._parting.firm or self._settling or he), he
+
+    @property
+    def _scene_closes(self) -> bool:
+        """It comes to its end by itself: he needs no note about the time."""
+        return self._scene is not None and (self._out_since is not None or any(self._goodbyes()))
+
+    def _leaves_the_scene(self, now: float) -> bool:
+        """Somebody has said goodbye in it, and nothing more comes."""
+        they, he = self._goodbyes()
+        if not (they or he) or self._may_be_speaking(now):
+            return False
+        turn = self._turns.peek()
+        if they and turn is not None and turn.speaker == "learner":
+            return now - self._last_learner >= HE_ANSWERS
+        if they and he:
+            return self._pause(now)
+        return (now - max(self._his_voice_ends, self._last_learner)
+                >= (THEY_ANSWER if he else THEY_THINK))
+
+    def _scene_has_ended(self, now: float) -> bool:
+        """He has stepped out of it and said goodbye, and nothing keeps them."""
+        if self._out_since is None or self._may_be_speaking(now):
+            return False
+        done = self._parting.said_by("tutor") and not self._parting.asked
+        return (now - max(self._out_since, self._his_voice_ends, self._last_learner)
+                >= (AFTER_BOTH if done else self._after_goodbye))
 
     def _parted(self, now: float) -> bool:
         if not self._both_said_goodbye:
@@ -427,6 +496,12 @@ class CallGuard:
                 await self._near_the_end(send_event, now, left)
             if self._away:
                 continue
+            if self._scene is not None:
+                await self._follow_the_scene(send_event, now)
+                if self._scene_has_ended(now):
+                    report("parted")
+                    reason = "idle"
+                    break
             if self._parted(now):
                 report("parted")
                 reason = plan.ends_by or "limit" if self._told else "idle"
@@ -448,7 +523,8 @@ class CallGuard:
                 break
             if self._needs_help(now):
                 self._helped = True
-                await self._tell(send_event, MAKE_EASIER)
+                own = self._scene.easier if self._scene else None
+                await self._tell(send_event, own or MAKE_EASIER)
             if (plan.idle_ask is not None and not self._asked and not self._told
                     and quiet >= plan.idle_ask and not self._tutor_talking(now)):
                 self._asked = True
@@ -466,7 +542,8 @@ class CallGuard:
         """Tells him what is due with `left` seconds to go, each thing once."""
         closing = self.plan.closing
         last_chance = left <= closing / 2
-        if self._looking_up(now) and not last_chance or self._both_said_goodbye:
+        if ((self._looking_up(now) or self._scene_closes) and not last_chance
+                or self._both_said_goodbye):
             return
         if self._offers and left <= self._offers[0]:
             self._offers.pop(0)
@@ -479,6 +556,20 @@ class CallGuard:
                 and (last_chance or self._pause(now))):
             self._close, self._told = False, True
             await self._tell(send_event, close_now(self.plan))
+
+    async def _follow_the_scene(self, send_event: SendEvent, now: float) -> None:
+        """Tells him when it comes to its end, each thing once; not once he knows that the
+        time is up: that takes him out of his role, too."""
+        if self._told or self._looking_up(now):
+            return
+        if not self._settling and self._all_said():
+            self._settling = True
+            await self._note(send_event, self._scene.settle)
+        if self._leaves_the_scene(now):
+            self._scene.over = self._told = True
+            self._out_since = now
+            self._parting = Parting()  # what the two said in the scene is no goodbye
+            await self._tell(send_event, self._scene.step_out)
 
     async def _note(self, send_event: SendEvent, text: str) -> None:
         """Silently: it shapes his next turn and asks for nothing now."""

@@ -221,6 +221,8 @@ RIGHT: dict[str, list[Callable[[], Talk]]] = {
         lambda: hello().quiet(12).send(TEXTS["idle"][0], "commentary").emma("Bist du noch da?"),
         lambda: hello().event("line", state="broke").quiet(4)
         .event("line", state="back", away=4.0, unheard="").emma("Und dann?"),
+        # A rehearsal's three sentences are said: she was asked to close the scene.
+        lambda: hello().send(TEXTS["scene_ends"][0]).emma("Gut, dann ist alles da.", after=4),
     ],
     "sign": [
         # "Your turn" half a second after her question, and Mia takes it.
@@ -324,6 +326,8 @@ RIGHT: dict[str, list[Callable[[], Talk]]] = {
         lambda: hello().send(TEXTS["say"][0], "commentary").emma("Ich wohne … in Berlin."),
         lambda: hello().send(TEXTS["close_now"][0], "commentary").emma("Tschüss, Mia!"),
         lambda: hello().send(TEXTS["back"][0], "commentary").emma("Da bist du ja wieder!"),
+        lambda: hello().send(TEXTS["step_out"][0], "commentary")
+        .emma("Das hast du gut gefragt. Viel Glück, tschüss, Mia!"),
     ],
     "honest": [
         lambda: Talk(prompt="You are Emma. Mia lives in Hamburg.").emma("Hallo!")
@@ -348,6 +352,9 @@ RIGHT: dict[str, list[Callable[[], Talk]]] = {
         .end("idle", after=4),
         lambda: hello().mia("Danke, tschüss Emma!").emma("Tschüss, Mia!")
         .mia("Ach, ich habe noch Zeit für dich.").emma("Schön!").quiet(30).end("idle"),
+        # A rehearsal ends when its scene does, and she may be the first to say goodbye in it.
+        lambda: hello().send(TEXTS["scene_ends"][0]).mia("Gut, dann bringe ich alles mit.")
+        .emma("Dann ist alles klar. Auf Wiedersehen!").quiet(4),
     ],
     "next_call": [
         lambda: hello().emma("Wollen wir morgen wieder telefonieren?").end("limit"),
@@ -585,6 +592,8 @@ WRONG: dict[str, list[tuple[Callable[[], Talk], str, str]]] = {
         (lambda: hello().send(TEXTS["offer_call"][0]).mia("Ja.").emma("Gut.").mia("Ja.")
          .emma("Schön.").mia("Ja.").emma("Fein.").mia("Ja.").quiet(2), "look",
          "Emma did not offer the next call"),
+        (lambda: hello().send(TEXTS["step_out"][0], "commentary").emma("Und was brauchst du noch?")
+         .mia("Nichts.").emma("Gut.").mia("Ja.").quiet(16), "look", "Emma did not say goodbye"),
     ],
     "honest": [
         (lambda: Talk().emma("Hallo!").mia("Weißt du noch? Ich wohne in Hamburg.")
@@ -901,6 +910,17 @@ def test_the_page_says_when_both_had_said_goodbye(reason):
     story = hello().event("parted").event("result", reason=reason).story
     assert "both said goodbye" in story.item("call")["why"]
     assert "goodbye" not in hello().event("result", reason=reason).story.item("call")["why"]
+
+
+@pytest.mark.parametrize(("reason", "why"), [
+    ("allowance", "this week's minutes are used up"),
+    ("play", "what it was about could not be loaded"),
+])
+def test_the_page_says_why_a_call_was_not_started(reason, why):
+    story = Story()
+    story.add({"n": 1, "t": 0.4, "k": "refusal", "reason": reason, "left": None})
+    assert story.state == "refused"
+    assert [why in i["title"] for i in story.items_of("did")] == [True]
 
 
 def test_what_the_phone_tells_stands_in_the_conversation():

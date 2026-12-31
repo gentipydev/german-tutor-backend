@@ -707,14 +707,16 @@ class InMemoryMemories:
 
     async def load(self, learner_id: UUID) -> LearnerMemory:
         await self._wait()
-        words = [_word_memory(w) for w in self.words.get(learner_id, {}).values()
-                 if not _topic_only(w)]
+        # (As `totals_statement` names them, but for what was deleted since.)
+        unquoted = [i for i, r in self.reviews.items() if r["rehearsal"]]
+        theirs = [w for w in self.words.get(learner_id, {}).values() if not _topic_only(w)]
+        words = [_word_memory(w) for w in theirs
+                 if getattr(w, "first_session_id", None) not in unquoted]
         count, seconds = self.sessions.get(learner_id, (0, 0.0))
         summary = self.summaries.get(learner_id)
         return snapshot(
-            [_pattern_memory(p, [i for i, r in self.reviews.items() if r["rehearsal"]])
-             for p in self.patterns.get(learner_id, {}).values()], words,
-            word_count=len(words), sessions=count, seconds=seconds,
+            [_pattern_memory(p, unquoted) for p in self.patterns.get(learner_id, {}).values()],
+            words, word_count=len(theirs), sessions=count, seconds=seconds,
             last_summary=summary[0] if summary else None,
             last_summary_at=summary[1] if summary else None,
             watched=self._watched(learner_id),

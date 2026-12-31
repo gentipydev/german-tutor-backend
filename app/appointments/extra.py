@@ -1,10 +1,12 @@
 """The learner's own appointment in a conversation (app/live/extras.py):
 
-- **the rehearsal**: the app asks for it with `?play=appointments&item=<id>`.
+- **the rehearsal**: the app asks for it with `?play=appointments&item=<id>&round=2`.
   A role play like a unit's Sprechzeit, stored with the mode `mission`; its
   result says which of the three sentences they used (their numbers, never their
-  words: app/appointments/kept.py), and whose rehearsal it was (`appointment`).
-  `tutor_sessions.topic_id` stays empty: there is no topic.
+  words: app/appointments/kept.py), which round it was, and whose rehearsal
+  (`appointment`). `tutor_sessions.topic_id` stays empty: there is no topic. An app that
+  can show whom the learner plays (`can=scene`) is told as the call starts
+  (`call.scene`); for any other he asks for no name.
 - **the question afterwards**: the first free conversation once the appointment
   is over opens with "Wie war der Termin?" (a call about a letter: "Wie war der
   Anruf?"). Asked once, whatever they answer; it counts as asked when his words were
@@ -18,27 +20,35 @@
   den Grund", "… nur den Tag, nicht, was im Brief steht")."""
 
 import logging
-from collections.abc import Callable
+import random
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
-from app.appointments.kept import result_kept
+from app.appointments.kept import all_said, begun, result_kept
 from app.appointments.models import Appointment
 from app.appointments.personal import Wordings, get_wordings
 from app.appointments.repository import AppointmentRepository, get_appointments
 from app.appointments.script import (
+    REAL,
+    ROUNDS,
+    SLOWLY,
     asks,
+    easier,
     first_turn,
     has_asked,
     is_asked,
     question,
     rehearsal,
+    settle,
+    step_out,
     to_come,
 )
+from app.appointments.situations import PEOPLE, SURPRISES, Person, Situation, Surprise, played
 from app.facts.asking import Asking, asked_first
 from app.facts.repository import FactRepository, get_facts
 from app.learners.schemas import Learner
-from app.live.call import Play
+from app.live.call import Play, Scene
 from app.live.extras import BrainPart, Extra, Moment
 from app.numbers.events import note
 
@@ -67,9 +77,10 @@ class AppointmentsExtra(Extra):
     def __init__(self, appointments: Callable[[], AppointmentRepository] = get_appointments,
                  facts: Callable[[], FactRepository] = get_facts,
                  wordings: Callable[[], Wordings] = get_wordings,
-                 now: Callable[[], datetime] = lambda: datetime.now(UTC)) -> None:
+                 now: Callable[[], datetime] = lambda: datetime.now(UTC),
+                 one_of: Callable[[Sequence[Surprise]], Surprise] = random.choice) -> None:
         self._appointments, self._facts = appointments, facts
-        self._wordings, self._now = wordings, now
+        self._wordings, self._now, self._one_of = wordings, now, one_of
 
     async def load(self, learner: Learner, item: str | None) -> Found:
         now = self._now()
@@ -90,18 +101,31 @@ class AppointmentsExtra(Extra):
         if not isinstance(found, Found) or found.to_play is None:
             return None
         a = found.to_play
-        mission = a.mission or self._wordings().get(a.id) or a.situation.mission
+        own = a.mission or self._wordings().get(a.id)
+        reason = played(a.situation_id, own)
+        mission = own or reason.mission
+        round = m.call.round if m.call.round in ROUNDS else SLOWLY
+        # (Another one in the next round: there are more of them than rounds.)
+        person = PEOPLE[(a.id.int + round) % len(PEOPLE)] if "scene" in m.call.can else None
+        surprises = [s for s in SURPRISES if s.is_for(reason)] if round == REAL else []
+        surprise = self._one_of(surprises) if surprises else None
+        scene = Scene(all_said(mission), settle(surprise), step_out(reason, m.learner),
+                      easier(round))
 
         def result(turns: list[str], seconds: float) -> dict:
-            made = result_kept(a.id, a.situation, mission, turns, seconds)
+            made = result_kept(a.id, a.situation, mission, turns, seconds, round=round,
+                               over=scene.over)
             if made["done"]:
-                note(m.learner.id, "appointment.rehearsed", used=len(made["used"]),
+                note(m.learner.id, "appointment.rehearsed", used=len(made["used"]), round=round,
                      letter=a.situation.letter)
             return made
 
-        return Play("mission", rehearsal(a.situation, mission, m.learner, m.tutor),
-                    first_turn(a.situation, mission, m.learner, m.tutor), result=result,
-                    private=True)
+        return Play("mission",
+                    rehearsal(reason, mission, m.learner, m.tutor, round=round, person=person,
+                              surprise=surprise),
+                    first_turn(reason, m.learner, m.tutor), result=result, private=True,
+                    begun=begun(a.id, a.situation, round), scene=scene,
+                    tells=_shown(person, round, reason) if person else None)
 
     def section(self, m: Moment) -> str:
         found = m.brought(self)
@@ -150,6 +174,17 @@ class AppointmentsExtra(Extra):
             lambda: note(me, "appointment.asked", letter=letter),
             lambda: note(me, "appointment.answered", days=(self._now() - a.at).days,
                          letter=letter))
+
+
+def _shown(person: Person, round: int, s: Situation) -> dict:
+    """What the app is told about whom the learner plays: what can be asked for there."""
+    shown = {"first": person.first, "family": person.family, "born": person.born,
+             "address": person.address, "phone": person.phone}
+    if s.letter:
+        shown["file"] = person.file
+    if s.id == "kita":
+        shown |= {"child": person.child, "child_age": person.child_age}
+    return {"type": "call.scene", "round": round, "person": shown}
 
 
 def _first(m: Moment, found: Found) -> Appointment | None:

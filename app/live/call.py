@@ -10,6 +10,23 @@ from app.sessions.allowance import Mode
 from app.topics.schemas import TopicContent
 
 
+@dataclass
+class Scene:
+    """A role play that comes to an end of its own, not only when its time is up: the
+    guard (app/live/guard.py) sees when, and tells him."""
+
+    # Whether the learner has said all they came to say, from their turns so far.
+    all_said: Callable[[list[str]], bool]
+    # What he is told then, silently: to come to the scene's natural end.
+    settle: str
+    # And once they have said goodbye in it: to step out of his role.
+    step_out: str
+    # When the learner looks for words; None: the guard's own.
+    easier: str | None = None
+    # He was told to step out: the scene came to its end.
+    over: bool = False
+
+
 @dataclass(frozen=True)
 class Play:
     """A conversation with a script of its own in place of the usual one: a part
@@ -29,6 +46,12 @@ class Play:
     # `instructions` has words of the learner's own that they were told nobody
     # keeps: the stored prompt goes without it.
     private: bool = False
+    # What `mission_result` says from the call's first moment: a server that stops in the
+    # middle leaves nothing else. `result` says it, too.
+    begun: dict | None = None
+    # A message to the app as the call starts, after `call.limits`.
+    tells: dict | None = None
+    scene: Scene | None = None
 
 
 @dataclass(frozen=True)
@@ -43,6 +66,8 @@ class CallSpec:
     # What each extra loaded for it, by the extra's name (app/live/extras.py).
     brought: Mapping[str, object] = field(default_factory=dict)
     play: Play | None = None
+    # Which of its rounds the app asked for (`?round=2`), for a play that has some.
+    round: int | None = None
     # How long it may last (the guard ends it then); None: no limit, or not known yet.
     seconds: int | None = None
     # The lines about the learner's life that his instructions got (`Extra.private`):
