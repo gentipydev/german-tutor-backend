@@ -20,6 +20,7 @@ from app.core.security import AuthUser
 from app.learners.models import LearnerRow
 from app.learners.missed_calls import still_offers
 from app.learners.schemas import CALL_EARLY, History, Learner, LearnerPatch, first_name
+from app.level_offer.noted import note_level
 from app.sessions.models import TutorSessionRow, session_tutor
 from app.tutor.registry import TutorId
 
@@ -111,7 +112,8 @@ class SqlLearnerRepository:
             await db.refresh(row)  # picks up updated_at from the trigger
             updated = Learner.model_validate(row)
             await remember(db, idem, updated.model_dump(mode="json"))
-            return updated
+        note_level(before, updated)
+        return updated
 
     async def history(self, learner_id: UUID) -> History:
         async with self._reads() as db:
@@ -228,13 +230,15 @@ class InMemoryLearners:
                      edited_at: datetime | None = None) -> Learner:
         if (stored := self.keys.claim(idem)) is not None:
             return Learner.model_validate(stored)
+        before = self.rows[learner_id]
         try:
-            new = patch.apply(self.rows[learner_id], datetime.now(UTC), edited_at)
+            new = patch.apply(before, datetime.now(UTC), edited_at)
         except Exception:
             self.keys.forget(idem)
             raise
         self.rows[learner_id] = new
         self.keys.remember(idem, new.model_dump(mode="json"))
+        note_level(before, new)
         return new
 
     async def history(self, learner_id: UUID) -> History:

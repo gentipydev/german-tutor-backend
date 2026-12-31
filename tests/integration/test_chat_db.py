@@ -12,7 +12,7 @@ from app.chat.models import Talk
 from app.chat.repository import NewLines, SqlChats
 from app.core.idempotency import Idem, KeyReused, fingerprint
 from app.learners.repository import SqlLearnerRepository
-from app.learners.schemas import CefrLevel, Learner, LearnerPatch
+from app.learners.schemas import CefrLevel, Learner, LearnerPatch, LevelStep
 from app.notebook.repository import SqlNotebookRepository
 from app.sessions.allowance import SqlCallLog, week_of
 from app.sessions.forget import SqlTranscripts
@@ -136,8 +136,8 @@ def test_it_ends_when_nobody_writes_and_then_waits_for_its_review(local_sessions
     asyncio.run(scenario())
 
 
-@pytest.mark.parametrize("patch", [{"level": "B1"}, {"level": "B1", "level_source": "course"}])
-def test_a_new_level_ends_it(raw_db, local_sessions, two, patch):
+@pytest.mark.parametrize("source", [None, "course", "tutor"])
+def test_a_new_level_ends_it(raw_db, local_sessions, two, source):
     mia, ben = two
     chats, memories = SqlChats(local_sessions), SqlMemoryRepository(local_sessions)
     learners, at_first = SqlLearnerRepository(local_sessions), NOW - timedelta(hours=1)
@@ -148,10 +148,19 @@ def test_a_new_level_ends_it(raw_db, local_sessions, two, patch):
         # Their level once more, another setting, an edit from before their last one.
         for same, at in (({"level": "A2"}, None), ({"topics": ["food"]}, None),
                          ({"level": "A1"}, NOW - timedelta(days=1))):
-            await learners.update(mia.id, LearnerPatch(**same), edited_at=at)
+            who = await learners.update(mia.id, LearnerPatch(**same), edited_at=at)
             assert (await chats.open(mia.id)).is_for(mia)
         open_one = await chats.open(mia.id)
+        patch = {"level": "B1"} | ({"level_source": source} if source else {})
+        if source == "tutor":  # a level suggested to them, first refused and then taken
+            offer = who.offered(LevelStep.UP, CefrLevel.B1).name
+            no, yes = ({"level_offer": {"offer": f"{offer[:-1]}{i}", "taken": bool(i)}}
+                       for i in range(2))
+            await learners.update(mia.id, LearnerPatch(preferences=no))
+            assert (await chats.open(mia.id)).is_for(mia)
+            patch["preferences"] = yes
         now = await learners.update(mia.id, LearnerPatch(**patch))
+        assert (now.level, now.level_source) == ("B1", source or "self_reported")
         assert await chats.open(mia.id) is None and await chats.open(ben.id) is not None
         waiting = {*await memories.stale(1000)}  # its review is next
         assert begun[mia.id] in waiting and begun[ben.id] not in waiting

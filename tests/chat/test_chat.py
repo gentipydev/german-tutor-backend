@@ -316,7 +316,9 @@ def test_the_other_tutor_has_a_page_of_their_own(mia, model, chats, learners):
     assert [x["text"] for x in mia.page()["lines"]] == ["Hallo Nico!", "Schön!"]
 
 
-@pytest.mark.parametrize("more", [{}, {"level_source": "course"}])
+@pytest.mark.parametrize("more", [{}, {"level_source": "course"}, {
+    "level_source": "tutor",
+    "preferences": {"level_offer": {"offer": "up-A2-B1-0-0", "taken": True}}}])
 def test_at_a_new_level_a_new_one_begins(mia, model, chats, more):
     """The prompt is written as a conversation begins, for the level they had then: the
     open one would go on with it."""

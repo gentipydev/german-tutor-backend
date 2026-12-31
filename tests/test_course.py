@@ -598,6 +598,7 @@ def test_a_level_from_the_courses_check_says_so(client, learners):
     assert r.json()["level_source"] == "self_reported"
 
 
+# (`tutor` goes with a suggestion they took: tests/level_offer/test_answers.py.)
 @pytest.mark.parametrize("body", [{"level_source": "course"},
                                   {"level": "A1", "level_source": "tutor"},
                                   {"level": "A1", "level_source": "placement"}])
