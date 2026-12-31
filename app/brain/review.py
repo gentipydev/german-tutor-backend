@@ -282,6 +282,10 @@ async def review_session(
                   and UNSURE_FROM <= (f.confidence or 0) < SURE}
         review = (review_kept(r.value, data.learner, data.rehearsal) if data.rehearsal
                   else r.value)
+        if data.mode != "free":
+            # Who orders bread or writes in the chat keeps it short, however well they speak:
+            # the real models heard learners of B1 and B2 at A1 there (2026-12-31).
+            review = review.model_copy(update={"level": "unclear"})
         result = ReviewResult(
             summary=safe_line(review.summary, SUMMARY_WORDS, NOTES_CHARS),
             notes=notes_of(review),
