@@ -125,7 +125,8 @@ def _made_up(pattern: re.Pattern, text: str, known: set[str]) -> list[str]:
 
 
 def texts_of(situation: Situation) -> str:
-    """All that is checked about a situation, as one text."""
+    """What a wording may take up of a situation, as one text. (Not its papers: that they
+    are to bring one doesn't say that they have it.)"""
     m = situation.mission
     return " ".join((
         situation.name_de, situation.name_en, situation.fact_de,

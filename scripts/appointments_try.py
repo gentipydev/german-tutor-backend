@@ -1,7 +1,7 @@
 """Has the real model word the rehearsal of forty invented appointments, or of the
 phone call about twenty invented letters (tests/appointments/invented.py), and shows
-what passed the check, what didn't and why. It asks the way the server does; nothing is
-stored.
+which ready rehearsal it chose for each, what passed the check, what didn't and why. It
+asks the way the server does; nothing is stored.
 
     uv run python -m scripts.appointments_try            # all forty, about $0.02
     uv run python -m scripts.appointments_try letters    # the twenty letters, about $0.01
@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 from app.appointments import personal as own
-from app.appointments.situations import BY_ID
+from app.appointments.situations import BY_ID, GENERAL, played
 from app.brain.llm import text_model_for
 from app.core.config import get_settings
 from app.learners.schemas import CefrLevel
@@ -55,13 +55,14 @@ async def main(invented: list) -> None:
         made = await own.personal(model, settings, BY_ID[where], own.clean(matter),
                                   CefrLevel(level))
         return {"where": where, "level": level, "matter": matter, "refused": seen.get(n, []),
+                "reason": played(where, made).reason if made else GENERAL,
                 "scene": made.situation.de if made else None,
                 "phrases": [p.de for p in made.phrases] if made else None}
 
     rows = [await one(n, where, matter, level)
             for n, (where, matter, level, _) in enumerate(invented)]
     for r in rows:
-        print(f"\n{r['where']} {r['level']}: {r['matter']}")
+        print(f"\n{r['where']} {r['level']}: {r['matter']}  -> {r['reason']}")
         for why in r["refused"]:
             print(f"   refused: {why}")
         print("   " + ("the place's own wording" if r["phrases"] is None

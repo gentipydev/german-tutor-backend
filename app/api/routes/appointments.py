@@ -4,13 +4,16 @@ listed apart (`letters`): an app that doesn't know them sees none.
 
 The app chooses an appointment's id. `PUT /v1/appointments/{id}` makes it, moves
 it to another date and writes its rehearsal anew, so a request sent twice never
-makes two. What the learner wrote about it (`matter`) goes to the model that
-words the rehearsal and is never stored; a wording with something private in it
-isn't either (`kept` is false then): the app keeps it, and sends it back with the
+makes two. An offered reason that comes back as `matter` gets its ready rehearsal
+at once. What the learner wrote themself goes to the model that words the rehearsal.
+Neither is ever stored; a wording from a private place, or with something private in
+it, isn't either (`kept` is false then): the app keeps it, and sends it back with the
 matter before a rehearsal (`wording`). It passes the same check as the model's
 then, so the three sentences stay the ones the learner has been saying."""
 
+from collections.abc import Sequence
 from datetime import UTC, date, datetime
+from functools import cache
 from typing import Annotated
 from uuid import UUID, uuid5
 
@@ -33,7 +36,21 @@ from app.appointments.personal import (
     personal,
 )
 from app.appointments.repository import AppointmentRepository, get_appointments
-from app.appointments.situations import BY_ID, LETTERS, SITUATIONS, Situation
+from app.appointments.script import ROUNDS
+from app.appointments.situations import (
+    BY_ID,
+    GENERAL,
+    LETTERS,
+    REASONS,
+    SITUATIONS,
+    Checked,
+    Question,
+    Situation,
+    every,
+    named,
+    offered,
+    played,
+)
 from app.brain.llm import TextModel, text_model_for
 from app.core.config import Settings, get_settings
 from app.facts.models import Fact, new_fact
@@ -65,9 +82,40 @@ class CheckedOut(Both):
     read: date
 
 
+class PhraseOut(Both):
+    # Other ways to say it.
+    other: list[str]
+
+
+class QuestionOut(Both):
+    # Two good answers, where there are some of ours.
+    short: Both | None
+    full: Both | None
+
+
+class ReasonOut(BaseModel):
+    """What people go there for: a rehearsal of its own, ready as it is."""
+
+    id: str
+    matter: Both | None  # null: the general version, for words of their own
+    role: Both
+    scene: Both
+    first_words: QuestionOut
+    phrases: list[PhraseOut]
+    questions: list[QuestionOut]
+    papers: list[CheckedOut]
+    facts: list[CheckedOut]
+
+
 class SituationOut(BaseModel):
+    """`matters`, `facts`, `situation` and `phrases` are what an app from before
+    the reasons reads (30 December 2026): of the general version, so that they fit
+    whatever was chosen."""
+
     id: str
     letter: bool  # they phone the office about it; the day is that of the call
+    # The reason can be private: the tutor is told nothing of it, nor is it kept.
+    private: bool
     name: Both
     role: Both  # in the masculine form: the app shows it in a list
     matters: list[Both]
@@ -75,11 +123,15 @@ class SituationOut(BaseModel):
     # Ready to rehearse as it is, also without a connection to the model.
     situation: Both
     phrases: list[Both]
+    reasons: list[ReasonOut]
+    general: ReasonOut
 
 
 class SituationsOut(BaseModel):
     situations: list[SituationOut]
     letters: list[SituationOut]
+    # How many rounds a rehearsal can have: `?round=` of a call.
+    rounds: int = len(ROUNDS)
 
 
 class AppointmentOut(BaseModel):
@@ -91,7 +143,10 @@ class AppointmentOut(BaseModel):
     # When the tutor (and the phone) may ask how it was.
     over_at: datetime
     asked: bool
-    # Whether this is their own wording, and whether it is kept with it.
+    # Which of the place's reasons it is, or "general".
+    reason: str
+    # Whether it has a wording of its own (an offered reason's, too), and whether
+    # that is kept with it.
     personal: bool
     kept: bool
     scene: Both
@@ -104,10 +159,12 @@ class AppointmentsOut(BaseModel):
 
 
 class WordingIn(BaseModel):
-    """The scene and the three sentences, as an earlier answer had them."""
+    """The scene and the three sentences, as an earlier answer had them, and which
+    reason they were made from (null: from an app that didn't know it)."""
 
     scene: Both
     phrases: list[Both] = Field(min_length=3, max_length=3)
+    reason: str | None = None
 
 
 class AppointmentIn(BaseModel):
@@ -128,15 +185,47 @@ class AppointmentIn(BaseModel):
         return v
 
 
+def _both(of) -> Both:
+    return Both(de=of.de, en=of.en)
+
+
+def _checked(them: Sequence[Checked]) -> list[CheckedOut]:
+    return [CheckedOut(de=c.de, en=c.en, source=c.source, url=c.url, read=c.read)
+            for c in them]
+
+
+def _question(q: Question) -> QuestionOut:
+    return QuestionOut(de=q.de, en=q.en, short=_both(q.short) if q.short else None,
+                       full=_both(q.full) if q.full else None)
+
+
+def _reason_out(s: Situation) -> ReasonOut:
+    m = s.mission
+    return ReasonOut(
+        id=s.reason,
+        matter=None if s.reason == GENERAL else Both(de=s.matters[0][0], en=s.matters[0][1]),
+        role=Both(de=m.role.m, en=m.role.en), scene=_both(m.situation),
+        first_words=_question(s.first_words),
+        phrases=[PhraseOut(de=p.de, en=p.en, other=list(ways))
+                 for p, ways in zip(m.phrases, s.ways, strict=True)],
+        questions=[_question(q) for q in s.questions],
+        papers=_checked(s.papers), facts=_checked(s.facts))
+
+
 def _situation_out(s: Situation) -> SituationOut:
     m = s.mission
     return SituationOut(
-        id=s.id, letter=s.letter, name=Both(de=s.name_de, en=s.name_en), role=Both(de=m.role.m, en=m.role.en),
-        matters=[Both(de=de, en=en) for de, en in s.matters],
-        facts=[CheckedOut(de=f.de, en=f.en, source=f.source, url=f.url, read=f.read)
-               for f in s.facts],
-        situation=Both(de=m.situation.de, en=m.situation.en),
-        phrases=[Both(de=p.de, en=p.en) for p in m.phrases])
+        id=s.id, letter=s.letter, private=s.sensitive, name=Both(de=s.name_de, en=s.name_en),
+        role=Both(de=m.role.m, en=m.role.en),
+        matters=[Both(de=de, en=en) for de, en in s.matters], facts=_checked(s.facts),
+        situation=_both(m.situation), phrases=[_both(p) for p in m.phrases],
+        reasons=[_reason_out(r) for r in REASONS[s.id]], general=_reason_out(s))
+
+
+@cache
+def _all_of_them() -> SituationsOut:
+    return SituationsOut(situations=[_situation_out(s) for s in SITUATIONS],
+                         letters=[_situation_out(s) for s in LETTERS])
 
 
 def _out(a: Appointment, held: Wordings) -> AppointmentOut:
@@ -144,17 +233,17 @@ def _out(a: Appointment, held: Wordings) -> AppointmentOut:
     m = own or a.situation.mission
     return AppointmentOut(
         id=a.id, situation=a.situation_id, letter=a.situation.letter, at=a.at,
-        day_only=a.fact.day_only, over_at=a.over_at, asked=a.fact.asked_at is not None, personal=own is not None,
-        kept=a.mission is not None, scene=Both(de=m.situation.de, en=m.situation.en),
-        phrases=[Both(de=p.de, en=p.en) for p in m.phrases])
+        day_only=a.fact.day_only, over_at=a.over_at, asked=a.fact.asked_at is not None,
+        reason=played(a.situation_id, own).reason, personal=own is not None,
+        kept=a.mission is not None, scene=_both(m.situation),
+        phrases=[_both(p) for p in m.phrases])
 
 
 @router.get("/appointments/situations")
 async def situations(_: Me) -> SituationsOut:
-    """The places and the letters, each with its checked facts and where they are
-    from."""
-    return SituationsOut(situations=[_situation_out(s) for s in SITUATIONS],
-                         letters=[_situation_out(s) for s in LETTERS])
+    """The places and the letters, each with its reasons, its checked facts and where
+    they are from."""
+    return _all_of_them()
 
 
 @router.get("/appointments")
@@ -172,8 +261,8 @@ async def put_appointment(
     settings: Annotated[Settings, Depends(get_settings)],
     tries: Annotated[Tries, Depends(get_tries)],
 ) -> AppointmentOut:
-    """Makes the appointment, or changes it. It waits for the model at most some
-    seconds; without it the situation's own wording is there."""
+    """Makes the appointment, or changes it. Only for words of their own it waits for the
+    model, at most some seconds; without it the place's general version is there."""
     now = datetime.now(UTC)
     situation = BY_ID[body.situation]
     before = await repo.get(learner.id, appointment_id, now)
@@ -181,8 +270,11 @@ async def put_appointment(
     if fact is None:
         raise HTTPException(status.HTTP_422_UNPROCESSABLE_CONTENT, "not a date we can use")
     mission: Mission | None = None
-    if matter := clean(body.matter):
-        mission = _as_it_was(body.wording, situation, matter, learner)
+    ready = offered(situation.id, body.matter or "")
+    if ready is not None:
+        mission = ready.mission
+    elif matter := clean(body.matter):
+        mission = _as_it_was(body.wording, situation, held.get(appointment_id), matter, learner)
         if mission is None and model is not None and tries.take(learner.id):
             mission = await personal(model, settings, situation, matter, learner.level)
     elif before is not None and before.situation_id == situation.id:
@@ -195,17 +287,30 @@ async def put_appointment(
     return _out(a, held)
 
 
-def _as_it_was(wording: WordingIn | None, situation: Situation, matter: str,
-               learner: Learner) -> Mission | None:
+def _as_it_was(wording: WordingIn | None, situation: Situation, held: Mission | None,
+               matter: str, learner: Learner) -> Mission | None:
     """The wording the app kept, if it passes the check now, too."""
     if wording is None:
         return None
-    made = mission_from(
-        Draft(situation_de=wording.scene.de, situation_en=wording.scene.en,
-              phrases=[DraftPhrase(de=p.de, en=p.en) for p in wording.phrases]), situation)
-    if not isinstance(made, Mission) or problems(made, situation, matter, learner.level):
+    draft = Draft(situation_de=wording.scene.de, situation_en=wording.scene.en,
+                  phrases=[DraftPhrase(de=p.de, en=p.en) for p in wording.phrases])
+    nearest = named(situation.id, wording.reason) or _by_its_words(draft, situation, held)
+    made = mission_from(draft, nearest)
+    if not isinstance(made, Mission) or problems(made, nearest, matter, learner.level):
         return None
     return made
+
+
+def _by_its_words(draft: Draft, situation: Situation, held: Mission | None) -> Situation:
+    """The reason a wording was made from, for an app that doesn't say it: the one we
+    still hold it with, or the one that has most of its sentences."""
+    said = {p.de for p in draft.phrases}
+    if held is not None and {p.de for p in held.phrases} == said:
+        return played(situation.id, held)
+    shared = [(sum(p.de in said for p in s.mission.phrases), s) for s in every(situation.id)]
+    most = max(n for n, _ in shared)
+    nearest = [s for n, s in shared if n == most]
+    return nearest[0] if len(nearest) == 1 else situation
 
 
 def _fact(appointment_id: UUID, situation: Situation, body: AppointmentIn,
