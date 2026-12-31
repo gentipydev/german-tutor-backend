@@ -139,8 +139,8 @@ def _help(round: int, learner: Learner) -> list[str]:
     lines = [f"- How to help: speak {speed}: at most two short sentences and one short question "
              f"at a time, then wait.{more} When they are stuck, {stuck}. Praise briefly. No "
              "grammar lectures."]
-    if early:
-        lines.append(f"- {_MISSION_HELP[learner.level]}")
+    if helped := _MISSION_HELP.get(learner.level):
+        lines.append(f"- {helped}")
     lang = language_name(learner.explanation_language)
     return [*lines, f"- {_MISSION_LANGUAGE[learner.explanation_amount].format(lang=lang)}"]
 
