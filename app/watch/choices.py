@@ -343,7 +343,7 @@ class GivesTime(Check):
         if at - end < self.QUIET or s.was_away(end, at):
             return
         asked = next((x for x in reversed(s.sends) if x.how != "thinking" or x.what.kind in (
-            "wind_down", "offer_call")), None)
+            "wind_down", "offer_call", "scene_ends")), None)
         if asked is not None and at - asked.t < 10.0:
             return
         self.mark(len(his), "look", f"{{tutor}} went on after {secs(at - end)} of silence",
@@ -982,6 +982,7 @@ class DoesAsTold(Check):
         "exam": (None, 4, lambda text, x: _EXAM.search(text) is not None, "ask about your exam"),
         "offer_call": (None, 3, lambda text, x: offers_a_call(text), "offer the next call"),
         "close_now": (18.0, 2, lambda text, x: GOODBYE.search(text) is not None, "say goodbye"),
+        "step_out": (18.0, 2, lambda text, x: GOODBYE.search(text) is not None, "say goodbye"),
     }
 
     def __init__(self, story) -> None:
@@ -1084,6 +1085,9 @@ class SaysGoodbye(Check):
             return
         s = self.s
         self._said_at = turn.last
+        if any(x.what.kind in ("scene_ends", "step_out") for x in s.sends):
+            self.fine(turn.n)  # a rehearsal has an end of its own
+            return
         yours = [t for t in s.turns[max(0, turn.n - 4):turn.n] if t.who == "learner"]
         # (One word can be cut in two by his own: "tsch", "üss".)
         for text in (" ".join(t.text for t in yours), "".join(t.text for t in yours)):

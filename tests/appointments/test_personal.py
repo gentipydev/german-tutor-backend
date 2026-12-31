@@ -18,8 +18,9 @@ from app.appointments.personal import (
     may_be_kept,
     mission_from,
     personal,
+    prompt_input,
 )
-from app.appointments.situations import BY_ID, LETTERS, SITUATIONS
+from app.appointments.situations import BY_ID, LETTERS, REASONS, SITUATIONS, every, named, played
 from app.learners.schemas import CefrLevel
 from app.topics.schemas import Mission, Phrase
 from tests.appointments.invented import (
@@ -50,9 +51,10 @@ THEIRS, MADE_UP = [*INVENTED, *INVENTED_LETTERS], [*WRONG, *WRONG_LETTERS]
 @pytest.mark.parametrize("where, matter, level, draft", THEIRS,
                          ids=[f"{i}-{w}" for i, (w, *_) in enumerate(THEIRS)])
 def test_a_rehearsal_in_their_own_words_passes(where, matter, level, draft):
-    made = mission_from(draft, BY_ID[where])
+    nearest = named(where, draft.reason)
+    made = mission_from(draft, nearest)
     assert isinstance(made, Mission), made
-    assert problems(made, BY_ID[where], clean(matter), CefrLevel(level)) == []
+    assert problems(made, nearest, clean(matter), CefrLevel(level)) == []
 
 
 @pytest.mark.parametrize("where, matter, draft, wrong", MADE_UP,
@@ -121,7 +123,40 @@ BAD = made_up(phrase="Hier ist mein Gehaltsnachweis, bitte.")
 def test_the_role_and_the_opening_stay_ours():
     made = ask(FakeTextModel().reply(GOOD))
     assert made.phrases[0].de == "Ich möchte ein Konto eröffnen."
-    assert (made.role, made.opening) == (BY_ID["bank"].mission.role, BY_ID["bank"].mission.opening)
+    ours = named("bank", GOOD.reason).mission
+    assert (made.role, made.opening) == (ours.role, ours.opening)
+
+
+def test_it_is_made_from_the_reason_that_comes_nearest():
+    """The role, the opening and with them the questions, the papers and the facts are that
+    reason's; the opening says later which one it was."""
+    lost = made_up(phrase="Ich habe meine Karte verloren.")
+    for reason, there in (("karte_verloren", "karte_verloren"), ("general", "general"),
+                          ("eine Karte", "general")):
+        made = ask(FakeTextModel().reply(lost.model_copy(update={"reason": reason})), "Karte weg")
+        assert played("bank", made).reason == there
+        assert made.opening == named("bank", there).mission.opening
+
+
+def test_what_is_known_is_that_reasons_alone():
+    """A paper that belongs to a new account isn't one for a lost card."""
+    asks_for = made_up(phrase="Brauchen Sie meinen Aufenthaltstitel?")
+    said = "Karte weg"
+    assert "aufenthaltstitel" in " ".join(problems(
+        mission_from(asks_for, named("bank", "karte_verloren")), named("bank", "karte_verloren"),
+        said, CefrLevel.A2))
+
+
+def test_the_model_sees_every_reason_of_the_place():
+    model = FakeTextModel().reply(GOOD)
+    ask(model)
+    [call] = model.calls
+    for s in every("bank"):
+        assert f'The ready rehearsal "{s.reason}", for: ' in call["input"]
+        assert all(p.de in call["input"] for p in s.mission.phrases)
+    assert "Bürgeramt" not in call["input"]
+    # (Three reasons and the general one: no long letter to a model that a learner waits for.)
+    assert max(len(prompt_input(s, "Ich habe eine Frage.", [])) for s in BY_ID.values()) < 3600
 
 
 def test_it_may_try_once_more_and_is_told_what_was_wrong():
@@ -199,7 +234,8 @@ def test_a_long_story_is_cut():
 
 def test_the_reason_is_not_kept_where_it_is_private():
     for s in BY_ID.values():
-        assert may_be_kept(s.mission, s) is not s.sensitive
+        for version in (s, *REASONS[s.id]):
+            assert may_be_kept(version.mission, version) is not s.sensitive
     bank = BY_ID["bank"]
     debts = bank.mission.model_copy(update={"phrases": [
         *bank.mission.phrases[:2],

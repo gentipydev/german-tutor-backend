@@ -346,6 +346,10 @@ class Story:
 
     def _on_refusal(self, e: dict) -> None:
         self.state, self.over_at = "refused", e["t"]
+        if e.get("reason") == "play":
+            self.did("refusal", "end", "The call was not started: what it was about could not "
+                     "be loaded", state="info")
+            return
         self.did("refusal", "end", "The call was not started: this week's minutes are used up",
                  why=f"{int(e.get('left') or 0)} s are left", state="info")
 

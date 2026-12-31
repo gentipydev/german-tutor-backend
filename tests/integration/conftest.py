@@ -1,5 +1,6 @@
 """Tests against a real Postgres: the local Supabase database
-(`supabase db start` in this repo, port 54322), never the hosted one.
+(`supabase db start` in this repo, port 54322), never the hosted one. Another local
+one, beside it: `LOCAL_DB_PORT=54722`.
 
 They are skipped when it isn't running or doesn't have the piece catalog's
 migrations (`supabase db reset`). Each test runs in a transaction that is
@@ -8,13 +9,14 @@ rolled back, so the database is left as it was; the migration tests
 (`PIECES_DB_RESET=1`)."""
 
 import asyncio
+import os
 import socket
 from typing import Any
 
 import asyncpg
 import pytest
 
-HOST, PORT = "127.0.0.1", 54322
+HOST, PORT = "127.0.0.1", int(os.environ.get("LOCAL_DB_PORT", "54322"))
 LOCAL = f"postgresql://postgres:postgres@{HOST}:{PORT}/postgres"
 LOCAL_ASYNC = f"postgresql+asyncpg://postgres:postgres@{HOST}:{PORT}/postgres"
 

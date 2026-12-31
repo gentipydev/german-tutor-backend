@@ -26,7 +26,7 @@ from uuid import UUID, uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import Depends
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 from sqlalchemy import and_, case, func, insert, literal, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
@@ -271,6 +271,13 @@ class CallRecord(BaseModel):
     mission: dict | None
     recap_de: str | None
     recap_en: str | None
+
+    @field_validator("mission")
+    @classmethod
+    def _only_a_whole_result(cls, v: dict | None) -> dict | None:
+        """While a play runs, and after a server that stopped in the middle of one, its row
+        has only what it began with (`session_row`): an app has nothing to show for that."""
+        return None if v and v.get("begun") else v
 
 
 def call_statement(learner_id: UUID, session_id: UUID):

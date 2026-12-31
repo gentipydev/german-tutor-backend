@@ -98,6 +98,7 @@ async def live(
     can: str | None = None,
     play: str | None = None,
     item: str | None = None,
+    round_: Annotated[int | None, Query(alias="round")] = None,
 ) -> None:
     """`?tutor=emma`: who the app shows. It counts for this conversation over
     the saved choice, so the face and the voice are always the same person's,
@@ -135,8 +136,10 @@ async def live(
     **What else the app can do**: `?can=call,help`, one name for each thing
     (`CallSpec.can`); `can_call=1` is the first app's way to say `call`. What a
     feature adds to a call is in app/live/extras.py; `?play=exam&item=dtz.1` asks
-    one for a conversation with a script of its own (`Play`), and an extra this
-    server doesn't have, or can't read in time, gives the usual one.
+    one for a conversation with a script of its own (`Play`), `&round=2` for one of its
+    rounds. An extra this server doesn't have, or can't read in time, gives the usual
+    conversation; an app that can say that it didn't work (`can=no_play`) is refused
+    instead (`call.refused`, reason "play"), and nothing starts.
 
     **A watched call** (app/watch/): the app is told so (`call.watch`), and one that
     knows it says from then on what happens on the phone (`call.log`)."""
@@ -160,18 +163,22 @@ async def live(
           for e in extras),
     )
     call = _call(settings, on_topic, mode, asked_for(can) | ({"call"} if can_call else set()),
-                 {e.name: b for e, b in zip(extras, brought, strict=True)})
+                 {e.name: b for e, b in zip(extras, brought, strict=True)}, round_)
     for e in extras:
         if e.name == play:
             call = _played(call, e, Moment(learner, history, memory, call, learner.tutor,
                                            datetime.now(UTC)), item)
+    if play is not None and call.play is None and "no_play" in call.can:
+        await _refuse(websocket, "play")
+        return
     seconds = call.play.seconds if call.play else None
     start = session_start(settings, learner, history, memory, call=call, extras=extras)
     report("prompt", lambda: {"text": start["session"]["instructions"],
                               "first": start["session"]["input"][0]["content"][0]["text"]})
     topic_id = call.topic.id if call.topic else None
     row = session_row(learner, start, topic_id=topic_id, mode=call.mode,
-                      review=settings.brain_enabled, not_kept=call.not_kept)
+                      review=settings.brain_enabled, not_kept=call.not_kept,
+                      begun=call.play.begun if call.play else None)
     line = Line(settings.resume_within_seconds if can_resume else 0)
     async with running.turn(learner.id):
         opening = asyncio.create_task(open_call(settings, calls, learner, call.mode, row,
@@ -189,7 +196,7 @@ async def live(
         if plan is not None:
             replaced = running.began(learner.id, line)
     if plan is None:
-        await _refuse(websocket, allowance)
+        await _refuse(websocket, "allowance", allowance)
         return
     recorder = recorders(learner, start, call=CallMeta(
         topic_id=topic_id, mode=call.mode, limit_seconds=plan.limit_seconds,
@@ -215,13 +222,16 @@ async def live(
             await _tell(line, {"type": "call.line", "id": line.id, "within": line.within})
         if plan.limited or call.scripted:
             await _tell_limits(line, plan, allowance, recorder, call.topic)
+        if call.play is not None and call.play.tells is not None:
+            await _tell(line, call.play.tells)
         call = replace(call, seconds=plan.limit_seconds)
         next_calls = NextCalls(minutes_back=allowance.renews_at
                                if plan.ends_by == "allowance" else None)
         brain = _brain_for(brains, learner, history, memory, recorder, call, next_calls,
                            extras)
         # A call with limits has its guard; a mission has one too, for its result.
-        guard = (CallGuard(plan, offer_call=offer_call)
+        guard = (CallGuard(plan, offer_call=offer_call,
+                           scene=call.play.scene if call.play else None)
                  if plan.limited or call.scripted else None)
         reason = await relay(line, settings, start, recorder.observe, brain=brain,
                              guard=guard, replaced=replaced)
@@ -244,10 +254,10 @@ async def live(
 
 
 def _call(settings: Settings, topic: TopicContent | None, mode: str | None,
-          can: frozenset[str], brought: dict[str, object]) -> CallSpec:
+          can: frozenset[str], brought: dict[str, object], round: int | None) -> CallSpec:
     """What this conversation is. The next call needs the brain, and no role
     play agrees on one."""
-    call = CallSpec.of(topic, mode == "mission", can, brought)
+    call = replace(CallSpec.of(topic, mode == "mission", can, brought), round=round)
     if call.mission or not settings.brain_enabled:
         call = replace(call, can=call.can - {"call"})
     return call
@@ -297,13 +307,17 @@ async def _topic_named(topic: str | None, content: ContentCache,
     return (await content.topics(topics.content)).by_id.get(topic)
 
 
-async def _refuse(websocket: WebSocket, allowance: Allowance) -> None:
-    """The week's live minutes are used up: said calmly, as a message the app
-    knows (never an error), and closed."""
-    report("refusal", left=allowance.left_seconds)
+async def _refuse(websocket: WebSocket, reason: str,
+                  allowance: Allowance | None = None) -> None:
+    """The week's live minutes are used up ("allowance"), or what the call was to play
+    isn't there ("play"): said calmly, as a message the app knows (never an error), and
+    closed. Every app from before "play" takes any reason for the minutes."""
+    refused: dict = {"type": "call.refused", "reason": reason}
+    if allowance is not None:
+        refused["allowance"] = allowance.model_dump(mode="json")
+    report("refusal", reason=reason, left=allowance.left_seconds if allowance else None)
     await websocket.accept()
-    await websocket.send_json({"type": "call.refused", "reason": "allowance",
-                               "allowance": allowance.model_dump(mode="json")})
+    await websocket.send_json(refused)
     await _hang_up(websocket)
 
 

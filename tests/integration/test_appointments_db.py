@@ -9,7 +9,7 @@ from uuid import uuid4
 
 import pytest
 
-from app.appointments.kept import result_kept
+from app.appointments.kept import begun, result_kept
 from app.appointments.models import Appointment
 from app.appointments.repository import SqlAppointments
 from app.appointments.situations import BY_ID
@@ -175,11 +175,15 @@ def test_the_review_hears_that_it_was_a_rehearsal(raw_db, local_sessions, two):
             mia, json.dumps(result) if result else None)
 
     mission = BY_ID["arzt"].mission
-    theirs = stored(result_kept(uuid4(), BY_ID["arzt"], mission, [mission.phrases[1].de], 70))
-    call = stored(result_kept(uuid4(), BY_ID["brief_zahlung"], mission, [], 70))
+    theirs = stored(result_kept(uuid4(), BY_ID["arzt"], mission, [mission.phrases[1].de], 70,
+                                round=1, over=False))
+    call = stored(result_kept(uuid4(), BY_ID["brief_zahlung"], mission, [], 70, round=3,
+                              over=True))
+    # The server stopped in the middle of it: only what it began with is there.
+    stopped = stored(begun(uuid4(), BY_ID["arzt"], 2) | {"begun": True})
     units = stored({"used": ["Ich hätte gern …"], "turns": 3, "seconds": 70, "done": True})
-    for session, rehearsal in ((theirs, "appointment"), (call, "call"), (units, None),
-                               (stored(None), None)):
+    for session, rehearsal in ((theirs, "appointment"), (call, "call"),
+                               (stopped, "appointment"), (units, None), (stored(None), None)):
         assert asyncio.run(memories.load_session(session)).rehearsal == rehearsal
     assert mission.phrases[1].de not in raw_db.val(
         "select mission_result::text from public.tutor_sessions where id = $1", theirs)

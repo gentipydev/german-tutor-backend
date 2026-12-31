@@ -214,6 +214,17 @@ def test_a_call_is_read_by_its_learner_alone(client, calls):
                       headers=bearer(make_token(sub))).status_code == 404
 
 
+def test_a_play_that_was_cut_off_has_no_result_to_show(client, calls):
+    """The row says from the first moment whose it is; an empty card helps nobody."""
+    sub, sid = uuid4(), uuid4()
+    calls.records[sid] = (sub, CallRecord(
+        id=sid, topic_id=None, mode="mission", started_at=NOW, ended_at=None, end_reason=None,
+        limit_seconds=240, mission={"appointment": str(uuid4()), "round": 2, "begun": True},
+        recap_de=None, recap_en=None))
+    r = client.get(f"/v1/me/calls/{sid}", headers=bearer(make_token(sub)))
+    assert r.status_code == 200 and r.json()["mission"] is None
+
+
 # ---- The live route -------------------------------------------------------------------
 
 @pytest.fixture
@@ -466,7 +477,7 @@ def his_voice(db: float) -> str:
                        "delta": base64.b64encode(tone(db)).decode()})
 
 
-def _on_its_own_clock(monkeypatch, says, plan=None):
+def _on_its_own_clock(monkeypatch, says, plan=None, scene=None):
     """The guard alone, with the seconds it really uses, on a clock that jumps:
     `says(t)` gives the words of that quarter of a second, as (who, word), or
     something the relay tells the guard, by its name in `_TELLS`. Returns why and
@@ -475,7 +486,7 @@ def _on_its_own_clock(monkeypatch, says, plan=None):
     told: list[tuple[float, str]] = []
     guard = CallGuard(plan or CallPlan(mode="free", limit_seconds=600, ends_by="limit",
                                        closing=20, idle_ask=30, idle_end=75),
-                      clock=lambda: now)
+                      clock=lambda: now, scene=scene)
 
     async def sleep(seconds: float) -> None:
         nonlocal now

@@ -46,6 +46,12 @@ _KINDS = (
         "Reminded {tutor} to answer you"),
     _is("begin", r"^You haven't said anything yet, and the learner is waiting",
         "Told {tutor} to begin"),
+    # A rehearsal's surprise and its own end (app/appointments/script.py).
+    _is("surprise", r"^Now something comes in between",
+        "Secret note: now something unexpected comes in between, for the third round"),
+    _is("scene_ends", r"^The learner has now said all three",
+        "Secret note: all three sentences are said, bring the scene to its end"),
+    _is("step_out", r"^The scene is over", "Told {tutor} to step out of the role and say goodbye"),
     # The relay (app/live/relay.py).
     _is("interrupted", r"^The learner (?:tapped to stop|interrupted) you\.", "You tapped: told {tutor} to stop"),
     _is("back", r"^The learner's connection was gone for about (\d+) seconds",

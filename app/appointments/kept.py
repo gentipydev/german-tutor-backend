@@ -8,8 +8,10 @@ nur auf diesem Handy."
 - **The prompt** (`tutor_sessions.instructions`) is stored without the tutor's
   script (`Play.private`): their three sentences are in it.
 - **The result** (`tutor_sessions.mission_result`) has the numbers of the
-  sentences they used, 0 to 2, also in their own words (app/appointments/said.py).
-  The phone has the words.
+  sentences they used, 0 to 2, also in their own words (app/appointments/said.py), and
+  which round it was. The phone has the words. Whose rehearsal it is stands there from the
+  call's first moment (`begun`): a server that stops in the middle writes no result, and the
+  review would take it for an ordinary talk.
 - **The review's** summary, notes, recap and title are ours, the same for every
   rehearsal, whatever the model wrote.
 
@@ -18,15 +20,16 @@ every conversation: they are what the learner practises with, and the page says 
 tutor himself is never quoted from them later (`totals_statement` in
 app/brain/repository.py)."""
 
+from collections.abc import Callable
 from typing import TYPE_CHECKING, Literal, TypeVar
 from uuid import UUID
 
 from sqlalchemy import func
 
-from app.appointments.said import says
+from app.appointments.said import is_said
 from app.appointments.situations import Situation
 from app.learners.schemas import Address, Learner
-from app.live.mission import result_of
+from app.live.mission import MIN_TURNS, result_of
 from app.sessions.models import TutorSessionRow
 from app.topics.schemas import Mission
 
@@ -43,13 +46,36 @@ _LETTER = "letter"
 Rehearsed = Literal["appointment", "call"]
 
 
+def begun(appointment_id: UUID, situation: Situation, round: int) -> dict:
+    """What says from its first moment on that a call is a rehearsal, and whose."""
+    mark = {_WHOSE: str(appointment_id), "round": round}
+    return mark | {_LETTER: True} if situation.letter else mark
+
+
 def result_kept(appointment_id: UUID, situation: Situation, mission: Mission,
-                learner_turns: list[str], seconds: float) -> dict:
+                learner_turns: list[str], seconds: float, *, round: int, over: bool) -> dict:
+    """`over`: the scene came to its end, so it is done, however short it was."""
     result = result_of(mission, learner_turns, seconds)
-    used = [n for n, p in enumerate(mission.phrases)
-            if p.de in result["used"] or says(p.de, learner_turns)]
-    kept = result | {"used": used, _WHOSE: str(appointment_id)}
-    return kept | {_LETTER: True} if situation.letter else kept
+    used = [n for n, p in enumerate(mission.phrases) if is_said(p.de, learner_turns)]
+    played = over and (result["turns"] >= MIN_TURNS or len(used) == len(mission.phrases))
+    return (result | {"used": used, "done": result["done"] or played}
+            | begun(appointment_id, situation, round))
+
+
+def all_said(mission: Mission) -> Callable[[list[str]], bool]:
+    """Whether the learner has said all its sentences, from their turns so far. Asked again
+    and again in one call: it remembers, and looks only at what has come since."""
+    to_say, seen = {p.de for p in mission.phrases}, 0
+
+    def look(turns: list[str]) -> bool:
+        nonlocal seen
+        # (The last turn may have grown, and one said in two pieces began before it.)
+        new = turns[max(0, seen - 2):]
+        seen = len(turns)
+        to_say.difference_update([s for s in to_say if is_said(s, new)])
+        return not to_say
+
+    return look
 
 
 def rehearsed(result: dict | None) -> Rehearsed | None:

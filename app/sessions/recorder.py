@@ -53,11 +53,12 @@ class CallMeta:
 
 
 def session_row(learner: Learner, start_event: dict, *, topic_id: str | None,
-                mode: str, review: bool, not_kept: Iterable[str] = ()) -> dict:
+                mode: str, review: bool, not_kept: Iterable[str] = (),
+                begun: dict | None = None) -> dict:
     """What `tutor_sessions` keeps of a call as it starts; whose it is and its
     limit are added there (`CallLog.open`). With `review` the brain reviews
     it when it ends (app/brain/review.py). `not_kept`: what the prompt goes without
-    (`CallSpec.not_kept`)."""
+    (`CallSpec.not_kept`). `begun`: what its result says already now (`Play.begun`)."""
     s = start_event["session"]
     prompt = s.get("instructions")
     for text in not_kept:
@@ -71,6 +72,8 @@ def session_row(learner: Learner, start_event: dict, *, topic_id: str | None,
         "topic_id": topic_id,
         "mode": mode,
     }
+    if begun is not None:  # (the result takes its place at the end, without the mark)
+        row["mission_result"] = begun | {"begun": True}
     return row | {"analysis_status": "pending"} if review else row
 
 

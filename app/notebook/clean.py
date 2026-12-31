@@ -185,6 +185,11 @@ def _together(pieces: Sequence[Piece]) -> list[_Open]:
     return out
 
 
+def joined(pieces: Sequence[Piece]) -> list[Line]:
+    """Only put together, with everything still there: for what counts during the call."""
+    return [Line(tuple(p.seqs), p.speaker, p.text) for p in _together(pieces)]
+
+
 def _talks_over(text: str, start: float | None, tutor: _Open) -> bool:
     """Whether the learner didn't let him finish. (After "Und jetzt du. Gestern …" they go on
     with it, or need time.)"""

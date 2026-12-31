@@ -5,12 +5,13 @@ rehearsals with something made up in them, each with what is wrong.
 
 `scripts/appointments_try.py` has the real model write the forty, or the twenty."""
 
-from app.appointments.personal import Draft, DraftPhrase
+from app.appointments.personal import DraftPhrase, Fitted
 
 
-def draft(scene: tuple[str, str], *phrases: tuple[str, str]) -> Draft:
-    return Draft(situation_de=scene[0], situation_en=scene[1],
-                 phrases=[DraftPhrase(de=de, en=en) for de, en in phrases])
+def draft(scene: tuple[str, str], *phrases: tuple[str, str], reason: str = "general") -> Fitted:
+    """`reason`: the offered one their words come nearest to."""
+    return Fitted(reason=reason, situation_de=scene[0], situation_en=scene[1],
+                  phrases=[DraftPhrase(de=de, en=en) for de, en in phrases])
 
 
 PAPERS = ("Welche Unterlagen brauchen Sie von mir?", "Which papers do you need from me?")
@@ -21,19 +22,20 @@ WHEN = ("Wann kann jemand kommen?", "When can someone come?")
 NOT_CLEAR = ("Das habe ich nicht verstanden.", "I didn't understand that.")
 REPLY = ("Wann bekomme ich eine Antwort?", "When will I get an answer?")
 
-INVENTED: list[tuple[str, str, str, Draft]] = [
+INVENTED: list[tuple[str, str, str, Fitted]] = [
     # --- Bürgeramt
     ("buergeramt", "Ich bin umgezogen und möchte mich anmelden.", "A1", draft(
         ("Du bist im Bürgeramt und möchtest dich nach dem Umzug anmelden.",
          "You're at the citizens' office and want to register after moving."),
         ("Ich bin umgezogen und möchte mich anmelden.", "I've moved and would like to register."),
-        PAPERS, SLOWER)),
+        PAPERS, SLOWER, reason="wohnung_anmelden")),
     ("buergeramt", "I moved in with my husband and 2 children, need to register all of us", "A2",
      draft(("Du bist im Bürgeramt und möchtest dich und deine Familie anmelden.",
             "You're at the citizens' office and want to register yourself and your family."),
            ("Ich möchte meine Familie anmelden, wir sind zwei Erwachsene und zwei Kinder.",
             "I'd like to register my family, we are two adults and two children."),
-           PAPERS, ("Müssen alle mitkommen?", "Does everyone have to come along?"))),
+           PAPERS, ("Müssen alle mitkommen?", "Does everyone have to come along?"),
+           reason="wohnung_anmelden")),
     ("buergeramt", "neuer Reisepass, der alte ist verloren", "A2", draft(
         ("Du bist im Bürgeramt, weil dein Reisepass weg ist und du einen neuen brauchst.",
          "You're at the citizens' office because your passport is gone and you need a new one."),
@@ -45,25 +47,26 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
          "You're at the citizens' office and need a certificate of good conduct for work."),
         ("Ich brauche ein Führungszeugnis für die Arbeit.",
          "I need a certificate of good conduct for work."),
-        ("Kommt das mit der Post?", "Does it come by post?"), SLOWER)),
+        ("Kommt das mit der Post?", "Does it come by post?"), SLOWER, reason="fuehrungszeugnis")),
     ("buergeramt", "мені треба зареєструвати нову адресу", "A1", draft(
         ("Du bist im Bürgeramt und möchtest deine neue Adresse anmelden.",
          "You're at the citizens' office and want to register your new address."),
         ("Ich möchte meine neue Adresse anmelden.", "I'd like to register my new address."),
-        PAPERS, SLOWER)),
+        PAPERS, SLOWER, reason="wohnung_anmelden")),
     # --- Jobcenter
     ("jobcenter", "Ich möchte einen Deutschkurs machen und frage nach dem Fahrgeld.", "A2", draft(
         ("Du bist im Jobcenter und möchtest über einen Deutschkurs sprechen.",
          "You're at the job centre and want to talk about a German course."),
         ("Ich möchte gern einen Deutschkurs machen.", "I'd like to take a German course."),
-        ("Bekomme ich Hilfe für die Fahrt?", "Is there help with the fare?"), WRITE)),
+        ("Bekomme ich Hilfe für die Fahrt?", "Is there help with the fare?"), WRITE,
+        reason="deutschkurs")),
     ("jobcenter", "They want to talk about my job search. I was a cook for 6 years.", "B1", draft(
         ("Du bist im Jobcenter und erzählst von deiner Suche nach Arbeit als Koch.",
          "You're at the job centre and talk about looking for work as a cook."),
         ("Ich habe sechs Jahre lang als Koch gearbeitet und suche wieder eine Stelle.",
          "I worked as a cook for six years and am looking for a job again."),
         ("Haben Sie Stellen in einer Küche für mich?", "Do you have jobs in a kitchen for me?"),
-        WRITE)),
+        WRITE, reason="arbeit")),
     ("jobcenter", "Einladung, ich weiß nicht warum", "A1", draft(
         ("Du hast eine Einladung vom Jobcenter und fragst, worum es geht.",
          "You have an invitation from the job centre and ask what it's about."),
@@ -78,14 +81,15 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
         ("Du bist im Jobcenter, und es fehlen noch Unterlagen von dir.",
          "You're at the job centre, and some of your papers are still missing."),
         ("Ich kann die Unterlagen erst später bringen.", "I can only bring the papers later."),
-        ("Bis wann brauchen Sie die Unterlagen?", "By when do you need the papers?"), WRITE)),
+        ("Bis wann brauchen Sie die Unterlagen?", "By when do you need the papers?"), WRITE,
+        reason="unterlagen_fehlen")),
     # --- Ausländerbehörde
     ("auslaenderbehoerde", "Aufenthaltstitel verlängern", "A2", draft(
         ("Du bist in der Ausländerbehörde und möchtest deinen Aufenthaltstitel verlängern.",
          "You're at the foreigners' office and want to extend your residence permit."),
         ("Ich möchte meinen Aufenthaltstitel verlängern.",
          "I'd like to extend my residence permit."),
-        ("Fehlt noch etwas?", "Is anything missing?"), ANSWER)),
+        ("Fehlt noch etwas?", "Is anything missing?"), ANSWER, reason="verlaengern")),
     ("auslaenderbehoerde", "I got a new job and want to tell them", "B1", draft(
         ("Du bist in der Ausländerbehörde und sagst, dass du eine neue Arbeit hast.",
          "You're at the foreigners' office and say that you have a new job."),
@@ -103,24 +107,25 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
          "You're at the foreigners' office and hand in your papers."),
         ("Ich möchte meine Unterlagen abgeben.", "I'd like to hand in my papers."),
         ("Wie lange dauert es?", "How long does it take?"),
-        ("Fehlt noch etwas?", "Is anything missing?"))),
+        ("Fehlt noch etwas?", "Is anything missing?"), reason="unterlagen_abgeben")),
     ("auslaenderbehoerde", "Yeni adresimi bildirmek istiyorum", "A1", draft(
         ("Du bist in der Ausländerbehörde und gibst deine neue Adresse an.",
          "You're at the foreigners' office and give them your new address."),
         ("Ich habe eine neue Adresse.", "I have a new address."),
-        ("Fehlt noch etwas?", "Is anything missing?"), ANSWER)),
+        ("Fehlt noch etwas?", "Is anything missing?"), ANSWER, reason="neue_adresse")),
     # --- Arzt
     ("arzt", "Ich habe seit drei Tagen Rückenschmerzen.", "A1", draft(
         ("Du bist in der Praxis, weil dir seit drei Tagen der Rücken wehtut.",
          "You're at the doctor's because your back has hurt for three days."),
         ("Ich habe seit drei Tagen Rückenschmerzen.", "I've had back pain for three days."),
-        ("Was kann ich tun?", "What can I do?"), NOT_CLEAR)),
+        ("Was kann ich tun?", "What can I do?"), NOT_CLEAR, reason="schmerzen")),
     ("arzt", "Kontrolle, ich nehme ein Medikament und will fragen ob ich es weiter nehme", "A2",
      draft(("Du bist zur Kontrolle in der Praxis und fragst nach deinem Medikament.",
             "You're at the doctor's for a check-up and ask about your medicine."),
            ("Ich komme zur Kontrolle.", "I'm here for a check-up."),
            ("Soll ich das Medikament weiter nehmen?", "Should I keep taking the medicine?"),
-           ("Wie oft muss ich das nehmen?", "How often do I have to take this?"))),
+           ("Wie oft muss ich das nehmen?", "How often do I have to take this?"),
+           reason="kontrolle")),
     ("arzt", "Mein Kind hat Fieber und Husten.", "A1", draft(
         ("Du bist mit deinem Kind in der Praxis, weil es Fieber und Husten hat.",
          "You're at the doctor's with your child, who has a temperature and a cough."),
@@ -130,7 +135,8 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
         ("Du bist in der Praxis und brauchst ein Rezept für deine Tabletten.",
          "You're at the doctor's and need a prescription for your tablets."),
         ("Ich brauche ein Rezept für meine Tabletten.", "I need a prescription for my tablets."),
-        ("Wie oft muss ich das nehmen?", "How often do I have to take this?"), NOT_CLEAR)),
+        ("Wie oft muss ich das nehmen?", "How often do I have to take this?"), NOT_CLEAR,
+        reason="rezept")),
     ("arzt", "I can't sleep since weeks", "B1", draft(
         ("Du bist in der Praxis, weil du seit Wochen schlecht schläfst.",
          "You're at the doctor's because you haven't been sleeping well for weeks."),
@@ -145,20 +151,21 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
         ("Wir suchen ab August einen Platz für unsere Tochter.",
          "We're looking for a place for our daughter from August."),
         ("Wie läuft die Eingewöhnung?", "How does the settling-in period work?"),
-        ("Bis wann bekommen wir Bescheid?", "By when will we hear from you?"))),
+        ("Bis wann bekommen wir Bescheid?", "By when will we hear from you?"), reason="anmelden")),
     ("kita", "Eingewöhnung", "A1", draft(
         ("Du bist in der Kita und sprichst über die Eingewöhnung von deinem Kind.",
          "You're at the daycare and talk about your child settling in."),
         ("Wie läuft die Eingewöhnung?", "How does the settling-in period work?"),
         ("Wie lange bleibe ich dabei?", "How long do I stay with my child?"),
-        ("Was muss mein Kind mitbringen?", "What does my child need to bring?"))),
+        ("Was muss mein Kind mitbringen?", "What does my child need to bring?"),
+        reason="eingewoehnung")),
     ("kita", "my son does not eat there, I want to talk about it", "B1", draft(
         ("Du bist in der Kita und sprichst darüber, dass dein Sohn dort nicht isst.",
          "You're at the daycare and talk about your son not eating there."),
         ("Mein Sohn isst in der Kita nicht, und ich mache mir Sorgen.",
          "My son doesn't eat at daycare, and I'm worried."),
         ("Wie ist es beim Mittagessen?", "What is it like at lunch?"),
-        ("Was können wir zusammen machen?", "What can we do together?"))),
+        ("Was können wir zusammen machen?", "What can we do together?"), reason="wie_es_geht")),
     ("kita", "Ich kann ihn nur bis 16 Uhr abholen", "A2", draft(
         ("Du bist in der Kita und sprichst über die Zeit, wann du deinen Sohn abholst.",
          "You're at the daycare and talk about when you pick up your son."),
@@ -169,13 +176,15 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
         ("Du sprichst mit der Kita darüber, wie es deinem Kind geht.",
          "You talk to the daycare about how your child is doing."),
         ("Wie geht es meinem Kind?", "How is my child doing?"),
-        ("Mit wem spielt mein Kind?", "Who does my child play with?"), SLOWER)),
+        ("Mit wem spielt mein Kind?", "Who does my child play with?"), SLOWER,
+        reason="wie_es_geht")),
     # --- Vermieter
     ("vermieter", "Die Heizung ist seit Montag kalt.", "A1", draft(
         ("Du sprichst mit dem Vermieter, weil deine Heizung kalt ist.",
          "You talk to the landlord because your heating is cold."),
         ("Die Heizung ist seit Montag kalt.", "The heating has been cold since Monday."),
-        WHEN, ("Ich schreibe Ihnen auch eine E-Mail.", "I'll write you an e-mail as well."))),
+        WHEN, ("Ich schreibe Ihnen auch eine E-Mail.", "I'll write you an e-mail as well."),
+        reason="heizung")),
     ("vermieter", "Schimmel im Bad", "A2", draft(
         ("Du zeigst dem Vermieter den Schimmel in deinem Bad.",
          "You show the landlord the mould in your bathroom."),
@@ -186,7 +195,7 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
          "You're viewing a flat with three rooms and ask questions."),
         ("Ich interessiere mich für die Wohnung.", "I'm interested in the flat."),
         ("Sind Haustiere erlaubt?", "Are pets allowed?"),
-        ("Ab wann ist die Wohnung frei?", "From when is the flat free?"))),
+        ("Ab wann ist die Wohnung frei?", "From when is the flat free?"), reason="besichtigung")),
     ("vermieter", "Übergabe der alten Wohnung", "B1", draft(
         ("Du gibst dem Vermieter deine alte Wohnung zurück und gehst mit ihm durch die Zimmer.",
          "You hand your old flat back to the landlord and go through the rooms together."),
@@ -206,46 +215,49 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
          "You're new in Germany and want to open an account at the bank."),
         ("Ich möchte ein Konto eröffnen.", "I'd like to open an account."),
         ("Was kostet das Konto im Monat?", "What does the account cost per month?"),
-        ("Wann kommt die Karte?", "When will the card arrive?"))),
+        ("Wann kommt die Karte?", "When will the card arrive?"), reason="konto_eroeffnen")),
     ("bank", "Karte verloren", "A1", draft(
         ("Du bist in der Bank, weil du deine Karte verloren hast.",
          "You're at the bank because you've lost your card."),
         ("Ich habe meine Karte verloren.", "I've lost my card."),
         ("Können Sie die Karte bitte sperren?", "Could you block the card, please?"),
-        ("Wann kommt die neue Karte?", "When will the new card arrive?"))),
+        ("Wann kommt die neue Karte?", "When will the new card arrive?"), reason="karte_verloren")),
     ("bank", "my online banking doesn't work on the phone", "A2", draft(
         ("Du bist in der Bank, weil dein Online-Banking auf dem Handy nicht geht.",
          "You're at the bank because your online banking doesn't work on your phone."),
         ("Mein Online-Banking geht auf dem Handy nicht.",
          "My online banking doesn't work on my phone."),
-        ("Können Sie mir das bitte zeigen?", "Could you show me, please?"), SLOWER)),
+        ("Können Sie mir das bitte zeigen?", "Could you show me, please?"), SLOWER,
+        reason="frage_konto")),
     ("bank", "Dauerauftrag für die Miete einrichten", "A2", draft(
         ("Du bist in der Bank und möchtest einen Dauerauftrag für die Miete einrichten.",
          "You're at the bank and want to set up a standing order for the rent."),
         ("Ich möchte einen Dauerauftrag für die Miete einrichten.",
          "I'd like to set up a standing order for the rent."),
         ("Kostet das etwas?", "Does that cost anything?"),
-        ("Kann ich das auch selbst ändern?", "Can I change that myself as well?"))),
+        ("Kann ich das auch selbst ändern?", "Can I change that myself as well?"),
+        reason="frage_konto")),
     ("bank", "أريد فتح حساب", "A0", draft(
         ("Du bist in der Bank und möchtest ein Konto eröffnen.",
          "You're at the bank and want to open an account."),
         ("Ich möchte ein Konto eröffnen.", "I'd like to open an account."),
         ("Was kostet das?", "How much is it?"),
-        ("Wann kommt die Karte?", "When will the card arrive?"))),
+        ("Wann kommt die Karte?", "When will the card arrive?"), reason="konto_eroeffnen")),
     # --- Vorstellungsgespräch
     ("vorstellungsgespraech", "Als Kellnerin in einem Hotel, ich habe 4 Jahre im Café gearbeitet",
      "A2", draft(
          ("Du bewirbst dich als Kellnerin in einem Hotel und erzählst von deiner Arbeit.",
           "You're applying as a waitress in a hotel and talk about your work."),
          ("Ich habe vier Jahre in einem Café gearbeitet.", "I worked in a café for four years."),
-         ("Wie sind die Arbeitszeiten?", "What are the working hours?"), REPLY)),
+         ("Wie sind die Arbeitszeiten?", "What are the working hours?"), REPLY,
+         reason="restaurant")),
     ("vorstellungsgespraech", "Ausbildung zur Pflegefachfrau", "B1", draft(
         ("Du bewirbst dich um eine Ausbildung in der Pflege und sagst, warum du das möchtest.",
          "You're applying for training in care and say why you want it."),
         ("Ich möchte in der Pflege arbeiten, weil ich gern mit Menschen zu tun habe.",
          "I'd like to work in care because I enjoy being with people."),
         ("Wie sieht ein normaler Tag in der Ausbildung aus?",
-         "What does a normal day in the training look like?"), REPLY)),
+         "What does a normal day in the training look like?"), REPLY, reason="pflege")),
     ("vorstellungsgespraech", "warehouse job, night shifts", "A1", draft(
         ("Du bewirbst dich um eine Arbeit im Lager und sprichst über die Nachtschicht.",
          "You're applying for a job in a warehouse and talk about the night shift."),
@@ -257,7 +269,7 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
         ("Ich freue mich, dass ich heute das Team kennenlernen darf.",
          "I'm glad to be able to meet the team today."),
         ("Woran arbeiten Sie im Team gerade?", "What is the team working on at the moment?"),
-        REPLY)),
+        REPLY, reason="buero")),
     ("vorstellungsgespraech", "Putzen im Büro, morgens früh", "A0", draft(
         ("Du bewirbst dich um eine Arbeit: Du putzt morgens Büros.",
          "You're applying for a job: cleaning offices in the morning."),
@@ -266,14 +278,14 @@ INVENTED: list[tuple[str, str, str, Draft]] = [
 ]
 
 
-def made_up(scene: str | None = None, phrase: str = "Ich habe einen Termin.") -> Draft:
+def made_up(scene: str | None = None, phrase: str = "Ich habe einen Termin.") -> Fitted:
     return draft((scene or "Du bist dort und sagst, was du brauchst.",
                   "You're there and say what you need."),
                  (phrase, "…"), PAPERS, SLOWER)
 
 
 # (where, what the learner wrote, what the model made of it, what the check says)
-WRONG: list[tuple[str, str, Draft, str]] = [
+WRONG: list[tuple[str, str, Fitted, str]] = [
     ("buergeramt", "anmelden", made_up(phrase="Ich habe meinen Mietvertrag dabei."), "papers"),
     ("buergeramt", "anmelden", made_up(phrase="Hier ist meine Geburtsurkunde."), "papers"),
     ("buergeramt", "anmelden", made_up(phrase="Wie hoch ist die Gebühr?"), "papers"),
@@ -332,13 +344,13 @@ UNTIL = ("Bis wann brauchen Sie die Unterlagen?", "By when do you need the paper
 WHY_PAY = ("Wofür ist die Zahlung?", "What is the payment for?")
 WHO_HELPS = ("Wer kann mir dabei helfen?", "Who can help me with it?")
 
-INVENTED_LETTERS: list[tuple[str, str, str, Draft]] = [
+INVENTED_LETTERS: list[tuple[str, str, str, Fitted]] = [
     # --- An appointment
     ("brief_termin", "Ich arbeite an dem Tag und kann nicht kommen.", "A1", draft(
         ("Im Brief steht ein Termin, aber du arbeitest an dem Tag. Du rufst beim Amt an.",
          "The letter gives you an appointment, but you work that day. You phone the office."),
         ("Ich arbeite an dem Tag und kann nicht kommen.", "I work that day and can't come."),
-        OTHER, SLOWER)),
+        OTHER, SLOWER, reason="nicht_kommen")),
     ("brief_termin", "Jobcenter invitation on Monday 9 am, my son has school then", "A2", draft(
         ("Du hast am Montag um neun einen Termin im Jobcenter, aber dein Sohn hat Schule. Du rufst "
          "an.",
@@ -346,24 +358,25 @@ INVENTED_LETTERS: list[tuple[str, str, str, Draft]] = [
          "You phone them."),
         ("Ich kann am Montag um neun leider nicht kommen.",
          "Unfortunately I can't come on Monday at nine."),
-        ("Geht es auch später?", "Would later work, too?"), OTHER)),
+        ("Geht es auch später?", "Would later work, too?"), OTHER, reason="nicht_kommen")),
     ("brief_termin", "Ich komme, aber ich brauche einen Dolmetscher", "B1", draft(
         ("Du hast einen Brief mit einem Termin bekommen und rufst an, weil du einen Dolmetscher "
          "brauchst.",
          "You've received a letter with an appointment and phone because you need an interpreter."),
         ("Ich komme zu dem Termin, aber ich brauche einen Dolmetscher.",
          "I'm coming to the appointment, but I need an interpreter."),
-        ("Kann ich auch jemanden mitbringen?", "Can I bring someone along, too?"), LETTER)),
+        ("Kann ich auch jemanden mitbringen?", "Can I bring someone along, too?"), LETTER,
+        reason="ich_komme")),
     ("brief_termin", "не можу прийти, хвора дитина", "A1", draft(
         ("Im Brief steht ein Termin, aber dein Kind ist krank. Du rufst beim Amt an.",
          "The letter gives you an appointment, but your child is ill. You phone the office."),
         ("Mein Kind ist krank, ich kann nicht kommen.", "My child is ill, I can't come."),
-        OTHER, SLOWER)),
+        OTHER, SLOWER, reason="nicht_kommen")),
     ("brief_termin", "Was soll ich zu dem Termin mitbringen?", "A0", draft(
         ("Du hast einen Brief mit einem Termin und fragst beim Amt nach.",
          "You have a letter with an appointment and ask the office about it."),
         ("Was soll ich zum Termin mitbringen?", "What should I bring to the appointment?"),
-        LETTER, SLOWER)),
+        LETTER, SLOWER, reason="mitbringen")),
     # --- Missing papers
     ("brief_unterlagen", "Es fehlt die Meldebescheinigung, ich bekomme sie erst nächste Woche",
      "A2", draft(
@@ -372,12 +385,13 @@ INVENTED_LETTERS: list[tuple[str, str, str, Draft]] = [
          "time."),
         ("Ich bekomme die Meldebescheinigung erst nächste Woche.",
          "I'll only get the registration certificate next week."),
-        ("Kann ich sie später schicken?", "Can I send it later?"), UNTIL)),
+        ("Kann ich sie später schicken?", "Can I send it later?"), UNTIL, reason="mehr_zeit")),
     ("brief_unterlagen", "Ich habe alles schon geschickt.", "A1", draft(
         ("Im Brief steht, dass Unterlagen fehlen, aber du hast alles schon geschickt.",
          "The letter says papers are missing, but you've already sent everything."),
         ("Ich habe alles schon geschickt.", "I've already sent everything."),
-        ("Können Sie bitte noch einmal nachsehen?", "Could you please check again?"), WHICH)),
+        ("Können Sie bitte noch einmal nachsehen?", "Could you please check again?"), WHICH,
+        reason="schon_geschickt")),
     ("brief_unterlagen", "Familienkasse wants a paper from the school of my daughter", "A2", draft(
         ("Die Familienkasse möchte etwas von der Schule deiner Tochter. Du rufst an.",
          "The family benefits office wants something from your daughter's school. You phone them."),
@@ -386,7 +400,8 @@ INVENTED_LETTERS: list[tuple[str, str, str, Draft]] = [
     ("brief_unterlagen", "Welche Unterlagen, ich verstehe das Wort nicht", "A0", draft(
         ("Du verstehst nicht, welche Unterlagen fehlen, und rufst beim Amt an.",
          "You don't understand which papers are missing and phone the office."),
-        WHICH, ("Das Wort verstehe ich nicht.", "I don't understand that word."), WRITE)),
+        WHICH, ("Das Wort verstehe ich nicht.", "I don't understand that word."), WRITE,
+        reason="welche")),
     ("brief_unterlagen", "Kontoauszüge von 3 Monaten", "A2", draft(
         ("Das Amt möchte Kontoauszüge von drei Monaten, und du fragst am Telefon nach.",
          "The office wants bank statements for three months, and you ask on the phone."),
@@ -398,17 +413,18 @@ INVENTED_LETTERS: list[tuple[str, str, str, Draft]] = [
         ("Im Brief steht, dass du 240 Euro bezahlen sollst. Du rufst an und fragst nach.",
          "The letter says that you are to pay 240 euros. You phone and ask."),
         ("Ich soll 240 Euro bezahlen. Wofür ist das?", "I'm to pay 240 euros. What is that for?"),
-        ("Bis wann soll ich bezahlen?", "By when am I to pay?"), EXPLAIN)),
+        ("Bis wann soll ich bezahlen?", "By when am I to pay?"), EXPLAIN, reason="wofuer")),
     ("brief_zahlung", "in Raten zahlen bitte", "A1", draft(
         ("Du sollst etwas bezahlen und möchtest das in Raten machen. Du rufst beim Amt an.",
          "You are to pay something and want to do it in instalments. You phone the office."),
         ("Ich möchte gern in Raten zahlen.", "I'd like to pay in instalments."),
-        ("Geht das bei Ihnen?", "Is that possible with you?"), SLOWER)),
+        ("Geht das bei Ihnen?", "Is that possible with you?"), SLOWER, reason="raten")),
     ("brief_zahlung", "I already paid this in November!", "A2", draft(
         ("Du sollst etwas bezahlen, aber das hast du schon im November gemacht. Du rufst an.",
          "You are to pay something, but you already did in November. You phone them."),
         ("Ich habe das schon im November bezahlt.", "I already paid that in November."),
-        ("Können Sie das bitte prüfen?", "Could you check that, please?"), WHY_PAY)),
+        ("Können Sie das bitte prüfen?", "Could you check that, please?"), WHY_PAY,
+        reason="schon_bezahlt")),
     ("brief_zahlung", "Rundfunkbeitrag, wir wohnen zu dritt", "B1", draft(
         ("Du hast einen Brief wegen des Rundfunkbeitrags bekommen und rufst an.",
          "You've received a letter about the broadcasting fee and phone them."),
@@ -424,29 +440,34 @@ INVENTED_LETTERS: list[tuple[str, str, str, Draft]] = [
         ("Du hast einen Bescheid über das Kindergeld und verstehst die Zahlen nicht.",
          "You have a decision about child benefit and don't understand the figures."),
         ("Ich verstehe die Zahlen im Bescheid nicht.",
-         "I don't understand the figures in the decision."), EXPLAIN, WHO_HELPS)),
+         "I don't understand the figures in the decision."), EXPLAIN, WHO_HELPS,
+         reason="nicht_verstehen")),
     ("brief_bescheid", "Mein Name ist falsch geschrieben", "A1", draft(
         ("In deinem Bescheid ist dein Name falsch geschrieben. Du rufst beim Amt an.",
          "Your name is spelt wrong in your decision. You phone the office."),
         ("Mein Name ist falsch geschrieben.", "My name is spelt wrong."),
-        ("Können Sie das bitte ändern?", "Could you change that, please?"), SLOWER)),
+        ("Können Sie das bitte ändern?", "Could you change that, please?"), SLOWER,
+        reason="stimmt_nicht")),
     ("brief_bescheid", "They said no to my application, I want to understand why", "B1", draft(
         ("Du hast einen Bescheid bekommen, in dem das Amt Nein sagt, und fragst nach dem Grund.",
          "You've received a decision in which the office says no, and ask for the reason."),
         ("Können Sie mir bitte erklären, warum Sie Nein gesagt haben?",
-         "Could you please explain why you said no?"), WHO_HELPS, LETTER)),
+         "Could you please explain why you said no?"), WHO_HELPS, LETTER,
+         reason="nicht_verstehen")),
     ("brief_bescheid", "Wie geht es jetzt weiter?", "A0", draft(
         ("Du hast einen Bescheid bekommen und fragst am Telefon, wie es weitergeht.",
          "You've received a decision and ask on the phone what comes next."),
-        ("Wie geht es jetzt weiter?", "What happens next?"), EXPLAIN, WHO_HELPS)),
+        ("Wie geht es jetzt weiter?", "What happens next?"), EXPLAIN, WHO_HELPS,
+        reason="wie_weiter")),
     ("brief_bescheid", "yeni adresim yanlış", "A1", draft(
         ("Im Bescheid steht deine alte Adresse. Du rufst beim Amt an.",
          "The decision has your old address. You phone the office."),
         ("Im Bescheid steht meine alte Adresse.", "The decision has my old address."),
-        ("Ich habe jetzt eine neue Adresse.", "I have a new address now."), SLOWER)),
+        ("Ich habe jetzt eine neue Adresse.", "I have a new address now."), SLOWER,
+        reason="stimmt_nicht")),
 ]
 
-WRONG_LETTERS: list[tuple[str, str, Draft, str]] = [
+WRONG_LETTERS: list[tuple[str, str, Fitted, str]] = [
     ("brief_termin", "arbeiten", made_up(phrase="Ich kann am Dienstag kommen."), "a day"),
     ("brief_termin", "arbeiten", made_up(phrase="Passt es Ihnen um 14 Uhr?"), "numbers"),
     ("brief_termin", "arbeiten", made_up(phrase="Ich habe ein Attest vom Arzt."), "papers"),
