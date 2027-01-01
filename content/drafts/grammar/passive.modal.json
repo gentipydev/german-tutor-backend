@@ -1,7 +1,7 @@
 {
  "pattern_key": "passive.modal",
  "rule_de": "Das Modalverb steht auf Position 2. Am Ende steht erst das Partizip, dann „werden“: Die Miete muss bezahlt werden.",
- "rule_en": "The modal verb comes second. At the end comes first the participle, then “werden”: Die Miete muss bezahlt werden.",
+ "rule_en": "The modal verb comes second. The participle goes to the end, and “werden” comes after it: Die Miete muss bezahlt werden.",
  "pieces": [
   {
    "id": "grammar.passive.modal.grammar.scene.1",
