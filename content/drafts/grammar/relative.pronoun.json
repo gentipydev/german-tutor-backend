@@ -1,7 +1,7 @@
 {
  "pattern_key": "relative.pronoun",
- "rule_de": "Ein Relativsatz sagt mehr über ein Nomen: Das ist der Film, den ich meine. Am Anfang steht der, die, das oder den, am Ende das Verb.",
- "rule_en": "A relative clause says more about a noun: Das ist der Film, den ich meine. It begins with der, die, das or den and ends with the verb.",
+ "rule_de": "Ein Relativsatz sagt mehr über ein Nomen: Das ist der Film, den ich meine. Er beginnt wie das Nomen mit der, die oder das. Im Akkusativ wird „der“ zu „den“. Das Verb steht am Ende.",
+ "rule_en": "A relative clause tells you more about a noun: Das ist der Film, den ich meine. Like the noun, it begins with der, die or das. In the accusative “der” becomes “den”. The verb goes to the end.",
  "pieces": [
   {
    "id": "grammar.relative.pronoun.grammar.scene.1",
@@ -12,7 +12,7 @@
     "frames": [
      {
       "chip": "zwei Sätze",
-      "en": "The film is good. It's on today.",
+      "en": "The film is good. It's on at the cinema today.",
       "words": [
        {
         "id": "a",
@@ -40,7 +40,15 @@
        },
        {
         "id": "h",
-        "t": "heute."
+        "t": "heute"
+       },
+       {
+        "id": "m",
+        "t": "im"
+       },
+       {
+        "id": "k",
+        "t": "Kino."
        }
       ],
       "show": {
@@ -53,12 +61,12 @@
         }
        ],
        "de": "Zwei Hauptsätze: Das Verb steht auf Position 2.",
-       "en": "Two main clauses: the verb stands second."
+       "en": "Two main clauses: the verb comes second."
       }
      },
      {
       "chip": "ein Satz",
-      "en": "The film that's on today is good.",
+      "en": "The film that's on at the cinema today is good.",
       "words": [
        {
         "id": "a",
@@ -77,6 +85,14 @@
         "t": "heute"
        },
        {
+        "id": "m",
+        "t": "im"
+       },
+       {
+        "id": "k",
+        "t": "Kino"
+       },
+       {
         "id": "v",
         "t": "läuft,"
        },
@@ -93,7 +109,7 @@
        "sign": "place",
        "words": [
         {
-         "at": 4,
+         "at": 6,
          "word": "läuft",
          "tag": "Ende"
         }
@@ -103,8 +119,58 @@
       }
      },
      {
+      "chip": "noch zwei Sätze",
+      "en": "The film is good. I'm watching it right now.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Der"
+       },
+       {
+        "id": "b",
+        "t": "Film"
+       },
+       {
+        "id": "c",
+        "t": "ist"
+       },
+       {
+        "id": "d",
+        "t": "gut."
+       },
+       {
+        "id": "i",
+        "t": "Ich"
+       },
+       {
+        "id": "s",
+        "t": "sehe"
+       },
+       {
+        "id": "r",
+        "t": "ihn"
+       },
+       {
+        "id": "g",
+        "t": "gerade."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 5,
+         "word": "sehe",
+         "tag": "2"
+        }
+       ],
+       "de": "Hier steht „ihn“: Ich sehe den Film.",
+       "en": "Here it’s “ihn”: Ich sehe den Film."
+      }
+     },
+     {
       "chip": "den",
-      "en": "The film I'm watching is good.",
+      "en": "The film I'm watching right now is good.",
       "words": [
        {
         "id": "a",
@@ -123,7 +189,11 @@
         "t": "ich"
        },
        {
-        "id": "v",
+        "id": "g",
+        "t": "gerade"
+       },
+       {
+        "id": "s",
         "t": "sehe,"
        },
        {
@@ -136,24 +206,21 @@
        }
       ],
       "show": {
-       "sign": "link",
+       "sign": "place",
        "words": [
         {
-         "at": 1,
-         "word": "Film"
-        },
-        {
-         "at": 2,
-         "word": "den"
+         "at": 5,
+         "word": "sehe",
+         "tag": "Ende"
         }
        ],
-       "de": "Ich sehe den Film: also „den“.",
-       "en": "Ich sehe den Film, so it’s “den”."
+       "de": "Aus „ihn“ wird „den“, und das Verb geht ans Ende.",
+       "en": "“ihn” turns into “den”, and the verb goes to the end."
       }
      },
      {
       "chip": "die",
-      "en": "The series I'm watching is good.",
+      "en": "The series I'm watching right now is good.",
       "words": [
        {
         "id": "a",
@@ -172,7 +239,11 @@
         "t": "ich"
        },
        {
-        "id": "v",
+        "id": "g",
+        "t": "gerade"
+       },
+       {
+        "id": "s",
         "t": "sehe,"
        },
        {
@@ -224,11 +295,11 @@
    "v": 1,
    "role": "example",
    "data": {
-    "de": "Ich suche einen Film, den alle mögen.",
-    "en": "I'm looking for a film everyone likes.",
+    "de": "Der Pullover, den Oma mir geschenkt hat, ist zu groß.",
+    "en": "The jumper Grandma gave me is too big.",
     "motion": "light",
     "focus": [
-     "Film",
+     "Pullover",
      "den"
     ]
    }
@@ -316,8 +387,8 @@
        "tag": "Ende"
       }
      ],
-     "de": "Im Relativsatz steht das Verb am Ende.",
-     "en": "In a relative clause the verb goes to the end."
+     "de": "Am Ende des Relativsatzes steht „hat“.",
+     "en": "“hat” goes to the end of the relative clause."
     }
    }
   },
@@ -343,8 +414,8 @@
        "tag": "Ende"
       }
      ],
-     "de": "Im Relativsatz steht das Verb am Ende.",
-     "en": "In a relative clause the verb goes to the end."
+     "de": "die Schuhe: also „die“. Ganz am Ende steht „habe“.",
+     "en": "die Schuhe, so it’s “die”. “habe” goes right to the end."
     }
    }
   }

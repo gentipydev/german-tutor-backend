@@ -1,7 +1,7 @@
 {
  "pattern_key": "passive.modal",
- "rule_de": "Steht im Passiv ein Modalverb, dann steht am Ende erst das Partizip und danach „werden“: Die Miete muss bezahlt werden.",
- "rule_en": "When there is a modal verb in the passive, the participle and then “werden” go to the end: Die Miete muss bezahlt werden.",
+ "rule_de": "Das Modalverb steht auf Position 2. Am Ende steht erst das Partizip, dann „werden“: Die Miete muss bezahlt werden.",
+ "rule_en": "The modal verb comes second. At the end comes first the participle, then “werden”: Die Miete muss bezahlt werden.",
  "pieces": [
   {
    "id": "grammar.passive.modal.grammar.scene.1",
@@ -48,7 +48,7 @@
         }
        ],
        "de": "Passiv: „wird“ steht auf Position 2.",
-       "en": "Passive: “wird” stands second."
+       "en": "Passive: “wird” comes second."
       }
      },
      {
@@ -92,8 +92,8 @@
          "word": "werden"
         }
        ],
-       "de": "Jetzt steht „muss“ dort, und „werden“ geht ans Ende.",
-       "en": "Now “muss” stands there, and “werden” goes to the end."
+       "de": "Jetzt steht „muss“ auf Position 2, und „werden“ geht ans Ende.",
+       "en": "Now “muss” comes second, and “werden” goes to the end."
       }
      },
      {
@@ -231,7 +231,7 @@
     "options": [
      "werden",
      "wird",
-     "worden"
+     "werdet"
     ],
     "en": "The key has to be collected today.",
     "show": {
@@ -246,8 +246,8 @@
        "word": "werden"
       }
      ],
-     "de": "Nach dem Partizip kommt „werden“.",
-     "en": "“werden” comes after the participle."
+     "de": "Am Ende steht erst „abgeholt“, dann „werden“.",
+     "en": "At the end: first “abgeholt”, then “werden”."
     }
    }
   },
@@ -307,8 +307,8 @@
        "word": "werden"
       }
      ],
-     "de": "Nach dem Partizip kommt „werden“.",
-     "en": "“werden” comes after the participle."
+     "de": "Am Ende steht erst „umgetauscht“, dann „werden“.",
+     "en": "At the end: first “umgetauscht”, then “werden”."
     }
    }
   },
@@ -320,11 +320,11 @@
    "data": {
     "prompt": "Was ist richtig?",
     "options": [
-     "Der Arzt muss sofort gerufen werden.",
-     "Der Arzt muss sofort werden gerufen.",
-     "Der Arzt muss sofort gerufen wird."
+     "Die Feuerwehr muss sofort gerufen werden.",
+     "Die Feuerwehr muss sofort werden gerufen.",
+     "Die Feuerwehr muss sofort gerufen wird."
     ],
-    "en": "The doctor has to be called at once.",
+    "en": "The fire brigade has to be called at once.",
     "show": {
      "sign": "bracket",
      "words": [
@@ -337,8 +337,8 @@
        "word": "werden"
       }
      ],
-     "de": "Nach dem Partizip kommt „werden“.",
-     "en": "“werden” comes after the participle."
+     "de": "Am Ende steht erst „gerufen“, dann „werden“.",
+     "en": "At the end: first “gerufen”, then “werden”."
     }
    }
   }

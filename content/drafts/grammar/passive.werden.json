@@ -1,7 +1,7 @@
 {
  "pattern_key": "passive.werden",
  "rule_de": "Im Passiv ist wichtig, was passiert, und nicht, wer es macht: Das Auto wird repariert. „werden“ steht auf Position 2, das Partizip am Ende.",
- "rule_en": "In the passive it matters what happens, not who does it: Das Auto wird repariert. “werden” stands second, the participle goes to the end.",
+ "rule_en": "In the passive, what matters is what happens, not who does it: Das Auto wird repariert. “werden” comes second and the participle goes to the end.",
  "pieces": [
   {
    "id": "grammar.passive.werden.grammar.scene.1",
@@ -12,7 +12,7 @@
     "frames": [
      {
       "chip": "Aktiv",
-      "en": "Somebody is cleaning the window.",
+      "en": "Somebody is cleaning the corridor.",
       "words": [
        {
         "id": "w",
@@ -24,11 +24,11 @@
        },
        {
         "id": "d",
-        "t": "das"
+        "t": "den"
        },
        {
         "id": "f",
-        "t": "Fenster."
+        "t": "Flur."
        }
       ],
       "show": {
@@ -45,15 +45,15 @@
      },
      {
       "chip": "Passiv",
-      "en": "The window is being cleaned.",
+      "en": "The corridor is being cleaned.",
       "words": [
        {
         "id": "d",
-        "t": "Das"
+        "t": "Der"
        },
        {
         "id": "f",
-        "t": "Fenster"
+        "t": "Flur"
        },
        {
         "id": "a",
@@ -81,21 +81,21 @@
          "word": "[ge]putz[t]"
         }
        ],
-       "de": "„werden“ und am Ende das Partizip",
-       "en": "“werden”, and the participle at the end"
+       "de": "Aus „den Flur“ wird „der Flur“. Am Ende steht das Partizip.",
+       "en": "“den Flur” turns into “der Flur”. The participle goes to the end."
       }
      },
      {
       "chip": "wann?",
-      "en": "The window is being cleaned today.",
+      "en": "The corridor is being cleaned today.",
       "words": [
        {
         "id": "d",
-        "t": "Das"
+        "t": "Der"
        },
        {
         "id": "f",
-        "t": "Fenster"
+        "t": "Flur"
        },
        {
         "id": "a",
@@ -127,13 +127,13 @@
          "word": "[ge]putz[t]"
         }
        ],
-       "de": "Alles andere steht dazwischen.",
-       "en": "Everything else stands in between."
+       "de": "„heute“ steht dazwischen.",
+       "en": "“heute” goes in between."
       }
      },
      {
-      "chip": "viele",
-      "en": "The windows are being cleaned today.",
+      "chip": "mehrere",
+      "en": "The corridors are being cleaned today.",
       "words": [
        {
         "id": "d",
@@ -141,7 +141,7 @@
        },
        {
         "id": "f",
-        "t": "Fenster"
+        "t": "Flure"
        },
        {
         "id": "a",
@@ -173,8 +173,8 @@
          "word": "[ge]putz[t]"
         }
        ],
-       "de": "viele Fenster: „werden“",
-       "en": "more than one window: “werden”"
+       "de": "mehrere Flure: „werden“",
+       "en": "more than one corridor: “werden”"
       }
      }
     ]
@@ -201,12 +201,12 @@
    "v": 1,
    "role": "example",
    "data": {
-    "de": "Die Briefe werden jeden Tag abgeholt.",
-    "en": "The letters are collected every day.",
+    "de": "Die Pakete werden bei der Nachbarin abgegeben.",
+    "en": "The parcels are left with the neighbour.",
     "motion": "light",
     "focus": [
      "werden",
-     "abgeholt"
+     "abgegeben"
     ]
    }
   },
@@ -276,28 +276,28 @@
    "v": 1,
    "role": "exercise",
    "data": {
-    "sentence": "Der Müll ___ ___ ___ ___.",
+    "sentence": "Heute ___ ___ ___ ___.",
     "tiles": [
      "wird",
-     "jeden",
-     "Freitag",
+     "der",
+     "Müll",
      "abgeholt"
     ],
-    "en": "The rubbish is collected every Friday.",
+    "en": "The rubbish is being collected today.",
     "show": {
      "sign": "bracket",
      "words": [
       {
-       "at": 2,
+       "at": 1,
        "word": "wird"
       },
       {
-       "at": 5,
+       "at": 4,
        "word": "abgeholt"
       }
      ],
-     "de": "„werden“ und am Ende das Partizip",
-     "en": "“werden”, and the participle at the end"
+     "de": "„wird“ steht auf Position 2, „abgeholt“ am Ende.",
+     "en": "“wird” comes second, “abgeholt” goes to the end."
     }
    }
   },
@@ -309,11 +309,11 @@
    "data": {
     "prompt": "Was ist richtig?",
     "options": [
-     "Das Essen wird gleich gebracht.",
-     "Das Essen wird gleich bringen.",
-     "Das Essen gleich wird gebracht."
+     "Der Kaffee wird gleich gebracht.",
+     "Den Kaffee wird gleich gebracht.",
+     "Der Kaffee wird gleich bringen."
     ],
-    "en": "The food will be brought in a moment.",
+    "en": "The coffee will be brought in a moment.",
     "show": {
      "sign": "bracket",
      "words": [
@@ -326,8 +326,8 @@
        "word": "gebracht"
       }
      ],
-     "de": "„werden“ und am Ende das Partizip",
-     "en": "“werden”, and the participle at the end"
+     "de": "Aus „den Kaffee“ wird „der Kaffee“. Am Ende: „gebracht“.",
+     "en": "“den Kaffee” turns into “der Kaffee”. At the end: “gebracht”."
     }
    }
   }
