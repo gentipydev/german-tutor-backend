@@ -223,7 +223,7 @@ def test_the_numbers_stand_where_they_are_needed():
     doctor = {f"arzt.{s.reason}" for s in every("arzt")}
     assert found == {**dict.fromkeys(doctor, ["112", "116117"]), "bank.karte_verloren": ["116 116"]}
     for n in (n for s in ALL for n in s.numbers):
-        assert n.dial == n.number.replace(" ", "") and n.what.de.endswith(".")
+        assert n.number.replace(" ", "").isdigit() and n.what.de.endswith(".")
 
 
 def test_what_to_bring_is_to_be_asked_first_where_it_is_not_the_same_everywhere():

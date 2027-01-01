@@ -100,7 +100,6 @@ class PhraseOut(SaidOut):
 
 class NumberOut(CheckedOut):
     number: str  # as it is written
-    dial: str
 
 
 class QuestionOut(SaidOut):
@@ -248,7 +247,7 @@ def _reason_out(s: Situation) -> ReasonOut:
         questions=[_question(q) for q in s.questions],
         papers=_checked(s.papers), facts=_checked(s.facts),
         ask_first=CheckedOut(**_facts_of(ASK_FIRST)) if s.ask_first else None,
-        numbers=[NumberOut(number=n.number, dial=n.dial, **_facts_of(n.what))
+        numbers=[NumberOut(number=n.number, **_facts_of(n.what))
                  for n in s.numbers])
 
 

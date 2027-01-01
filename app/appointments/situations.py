@@ -47,7 +47,6 @@ class Number:
     """A number worth having there: 112 at the doctor's."""
 
     number: str  # as it is written: "116 116"
-    dial: str
     what: Checked
 
 
@@ -146,7 +145,7 @@ def _checked(d: dict) -> Checked:
 
 _PAPERS = {id: _checked(d) for id, d in _TEXTS["papers"].items()}
 _FACTS = {id: _checked(d) for id, d in _TEXTS["facts"].items()}
-_NUMBERS = {n: Number(n, d["dial"], _checked(d)) for n, d in _TEXTS["numbers"].items()}
+_NUMBERS = {n: Number(n, _checked(d)) for n, d in _TEXTS["numbers"].items()}
 
 
 def _asked(d: dict) -> Question:

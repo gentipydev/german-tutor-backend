@@ -4697,7 +4697,6 @@
   "112": {
    "de": "Notruf, Tag und Nacht: Jemand ist in Lebensgefahr, oder es brennt.",
    "en": "Emergency number, day and night: someone's life is in danger, or there is a fire.",
-   "dial": "112",
    "source": "gesund.bund.de",
    "url": "https://gesund.bund.de/notfallnummern",
    "read": "2026-12-30"
@@ -4705,7 +4704,6 @@
   "116117": {
    "de": "Ärztlicher Bereitschaftsdienst: Du brauchst schnell einen Arzt, aber die Praxis hat zu.",
    "en": "On-call doctors: you need a doctor quickly, but the practice is closed.",
-   "dial": "116117",
    "source": "gesund.bund.de",
    "url": "https://gesund.bund.de/notfallnummern",
    "read": "2026-12-30"
@@ -4713,7 +4711,6 @@
   "116 116": {
    "de": "Sperr-Notruf: Hier kannst du deine Karte sperren lassen, Tag und Nacht.",
    "en": "Blocking hotline: here you can have your card blocked, day and night.",
-   "dial": "116116",
    "source": "Stiftung Warentest",
    "url": "https://www.test.de/EC-Karte-Girocard-Kreditkarte-So-sperren-Sie-die-Karte-schnell-und-sicher-4571575-0/",
    "read": "2026-12-30"

@@ -115,7 +115,7 @@ def test_everything_of_a_reason_comes_with_its_place(client, repo):
             assert all(p["other"] for p in r["phrases"]) and len(r["questions"]) == 5
             assert all(q["short"]["de"] and q["full"]["en"] for q in r["questions"])
             assert len(r["papers"]) == len(reason.papers) and r["first_words"]["de"]
-            assert [n["dial"] for n in r["numbers"]] == [n.dial for n in reason.numbers]
+            assert [n["number"] for n in r["numbers"]] == [n.number for n in reason.numbers]
             assert bool(r["ask_first"]) is reason.ask_first
             # How he plays it isn't theirs to read.
             assert reason.play not in str(r) or not reason.play
