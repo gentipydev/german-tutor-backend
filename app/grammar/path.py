@@ -1,4 +1,4 @@
-"""The grammar path of A0 to A2, and what else an app needs to know of the
+"""The grammar path of A0 to B1, and what else an app needs to know of the
 rules beyond their cards: the content set `grammar.path`
 (`GET /v1/content/path`), a few kilobytes, the same for everyone.
 
@@ -19,8 +19,9 @@ shows. Where the two differ, the path is right: three A2 units had an A1 rule
 Only an app that says it follows the path (`grammar_path@1` in `X-Pieces`)
 finds the set named in the manifest. It holds the rules that have a live card
 and no others: a step whose card is still a draft is left out, and what needs
-it needs what it needed. It is made of what is kept in memory already: no
-query of its own."""
+it needs what it needed. And what is learnt after A2 is only for an app that knows
+that course (app/core/course.py). It is made of what is kept in memory already:
+no query of its own."""
 
 import hashlib
 import json
@@ -30,6 +31,8 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
+from app.content.topics import is_for
+from app.core.course import NO_MORE, More, goes_out
 from app.learners.schemas import CefrLevel
 from app.pieces.live import LiveTopic
 
@@ -100,11 +103,12 @@ def exercises_of(live: Iterable[LiveTopic]) -> dict[str, str]:
 
 
 def path_of(live: Iterable[LiveTopic], cards: Collection[str],
-            steps: Sequence[Step] | None = None) -> dict[str, Any]:
+            steps: Sequence[Step] | None = None, more: More = NO_MORE) -> dict[str, Any]:
     """The set as it is served: `{"version", "steps", "exercises"}`. `cards`:
-    the patterns that have a live card."""
-    steps = repo_path() if steps is None else steps
+    the patterns that have a live card; `more`: the levels after A2 whose course the
+    app gets."""
+    steps = [s for s in (repo_path() if steps is None else steps) if goes_out(s.level, more)]
     body = {"steps": [s.served() for s in with_cards(steps, cards)],
-            "exercises": exercises_of(live)}
+            "exercises": exercises_of(t for t in live if is_for(t.topic, more))}
     canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return {"version": hashlib.sha256(canonical.encode()).hexdigest()[:16]} | body

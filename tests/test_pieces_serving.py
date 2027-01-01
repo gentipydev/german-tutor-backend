@@ -6,6 +6,7 @@ tests/test_frozen_answers.py)."""
 import json
 from pathlib import Path
 
+from app.api.routes.bootstrap import CATALOG_BEFORE_B1
 from app.content.topics import (
     CLASSIC_KINDS,
     capability,
@@ -140,7 +141,8 @@ def test_the_manifest_and_the_bootstrap_follow_the_app(client):
     assert set(before) == {"me", "tutor", "content", "course", "allowance"}
     assert before["content"] == plain_manifest
     after = get(client, "/v1/bootstrap", ALL).json()
-    assert after["catalog"] == {"hash": catalog().hash, "format": 1}
+    # (This app doesn't say that it knows B1's course: for it nothing of the catalog is new.)
+    assert after["catalog"] == {"hash": CATALOG_BEFORE_B1, "format": 1}
     assert after["content"] == mine
     assert {k: v for k, v in after.items() if k not in ("catalog", "content")} == {
         k: v for k, v in before.items() if k != "content"}

@@ -71,6 +71,9 @@ class Settings(BaseSettings):
     # nobody, and the app is for everyone what it was before the course (the
     # way back without a release).
     course_levels: Annotated[list[CefrLevel], NoDecode] = _BEGINNERS
+    # The levels whose course only the accounts in ADMIN_USER_IDS have yet: a new one is
+    # looked at here before everybody gets it (app/core/course.py). Empty: none.
+    course_levels_early: Annotated[list[CefrLevel], NoDecode] = []
     # Since 2026-12-18 every level's calls have limits: each learner's 10
     # minutes are the app's offer ("deine Minuten mit Emma"), a day's at
     # first, a week's since 2026-12-22.
@@ -159,7 +162,8 @@ class Settings(BaseSettings):
             return [s.strip() for s in v.split(",") if s.strip()]
         return v
 
-    @field_validator("course_levels", "call_limit_levels", mode="before")
+    @field_validator("course_levels", "course_levels_early", "call_limit_levels",
+                     mode="before")
     @classmethod
     def _split_levels(cls, v: object) -> object:
         if isinstance(v, str):

@@ -29,7 +29,10 @@ card's `pattern_key` and the tag `practice` (the view
 `grammar_practice_live`), each with its level. So an exercise published, by
 the content pipeline or in the dashboard, is under its rule as soon as it is
 checked, and nothing has to be put in order. The set `grammar` never shows
-any of it: apps from before keep what they have."""
+any of it: apps from before keep what they have.
+
+**Rules learnt after A2** (B1, 2027), and practice at those levels, go only to an
+app that knows that course, while its switch is on (app/core/course.py)."""
 
 import asyncio
 import hashlib
@@ -48,6 +51,7 @@ from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.brain.catalog import CATALOG
+from app.core.course import NO_MORE, More, goes_out
 from app.core.db import concurrently, get_sessionmaker, read_only
 from app.learners.schemas import CefrLevel
 from app.pieces.convert import convert
@@ -63,7 +67,7 @@ SET_V2 = "grammar.v2"  # with scenes, `show` and practice
 # the same, `pieces.practice`), and the order of the levels.
 PRACTICE_TYPES = frozenset({"gap", "build", "choice", "article", "grammar.sort",
                             "grammar.endings", "grammar.change", "grammar.place"})
-LEVELS = ("A0", "A1", "A2")
+LEVELS = ("A0", "A1", "A2", "B1")
 
 Motion = Literal["move", "light", "article"]
 _PUNCT = re.compile(r"^[„“\"'(]+|[.,!?;:…“\"')]+$")
@@ -304,19 +308,22 @@ def grammar() -> GrammarContent:
 
 
 def content_of(cards: list[GrammarCard]) -> GrammarContent:
-    """The set `grammar`: without what its exercises show (`grammar.v2`)."""
+    """The set `grammar`: the rules of A0 to A2, without what its exercises show
+    (`grammar.v2`)."""
     cards = [c.model_copy(update={"exercises": [
         e.model_copy(update={"show": None}) if e.show is not None else e
-        for e in c.exercises]}) for c in cards]
+        for e in c.exercises]}) for c in cards if goes_out(c.level, NO_MORE)]
     return GrammarContent(version=version_of(cards), cards=cards)
 
 
-def served_for(live: Iterable[LiveCard], can: Capability, v: int = 1) -> dict:
+def served_for(live: Iterable[LiveCard], can: Capability, v: int = 1,
+               more: More = NO_MORE) -> dict:
     """The set as an app that draws `can` gets it: `{"version", "cards"}`,
     only the cards it can draw whole (a card needs its examples and its
     exercises), each with its `rev`, each example and exercise with its
     piece's `id`, `type`, `v` and `rev`. `v` 2: the set `grammar.v2`, with
-    `scene`, `show` and `practice`, as far as the app draws them."""
+    `scene`, `show` and `practice`, as far as the app draws them. `more`: the
+    levels after A2 whose course it gets."""
     by_type: dict[str, set[int]] = {}
     for type_, version in can:
         by_type.setdefault(type_, set()).add(version)
@@ -341,6 +348,8 @@ def served_for(live: Iterable[LiveCard], can: Capability, v: int = 1) -> dict:
 
     cards = []
     for item in live:
+        if not goes_out(item.card.level, more):
+            continue
         examples = drawn(item.card.examples, item.examples, kind=False)
         exercises = drawn(item.card.exercises, item.exercises, kind=True)
         if examples is None or exercises is None:
@@ -352,7 +361,8 @@ def served_for(live: Iterable[LiveCard], can: Capability, v: int = 1) -> dict:
         if v >= 2:
             if item.scene is not None and can_draw(item.scene):
                 out["scene"] = item.scene.served()
-            out["practice"] = [p.served() for p in item.practice if can_draw(p)]
+            out["practice"] = [p.served() for p in item.practice
+                               if can_draw(p) and goes_out(p.level, more)]
         cards.append(out)
     canonical = json.dumps(cards, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     return {"version": hashlib.sha256(canonical.encode()).hexdigest()[:16], "cards": cards}
@@ -449,19 +459,18 @@ class GrammarSnapshot:
     def version(self) -> str:
         return self.body.version
 
-    @property
-    def keys(self) -> frozenset[str]:
-        """The patterns that have a live card."""
-        return frozenset(c.card.key for c in self.live)
+    def keys(self, more: More = NO_MORE) -> frozenset[str]:
+        """The patterns that have a live card, as an app that gets `more` sees them."""
+        return frozenset(c.card.key for c in self.live if goes_out(c.card.level, more))
 
-    def for_app(self, can: Capability, v: int = 1) -> dict:
+    def for_app(self, can: Capability, v: int = 1, more: More = NO_MORE) -> dict:
         """The set `grammar` (`v` 2: `grammar.v2`) for an app that draws
         `can`, kept per capability."""
         v = min(max(v, 1), 2)
-        key = f"{v}:" + ",".join(f"{t}@{n}" for t, n in sorted(can))
+        key = (v, can, more)
         found = self._for_apps.get(key)
         if found is None:
-            found = self._for_apps[key] = served_for(self.live, can, v)
+            found = self._for_apps[key] = served_for(self.live, can, v, more)
             while len(self._for_apps) > self.KEPT:
                 self._for_apps.popitem(last=False)
         else:

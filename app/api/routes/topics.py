@@ -17,8 +17,10 @@ from fastapi import APIRouter, Depends, HTTPException, Request, status
 from pydantic import BaseModel
 
 from app.api.deps import current_learner
+from app.api.routes.content import Later
 from app.brain.repository import MemoryRepository, NewWord, get_memory_repo
-from app.content.topics import FORMATS_V1, ContentCache, get_content_cache
+from app.content.topics import FORMATS_V1, ContentCache, get_content_cache, is_for
+from app.core.course import More
 from app.core.idempotency import Idem, KeyProblem, fingerprint, idempotency_key
 from app.learners.schemas import Learner
 from app.notebook.rules import HELP_LEVELS
@@ -76,10 +78,12 @@ def _summary(topic: TopicContent, progress: Progress | None) -> dict:
     }
 
 
-async def _found(repo: TopicRepository, learner: Learner, topic_id: str) -> Found:
-    """The topic, or 404: an id that can't be one is simply not found."""
+async def _found(repo: TopicRepository, learner: Learner, topic_id: str,
+                 more: More) -> Found:
+    """The topic, or 404: an id that can't be one is simply not found, and neither is a
+    unit this app doesn't get."""
     found = await repo.topic(learner.id, topic_id) if _ID.match(topic_id) else None
-    if found is None:
+    if found is None or not is_for(found.topic, more):
         raise HTTPException(status.HTTP_404_NOT_FOUND, "not found")
     return found
 
@@ -106,12 +110,12 @@ async def list_topics(learner: Me, repo: Repo) -> TopicList:
     return TopicList(
         help=learner.level in HELP_LEVELS,
         topics=[TopicSummary(**_summary(t, p)) for t, p in await repo.topics(learner.id)
-                if t.format in FORMATS_V1],
+                if t.format in FORMATS_V1 and is_for(t)],
     )
 
 
 @router.get("/me/topics")
-async def my_topics(learner: Me, repo: Repo, cache: Cache) -> MyTopics:
+async def my_topics(learner: Me, repo: Repo, cache: Cache, more: Later) -> MyTopics:
     """The learner's own part of every topic, in one call: their results and
     the words they have kept, and whether they get the English help."""
     snapshot = await cache.topics(repo.content)
@@ -123,15 +127,15 @@ async def my_topics(learner: Me, repo: Repo, cache: Cache) -> MyTopics:
                            saved=[w.de for w in t.keepable if word_key(w) in kept],
                            stations=stations.done(t, progress.get(t.id),
                                                   done.get(t.id, {})))
-                for t in snapshot.topics],
+                for t in snapshot.topics if is_for(t, more)],
     )
 
 
 @router.get("/topics/{topic_id}")
-async def read_topic(topic_id: str, learner: Me, repo: Repo) -> TopicDetail:
+async def read_topic(topic_id: str, learner: Me, repo: Repo, more: Later) -> TopicDetail:
     """One topic: its steps in order, the learner's results and the words of it
     they have kept in their notebook."""
-    found = await _found(repo, learner, topic_id)
+    found = await _found(repo, learner, topic_id, more)
     return TopicDetail(
         **_summary(found.topic, found.progress),
         help=learner.level in HELP_LEVELS,

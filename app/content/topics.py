@@ -26,6 +26,10 @@ topic its `rev`. An
 app that sends no `X-Pieces` gets the three sets exactly as before, byte for
 byte (tests/test_frozen_answers.py).
 
+**A unit of the course after A2** (B1, 2027) is in none of them for an app that
+doesn't say that it knows that course, and for nobody while its switch is off
+(app/core/course.py).
+
 The content is read from the database (what is live: app/pieces/live.py)
 and kept in this process for `ttl` seconds; the pieces' periodic check
 (app/pieces/service.py) clears it as soon as content changed."""
@@ -42,6 +46,7 @@ from typing import Any, ClassVar
 
 from pydantic import BaseModel
 
+from app.core.course import NO_MORE, More, goes_out
 from app.learners.schemas import CefrLevel
 from app.pieces.convert import convert
 from app.pieces.live import LiveTopic, live_of
@@ -100,6 +105,12 @@ class CourseContent(BaseModel):
     topics: list[CourseTopic]
 
 
+def is_for(topic: TopicContent, more: More = NO_MORE) -> bool:
+    """Whether a topic goes out to an app that gets `more`: a unit of the course after A2
+    only if it says it knows that course. The discussions go to everyone."""
+    return topic.format != "training" or goes_out(topic.level, more)
+
+
 def served(topics: Iterable[TopicContent],
            formats: frozenset[str] = FORMATS_V1) -> list[ContentTopic]:
     """The topics of these formats, as the app keeps them, in order: their
@@ -109,7 +120,7 @@ def served(topics: Iterable[TopicContent],
                          drawing=t.drawing, minutes=t.minutes,
                          step_count=len(t.classic_steps),
                          questions=t.classic_questions, steps=t.classic_steps)
-            for t in topics if t.format in formats]
+            for t in topics if t.format in formats and is_for(t)]
 
 
 def served_course(topics: Iterable[TopicContent]) -> list[CourseTopic]:
@@ -118,7 +129,7 @@ def served_course(topics: Iterable[TopicContent]) -> list[CourseTopic]:
                         title_en=t.title_en, blurb_de=t.blurb_de, blurb_en=t.blurb_en,
                         drawing=t.drawing, minutes=t.minutes, step_count=len(t.steps),
                         questions=t.questions, steps=t.steps, course=t.course)
-            for t in topics]
+            for t in topics if is_for(t)]
 
 
 def version_of(topics: list[ContentTopic]) -> str:
@@ -178,11 +189,13 @@ def hash_of(value: Any) -> str:
     return hashlib.sha256(canonical.encode()).hexdigest()[:16]
 
 
-def served_for(live: Iterable[LiveTopic], can: Capability, v: int = 3) -> dict:
+def served_for(live: Iterable[LiveTopic], can: Capability, v: int = 3,
+               more: More = NO_MORE) -> dict:
     """The set an app asks for (`v`: 1 the trainings, 2 every format, both
     in the classic kinds; 3 everything, with `course`), as an app that draws
     `can` gets it: `{"version", "topics"}`, each step with its piece's `id`,
-    `type`, `v` and `rev`, each topic with its `rev`."""
+    `type`, `v` and `rev`, each topic with its `rev`. `more`: the levels after
+    A2 whose course it gets (app/core/course.py)."""
     formats = FORMATS_V1 if v <= 1 else FORMATS_V2
     by_type: dict[str, set[int]] = {}
     for type_, version in can:
@@ -190,7 +203,7 @@ def served_for(live: Iterable[LiveTopic], can: Capability, v: int = 3) -> dict:
     topics = []
     for item in live:
         topic = item.topic
-        if topic.format not in formats:
+        if topic.format not in formats or not is_for(topic, more):
             continue
         steps, questions, whole = [], 0, True
         for step, ref in zip(topic.steps, item.refs, strict=True):
@@ -238,23 +251,23 @@ class TopicsSnapshot:
     # Capabilities kept at once: one per app version in use.
     KEPT: ClassVar[int] = 24
 
-    def for_app(self, can: Capability, v: int = 3) -> dict:
+    def for_app(self, can: Capability, v: int = 3, more: More = NO_MORE) -> dict:
         """The set `v` for an app that draws `can` (kept per capability)."""
-        key = (name_of(can), min(max(v, 1), 3))
+        key = (name_of(can), min(max(v, 1), 3), more)
         found = self._for_apps.get(key)
         if found is None:
             live = self.live or tuple(live_of(t) for t in self.topics)
-            found = self._for_apps[key] = served_for(live, can, key[1])
+            found = self._for_apps[key] = served_for(live, can, key[1], more)
             while len(self._for_apps) > self.KEPT:
                 self._for_apps.popitem(last=False)
         else:
             self._for_apps.move_to_end(key)
         return found
 
-    def versions_for(self, can: Capability) -> dict[str, str]:
+    def versions_for(self, can: Capability, more: More = NO_MORE) -> dict[str, str]:
         """Each set's version for an app that draws `can`."""
-        return {SET: self.for_app(can, 1)["version"], SET_V2: self.for_app(can, 2)["version"],
-                SET_V3: self.for_app(can, 3)["version"]}
+        return {name: self.for_app(can, v, more)["version"]
+                for v, name in enumerate((SET, SET_V2, SET_V3), start=1)}
 
     @property
     def version(self) -> str:

@@ -2,9 +2,10 @@
 
 It draws every piece and follows the grammar path, but it doesn't say that it knows a
 course after A2. So nothing of B1's course may reach it: not with the switch off, and not
-with it on. The fingerprints were taken on main c40d8e3, before the first line for B1 was
-written. They change only when content itself is published or edited, or an answer changes
-on purpose: then take them again, and say why in the commit:
+with it on and a unit live ("B1 is there" below). The fingerprints were taken on main
+c40d8e3, before the first line for B1 was written. They change only when content itself is
+published or edited, or an answer changes on purpose: then take them again, and say why in
+the commit:
 
     FREEZE=1 uv run pytest tests/test_app_of_build_16.py
 """
@@ -18,9 +19,12 @@ from uuid import UUID
 
 import pytest
 
+from app.core.config import get_settings
 from app.learners.schemas import CefrLevel, Learner
 from app.live.relay import session_start
-from app.topics.content import topics
+from app.main import app
+from app.topics.content import topics as authored
+from tests.b1_unit import with_b1
 from tests.conftest import bearer, make_token, settings
 
 PRINTS = Path(__file__).parent / "snapshots" / "app_2027_01_01.json"
@@ -48,7 +52,7 @@ def _learner(level: str) -> Learner:
 def _same(name: str, body: bytes) -> None:
     prints = json.loads(PRINTS.read_text()) if PRINTS.exists() else {}
     now = hashlib.sha256(body).hexdigest()[:16]
-    if os.environ.get("FREEZE"):
+    if os.environ.get("FREEZE"):  # (together with "B1 is there" taken off `course`)
         PRINTS.write_text(json.dumps(prints | {name: now}, indent=1, sort_keys=True) + "\n")
         return
     assert prints[name] == now, f"{name} is no longer what it was on 2027-01-01"
@@ -70,8 +74,18 @@ def level(request, learners, notebook) -> str:
     return request.param
 
 
+@pytest.fixture(params=["as it was", "B1 is there"])
+def course(request, client, topics, grammar_cards, monkeypatch) -> None:
+    """The second time with a unit of B1 live, its rule's card and its step, and the
+    course of B1 on for everyone."""
+    if request.param == "B1 is there":
+        with_b1(topics, grammar_cards, monkeypatch)
+        app.dependency_overrides[get_settings] = lambda: settings(
+            live_voices="cedar,marin", course_levels="A0,A1,A2,B1")
+
+
 @pytest.mark.parametrize("route", ROUTES)
-def test_the_app_of_build_16_gets_the_same_bytes(client, level, route):
+def test_the_app_of_build_16_gets_the_same_bytes(client, level, route, course):
     r = client.get(route, headers=bearer(make_token(LEARNER)) | APP)
     assert r.status_code == 200, r.text
     body = r.content
@@ -80,9 +94,10 @@ def test_the_app_of_build_16_gets_the_same_bytes(client, level, route):
     _same(f"{level} {route}", body)
 
 
+@pytest.mark.parametrize("levels", ["A0,A1,A2", "A0,A1,A2,B1"])
 @pytest.mark.parametrize("what", ["talk", "topic", "mission"])
 @pytest.mark.parametrize("level", LEVELS)
-def test_a_call_starts_as_it_did(monkeypatch, level, what):
+def test_a_call_starts_as_it_did(monkeypatch, level, what, levels):
     """The tutor's whole instructions, for every level: a free talk, one about a topic,
     and the role play of an A2 unit."""
     from app.tutor import persona
@@ -93,9 +108,9 @@ def test_a_call_starts_as_it_did(monkeypatch, level, what):
             return NOW
 
     monkeypatch.setattr(persona, "datetime", Then)
-    by_id = {t.id: t for t in topics()}
+    by_id = {t.id: t for t in authored()}
     start = session_start(
-        settings(brain_enabled=True), _learner(level),
+        settings(brain_enabled=True, course_levels=levels), _learner(level),
         topic={"talk": None, "topic": by_id["homeoffice"], "mission": by_id["wohnung"]}[what],
         mission=what == "mission")
     _same(f"{level} call: {what}", json.dumps(start, sort_keys=True).encode())

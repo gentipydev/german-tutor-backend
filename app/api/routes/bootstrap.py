@@ -19,11 +19,12 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from app.api.deps import current_learner
-from app.api.routes.content import Can, CardCache, Cards, manifest_of
+from app.api.routes.content import Can, CardCache, Cards, Later, manifest_of
 from app.api.routes.level import Talks, offer_at_start
 from app.api.routes.me import Me, me_of
 from app.content.topics import HEADER, ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
+from app.core.course import KNOWS, NO_MORE, More, levels_of
 from app.core.features import is_on
 from app.core.security import AuthUser, auth_user
 from app.learners.schemas import CefrLevel, Learner, LevelOffer
@@ -35,6 +36,10 @@ from app.tutor.registry import TutorId
 
 router = APIRouter(tags=["bootstrap"])
 log = logging.getLogger(__name__)
+
+# The catalog's hash before the course of B1 came into it. An app without that course goes
+# on being told it: nothing it can draw has changed, and its answer stays the same bytes.
+CATALOG_BEFORE_B1 = "01b8eec0522b5046"
 
 
 class CourseSwitches(BaseModel):
@@ -75,9 +80,13 @@ def features_of(settings: Settings, can: str | None) -> list[str] | None:
     return [name for name in sorted(asked_for(can)) if is_on(name, settings)]
 
 
-def switches_of(settings: Settings) -> CourseSwitches:
-    return CourseSwitches(levels=settings.course_levels,
-                          limit_levels=settings.call_limit_levels)
+def switches_of(settings: Settings, learner: Learner, more: More = NO_MORE) -> CourseSwitches:
+    """`more`: the levels after A2 whose course this app gets. One it doesn't know isn't
+    named to it: it would show that level's discussions as the course."""
+    return CourseSwitches(
+        levels=[level for level in levels_of(settings, learner.id)
+                if level not in KNOWS or level in more],
+        limit_levels=settings.call_limit_levels)
 
 
 @router.get("/bootstrap")
@@ -91,6 +100,7 @@ async def bootstrap(
     grammar: CardCache,
     cards: Cards,
     can: Can,
+    more: Later,
     talks: Talks,
     shows: Annotated[str | None, Query(alias="can")] = None,
 ) -> Bootstrap:
@@ -110,12 +120,13 @@ async def bootstrap(
     else:
         allowance = await minutes()
     body = Bootstrap(me=me_of(learner, user), tutor=learner.preferences.tutor,
-                     content=await manifest_of(cache, repo, grammar, cards, can),
-                     course=switches_of(settings), allowance=allowance,
+                     content=await manifest_of(cache, repo, grammar, cards, can, more),
+                     course=switches_of(settings, learner, more), allowance=allowance,
                      features=features, level_offer=offer)
     if can is None:
         return body
     known = catalog()
     return JSONResponse(body.model_dump(mode="json") | {
-        "catalog": {"hash": known.hash, "format": known.index["format"]}},
+        "catalog": {"hash": known.hash if more else CATALOG_BEFORE_B1,
+                    "format": known.index["format"]}},
         headers={"Vary": HEADER})
