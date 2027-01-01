@@ -138,9 +138,23 @@ def is_known(sentence: str) -> bool:
     return sentence in HEARD
 
 
+@cache
+def _made(lines: tuple[str, ...]) -> tuple[_Way, ...]:
+    harmless = _one_of("/".join(f"{w}." for w in _WORDS["common"].split()))
+    return tuple(_Way(line, harmless) for line in lines)
+
+
 def is_heard(sentence: str, turns: Iterable[str]) -> bool:
     """Whether one of `turns` says the ready `sentence`."""
-    ways = _ways(sentence)
+    return _one_matches(_ways(sentence), turns)
+
+
+def is_heard_as(lines: tuple[str, ...], turns: Iterable[str]) -> bool:
+    """Whether one of `turns` says it in one of the ways `lines`, written as above."""
+    return _one_matches(_made(lines), turns)
+
+
+def _one_matches(ways: tuple[_Way, ...], turns: Iterable[str]) -> bool:
     for turn in turns:
         parts = clauses(turn)
         said, asked = [plain(p) for p in parts], [is_asked(p) for p in parts]
