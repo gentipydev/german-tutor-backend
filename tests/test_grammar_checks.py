@@ -146,6 +146,26 @@ def test_a_sentence_above_an_a1_unit_is_found(text, rule):
     assert checks.units_report([a2], STEPS).ok == (rule != "mood.konjunktiv")
 
 
+def test_after_a2_what_follows_a_unit_is_still_to_come_in_it():
+    """Its own Grammatik is there for its talk. The rules after it aren't yet: said all the
+    same, they are listed, and no exercise of the unit tests them."""
+    b1 = CefrLevel.B1
+    steps = [*STEPS, Step("relative.pronoun", b1, "miete", True),
+             Step("passive.werden", b1, "miete", False)]
+    said = (("miete.dialogue.1 l1", "Ist das die Lampe, die ich suche?"),
+            ("miete.dialogue.1 l2", "Ja, sie wird morgen repariert."))
+    unit = Unit("miete", b1, 1, True, (("miete.gap.1", "relative.pronoun"),), said)
+    report = checks.units_report([unit], steps)
+    assert [(i.rule, i.path) for i in report.errors] == [
+        ("says_nothing_above_its_level", "miete.dialogue.1 l2")]
+    assert checks.units_report([unit], steps, [Phrase("passive.werden", "miete", "…")]).ok
+    asks = replace(unit, exercises=(("miete.gap.1", "passive.werden"),), texts=())
+    assert rules(checks.units_report([asks], steps)) == {"tests_a_rule_of_its_level"}
+    # In the unit after it nothing is to be said about it any more.
+    assert checks.units_report([unit, replace(unit, id="arbeit", place=2)], steps,
+                               [Phrase("passive.werden", "miete", "…")]).ok
+
+
 @pytest.mark.parametrize("text", [
     "Guten Morgen! Wie geht es dir?", "Ich komme aus Spanien.", "Gute Nacht!",
     "Hallo! Ich heiße Lena. Und du?", "Die Tasse kostet zwei Euro."])

@@ -202,7 +202,10 @@ def units_report(units: Sequence[Unit], steps: Sequence[Step],
             return None
         if step is None:
             return f"later at {level}"
-        return f"after {step.topic}" if places.get(step.topic, 0) > unit.place else None
+        # (Its own Grammatik is there for it; what follows the unit isn't yet.)
+        later = places.get(step.topic, 0) > unit.place
+        follows = step.topic == unit.id and not step.station
+        return f"after {step.topic}" if later or follows else None
 
     accepted = {(p.unit, p.rule) for p in phrases}
     used: set[tuple[str, str]] = set()
