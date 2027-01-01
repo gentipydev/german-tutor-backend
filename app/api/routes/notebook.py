@@ -1,6 +1,7 @@
 """The learner's notebook (NOTEBOOK_HANDOFF.md): read-only views of what Nico's
 Brain wrote. Signed in as for /v1/me; each learner reads only their own."""
 
+from dataclasses import replace
 from datetime import UTC, datetime
 from typing import Annotated
 from uuid import UUID
@@ -9,13 +10,14 @@ from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 
 from app.api.deps import current_learner, only_if_on
-from app.api.routes.content import Can
-from app.brain.mastery import GRAMMAR_LEVELS
+from app.api.routes.content import Can, CardCache, Cards, Later
+from app.brain.mastery import rule_for
 from app.chat.models import Reason
 from app.chat.repository import ChatRepository, get_chats
 from app.content.topics import ContentCache, follows_path, get_content_cache
+from app.core.config import Settings, get_settings
+from app.core.course import BEGINNERS, goes_out
 from app.course_state.repository import CourseStateRepository, get_course_state
-from app.grammar.practice import RulePractice
 from app.learners.schemas import Learner
 from app.notebook import rules
 from app.notebook.repository import NotebookRepository, get_notebook_repo
@@ -34,17 +36,32 @@ Me = Annotated[Learner, Depends(current_learner)]
 Repo = Annotated[NotebookRepository, Depends(get_notebook_repo)]
 
 
-async def practised(
-    learner: Me, can: Can, state: Annotated[CourseStateRepository, Depends(get_course_state)],
-) -> dict[str, RulePractice] | None:
-    """What they have practised of each rule, for an app that follows the
-    grammar path at A0 to A2: "mastered" takes it too. None: not asked."""
-    if not follows_path(can) or learner.level not in GRAMMAR_LEVELS:
+async def what_it_takes(
+    learner: Me, can: Can, more: Later, grammar: CardCache, cards: Cards,
+    settings: Annotated[Settings, Depends(get_settings)],
+) -> rules.Learning | None:
+    """What "mastered" takes, for an app that follows the grammar path and a learner whose
+    rules are learnt (what they have practised isn't in it yet). None: the old count."""
+    rule = rule_for(settings, learner)
+    if rule is None or not follows_path(can) or not goes_out(learner.level, more):
         return None
-    return await state.rules(learner.id)
+    if learner.level in BEGINNERS:
+        return rules.Learning(rule)
+    return rules.Learning(rule, pages=(await grammar.cards(cards.cards)).keys(more))
 
 
-Practised = Annotated[dict[str, RulePractice] | None, Depends(practised)]
+WhatItTakes = Annotated[rules.Learning | None, Depends(what_it_takes)]
+
+
+async def learning(
+    learner: Me, takes: WhatItTakes,
+    state: Annotated[CourseStateRepository, Depends(get_course_state)],
+) -> rules.Learning | None:
+    """The same, with what they have practised of each rule."""
+    return takes and replace(takes, practised=await state.rules(learner.id))
+
+
+Learning = Annotated[rules.Learning | None, Depends(learning)]
 
 
 def _cursor(before: str | None, id_type: type[int] | type[UUID]) -> tuple | None:
@@ -57,11 +74,11 @@ def _cursor(before: str | None, id_type: type[int] | type[UUID]) -> tuple | None
 
 
 @router.get("/notebook")
-async def overview(learner: Me, repo: Repo, practised: Practised) -> NotebookOverview:
+async def overview(learner: Me, repo: Repo, learning: Learning) -> NotebookOverview:
     """A recap of the last conversation, a few numbers, and what's next."""
     now = datetime.now(UTC)
     return rules.overview_of(await repo.overview(learner.id, now), learner.level, now,
-                             learner.display_name, practised)
+                             learner.display_name, learning)
 
 
 @router.get("/notebook/words")
@@ -86,10 +103,10 @@ async def words(
 
 
 @router.get("/notebook/practice")
-async def practice(learner: Me, repo: Repo, practised: Practised) -> Practice:
+async def practice(learner: Me, repo: Repo, learning: Learning) -> Practice:
     """The patterns that keep coming up, in three groups."""
     now = datetime.now(UTC)
-    return rules.practice_of(await repo.mistakes(learner.id), learner.level, now, practised)
+    return rules.practice_of(await repo.mistakes(learner.id), learner.level, now, learning)
 
 
 @router.get("/notebook/conversations")

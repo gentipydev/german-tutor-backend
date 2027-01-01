@@ -17,14 +17,14 @@ from uuid import UUID, uuid4
 from sqlalchemy import and_, func, insert, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
-from app.brain.mastery import rule_for
+from app.brain.mastery import MasteryRule
 from app.brain.memory import Example, PatternState, fold_patterns
 from app.brain.models import LearnerMistakeRow
 from app.brain.repository import learner_lock, pattern_upsert, state_of
 from app.core.db import get_sessionmaker, read_only
 from app.core.idempotency import Idem, InMemoryKeys, claim, remember
 from app.learners.models import LearnerRow
-from app.learners.schemas import CefrLevel, Learner
+from app.learners.schemas import Learner
 from app.letters.marking import Marked
 from app.letters.models import Letter, LetterRow
 
@@ -62,9 +62,10 @@ class LetterRepository(Protocol):
     async def claim(self, letter_id: UUID, now: datetime) -> Letter | None:
         """Takes one for marking: a waiting one, or one left behind."""
 
-    async def keep(self, letter: Letter, learner: Learner, marked: Marked,
+    async def keep(self, letter: Letter, rule: MasteryRule | None, marked: Marked,
                    now: datetime) -> bool:
-        """The result; only if `letter` (as claimed) still holds the claim."""
+        """The result; only if `letter` (as claimed) still holds the claim. `rule`:
+        what it takes its writer to master a pattern (`mastery.rule_for`)."""
 
     async def give_back(self, letter: Letter, status: str, now: datetime) -> None:
         """It wasn't marked: "failed", or "waiting" for the next server."""
@@ -160,14 +161,14 @@ def _results(marked: Marked) -> dict:
 
 
 def fold(states: dict[str, PatternState], slips: dict[str, list[Example]], letter: Letter,
-         level: CefrLevel, now: datetime) -> list[PatternState]:
+         rule: MasteryRule | None, now: datetime) -> list[PatternState]:
     """The letter's mistakes, folded as those of a conversation are; the changed ones. A
     correct use in writing says nothing about speaking, so there is none. The sentences are
     marked as a letter's: what they tell is made up for the task, so the tutor never hears
     them (`quoted` in app/brain/repository.py). The learner does, in the notebook."""
     talked = {key: s.last_session_id for key, s in states.items()}
     fold_patterns(states, slips, {}, session_id=letter.id, at=now,
-                  spoken_at=letter.handed_in_at, rule=rule_for(level))
+                  spoken_at=letter.handed_in_at, rule=rule)
     changed = [s for s in states.values() if s.changed]
     for s in changed:
         s.last_session_id = talked.get(s.key)  # (that column is a conversation's)
@@ -216,7 +217,7 @@ class SqlLetters:
             row = await db.scalar(claim_statement(letter_id, now))
             return _letter(row) if row else None
 
-    async def keep(self, letter: Letter, learner: Learner, marked: Marked,
+    async def keep(self, letter: Letter, rule: MasteryRule | None, marked: Marked,
                    now: datetime) -> bool:
         m, r = LearnerMistakeRow, LetterRow
         async with self._sessions() as db, db.begin():
@@ -231,7 +232,7 @@ class SqlLetters:
                 rows = await db.scalars(select(m).where(
                     m.learner_id == letter.learner_id, m.pattern_key.in_(marked.slips)))
                 states = {x.pattern_key: state_of(x) for x in rows}
-                for s in fold(states, marked.slips, letter, CefrLevel(learner.level), now):
+                for s in fold(states, marked.slips, letter, rule, now):
                     await db.execute(pattern_upsert(letter.learner_id, s))
         return True
 
@@ -303,14 +304,13 @@ class InMemoryLetters:
         x = self.letters[letter.id]
         return (x.status, x.attempts) == ("marking", letter.attempts)
 
-    async def keep(self, letter: Letter, learner: Learner, marked: Marked,
+    async def keep(self, letter: Letter, rule: MasteryRule | None, marked: Marked,
                    now: datetime) -> bool:
         if not self._holds(letter):
             return False
         self.letters[letter.id] = replace(letter, status="marked", marked_at=now,
                                           touched_at=now, **_results(marked))
-        fold(self.memory.setdefault(letter.learner_id, {}), marked.slips, letter,
-             CefrLevel(learner.level), now)
+        fold(self.memory.setdefault(letter.learner_id, {}), marked.slips, letter, rule, now)
         return True
 
     async def give_back(self, letter: Letter, status: str, now: datetime) -> None:

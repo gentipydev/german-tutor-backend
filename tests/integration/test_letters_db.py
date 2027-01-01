@@ -7,6 +7,7 @@ from uuid import uuid4
 
 import pytest
 
+from app.brain.mastery import OVER_DAYS
 from app.brain.memory import Example
 from app.brain.repository import SqlMemoryRepository
 from app.core.idempotency import Idem, KeyReused, fingerprint
@@ -74,8 +75,8 @@ def test_handed_in_once_and_marked_once(raw_db, local_sessions, two):
         claims = await asyncio.gather(*(repo.claim(letter.id, NOW) for _ in range(3)))
         (held,) = [c for c in claims if c]
         assert (held.status, held.attempts, held.body) == ("marking", 1, LETTER)
-        assert await repo.keep(held, mia, a_result(), NOW)
-        assert not await repo.keep(held, mia, a_result(), NOW)  # once
+        assert await repo.keep(held, OVER_DAYS, a_result(), NOW)
+        assert not await repo.keep(held, OVER_DAYS, a_result(), NOW)  # once
         (mine,) = await repo.all(mia.id)
         assert (mine.status, mine.marked_at, mine.sheet["part"]) == ("marked", NOW, "letter")
         assert mine.points[0] == {"point": "a", "done": "clear", "said": None, "better": None}
@@ -128,7 +129,7 @@ def test_one_left_behind_or_not_marked(local_sessions, two):
         second = await repo.claim(letter.id, LATE)
         assert second.attempts == 2
         # The first try comes back: too late.
-        assert not await repo.keep(first, mia, a_result(), LATE)
+        assert not await repo.keep(first, OVER_DAYS, a_result(), LATE)
         await repo.give_back(first, "failed", LATE)
         assert (await repo.one(mia.id, letter.id)).status == "marking"
         await repo.give_back(second, "failed", LATE)
@@ -137,7 +138,7 @@ def test_one_left_behind_or_not_marked(local_sessions, two):
         assert not await repo.again(uuid4(), letter.id, LATE)
         assert await repo.again(mia.id, letter.id, LATE)
         third = await repo.claim(letter.id, LATE)
-        assert third.attempts == 3 and await repo.keep(third, mia, a_result(), LATE)
+        assert third.attempts == 3 and await repo.keep(third, OVER_DAYS, a_result(), LATE)
 
     asyncio.run(scenario())
 
@@ -170,7 +171,8 @@ def test_its_words_are_forgotten_and_the_result_stays(local_sessions, two):
 
     async def scenario() -> None:
         first, _ = await hand_in(repo, mia, most=5, at=long_ago)
-        assert await repo.keep(await repo.claim(first.id, long_ago), mia, a_result(), long_ago)
+        assert await repo.keep(await repo.claim(first.id, long_ago), OVER_DAYS, a_result(),
+                               long_ago)
         second, _ = await hand_in(repo, mia, "letter-0002", most=5, text=LETTER + " Neu.")
         await SqlTranscripts(local_sessions).forget(NOW, timedelta(days=90))
         old, new = await repo.one(mia.id, first.id), await repo.one(mia.id, second.id)

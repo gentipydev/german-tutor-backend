@@ -209,7 +209,7 @@ def test_a_result_that_comes_too_late_is_left_out(mia, letters, model):
 
     async def late() -> bool:
         marked = await mark(model, settings(), learner, task_of("kurs"), LETTER)
-        return await letters.keep(replace(done, status="marking", attempts=0), learner,
+        return await letters.keep(replace(done, status="marking", attempts=0), None,
                                   marked, utc_now())
     model.reviews = [review("missing", "missing", "missing", "missing")]
     assert asyncio.run(late()) is False

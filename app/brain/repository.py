@@ -16,7 +16,7 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.appointments.kept import Rehearsed, is_rehearsal, rehearsed
 from app.brain.catalog import OTHER
-from app.brain.mastery import OVER_DAYS, mastered, rule_for
+from app.brain.mastery import OVER_DAYS, MasteryRule, mastered
 from app.brain.memory import (
     MAX_WORDS,
     Example,
@@ -100,6 +100,13 @@ class SessionForReview:
     rehearsal: Rehearsed | None = None
     written: bool = False  # in the chat (app/chat/), not in a call
     mode: Mode = "free"
+    level: CefrLevel | None = None  # the learner's as they talked; None: as it is now
+
+    @property
+    def learner_then(self) -> Learner:
+        """The learner at the level they had as they talked."""
+        return (self.learner if self.level is None
+                else self.learner.model_copy(update={"level": self.level}))
 
 
 @dataclass(frozen=True)
@@ -206,11 +213,13 @@ class MemoryRepository(Protocol):
         """A running review's heartbeat: it isn't stuck, so not re-claimed."""
 
     async def apply_review(self, session_id: UUID, learner_id: UUID,
-                           result: ReviewResult, at: datetime, attempt: int) -> bool:
+                           result: ReviewResult, at: datetime, attempt: int,
+                           rule: MasteryRule | None) -> bool:
         """In one transaction under the learner's lock: rejects findings,
         folds the rest into their mistakes and words, writes the summary and
         notes, and marks the session done. Only if this review (`attempt`)
-        still holds the claim; returns whether it did."""
+        still holds the claim; returns whether it did. `rule`: what it takes to
+        master a pattern (`mastery.rule_for`)."""
 
 
 def stored_word(saved: SavedWord) -> dict:
@@ -528,6 +537,7 @@ class SqlMemoryRepository:
             tutor=tutor_of_prompt(session.instructions),
             rehearsal=rehearsed(session.mission_result),
             written=session.mode == "text", mode=session.mode,
+            level=CefrLevel(session.level),
         )
 
     async def set_status(self, session_id: UUID, status: str) -> None:
@@ -548,13 +558,14 @@ class SqlMemoryRepository:
             )
 
     async def apply_review(self, session_id: UUID, learner_id: UUID,
-                           result: ReviewResult, at: datetime, attempt: int) -> bool:
+                           result: ReviewResult, at: datetime, attempt: int,
+                           rule: MasteryRule | None) -> bool:
         async with self._sessions() as db, db.begin():
             await db.execute(learner_lock(learner_id))
             # Still ours? A review that ran so long that it was claimed again
             # must not fold the same session a second time.
             owned = (await db.execute(
-                select(TutorSessionRow.level, TutorSessionRow.started_at)
+                select(TutorSessionRow.started_at)
                 .where(TutorSessionRow.id == session_id,
                        TutorSessionRow.analysis_status == "running",
                        TutorSessionRow.analysis_attempts == attempt)
@@ -590,8 +601,7 @@ class SqlMemoryRepository:
                 )).all()
                 states = {r.pattern_key: state_of(r) for r in current}
                 fold_patterns(states, slips, right, session_id=session_id, at=at,
-                              spoken_at=owned.started_at,
-                              rule=rule_for(CefrLevel(owned.level)), also=also)
+                              spoken_at=owned.started_at, rule=rule, also=also)
                 for s in states.values():
                     if s.changed:
                         await db.execute(pattern_upsert(learner_id, s))
@@ -869,7 +879,8 @@ class InMemoryMemories:
             r["at"] = datetime.now(UTC)
 
     async def apply_review(self, session_id: UUID, learner_id: UUID,
-                           result: ReviewResult, at: datetime, attempt: int) -> bool:
+                           result: ReviewResult, at: datetime, attempt: int,
+                           rule: MasteryRule | None) -> bool:
         await self._wait()
         r = self.reviews[session_id]
         if r["status"] != "running" or r["attempts"] != attempt:
@@ -882,8 +893,7 @@ class InMemoryMemories:
         slips, right, words = tally(rows)
         states = {k: _pattern_state(v) for k, v in self.patterns.get(learner_id, {}).items()}
         fold_patterns(states, slips, right, session_id=session_id, at=at,
-                      spoken_at=r["started_at"], rule=rule_for(r["learner"].level),
-                      also=watched_uses(rows))
+                      spoken_at=r["started_at"], rule=rule, also=watched_uses(rows))
         for s in states.values():
             if s.changed:
                 s.updated_at, s.changed = datetime.now(UTC), False

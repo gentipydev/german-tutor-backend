@@ -525,8 +525,8 @@ def test_a_review_that_lost_its_claim_folds_nothing():
         repo.reviews[sid]["at"] = datetime.now(UTC) - timedelta(minutes=30)  # "stuck"
         second = await repo.claim(sid)
         result = ReviewResult("s", "n")
-        late = await repo.apply_review(sid, MIA.id, result, T0, first.attempts)
-        on_time = await repo.apply_review(sid, MIA.id, result, T0, second.attempts)
+        late = await repo.apply_review(sid, MIA.id, result, T0, first.attempts, None)
+        on_time = await repo.apply_review(sid, MIA.id, result, T0, second.attempts, None)
         return first.attempts, second.attempts, late, on_time
 
     assert asyncio.run(go()) == (1, 2, False, True)

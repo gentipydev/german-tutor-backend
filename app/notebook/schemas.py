@@ -105,7 +105,7 @@ class Example(BaseModel):
 
 
 class Mastery(BaseModel):
-    """How far a pattern is from "Geschafft" (A0 to A2), which takes both:
+    """How far a pattern is from "Geschafft" (where the rules are learnt), which takes both:
 
     - speaking (app/brain/mastery.py): used right on `days` of the
       `days_needed` different days, `uses` of the `uses_needed` times, both

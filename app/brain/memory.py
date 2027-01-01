@@ -72,7 +72,7 @@ class LearnerMemory:
     minutes: float = 0.0  # their length in total
     last_summary: str | None = None
     last_summary_at: datetime | None = None
-    # Every pattern a correct use counts for at A0 to A2: all that aren't
+    # Every pattern a correct use counts for where the rules are learnt: all that aren't
     # mastered yet, and those due to be looked at again (app/brain/mastery.py).
     # For the analyzer alone; the prompt keeps to the few above.
     watched: tuple[str, ...] = ()
@@ -198,7 +198,7 @@ class PatternState:
     first_seen_at: datetime | None = None
     last_seen_at: datetime | None = None
     last_session_id: object = None
-    # The evidence, at A0 to A2 (app/brain/mastery.py): when they last slipped,
+    # The evidence, where the rules are learnt (app/brain/mastery.py): when they last slipped,
     # and since then the correct uses, the different days they were on, the first
     # and the last conversation; `clean_after`: `occurrences` when it began.
     slipped_at: datetime | None = None
@@ -263,8 +263,8 @@ def fold_patterns(
     - a session with correct uses and no slip is a clean session: one or two
       in a row mean improving, three mean resolved.
 
-    Beside that old count, at A0 to A2 (`rule`), the evidence since the last slip
-    (app/brain/mastery.py). It goes by `also`, too: the correct uses of the
+    Beside that old count, where the rules are learnt (`rule`), the evidence since the
+    last slip (app/brain/mastery.py). It goes by `also`, too: the correct uses of the
     patterns the tutor's list doesn't name. `at` is now; `spoken_at` when they
     talked (a review may come late), which is what counts for it."""
     spoken, also = spoken_at or at, also or {}
@@ -290,7 +290,8 @@ def fold_patterns(
         s = states.get(key)
         if s is None or slips.get(key):
             continue  # never a problem, or not clean today
-        held, n = mastered(s), right.get(key, 0)  # (asked before the old count moves)
+        # (Asked before the old count moves.)
+        held, n = mastered(s, rule.came if rule else None), right.get(key, 0)
         if n > 0:
             s.correct_uses += n
             s.clean_sessions += 1

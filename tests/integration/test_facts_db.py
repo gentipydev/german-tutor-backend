@@ -205,7 +205,8 @@ def test_a_talk_that_had_begun_leaves_nothing_of_it(raw_db, local_sessions, two,
         claim = await memories.claim(talk)
         result = ReviewResult("They move to Leipzig.", f"Ask about the move. {SPOKE}",
                               title_de="Ein Umzug")
-        assert await memories.apply_review(talk, mia, result, now, claim.attempts)
+        assert await memories.apply_review(talk, mia, result, now, claim.attempts,
+                                           None)
         await facts.learn(mia, [new], since=now - began)
         assert [f.id for f in await facts.of(mia, now)] == ([new.id] if noted else [])
 

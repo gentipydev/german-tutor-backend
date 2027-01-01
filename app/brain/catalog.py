@@ -7,7 +7,7 @@ goes into Nico's prompt, a whisper or a delegation answer.
 sentences may), German quotation marks. They never reach a prompt.
 
 A pattern can also be there for its grammar card alone (`heard=False`,
-2026-12-21): a topic of A0 to A2 that is explained and practised under
+2026-12-21): a topic of the course that is explained and practised under
 Grammatik, but that the analyzer isn't told about, so what the tutor hears in
 a call is classified exactly as before."""
 

@@ -5,7 +5,7 @@ answer. Pure: no I/O.
 
 The phone counts it, wherever the rule was met (its card's rounds, a unit's
 exercises, the review), and the backend only reads it: practice is half of
-mastering a rule at A0 to A2, speaking the other (app/brain/mastery.py,
+mastering a rule where the rules are learnt, speaking the other (app/brain/mastery.py,
 app/notebook/rules.py). It is the phone's word, so it is read leniently:
 anything unreadable is nothing practised."""
 

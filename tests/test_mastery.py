@@ -1,7 +1,7 @@
 """When a pattern is mastered in speaking, when it is looked at again, and
 what the analyzer checks for a correct use. The stricter rules are for A0 to
-A2 and have columns of their own; the old count goes on beside them as the
-backend of 2026-12-21 (main fb613d0) wrote it."""
+A2, and for B1 with the course, and have columns of their own; the old count goes
+on beside them as the backend of 2026-12-21 (main fb613d0) wrote it."""
 
 import asyncio
 import random
@@ -13,7 +13,7 @@ import pytest
 
 from app.brain.analyzer import MAX_RIGHT, clean
 from app.brain.exchanges import Exchange
-from app.brain.mastery import GRAMMAR_LEVELS, OVER_DAYS, holds, mastered, rule_for, standing
+from app.brain.mastery import OVER_DAYS, holds, mastered, old_mark, rule_for, standing
 from app.brain.memory import (
     MAX_ACTIVE,
     MAX_EXAMPLES,
@@ -26,9 +26,10 @@ from app.brain.memory import (
     snapshot,
 )
 from app.brain.repository import InMemoryMemories, StoredFinding, tally, watched_uses
+from app.core.course import BEGINNERS
 from app.learners.schemas import CefrLevel, Learner
 from app.sessions.transcript import Turn
-from tests.conftest import FakeTextModel
+from tests.conftest import FakeTextModel, settings
 from tests.test_brain_analyzer import LESSON, brain, play, result
 from tests.test_brain_review import review, slips, verdict
 
@@ -62,10 +63,29 @@ def talks(*days: float, uses: int = 2, states: dict[str, PatternState] | None = 
 
 # ---- Which rule ------------------------------------------------------------------------
 
-def test_the_stricter_rule_is_for_the_grammar_levels_alone():
-    assert GRAMMAR_LEVELS == {CefrLevel.A0, CefrLevel.A1, CefrLevel.A2}
+def learner(level: CefrLevel, came: datetime | None = None) -> Learner:
+    return Learner(id=uuid4(), level=level, edited_at={"level": came} if came else {})
+
+
+def test_the_stricter_rule_is_for_a0_to_a2_alone():
     for level in CefrLevel:
-        assert rule_for(level) is (OVER_DAYS if level in GRAMMAR_LEVELS else None)
+        assert rule_for(settings(), learner(level, day(3))) is (
+            OVER_DAYS if level in BEGINNERS else None)
+
+
+def test_with_the_course_it_is_for_b1_too():
+    on = settings(course_levels="A0,A1,A2,B1")
+    assert rule_for(on, learner(CefrLevel.B1, day(3))) == replace(OVER_DAYS, came=day(3))
+    assert rule_for(on, learner(CefrLevel.B1)) == OVER_DAYS
+    # Nobody else's changes.
+    assert rule_for(on, learner(CefrLevel.A2, day(3))) is OVER_DAYS
+    assert rule_for(on, learner(CefrLevel.B2, day(3))) is None
+
+
+def test_while_it_is_early_it_is_for_the_early_ones_alone():
+    mine, theirs = learner(CefrLevel.B1), learner(CefrLevel.B1)
+    early = settings(course_levels_early="B1", admin_user_ids=str(mine.id))
+    assert rule_for(early, mine) == OVER_DAYS and rule_for(early, theirs) is None
 
 
 # ---- Mastered, for A0 to A2 --------------------------------------------------------------
@@ -179,6 +199,64 @@ def test_one_that_was_getting_better_by_the_old_count_still_is():
     assert standing(before(clean_sessions=0, status="active")) == "active"
 
 
+def test_without_a_level_change_a_row_reads_as_it_always_did():
+    """`standing` as it was before B1 had a course, word for word, for every kind of row:
+    nobody at A0 to A2 gains or loses a mark by it."""
+    def before(p: PatternState) -> str:
+        still = p.clean_after is not None and p.clean_after == p.occurrences
+        untouched = p.slipped_at is None and p.last_clean_at is None
+        if still if p.resolved_at is not None else p.status == "resolved" and untouched:
+            return "resolved"
+        if p.last_clean_at is not None and still:
+            return "improving"
+        return p.status if untouched else "active"
+
+    whens, seen = (None, day(1), day(5)), set()
+    for status in ("active", "improving", "resolved"):
+        for slipped_at in whens:
+            for clean_at in whens:
+                for resolved_at in whens:
+                    for after in (None, 1, 2):
+                        row = PatternState(KEY, occurrences=2, status=status, clean_after=after,
+                                           slipped_at=slipped_at, last_clean_at=clean_at,
+                                           resolved_at=resolved_at)
+                        assert standing(row) == before(row), row
+                        seen.add(before(row))
+    assert seen == {"active", "improving", "resolved"}
+
+
+# ---- The course comes to somebody who is at B1 already -------------------------------------------
+
+def since_b1(slip: float = 0) -> PatternState:
+    """It slipped at A2 on day `slip`, then three clean calls at B1 without the course: the
+    old count alone saw them."""
+    states = slipped(slip)
+    for d in (11, 12, 13):
+        fold_patterns(states, {}, {KEY: 1}, session_id=uuid4(), at=day(d))
+    return states[KEY]
+
+
+def test_what_was_mastered_at_b1_before_the_course_stays_mastered():
+    s = since_b1()
+    # Without the day they came to B1, the evidence of A2 would say: it went wrong there.
+    assert s.status == "resolved" and standing(s) == "active"
+    assert old_mark(s, came=day(10)) and standing(s, came=day(10)) == "resolved"
+    # It gets its looks, as every old mark does, and keeps it until it slips.
+    rule = replace(OVER_DAYS, came=day(10))
+    states = {KEY: s}
+    fold_patterns(states, {}, {}, session_id=uuid4(), at=day(20), rule=rule, also={KEY: 1})
+    assert standing(s, day(10)) == "resolved" and s.recheck_at == day(20 + 2 * 20)
+    fold_patterns(states, slips(KEY), {}, session_id=uuid4(), at=day(30), rule=rule)
+    assert standing(s, day(10)) == "active"
+
+
+def test_what_went_wrong_since_the_course_takes_the_evidence():
+    """`came` is before the slip: no mark of the old count is kept."""
+    s = since_b1(slip=10.5)
+    assert s.status == "resolved" and standing(s, came=day(10)) == "active"
+    assert not old_mark(s, came=day(10))
+
+
 # ---- The old count, beside it ------------------------------------------------------------------
 
 def as_main(states: dict, wrong: dict, right: dict, *, session_id, at) -> dict:
@@ -220,8 +298,8 @@ def old_columns(s: PatternState) -> tuple:
 
 @pytest.mark.parametrize("rule", [OVER_DAYS, None])
 def test_the_old_count_is_what_main_would_have_written(rule):
-    """An app from before, B1 to C2 and the tutor's own list go by it: whatever
-    is only watched must not move it."""
+    """An app from before, the levels without the course and the tutor's own list go by
+    it: whatever is only watched must not move it."""
     keys = [KEY, "gender.noun", "plural.noun"]
     rng = random.Random(7)
     for _ in range(300):
@@ -261,7 +339,7 @@ def test_a_slip_the_backend_of_before_folded_ends_the_evidence():
         assert (standing(s), s.clean_days, s.clean_uses) == ("improving", 1, 6)
 
 
-def test_at_b1_nothing_but_the_old_count_is_kept():
+def test_at_b1_without_the_course_nothing_but_the_old_count_is_kept():
     states = fold_patterns({}, slips(KEY), {}, session_id=uuid4(), at=T0)
     for d in (1, 1.1, 1.2):
         fold_patterns(states, {}, {KEY: 1}, session_id=uuid4(), at=day(d))

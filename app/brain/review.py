@@ -31,7 +31,7 @@ from app.brain.catalog import CATALOG, describe
 from app.brain.clean_copy import clean_copy
 from app.brain.exchanges import exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
-from app.brain.mastery import GRAMMAR_LEVELS
+from app.brain.mastery import rule_for
 from app.brain.new_words import only_new
 from app.brain.repository import (
     SURE,
@@ -41,6 +41,7 @@ from app.brain.repository import (
     get_memory_repo,
 )
 from app.core.config import Settings, get_settings
+from app.core.course import learns_rules
 from app.core.features import is_on
 from app.learners.languages import language_name
 from app.learners.schemas import SPOKE_AT, Address, Learner
@@ -302,7 +303,8 @@ async def review_session(
                 data.learner.level),
         )
         if not await repo.apply_review(session_id, claim.learner_id, result, now(),
-                                       claim.attempts):
+                                       claim.attempts,
+                                       rule_for(settings, data.learner_then)):
             # Taken over by a later attempt while this one ran: it folds instead.
             log.warning("review of session %s lost its claim; nothing folded", session_id)
             return "taken"
@@ -372,9 +374,9 @@ async def _analyse_leftovers(session_id: UUID, claim, data, repo, model, setting
                     if f.kind == "mistake" and f.pattern_key in CATALOG})
     parts = [uncovered_part(ex, covered) for ex in exchanges(data.turns)]
     todo = [p for p in parts if p is not None and p.worth_analysing]
-    # At A0 to A2 every pattern of theirs is checked, as it is live.
+    # Where the rules are learnt, every pattern of theirs is checked, as it is live.
     watched = (await repo.watched(claim.learner_id)
-               if todo and data.learner.level in GRAMMAR_LEVELS else ())
+               if todo and learns_rules(settings, data.learner) else ())
     only_watched = set(watched) - set(known)
     known = list(dict.fromkeys([*known, *watched]))
     kept = {(f.payload or {}).get("lemma") for f in data.findings if f.kind == "word"}

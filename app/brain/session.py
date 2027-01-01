@@ -48,12 +48,12 @@ from app.brain.coach import (
 from app.brain.desk import DelegationDesk, DeskTiming, said_block
 from app.brain.exchanges import Exchange, exchanges, uncovered_part
 from app.brain.llm import TextModel, text_model_for
-from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.memory import UNLOADED, LearnerMemory, Today, WordMemory
 from app.brain.new_words import how_new, only_new
 from app.brain.repository import MemoryRepository, get_memory_repo
 from app.brain.slower import SlowerPlease
 from app.core.config import Settings, get_settings
+from app.core.course import learns_rules
 from app.learners.missed_calls import is_kept
 from app.learners.schemas import History, Learner
 from app.live.call import CallSpec
@@ -483,9 +483,9 @@ class LiveSessionBrain:
 
     @property
     def _watched(self) -> tuple[str, ...]:
-        """At A0 to A2, every pattern of theirs, not only the few the prompt
-        names: a rule can only be mastered if its correct uses are seen."""
-        return self.memory.watched if self.learner.level in GRAMMAR_LEVELS else ()
+        """Where the rules are learnt, every pattern of theirs, not only the few the
+        prompt names: a rule can only be mastered if its correct uses are seen."""
+        return self.memory.watched if learns_rules(self.settings, self.learner) else ()
 
     @property
     def _shown(self) -> list[str]:

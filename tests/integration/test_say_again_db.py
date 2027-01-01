@@ -21,7 +21,8 @@ def test_from_the_review_to_the_next_conversation(raw_db, local_sessions, mia): 
     brain, repo = SqlMemoryRepository(local_sessions), SqlSentences(local_sessions)
 
     async def scenario() -> None:
-        assert await brain.apply_review(sid, mia, ReviewResult("s", "n", sentences=TWO), NOW, 1)
+        assert await brain.apply_review(sid, mia, ReviewResult("s", "n", sentences=TWO), NOW,
+                                        1, None)
         assert [k.sentence for k in await repo.of(mia, sid)] == [s.sentence for s in TWO]
         assert await repo.of(uuid4(), sid) == []
         assert await repo.claim(uuid4(), sid) is None
@@ -50,7 +51,7 @@ def test_a_reading_lost_with_its_server_is_tried_once_more(raw_db, local_session
     sid = talk(raw_db, mia, NOW, "running")
     repo = SqlSentences(local_sessions)
     asyncio.run(SqlMemoryRepository(local_sessions).apply_review(
-        sid, mia, ReviewResult("s", "n", sentences=TWO[:1]), NOW, 1))
+        sid, mia, ReviewResult("s", "n", sentences=TWO[:1]), NOW, 1, None))
     for lost in (True, True, False):
         assert (asyncio.run(repo.claim(mia, sid)) is not None) is lost
         raw_db.exec("update public.session_sentences set voice_at = now() - interval '1 hour' "
@@ -64,7 +65,7 @@ def test_the_sound_goes_with_the_wording(raw_db, local_sessions, mia):  # noqa: 
 
     async def scenario() -> None:
         await SqlMemoryRepository(local_sessions).apply_review(
-            sid, mia, ReviewResult("s", "n", sentences=TWO[:1]), NOW, 1)
+            sid, mia, ReviewResult("s", "n", sentences=TWO[:1]), NOW, 1, None)
         await repo.claim(mia, sid)
         await repo.read(sid, 0, b"\x01", 2)
         await SqlTranscripts(local_sessions).forget(NOW, keep)

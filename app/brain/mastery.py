@@ -6,32 +6,32 @@ other:
 
 - **The old count** (`status`, `clean_sessions`, `correct_uses`), as it always
   was: three conversations in a row without a slip. It counts only what the
-  analyzer is asked for the tutor's own short list. B1 to C2 go by it, an app
-  from before 2026-12-21, and the tutor's list in the prompt.
-- **The evidence** (`clean_uses` and the columns after it), at A0 to A2
-  (`GRAMMAR_LEVELS`), from every pattern of the learner's: `OVER_DAYS`. Since the
+  analyzer is asked for the tutor's own short list. Whoever has no course above A2
+  goes by it, an app from before 2026-12-21, and the tutor's list in the prompt.
+- **The evidence** (`clean_uses` and the columns after it), where the rules are
+  learnt: at A0 to A2, and at B1 with the course (app/core/course.py). It comes
+  from every pattern of the learner's: `OVER_DAYS`. Since the
   last slip, six correct uses on three different days, a week or more from the
   first to the last. Three good sentences in one evening say that a rule is
   fresh, not that it stays. A pattern that is mastered is looked at again after
   four weeks, and then after twice as long each time it holds (at most half a
   year): until then nothing asks for it.
 
-What was mastered by the old count before evidence was kept keeps its mark until
-it slips.
+What was mastered by the old count while no evidence was kept keeps its mark until
+it slips (`old_mark`): before December 2026, and above A2 since the learner came to
+their level. So nobody at B1 loses anything when the course comes there.
 
 This is speaking alone. Whether a rule is also practised is kept apart from
 it (the phone's `rule:` cards, app/course_state), and what the learner sees as
 mastered needs both (app/notebook/rules.py)."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from typing import Protocol
 
-from app.learners.schemas import CefrLevel
-
-# The levels with grammar cards: whose rules are learnt, practised and brought
-# back. Everything above keeps to what it was.
-GRAMMAR_LEVELS = frozenset({CefrLevel.A0, CefrLevel.A1, CefrLevel.A2})
+from app.core.config import Settings
+from app.core.course import BEGINNERS, learns_rules
+from app.learners.schemas import Learner
 
 LONGEST = timedelta(days=180)  # between two looks at a mastered pattern
 
@@ -42,6 +42,9 @@ class MasteryRule:
     days: int  # the different days they were on
     span: int  # days from the first of them to the last
     again: timedelta  # mastered: the first look after this long
+    # Above A2, where the course is newer than some learners: when this one came to
+    # their level. Since then no evidence was kept before the course.
+    came: datetime | None = None
 
     def met(self, uses: int, days: int, since: datetime | None,
             last: datetime | None) -> bool:
@@ -60,9 +63,13 @@ class MasteryRule:
 OVER_DAYS = MasteryRule(uses=6, days=3, span=7, again=timedelta(days=28))
 
 
-def rule_for(level: CefrLevel) -> MasteryRule | None:
-    """The evidence it takes at `level`; None: the old count alone."""
-    return OVER_DAYS if level in GRAMMAR_LEVELS else None
+def rule_for(settings: Settings, learner: Learner) -> MasteryRule | None:
+    """The evidence it takes for this learner; None: the old count alone."""
+    if not learns_rules(settings, learner):
+        return None
+    if learner.level in BEGINNERS:
+        return OVER_DAYS
+    return replace(OVER_DAYS, came=learner.edited_at.get("level"))
 
 
 # ---- Reading a row -----------------------------------------------------------------------
@@ -90,22 +97,30 @@ def holds(p: Kept) -> bool:
     return p.last_clean_at is not None and _still(p)
 
 
-def _before(p: Kept) -> bool:
-    """A row on which no evidence was ever kept."""
-    return p.slipped_at is None and p.last_clean_at is None
+def _before(at: datetime | None, came: datetime | None) -> bool:
+    """Whether nothing was kept there, or nothing since `came` (`MasteryRule.came`)."""
+    return at is None or (came is not None and at < came)
 
 
-def mastered(p: Kept) -> bool:
-    """In speaking: by the evidence, or by the old count before any was kept."""
-    if p.resolved_at is not None:
-        return _still(p)
-    return p.status == "resolved" and _before(p)
+def _no_evidence(p: Kept, came: datetime | None = None) -> bool:
+    """A row on which no evidence was kept: it stands as the old count has it."""
+    return _before(p.slipped_at, came) and _before(p.last_clean_at, came)
 
 
-def standing(p: Kept) -> str:
+def old_mark(p: Kept, came: datetime | None = None) -> bool:
+    """Mastered by the old count, while no evidence was kept."""
+    return p.status == "resolved" and _no_evidence(p, came) and _before(p.resolved_at, came)
+
+
+def mastered(p: Kept, came: datetime | None = None) -> bool:
+    """In speaking: by the evidence, or by the old count while none was kept."""
+    return (p.resolved_at is not None and _still(p)) or old_mark(p, came)
+
+
+def standing(p: Kept, came: datetime | None = None) -> str:
     """Its status by the evidence: active, improving or resolved."""
-    if mastered(p):
+    if mastered(p, came):
         return "resolved"
     if holds(p):
         return "improving"
-    return p.status if _before(p) else "active"
+    return p.status if _no_evidence(p, came) else "active"

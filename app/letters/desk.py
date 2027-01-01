@@ -9,8 +9,10 @@ from dataclasses import dataclass
 from uuid import UUID
 
 from app.brain.llm import TextModel
+from app.brain.mastery import rule_for
 from app.brain.review import Jobs
 from app.core.config import Settings
+from app.core.course import BEGINNERS, levels_of
 from app.grammar.cards import GrammarCache, GrammarRepository
 from app.learners.schemas import Learner
 from app.letters.marking import mark
@@ -37,10 +39,11 @@ class Desk:
     def begin(self, letter_id: UUID, learner: Learner) -> None:
         self.jobs.spawn(self.mark(letter_id, learner), f"letter {letter_id}")
 
-    async def _cards(self) -> Collection[str]:
-        """The rules with a page in the grammar; none if they can't be read."""
+    async def _cards(self, learner: Learner) -> Collection[str]:
+        """The rules with a page in this learner's grammar; none if they can't be read."""
+        theirs = frozenset(levels_of(self.settings, learner.id)) - frozenset(BEGINNERS)
         try:
-            return (await self.cards.cards(self.grammar.cards)).keys
+            return (await self.cards.cards(self.grammar.cards)).keys(theirs)
         except Exception:
             log.warning("a letter is marked without the grammar's pages", exc_info=True)
             return ()
@@ -54,8 +57,9 @@ class Desk:
             if task is None:
                 raise LookupError(letter.task)
             marked = await mark(self.model, self.settings, learner, task, letter.body,
-                                await self._cards())
-            kept = await self.letters.keep(letter, learner, marked, utc_now())
+                                await self._cards(learner))
+            kept = await self.letters.keep(letter, rule_for(self.settings, learner), marked,
+                                           utc_now())
         except asyncio.CancelledError:
             # Shutting down: the next server finds it.
             await asyncio.shield(self._give_back(letter, "waiting"))

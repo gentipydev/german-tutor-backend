@@ -6,14 +6,14 @@ notebook's words and patterns to review), and the phone's changes:
 idempotent by their rules, so a resend changes nothing; the outbox's
 Idempotency-Key isn't needed."""
 
+from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
 
 from app.api.deps import current_learner
-from app.api.routes.content import Can
-from app.content.topics import follows_path
+from app.api.routes.notebook import WhatItTakes
 from app.course_state.repository import CourseStateRepository, get_course_state, since_for
 from app.course_state.schemas import CardsIn, CardsOut, CourseState, DaysIn, DaysOut
 from app.grammar.practice import rules_of
@@ -29,14 +29,15 @@ Notebook = Annotated[NotebookRepository, Depends(get_notebook_repo)]
 
 
 @router.get("/me/course")
-async def my_course(learner: Me, repo: Repo, notebook: Notebook, can: Can) -> CourseState:
+async def my_course(learner: Me, repo: Repo, notebook: Notebook,
+                    takes: WhatItTakes) -> CourseState:
     """Their cards and days as last sent, the notebook's words the tutor
     taught or they asked about (newest first), and the patterns being
     practised or getting better, as the notebook's Üben shows them."""
     now = datetime.now(UTC)
     cards = await repo.cards(learner.id)
-    practised = rules_of((c.key, c.state) for c in cards) if follows_path(can) else None
-    practice = practice_of(await notebook.mistakes(learner.id), learner.level, now, practised)
+    learning = takes and replace(takes, practised=rules_of((c.key, c.state) for c in cards))
+    practice = practice_of(await notebook.mistakes(learner.id), learner.level, now, learning)
     return CourseState(
         cards=cards,
         days=await repo.days(learner.id, since_for(now.date())),

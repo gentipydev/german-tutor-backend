@@ -11,10 +11,12 @@ import pytest
 
 from app.brain.analyzer import Finding
 from app.brain.catalog import KEYS
-from app.brain.mastery import standing
+from app.brain.mastery import MasteryRule, rule_for, standing
 from app.brain.models import LearnerMistakeRow
 from app.brain.repository import ReviewResult, SqlMemoryRepository, state_of, watched_of
+from app.learners.schemas import Learner
 from app.notebook.repository import SqlNotebookRepository
+from tests.conftest import settings
 
 KEY = "case.accusative"
 NOW = datetime.now(UTC)
@@ -40,11 +42,18 @@ def talk(db, who: UUID, days_ago: float, level: str = "A1") -> UUID:
         who, NOW - timedelta(days=days_ago), level)
 
 
-def fold(sessions, db, who: UUID, days_ago: float, *found: Finding, level: str = "A1") -> dict:
+def rule_at(level: str, **kw):
+    return rule_for(settings(**kw), Learner(id=uuid4(), level=level))
+
+
+def fold(sessions, db, who: UUID, days_ago: float, *found: Finding, level: str = "A1",
+         rule: MasteryRule | None = None) -> dict:
+    """One talk and its review (`rule`: what it takes; else that of `level`)."""
     async def go(sid):
         repo = SqlMemoryRepository(sessions)
         await repo.add_findings(sid, who, list(found))
-        assert await repo.apply_review(sid, who, ReviewResult("s", "n"), NOW, 1)
+        assert await repo.apply_review(sid, who, ReviewResult("s", "n"), NOW, 1,
+                                       rule or rule_at(level))
 
     asyncio.run(go(talk(db, who, days_ago, level)))
     return db.row("select * from public.learner_mistakes where learner_id = $1 "
@@ -69,7 +78,7 @@ def test_a_mistake_the_review_confirmed_is_marked_and_not_remembered(raw_db, loc
         await repo.add_findings(sid, mia, unsure)
         first, _ = (await repo.load_session(sid)).findings
         assert await repo.apply_review(sid, mia, ReviewResult("s", "n", confirmed=[first.id]),
-                                       NOW, 1)
+                                       NOW, 1, None)
         return (await repo.load_session(sid)).findings
 
     first, second = asyncio.run(go())
@@ -88,7 +97,7 @@ def test_a_word_is_kept_with_the_meaning_the_review_gave_it(raw_db, local_sessio
         await repo.add_findings(sid, mia, found)
         first, _ = (await repo.load_session(sid)).findings
         assert await repo.apply_review(
-            sid, mia, ReviewResult("s", "n", meanings={first.id: "to shine"}), NOW, 1)
+            sid, mia, ReviewResult("s", "n", meanings={first.id: "to shine"}), NOW, 1, None)
         return [f.payload["gloss"] for f in (await repo.load_session(sid)).findings]
 
     assert asyncio.run(go()) == ["to shine", "to bake"]
@@ -113,7 +122,7 @@ def test_the_title_and_the_clean_lines_come_with_the_recap(raw_db, local_session
                                                  title_de="Schach", title_en="Chess",
                                                  clean_lines=lines)),
                             (second, ReviewResult("s", "n"))):
-            assert await repo.apply_review(sid, mia, result, NOW, 1)
+            assert await repo.apply_review(sid, mia, result, NOW, 1, None)
         return [await book.conversation(mia, sid) for sid in (first, second)]
 
     clean, bare = asyncio.run(go())
@@ -236,6 +245,20 @@ def test_at_b1_three_conversations_are_enough_as_before(raw_db, local_sessions, 
     for days_ago in (0.3, 0.2, 0.1):
         row = fold(local_sessions, raw_db, mia, days_ago, USE, level="B1")
     assert (row["status"], row["recheck_at"], row["last_clean_at"]) == ("resolved", None, None)
+    # The course comes to B1: it keeps its mark, and is looked at again when it is due.
+    with_course = rule_at("B1", course_levels="A0,A1,A2,B1")
+    row = fold(local_sessions, raw_db, mia, 0.05, EXCHANGE, level="B1", rule=with_course)
+    assert by_evidence(row) == "resolved" == row["status"] and row["last_clean_at"] is None
+
+
+def test_at_b1_with_the_course_a_pattern_is_mastered_over_days(raw_db, local_sessions, mia):
+    rule = rule_at("B1", course_levels="A0,A1,A2,B1")
+    for days_ago, found, shown in ((20, SLIP, "active"), (12, USE, "improving"),
+                                   (8, USE, "improving"), (4, USE, "resolved")):
+        row = fold(local_sessions, raw_db, mia, days_ago, found, EXCHANGE, level="B1",
+                   rule=rule)
+        assert by_evidence(row) == shown
+    assert (row["clean_uses"], row["clean_days"]) == (6, 3)
 
 
 def test_the_migrations_way_back_leaves_the_table_as_it_was(db):
