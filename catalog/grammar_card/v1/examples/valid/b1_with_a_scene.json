@@ -1,0 +1,205 @@
+{
+  "title": "B1: Relativsätze, with a scene (made up for the tests)",
+  "level": "B1",
+  "data": {
+    "pattern_key": "relative.pronoun",
+    "rule_de": "Ein Relativsatz sagt mehr über ein Wort: das Zelt, das nass war. Das Verb steht darin am Ende.",
+    "rule_en": "A relative clause says more about a word: das Zelt, das nass war. Its verb goes to the end."
+  },
+  "pieces": [
+    {
+      "type": "grammar.scene",
+      "v": 1,
+      "role": "scene",
+      "data": {
+        "frames": [
+          {
+            "chip": "zwei Sätze",
+            "en": "Here's the tent. It was wet.",
+            "words": [
+              {
+                "id": "h",
+                "t": "Hier"
+              },
+              {
+                "id": "i",
+                "t": "ist"
+              },
+              {
+                "id": "d",
+                "t": "das"
+              },
+              {
+                "id": "z",
+                "t": "Zelt."
+              },
+              {
+                "id": "r",
+                "t": "Es"
+              },
+              {
+                "id": "v",
+                "t": "war"
+              },
+              {
+                "id": "n",
+                "t": "nass."
+              }
+            ],
+            "show": {
+              "sign": "place",
+              "words": [
+                {
+                  "at": 5,
+                  "word": "war",
+                  "tag": "2"
+                }
+              ],
+              "de": "Im Hauptsatz steht das Verb auf Position 2.",
+              "en": "In a main clause the verb stands in second place."
+            }
+          },
+          {
+            "chip": "ein Satz",
+            "en": "Here's the tent that was wet.",
+            "words": [
+              {
+                "id": "h",
+                "t": "Hier"
+              },
+              {
+                "id": "i",
+                "t": "ist"
+              },
+              {
+                "id": "d",
+                "t": "das"
+              },
+              {
+                "id": "z",
+                "t": "Zelt,"
+              },
+              {
+                "id": "r",
+                "t": "das"
+              },
+              {
+                "id": "n",
+                "t": "nass"
+              },
+              {
+                "id": "v",
+                "t": "war."
+              }
+            ],
+            "show": {
+              "sign": "place",
+              "words": [
+                {
+                  "at": 6,
+                  "word": "war",
+                  "tag": "Ende"
+                }
+              ],
+              "de": "Im Relativsatz steht das Verb am Ende.",
+              "en": "In a relative clause the verb goes to the end."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Das ist der Laden, der Zelte verleiht.",
+        "en": "That's the shop that hires out tents.",
+        "motion": "move",
+        "focus": [
+          "verleiht"
+        ],
+        "from": 5
+      }
+    },
+    {
+      "type": "grammar.example",
+      "v": 1,
+      "role": "example",
+      "data": {
+        "de": "Die Rechnung, die ich suche, ist weg.",
+        "en": "The bill I'm looking for is gone.",
+        "motion": "light",
+        "focus": [
+          "suche"
+        ]
+      }
+    },
+    {
+      "type": "gap",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Ich kenne eine Stadt, ___ an einem See liegt.",
+        "options": [
+          "die",
+          "der",
+          "das"
+        ],
+        "en": "I know a town that is by a lake."
+      }
+    },
+    {
+      "type": "build",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "sentence": "Das ist ein Zelt, das ___ ___ ___.",
+        "tiles": [
+          "jeder",
+          "aufbauen",
+          "kann"
+        ],
+        "en": "That's a tent that anyone can put up.",
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 7,
+              "word": "kann",
+              "tag": "Ende"
+            }
+          ],
+          "de": "Im Relativsatz steht das Verb am Ende.",
+          "en": "In a relative clause the verb goes to the end."
+        }
+      }
+    },
+    {
+      "type": "choice",
+      "v": 1,
+      "role": "exercise",
+      "data": {
+        "prompt": "Was ist richtig?",
+        "options": [
+          "Ich suche einen Laden, der Zelte verleiht.",
+          "Ich suche einen Laden, der verleiht Zelte.",
+          "Ich suche einen Laden, verleiht der Zelte."
+        ],
+        "en": "I'm looking for a shop that hires out tents.",
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 6,
+              "word": "verleiht",
+              "tag": "Ende"
+            }
+          ],
+          "de": "Im Relativsatz steht das Verb am Ende.",
+          "en": "In a relative clause the verb goes to the end."
+        }
+      }
+    }
+  ]
+}

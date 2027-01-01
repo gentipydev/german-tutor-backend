@@ -3,7 +3,7 @@
   "v": 1,
   "title": "Thema",
   "category": "composition",
-  "description": "A topic: its own fields, and its pieces in order. As a unit of the course (A0 to A2) it also has `course`: its place in its level and the mission of its Sprechzeit.",
+  "description": "A topic: its own fields, and its pieces in order. As a unit of the course (A0 to B1) it also has `course`: its place in its level and the mission of its Sprechzeit.",
   "depth": "full",
   "pieces": {
     "training": "words, [listen], dialogue, exercises (gap, build, article, match, hear_pick, hear_build, hear_word), [grammar]",
@@ -186,6 +186,32 @@
       ]
     }
   },
+  "unit_spec": {
+    "B1": {
+      "format": "training",
+      "minutes": 6,
+      "words": [
+        10,
+        10
+      ],
+      "exercises": [
+        9,
+        9
+      ],
+      "lines": [
+        14,
+        14
+      ],
+      "choice_points": [
+        5,
+        5
+      ],
+      "listening": [
+        3,
+        3
+      ]
+    }
+  },
   "rules": [
     {
       "name": "three_different_phrases",
@@ -275,7 +301,7 @@
       "name": "level_numbers",
       "severity": "warning",
       "scope": "composition",
-      "text": "The topic leaves its level's numbers."
+      "text": "The topic leaves its level's numbers (a unit after A2: `unit_spec`)."
     }
   ]
 }

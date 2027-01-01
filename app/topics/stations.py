@@ -1,7 +1,7 @@
 """A topic's stations (the course, 2026-12-17): what a learner has done of
 it, apart from their score. Pure: no I/O.
 
-A training (A0–A2), as a unit, has: `words`, `listen` (Hören), `dialogue`,
+A training (A0–A2, and B1's units), as a unit, has: `words`, `listen` (Hören), `dialogue`,
 `exercises` (the classic ones and the listening ones), `grammar` (where a
 card fits), then `probe` (the dialogue spoken with the tutor's recordings)
 and `sprechzeit` (the live call). A preparation (B1–C2) has `reading`,

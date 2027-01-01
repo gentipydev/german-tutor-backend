@@ -1,0 +1,74 @@
+{
+  "title": "B1: into a relative clause (relative.pronoun)",
+  "level": "B1",
+  "data": {
+    "prompt": "Mach einen Satz daraus: Was geht ans Ende?",
+    "prompt_en": "Make it one sentence: what goes to the end?",
+    "from": [
+      {
+        "id": "a",
+        "t": "Das"
+      },
+      {
+        "id": "b",
+        "t": "ist"
+      },
+      {
+        "id": "c",
+        "t": "Tom."
+      },
+      {
+        "id": "r",
+        "t": "Er"
+      },
+      {
+        "id": "v",
+        "t": "verleiht"
+      },
+      {
+        "id": "z",
+        "t": "Zelte."
+      }
+    ],
+    "to": [
+      {
+        "id": "a",
+        "t": "Das"
+      },
+      {
+        "id": "b",
+        "t": "ist"
+      },
+      {
+        "id": "c",
+        "t": "Tom,"
+      },
+      {
+        "id": "r",
+        "t": "der"
+      },
+      {
+        "id": "z",
+        "t": "Zelte"
+      },
+      {
+        "id": "v",
+        "t": "verleiht."
+      }
+    ],
+    "tap": "v",
+    "en": "That's Tom, who hires out tents.",
+    "show": {
+      "sign": "place",
+      "words": [
+        {
+          "at": 5,
+          "word": "verleiht",
+          "tag": "Ende"
+        }
+      ],
+      "de": "Im Relativsatz steht das Verb am Ende.",
+      "en": "In a relative clause the verb goes to the end."
+    }
+  }
+}

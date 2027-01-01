@@ -3,12 +3,13 @@
   "v": 1,
   "title": "Grammatik-Karte",
   "category": "composition",
-  "description": "A grammar card: its rule in German and English, a scene to play with (if it has one), two examples with the motion that shows the rule, then three or four exercises (gap, build, choice). One card per pattern of the brain's catalog that counts from A0, A1 or A2. More exercises for a card aren't part of it: every live piece with its pattern_key and the tag `practice` is offered under it.",
+  "description": "A grammar card: its rule in German and English, a scene to play with (if it has one), two examples with the motion that shows the rule, then three or four exercises (gap, build, choice). One card per pattern of the brain's catalog that counts from A0, A1, A2 or B1. More exercises for a card aren't part of it: every live piece with its pattern_key and the tag `practice` is offered under it.",
   "depth": "full",
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "pieces": {
     "scene": [
@@ -50,7 +51,7 @@
       "name": "a_pattern_with_a_card",
       "severity": "error",
       "scope": "composition",
-      "text": "The card's pattern is one of the brain's catalog that counts from A0, A1 or A2."
+      "text": "The card's pattern is one of the brain's catalog that counts from A0, A1, A2 or B1."
     },
     {
       "name": "examples_then_exercises",

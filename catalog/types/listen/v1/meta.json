@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "Each line appears in place as it is said.",
   "screen_reader": "The lines are read in German as they are said; hearing it again and going on are buttons.",

@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "The answer shows in place, without motion.",
   "screen_reader": "The noun is read in German; der, die and das are buttons.",

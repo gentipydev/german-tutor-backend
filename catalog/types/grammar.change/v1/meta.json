@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "The new sentence stands there at once.",
   "screen_reader": "The sentence is read in German; its words are buttons.",

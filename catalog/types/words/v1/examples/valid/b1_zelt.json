@@ -1,0 +1,104 @@
+{
+  "title": "B1: ten words, a noun without a plural",
+  "level": "B1",
+  "data": {
+    "words": [
+      {
+        "id": "zelt",
+        "de": "Zelt",
+        "pos": "noun",
+        "en": "tent",
+        "drawing": "tent",
+        "article": "das",
+        "plural": "Zelte"
+      },
+      {
+        "id": "laden",
+        "de": "Laden",
+        "pos": "noun",
+        "en": "shop",
+        "article": "der",
+        "plural": "Läden"
+      },
+      {
+        "id": "campingplatz",
+        "de": "Campingplatz",
+        "pos": "noun",
+        "en": "campsite",
+        "drawing": "campsite",
+        "article": "der",
+        "plural": "Campingplätze"
+      },
+      {
+        "id": "regen",
+        "de": "Regen",
+        "pos": "noun",
+        "en": "rain",
+        "drawing": "rain",
+        "article": "der"
+      },
+      {
+        "id": "boden",
+        "de": "Boden",
+        "pos": "noun",
+        "en": "floor",
+        "drawing": "floor",
+        "article": "der",
+        "plural": "Böden"
+      },
+      {
+        "id": "rechnung",
+        "de": "Rechnung",
+        "pos": "noun",
+        "en": "bill",
+        "drawing": "bill",
+        "article": "die",
+        "plural": "Rechnungen"
+      },
+      {
+        "id": "leihen",
+        "de": "leihen",
+        "pos": "verb",
+        "en": "to hire, to borrow",
+        "example": {
+          "de": "Das ist das Zelt, das ich am Freitag geliehen habe.",
+          "en": "That's the tent I hired on Friday."
+        }
+      },
+      {
+        "id": "reparieren",
+        "de": "reparieren",
+        "pos": "verb",
+        "en": "to repair",
+        "drawing": "repair",
+        "example": {
+          "de": "Wir lassen das Zelt reparieren.",
+          "en": "We're having the tent repaired."
+        }
+      },
+      {
+        "id": "nass",
+        "de": "nass",
+        "pos": "adjective",
+        "en": "wet",
+        "example": {
+          "de": "Am Morgen war der Boden nass.",
+          "en": "In the morning the floor was wet."
+        }
+      },
+      {
+        "id": "zufrieden",
+        "de": "zufrieden",
+        "pos": "adjective",
+        "en": "satisfied",
+        "example": {
+          "de": "Damit bin ich zufrieden.",
+          "en": "I'm happy with that."
+        }
+      }
+    ]
+  },
+  "context": {
+    "topic_id": "probe_zelt"
+  }
+}

@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "Lines and the picked reply appear in place, without flying.",
   "screen_reader": "The lines are read in German, in order; where the learner picks, the replies are buttons.",
@@ -43,10 +44,10 @@
       "text": "The three replies at a choice are different."
     },
     {
-      "name": "one_to_four_choices",
+      "name": "one_to_five_choices",
       "severity": "error",
       "scope": "piece",
-      "text": "A dialogue asks for the learner's reply one to four times."
+      "text": "A dialogue asks for the learner's reply one to five times."
     },
     {
       "name": "partner_first",

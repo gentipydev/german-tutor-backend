@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "It doesn't play by itself; a chip shows its state at once, sign included.",
   "screen_reader": "The sentence is read in German with why it is so, then its English for A0 and A1; the chips are buttons.",

@@ -319,7 +319,7 @@ def test_a_card_example_is_valid_for_the_model_when_it_is_for_the_files(kind):
                 "examples": [p["data"] for p in pieces if p.get("role") == "example"],
                 "exercises": [{"kind": p["type"], **p["data"]} for p in exercises]}]})
             card, = cards_of(raw)
-            return card.level.value in ("A0", "A1", "A2") and isinstance(card, GrammarCard)
+            return card.level.value in ("A0", "A1", "A2", "B1") and isinstance(card, GrammarCard)
         except (ValidationError, ValueError):
             return False
 

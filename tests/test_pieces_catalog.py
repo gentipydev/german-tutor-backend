@@ -17,7 +17,7 @@ from app.pieces.catalog import FORMAT, ROOT, catalog, files_hash
 from app.topics import schemas
 from app.topics.content import topics
 from app.pieces.content import step_content
-from app.topics.spec import LEVEL_SPEC
+from app.topics.spec import LEVEL_SPEC, UNIT_SPEC
 from app.topics.stations import STATION_OF
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
@@ -117,10 +117,12 @@ def test_a_types_questions_are_counted_as_the_backend_counts_them():
             assert meta["scored"] == (counted > 0)
 
 
-def test_the_levels_numbers_are_the_backends():
-    spec = catalog().versions["topic", 1].meta["level_spec"]
-    assert list(spec) == [level.value for level in LEVEL_SPEC]
-    for level, numbers in LEVEL_SPEC.items():
+@pytest.mark.parametrize("name, backends", [("level_spec", LEVEL_SPEC),
+                                            ("unit_spec", UNIT_SPEC)])
+def test_the_levels_numbers_are_the_backends(name, backends):
+    spec = catalog().versions["topic", 1].meta[name]
+    assert list(spec) == [level.value for level in backends]
+    for level, numbers in backends.items():
         mine = {k: (sorted(v) if isinstance(v, frozenset) else list(v) if isinstance(v, tuple)
                     else v)
                 for k, v in asdict(numbers).items()

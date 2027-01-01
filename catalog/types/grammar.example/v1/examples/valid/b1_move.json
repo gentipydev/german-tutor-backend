@@ -1,0 +1,13 @@
+{
+  "title": "B1: the verb goes to the end of a relative clause (relative.pronoun)",
+  "level": "B1",
+  "data": {
+    "de": "Das ist der Laden, der Zelte verleiht.",
+    "en": "That's the shop that hires out tents.",
+    "motion": "move",
+    "focus": [
+      "verleiht"
+    ],
+    "from": 5
+  }
+}

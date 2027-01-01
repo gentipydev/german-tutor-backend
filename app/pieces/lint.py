@@ -8,7 +8,7 @@ and tests/test_pieces_catalog.py run this.
   app/pieces/checks.py;
 - every valid example is accepted and every invalid one refused for the
   reason it gives; templates are valid; types of full depth have their
-  examples across A0 to A2;
+  examples across A0 to B1;
 - catalog.json lists every type version with its schema's hash, and holds
   the hash of the whole catalog."""
 
@@ -49,7 +49,6 @@ TYPE_NAME = re.compile(r"^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)?$")
 CATEGORIES = ("presentation", "exercise", "scene", "animation")
 COUNTS = ("none", "one", "each_pair", "each_choice", "each_question", "five")
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1", "C2")
-BEGINNERS = ("A0", "A1", "A2")
 NEED = {"type": "string", "enum": ["no", "optional", "required"]}
 RULE = {"type": "object", "additionalProperties": False,
         "required": ["name", "severity", "scope", "text"],
@@ -222,7 +221,9 @@ def examples_problems(catalog: Catalog, t: TypeVersion, ctx: Context) -> list[st
             out.append(f"full depth: at least five valid examples (it has {len(valid)})")
         if len(invalid) < 3:
             out.append(f"full depth: invalid examples for the likely mistakes (it has {len(invalid)})")
-        wanted = [lv for lv in t.meta.get("levels", BEGINNERS) if lv in BEGINNERS]
+        # (The course's levels.)
+        wanted = [lv for lv in t.meta.get("levels", checks.CARD_LEVELS)
+                  if lv in checks.CARD_LEVELS]
         if missing := [lv for lv in wanted if lv not in {e.level for e in valid}]:
             out.append(f"full depth: no valid example for {', '.join(missing)}")
     elif not valid:

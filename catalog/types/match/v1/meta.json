@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "The pairs settle in place, without motion.",
   "screen_reader": "Both columns are buttons; a word is read in German, a drawing as its English meaning.",

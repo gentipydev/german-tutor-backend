@@ -39,7 +39,7 @@
         "training",
         "prepare"
       ],
-      "description": "training (A0 to A2): words, dialogue, exercises. prepare (B1 to C2): a text, expressions, exercises, arguments."
+      "description": "training (A0 to A2, and the units of B1): words, dialogue, exercises. prepare (B1 to C2): a text, expressions, exercises, arguments."
     },
     "title_de": {
       "$ref": "#/definitions/short"
@@ -82,7 +82,7 @@
           "$ref": "#/definitions/a_mission"
         }
       },
-      "description": "As a unit of the course (A0 to A2): its place in its level (1 is the first) and the mission of its Sprechzeit. Left out for a topic outside the course."
+      "description": "As a unit of the course (A0 to B1): its place in its level (1 is the first) and the mission of its Sprechzeit. Left out for a topic outside the course."
     }
   },
   "definitions": {

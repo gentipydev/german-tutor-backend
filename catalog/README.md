@@ -140,7 +140,7 @@ them and rewrites the hashes.
 
 ## Depth
 
-**Full depth** — the types A0 to A2 use: `words`, `dialogue`, `gap`, `build`,
+**Full depth** — the types the course uses (A0 to B1): `words`, `dialogue`, `gap`, `build`,
 `article`, `match`, `listen`, `hear_pick`, `hear_build`, `hear_word`,
 `grammar`, `choice` (grammar cards use it) and a grammar card's own:
 `grammar.scene`, `grammar.example`, `grammar.sort`, `grammar.endings`,
@@ -149,7 +149,7 @@ least five valid examples across the levels the type is meant for, invalid
 examples for the likely mistakes, a template a beginner's exercise can start
 from.
 
-**Carried over** — the types only B1 to C2 use: `reading`, `expressions`,
+**Carried over** — the types only the preparations of B1 to C2 use: `reading`, `expressions`,
 `argue`. Version 1 with a schema that accepts exactly what the backend's
 models accepted, their rules, one valid example each. Nothing more yet.
 

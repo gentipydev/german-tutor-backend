@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "Tiles and the plate appear in place, without their motion.",
   "screen_reader": "Each tile is a button that reads the word with its article, in German.",

@@ -29,8 +29,7 @@ More are useful to look at: `pieces_problems`, `topics_problems` and
    anywhere), `words`, `dialogue`, `listen`, `hear_pick`, `hear_build`,
    `hear_word` (bound: they belong to one topic), `grammar` (a unit's
    grammar card), `grammar.example` (a card's example sentence).
-   `catalog/types/<type>/v1/examples/valid/` has real ones for A0, A1 and
-   A2.
+   `catalog/types/<type>/v1/examples/valid/` has some for A0 to B1.
 
 2. **Insert a row** in `pieces`. Fill only:
 
@@ -102,7 +101,7 @@ The same reasons are always in `pieces_problems.why`.
 | `piece_id` | the piece |
 | `optional` | `true`: the topic is still shown to an app that can't draw this piece. Use it for `listen`, the listening exercises and `grammar`. |
 
-A topic's order is fixed by its format: for A0 to A2 `words`, then
+A topic's order is fixed by its format: for A0 to A2, and in B1's units, `words`, then
 optionally `listen`, then `dialogue`, then the exercises, then optionally
 `grammar`. After any change the backend checks the whole topic again (a
 minute); until then it is off the air, and `topics_problems` says why if
@@ -150,7 +149,7 @@ A card may begin with **one scene**, then always has **exactly two examples,
 then three or four exercises**. What a round asks beyond those isn't part of
 the card ("More to practise", below).
 
-A card needs a pattern of the brain's catalog that counts from A0, A1 or A2
+A card needs a pattern of the brain's catalog that counts from A0, A1, A2 or B1
 (`app/brain/catalog.py`), and there is one card per pattern. **Today every
 such pattern already has its card**: so in the dashboard you change cards
 (a rule's wording, an example, an exercise); a card for a new pattern needs
@@ -160,7 +159,7 @@ the pattern first, which is a change in the backend.
 
    | column | |
    |---|---|
-   | `pattern_key` | the pattern it explains, from the brain's catalog (`case.accusative`). One card per pattern; only patterns that count from A0, A1 or A2 can have one. It never changes. |
+   | `pattern_key` | the pattern it explains, from the brain's catalog (`case.accusative`). One card per pattern; only patterns that count from A0, A1, A2 or B1 can have one. It never changes. |
    | `position` | its place in the list, **from 1000** (the repo's cards use the numbers from 0) |
    | `rule_de` | the rule in one or two German sentences |
    | `rule_en` | the same in English |
@@ -219,7 +218,7 @@ one of every kind of motion.
 ### More to practise
 
 A round asks six exercises, and each time others. They come from every live
-piece that has the card's `pattern_key`, a `level` (A0, A1 or A2) and the tag
+piece that has the card's `pattern_key`, a `level` (A0 to B1) and the tag
 `practice`. To add one of your own: a row in `pieces` of type `gap`, `build`,
 `choice`, `article`, `grammar.sort`, `grammar.endings`, `grammar.change` or
 `grammar.place`, with these three filled in; publish it, and it is under its

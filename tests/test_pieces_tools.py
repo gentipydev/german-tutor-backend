@@ -274,11 +274,13 @@ def test_our_own_and_generated_pieces_need_no_licence_and_higher_levels_warn():
     found = importer.read([
         line(source=None, licence=None, external_id="g-1"),
         line(source=None, licence="own-work", origin="authored", external_id="g-2",
-             data=GAP | {"en": "Other."}, level="B1"),
+             data=GAP | {"en": "Other."}, level="B2"),
+        line(source=None, licence="own-work", origin="authored", external_id="g-3",
+             data=GAP | {"en": "A third."}, level="B1"),
     ], "b1", catalog())
-    assert [r["origin"] for r in found.rows] == ["generated", "authored"]
-    assert "the catalog's depth is A0 to A2" in " ".join(found.lines[1].warnings)
-    assert not found.lines[0].warnings
+    assert [r["origin"] for r in found.rows] == ["generated", "authored", "authored"]
+    assert "the catalog's depth is A0 to B1" in " ".join(found.lines[1].warnings)
+    assert not found.lines[0].warnings and not found.lines[2].warnings
 
 
 def test_the_sample_file_is_taken_but_for_its_two_duplicates():

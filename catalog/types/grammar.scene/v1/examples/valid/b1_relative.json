@@ -1,0 +1,100 @@
+{
+  "title": "B1: two sentences become one, the verb goes to the end (relative.pronoun)",
+  "level": "B1",
+  "data": {
+    "frames": [
+      {
+        "chip": "zwei Sätze",
+        "en": "Here's the tent. It was wet.",
+        "words": [
+          {
+            "id": "h",
+            "t": "Hier"
+          },
+          {
+            "id": "i",
+            "t": "ist"
+          },
+          {
+            "id": "d",
+            "t": "das"
+          },
+          {
+            "id": "z",
+            "t": "Zelt."
+          },
+          {
+            "id": "r",
+            "t": "Es"
+          },
+          {
+            "id": "v",
+            "t": "war"
+          },
+          {
+            "id": "n",
+            "t": "nass."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 5,
+              "word": "war",
+              "tag": "2"
+            }
+          ],
+          "de": "Im Hauptsatz steht das Verb auf Position 2.",
+          "en": "In a main clause the verb stands in second place."
+        }
+      },
+      {
+        "chip": "ein Satz",
+        "en": "Here's the tent that was wet.",
+        "words": [
+          {
+            "id": "h",
+            "t": "Hier"
+          },
+          {
+            "id": "i",
+            "t": "ist"
+          },
+          {
+            "id": "d",
+            "t": "das"
+          },
+          {
+            "id": "z",
+            "t": "Zelt,"
+          },
+          {
+            "id": "r",
+            "t": "das"
+          },
+          {
+            "id": "n",
+            "t": "nass"
+          },
+          {
+            "id": "v",
+            "t": "war."
+          }
+        ],
+        "show": {
+          "sign": "place",
+          "words": [
+            {
+              "at": 6,
+              "word": "war",
+              "tag": "Ende"
+            }
+          ],
+          "de": "Im Relativsatz steht das Verb am Ende.",
+          "en": "In a relative clause the verb goes to the end."
+        }
+      }
+    ]
+  }
+}

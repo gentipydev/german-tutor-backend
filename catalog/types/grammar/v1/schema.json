@@ -12,7 +12,7 @@
     "pattern": {
       "type": "string",
       "pattern": "^[a-z_]+\\.[a-z0-9_]+$",
-      "description": "A pattern key of the brain's catalog that has a grammar card (one that counts from A1 or A2)."
+      "description": "A pattern key of the brain's catalog that has a grammar card (one that counts from A0, A1, A2 or B1)."
     }
   }
 }

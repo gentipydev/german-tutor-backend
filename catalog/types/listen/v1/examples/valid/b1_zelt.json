@@ -1,0 +1,267 @@
+{
+  "title": "B1: bringing back a tent",
+  "level": "B1",
+  "data": {},
+  "context": {
+    "topic_id": "probe_zelt",
+    "pieces": [
+      {
+        "type": "words",
+        "v": 1,
+        "data": {
+          "words": [
+            {
+              "id": "zelt",
+              "de": "Zelt",
+              "pos": "noun",
+              "en": "tent",
+              "drawing": "tent",
+              "article": "das",
+              "plural": "Zelte"
+            },
+            {
+              "id": "laden",
+              "de": "Laden",
+              "pos": "noun",
+              "en": "shop",
+              "article": "der",
+              "plural": "Läden"
+            },
+            {
+              "id": "campingplatz",
+              "de": "Campingplatz",
+              "pos": "noun",
+              "en": "campsite",
+              "drawing": "campsite",
+              "article": "der",
+              "plural": "Campingplätze"
+            },
+            {
+              "id": "regen",
+              "de": "Regen",
+              "pos": "noun",
+              "en": "rain",
+              "drawing": "rain",
+              "article": "der"
+            },
+            {
+              "id": "boden",
+              "de": "Boden",
+              "pos": "noun",
+              "en": "floor",
+              "drawing": "floor",
+              "article": "der",
+              "plural": "Böden"
+            },
+            {
+              "id": "rechnung",
+              "de": "Rechnung",
+              "pos": "noun",
+              "en": "bill",
+              "drawing": "bill",
+              "article": "die",
+              "plural": "Rechnungen"
+            },
+            {
+              "id": "leihen",
+              "de": "leihen",
+              "pos": "verb",
+              "en": "to hire, to borrow",
+              "example": {
+                "de": "Das ist das Zelt, das ich am Freitag geliehen habe.",
+                "en": "That's the tent I hired on Friday."
+              }
+            },
+            {
+              "id": "reparieren",
+              "de": "reparieren",
+              "pos": "verb",
+              "en": "to repair",
+              "drawing": "repair",
+              "example": {
+                "de": "Wir lassen das Zelt reparieren.",
+                "en": "We're having the tent repaired."
+              }
+            },
+            {
+              "id": "nass",
+              "de": "nass",
+              "pos": "adjective",
+              "en": "wet",
+              "example": {
+                "de": "Am Morgen war der Boden nass.",
+                "en": "In the morning the floor was wet."
+              }
+            },
+            {
+              "id": "zufrieden",
+              "de": "zufrieden",
+              "pos": "adjective",
+              "en": "satisfied",
+              "example": {
+                "de": "Damit bin ich zufrieden.",
+                "en": "I'm happy with that."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "type": "dialogue",
+        "v": 1,
+        "data": {
+          "partner": {
+            "de": "Mitarbeiterin",
+            "en": "Shop assistant"
+          },
+          "lines": [
+            {
+              "id": "l1",
+              "who": "partner",
+              "de": "Guten Tag! Sie bringen das Zelt zurück. Hat alles geklappt?",
+              "en": "Hello! You're bringing the tent back. Did everything go well?"
+            },
+            {
+              "id": "l2",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Leider nicht. Am Morgen war der Boden nass, obwohl wir alles zugemacht hatten.",
+                  "en": "Unfortunately not. In the morning the floor was wet although we had closed everything."
+                },
+                {
+                  "de": "Ja, danke. Ich möchte nämlich lieber ein Fahrrad kaufen, das leichter ist.",
+                  "en": "Yes, thanks. You see, I'd rather buy a bicycle that's lighter."
+                },
+                {
+                  "de": "Leider nicht. Ich konnte den Film, der im Kino läuft, noch nicht sehen.",
+                  "en": "Unfortunately not. I haven't been able to see the film that's on at the cinema yet."
+                }
+              ]
+            },
+            {
+              "id": "l3",
+              "who": "partner",
+              "de": "Oh, das tut mir leid. Hat es auf dem Campingplatz denn stark geregnet?",
+              "en": "Oh, I'm sorry. Did it rain hard at the campsite, then?"
+            },
+            {
+              "id": "l4",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Ja, aber ein Zelt, das man leihen kann, sollte den Regen aushalten.",
+                  "en": "Yes, but a tent that you can hire should withstand the rain."
+                },
+                {
+                  "de": "Ja, und deshalb nehme ich zum Frühstück immer zwei Eier.",
+                  "en": "Yes, and that's why I always have two eggs for breakfast."
+                },
+                {
+                  "de": "Nein, weil der Campingplatz direkt an einem See liegt.",
+                  "en": "No, because the campsite is right by a lake."
+                }
+              ]
+            },
+            {
+              "id": "l5",
+              "who": "partner",
+              "de": "Da haben Sie recht. Ich sehe schon das kleine Loch, durch das das Wasser gekommen ist.",
+              "en": "You're right. I can already see the little hole the water came through."
+            },
+            {
+              "id": "l6",
+              "who": "learner",
+              "de": "Genau das haben wir erst gesehen, als es zu spät war.",
+              "en": "That's exactly what we only saw when it was too late."
+            },
+            {
+              "id": "l7",
+              "who": "partner",
+              "de": "Ich kann Ihnen das Geld nicht einfach zurückgeben. Dafür brauche ich die Rechnung.",
+              "en": "I can't simply give you the money back. I need the bill for that."
+            },
+            {
+              "id": "l8",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Die Rechnung habe ich dabei. Was würden Sie denn vorschlagen?",
+                  "en": "I have the bill with me. What would you suggest?"
+                },
+                {
+                  "de": "Die Rechnung war sehr lecker, aber ein bisschen zu salzig.",
+                  "en": "The bill was delicious but a little too salty."
+                },
+                {
+                  "de": "Das Geld liegt auf der Straße, wenn man früh aufsteht.",
+                  "en": "There's money lying in the street if you get up early."
+                }
+              ]
+            },
+            {
+              "id": "l9",
+              "who": "partner",
+              "de": "Sie könnten entweder die Hälfte zurückbekommen oder das Zelt noch einmal umsonst leihen.",
+              "en": "You could either get half of it back or hire the tent again for free."
+            },
+            {
+              "id": "l10",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Dann hätte ich lieber die Hälfte zurück, weil wir bald nach Hause fahren.",
+                  "en": "Then I'd rather have half of it back, because we're going home soon."
+                },
+                {
+                  "de": "Dann nehme ich lieber die Suppe, weil sie warm ist.",
+                  "en": "Then I'd rather have the soup because it's warm."
+                },
+                {
+                  "de": "Entweder regnet es morgen, oder die Sonne scheint.",
+                  "en": "Either it will rain tomorrow or the sun will shine."
+                }
+              ]
+            },
+            {
+              "id": "l11",
+              "who": "partner",
+              "de": "Gut. Das Zelt wird noch diese Woche repariert, damit das nicht wieder passiert.",
+              "en": "Good. The tent will be repaired this week so that it doesn't happen again."
+            },
+            {
+              "id": "l12",
+              "who": "learner",
+              "choices": [
+                {
+                  "de": "Damit bin ich zufrieden. Könnten Sie mir das bitte kurz aufschreiben?",
+                  "en": "I'm happy with that. Could you write that down for me briefly, please?"
+                },
+                {
+                  "de": "Damit fahre ich immer zur Arbeit, weil der Bus so spät kommt.",
+                  "en": "I always go to work on it because the bus comes so late."
+                },
+                {
+                  "de": "Diese Woche wird gekocht, was die Kinder am liebsten essen.",
+                  "en": "This week we'll cook what the children like best."
+                }
+              ]
+            },
+            {
+              "id": "l13",
+              "who": "partner",
+              "de": "Natürlich. Ich schreibe es auf die Rechnung, dann haben Sie alles zusammen.",
+              "en": "Of course. I'll write it on the bill, then you have everything together."
+            },
+            {
+              "id": "l14",
+              "who": "learner",
+              "de": "Vielen Dank. Es ist schön, wenn man über so etwas einfach reden kann.",
+              "en": "Thank you. It's nice when you can simply talk about something like that."
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

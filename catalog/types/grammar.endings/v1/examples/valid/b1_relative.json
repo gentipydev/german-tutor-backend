@@ -1,0 +1,31 @@
+{
+  "title": "B1: after a preposition, beside nouns (relative.pronoun)",
+  "level": "B1",
+  "data": {
+    "word": "in + der, die, das",
+    "en": "in which",
+    "rows": [
+      {
+        "who": "der Laden",
+        "form": "in d[em]"
+      },
+      {
+        "who": "die Stadt",
+        "form": "in d[er]"
+      },
+      {
+        "who": "das Zelt",
+        "form": "in d[em]"
+      }
+    ],
+    "offer": [
+      "em",
+      "er",
+      "en"
+    ],
+    "why": {
+      "de": "in (wo?) steht mit Dativ: dem, der, dem.",
+      "en": "in (where?) takes the dative: dem, der, dem."
+    }
+  }
+}

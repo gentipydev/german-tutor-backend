@@ -20,7 +20,8 @@
   },
   "levels": [
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "The example shows its end state (the word in its place, the lit words lit) and can't be replayed.",
   "screen_reader": "The sentence is read in German, then its English for A0 and A1.",

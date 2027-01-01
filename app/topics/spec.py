@@ -2,7 +2,10 @@
 it: each level clearly harder than the one before (words, sentence length,
 dialogue or text length, exercises), and within a level the topics
 from easier to harder (tests/test_topics_levels.py holds the content to
-it; scripts/topics_report.py prints the table)."""
+it; scripts/topics_report.py prints the table).
+
+B1 has both: its discussions (`LEVEL_SPEC`), and the units of its course
+(`UNIT_SPEC`), which go on from A2's."""
 
 import re
 from dataclasses import dataclass
@@ -45,7 +48,7 @@ class LevelSpec:
     reading_questions: int | None = None
     # What its exercises practise, at the least (a preparation's).
     skills: frozenset[str] = frozenset()
-    # A unit's listening exercises, among the others (the course, A0–A2).
+    # A unit's listening exercises, among the others (the course, A0–B1).
     listening: tuple[int, int] | None = None
 
 
@@ -73,7 +76,20 @@ LEVEL_SPEC: dict[CefrLevel, LevelSpec] = {
                                               "synonym", "idiom", "style"})),
 }
 
+# The units of the course after A2, beside that level's preparations: a little more of
+# everything than at A2. With `listen` and `grammar` a unit then fills a topic (16 steps).
+UNIT_SPEC: dict[CefrLevel, LevelSpec] = {
+    CefrLevel.B1: LevelSpec(CefrLevel.B1, "training", 6, words=(10, 10), exercises=(9, 9),
+                            lines=(14, 14), choice_points=(5, 5), listening=(3, 3)),
+}
+
 LEVELS = list(LEVEL_SPEC)
+
+
+def spec_of(topic: TopicContent) -> LevelSpec:
+    """The numbers a topic is held to."""
+    unit = UNIT_SPEC.get(topic.level) if topic.course is not None else None
+    return unit or LEVEL_SPEC[topic.level]
 
 
 def sentences(text: str) -> list[str]:
@@ -151,7 +167,7 @@ def metrics(topic: TopicContent) -> Metrics:
 
 def problems(topic: TopicContent) -> list[str]:
     """Where a topic leaves its level's spec (empty: none)."""
-    spec = LEVEL_SPEC[topic.level]
+    spec = spec_of(topic)
     m = metrics(topic)
     out = []
 

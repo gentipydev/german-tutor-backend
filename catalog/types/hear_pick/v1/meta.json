@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "The texts appear in place; only the play button shows that it plays.",
   "screen_reader": "A play button, then the three texts as buttons, read in German.",

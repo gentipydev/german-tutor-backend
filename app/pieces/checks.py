@@ -267,10 +267,10 @@ def _replies(data, ctx):
             yield f"lines[{n}].choices", ""
 
 
-@rule("one_to_four_choices", "dialogue")
+@rule("one_to_five_choices", "dialogue")
 def _choice_points(data, ctx):
     points = sum("choices" in line for line in data["lines"])
-    if not 1 <= points <= 4:
+    if not 1 <= points <= 5:
         yield "lines", f"it asks {points} times"
 
 
@@ -354,7 +354,7 @@ def _heard_first(data, ctx):
 
 
 # A pattern that counts from one of these levels has a grammar card.
-CARD_LEVELS = ("A0", "A1", "A2")
+CARD_LEVELS = ("A0", "A1", "A2", "B1")
 
 
 @rule("a_pattern_with_a_card", "grammar")
@@ -1099,14 +1099,16 @@ def _optional(t, ctx):
             yield f"pieces[{n}]", f"{p.type} can't be left out"
 
 
-def _spec(t: Topic, ctx: Context, level_spec: Mapping[str, Json] | None) -> Json | None:
+def _spec(t: Topic, ctx: Context, meta: Json) -> Json | None:
+    """The numbers a topic is held to: its level's, and a unit's after A2 its own."""
     level = t.fields.get("level") or ctx.level
-    return (level_spec or {}).get(level) if level else None
+    units = meta.get("unit_spec", {}) if t.fields.get("course") is not None else {}
+    return (units.get(level) or meta.get("level_spec", {}).get(level)) if level else None
 
 
 def level_findings(t: Topic, spec: Json) -> Found:
     """Where a topic leaves its level's numbers (catalog/topic/v1/meta.json
-    `level_spec`, the same numbers as app/topics/spec.py)."""
+    `level_spec` and `unit_spec`, the same numbers as app/topics/spec.py)."""
     kinds = t.kinds
     training = spec["format"] == "training"
     if (t.fields.get("format") or format_of(kinds)) != spec["format"]:
@@ -1170,7 +1172,7 @@ def check_topic(fields: Json, pieces: Sequence[Piece], *, schema: Json, meta: Js
 
     def composed(name: str) -> Found | None:
         if name == "level_numbers":
-            spec = _spec(topic, ctx, meta.get("level_spec"))
+            spec = _spec(topic, ctx, meta)
             return level_findings(topic, spec) if spec is not None else None
         fn = TOPIC_RULES.get(name)
         return fn(topic, ctx) if fn is not None else None

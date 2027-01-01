@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "A word stands in its column at once.",
   "screen_reader": "The word is read in German; the columns are buttons.",

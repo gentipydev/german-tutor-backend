@@ -34,6 +34,6 @@
   },
   "error": {
     "by": "rule",
-    "rule": "one_to_four_choices"
+    "rule": "one_to_five_choices"
   }
 }

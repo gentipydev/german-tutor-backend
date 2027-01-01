@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "The ending stands on its stem at once.",
   "screen_reader": "Each row is read in German with its gap; the endings are buttons.",

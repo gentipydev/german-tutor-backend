@@ -2,7 +2,7 @@
 
 A topic comes in one of two formats:
 
-- **training** (A0–A2): its words, a dialogue, then exercises. As a unit
+- **training** (A0–A2, and B1's units): its words, a dialogue, then exercises. As a unit
   of the course (2026-12-17) it also has its dialogue to listen to
   (`listen`), listening exercises among the others (`hear_pick`,
   `hear_build`, `hear_word`), a grammar card that fits it (`grammar`), and
@@ -24,7 +24,7 @@ from typing import Annotated, ClassVar, Literal
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.learners.schemas import CefrLevel
-from app.pieces.checks import finished, sign_findings
+from app.pieces.checks import CARD_LEVELS, finished, sign_findings
 
 SLOT = "___"
 
@@ -169,8 +169,8 @@ class DialogueStep(_Strict):
 
     @model_validator(mode="after")
     def _choices(self) -> "DialogueStep":
-        if not 1 <= self.choice_points <= 4:
-            raise ValueError("a dialogue asks for the learner's reply 1 to 4 times")
+        if not 1 <= self.choice_points <= 5:
+            raise ValueError("a dialogue asks for the learner's reply 1 to 5 times")
         if self.lines[0].who != "partner":
             raise ValueError("the partner speaks first")
         return self
@@ -301,7 +301,7 @@ class MatchStep(_Strict):
         return self
 
 
-# ---- The course's stations (A0–A2, 2026-12-17) -------------------------------------------
+# ---- The course's stations (A0–A2, 2026-12-17; B1, 2027) ---------------------------------
 
 class ListenStep(_Strict):
     """Hören: the topic's dialogue as a scene, heard line by line (the right
@@ -372,7 +372,7 @@ class HearWordStep(_Strict):
 
 class GrammarStep(_Strict):
     """Grammatik: the grammar card that fits the unit, by its pattern in
-    the brain's catalog (one that counts from A0, A1 or A2). The card itself is
+    the brain's catalog (one that counts from A0, A1, A2 or B1). The card itself is
     content of its own (the set `grammar`)."""
 
     kind: Literal["grammar"] = "grammar"
@@ -383,8 +383,8 @@ class GrammarStep(_Strict):
         from app.brain.catalog import CATALOG
 
         found = CATALOG.get(self.pattern)
-        if found is None or found.min_level not in (CefrLevel.A0, CefrLevel.A1, CefrLevel.A2):
-            raise ValueError(f"{self.pattern}: not a pattern with a card (A0, A1 or A2)")
+        if found is None or found.min_level not in CARD_LEVELS:
+            raise ValueError(f"{self.pattern}: not a pattern with a card (A0, A1, A2 or B1)")
         return self
 
 
@@ -623,7 +623,7 @@ class TopicContent(_Strict):
     blurb_en: Annotated[str, Field(min_length=1, max_length=120)]
     drawing: DrawingId
     minutes: Annotated[int, Field(ge=1, le=30)]
-    # As a unit of the course (A0–A2); None: a topic outside it.
+    # As a unit of the course (A0–B1); None: a topic outside it.
     course: Course | None = None
     steps: Annotated[list[Step], Field(min_length=4, max_length=16)]
 

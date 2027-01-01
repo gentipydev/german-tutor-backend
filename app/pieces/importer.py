@@ -15,14 +15,13 @@ from dataclasses import dataclass, field
 from typing import Any
 
 from app.pieces.catalog import Catalog
-from app.pieces.checks import Context
+from app.pieces.checks import CARD_LEVELS, Context
 from app.pieces.content import lemmas_of
 
 Json = dict[str, Any]
 FIELDS = {"type", "v", "data", "level", "tags", "lemmas", "external_id", "pattern_key",
           "origin", "licence", "attribution", "source", "notes"}
 LEVELS = ("A0", "A1", "A2", "B1", "B2", "C1", "C2")
-BEGINNERS = ("A0", "A1", "A2")
 _SPACE = re.compile(r"\s+")
 
 
@@ -133,8 +132,8 @@ def read_line(number: int, text: str, batch: str, catalog: Catalog,
     found += catalog.check_source(origin, licence, attribution)
     line.errors += [f"{i.path or type_}: {i.message}" for i in found.errors]
     line.warnings += [f"{i.path or type_}: {i.message}" for i in found.warnings]
-    if level is not None and level not in BEGINNERS:
-        line.warnings.append(f"level {level}: the catalog's depth is A0 to A2")
+    if level is not None and level not in CARD_LEVELS:
+        line.warnings.append(f"level {level}: the catalog's depth is A0 to B1")
     kind = catalog.get(type_, v)
     if kind is not None and kind.meta.get("binding") == "bound":
         line.warnings.append(f"a {type_} belongs to one topic: set topic_id before publishing")

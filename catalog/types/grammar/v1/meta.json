@@ -21,7 +21,8 @@
   "levels": [
     "A0",
     "A1",
-    "A2"
+    "A2",
+    "B1"
   ],
   "reduce_motion": "The examples show their end state (the word in its place, the lit words lit) and can't be replayed.",
   "screen_reader": "The rule is read in German (with its English for A0 and A1), then each example's sentence; the exercises follow as their own types.",
@@ -38,7 +39,7 @@
       "name": "a_pattern_with_a_card",
       "severity": "error",
       "scope": "piece",
-      "text": "The pattern is one of the brain's catalog that counts from A0, A1 or A2."
+      "text": "The pattern is one of the brain's catalog that counts from A0, A1, A2 or B1."
     }
   ]
 }

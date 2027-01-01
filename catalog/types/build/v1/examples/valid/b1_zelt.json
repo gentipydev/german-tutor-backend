@@ -1,0 +1,14 @@
+{
+  "title": "B1: a clause after obwohl",
+  "level": "B1",
+  "data": {
+    "sentence": "Der Boden war nass, obwohl ___ ___ ___ ___.",
+    "tiles": [
+      "wir",
+      "alles",
+      "zugemacht",
+      "hatten"
+    ],
+    "en": "The floor was wet although we had closed everything."
+  }
+}

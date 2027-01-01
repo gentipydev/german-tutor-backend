@@ -71,8 +71,8 @@ the licence. A line with an error is **refused** and named in the report with
 the reason; the others are still taken.
 
 Warnings don't refuse: a noun the catalog hasn't met, a word the German word
-list doesn't know, a level above A2 (allowed; the catalog's depth is A0 to
-A2), a `words` piece (it belongs to one topic: set `topic_id` before
+list doesn't know, a level above B1 (allowed; the catalog's depth is A0 to
+B1), a `words` piece (it belongs to one topic: set `topic_id` before
 publishing).
 
 **Duplicates** are not taken: the same `external_id`, or the same type and
@@ -125,7 +125,8 @@ An exercise is offered under a grammar card (Grammatik in the app) when it is
 live and has
 
 - `pattern_key`: the card's pattern (`case.accusative`);
-- `level`: `A0`, `A1` or `A2` (a learner gets their own level's);
+- `level`: `A0`, `A1`, `A2` or `B1` (a learner gets their own level's; those of B1
+  only an app that knows B1's course, and only while it is on: `app/core/course.py`);
 - the tag `practice`;
 - a type a card practises with: `gap`, `build`, `choice`, `article`,
   `grammar.sort`, `grammar.endings`, `grammar.change`, `grammar.place`.

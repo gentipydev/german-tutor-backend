@@ -1,0 +1,38 @@
+{
+  "title": "B1: who does it, or whom it is done to (relative.pronoun)",
+  "level": "B1",
+  "data": {
+    "prompt": "der oder den?",
+    "en": "Does he do it (der), or do I do it with him (den)?",
+    "columns": [
+      {
+        "de": "der"
+      },
+      {
+        "de": "den"
+      }
+    ],
+    "items": [
+      {
+        "de": "der Mann, ___ dort steht",
+        "column": 0
+      },
+      {
+        "de": "der Bus, ___ ich nehme",
+        "column": 1
+      },
+      {
+        "de": "ein Laden, ___ offen ist",
+        "column": 0
+      },
+      {
+        "de": "ein Tee, ___ ich mag",
+        "column": 1
+      }
+    ],
+    "why": {
+      "de": "Steht danach schon ein Wort wie ich oder wir, ist es den.",
+      "en": "If a word like ich or wir follows, it is den."
+    }
+  }
+}

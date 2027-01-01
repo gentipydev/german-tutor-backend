@@ -165,7 +165,7 @@ def test_only_practice_is_practice(store, raw_db, tmp_path):
         line(1, "gap", gap("Bus")),
         line(2, "gap", gap("Zug"), tags=["topic:travel"]),
         line(3, "gap", gap("Auto"), pattern_key=None),
-        line(4, "gap", gap("Rad"), level="B1")]}), publish_too=True)
+        line(4, "gap", gap("Rad"), level="B2")]}), publish_too=True)
     assert live(raw_db) == [("test-1", "A1")]
     # Taken off by hand, as in the dashboard.
     raw_db.exec("update public.pieces set status = 'retired' where external_id = 'test-1'")

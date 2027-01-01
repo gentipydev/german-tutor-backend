@@ -1,0 +1,24 @@
+{
+  "title": "B1: bringing back a tent",
+  "level": "B1",
+  "data": {
+    "pairs": [
+      {
+        "de": "der Laden",
+        "en": "shop"
+      },
+      {
+        "de": "der Boden",
+        "en": "floor"
+      },
+      {
+        "de": "die Rechnung",
+        "en": "bill"
+      },
+      {
+        "de": "zufrieden",
+        "en": "satisfied"
+      }
+    ]
+  }
+}
