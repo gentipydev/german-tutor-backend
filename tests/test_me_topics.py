@@ -8,7 +8,8 @@ from app.learners.schemas import CefrLevel, Learner
 from app.topics.content import topics
 from tests.conftest import bearer, make_token
 
-IDS = [t.id for t in topics()]
+# (A unit after A2 only for who has its course: tests/test_course_after_a2.py.)
+IDS = [t.id for t in topics() if t.course is None or t.level.value <= "A2"]
 # As an app from before the course counts (tests/test_course.py has a unit's
 # whole count).
 TOTAL = {t.id: t.classic_questions for t in topics()}

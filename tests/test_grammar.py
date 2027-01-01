@@ -62,7 +62,8 @@ def test_each_card_against_its_catalog_entry(card):
 
 def test_every_units_grammar_station_has_its_card():
     cards = {c.key for c in grammar().cards}
-    patterns = [s.pattern for t in topics() for s in t.steps if s.kind == "grammar"]
+    patterns = [s.pattern for t in topics() if t.level.value <= "A2"
+                for s in t.steps if s.kind == "grammar"]
     assert patterns and set(patterns) <= cards
 
 

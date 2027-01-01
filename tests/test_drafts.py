@@ -215,19 +215,25 @@ def test_the_mark_goes_from_its_pattern_alone(key):
 
 @pytest.fixture
 def with_unit(copy):
-    """The made-up unit of B1 (tests/b1_unit.py) as the only draft."""
+    """The made-up unit of B1 (tests/b1_unit.py) as the only draft, before any real one."""
     shutil.rmtree(copy / "drafts")
+    b1_unit.take_out_the_real(copy)
     b1_unit.as_draft(copy)
     return copy
 
 
 def found(root: Path) -> list[str]:
-    report = drafts.check_all(repo_path(), UNITS, CARDS, root)
+    report = drafts.check_all(b1_unit.path_to_a2(), [u for u in UNITS if u.level <= "A2"],
+                              [c for c in CARDS if c not in b1_unit.real_rules()], root)
     return [f"{i.rule}: {i.path}" for i in report.errors]
 
 
 def test_a_unit_is_held_to_the_rules_of_a_live_one(with_unit, monkeypatch):
     monkeypatch.setattr(drafts, "DRAFTS", {})  # (the real drafts aren't in this copy)
+    # (Nor is any rule of a real unit: nobody learns those yet.)
+    later = {k: CATALOG[k] for k in b1_unit.real_rules() - {b1_unit.RULE}}
+    monkeypatch.setattr(checks, "CATALOG", {k: p for k, p in CATALOG.items() if k not in later})
+    monkeypatch.setattr(checks, "DRAFTS", DRAFTS | later)
     assert found(with_unit) == []
     # What it uses of a later unit is listed, with why.
     path = with_unit / "drafts" / "path.json"
@@ -254,9 +260,10 @@ def test_a_unit_is_approved_with_its_rules(with_unit):
                      f"content/practice/{b1_unit.RULE}.jsonl"]
     # After every topic that is there: none of them moves.
     assert [t.id for t in load_topics(with_unit)] == [*before, b1_unit.UNIT]
-    assert [c.pattern_key for c in load_cards(with_unit)] == [*CARDS, b1_unit.RULE]
+    assert [c.pattern_key for c in load_cards(with_unit)] == [
+        *(c for c in CARDS if c not in b1_unit.real_rules()), b1_unit.RULE]
     steps = load(with_unit / "path.json")
-    assert steps == (*repo_path(), b1_unit.step())
+    assert steps == (*b1_unit.path_to_a2(), b1_unit.step())
     assert json.loads((with_unit / "path.json").read_text())["phrases"][-1] == b1_unit.PHRASE
     assert (drafts.units(with_unit), drafts.drafts(with_unit), drafts.places(with_unit)) == (
         (), (), ())

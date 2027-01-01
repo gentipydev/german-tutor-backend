@@ -32,7 +32,9 @@ ROUTES = {
     "content_manifest": "/v1/content/manifest",
     "topics_list": "/v1/topics",
     "me_topics": "/v1/me/topics",
-} | {f"topic_{t.id}": f"/v1/topics/{t.id}" for t in topics()}
+} | {f"topic_{t.id}": f"/v1/topics/{t.id}" for t in topics()
+     # (A unit after A2 isn't there for it: tests/test_course_after_a2.py.)
+     if t.course is None or t.level.value <= "A2"}
 
 
 @pytest.mark.parametrize("name", ROUTES)

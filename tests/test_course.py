@@ -13,9 +13,10 @@ import pytest
 from pydantic import ValidationError
 from sqlalchemy.dialects import postgresql
 
-from app.brain.catalog import CATALOG
+from app.brain.catalog import CATALOG, DRAFTS
 from app.brain.memory import WordMemory
 from app.content.topics import FORMATS_V2, body_of, course_body_of, served
+from app.grammar import drafts
 from app.learners.schemas import CefrLevel, Learner, LearnerPatch, LevelSource
 from app.topics import repository as repo
 from app.topics import stations
@@ -36,6 +37,8 @@ from tests.conftest import bearer, make_token, settings
 TOPICS = topics()
 UNITS = [t for t in TOPICS if t.course is not None]
 OTHERS = [t for t in TOPICS if t.course is None]
+# A unit that waits for approval is held to what each unit has to be, as well.
+EACH = [*UNITS, *(t.content() for t in drafts.units())]
 BY_ID = {t.id: t for t in TOPICS}
 MIGRATIONS = Path(__file__).parents[1] / "supabase/migrations"
 SCHEMA = MIGRATIONS / "20261217100000_course_schema.sql"
@@ -56,15 +59,17 @@ def sql(statement) -> str:
 
 # ---- The units -----------------------------------------------------------------------------
 
-def test_the_course_is_a0_to_a2_eight_units_a_level_in_order():
-    assert [t.level.value for t in UNITS] == ["A0"] * 8 + ["A1"] * 8 + ["A2"] * 8
+def test_the_course_has_eight_units_a_level_up_to_a2_in_order():
+    levels = [t.level.value for t in UNITS]
+    # (B1's come after them, one by one: tests/test_course_after_a2.py.)
+    assert levels[:24] == ["A0"] * 8 + ["A1"] * 8 + ["A2"] * 8 and set(levels[24:]) <= {"B1"}
     assert all(t.format == "prepare" for t in OTHERS) and len(OTHERS) == 32
-    for level in ("A0", "A1", "A2"):
+    for level in ("A0", "A1", "A2", "B1"):
         units = [t.course.unit for t in UNITS if t.level.value == level]
         assert units == list(range(1, len(units) + 1))
 
 
-@pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
+@pytest.mark.parametrize("topic", EACH, ids=lambda t: t.id)
 def test_a_units_steps_in_order(topic):
     kinds = [s.kind for s in topic.steps]
     assert kinds[:3] == ["words", "listen", "dialogue"]
@@ -72,14 +77,14 @@ def test_a_units_steps_in_order(topic):
     assert set(rest) <= {"gap", "build", "article", "match"} | LISTENING_EXERCISES
     listening = [k for k in rest if k in LISTENING_EXERCISES]
     # Two or three listening exercises among the others; A0 picks a word's
-    # drawing, A1 and A2 build a line.
-    assert len(listening) == (3 if topic.level.value == "A2" else 2)
+    # drawing, the others build a line.
+    assert len(listening) == (3 if topic.level.value >= "A2" else 2)
     assert ("hear_word" in listening) == (topic.level.value == "A0")
     assert ("hear_build" in listening) == (topic.level.value != "A0")
     assert "hear_pick" in listening
 
 
-@pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
+@pytest.mark.parametrize("topic", EACH, ids=lambda t: t.id)
 def test_every_word_and_line_has_its_id_for_its_recording(topic):
     (words,) = [s for s in topic.steps if isinstance(s, WordsStep)]
     (dialogue,) = [s for s in topic.steps if isinstance(s, DialogueStep)]
@@ -99,7 +104,7 @@ def test_the_course_has_184_words_and_208_lines_to_record():
     assert sum(len(t.lines) for t in UNITS) == 208
 
 
-@pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
+@pytest.mark.parametrize("topic", EACH, ids=lambda t: t.id)
 def test_its_listening_exercises_are_its_own_lines_and_words(topic):
     lines = {line.id: line for line in topic.lines}
     words = {w.id: w for w in topic.words}
@@ -124,13 +129,14 @@ def test_its_listening_exercises_are_its_own_lines_and_words(topic):
                 assert len({words[i].drawing for i in step.options}) == 3
 
 
-@pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
+@pytest.mark.parametrize("topic", EACH, ids=lambda t: t.id)
 def test_its_grammar_card_is_a_pattern_of_the_catalog(topic):
     if topic.grammar is None:
         # Most A0 units have none: nothing fits yet.
         assert topic.level.value == "A0"
         return
-    assert CATALOG[topic.grammar].min_level in (CefrLevel.A1, CefrLevel.A2)
+    assert (CATALOG | DRAFTS)[topic.grammar].min_level in (
+        (CefrLevel.B1,) if topic.level == CefrLevel.B1 else (CefrLevel.A1, CefrLevel.A2))
     assert topic.steps[-1].kind == "grammar"
 
 
@@ -141,7 +147,7 @@ def test_seven_a0_units_have_no_card_and_no_pattern_twice():
         "hallo", "cafe", "zahlen", "deutschkurs", "uhrzeit", "wetter", "adresse"]
 
 
-@pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
+@pytest.mark.parametrize("topic", EACH, ids=lambda t: t.id)
 def test_its_mission(topic):
     m = topic.course.mission
     # Who the tutor plays, for "Emma als Kellnerin": a noun, no article.
@@ -164,7 +170,7 @@ def test_its_mission(topic):
         assert len(p.de.split()) <= 7, p
 
 
-@pytest.mark.parametrize("topic", UNITS, ids=lambda t: t.id)
+@pytest.mark.parametrize("topic", EACH, ids=lambda t: t.id)
 def test_a_mission_phrase_is_something_the_unit_teaches(topic):
     # Each phrase is built on something the unit teaches: every word of it
     # (of three letters or more) but at most one is in the unit's dialogue,

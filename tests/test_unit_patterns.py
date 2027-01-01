@@ -47,7 +47,7 @@ def test_an_article_is_about_the_noun_and_nothing_else_here_names_a_rule():
                 assert p.pattern_key == "gender.noun", p.id
             elif p.type not in TESTS_GRAMMAR | {"grammar"}:
                 assert p.pattern_key is None and p.tags == (), p.id
-        if topic.fields["level"] not in LEVELS:  # B1 to C2: as they were
+        if not topic.fields.get("course"):  # the discussions, B1 to C2: as they were
             assert all(p.pattern_key is None and p.tags == () for p in topic.pieces), topic.id
 
 

@@ -25,7 +25,6 @@ from app.core.course import (
     shows_rules,
 )
 from app.grammar import checks
-from app.grammar.path import repo_path
 from app.learners.schemas import CefrLevel, Learner
 from app.live.call import CallSpec
 from app.live.unit_result import unit_result
@@ -96,10 +95,11 @@ def test_the_made_up_unit_passes_every_check():
 
 def test_it_has_its_place_on_the_path():
     """The path of every level in one row: the unit's rule comes after what it needs."""
-    units = [checks.unit_of(t) for t in (*repo_topics(), b1_unit.unit())
-             if t.content().format == "training"]
-    report = checks.path_report((*repo_path(), b1_unit.step()),
-                                {c.pattern_key for c in repo_cards()} | {RULE}, units)
+    units = [checks.unit_of(t) for t in repo_topics()
+             if t.content().format == "training" and t.fields["level"] <= "A2"]
+    cards = {c.pattern_key for c in repo_cards()} - b1_unit.real_rules() | {RULE}
+    report = checks.path_report((*b1_unit.path_to_a2(), b1_unit.step()), cards,
+                                [*units, checks.unit_of(b1_unit.unit())])
     assert report.errors == ()
 
 

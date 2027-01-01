@@ -126,7 +126,8 @@ def test_a_database_without_the_view_yet_serves_the_cards(store, monkeypatch):
     live = run(SqlGrammarRepository(store._sessions).cards())
     assert len(live) == len(grammar_cards.repo_live_cards())
     assert all(c.practice == () for c in live)
-    assert len(served_for(live, ALL, 1)["cards"]) == len(live)
+    # (A card after A2 only for who has its course: tests/test_course_after_a2.py.)
+    assert len(served_for(live, ALL, 1)["cards"]) == sum(c.card.level.value <= "A2" for c in live)
     assert all(c["practice"] == [] for c in served_for(live, ALL, 2)["cards"])
 
 

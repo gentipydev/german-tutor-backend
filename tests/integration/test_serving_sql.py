@@ -115,5 +115,5 @@ def test_the_path_names_each_unit_exercises_rule_from_the_database(sql_client):
     body = sql_client.get("/v1/content/path", headers=bearer(make_token(NOBODY)) | {
         "X-Pieces": f"{ALL},grammar_path@1"}).json()
     assert body["exercises"] == {
-        p.id: p.pattern_key for t in repo_topics() for p in t.pieces
-        if p.pattern_key is not None and p.type != "grammar"}
+        p.id: p.pattern_key for t in repo_topics() if t.fields["level"] <= "A2"
+        for p in t.pieces if p.pattern_key is not None and p.type != "grammar"}

@@ -10,9 +10,11 @@ from app.learners.schemas import CefrLevel, Learner
 from app.topics.content import topics
 from tests.conftest import bearer, make_token
 
-IDS = [t.id for t in topics()]
+# What every app gets (a unit after A2 only who has its course:
+# tests/test_course_after_a2.py).
+IDS = [t.id for t in topics() if t.course is None or t.level.value <= "A2"]
 # What the old list route holds: the trainings (A0–A2), in order.
-TRAININGS = [t.id for t in topics() if t.format == "training"]
+TRAININGS = [t.id for t in topics() if t.format == "training" and t.level.value <= "A2"]
 # What a go scores in an app from before the course (the classic step kinds),
 # as these tests send it; a unit's whole count, with its listening exercises,
 # is tests/test_course.py's.

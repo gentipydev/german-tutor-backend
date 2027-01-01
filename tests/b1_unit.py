@@ -2,7 +2,8 @@
 examples (catalog/topic/v1/examples/valid/b1_unit.json and its rule's card) it becomes what
 a published unit is to the server: a topic with its pieces, a grammar card with practice,
 and a step on the path. So the whole way is tested before the first real unit is there, and
-stays tested whatever is written later.
+stays tested whatever is written later: where it is put, it stands in the place of the real
+units of B1 and of their rules.
 
     uv run python -m tests.b1_unit ../german-tutor-mobile
 
@@ -17,7 +18,7 @@ from pathlib import Path
 from typing import Any
 
 from app.grammar.cards import LiveCard, build_card, served_for
-from app.grammar.path import Step, path_of, step_of
+from app.grammar.path import Step, path_of, repo_path, step_of
 from app.pieces.catalog import catalog
 from app.pieces.content import RepoCard, RepoTopic, card_of, topic_of
 from app.pieces.live import LiveTopic
@@ -139,6 +140,35 @@ def step() -> Step:
     return step_of(STEP)
 
 
+def path_to_a2() -> tuple[Step, ...]:
+    """The repo's path as far as it goes without a unit of B1."""
+    return tuple(s for s in repo_path() if s.level.value <= "A2")
+
+
+def real_rules() -> set[str]:
+    """The rules that the real units of B1 have brought."""
+    return {s.pattern for s in repo_path()} - {s.pattern for s in path_to_a2()}
+
+
+def take_out_the_real(content: Path) -> None:
+    """Takes the real units of B1 and their rules out of a copy of content/."""
+    units = {raw["id"] for file in (content / "topics").glob("[!_]*.json")
+             if (raw := json.loads(file.read_text(encoding="utf-8"))).get("course")
+             and raw["level"] > "A2"}
+    path = json.loads((content / "path.json").read_text(encoding="utf-8"))
+    path["steps"] = [s for s in path["steps"] if s["level"] <= "A2"]
+    path["phrases"] = [p for p in path["phrases"] if p["unit"] not in units]
+    (content / "path.json").write_text(json.dumps(path), encoding="utf-8")
+    for folder, gone in (("topics", units), ("grammar", real_rules())):
+        order = content / folder / "_order.json"
+        names = json.loads(order.read_text(encoding="utf-8"))
+        order.write_text(json.dumps([n for n in names if n not in gone]), encoding="utf-8")
+        for name in gone:
+            (content / folder / f"{name}.json").unlink()
+    for rule in real_rules():
+        (content / "practice" / f"{rule}.jsonl").unlink(missing_ok=True)
+
+
 def as_draft(content: Path) -> None:
     """Puts it into the folder of what waits for approval, as a unit is written there."""
     folder = content / "drafts"
@@ -162,10 +192,11 @@ def with_b1(topics, cards, monkeypatch) -> None:
     async def content():
         return [live_unit() if t.id == UNIT else t for t in await before()]
 
-    topics.authored.append(live_unit().topic)
+    topics.authored[:] = [t for t in topics.authored
+                          if t.course is None or t.level.value <= "A2"] + [live_unit().topic]
     monkeypatch.setattr(topics, "content", content)
-    cards.live.append(live_card())
-    steps = (*path.repo_path(), step())
+    cards.live[:] = [c for c in cards.live if c.card.key not in real_rules()] + [live_card()]
+    steps = (*path_to_a2(), step())
     monkeypatch.setattr(path, "repo_path", lambda: steps)
 
 

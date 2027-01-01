@@ -44,6 +44,9 @@ def b1(sql_client, raw_db):
     raw_db.exec("delete from public.grammar_cards where pattern_key = $1", RULE)
     raw_db.exec("delete from public.pieces where id like 'probe%' or id like $1",
                 f"grammar.{RULE}.%")
+    # (The real card of that rule, where there is one, as its migration wrote it.)
+    if real := [c for c in repo_cards() if c.pattern_key == RULE]:
+        raw_db.exec(seed.sql(seed.changes([], Snapshot(), real)))
 
 
 def checked(db) -> None:
@@ -98,9 +101,11 @@ def test_the_app_from_before_never_sees_it(b1):
     for path in ("/v1/content/topics", "/v1/content/topics?v=2", "/v1/content/topics?v=3"):
         assert [t["id"] for t in body(b1, path, APP)["topics"]] == [
             t.id for t in repo_topics()
-            if path.endswith(("2", "3")) or t.content().format == "training"]
+            if (t.fields["level"] <= "A2" if t.fields.get("course")
+                else path.endswith(("2", "3")))]
     cards = body(b1, "/v1/content/grammar?v=2", APP)["cards"]
-    assert [c["key"] for c in cards] == [c.pattern_key for c in repo_cards()]
+    assert [c["key"] for c in cards] == [
+        c.pattern_key for c in repo_cards() if c.pattern_key not in b1_unit.real_rules()]
     assert not any(p["level"] == "B1" for c in cards for p in c["practice"])
 
 

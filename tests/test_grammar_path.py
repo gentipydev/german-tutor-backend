@@ -31,8 +31,8 @@ def live(client, topics):
 
 def test_each_unit_exercise_names_its_rule(live):
     body = live.get(PATH, headers=bearer() | NEW).json()
-    wanted = {p.id: p.pattern_key for t in repo_topics() for p in t.pieces
-              if p.pattern_key is not None and p.type != "grammar"}
+    wanted = {p.id: p.pattern_key for t in repo_topics() if t.fields["level"] <= "A2"
+              for p in t.pieces if p.pattern_key is not None and p.type != "grammar"}
     assert body["exercises"] == wanted and len(wanted) == 116
     assert body["exercises"]["hallo.gap.1"] == "conjugation.ending"
     assert body["exercises"]["baecker.article.1"] == "gender.noun"
@@ -45,7 +45,8 @@ def test_the_rules_come_in_the_order_they_are_learnt(live):
     from app.grammar.path import repo_path
 
     body = live.get(PATH, headers=bearer() | NEW).json()
-    assert [s["pattern"] for s in body["steps"]] == [s.pattern for s in repo_path()]
+    assert [s["pattern"] for s in body["steps"]] == [
+        s.pattern for s in repo_path() if s.level.value <= "A2"]
     assert set(body) == {"version", "steps", "exercises"}
 
 
