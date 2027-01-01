@@ -9,7 +9,7 @@ import base64
 import json
 import logging
 import time
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Callable
 from contextlib import suppress
 from typing import Protocol
 
@@ -58,8 +58,11 @@ class Voice(Protocol):
 
 
 class OpenAIVoice:
-    def __init__(self, settings: Settings) -> None:
-        self._settings = settings
+    def __init__(self, settings: Settings, *, cut: Callable[[bytes], bytes] = trimmed,
+                 closed: Callable[[float, float | None], None] | None = None) -> None:
+        """`cut`: what is kept of a sentence's sound. `closed`: told how long each session
+        lasted, and how much of it was billed (scripts/record_appointments.py)."""
+        self._settings, self._cut, self._closed = settings, cut, closed
 
     async def read(self, tutor: Tutor, voice: str,
                    sentences: list[str]) -> AsyncIterator[tuple[int, bytes]]:
@@ -78,9 +81,9 @@ class OpenAIVoice:
                             "type": "session.instructions.append", "delegation_id": None,
                             "content": _read(sentence)}))
                     left = _ALL - (time.monotonic() - began)
-                    pcm, seconds, open_ = await _one(ws, sentence, min(_ONE, left))
+                    sound, seconds, open_ = await _one(ws, sentence, min(_ONE, left))
                     billed = seconds or billed
-                    if pcm:
+                    if pcm := await asyncio.to_thread(self._cut, sound):
                         yield i, pcm
                     if not open_ or left <= _ONE / 2:
                         break
@@ -88,8 +91,11 @@ class OpenAIVoice:
                 feeding.cancel()
                 with suppress(websockets.ConnectionClosed):
                     await ws.send(json.dumps({"type": "session.close"}))
+                lasted = time.monotonic() - began
                 log.info("say again: %d sentences read in %.1f s, %s s billed",
-                         len(sentences), time.monotonic() - began, billed)
+                         len(sentences), lasted, billed)
+                if self._closed:
+                    self._closed(lasted, billed)
 
     def _start(self, tutor: Tutor, voice: str, first: str) -> dict:
         return {"type": "session.start", "session": {
@@ -103,12 +109,15 @@ class OpenAIVoice:
 
     async def heard_right(self, sentence: str, pcm: bytes) -> bool:
         # The sentence isn't given as a hint: he would be heard to say it.
+        return letters(await self.heard(pcm)) == letters(sentence)
+
+    async def heard(self, pcm: bytes) -> str:
         key = self._settings.openai_api_key.get_secret_value()
         async with AsyncOpenAI(api_key=key, max_retries=1, timeout=10.0) as client:
-            heard = await client.audio.transcriptions.create(
+            said = await client.audio.transcriptions.create(
                 model=self._settings.transcribe_model, languages=["de"],
                 file=("sentence.wav", await asyncio.to_thread(wav, pcm), "audio/wav"))
-        return letters(heard.text) == letters(sentence)
+        return said.text
 
 
 async def _feed(ws: websockets.ClientConnection) -> None:
@@ -139,7 +148,7 @@ async def _one(ws: websockets.ClientConnection, sentence: str,
                         quiet += len(chunk) / 2 / RATE
                         whole = letters(sentence) in letters(said)
                         if quiet >= (_ENDS if whole else _ENDS_ANYWAY):
-                            return await asyncio.to_thread(trimmed, bytes(audio)), billed, True
+                            return bytes(audio), billed, True
                 elif kind == "session.output_transcript.delta":
                     said += event.get("delta") or ""
                 elif kind == "session.usage.updated":
