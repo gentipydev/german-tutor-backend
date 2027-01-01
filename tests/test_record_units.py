@@ -16,6 +16,8 @@ from pathlib import Path
 
 import pytest
 
+from app.grammar import drafts
+
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
 
@@ -104,8 +106,10 @@ def test_each_kind_of_line_has_its_delivery_with_the_units_roles(ru):
     # A little slower for A0; calm for the others.
     assert "slower" in ru.PACE["A0"] and "slower" not in ru.PACE["A1"]
     assert set(ru.PACE) == set(ru.WORD_PACE) == set(ru.LEVELS)
-    # Every unit has its roles.
-    assert {i.topic for i in ru.items()} == set(ru.SCENES)
+    # Every unit has its roles; one that waits for approval may have them, too.
+    live = {i.topic for i in ru.items()}
+    assert live <= set(ru.SCENES)
+    assert set(ru.SCENES) - live <= {unit.id for unit in drafts.units()}
 
 
 def test_the_session_asks_for_exactly_the_line_in_the_tutors_voice(ru):

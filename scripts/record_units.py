@@ -98,7 +98,8 @@ SAY = {
 
 # Who speaks in each unit's dialogue: the partner (as in English, with how
 # they are) and the learner, for the deliveries. A unit without an entry
-# here can't be recorded (test_record_units checks every unit has one).
+# here can't be recorded (test_record_units checks every unit has one; one that
+# waits in content/drafts may have its entry already, and isn't recorded).
 SCENES = {
     "hallo": ("a friendly new neighbour, meeting someone for the first time",
               "someone meeting their new neighbour for the first time"),
@@ -147,6 +148,9 @@ SCENES = {
                "someone back at work telling a colleague about their holiday"),
     "einladung": ("a friend helping to plan a surprise party",
                   "someone planning a surprise party for a friend"),
+    "wohnen": ("a property manager going through the lease with a new tenant, easy-going "
+               "and a little set in their ways",
+               "someone about to rent a flat, polite, who wants things in writing"),
 }
 
 _FLOW = (
