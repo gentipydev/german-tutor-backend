@@ -1,0 +1,346 @@
+{
+ "pattern_key": "passive.modal",
+ "rule_de": "Steht im Passiv ein Modalverb, dann steht am Ende erst das Partizip und danach „werden“: Die Miete muss bezahlt werden.",
+ "rule_en": "When there is a modal verb in the passive, the participle and then “werden” go to the end: Die Miete muss bezahlt werden.",
+ "pieces": [
+  {
+   "id": "grammar.passive.modal.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "Passiv",
+      "en": "The bill is being paid today.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Die"
+       },
+       {
+        "id": "r",
+        "t": "Rechnung"
+       },
+       {
+        "id": "w",
+        "t": "wird"
+       },
+       {
+        "id": "h",
+        "t": "heute"
+       },
+       {
+        "id": "p",
+        "t": "bezahlt."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 2,
+         "word": "wird"
+        },
+        {
+         "at": 4,
+         "word": "bezahlt"
+        }
+       ],
+       "de": "Passiv: „wird“ steht auf Position 2.",
+       "en": "Passive: “wird” stands second."
+      }
+     },
+     {
+      "chip": "müssen",
+      "en": "The bill has to be paid today.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Die"
+       },
+       {
+        "id": "r",
+        "t": "Rechnung"
+       },
+       {
+        "id": "m",
+        "t": "muss"
+       },
+       {
+        "id": "h",
+        "t": "heute"
+       },
+       {
+        "id": "p",
+        "t": "bezahlt"
+       },
+       {
+        "id": "w",
+        "t": "werden."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 2,
+         "word": "muss"
+        },
+        {
+         "at": 5,
+         "word": "werden"
+        }
+       ],
+       "de": "Jetzt steht „muss“ dort, und „werden“ geht ans Ende.",
+       "en": "Now “muss” stands there, and “werden” goes to the end."
+      }
+     },
+     {
+      "chip": "können",
+      "en": "The bill can be paid online.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Die"
+       },
+       {
+        "id": "r",
+        "t": "Rechnung"
+       },
+       {
+        "id": "m",
+        "t": "kann"
+       },
+       {
+        "id": "o",
+        "t": "online"
+       },
+       {
+        "id": "p",
+        "t": "bezahlt"
+       },
+       {
+        "id": "w",
+        "t": "werden."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 2,
+         "word": "kann"
+        },
+        {
+         "at": 5,
+         "word": "werden"
+        }
+       ],
+       "de": "Mit „können“ ist es genauso.",
+       "en": "It’s the same with “können”."
+      }
+     },
+     {
+      "chip": "dürfen",
+      "en": "The bill mustn't be forgotten.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Die"
+       },
+       {
+        "id": "r",
+        "t": "Rechnung"
+       },
+       {
+        "id": "m",
+        "t": "darf"
+       },
+       {
+        "id": "n",
+        "t": "nicht"
+       },
+       {
+        "id": "p",
+        "t": "vergessen"
+       },
+       {
+        "id": "w",
+        "t": "werden."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 2,
+         "word": "darf"
+        },
+        {
+         "at": 5,
+         "word": "werden"
+        }
+       ],
+       "de": "Und mit „dürfen“ auch.",
+       "en": "And with “dürfen”, too."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.passive.modal.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Das Formular muss unterschrieben werden.",
+    "en": "The form has to be signed.",
+    "motion": "light",
+    "focus": [
+     "muss",
+     "unterschrieben",
+     "werden"
+    ]
+   }
+  },
+  {
+   "id": "grammar.passive.modal.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Hier darf nicht geraucht werden.",
+    "en": "Smoking isn't allowed here.",
+    "motion": "light",
+    "focus": [
+     "darf",
+     "geraucht",
+     "werden"
+    ]
+   }
+  },
+  {
+   "id": "grammar.passive.modal.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Schlüssel muss heute abgeholt ___.",
+    "options": [
+     "werden",
+     "wird",
+     "worden"
+    ],
+    "en": "The key has to be collected today.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "muss"
+      },
+      {
+       "at": 5,
+       "word": "werden"
+      }
+     ],
+     "de": "Nach dem Partizip kommt „werden“.",
+     "en": "“werden” comes after the participle."
+    }
+   }
+  },
+  {
+   "id": "grammar.passive.modal.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das Fenster kann nicht ___ werden.",
+    "options": [
+     "geöffnet",
+     "öffnen",
+     "öffnet"
+    ],
+    "en": "The window can't be opened.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "kann"
+      },
+      {
+       "at": 5,
+       "word": "werden"
+      }
+     ],
+     "de": "öffnen: geöffnet werden",
+     "en": "öffnen: geöffnet werden"
+    }
+   }
+  },
+  {
+   "id": "grammar.passive.modal.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Die Schuhe ___ ___ ___ ___.",
+    "tiles": [
+     "können",
+     "noch",
+     "umgetauscht",
+     "werden"
+    ],
+    "en": "The shoes can still be exchanged.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "können"
+      },
+      {
+       "at": 5,
+       "word": "werden"
+      }
+     ],
+     "de": "Nach dem Partizip kommt „werden“.",
+     "en": "“werden” comes after the participle."
+    }
+   }
+  },
+  {
+   "id": "grammar.passive.modal.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Der Arzt muss sofort gerufen werden.",
+     "Der Arzt muss sofort werden gerufen.",
+     "Der Arzt muss sofort gerufen wird."
+    ],
+    "en": "The doctor has to be called at once.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "muss"
+      },
+      {
+       "at": 5,
+       "word": "werden"
+      }
+     ],
+     "de": "Nach dem Partizip kommt „werden“.",
+     "en": "“werden” comes after the participle."
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,575 @@
+{
+ "id": "wohnen",
+ "level": "B1",
+ "title_de": "Wohnen",
+ "title_en": "Housing",
+ "blurb_de": "Vor dem Unterschreiben über den Mietvertrag sprechen",
+ "blurb_en": "Talking about the tenancy agreement before you sign",
+ "drawing": "wohnen",
+ "minutes": 6,
+ "course": {
+  "unit": 1,
+  "mission": {
+   "role": {
+    "m": "Hausverwalter",
+    "f": "Hausverwalterin",
+    "en": "property manager"
+   },
+   "situation": {
+    "de": "Du willst eine Wohnung mieten. Vor dem Unterschreiben sprichst du über den Vertrag, und im Bad ist noch etwas kaputt.",
+    "en": "You want to rent a flat. Before you sign, you talk about the agreement, and something in the bathroom is still broken."
+   },
+   "phrases": [
+    {
+     "de": "Ich habe noch eine Frage zu …",
+     "en": "I still have a question about …"
+    },
+    {
+     "de": "Vorher wäre es mir lieber, weil …",
+     "en": "I'd prefer it before that, because …"
+    },
+    {
+     "de": "Könnten Sie das in den Vertrag schreiben?",
+     "en": "Could you put that in the agreement?"
+    }
+   ],
+   "opening": {
+    "m": "Wir spielen: Du möchtest eine Wohnung mieten und hast noch Fragen zum Vertrag. Ich bin der Hausverwalter.",
+    "f": "Wir spielen: Du möchtest eine Wohnung mieten und hast noch Fragen zum Vertrag. Ich bin die Hausverwalterin."
+   }
+  }
+ },
+ "pieces": [
+  {
+   "id": "wohnen.words.1",
+   "type": "words",
+   "v": 1,
+   "data": {
+    "words": [
+     {
+      "id": "mietvertrag",
+      "de": "Mietvertrag",
+      "pos": "noun",
+      "en": "tenancy agreement, lease",
+      "drawing": "mietvertrag",
+      "article": "der",
+      "plural": "Mietverträge"
+     },
+     {
+      "id": "nebenkosten",
+      "de": "Nebenkosten",
+      "pos": "noun",
+      "en": "additional costs, utilities",
+      "drawing": "nebenkosten",
+      "article": "die"
+     },
+     {
+      "id": "kaution",
+      "de": "Kaution",
+      "pos": "noun",
+      "en": "deposit",
+      "drawing": "kaution",
+      "article": "die",
+      "plural": "Kautionen"
+     },
+     {
+      "id": "kuendigung",
+      "de": "Kündigung",
+      "pos": "noun",
+      "en": "notice to end a contract",
+      "drawing": "kuendigung",
+      "article": "die",
+      "plural": "Kündigungen"
+     },
+     {
+      "id": "hausverwaltung",
+      "de": "Hausverwaltung",
+      "pos": "noun",
+      "en": "property management",
+      "drawing": "hausverwaltung",
+      "article": "die",
+      "plural": "Hausverwaltungen"
+     },
+     {
+      "id": "schaden",
+      "de": "Schaden",
+      "pos": "noun",
+      "en": "damage",
+      "drawing": "schaden",
+      "article": "der",
+      "plural": "Schäden"
+     },
+     {
+      "id": "uebergabe",
+      "de": "Übergabe",
+      "pos": "noun",
+      "en": "handover of the keys",
+      "drawing": "uebergabe",
+      "article": "die",
+      "plural": "Übergaben"
+     },
+     {
+      "id": "einziehen",
+      "de": "einziehen",
+      "pos": "verb",
+      "en": "to move in",
+      "drawing": "einziehen",
+      "example": {
+       "de": "Wenn Sie heute unterschreiben, können Sie am Samstag einziehen.",
+       "en": "If you sign today, you can move in on Saturday."
+      }
+     },
+     {
+      "id": "unterschreiben",
+      "de": "unterschreiben",
+      "pos": "verb",
+      "en": "to sign",
+      "drawing": "unterschreiben",
+      "example": {
+       "de": "Dann unterschreibe ich jetzt.",
+       "en": "Then I'll sign now."
+      }
+     },
+     {
+      "id": "streichen",
+      "de": "streichen",
+      "pos": "verb",
+      "en": "to paint a wall",
+      "drawing": "streichen",
+      "example": {
+       "de": "Darf ich die Wände selbst streichen?",
+       "en": "May I paint the walls myself?"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wohnen.listen.1",
+   "type": "listen",
+   "v": 1,
+   "optional": true,
+   "data": {}
+  },
+  {
+   "id": "wohnen.dialogue.1",
+   "type": "dialogue",
+   "v": 1,
+   "data": {
+    "partner": {
+     "de": "Hausverwaltung",
+     "en": "Property management"
+    },
+    "lines": [
+     {
+      "id": "l1",
+      "who": "partner",
+      "de": "Guten Tag, Berger von der Hausverwaltung. Hier ist der Mietvertrag, den wir Ihnen geschickt haben. Wenn Sie heute unterschreiben, können Sie am Samstag einziehen.",
+      "en": "Hello, I'm Berger from the property management. Here's the tenancy agreement we sent you. If you sign today, you can move in on Saturday."
+     },
+     {
+      "id": "l2",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Das klingt gut, aber ich habe noch Fragen zu den Nebenkosten und zur Kündigung.",
+        "en": "That sounds good, but I still have questions about the additional costs and about giving notice."
+       },
+       {
+        "de": "Das klingt gut. Dann vermiete ich Ihnen die Wohnung gern.",
+        "en": "That sounds good. Then I'll be happy to let the flat to you."
+       },
+       {
+        "de": "Schade, dass die Wohnung schon weg ist. Haben Sie vielleicht noch eine andere für mich?",
+        "en": "It's a pity the flat has already gone. Do you perhaps have another one for me?"
+       }
+      ]
+     },
+     {
+      "id": "l3",
+      "who": "partner",
+      "de": "In den Nebenkosten sind Heizung, Wasser und Müll schon drin. Alles zur Kündigung steht auf Seite vier.",
+      "en": "Heating, water and rubbish are already included in the additional costs. Everything about giving notice is on page four."
+     },
+     {
+      "id": "l4",
+      "who": "learner",
+      "de": "Gut, dann überweise ich morgen die Kaution. Aber im Bad ist ein Fenster, das nicht richtig schließt.",
+      "en": "Good, then I'll transfer the deposit tomorrow. But there's a window in the bathroom that doesn't close properly."
+     },
+     {
+      "id": "l5",
+      "who": "partner",
+      "de": "Ach ja, den Schaden kennen wir. Das Fenster reparieren wir, wenn Sie eingezogen sind.",
+      "en": "Oh yes, we know about the damage. We'll repair the window once you've moved in."
+     },
+     {
+      "id": "l6",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Vorher wäre es mir lieber, weil bei mir tagsüber niemand zu Hause ist.",
+        "en": "I'd prefer it to be done before that, because there's nobody at home during the day."
+       },
+       {
+        "de": "Oh, das tut mir leid. Seit wann ist das Fenster in Ihrer Wohnung denn kaputt?",
+        "en": "Oh, I'm sorry. How long has the window in your flat been broken?"
+       },
+       {
+        "de": "Schön, dann ist das Fenster ja schon fertig, wenn ich einziehe.",
+        "en": "Great, then the window will already be done when I move in."
+       }
+      ]
+     },
+     {
+      "id": "l7",
+      "who": "partner",
+      "de": "Das wird schwierig. Der Handwerker, der das macht, hat erst nach der Übergabe Zeit.",
+      "en": "That's going to be difficult. The workman who does that only has time after the handover."
+     },
+     {
+      "id": "l8",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Könnten Sie das dann in den Vertrag schreiben? So vergisst es niemand.",
+        "en": "Could you put that in the agreement, then? That way nobody will forget it."
+       },
+       {
+        "de": "Es tut mir leid, ich kann erst nächste Woche kommen und Ihre Heizung reparieren.",
+        "en": "I'm sorry, I can't come and repair your heating until next week."
+       },
+       {
+        "de": "Am liebsten im dritten Stock, mit Balkon und viel Licht.",
+        "en": "Preferably on the third floor, with a balcony and lots of light."
+       }
+      ]
+     },
+     {
+      "id": "l9",
+      "who": "partner",
+      "de": "Das ist doch nicht nötig. Ich habe noch nie etwas vergessen.",
+      "en": "There's really no need for that. I've never forgotten anything."
+     },
+     {
+      "id": "l10",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Das glaube ich Ihnen gern, aber schriftlich ist es für uns beide klarer.",
+        "en": "I'm sure you haven't, but it's clearer for both of us in writing."
+       },
+       {
+        "de": "Das macht doch nichts. Was haben Sie denn vergessen?",
+        "en": "That doesn't matter. What did you forget?"
+       },
+       {
+        "de": "Seit drei Jahren, und die Nachbarn dort sind sehr nett.",
+        "en": "For three years, and the neighbours there are very nice."
+       }
+      ]
+     },
+     {
+      "id": "l11",
+      "who": "partner",
+      "de": "Na gut, Sie haben recht. Ich schreibe dazu: Das Fenster im Bad wird noch repariert.",
+      "en": "All right, you have a point. I'll add: the bathroom window is still to be repaired."
+     },
+     {
+      "id": "l12",
+      "who": "learner",
+      "choices": [
+       {
+        "de": "Danke, das hilft mir sehr. Darf ich die Wände selbst streichen?",
+        "en": "Thank you, that helps me a lot. May I paint the walls myself?"
+       },
+       {
+        "de": "Schade, dass Sie das nicht aufschreiben möchten.",
+        "en": "It's a pity you don't want to write that down."
+       },
+       {
+        "de": "Gern geschehen. Wenn bei Ihnen wieder etwas kaputt ist, rufen Sie mich einfach an.",
+        "en": "You're welcome. If something is broken at your place again, just call me."
+       }
+      ]
+     },
+     {
+      "id": "l13",
+      "who": "partner",
+      "de": "Ja, gern. Nur bitte nicht wieder schwarz, das hatten wir schon einmal.",
+      "en": "Yes, of course. Just not black again, please. We've had that before."
+     },
+     {
+      "id": "l14",
+      "who": "learner",
+      "de": "Keine Sorge, ich mag es hell. Dann unterschreibe ich jetzt.",
+      "en": "Don't worry, I like it bright. Then I'll sign now."
+     }
+    ]
+   }
+  },
+  {
+   "id": "wohnen.gap.1",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "relative.pronoun",
+   "data": {
+    "sentence": "Im Flur ist eine Lampe, ___ nicht mehr geht.",
+    "options": [
+     "die",
+     "der",
+     "das"
+    ],
+    "en": "There's a lamp in the hall that doesn't work any more.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 4,
+       "word": "Lampe"
+      },
+      {
+       "at": 5,
+       "word": "die"
+      }
+     ],
+     "de": "„die“ steht hier für „eine Lampe“.",
+     "en": "“die” stands for “eine Lampe” here."
+    }
+   }
+  },
+  {
+   "id": "wohnen.article.1",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Kaution",
+    "article": "die",
+    "en": "the deposit"
+   }
+  },
+  {
+   "id": "wohnen.build.1",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "relative.pronoun",
+   "data": {
+    "sentence": "Wo ist der Mietvertrag, ___ ___ ___ ___?",
+    "tiles": [
+     "den",
+     "ich",
+     "unterschreiben",
+     "soll"
+    ],
+    "en": "Where's the tenancy agreement I'm supposed to sign?",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 7,
+       "word": "soll",
+       "tag": "Ende"
+      }
+     ],
+     "de": "Im Relativsatz steht das Verb am Ende.",
+     "en": "In a relative clause the verb goes to the end."
+    }
+   }
+  },
+  {
+   "id": "wohnen.hear_pick.1",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l5",
+    "options": [
+     "Ach ja, den Schaden kennen wir. Das Fenster reparieren wir, wenn Sie eingezogen sind.",
+     "Ach ja, den Schaden kennen wir. Das Fenster reparieren wir, wenn Sie ausgezogen sind.",
+     "Ach ja, den Schaden kennen wir. Das Fenster reparieren wir, bevor Sie einziehen."
+    ],
+    "en": "Oh yes, we know about the damage. We'll repair the window once you've moved in."
+   }
+  },
+  {
+   "id": "wohnen.match.1",
+   "type": "match",
+   "v": 1,
+   "data": {
+    "pairs": [
+     {
+      "de": "der Mietvertrag",
+      "en": "tenancy agreement"
+     },
+     {
+      "de": "die Nebenkosten",
+      "en": "additional costs"
+     },
+     {
+      "de": "die Kündigung",
+      "en": "notice to end a contract"
+     },
+     {
+      "de": "die Übergabe",
+      "en": "handover of the keys"
+     }
+    ]
+   }
+  },
+  {
+   "id": "wohnen.gap.2",
+   "type": "gap",
+   "v": 1,
+   "data": {
+    "sentence": "Am Samstag können wir endlich in die neue Wohnung ___.",
+    "options": [
+     "einziehen",
+     "unterschreiben",
+     "streichen"
+    ],
+    "en": "On Saturday we can finally move into the new flat.",
+    "note": "Man zieht in eine Wohnung ein. Man streicht eine Wand und unterschreibt einen Vertrag."
+   }
+  },
+  {
+   "id": "wohnen.hear_build.1",
+   "type": "hear_build",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l7",
+    "sentence": "Das wird schwierig. Der Handwerker, der das macht, hat ___ ___ ___ ___ ___.",
+    "tiles": [
+     "erst",
+     "nach",
+     "der",
+     "Übergabe",
+     "Zeit"
+    ],
+    "en": "That's going to be difficult. The workman who does that only has time after the handover."
+   }
+  },
+  {
+   "id": "wohnen.article.2",
+   "type": "article",
+   "v": 1,
+   "pattern_key": "gender.noun",
+   "data": {
+    "noun": "Schaden",
+    "article": "der",
+    "en": "the damage"
+   }
+  },
+  {
+   "id": "wohnen.build.2",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "word_order.verb_final",
+   "data": {
+    "sentence": "Wir nehmen die Wohnung nicht, weil ___ ___ ___ ___ ___.",
+    "tiles": [
+     "die",
+     "Nebenkosten",
+     "zu",
+     "hoch",
+     "sind"
+    ],
+    "en": "We're not taking the flat because the additional costs are too high.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 10,
+       "word": "sind",
+       "tag": "Ende"
+      }
+     ],
+     "de": "Nach „weil“ steht das Verb am Ende.",
+     "en": "After “weil” the verb goes to the end."
+    }
+   }
+  },
+  {
+   "id": "wohnen.hear_pick.2",
+   "type": "hear_pick",
+   "v": 1,
+   "optional": true,
+   "data": {
+    "line": "l9",
+    "options": [
+     "Das ist doch nicht nötig. Ich habe noch nie etwas vergessen.",
+     "Das ist doch nicht nötig. Ich habe noch nie etwas verloren.",
+     "Das ist doch nicht möglich. Ich habe noch nie etwas vergessen."
+    ],
+    "en": "There's really no need for that. I've never forgotten anything."
+   }
+  },
+  {
+   "id": "wohnen.gap.3",
+   "type": "gap",
+   "v": 1,
+   "pattern_key": "relative.pronoun",
+   "data": {
+    "sentence": "Der Balkon, ___ ich so schön finde, ist leider sehr klein.",
+    "options": [
+     "den",
+     "der",
+     "das"
+    ],
+    "en": "The balcony, which I find so lovely, is unfortunately very small.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Balkon"
+      },
+      {
+       "at": 2,
+       "word": "den"
+      }
+     ],
+     "de": "„den“ steht für „Balkon“: Ich finde den Balkon schön.",
+     "en": "“den” stands for “Balkon”: I find the balcony lovely."
+    }
+   }
+  },
+  {
+   "id": "wohnen.build.3",
+   "type": "build",
+   "v": 1,
+   "pattern_key": "relative.pronoun",
+   "data": {
+    "sentence": "Kennen Sie die Leute, ___ ___ ___ ___?",
+    "tiles": [
+     "die",
+     "unter",
+     "mir",
+     "wohnen"
+    ],
+    "en": "Do you know the people who live below me?",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 7,
+       "word": "wohnen",
+       "tag": "Ende"
+      }
+     ],
+     "de": "Im Relativsatz steht das Verb am Ende.",
+     "en": "In a relative clause the verb goes to the end."
+    }
+   }
+  },
+  {
+   "id": "wohnen.grammar.1",
+   "type": "grammar",
+   "v": 1,
+   "data": {
+    "pattern": "relative.pronoun"
+   }
+  }
+ ]
+}

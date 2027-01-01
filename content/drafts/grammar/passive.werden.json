@@ -1,0 +1,335 @@
+{
+ "pattern_key": "passive.werden",
+ "rule_de": "Im Passiv ist wichtig, was passiert, und nicht, wer es macht: Das Auto wird repariert. „werden“ steht auf Position 2, das Partizip am Ende.",
+ "rule_en": "In the passive it matters what happens, not who does it: Das Auto wird repariert. “werden” stands second, the participle goes to the end.",
+ "pieces": [
+  {
+   "id": "grammar.passive.werden.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "Aktiv",
+      "en": "Somebody is cleaning the window.",
+      "words": [
+       {
+        "id": "w",
+        "t": "Jemand"
+       },
+       {
+        "id": "v",
+        "t": "putzt"
+       },
+       {
+        "id": "d",
+        "t": "das"
+       },
+       {
+        "id": "f",
+        "t": "Fenster."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Jemand"
+        }
+       ],
+       "de": "Aktiv: Jemand macht etwas.",
+       "en": "Active: somebody does something."
+      }
+     },
+     {
+      "chip": "Passiv",
+      "en": "The window is being cleaned.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "f",
+        "t": "Fenster"
+       },
+       {
+        "id": "a",
+        "t": "wird"
+       },
+       {
+        "id": "g",
+        "t": "ge",
+        "join": true
+       },
+       {
+        "id": "v",
+        "t": "putzt."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 2,
+         "word": "wird"
+        },
+        {
+         "at": 3,
+         "word": "[ge]putz[t]"
+        }
+       ],
+       "de": "„werden“ und am Ende das Partizip",
+       "en": "“werden”, and the participle at the end"
+      }
+     },
+     {
+      "chip": "wann?",
+      "en": "The window is being cleaned today.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Das"
+       },
+       {
+        "id": "f",
+        "t": "Fenster"
+       },
+       {
+        "id": "a",
+        "t": "wird"
+       },
+       {
+        "id": "h",
+        "t": "heute"
+       },
+       {
+        "id": "g",
+        "t": "ge",
+        "join": true
+       },
+       {
+        "id": "v",
+        "t": "putzt."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 2,
+         "word": "wird"
+        },
+        {
+         "at": 4,
+         "word": "[ge]putz[t]"
+        }
+       ],
+       "de": "Alles andere steht dazwischen.",
+       "en": "Everything else stands in between."
+      }
+     },
+     {
+      "chip": "viele",
+      "en": "The windows are being cleaned today.",
+      "words": [
+       {
+        "id": "d",
+        "t": "Die"
+       },
+       {
+        "id": "f",
+        "t": "Fenster"
+       },
+       {
+        "id": "a",
+        "t": "werden"
+       },
+       {
+        "id": "h",
+        "t": "heute"
+       },
+       {
+        "id": "g",
+        "t": "ge",
+        "join": true
+       },
+       {
+        "id": "v",
+        "t": "putzt."
+       }
+      ],
+      "show": {
+       "sign": "bracket",
+       "words": [
+        {
+         "at": 2,
+         "word": "werden"
+        },
+        {
+         "at": 4,
+         "word": "[ge]putz[t]"
+        }
+       ],
+       "de": "viele Fenster: „werden“",
+       "en": "more than one window: “werden”"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.passive.werden.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Hier wird ein neues Haus gebaut.",
+    "en": "A new house is being built here.",
+    "motion": "light",
+    "focus": [
+     "wird",
+     "gebaut"
+    ]
+   }
+  },
+  {
+   "id": "grammar.passive.werden.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Die Briefe werden jeden Tag abgeholt.",
+    "en": "The letters are collected every day.",
+    "motion": "light",
+    "focus": [
+     "werden",
+     "abgeholt"
+    ]
+   }
+  },
+  {
+   "id": "grammar.passive.werden.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Die Küche ___ gerade renoviert.",
+    "options": [
+     "wird",
+     "werden",
+     "hat"
+    ],
+    "en": "The kitchen is being renovated at the moment.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "wird"
+      },
+      {
+       "at": 4,
+       "word": "renoviert"
+      }
+     ],
+     "de": "werden: die Küche wird",
+     "en": "werden: die Küche wird"
+    }
+   }
+  },
+  {
+   "id": "grammar.passive.werden.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Das Paket wird morgen ___.",
+    "options": [
+     "geliefert",
+     "liefern",
+     "geliefern"
+    ],
+    "en": "The parcel is being delivered tomorrow.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "wird"
+      },
+      {
+       "at": 4,
+       "word": "geliefert"
+      }
+     ],
+     "de": "liefern: ge- vorne, am Ende -t",
+     "en": "liefern: ge- in front, -t at the end"
+    }
+   }
+  },
+  {
+   "id": "grammar.passive.werden.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Müll ___ ___ ___ ___.",
+    "tiles": [
+     "wird",
+     "jeden",
+     "Freitag",
+     "abgeholt"
+    ],
+    "en": "The rubbish is collected every Friday.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "wird"
+      },
+      {
+       "at": 5,
+       "word": "abgeholt"
+      }
+     ],
+     "de": "„werden“ und am Ende das Partizip",
+     "en": "“werden”, and the participle at the end"
+    }
+   }
+  },
+  {
+   "id": "grammar.passive.werden.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Das Essen wird gleich gebracht.",
+     "Das Essen wird gleich bringen.",
+     "Das Essen gleich wird gebracht."
+    ],
+    "en": "The food will be brought in a moment.",
+    "show": {
+     "sign": "bracket",
+     "words": [
+      {
+       "at": 2,
+       "word": "wird"
+      },
+      {
+       "at": 4,
+       "word": "gebracht"
+      }
+     ],
+     "de": "„werden“ und am Ende das Partizip",
+     "en": "“werden”, and the participle at the end"
+    }
+   }
+  }
+ ]
+}

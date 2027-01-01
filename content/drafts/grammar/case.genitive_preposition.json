@@ -1,0 +1,433 @@
+{
+ "pattern_key": "case.genitive_preposition",
+ "rule_de": "„wegen“ nennt den Grund, „trotz“ ein Problem, das uns nicht aufhält. Danach steht der Genitiv: wegen des Regens, trotz der Kälte.",
+ "rule_en": "“wegen” names the reason, “trotz” a problem that doesn’t stop us. Both take the genitive: wegen des Regens, trotz der Kälte.",
+ "pieces": [
+  {
+   "id": "grammar.case.genitive_preposition.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "der Regen",
+      "en": "We're staying here because of the rain.",
+      "words": [
+       {
+        "id": "k",
+        "t": "Wegen"
+       },
+       {
+        "id": "a",
+        "t": "de",
+        "join": true
+       },
+       {
+        "id": "s",
+        "t": "s"
+       },
+       {
+        "id": "n",
+        "t": "Regen",
+        "join": true
+       },
+       {
+        "id": "e",
+        "t": "s"
+       },
+       {
+        "id": "v",
+        "t": "bleiben"
+       },
+       {
+        "id": "w",
+        "t": "wir"
+       },
+       {
+        "id": "h",
+        "t": "hier."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "de[s]"
+        },
+        {
+         "at": 2,
+         "word": "Regen[s]"
+        }
+       ],
+       "de": "der Regen: „des“, und das Nomen bekommt ein -s.",
+       "en": "der Regen: “des”, and the noun takes an -s."
+      }
+     },
+     {
+      "chip": "das Wetter",
+      "en": "We're staying here because of the weather.",
+      "words": [
+       {
+        "id": "k",
+        "t": "Wegen"
+       },
+       {
+        "id": "a",
+        "t": "de",
+        "join": true
+       },
+       {
+        "id": "s",
+        "t": "s"
+       },
+       {
+        "id": "n",
+        "t": "Wetter",
+        "join": true
+       },
+       {
+        "id": "e",
+        "t": "s"
+       },
+       {
+        "id": "v",
+        "t": "bleiben"
+       },
+       {
+        "id": "w",
+        "t": "wir"
+       },
+       {
+        "id": "h",
+        "t": "hier."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "de[s]"
+        },
+        {
+         "at": 2,
+         "word": "Wetter[s]"
+        }
+       ],
+       "de": "das Wetter: genauso",
+       "en": "das Wetter: the same"
+      }
+     },
+     {
+      "chip": "die Kälte",
+      "en": "We're staying here because of the cold.",
+      "words": [
+       {
+        "id": "k",
+        "t": "Wegen"
+       },
+       {
+        "id": "a",
+        "t": "de",
+        "join": true
+       },
+       {
+        "id": "s",
+        "t": "r"
+       },
+       {
+        "id": "n",
+        "t": "Kälte"
+       },
+       {
+        "id": "v",
+        "t": "bleiben"
+       },
+       {
+        "id": "w",
+        "t": "wir"
+       },
+       {
+        "id": "h",
+        "t": "hier."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "de[r]"
+        }
+       ],
+       "de": "die Kälte: „der“, das Nomen bleibt gleich.",
+       "en": "die Kälte: “der”, and the noun stays the same."
+      }
+     },
+     {
+      "chip": "trotz",
+      "en": "We're going out despite the cold.",
+      "words": [
+       {
+        "id": "k",
+        "t": "Trotz"
+       },
+       {
+        "id": "a",
+        "t": "de",
+        "join": true
+       },
+       {
+        "id": "s",
+        "t": "r"
+       },
+       {
+        "id": "n",
+        "t": "Kälte"
+       },
+       {
+        "id": "v",
+        "t": "gehen"
+       },
+       {
+        "id": "w",
+        "t": "wir"
+       },
+       {
+        "id": "h",
+        "t": "raus."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 0,
+         "word": "Trotz"
+        },
+        {
+         "at": 1,
+         "word": "de[r]"
+        }
+       ],
+       "de": "trotz: Die Kälte hält uns nicht auf.",
+       "en": "trotz: the cold doesn’t stop us."
+      }
+     },
+     {
+      "chip": "gesprochen",
+      "en": "We're staying here because of the rain.",
+      "words": [
+       {
+        "id": "k",
+        "t": "Wegen"
+       },
+       {
+        "id": "a",
+        "t": "de",
+        "join": true
+       },
+       {
+        "id": "s",
+        "t": "m"
+       },
+       {
+        "id": "n",
+        "t": "Regen"
+       },
+       {
+        "id": "v",
+        "t": "bleiben"
+       },
+       {
+        "id": "w",
+        "t": "wir"
+       },
+       {
+        "id": "h",
+        "t": "hier."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "de[m]"
+        }
+       ],
+       "de": "Im Gespräch hört man oft den Dativ. Schreib den Genitiv.",
+       "en": "In conversation you often hear the dative. Write the genitive."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.genitive_preposition.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Wegen des Nebels fahren alle langsam.",
+    "en": "Everyone is driving slowly because of the fog.",
+    "motion": "light",
+    "focus": [
+     "de[s]",
+     "Nebel[s]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.genitive_preposition.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Trotz der Hitze arbeitet sie im Garten.",
+    "en": "She's working in the garden despite the heat.",
+    "motion": "light",
+    "focus": [
+     "Trotz",
+     "de[r]"
+    ]
+   }
+  },
+  {
+   "id": "grammar.case.genitive_preposition.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wegen ___ Unfalls ist die Straße gesperrt.",
+    "options": [
+     "des",
+     "dem",
+     "der"
+    ],
+    "en": "The road is closed because of the accident.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wegen"
+      },
+      {
+       "at": 1,
+       "word": "de[s]"
+      },
+      {
+       "at": 2,
+       "word": "Unfall[s]"
+      }
+     ],
+     "de": "der Unfall: wegen des Unfalls",
+     "en": "der Unfall: wegen des Unfalls"
+    }
+   }
+  },
+  {
+   "id": "grammar.case.genitive_preposition.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Trotz ___ Verspätung waren wir pünktlich da.",
+    "options": [
+     "der",
+     "die",
+     "des"
+    ],
+    "en": "Despite the delay we got there on time.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Trotz"
+      },
+      {
+       "at": 1,
+       "word": "de[r]"
+      }
+     ],
+     "de": "die Verspätung: trotz der Verspätung",
+     "en": "die Verspätung: trotz der Verspätung"
+    }
+   }
+  },
+  {
+   "id": "grammar.case.genitive_preposition.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Wegen ___ ___ ___ ___ ___.",
+    "tiles": [
+     "des",
+     "Schnees",
+     "fahren",
+     "wir",
+     "langsam"
+    ],
+    "en": "We're driving slowly because of the snow.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Wegen"
+      },
+      {
+       "at": 1,
+       "word": "de[s]"
+      },
+      {
+       "at": 2,
+       "word": "Schnee[s]"
+      }
+     ],
+     "de": "der Schnee: wegen des Schnees",
+     "en": "der Schnee: wegen des Schnees"
+    }
+   }
+  },
+  {
+   "id": "grammar.case.genitive_preposition.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Trotz des Regens spielen die Kinder draußen.",
+     "Trotz des Regen spielen die Kinder draußen.",
+     "Trotz den Regen spielen die Kinder draußen."
+    ],
+    "en": "The children are playing outside despite the rain.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 0,
+       "word": "Trotz"
+      },
+      {
+       "at": 1,
+       "word": "de[s]"
+      },
+      {
+       "at": 2,
+       "word": "Regen[s]"
+      }
+     ],
+     "de": "der Regen: trotz des Regens",
+     "en": "der Regen: trotz des Regens"
+    }
+   }
+  }
+ ]
+}

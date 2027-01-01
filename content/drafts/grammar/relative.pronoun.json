@@ -1,0 +1,352 @@
+{
+ "pattern_key": "relative.pronoun",
+ "rule_de": "Ein Relativsatz sagt mehr über ein Nomen: Das ist der Film, den ich meine. Am Anfang steht der, die, das oder den, am Ende das Verb.",
+ "rule_en": "A relative clause says more about a noun: Das ist der Film, den ich meine. It begins with der, die, das or den and ends with the verb.",
+ "pieces": [
+  {
+   "id": "grammar.relative.pronoun.grammar.scene.1",
+   "type": "grammar.scene",
+   "v": 1,
+   "role": "scene",
+   "data": {
+    "frames": [
+     {
+      "chip": "zwei Sätze",
+      "en": "The film is good. It's on today.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Der"
+       },
+       {
+        "id": "b",
+        "t": "Film"
+       },
+       {
+        "id": "c",
+        "t": "ist"
+       },
+       {
+        "id": "d",
+        "t": "gut."
+       },
+       {
+        "id": "r",
+        "t": "Er"
+       },
+       {
+        "id": "v",
+        "t": "läuft"
+       },
+       {
+        "id": "h",
+        "t": "heute."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 5,
+         "word": "läuft",
+         "tag": "2"
+        }
+       ],
+       "de": "Zwei Hauptsätze: Das Verb steht auf Position 2.",
+       "en": "Two main clauses: the verb stands second."
+      }
+     },
+     {
+      "chip": "ein Satz",
+      "en": "The film that's on today is good.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Der"
+       },
+       {
+        "id": "b",
+        "t": "Film,"
+       },
+       {
+        "id": "r",
+        "t": "der"
+       },
+       {
+        "id": "h",
+        "t": "heute"
+       },
+       {
+        "id": "v",
+        "t": "läuft,"
+       },
+       {
+        "id": "c",
+        "t": "ist"
+       },
+       {
+        "id": "d",
+        "t": "gut."
+       }
+      ],
+      "show": {
+       "sign": "place",
+       "words": [
+        {
+         "at": 4,
+         "word": "läuft",
+         "tag": "Ende"
+        }
+       ],
+       "de": "Aus „er“ wird „der“, und das Verb geht ans Ende.",
+       "en": "“er” turns into “der”, and the verb goes to the end."
+      }
+     },
+     {
+      "chip": "den",
+      "en": "The film I'm watching is good.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Der"
+       },
+       {
+        "id": "b",
+        "t": "Film,"
+       },
+       {
+        "id": "r",
+        "t": "den"
+       },
+       {
+        "id": "i",
+        "t": "ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe,"
+       },
+       {
+        "id": "c",
+        "t": "ist"
+       },
+       {
+        "id": "d",
+        "t": "gut."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "Film"
+        },
+        {
+         "at": 2,
+         "word": "den"
+        }
+       ],
+       "de": "Ich sehe den Film: also „den“.",
+       "en": "Ich sehe den Film, so it’s “den”."
+      }
+     },
+     {
+      "chip": "die",
+      "en": "The series I'm watching is good.",
+      "words": [
+       {
+        "id": "a",
+        "t": "Die"
+       },
+       {
+        "id": "b",
+        "t": "Serie,"
+       },
+       {
+        "id": "r",
+        "t": "die"
+       },
+       {
+        "id": "i",
+        "t": "ich"
+       },
+       {
+        "id": "v",
+        "t": "sehe,"
+       },
+       {
+        "id": "c",
+        "t": "ist"
+       },
+       {
+        "id": "d",
+        "t": "gut."
+       }
+      ],
+      "show": {
+       "sign": "link",
+       "words": [
+        {
+         "at": 1,
+         "word": "Serie"
+        },
+        {
+         "at": 2,
+         "word": "die"
+        }
+       ],
+       "de": "Ich sehe die Serie: also „die“.",
+       "en": "Ich sehe die Serie, so it’s “die”."
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grammar.relative.pronoun.grammar.example.1",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Das ist der Nachbar, der über uns wohnt.",
+    "en": "That's the neighbour who lives above us.",
+    "motion": "move",
+    "focus": [
+     "wohnt"
+    ],
+    "from": 5
+   }
+  },
+  {
+   "id": "grammar.relative.pronoun.grammar.example.2",
+   "type": "grammar.example",
+   "v": 1,
+   "role": "example",
+   "data": {
+    "de": "Ich suche einen Film, den alle mögen.",
+    "en": "I'm looking for a film everyone likes.",
+    "motion": "light",
+    "focus": [
+     "Film",
+     "den"
+    ]
+   }
+  },
+  {
+   "id": "grammar.relative.pronoun.gap.1",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Ich habe eine Kollegin, ___ mir immer hilft.",
+    "options": [
+     "die",
+     "der",
+     "das"
+    ],
+    "en": "I have a colleague who always helps me.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 3,
+       "word": "Kollegin"
+      },
+      {
+       "at": 4,
+       "word": "die"
+      }
+     ],
+     "de": "Die Kollegin hilft mir: also „die“.",
+     "en": "Die Kollegin hilft mir, so it’s “die”."
+    }
+   }
+  },
+  {
+   "id": "grammar.relative.pronoun.gap.2",
+   "type": "gap",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Der Kuchen, ___ du gebacken hast, schmeckt gut.",
+    "options": [
+     "den",
+     "der",
+     "das"
+    ],
+    "en": "The cake you baked tastes good.",
+    "show": {
+     "sign": "link",
+     "words": [
+      {
+       "at": 1,
+       "word": "Kuchen"
+      },
+      {
+       "at": 2,
+       "word": "den"
+      }
+     ],
+     "de": "Du hast den Kuchen gebacken: also „den“.",
+     "en": "Du hast den Kuchen gebacken, so it’s “den”."
+    }
+   }
+  },
+  {
+   "id": "grammar.relative.pronoun.build.1",
+   "type": "build",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "sentence": "Kennst du das Restaurant, ___ ___ ___ ___?",
+    "tiles": [
+     "das",
+     "gestern",
+     "aufgemacht",
+     "hat"
+    ],
+    "en": "Do you know the restaurant that opened yesterday?",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 7,
+       "word": "hat",
+       "tag": "Ende"
+      }
+     ],
+     "de": "Im Relativsatz steht das Verb am Ende.",
+     "en": "In a relative clause the verb goes to the end."
+    }
+   }
+  },
+  {
+   "id": "grammar.relative.pronoun.choice.1",
+   "type": "choice",
+   "v": 1,
+   "role": "exercise",
+   "data": {
+    "prompt": "Was ist richtig?",
+    "options": [
+     "Die Schuhe, die ich gekauft habe, sind zu klein.",
+     "Die Schuhe, die ich habe gekauft, sind zu klein.",
+     "Die Schuhe, den ich gekauft habe, sind zu klein."
+    ],
+    "en": "The shoes I bought are too small.",
+    "show": {
+     "sign": "place",
+     "words": [
+      {
+       "at": 5,
+       "word": "habe",
+       "tag": "Ende"
+      }
+     ],
+     "de": "Im Relativsatz steht das Verb am Ende.",
+     "en": "In a relative clause the verb goes to the end."
+    }
+   }
+  }
+ ]
+}
