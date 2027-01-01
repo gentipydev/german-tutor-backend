@@ -1,6 +1,6 @@
-# Grammar that waits for approval
+# Content that waits for approval
 
-Nobody sees any of this. The server, the seeds and the deliveries read
+Nobody sees any of this. The server, the seeds, the deliveries and the recorder read
 `content/grammar`, `content/topics` and `content/path.json`, never this folder;
 the new patterns are marked `draft=True` in `app/brain/catalog.py`, which keeps
 them out of everything but the checks on the drafts (`tests/test_drafts.py`
@@ -15,13 +15,18 @@ choose from) for the card `case.two_way_preposition`, which stays as it is.
 - `practice/<pattern>.jsonl`: its exercises, one to a line, as an import reads
   them (`catalog/IMPORT.md`). Without a card beside it, they are more exercises
   for the card that is live.
-- `path.json`: where each new rule goes on the grammar path.
+- `topics/<id>.json`: a unit of the course, as in `content/topics`. The rules it
+  brings wait here as well, and are approved with it.
+- `path.json`: where each new rule goes on the grammar path: `before` another rule,
+  or, without that word, after all that are there, in this order. And the
+  `phrases` that come with them.
 
 ## Read them
 
 ```
 uv run python scripts/drafts.py show                       # what there is
 uv run python scripts/drafts.py show phrase.es_gibt        # one card, all of it
+uv run python scripts/drafts.py show wohnen                # one unit, all of it
 ```
 
 Change what you like in the files, then:

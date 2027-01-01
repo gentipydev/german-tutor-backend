@@ -1,4 +1,4 @@
-"""The path of A0 to A2 as it is, and that the checks on it find what they are
+"""The path as it is, and that the checks on it find what they are
 for: a card without a place, a rule before what it needs, material above a
 unit's level, a rule with too few exercises."""
 
@@ -17,7 +17,7 @@ from app.pieces.content import repo_cards, repo_topics
 A0, A1, A2 = CefrLevel.A0, CefrLevel.A1, CefrLevel.A2
 STEPS = repo_path()
 CARDS = {c.pattern_key for c in repo_cards()}
-UNITS = [unit_of(t) for t in repo_topics() if t.fields["level"] in ("A0", "A1", "A2")]
+UNITS = [unit_of(t) for t in repo_topics() if t.fields.get("course")]
 PHRASES = checks.phrases_of(json.loads(FILE.read_text())["phrases"])
 
 

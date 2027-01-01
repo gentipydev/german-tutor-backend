@@ -1,24 +1,34 @@
 """Eight topics for every level, A0 to C2: each inside its level's spec
 (app/topics/spec.py), each level clearly harder than the one before (its
 words, sentence length, dialogue or text length, exercises), and within a
-level from easier to harder."""
+level from easier to harder. The units of B1's course are counted apart from its
+eight discussions, which aren't units: they go on from A2's."""
 
 from itertools import pairwise
 
 import pytest
 
+from app.grammar import drafts
+from app.learners.schemas import CefrLevel
 from app.topics.content import topics
 from app.topics.spec import (
     LEVEL_SPEC,
     LEVELS,
+    UNIT_SPEC,
     main_sentences,
     metrics,
     problems,
     sentences,
 )
 
-TOPICS = topics()
+def after_a2(t) -> bool:
+    return t.course is not None and t.level in UNIT_SPEC
+
+
+TOPICS = [t for t in topics() if not after_a2(t)]
 BY_LEVEL = {level: [t for t in TOPICS if t.level == level] for level in LEVELS}
+# The units after A2, those that wait for approval as well.
+UNITS = [t for t in (*topics(), *(u.content() for u in drafts.units())) if after_a2(t)]
 
 
 # How many topics each level has, A0 to C2.
@@ -31,9 +41,31 @@ def test_as_many_per_level_as_planned_in_level_order():
         level for level, many in zip(LEVELS, PER_LEVEL, strict=True) for _ in range(many)]
 
 
-@pytest.mark.parametrize("topic", TOPICS, ids=lambda t: t.id)
+@pytest.mark.parametrize("topic", [*TOPICS, *UNITS], ids=lambda t: t.id)
 def test_each_topic_is_inside_its_levels_spec(topic):
     assert problems(topic) == []
+
+
+def test_a_unit_after_a2_is_harder_than_a2_and_easier_than_b2():
+    """What is measured: its sentences. What is counted goes on from A2's in the spec
+    itself (words, lines, places to answer, exercises, minutes)."""
+    sentence = {level: [metrics(t).sentence for t in BY_LEVEL[level]] for level in LEVELS}
+    for unit in UNITS:
+        assert max(sentence[CefrLevel.A2]) < metrics(unit).sentence < min(
+            sentence[CefrLevel.B2]), unit.id
+    a2, b1 = LEVEL_SPEC[CefrLevel.A2], UNIT_SPEC[CefrLevel.B1]
+    assert b1.minutes > a2.minutes and b1.format == a2.format
+    for field in ("exercises", "lines", "choice_points"):
+        assert getattr(b1, field)[0] > getattr(a2, field)[1], field
+    for field in ("words", "listening"):
+        assert getattr(b1, field)[0] >= getattr(a2, field)[1], field
+
+
+def test_the_units_of_a_level_are_numbered_through():
+    """The first four of a level are its core (the app's `LevelCheck.coreUnits`)."""
+    for level in UNIT_SPEC:
+        numbers = [t.course.unit for t in UNITS if t.level == level]
+        assert sorted(numbers) == list(range(1, len(numbers) + 1)), level
 
 
 @pytest.mark.parametrize("level", LEVELS, ids=lambda level: level.value)

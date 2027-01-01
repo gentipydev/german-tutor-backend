@@ -1,4 +1,4 @@
-"""Checks on what a learner of A0 to A2 meets, and when: the path, the units
+"""Checks on what a learner of the course meets, and when: the path, the units
 and the practice, held together. Pure: data in, a report out (the same `Report`
 as the catalog's own checks, app/pieces/checks.py). `scripts/grammar_path.py`
 runs them, and the tests, and GitHub.
@@ -9,7 +9,8 @@ runs them, and the tests, and GitHub.
 - **Above a unit's level** (`units_report`): an exercise that tests a rule learnt
   at a higher level, and sentences that use one (found by the words that give it
   away: "weil", "konnte", "größer als"). What is learnt as a whole at that point
-  ("Ich hätte gern …") is listed in content/path.json (`phrases`), with why.
+  ("Ich hätte gern …") is listed in content/path.json (`phrases`), with why. After
+  A2 a rule of a later unit counts as well: there each unit brings its own.
 - **Too few exercises** (`practice_report`): a rule needs enough at the level it
   is learnt at for two rounds without a repeat."""
 
@@ -18,6 +19,7 @@ from collections.abc import Collection, Iterable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 
 from app.brain.catalog import CATALOG, DRAFTS
+from app.core.course import BEGINNERS
 from app.grammar.path import Step
 from app.learners.schemas import CefrLevel
 from app.pieces.checks import SLOT, Issue, Report, built, said
@@ -40,7 +42,7 @@ def _report(errors: Iterable[Issue], warnings: Iterable[Issue] = ()) -> Report:
 
 @dataclass(frozen=True)
 class Unit:
-    """A topic of A0 to A2, as these checks need it."""
+    """A unit of the course, as these checks need it."""
 
     id: str
     level: CefrLevel
@@ -128,6 +130,7 @@ def path_report(steps: Sequence[Step], cards: Collection[str], units: Sequence[U
 # wolf isn't read. (Case, gender and endings of one word can't be seen this way.)
 _MODALS = (r"kann|kannst|könnt|können|muss|musst|müsst|müssen|will|willst|wollt|wollen|darf|"
            r"darfst|dürft|dürfen|soll|sollst|sollt|sollen|möchte|möchtest|möchtet|möchten")
+_BEFORE = r"in|an|auf|bei|mit|von|zu|aus|für|über|um"
 MARKS: dict[str, re.Pattern[str]] = {key: re.compile(rf"\b(?:{words})\b", re.IGNORECASE)
                                      for key, words in {
     "word_order.verb_final": r"weil|dass|wenn|ob|obwohl|damit|bevor|nachdem",
@@ -152,6 +155,11 @@ MARKS: dict[str, re.Pattern[str]] = {key: re.compile(rf"\b(?:{words})\b", re.IGN
                          r"(?:t|en)|\w+(?:ge)\w{2,}(?:t|en)|\w+iert)"),
     "article.possessive": r"mein(?:e|en|em|er)?|dein(?:e|en|em|er)?|unser\w*|euer|eure\w*",
     "mood.konjunktiv": r"hätte(?:st|n|t)?|würde(?:st|n|t)?|könnte(?:st|n|t)?|wäre(?:st|n|t)?",
+    # "…, die ich suche", "…, in der wir wohnen". (Not "Ja, das ist gut": a main clause has
+    # its verb there.)
+    "relative.pronoun": (rf"(?<=, )(?:(?:{_BEFORE}) )?(?:der|die|das|den|dem|denen) "
+                         r"(?:ich|du|er|es|wir|ihr|man|Sie|mir|mich|dir|dich|ihm|ihn|uns|euch|"
+                         r"Ihnen|ihnen)"),
 }.items()}
 
 
@@ -171,29 +179,44 @@ def marks_in(text: str) -> Iterator[tuple[str, str]]:
             yield key, found.group()
 
 
-def units_report(units: Iterable[Unit], steps: Sequence[Step],
+def units_report(units: Sequence[Unit], steps: Sequence[Step],
                  phrases: Iterable[Phrase] = ()) -> Report:
-    learnt = {s.pattern: s.level for s in steps}
+    by_rule = {s.pattern: s for s in steps}
+    places = {u.id: u.place for u in units}
+
+    def still_to_come(rule: str, unit: Unit) -> str | None:
+        """Where a rule is learnt, if that is after this unit."""
+        step = by_rule.get(rule)
+        if step is None and rule in DRAFTS:
+            return None  # nobody learns it yet
+        level = step.level if step is not None else CATALOG[rule].min_level
+        if above(level, unit.level):
+            return f"at {level}"
+        if level != unit.level or level in BEGINNERS:
+            return None
+        if step is None:
+            return f"later at {level}"
+        return f"after {step.topic}" if places.get(step.topic, 0) > unit.place else None
+
     accepted = {(p.unit, p.rule) for p in phrases}
     used: set[tuple[str, str]] = set()
     errors: list[Issue] = []
     for unit in units:
         for piece, rule in unit.exercises:
-            level = learnt.get(rule) or CATALOG[rule].min_level
-            if above(level, unit.level):
+            if where_learnt := still_to_come(rule, unit):
                 errors.append(Issue(
                     "tests_a_rule_of_its_level", piece,
-                    f"It tests {rule}, learnt at {level}; {unit.id} is a unit of {unit.level}."))
+                    f"It tests {rule}, learnt {where_learnt}; {unit.id} is a unit of "
+                    f"{unit.level}."))
         for where, text in unit.texts:
             for rule, words in marks_in(text):
-                level = learnt.get(rule) or CATALOG[rule].min_level
-                if not above(level, unit.level):
+                if (where_learnt := still_to_come(rule, unit)) is None:
                     continue
                 used.add((unit.id, rule))
                 if (unit.id, rule) not in accepted:
                     errors.append(Issue(
                         "says_nothing_above_its_level", where,
-                        f"„{text}“: „{words}“ is {rule}, learnt at {level}; {unit.id} is a "
+                        f"„{text}“: „{words}“ is {rule}, learnt {where_learnt}; {unit.id} is a "
                         f"unit of {unit.level}. Say it more simply, or list it in "
                         "content/path.json (phrases), with why."))
     warnings = [Issue("a_phrase_that_is_used", unit, f"{rule} is listed for it and not used.")

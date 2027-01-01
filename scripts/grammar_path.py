@@ -1,4 +1,4 @@
-"""The grammar path of A0 to A2 (content/path.json), and the checks on what a
+"""The course's grammar path (content/path.json), and the checks on what a
 learner meets there and when (app/grammar/checks.py).
 
     uv run python scripts/grammar_path.py show      # the path, unit by unit
@@ -28,7 +28,7 @@ from app.pieces.content import repo_cards, repo_topics  # noqa: E402
 
 
 def units() -> list[checks.Unit]:
-    return [checks.unit_of(t) for t in repo_topics() if t.fields["level"] in ("A0", "A1", "A2")]
+    return [checks.unit_of(t) for t in repo_topics() if t.fields.get("course")]
 
 
 def of_delivery(folder: Path) -> checks.Practice:

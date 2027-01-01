@@ -1,5 +1,5 @@
-"""The grammar cards that wait for approval (content/drafts/): as right as what
-is live, and seen by nobody (app/grammar/drafts.py)."""
+"""What waits for approval (content/drafts/): grammar cards, exercises and units, as right
+as what is live, and seen by nobody (app/grammar/drafts.py)."""
 
 import json
 import re
@@ -12,14 +12,19 @@ from app.brain.catalog import CATALOG, DRAFTS, KEYS
 from app.grammar import checks, drafts
 from app.grammar.cards import grammar
 from app.grammar.path import load, repo_path
+from app.pieces.content import load as load_topics
 from app.pieces.content import load_cards, repo_cards, repo_topics
+from tests import b1_unit
 
 ROOT = Path(__file__).resolve().parents[1]
-UNITS = [checks.unit_of(t) for t in repo_topics() if t.fields["level"] in ("A0", "A1", "A2")]
+UNITS = [checks.unit_of(t) for t in repo_topics() if t.fields.get("course")]
 ALL = drafts.drafts()
 CARDS = [c.pattern_key for c in repo_cards()]
 # (Whichever drafts are left: approving one breaks nothing here.)
 NEW = [d.key for d in ALL if d.new]
+WAITING = drafts.units()
+# A rule that comes with a unit is approved with it.
+ALONE = [key for key in NEW if not any(key in drafts.rules_of(u.id) for u in WAITING)]
 
 
 def test_the_drafts_hold_every_rule_of_the_live_content():
@@ -102,11 +107,11 @@ def test_their_sentences_are_nowhere_but_in_the_drafts():
 @pytest.fixture
 def copy(tmp_path):
     shutil.copytree(ROOT / "content", tmp_path / "content",
-                    ignore=shutil.ignore_patterns("snapshot", "topics"))
+                    ignore=shutil.ignore_patterns("snapshot"))
     return tmp_path / "content"
 
 
-@pytest.mark.parametrize("key", NEW)
+@pytest.mark.parametrize("key", ALONE)
 def test_an_approved_card_is_one_of_the_live_files(copy, key):
     [place] = [p for p in drafts.places(copy) if p.step.pattern == key]
     drafts.approve(key, copy)
@@ -127,13 +132,20 @@ def test_an_approved_card_is_one_of_the_live_files(copy, key):
 
 
 def test_all_of_them_approved_one_after_the_other(copy):
-    for key in [d.key for d in ALL]:
-        drafts.approve(key, copy)
-    assert drafts.drafts(copy) == () and drafts.places(copy) == ()
+    phrases = [p for f in ("path.json", "drafts/path.json")
+               for p in json.loads((copy / f).read_text()).get("phrases", [])]
+    for unit in WAITING:
+        drafts.approve_unit(unit.id, copy)
+    for d in drafts.drafts(copy):
+        drafts.approve(d.key, copy)
+    assert drafts.drafts(copy) == () and drafts.places(copy) == () and drafts.units(copy) == ()
     cards = [c.pattern_key for c in load_cards(copy)]
     assert len(cards) == len(CARDS) + len(NEW)
     steps = load(copy / "path.json")
-    assert checks.path_report(steps, cards, UNITS, drafts=list(DRAFTS)).errors == ()
+    units = [checks.unit_of(t) for t in load_topics(copy) if t.fields.get("course")]
+    assert len(units) == len(UNITS) + len(WAITING)
+    assert checks.path_report(steps, cards, units, drafts=list(DRAFTS)).errors == ()
+    assert json.loads((copy / "path.json").read_text())["phrases"] == phrases
     assert [s.pattern for s in steps] == [
         s.pattern for s in drafts.with_drafts(repo_path(), drafts.places())]
     # A fuller card takes the place of the one that was there.
@@ -194,3 +206,54 @@ def test_the_mark_goes_from_its_pattern_alone(key):
     assert space["KEYS"] == KEYS
     with pytest.raises(ValueError, match="isn't marked"):
         drafts.without_mark(out, key)
+
+
+# ---- A unit that waits -------------------------------------------------------------------------
+
+@pytest.fixture
+def with_unit(copy):
+    """The made-up unit of B1 (tests/b1_unit.py) as the only draft."""
+    shutil.rmtree(copy / "drafts")
+    b1_unit.as_draft(copy)
+    return copy
+
+
+def found(root: Path) -> list[str]:
+    report = drafts.check_all(repo_path(), UNITS, CARDS, root)
+    return [f"{i.rule}: {i.path}" for i in report.errors]
+
+
+def test_a_unit_is_held_to_the_rules_of_a_live_one(with_unit, monkeypatch):
+    monkeypatch.setattr(drafts, "DRAFTS", {})  # (the real drafts aren't in this copy)
+    assert found(with_unit) == []
+    # What it uses of a later unit is listed, with why.
+    path = with_unit / "drafts" / "path.json"
+    path.write_text(json.dumps({"steps": [b1_unit.STEP]}))
+    assert {f.split(":")[0] for f in found(with_unit)} == {"says_nothing_above_its_level"}
+    b1_unit.as_draft(with_unit)
+    # An error in one of its pieces is found, and a rule without its step.
+    unit = b1_unit.unit_file()
+    unit["pieces"][0]["data"]["words"][0]["article"] = "die"
+    (with_unit / "drafts" / "topics" / f"{b1_unit.UNIT}.json").write_text(json.dumps(unit))
+    assert [f.split(":")[0] for f in found(with_unit)] == ["article_fits"]
+    b1_unit.as_draft(with_unit)
+    path.write_text(json.dumps({"steps": [], "phrases": [b1_unit.PHRASE]}))
+    assert "a_place_for_every_draft: content/drafts" in found(with_unit)
+
+
+def test_a_unit_is_approved_with_its_rules(with_unit):
+    with pytest.raises(ValueError, match=f"comes with the unit {b1_unit.UNIT}"):
+        drafts.approve(b1_unit.RULE, with_unit)
+    before = [t.id for t in load_topics(with_unit)]
+    moved = drafts.approve_unit(b1_unit.UNIT, with_unit)
+    assert moved == [f"content/topics/{b1_unit.UNIT}.json",
+                     f"content/grammar/{b1_unit.RULE}.json",
+                     f"content/practice/{b1_unit.RULE}.jsonl"]
+    # After every topic that is there: none of them moves.
+    assert [t.id for t in load_topics(with_unit)] == [*before, b1_unit.UNIT]
+    assert [c.pattern_key for c in load_cards(with_unit)] == [*CARDS, b1_unit.RULE]
+    steps = load(with_unit / "path.json")
+    assert steps == (*repo_path(), b1_unit.step())
+    assert json.loads((with_unit / "path.json").read_text())["phrases"][-1] == b1_unit.PHRASE
+    assert (drafts.units(with_unit), drafts.drafts(with_unit), drafts.places(with_unit)) == (
+        (), (), ())

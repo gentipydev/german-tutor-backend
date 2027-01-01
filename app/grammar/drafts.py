@@ -1,21 +1,27 @@
-"""Grammar that waits for approval (content/drafts/): cards nobody can see yet,
-fuller versions of two that are there, and the exercises of both.
+"""Content that waits for approval (content/drafts/): grammar cards nobody can see
+yet, fuller versions of cards that are there, the exercises of both, and units of
+the course.
 
 - `grammar/<pattern>.json`: a card, as in content/grammar.
 - `practice/<pattern>.jsonl`: its exercises, one piece to a line, as an import
   reads them (catalog/IMPORT.md). Without a card beside it: more exercises for
   a card that is live and stays as it is.
-- `path.json`: where a new card's rule goes on the path (content/path.json).
+- `topics/<id>.json`: a unit, as in content/topics.
+- `path.json`: where a new card's rule goes on the path (content/path.json):
+  `before` another's step, or, for the rules of a unit that waits itself, after
+  all that is there, in this order. And the `phrases` that come with them.
 
 Nothing that serves, seeds or delivers reads this folder. A new rule's pattern
 is marked `draft` in the brain's catalog, which keeps it out of `CATALOG`: no
-prompt, notebook or card knows of it. Here is only what holds the drafts to the
-same rules as the content that is live, and what approving one does
-(scripts/drafts.py)."""
+prompt, notebook or card knows of it. (One the tutor listens for already has no
+mark: only its card is new.) Here is only what holds the drafts to the same rules
+as the content that is live, and what approving one does (scripts/drafts.py). A
+unit and the rules it brings are approved together: neither is right without the
+other."""
 
 import json
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -26,7 +32,7 @@ from app.grammar.path import Step, step_of
 from app.pieces import importer
 from app.pieces.catalog import Catalog, catalog
 from app.pieces.checks import Context, Issue, Piece, Report, built
-from app.pieces.content import ORDER, RepoCard, card_of
+from app.pieces.content import ORDER, RepoCard, RepoTopic, card_of, topic_of
 
 Json = dict[str, Any]
 CONTENT = Path(__file__).resolve().parents[2] / "content"
@@ -40,26 +46,36 @@ class Draft:
     card: RepoCard
     practice: tuple[Json, ...]  # its lines, read
     lines: tuple[str, ...]  # the same as they stand in the file
-    # Only exercises: the card is the live one, as it is.
+    # A rule that has no card yet; else a fuller version of one, or
+    new: bool = False
+    # only exercises: the card is the live one, as it is.
     more: bool = False
 
     @property
     def key(self) -> str:
         return self.card.pattern_key
 
-    @property
-    def new(self) -> bool:
-        """A rule that has no card yet; else a fuller version of one, or more
-        exercises for one (`more`)."""
-        return self.key in DRAFTS
-
 
 @dataclass(frozen=True)
 class Place:
-    """Where a new rule goes on the path: its step, before another's."""
+    """Where a new rule goes on the path: its step, before another's (None: after
+    all that is there)."""
 
     step: Step
-    before: str
+    before: str | None
+
+
+def units(root: Path = CONTENT, known: Catalog | None = None) -> tuple[RepoTopic, ...]:
+    """The units that wait, in the order of their level's course."""
+    known = known or catalog()
+    raws = []
+    for file in (root / FOLDER / "topics").glob("*.json"):
+        raw = json.loads(file.read_text(encoding="utf-8"))
+        if raw["id"] != file.name.removesuffix(".json") or not raw.get("course"):
+            raise ValueError(f"{file.name} holds the unit {raw['id']!r}, with its `course`")
+        raws.append(raw)
+    raws.sort(key=lambda raw: (raw["level"], raw["course"]["unit"]))
+    return tuple(topic_of(raw, n, known) for n, raw in enumerate(raws))
 
 
 def drafts(root: Path = CONTENT) -> tuple[Draft, ...]:
@@ -70,7 +86,8 @@ def drafts(root: Path = CONTENT) -> tuple[Draft, ...]:
             raise ValueError(f"{file.name} holds the card {raw['pattern_key']!r}")
         lines = tuple((root / FOLDER / "practice" / f"{raw['pattern_key']}.jsonl")
                       .read_text(encoding="utf-8").splitlines())
-        out.append(Draft(card_of(raw, n), tuple(json.loads(line) for line in lines), lines))
+        out.append(Draft(card_of(raw, n), tuple(json.loads(line) for line in lines), lines,
+                         new=not (root / "grammar" / file.name).is_file()))
     # Exercises alone: for the card that is live.
     cards = {d.key for d in out}
     for file in sorted((root / FOLDER / "practice").glob("*.jsonl")):
@@ -86,31 +103,35 @@ def drafts(root: Path = CONTENT) -> tuple[Draft, ...]:
     return tuple(out)
 
 
+def _path(file: Path) -> dict[str, list[Json]]:
+    """A path file's rows: its steps and its phrases."""
+    raw = json.loads(file.read_text(encoding="utf-8")) if file.is_file() else {}
+    return {"steps": raw.get("steps", []), "phrases": raw.get("phrases", [])}
+
+
 def places(root: Path = CONTENT) -> tuple[Place, ...]:
-    path = root / FOLDER / "path.json"
-    raw = json.loads(path.read_text(encoding="utf-8"))["steps"] if path.is_file() else []
-    return tuple(Place(step_of({k: v for k, v in s.items() if k != "before"}), s["before"])
-                 for s in raw)
+    return tuple(Place(step_of({k: v for k, v in s.items() if k != "before"}), s.get("before"))
+                 for s in _path(root / FOLDER / "path.json")["steps"])
 
 
 def with_drafts(steps: Sequence[Step], new: Sequence[Place]) -> list[Step]:
     """The path as it is once every draft is approved."""
     out = list(steps)
     for place in new:
-        at = [s.pattern for s in out].index(place.before)
+        at = len(out) if place.before is None else [s.pattern for s in out].index(place.before)
         out.insert(at, place.step)
     return out
 
 
 # ---- Checks ----------------------------------------------------------------------------
 
-def context(known: Catalog | None = None) -> Context:
+def context(known: Catalog | None = None, level: str | None = None) -> Context:
     """What the checks may know: as for the content that is live, and the
     drafts' own patterns."""
     known = known or catalog()
     every = CATALOG | DRAFTS
-    return Context(patterns={k: (p.min_level.value if p.min_level else None)
-                             for k, p in every.items()},
+    return Context(level=level, patterns={k: (p.min_level.value if p.min_level else None)
+                                          for k, p in every.items()},
                    cards=frozenset(every), lexicon=dict(known.nouns()), spelling=known.words())
 
 
@@ -157,7 +178,8 @@ def check(draft: Draft, steps: Sequence[Step], known: Catalog | None = None) -> 
             errors.append(Issue("practice_of_its_rule", where,
                                 f"It names {draft.key} and is tagged practice."))
     learnt = {s.pattern: s.level for s in steps}
-    pieces = [(p.type, p.data, learnt.get(draft.key)) for p in draft.card.pieces] + [
+    mine = learnt.get(draft.key) or (CATALOG | DRAFTS)[draft.key].min_level
+    pieces = [(p.type, p.data, mine) for p in draft.card.pieces] + [
         (p["type"], p["data"], p["level"]) for p in draft.practice]
     for type_, data, level in pieces:
         for text in german(type_, data):
@@ -169,23 +191,37 @@ def check(draft: Draft, steps: Sequence[Step], known: Catalog | None = None) -> 
     return report + Report(tuple(errors), tuple(warnings))
 
 
-def check_all(steps: Sequence[Step], units: Sequence[checks.Unit], cards: Sequence[str],
+def check_unit(unit: RepoTopic, known: Catalog | None = None) -> Report:
+    """A unit that waits, held to every rule a topic meets once it is live."""
+    known = known or catalog()
+    return known.check_topic(unit.fields, [
+        Piece(type=p.type, v=p.v, data=p.data, id=p.id, optional=p.optional, topic_id=p.topic_id)
+        for p in unit.pieces], context(known, unit.fields["level"])).under(unit.id)
+
+
+def check_all(steps: Sequence[Step], live: Sequence[checks.Unit], cards: Sequence[str],
               root: Path = CONTENT) -> Report:
-    """Every draft, and the path with them on it."""
-    all_, new = drafts(root), places(root)
-    path = with_drafts(steps, new)
-    report = checks.path_report(path, cards, units, drafts=[d.key for d in all_ if d.new])
-    if {p.step.pattern for p in new} != {d.key for d in all_ if d.new} or (
-            {d.key for d in all_ if d.new} != set(DRAFTS)):
+    """Every draft, and the path and the units (`live`: those that are there) with them."""
+    all_, new, waiting = drafts(root), places(root), units(root)
+    path, rules = with_drafts(steps, new), {d.key for d in all_ if d.new}
+    together = [*live, *map(checks.unit_of, waiting)]
+    report = checks.path_report(path, cards, together, drafts=rules)
+    report += checks.units_report(together, path, checks.phrases_of(
+        _path(root / "path.json")["phrases"] + _path(root / FOLDER / "path.json")["phrases"]))
+    for unit in waiting:
+        report += check_unit(unit)
+    if {p.step.pattern for p in new} != rules or set(DRAFTS) - rules or (
+            rules - set(CATALOG) - set(DRAFTS)):
         report += Report((Issue("a_place_for_every_draft", "content/drafts",
-                                "A new rule has a pattern marked draft, a card, exercises and "
-                                "a step in content/drafts/path.json."),))
+                                "A new rule has a pattern in the brain's catalog (marked draft "
+                                "if the tutor doesn't listen for it), a card, exercises and a "
+                                "step in content/drafts/path.json."),))
     practice = checks.Practice()
     for d in all_:
         report += check(d, path)
         for piece in d.practice:
             practice.add(d.key, piece["level"])
-    return report + checks.practice_report(path, practice, [d.key for d in all_ if d.new])
+    return report + checks.practice_report(path, practice, rules)
 
 
 # ---- Approving one ---------------------------------------------------------------------
@@ -204,12 +240,52 @@ def without_mark(source: str, key: str) -> str:
     return source[:start] + entry + source[end:]
 
 
+def rules_of(unit: str, root: Path = CONTENT) -> list[str]:
+    """The rules that come with a unit that waits, in the path's order."""
+    return [p.step.pattern for p in places(root) if p.step.topic == unit]
+
+
+def _phrases(root: Path, go: Callable[[Json], bool]) -> None:
+    """Moves the waiting phrases that `go` with what is approved."""
+    live, waiting = root / "path.json", root / FOLDER / "path.json"
+    there, here = _path(live), _path(waiting)
+    moved = [p for p in here["phrases"] if go(p)]
+    if moved:
+        live.write_text(_rows(there | {"phrases": there["phrases"] + moved}), encoding="utf-8")
+        waiting.write_text(_rows(here | {"phrases": [p for p in here["phrases"]
+                                                     if p not in moved]}), encoding="utf-8")
+
+
+def approve_unit(unit: str, root: Path = CONTENT) -> list[str]:
+    """Moves a unit and the rules it brings to where the content that is live has its
+    files: after every topic that is there, so that none of them gets another place. Files
+    only, as `approve`."""
+    file = root / FOLDER / "topics" / f"{unit}.json"
+    if not file.is_file():
+        raise ValueError(f"there is no draft {unit}")
+    rules = rules_of(unit, root)
+    (root / "topics").mkdir(exist_ok=True)
+    file.replace(root / "topics" / file.name)
+    order_file = root / "topics" / ORDER
+    order = json.loads(order_file.read_text(encoding="utf-8"))
+    order_file.write_text(json.dumps([*order, unit], ensure_ascii=False, indent=1) + "\n",
+                          encoding="utf-8")
+    moved = [f"content/topics/{file.name}"]
+    for rule in rules:
+        moved += approve(rule, root)
+    _phrases(root, lambda p: p["unit"] == unit)
+    return moved
+
+
 def approve(key: str, root: Path = CONTENT) -> list[str]:
     """Moves a draft to where the content that is live has its files: the card to
     grammar/, its exercises to practice/, its step to path.json; exercises alone
     to the end of practice/. Files only: what is said back is what is left to do.
     (The mark in the brain's catalog is `without_mark`'s.)"""
     folder = root / FOLDER
+    for place in places(root):
+        if place.step.pattern == key and (folder / "topics" / f"{place.step.topic}.json").is_file():
+            raise ValueError(f"{key} comes with the unit {place.step.topic}: approve that")
     card, practice = folder / "grammar" / f"{key}.json", folder / "practice" / f"{key}.jsonl"
     if not card.is_file():
         if not practice.is_file() or not (root / "grammar" / card.name).is_file():
@@ -225,15 +301,16 @@ def approve(key: str, root: Path = CONTENT) -> list[str]:
         root / "grammar" / ORDER, root / "path.json", folder / "path.json")
     order = json.loads(order_file.read_text(encoding="utf-8"))
     if key not in order:
-        waiting = json.loads(drafts_file.read_text(encoding="utf-8"))
+        there, waiting = _path(path_file), _path(drafts_file)
         [step] = [s for s in waiting["steps"] if s["pattern"] == key]
-        before = step.pop("before")
-        lines = path_file.read_text(encoding="utf-8").splitlines(keepends=True)
-        at = next(n for n, line in enumerate(lines) if f'"pattern": "{before}"' in line)
-        lines.insert(at, "  " + json.dumps(step, ensure_ascii=False) + ",\n")
-        path_file.write_text("".join(lines), encoding="utf-8")
+        before = step.pop("before", None)
+        steps = there["steps"]
+        steps.insert(len(steps) if before is None else
+                     [s["pattern"] for s in steps].index(before), step)
+        path_file.write_text(_rows(there), encoding="utf-8")
         waiting["steps"] = [s for s in waiting["steps"] if s["pattern"] != key]
-        drafts_file.write_text(_rows("steps", waiting["steps"]), encoding="utf-8")
+        drafts_file.write_text(_rows(waiting), encoding="utf-8")
+        _phrases(root, lambda p: p["rule"] == key)
         # (A level's cards stand together: before the first of a later one.)
         every = CATALOG | DRAFTS
         later = [k for k in order
@@ -246,9 +323,10 @@ def approve(key: str, root: Path = CONTENT) -> list[str]:
     return [f"content/grammar/{card.name}", f"content/practice/{practice.name}"]
 
 
-def _rows(name: str, rows: list[Json]) -> str:
-    """A list with one row to a line, as content/path.json has it."""
-    if not rows:
-        return json.dumps({name: []}) + "\n"
-    inner = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in rows)
-    return f'{{\n "{name}": [\n{inner}\n ]\n}}\n'
+def _rows(lists: dict[str, list[Json]]) -> str:
+    """Lists with one row to a line, as content/path.json has them."""
+    def rows(name: str, of: list[Json]) -> str:
+        inner = ",\n".join("  " + json.dumps(r, ensure_ascii=False) for r in of)
+        return f' "{name}": [\n{inner}\n ]' if of else f' "{name}": []'
+
+    return "{\n" + ",\n".join(rows(*item) for item in lists.items()) + "\n}\n"

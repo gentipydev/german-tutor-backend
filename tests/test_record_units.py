@@ -49,7 +49,7 @@ def _take(path: Path, rate: int, seconds: float = 1.0) -> None:
 # ---- What is recorded --------------------------------------------------------------
 
 
-def test_every_word_then_every_line_of_a0_to_a2_from_the_content(ru):
+def test_every_word_then_every_line_of_the_units_from_the_content(ru):
     items = ru.items()
     words = [i for i in items if i.kind == "word"]
     lines = [i for i in items if i.kind != "word"]
@@ -101,8 +101,9 @@ def test_each_kind_of_line_has_its_delivery_with_the_units_roles(ru):
             else:
                 assert d.startswith(f"as the reply of {learner}")
             assert ru.PACE[item.level] in d
-    # A little slower for A0; calm for A1 and A2.
+    # A little slower for A0; calm for the others.
     assert "slower" in ru.PACE["A0"] and "slower" not in ru.PACE["A1"]
+    assert set(ru.PACE) == set(ru.WORD_PACE) == set(ru.LEVELS)
     # Every unit has its roles.
     assert {i.topic for i in ru.items()} == set(ru.SCENES)
 

@@ -1,12 +1,13 @@
-"""The grammar cards that wait for approval (content/drafts/).
+"""What waits for approval (content/drafts/): grammar cards, exercises, units.
 
     uv run python scripts/drafts.py show              # what there is
     uv run python scripts/drafts.py show KEY          # one, all of it, to read
     uv run python scripts/drafts.py lint              # hold them to every rule
     uv run python scripts/drafts.py approve KEY       # move one to the live content's files
 
-`approve` changes files only, nothing in a database: it says what to do next.
-Until then no learner sees any of it (app/grammar/drafts.py)."""
+KEY is a card's pattern (`phrase.es_gibt`) or a unit (`wohnen`), which comes with
+the rules it brings. `approve` changes files only, nothing in a database: it says
+what to do next. Until then no learner sees any of it (app/grammar/drafts.py)."""
 
 import argparse
 import sys
@@ -17,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.brain.catalog import CATALOG, DRAFTS  # noqa: E402
 from app.grammar import drafts  # noqa: E402
 from app.grammar.path import load  # noqa: E402
+from app.learners.schemas import CefrLevel  # noqa: E402
 from app.pieces.checks import built  # noqa: E402
 from app.pieces.content import repo_cards  # noqa: E402
 
@@ -45,6 +47,32 @@ def told(type_: str, data: dict) -> str:
                 f"  |  {data[part]['en']}  |  {data[part]['show']['de']}"
                 + (f"  <- asked for, by {data['ask']}" if part == data["answer"] else "")
                 for part in ("into", "inside"))
+        case "words":
+            return "\n".join(
+                f"      {f'{w['article']} ' if w.get('article') else ''}{w['de']}"
+                f"{f', die {w['plural']}' if w.get('plural') else ''}  |  {w['en']}"
+                + (f"  |  {w['example']['de']}" if "example" in w else "") for w in data["words"])
+        case "dialogue":
+            out = [f"      ({data['partner']['de']})"]
+            for line in data["lines"]:
+                who = "  " if line["who"] == "learner" else "P:"
+                said = line.get("choices") or [line]
+                out += [f"      {who} {s['de']}  |  {s['en']}" if n == 0 else
+                        f"           not: {s['de']}" for n, s in enumerate(said)]
+            return "\n".join(out)
+        case "article":
+            said = f"{data['article']} {data['noun']}"
+        case "match":
+            said = ", ".join(f"{p['de']} = {p['en']}" for p in data["pairs"])
+        case "hear_pick":
+            said = f"{data['line']} is heard  [{' / '.join(data['options'])}]"
+        case "hear_build":
+            said = f"{data['line']} is heard: {built(data['sentence'], data['tiles'])}"
+        case "listen" | "grammar":
+            said = data.get("pattern", "the dialogue, heard")
+        case "grammar.endings":
+            said = f"{data['word']}  " + ", ".join(
+                f"{r['who']}: {r['form']}" for r in data["rows"])
         case "grammar.example":
             said = data["de"]
         case "grammar.scene":
@@ -54,7 +82,27 @@ def told(type_: str, data: dict) -> str:
     return f"      {said}  |  {data.get('en', '')}  |  {why.get('de', '')}"
 
 
+def show_unit(unit, whole: bool) -> None:
+    fields, mission = unit.fields, unit.fields["course"]["mission"]
+    print(f"\n{unit.id}  ({fields['level']}, unit {fields['course']['unit']})  "
+          f"„{fields['title_de']}“  {len(unit.pieces)} steps, with "
+          f"{', '.join(drafts.rules_of(unit.id)) or 'no rule of its own'}")
+    if not whole:
+        return
+    print(f"   {fields['title_en']}\n   {fields['blurb_de']}  |  {fields['blurb_en']}")
+    for piece in unit.pieces:
+        print(f"   {piece.id}:\n{told(piece.type, piece.data)}")
+    role = mission["role"]
+    print(f"   the role play: {role['m']} / {role['f']}  |  {role['en']}\n"
+          f"      {mission['situation']['de']}  |  {mission['situation']['en']}")
+    print("\n".join(f"      {p['de']}  |  {p['en']}" for p in mission["phrases"]))
+    print("\n".join(f"      ({who}) {said}" for who, said in mission["opening"].items()))
+
+
 def show(key: str | None) -> int:
+    for unit in drafts.units():
+        if key in (None, unit.id):
+            show_unit(unit, key is not None)
     for d in drafts.drafts():
         if key not in (None, d.key):
             continue
@@ -73,7 +121,7 @@ def show(key: str | None) -> int:
         print(f"   rule: {d.card.fields['rule_de']}\n   in English: {d.card.fields['rule_en']}")
         for piece in d.card.pieces:
             print(f"   {piece.role}:\n{told(piece.type, piece.data)}")
-        for level in ("A0", "A1", "A2"):
+        for level in CefrLevel:
             if lines := [p for p in d.practice if p["level"] == level]:
                 print(f"   practice at {level}:")
                 for p in lines:
@@ -93,7 +141,25 @@ def lint() -> int:
 
 
 def approve(key: str) -> int:
-    new = key in DRAFTS
+    if any(u.id == key for u in drafts.units()):
+        rules = drafts.rules_of(key)
+        files = drafts.approve_unit(key)
+        source = BRAIN.read_text(encoding="utf-8")
+        for rule in rules:
+            if rule in DRAFTS:
+                source = drafts.without_mark(source, rule)
+        BRAIN.write_text(source, encoding="utf-8")
+        print("\n".join([
+            "moved to " + ", ".join(files), "",
+            "Next (content/drafts/README.md has more):",
+            "1. renew what the tests know of the live content: the numbers of units, pieces, "
+            "cards and patterns, and the recorded answers",
+            f"2. uv run python scripts/pieces.py seed --name unit_{key}, then uv run pytest",
+            "3. that migration on the hosted database, then the backend",
+            "4. for each of its rules: uv run python scripts/pieces.py import "
+            "content/practice/RULE.jsonl --batch RULE --db hosted, then publish --batch RULE"]))
+        return 0
+    new = any(d.new for d in drafts.drafts() if d.key == key)
     more = any(d.more for d in drafts.drafts() if d.key == key)
     files = drafts.approve(key)
     if more:
@@ -106,7 +172,7 @@ def approve(key: str) -> int:
             f"3. uv run python scripts/pieces.py publish --batch {key} --db hosted",
             "   (a type that is new needs its migration, the backend and the app out first)"]))
         return 0
-    if new:
+    if key in DRAFTS:
         BRAIN.write_text(drafts.without_mark(BRAIN.read_text(encoding="utf-8"), key),
                          encoding="utf-8")
     name = "grammar_" + key.replace(".", "_")
@@ -134,7 +200,7 @@ def main() -> int:
     if args.command == "lint":
         return lint()
     if not args.key:
-        p.error("approve needs a card's key")
+        p.error("approve needs a card's pattern or a unit's id")
     return approve(args.key)
 
 

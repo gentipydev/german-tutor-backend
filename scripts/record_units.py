@@ -1,7 +1,8 @@
-"""Records the course's words and dialogue lines (the A0–A2 units,
-2026-12-17) in a tutor's voice, and turns them into the clips the app plays.
+"""Records the course's words and dialogue lines (its units, A0 to B1) in a
+tutor's voice, and turns them into the clips the app plays.
 
-The lines are read from content/topics/ (the repo's content), never written here: every
+The lines are read from content/topics/ (the repo's content), never written here, and
+never from what still waits for approval (content/drafts): every
 word of a unit (a noun with its article, "die Kasse") and every line of its
 dialogue (a partner's line, and a learner's line as its right reply, the
 first of its choices). Each has a stable id in the content, and its clip is
@@ -12,7 +13,7 @@ named after it: `<topic>/w_<word id>` and `<topic>/l_<line id>`.
 WHAT picks the items (none: all of them): a clip key (`baecker/l_l5`), a
 topic (`baecker`), a level (`A1`), `words` or `lines`; several narrow by
 union. The order is always the content's: every word first, then the lines
-of A0, A1, A2.
+of A0, A1, A2, B1.
 
     --plan        print the items, what is said and how, and the cost to
                   expect; record nothing
@@ -76,7 +77,7 @@ import record_greetings as rg  # noqa: E402
 
 BACKEND = Path(__file__).resolve().parents[1]
 CONTENT = BACKEND / "content" / "topics"
-LEVELS = ("A0", "A1", "A2")
+LEVELS = ("A0", "A1", "A2", "B1")
 UNITS = "units"
 
 # Lines whose numbers are said as words: the line as it is said (the shown
@@ -158,6 +159,7 @@ PACE = {
     f"{_FLOW}",
     "A1": f"Take your time: a calm, relaxed pace, every word clear, {_FLOW}",
     "A2": f"Take your time: a calm, relaxed pace, every word clear, {_FLOW}",
+    "B1": f"At the calm pace of everyday talk, every word clear, {_FLOW}",
 }
 
 # A word on its own: no phrases to flow, every sound to hear.
@@ -166,6 +168,7 @@ WORD_PACE = {
     "its full length, never drawn out",
     "A1": "A calm, relaxed pace, every sound clear, never drawn out",
     "A2": "A calm, relaxed pace, every sound clear, never drawn out",
+    "B1": "A calm, relaxed pace, every sound clear, never drawn out",
 }
 
 
