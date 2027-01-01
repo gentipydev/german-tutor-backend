@@ -2,7 +2,9 @@
 office, each with the reasons people go there for. A reason is a rehearsal of its
 own: who the tutor plays, the scene, his first words, three sentences for the day,
 the five questions people there ask, and the papers and facts that are checked. Each
-fact has its source and the day it was read; nothing else is ever said as a fact.
+fact has its source and the day it was read; nothing else is ever said as a fact. For
+the day itself there are the line to show, what to say when one doesn't understand, and
+a few numbers.
 
 The texts are in `reasons.json`, German and English side by side. For words of the
 learner's own that fit no offered reason each place has a general version: that is
@@ -38,6 +40,14 @@ class Checked:
     url: str
     read: date
     tip: bool = False  # only for the learner: nothing the person he plays would say
+
+
+@dataclass(frozen=True)
+class Number:
+    """A number worth having there: 112 at the doctor's."""
+
+    number: str  # as it is written: "116 116"
+    what: Checked
 
 
 @dataclass(frozen=True)
@@ -84,6 +94,11 @@ class Situation:
     play: str = ""
     # A letter they got: they phone the office about it, nobody goes anywhere.
     letter: bool = False
+    # What the place is called elsewhere: "Bürgerbüro".
+    other_names: tuple[str, ...] = ()
+    # What to bring isn't the same everywhere (`ASK_FIRST`).
+    ask_first: bool = False
+    numbers: tuple[Number, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -130,6 +145,7 @@ def _checked(d: dict) -> Checked:
 
 _PAPERS = {id: _checked(d) for id, d in _TEXTS["papers"].items()}
 _FACTS = {id: _checked(d) for id, d in _TEXTS["facts"].items()}
+_NUMBERS = {n: Number(n, _checked(d)) for n, d in _TEXTS["numbers"].items()}
 
 
 def _asked(d: dict) -> Question:
@@ -156,7 +172,9 @@ def _version(place: dict, r: dict, matters: list[tuple[str, str]]) -> Situation:
         questions=questions, second=tuple(questions[int(n) - 1] for n in r["second"]),
         papers=tuple(_PAPERS[id] for id in r["papers"]),
         facts=tuple(_FACTS[id] for id in r["facts"]),
-        matters=tuple(matters), play=r.get("play", ""))
+        matters=tuple(matters), play=r.get("play", ""),
+        other_names=tuple(place.get("other_names", ())), ask_first=r.get("ask_first", False),
+        numbers=tuple(_NUMBERS[n] for n in r.get("numbers", ())))
 
 
 def _surprise(s: dict) -> Surprise:
@@ -189,6 +207,16 @@ REASONS: dict[str, tuple[Situation, ...]] = {
 
 PEOPLE: tuple[Person, ...] = tuple(Person(**p) for p in _TEXTS["people"])
 SURPRISES: tuple[Surprise, ...] = tuple(map(_surprise, _TEXTS["surprises"]))
+
+# Under the papers, where what to bring isn't the same everywhere.
+ASK_FIRST: Checked = _checked(_TEXTS["ask_first"])
+# For the day itself: what one says first on the phone, the line to show at a counter, and
+# what to say when one doesn't understand, there and on the phone.
+PHONE_HELLO: Example = _both(_TEXTS["phone_hello"])
+SHOW: Example = _both(_TEXTS["show"])
+NOT_UNDERSTOOD: tuple[Example, ...] = tuple(map(_both, _TEXTS["not_understood"]))
+NOT_UNDERSTOOD_PHONE: tuple[Example, ...] = tuple(
+    _both(x.get("phone", x)) for x in _TEXTS["not_understood"])
 
 # How a ready sentence is known when it is said in another way (app/appointments/heard.py).
 HEARD_WORDS: dict[str, str] = _TEXTS["heard_words"]

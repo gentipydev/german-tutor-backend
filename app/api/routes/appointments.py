@@ -38,10 +38,15 @@ from app.appointments.personal import (
 from app.appointments.repository import AppointmentRepository, get_appointments
 from app.appointments.script import ROUNDS
 from app.appointments.situations import (
+    ASK_FIRST,
     BY_ID,
     GENERAL,
     LETTERS,
+    NOT_UNDERSTOOD,
+    NOT_UNDERSTOOD_PHONE,
+    PHONE_HELLO,
     REASONS,
+    SHOW,
     SITUATIONS,
     Checked,
     Question,
@@ -51,6 +56,7 @@ from app.appointments.situations import (
     offered,
     played,
 )
+from app.appointments.sound import clip_name
 from app.brain.llm import TextModel, text_model_for
 from app.core.config import Settings, get_settings
 from app.facts.models import Fact, new_fact
@@ -82,12 +88,21 @@ class CheckedOut(Both):
     read: date
 
 
-class PhraseOut(Both):
+class SaidOut(Both):
+    # The recording that says it, if the app has it (app/appointments/sound.py).
+    sound: str | None
+
+
+class PhraseOut(SaidOut):
     # Other ways to say it.
     other: list[str]
 
 
-class QuestionOut(Both):
+class NumberOut(CheckedOut):
+    number: str  # as it is written
+
+
+class QuestionOut(SaidOut):
     # Two good answers, where there are some of ours.
     short: Both | None
     full: Both | None
@@ -104,7 +119,10 @@ class ReasonOut(BaseModel):
     phrases: list[PhraseOut]
     questions: list[QuestionOut]
     papers: list[CheckedOut]
+    # Under them, where what to bring isn't the same everywhere.
+    ask_first: CheckedOut | None
     facts: list[CheckedOut]
+    numbers: list[NumberOut]
 
 
 class SituationOut(BaseModel):
@@ -117,6 +135,7 @@ class SituationOut(BaseModel):
     # The reason can be private: the tutor is told nothing of it, nor is it kept.
     private: bool
     name: Both
+    other_names: list[str]
     role: Both  # in the masculine form: the app shows it in a list
     matters: list[Both]
     facts: list[CheckedOut]
@@ -127,9 +146,19 @@ class SituationOut(BaseModel):
     general: ReasonOut
 
 
+class DayOut(BaseModel):
+    """For the day itself, wherever it is."""
+
+    show: SaidOut  # the line to show at a counter, or to say on the phone
+    not_understood: list[SaidOut]
+    not_understood_phone: list[SaidOut]
+    phone_hello: SaidOut
+
+
 class SituationsOut(BaseModel):
     situations: list[SituationOut]
     letters: list[SituationOut]
+    day: DayOut
     # How many rounds a rehearsal can have: `?round=` of a call.
     rounds: int = len(ROUNDS)
 
@@ -150,7 +179,7 @@ class AppointmentOut(BaseModel):
     personal: bool
     kept: bool
     scene: Both
-    phrases: list[Both]
+    phrases: list[SaidOut]
 
 
 class AppointmentsOut(BaseModel):
@@ -189,13 +218,20 @@ def _both(of) -> Both:
     return Both(de=of.de, en=of.en)
 
 
+def _said(of) -> SaidOut:
+    return SaidOut(de=of.de, en=of.en, sound=clip_name(of.de))
+
+
 def _checked(them: Sequence[Checked]) -> list[CheckedOut]:
-    return [CheckedOut(de=c.de, en=c.en, source=c.source, url=c.url, read=c.read)
-            for c in them]
+    return [CheckedOut(**_facts_of(c)) for c in them]
+
+
+def _facts_of(c: Checked) -> dict:
+    return {"de": c.de, "en": c.en, "source": c.source, "url": c.url, "read": c.read}
 
 
 def _question(q: Question) -> QuestionOut:
-    return QuestionOut(de=q.de, en=q.en, short=_both(q.short) if q.short else None,
+    return QuestionOut(**_said(q).model_dump(), short=_both(q.short) if q.short else None,
                        full=_both(q.full) if q.full else None)
 
 
@@ -206,16 +242,20 @@ def _reason_out(s: Situation) -> ReasonOut:
         matter=None if s.reason == GENERAL else Both(de=s.matters[0][0], en=s.matters[0][1]),
         role=Both(de=m.role.m, en=m.role.en), scene=_both(m.situation),
         first_words=_question(s.first_words),
-        phrases=[PhraseOut(de=p.de, en=p.en, other=list(ways))
+        phrases=[PhraseOut(**_said(p).model_dump(), other=list(ways))
                  for p, ways in zip(m.phrases, s.ways, strict=True)],
         questions=[_question(q) for q in s.questions],
-        papers=_checked(s.papers), facts=_checked(s.facts))
+        papers=_checked(s.papers), facts=_checked(s.facts),
+        ask_first=CheckedOut(**_facts_of(ASK_FIRST)) if s.ask_first else None,
+        numbers=[NumberOut(number=n.number, **_facts_of(n.what))
+                 for n in s.numbers])
 
 
 def _situation_out(s: Situation) -> SituationOut:
     m = s.mission
     return SituationOut(
         id=s.id, letter=s.letter, private=s.sensitive, name=Both(de=s.name_de, en=s.name_en),
+        other_names=list(s.other_names),
         role=Both(de=m.role.m, en=m.role.en),
         matters=[Both(de=de, en=en) for de, en in s.matters], facts=_checked(s.facts),
         situation=_both(m.situation), phrases=[_both(p) for p in m.phrases],
@@ -224,8 +264,12 @@ def _situation_out(s: Situation) -> SituationOut:
 
 @cache
 def _all_of_them() -> SituationsOut:
-    return SituationsOut(situations=[_situation_out(s) for s in SITUATIONS],
-                         letters=[_situation_out(s) for s in LETTERS])
+    return SituationsOut(
+        situations=[_situation_out(s) for s in SITUATIONS],
+        letters=[_situation_out(s) for s in LETTERS],
+        day=DayOut(show=_said(SHOW), not_understood=[_said(x) for x in NOT_UNDERSTOOD],
+                   not_understood_phone=[_said(x) for x in NOT_UNDERSTOOD_PHONE],
+                   phone_hello=_said(PHONE_HELLO)))
 
 
 def _out(a: Appointment, held: Wordings) -> AppointmentOut:
@@ -236,7 +280,7 @@ def _out(a: Appointment, held: Wordings) -> AppointmentOut:
         day_only=a.fact.day_only, over_at=a.over_at, asked=a.fact.asked_at is not None,
         reason=played(a.situation_id, own).reason, personal=own is not None,
         kept=a.mission is not None, scene=_both(m.situation),
-        phrases=[_both(p) for p in m.phrases])
+        phrases=[_said(p) for p in m.phrases])
 
 
 @router.get("/appointments/situations")

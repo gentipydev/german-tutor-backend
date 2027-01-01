@@ -3,6 +3,7 @@
   {
    "id": "buergeramt",
    "name": {"de": "Bürgeramt", "en": "Citizens' office"},
+   "other_names": ["Bürgerbüro", "Einwohnermeldeamt"],
    "fact_de": "Termin beim Bürgeramt",
    "sensitive": false,
    "letter": false,
@@ -62,6 +63,7 @@
      "second": "53421",
      "papers": ["ausweis_alle", "vermieter_bestaetigung", "titel_anmeldung", "urkunden"],
      "facts": ["zwei_wochen", "selbe_stadt", "eine_fuer_alle"],
+     "ask_first": true,
      "play": "At the question for the landlord's confirmation, say the office's own word once, too: Wohnungsgeberbestätigung. Asked to speak more slowly, say once more which papers you need, one by one, in very short sentences."
     },
     {
@@ -111,6 +113,7 @@
      "second": "34512",
      "papers": ["ausweis_melde"],
      "facts": ["melde_inhalt", "melde_wozu"],
+     "ask_first": true,
      "play": "You can print it while they wait, so they may take it with them."
     },
     {
@@ -172,6 +175,7 @@
      "second": "23415",
      "papers": ["ausweis_fz", "fz_brief", "fz_adresse"],
      "facts": ["fz_post", "fz_behoerde", "fz_kinder"],
+     "ask_first": true,
      "play": "It comes by post, so they can't take it with them. If it is for a public authority, it goes straight there."
     }
    ],
@@ -224,7 +228,8 @@
     ],
     "second": "13425",
     "papers": ["ausweis_melde"],
-    "facts": ["beistand", "nummer115"]
+    "facts": ["beistand", "nummer115"],
+    "ask_first": true
    }
   },
   {
@@ -296,6 +301,7 @@
      "second": "32451",
      "papers": ["ausweis_jobcenter", "titel_jobcenter", "zertifikat"],
      "facts": ["bsk", "bsk_berechtigung", "vertrauen"],
+     "ask_first": true,
      "play": "If they ask for the authorisation, say neither yes nor no: it is checked, and they get a letter. Name no paper that isn't in your five questions, and no date."
     },
     {
@@ -346,6 +352,7 @@
      "second": "42315",
      "papers": ["ausweis_jobcenter", "titel_jobcenter", "lebenslauf_jobcenter"],
      "facts": ["plan", "vertrauen", "absagen"],
+     "ask_first": true,
      "play": "If they ask for a job that fits, promise nothing: you look for one, and they get a letter. Name no company, no wage and no date."
     },
     {
@@ -396,6 +403,7 @@
      "second": "34215",
      "papers": ["ausweis_jobcenter", "titel_jobcenter", "brief_jobcenter", "kopien_fehlend"],
      "facts": ["kopien_jobcenter", "nachreichen", "app_hochladen"],
+     "ask_first": true,
      "play": "Take the papers, and give them a confirmation if they ask for one. Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     }
    ],
@@ -441,12 +449,14 @@
     "second": "34215",
     "papers": ["ausweis_jobcenter", "titel_jobcenter", "brief_jobcenter"],
     "facts": ["absagen", "vertrauen"],
+    "ask_first": true,
     "play": "Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter."
    }
   },
   {
    "id": "auslaenderbehoerde",
    "name": {"de": "Ausländerbehörde", "en": "Foreigners' office"},
+   "other_names": ["Ausländeramt", "Migrationsamt"],
    "fact_de": "Termin bei der Ausländerbehörde",
    "sensitive": true,
    "letter": false,
@@ -501,6 +511,7 @@
      "second": "45123",
      "papers": ["pass", "titel_zeigen", "einkommen_titel", "alles_im_schreiben"],
      "facts": ["vor_ablauf", "foto_digital", "leben_geaendert"],
+     "ask_first": true,
      "play": "Take the papers, and give them a confirmation if they ask for one. Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter."
     },
     {
@@ -547,6 +558,7 @@
      "second": "24531",
      "papers": ["pass_zeigen", "titel_zeigen", "alles_im_schreiben"],
      "facts": ["schreiben_frist", "uebersetzung"],
+     "ask_first": true,
      "play": "Take the papers, and give them a confirmation if they ask for one. Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter. Say once: “Bis Sie Post von uns bekommen, gilt die Frist in unserem letzten Brief.”"
     },
     {
@@ -593,6 +605,7 @@
      "second": "34251",
      "papers": ["pass_eat", "eat", "meldebestaetigung"],
      "facts": ["zuerst_buergeramt", "adresse_karte", "karte_buergeramt"],
+     "ask_first": true,
      "play": "The new address goes onto the card they have, so they need no new one. Name no paper that isn't in your five questions, and no date."
     }
    ],
@@ -631,6 +644,7 @@
     "second": "14235",
     "papers": ["pass_zeigen", "titel_zeigen", "alles_im_schreiben"],
     "facts": ["schreiben_frist", "leben_geaendert", "beistand"],
+    "ask_first": true,
     "play": "Name no paper that isn't in your five questions, no date and no number of weeks, and promise nothing: everything is checked, and they get a letter."
    }
   },
@@ -690,6 +704,8 @@
      "second": "13245",
      "papers": ["versichertenkarte", "medikamentenliste", "befunde"],
      "facts": ["aufschreiben", "wichtigstes_zuerst", "nachfragen"],
+     "ask_first": true,
+     "numbers": ["112", "116117"],
      "play": "First you are at the reception, for your first question and whether they have been here before. Then say that the doctor is ready, ask the rest as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again or do anything else: only come again if it doesn't get better. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     },
     {
@@ -749,6 +765,8 @@
      "second": "23154",
      "papers": ["versichertenkarte", "impfpass", "medikamentenliste"],
      "facts": ["checkup_wann", "nuechtern", "checkup_was"],
+     "ask_first": true,
+     "numbers": ["112", "116117"],
      "play": "First you are at the reception, for your first three questions. Then say that the doctor is ready, ask the rest as the doctor (they aren't ill), and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. For the next check-up name no day. If what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     },
     {
@@ -800,6 +818,8 @@
      "second": "34125",
      "papers": ["versichertenkarte", "packung"],
      "facts": ["erezept_karte", "erezept_druck", "erezept_familie"],
+     "ask_first": true,
+     "numbers": ["112", "116117"],
      "play": "You are only at the reception, and nobody has to be ill. Name no medicine yourself and give no medical advice. If they ask whether they can go straight to the pharmacy: yes, as soon as the doctor has signed. If what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
     }
    ],
@@ -850,12 +870,15 @@
     "second": "23145",
     "papers": ["versichertenkarte", "medikamentenliste", "befunde", "ueberweisung"],
     "facts": ["wichtigstes_zuerst", "fragen_aufschreiben", "nachfragen"],
+    "ask_first": true,
+    "numbers": ["112", "116117"],
     "play": "First you are at the reception, for your first three questions. Then say that the doctor is ready, ask the rest as the doctor, and then say “Ich untersuche Sie jetzt … So, fertig. Haben Sie noch eine Frage?” Name no illness and no medicine, and give no medical advice. If they ask whether they must come again: if they are ill, only if it doesn't get better; otherwise the reception will tell them. Pain belongs to the game, also “Ich habe starke Schmerzen.” But if what they say can mean danger to life, such as pain in the chest or “Ich bekomme keine Luft.”, even said calmly, or if they seem ill for real, stop playing and name 112 (danger to life) or 116117."
    }
   },
   {
    "id": "kita",
    "name": {"de": "Kita", "en": "Daycare"},
+   "other_names": ["Kindergarten", "Kindertagesstätte"],
    "fact_de": "Termin in der Kita",
    "sensitive": false,
    "letter": false,
@@ -905,6 +928,7 @@
      "second": "23415",
      "papers": ["masern_nachweis", "impfberatung"],
      "facts": ["kita_online", "masern", "aufnahmegespraech"],
+     "ask_first": true,
      "play": "It is your daycare: whether a place is free, you may make up. But promise none and name no day: you will write to them."
     },
     {
@@ -955,6 +979,7 @@
      "second": "24315",
      "papers": ["masern_nachweis"],
      "facts": ["erste_zeit", "eine_person", "mehrere_wochen"],
+     "ask_first": true,
      "play": "What the child should bring is everyday things, such as slippers, spare clothes and a cuddly toy."
     },
     {
@@ -1043,6 +1068,7 @@
   {
    "id": "vermieter",
    "name": {"de": "Vermieter", "en": "Landlord"},
+   "other_names": ["Hausverwaltung"],
    "fact_de": "Termin mit dem Vermieter",
    "sensitive": false,
    "letter": false,
@@ -1161,6 +1187,7 @@
      "second": "31425",
      "papers": ["mappe", "selbstauskunft"],
      "facts": ["nebenkosten", "energieausweis"],
+     "ask_first": true,
      "play": "It is your flat: show them round, room by room, and let them ask. It is free at once. Rent, costs and size are on the sheet you give them. Never ask about religion, origin or family plans."
     },
     {
@@ -1269,6 +1296,7 @@
   {
    "id": "bank",
    "name": {"de": "Bank", "en": "Bank"},
+   "other_names": ["Sparkasse"],
    "fact_de": "Termin bei der Bank",
    "sensitive": false,
    "letter": false,
@@ -1316,6 +1344,7 @@
      "second": "25134",
      "papers": ["ausweis_bank", "ohne_pass", "steuer_id", "meldebescheinigung"],
      "facts": ["basiskonto", "zehn_tage"],
+     "ask_first": true,
      "play": "The prices are on the sheet you give them: name none. The card comes by post, and you name no day. Never ask for a PIN, a TAN or a password."
     },
     {
@@ -1368,6 +1397,7 @@
      "second": "13425",
      "papers": ["ausweis_polizei", "iban"],
      "facts": ["sperren", "sperre_notieren", "polizei"],
+     "numbers": ["116 116"],
      "play": "The new card comes by post, and you name no day. Never ask for a PIN, a TAN or a password."
     },
     {
@@ -1427,6 +1457,7 @@
      "second": "21345",
      "papers": [],
      "facts": ["pin", "tan", "kontoauszug"],
+     "ask_first": true,
      "play": "Ask which payment or which word they mean, and wait. A word you explain in easy German. What a payment is, you can't see now: once they have named it, you look it up and write to them. Never ask for a PIN, a TAN or a password."
     }
    ],
@@ -1468,12 +1499,14 @@
     "second": "31425",
     "papers": [],
     "facts": ["pin", "tan", "kontoauszug"],
+    "ask_first": true,
     "play": "Never ask for a PIN, a TAN or a password."
    }
   },
   {
    "id": "vorstellungsgespraech",
    "name": {"de": "Vorstellungsgespräch", "en": "Job interview"},
+   "other_names": ["Bewerbungsgespräch"],
    "fact_de": "Vorstellungsgespräch",
    "sensitive": false,
    "letter": false,
@@ -1533,6 +1566,7 @@
      "second": "31425",
      "papers": ["einladung", "bewerbung", "titel_arbeit", "bescheinigung_kueche"],
      "facts": ["gesundheitsamt", "probearbeiten", "wann_antwort"],
+     "ask_first": true,
      "play": "You may make up simple working hours, but name no wage. If they ask when they get an answer: soon, by phone or by e-mail. Never ask where they are from, or about religion, family, children or illnesses."
     },
     {
@@ -1596,6 +1630,7 @@
      "second": "31245",
      "papers": ["einladung", "bewerbung", "zertifikate", "titel_arbeit", "anerkennung"],
      "facts": ["anerkennung", "masern_krankenhaus", "wann_antwort"],
+     "ask_first": true,
      "play": "You may make up simple working hours, but name no wage. If they ask when they get an answer: soon, by phone or by e-mail. Never ask where they are from, or about religion, family, children or illnesses."
     },
     {
@@ -1669,6 +1704,7 @@
      "second": "21345",
      "papers": ["einladung", "bewerbung", "titel_arbeit", "stift"],
      "facts": ["lebenslauf_erzaehlen", "firma", "eigene_fragen"],
+     "ask_first": true,
      "play": "Ask what they did before, too. Name no salary yourself. If they ask when they get an answer: soon, by phone or by e-mail. Never ask where they are from, or about religion, family, children or illnesses."
     }
    ],
@@ -1732,6 +1768,7 @@
     "second": "31425",
     "papers": ["einladung", "bewerbung", "titel_arbeit", "stift"],
     "facts": ["lebenslauf_erzaehlen", "eigene_fragen", "wann_antwort"],
+    "ask_first": true,
     "play": "Ask what they did before, too. If they ask when they get an answer: soon, by phone or by e-mail. Never ask where they are from, or about religion, family, children or illnesses."
    }
   }
@@ -4655,6 +4692,48 @@
    "say": {"de": "Ja, natürlich. Ich sage es noch einmal.", "en": "Yes, of course. I'll say it again."},
    "fits": ["brief_termin", "brief_unterlagen", "brief_zahlung", "brief_bescheid"]
   }
+ ],
+ "numbers": {
+  "112": {
+   "de": "Notruf, Tag und Nacht: Jemand ist in Lebensgefahr, oder es brennt.",
+   "en": "Emergency number, day and night: someone's life is in danger, or there is a fire.",
+   "source": "gesund.bund.de",
+   "url": "https://gesund.bund.de/notfallnummern",
+   "read": "2026-12-30"
+  },
+  "116117": {
+   "de": "Ärztlicher Bereitschaftsdienst: Du brauchst schnell einen Arzt, aber die Praxis hat zu.",
+   "en": "On-call doctors: you need a doctor quickly, but the practice is closed.",
+   "source": "gesund.bund.de",
+   "url": "https://gesund.bund.de/notfallnummern",
+   "read": "2026-12-30"
+  },
+  "116 116": {
+   "de": "Sperr-Notruf: Hier kannst du deine Karte sperren lassen, Tag und Nacht.",
+   "en": "Blocking hotline: here you can have your card blocked, day and night.",
+   "source": "Stiftung Warentest",
+   "url": "https://www.test.de/EC-Karte-Girocard-Kreditkarte-So-sperren-Sie-die-Karte-schnell-und-sicher-4571575-0/",
+   "read": "2026-12-30"
+  }
+ },
+ "ask_first": {
+  "de": "Das ist nicht überall gleich. Frag vorher, was du mitbringen sollst.",
+  "en": "This isn't the same everywhere. Ask beforehand what you should bring.",
+  "source": "BayernPortal",
+  "url": "https://www.bayernportal.de/dokumente/leistung/736199102498?plz=90762&behoerde=23775978388&gemeinde=834634224699",
+  "read": "2026-12-30"
+ },
+ "phone_hello": {"de": "Guten Tag, mein Name ist …", "en": "Hello, my name is …"},
+ "show": {"de": "Ich lerne Deutsch. Bitte sprechen Sie langsam.", "en": "I'm learning German. Please speak slowly."},
+ "not_understood": [
+  {"de": "Können Sie das bitte wiederholen?", "en": "Could you repeat that, please?"},
+  {"de": "Können Sie bitte langsamer sprechen?", "en": "Could you speak more slowly, please?"},
+  {
+   "de": "Können Sie mir das bitte aufschreiben?",
+   "en": "Could you write that down for me, please?",
+   "phone": {"de": "Können Sie mir das bitte schriftlich geben?", "en": "Could you give me that in writing, please?"}
+  },
+  {"de": "Können Sie das bitte einfacher sagen?", "en": "Could you say that in a simpler way, please?"}
  ],
  "heard_words": {
   "common": "ich du er sie es wir ihr mich mir dich dir ihn ihm ihnen uns euch man sich selbst der die das den dem des ein eine einen einem einer eines mein meine meinen meinem meiner meines unser unsere unseren unserem unserer ihre ihren ihrem ihrer ihres sein seine seinen seinem seiner dieser diese dieses diesen diesem in im ins an am auf aus bei beim mit von vom zu zum zur für wegen um über dass ob als und oder aber denn weil wenn da hier dann damit dazu dafür davon darüber daran ja bitte auch mal gern gerne leider doch so sehr nur jetzt eigentlich vielleicht einmal also noch gleich heute gestern bisschen kurz genau eben halt gerade wirklich ganz ungefähr okay ok gut nun ach oh ah äh ähm hm na tja hallo entschuldigung danke dank vielen guten tag abend grüß gott moment habe hab haben hat hätte hätten bin ist sind war wäre werde wird werden wurde würde würden kann können könnte könnten möchte möchten will wollte wollen muss müssen müsste darf dürfte dürfen soll sollte sollen etwas alles mehr frau herr herrn doktor eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf halb uhr montag dienstag mittwoch donnerstag freitag samstag sonntag januar februar märz april mai juni juli august september oktober november dezember erste ersten erster zweite zweiten zweiter zweites dritte dritten vierte vierten fünfte fünften sechste sechsten siebte siebten achte achten neunte neunten zehnte zehnten elfte elften zwölfte zwölften kita kindergarten bank filiale praxis amt haus *straße *allee *gasse aktenzeichen",

@@ -9,11 +9,16 @@ import pytest
 
 from app.appointments.check import LONGEST, problems
 from app.appointments.situations import (
+    ASK_FIRST,
     BY_ID,
     GENERAL,
     LETTERS,
+    NOT_UNDERSTOOD,
+    NOT_UNDERSTOOD_PHONE,
     PEOPLE,
+    PHONE_HELLO,
     REASONS,
+    SHOW,
     SITUATIONS,
     SURPRISES,
     every,
@@ -142,7 +147,7 @@ def test_nothing_said_with_sie_has_a_du_left(s):
 @pytest.mark.parametrize("s", ALL, ids=_name)
 def test_every_fact_and_every_paper_has_its_source_and_its_day(s):
     assert 2 <= len(s.facts) <= 3 and len(s.papers) <= 6
-    for f in (*s.facts, *s.papers):
+    for f in (*s.facts, *s.papers, *(n.what for n in s.numbers), ASK_FIRST):
         url = urlparse(f.url)
         assert url.scheme == "https" and url.netloc in OFFICIAL, f.url
         assert date(2026, 12, 1) <= f.read
@@ -210,3 +215,36 @@ def test_each_reason_has_a_surprise_and_none_names_a_paper():
         assert set(x.fits) <= set(BY_ID)
         for reason in x.not_for:
             assert named(*reason.split(".")) is not None
+
+
+def test_the_numbers_stand_where_they_are_needed():
+    """112 and 116 117 at the doctor's, 116 116 for a lost card, and nowhere else."""
+    found = {_name(s): [n.number for n in s.numbers] for s in ALL if s.numbers}
+    doctor = {f"arzt.{s.reason}" for s in every("arzt")}
+    assert found == {**dict.fromkeys(doctor, ["112", "116117"]), "bank.karte_verloren": ["116 116"]}
+    for n in (n for s in ALL for n in s.numbers):
+        assert n.number.replace(" ", "").isdigit() and n.what.de.endswith(".")
+
+
+def test_what_to_bring_is_to_be_asked_first_where_it_is_not_the_same_everywhere():
+    for s in ALL:
+        # Nobody goes anywhere with a letter, and where nothing is listed there is nothing to ask,
+        # but at the bank, which wants something else for each question.
+        assert not (s.letter and s.ask_first), _name(s)
+        assert s.papers or not s.ask_first or s.id == "bank", _name(s)
+    assert sum(s.ask_first for s in ALL) == 26
+
+
+def test_what_a_place_is_called_elsewhere():
+    assert BY_ID["buergeramt"].other_names == ("Bürgerbüro", "Einwohnermeldeamt")
+    for s in ALL:
+        assert s.other_names == BY_ID[s.id].other_names and s.name_de not in s.other_names
+
+
+def test_the_words_for_the_day_itself():
+    assert SHOW.de == "Ich lerne Deutsch. Bitte sprechen Sie langsam."
+    assert len(NOT_UNDERSTOOD) == len(NOT_UNDERSTOOD_PHONE) == 4 and PHONE_HELLO.de.endswith("…")
+    for x in (SHOW, PHONE_HELLO, *NOT_UNDERSTOOD, *NOT_UNDERSTOOD_PHONE):
+        assert x.en and not _DU.search(x.de)
+    # Nobody can write something down for them on the phone.
+    assert "aufschreiben" in NOT_UNDERSTOOD[2].de and "schriftlich" in NOT_UNDERSTOOD_PHONE[2].de
