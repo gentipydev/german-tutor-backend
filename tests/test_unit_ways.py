@@ -26,6 +26,41 @@ TRIED = {
             "Ich wollte noch etwas zur Kaution fragen.",
             "Ich wüsste gern noch, was in den Nebenkosten ist.",
             "Ich möchte noch wissen, wie das mit der Kündigung ist.",
+            # Somebody who rents:
+            "Ich hätte da noch eine Frage wegen der Kaution.",
+            "Was ich noch fragen wollte: Ist der Strom in den Nebenkosten auch mit drin?",
+            "Bevor ich unterschreibe, muss ich noch etwas wissen über die Kündigung.",
+            "Moment, hier auf Seite vier ist mir eine Sache noch nicht klar.",
+            "Ich habe gestern mit meiner Frau alles gelesen, und bei der Heizung war ein Satz, "
+            "den wir beide nicht verstanden haben. Können wir da noch mal kurz draufschauen?",
+            "Und dann noch was zu den Haustieren: Wir haben eine Katze, ist das okay?",
+            "Darf ich kurz noch was fragen? Es geht um den Keller.",
+            "Ich habe noch paar Fragen für die Nebenkosten.",
+            "Und wie ist das eigentlich mit dem Streichen, muss ich das machen, wenn ich ausziehe?",
+            "Bei der Kündigung bin ich nicht sicher, ob ich das richtig verstehe. Drei Monate, "
+            "aber ab wann?",
+            "Äh, noch eine Frage, was bedeutet das hier, Vorauszahlung?",
+            "Mich würde noch interessieren, ob die Miete jedes Jahr höher wird.",
+            # Learners, with their mistakes:
+            "Ich habe noch eine Frage zu die Nebenkosten.",
+            "Entschuldigung, ich habe noch ein Frage für die Kaution.",
+            "Ich möchte noch etwas fragen über die Kündigung.",
+            "Kann ich noch eine Frage stellen wegen Mietvertrag?",
+            "Ich hab noch Frage, es geht über die Nebenkosten.",
+            "Noch eine Frage bitte, was ist mit die Kaution?",
+            "Eine Frage hätte ich noch zur Kaution.",
+            "Ich wollte noch kurz was zu den Nebenkosten fragen.",
+            "Bei der Kündigungsfrist ist mir noch was unklar, darf ich da kurz nachfragen?",
+            "Bevor ich unterschreibe, müsste ich noch was zur Übergabe wissen.",
+            # Somebody who gets stuck:
+            "Was ist denn alles in den Nebenkosten?",
+            "Wie hoch ist die Kaution?",
+            "Darf ich eine Katze haben?",
+            "Den Satz auf Seite vier verstehe ich nicht.",
+            "Was bedeutet Kaution?",
+            "Frage noch: die Kaution, wann muss ich bezahlen?",
+            "Muss ich die Kaution sofort bezahlen?",
+            "Ich habe eine Frage, bitte. Nebenkosten, was ist das?",
         ],
         "wrong": [
             "Ich habe keine Fragen mehr.",
@@ -36,6 +71,36 @@ TRIED = {
             "Ich möchte unterschreiben.",
             "Da muss ich noch meine Frau fragen.",
             "Das ist kein Problem.",
+            # Somebody who rents:
+            "Nein danke, für mich ist alles klar, ich habe keine Fragen mehr zum Vertrag.",
+            "Die Nebenkosten sind ganz schön hoch.",
+            "Haben Sie noch Fragen zu meinen Unterlagen?",
+            "Das mit der Kaution hat mir Ihre Kollegin gestern am Telefon schon erklärt.",
+            "Wenn ich später noch eine Frage zur Heizung habe, rufe ich Sie einfach an.",
+            "Die Kaution überweise ich am Montag, das Geld ist schon da.",
+            "Für meine alte Wohnung habe ich letzte Woche die Kündigung geschrieben.",
+            "Auf Seite vier steht, dass ich drei Monate vorher kündigen muss.",
+            # Learners:
+            "Ich habe keine Fragen mehr zu den Nebenkosten.",
+            "Haben Sie noch eine Frage zur Kaution?",
+            "Die Nebenkosten sind mir ein bisschen zu hoch.",
+            "Meine Frage zur Kündigung hat Ihre Kollegin gestern schon beantwortet.",
+            "Ich habe den Vertrag gelesen und alles ist klar für mich.",
+            "Die Kaution überweise ich gleich morgen.",
+            # Somebody who gets stuck:
+            "Die Kaution?",
+            "Wie bitte? Die Kaution?",
+            "Das verstehe ich nicht.",
+            "Ich verstehe Sie nicht, bitte langsamer.",
+            "Haben Sie Fragen zu den Nebenkosten?",
+            "Die Nebenkosten, ja.",
+            "Ich habe die Kaution schon bezahlt.",
+            "Gut, die Kaution ist kein Problem.",
+            "Ja, das mit der Kündigung ist klar.",
+            "Wo kann ich unterschreiben?",
+            "Ist das Fenster noch kaputt?",
+            "Was haben Sie gesagt?",
+            "Können Sie das wiederholen?",
         ],
     },
     "Vorher wäre es mir lieber, weil …": {
@@ -55,6 +120,52 @@ TRIED = {
             "Kann der Handwerker nicht früher kommen? Ich arbeite tagsüber.",
             "Nachher ist schlecht für mich, weil ich tagsüber arbeite.",
             "Nach dem Einzug ist schwierig, da bin ich nie zu Hause.",
+            # Somebody who rents:
+            "Mir wäre es lieber, wenn das vor dem Einzug gemacht wird. Ich arbeite nämlich den "
+            "ganzen Tag.",
+            "Können Sie das nicht vorher machen lassen? Wenn ich da erst mal wohne, ist "
+            "tagsüber keiner da, der aufmacht.",
+            "Ehrlich gesagt hätte ich das gern fertig, bevor wir einziehen. Wir haben ein Baby, "
+            "und im Bad wird es sonst zu kalt.",
+            "Nachher ist schlecht für mich, besser vorher, weil ich muss jeden Tag um sechs zur "
+            "Arbeit.",
+            "Geht das nicht noch diese Woche? Am Samstag kommen schon meine Möbel, und dann "
+            "steht alles voll.",
+            "Lieber zuerst reparieren und dann ziehe ich ein, sonst regnet es mir ins Bad.",
+            "Ich würde bevorzugen vor der Übergabe, weil ich bin neu in meiner Firma und kriege "
+            "jetzt keinen Urlaub.",
+            "Machen Sie es doch bitte, solange die Wohnung noch leer ist, dann muss ich dafür "
+            "nicht extra freinehmen.",
+            "Das ist ja Erdgeschoss, da habe ich Angst, wenn das Fenster nicht zugeht. Bitte "
+            "lassen Sie es vor Samstag machen.",
+            "Kann der Handwerker vielleicht am Freitag kommen, also noch vor uns? Ab Montag bin "
+            "ich zwei Wochen auf Montage.",
+            "Für mich ist wichtig, dass das Fenster schon in Ordnung ist, wenn ich einziehe, "
+            "weil meine Tochter hat Asthma und ein feuchtes Bad ist schlecht für sie.",
+            "Vor dem Einzug wäre besser, denn ich habe Nachtschicht und schlafe am Tag.",
+            # Learners, with their mistakes:
+            "Vorher ist mir lieber, weil ich muss den ganzen Tag arbeiten.",
+            "Ich möchte lieber vorher, weil am Tag ist niemand zu Hause.",
+            "Es ist besser vor dem Einzug, weil wir haben ein kleines Baby.",
+            "Können Sie das bitte vorher machen, weil danach ich habe keine Zeit?",
+            "Ich bevorzuge vorher, weil tagsüber ich bin bei der Arbeit.",
+            "Für mich ist es besser, wenn der Handwerker kommt vor dem Umzug, weil dann ist die "
+            "Wohnung noch leer.",
+            "Mir wär's ehrlich gesagt lieber, wenn das noch vor dem Einzug gemacht wird, ich "
+            "bin nämlich tagsüber nicht da.",
+            "Ginge das auch vor der Übergabe? Danach ist bei mir tagsüber nämlich keiner zu Hause.",
+            "Ich fände es besser, wenn das vorher erledigt wird, sonst muss ich mir extra "
+            "freinehmen.",
+            "Vor Samstag wäre mir schon lieber, weil es sonst im Bad die ganze Zeit zieht.",
+            # Somebody who gets stuck:
+            "Nein, bitte vorher.",
+            "Vorher bitte, ich arbeite.",
+            "Ich will das vorher.",
+            "Nach dem Einzug habe ich keine Zeit, ich arbeite jeden Tag.",
+            "Besser vorher.",
+            "Nein, nicht nachher, vorher bitte!",
+            "Kann er nicht schon morgen kommen?",
+            "Das Fenster bitte vor dem Einzug.",
         ],
         "wrong": [
             "Nachher ist es mir lieber.",
@@ -69,6 +180,35 @@ TRIED = {
             "Muss ich die Kaution vorher bezahlen?",
             "Können Sie das Fenster reparieren?",
             "Ich arbeite tagsüber.",
+            # Somebody who rents:
+            "Kein Problem, das können Sie ruhig machen, wenn ich schon drin wohne.",
+            "Nach dem Einzug passt es mir sogar besser, weil ich dann Urlaub habe.",
+            "Sagen Sie mir bitte vorher Bescheid, wann der Handwerker kommt, weil ich mir dann "
+            "freinehmen muss.",
+            "Vorher habe ich in einer WG gewohnt, da war im Bad auch immer etwas kaputt.",
+            "Das Fenster geht nicht richtig zu, weil der Griff kaputt ist.",
+            "Wann kommt der Handwerker denn genau?",
+            "Tagsüber ist bei mir leider niemand zu Hause.",
+            "Mir ist egal, wann Sie das machen, Hauptsache, es wird gemacht.",
+            # Learners:
+            "Nach dem Einzug passt es mir besser, weil ich dann Urlaub habe.",
+            "Es ist mir egal, wann der Handwerker kommt, bei uns ist immer jemand zu Hause.",
+            "Das Fenster geht nicht zu, weil der Griff ist kaputt.",
+            "Vorher habe ich in Köln gewohnt, weil ich dort gearbeitet habe.",
+            "Die Wände streiche ich lieber selbst, weil das billiger ist.",
+            "Kein Problem, er kann auch nach der Übergabe kommen.",
+            # Somebody who gets stuck:
+            "Nachher ist besser, vorher habe ich keine Zeit.",
+            "Nach dem Einzug ist gut.",
+            "Wann kommt er?",
+            "Ja, das ist gut, danke.",
+            "Ich ziehe erst ein, dann reparieren Sie das Fenster.",
+            "Diese Woche habe ich viel Arbeit.",
+            "Ich komme vor dem Einzug noch einmal vorbei.",
+            "Kann ich vor Samstag den Schlüssel bekommen?",
+            "Später ist kein Problem.",
+            "Danach ist auch gut.",
+            "Ich bin tagsüber nicht zu Hause.",
         ],
     },
     "Könnten Sie das in den Vertrag schreiben?": {
@@ -91,6 +231,41 @@ TRIED = {
             "Schreiben Sie es bitte noch dazu?",
             "Bitte notieren Sie das im Vertrag.",
             "Können Sie das bitte aufschreiben?",
+            # Somebody who rents:
+            "Können wir das bitte noch in den Vertrag reinschreiben?",
+            "Mir wäre wohler, wenn das auch im Vertrag steht.",
+            "Kann ich das schriftlich haben, am besten gleich hier im Vertrag?",
+            "Ist da unten noch Platz? Dann schreiben Sie doch kurz hin, dass das Fenster "
+            "repariert wird.",
+            "Ich hätte das gern schwarz auf weiß und nicht nur mündlich.",
+            "Machen Sie bitte eine kleine Notiz in Vertrag wegen dem Fenster.",
+            "Ich unterschreibe gern, aber das mit dem Fenster muss da noch rein.",
+            "Nehmen Sie das bitte noch in den Vertrag auf, am besten mit Datum.",
+            "Kann man das noch ergänzen, hier hinten, wo steht Sonstiges?",
+            "Es wäre nett, wenn Sie das im Vertrag notieren, sonst vergessen wir es beide.",
+            "Ich sehe das Fenster hier im Vertrag gar nicht. Fügen Sie das bitte noch dazu?",
+            "Meine Freundin hat gesagt, ich soll alles im Vertrag haben, was wir besprechen. "
+            "Also bitte auch das mit dem Fenster.",
+            # Learners, with their mistakes:
+            "Können Sie das bitte in Vertrag schreiben?",
+            "Könnten Sie das im Vertrag schreiben, bitte?",
+            "Ich möchte, dass Sie schreiben das in den Vertrag.",
+            "Kannst du das auch in den Mietvertrag schreiben?",
+            "Können Sie das aufschreiben im Vertrag, dann vergessen wir nicht.",
+            "Ist es möglich, dass das steht auch im Vertrag?",
+            "Können wir das bitte noch in den Vertrag reinschreiben?",
+            "Mir wäre wichtig, dass das mit dem Fenster auch im Vertrag steht.",
+            "Das hätte ich gern schriftlich, am besten direkt im Mietvertrag.",
+            "Könnte man das noch als Zusatz in den Vertrag aufnehmen?",
+            # Somebody who gets stuck:
+            "Bitte in Vertrag schreiben.",
+            "Schreiben Sie das, bitte, in den Vertrag?",
+            "Bitte schriftlich.",
+            "Kann das in den Vertrag?",
+            "Ich möchte das im Vertrag.",
+            "Das soll im Vertrag sein.",
+            "Können Sie schreiben? In Vertrag?",
+            "Ich will das auf Papier.",
         ],
         "wrong": [
             "Wo steht das im Vertrag?",
@@ -103,6 +278,32 @@ TRIED = {
             "Können Sie mir eine E-Mail schreiben?",
             "Ich schreibe es mir auf.",
             "Das brauche ich nicht schriftlich.",
+            # Somebody who rents:
+            "Steht das schon im Vertrag, oder habe ich das übersehen?",
+            "Sie müssen das nicht aufschreiben, ich glaube Ihnen das.",
+            "Ich schreibe mir das schnell auf, damit ich es nicht vergesse.",
+            "Könnten Sie mir den Vertrag noch einmal per E-Mail schicken?",
+            "Könnten Sie diesen Satz bitte aus dem Vertrag streichen?",
+            "Vergessen Sie das mit dem Fenster bitte nicht.",
+            "Wo muss ich den Vertrag denn unterschreiben, hier unten?",
+            "Ich nehme den Vertrag lieber mit nach Hause und lese ihn noch einmal in Ruhe.",
+            # Learners:
+            "Das müssen Sie nicht extra in den Vertrag schreiben.",
+            "Wo steht das denn im Vertrag?",
+            "Könnten Sie mir den Vertrag noch einmal schicken?",
+            "Könnten Sie das Fenster bitte noch diese Woche reparieren?",
+            "Ach so, das steht schon im Vertrag, auf Seite vier.",
+            "Ich habe den Vertrag noch nicht unterschrieben, weil ich muss ihn zuerst lesen.",
+            # Somebody who gets stuck:
+            "Im Vertrag steht viel.",
+            "Ist das der Vertrag?",
+            "Den Vertrag habe ich zu Hause.",
+            "Schreiben Sie mir bitte eine Nachricht.",
+            "Das haben wir schon schriftlich.",
+            "Schreiben Sie mir Ihre Nummer auf?",
+            "Kann ich den Vertrag haben?",
+            "Ich glaube Ihnen das.",
+            "Ist gut, danke.",
         ],
     },
 }

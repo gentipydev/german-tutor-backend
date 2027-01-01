@@ -11,35 +11,70 @@ there; "?" only when it is asked; "#" any other words are fine; "~" with "nicht"
 Every sentence of such a unit is tried out with natural and with wrong ways to say it
 (tests/test_unit_ways.py): a new unit brings its own there, and here what they need."""
 
-_BEFORE = "vorher./davor./früher./vor_dem/vor_der/vor_samstag/vorm./bevor_ich"
+_BEFORE = ("vorher./davor./früher./vor_dem/vor_der/vor_samstag/vorm./vor_uns/bevor_ich/bevor_wir/"
+           "bis_zum_einzug/bis_zur_übergabe/bis_samstag/diese_woche/noch_leer/schon_morgen/"
+           "zuerst_repar/erst_repar/zuerst_das_fenster/erst_das_fenster")
 _AFTER = "nachher./danach./später./nach_dem/nach_der"
+_MAY_I = "-kann_ich/könnte_ich/muss_ich/darf_ich/soll_ich"
+# What a lease is about, and what makes a question of it ("Die Kaution?" is none).
+_LEASE = ("nebenkosten/kaution/kündig/miete./heizung/strom./wasser./müll/haustier/hund./katze/"
+          "keller/garten/garage/küche/schlüssel/übergabe/streichen/hausordnung")
+_ASKS = ("was./wie./wann/wo./wer./warum/welche/ob./ist./sind./muss/kann./darf/gibt/kostet/"
+         "bedeutet/heißt/gehör/bekomm/brauch")
 
 WAYS: dict[str, tuple[str, ...]] = {
     # Wohnen
     "Ich habe noch eine Frage zu …": (
         "# ich/wir/mir frage./fragen. noch/eine/etwas/zwei/paar/kurz/mal/da."
-        " -haben_sie -hast_du -meine./meinen.",
-        "# eine_frage noch/zu./zum./zur. -haben_sie -hast_du",
+        " -haben_sie -hast_du -meine./meinen. -später/falls/wenn_ich_noch_fragen/wenn_ich_fragen",
+        "# eine_frage noch/zu./zum./zur. -haben_sie -hast_du -später/falls/wenn_ich_noch_eine",
         "# ich wissen/wüsste noch/gern/genau",
+        "# mich würde interess",
+        "# noch_was/noch_etwas/noch_eins/noch_eine_sache zu./zum./zur./wegen -tun./sagen/erzähl",
+        # What isn't clear in it is asked as well.
+        f"# {_LEASE}/vertrag/seite/satz/punkt/stelle nicht verst/klar./sicher./genau"
+        " -frage./fragen.",
+        # Most people just ask.
+        f"?# {_LEASE} {_ASKS} -wie_bitte -haben_sie_noch/haben_sie_frage"
+        " -vorher/früher/vor_der/vor_dem/bevor/repar/handwerker/schreib",
     ),
     "Vorher wäre es mir lieber, weil …": (
-        f"# {_BEFORE} lieber/besser/wichtig -egal/lieber_nach/lieber_später",
-        f"# {_BEFORE} repar/handwerker/gemacht./machen/macht./fertig/kommen/geht./ginge"
-        " könn/kann./möcht/soll/muss./müss/bitte/ginge/geht./hätte/würde/brauch"
-        " -egal -kann_ich/könnte_ich/muss_ich/darf_ich/soll_ich",
+        f"# {_BEFORE} lieber/besser/wichtig/bevorzug/vorzieh/vorziehen"
+        " -egal/lieber_nach/lieber_später/bescheid",
+        f"# {_BEFORE} will_das/möchte_das/möchte_es/hätte_das/hätte_es/brauche_das"
+        " -egal/lesen./sehen./anschau/überleg",
+        # "Nein, bitte vorher.": a few words are enough.
+        f"~# {_BEFORE} bitte -egal/bescheid/sagen/geben/schick/zeig/anruf/schlüssel/*vertrag"
+        f" {_MAY_I}",
+        f"# {_BEFORE} repar/handwerker/gemacht./machen/macht./fertig/ordnung/kommen/geht./ginge"
+        " könn/kann./möcht/soll/muss./müss/bitte/ginge/geht./hätte/würde/brauch/gern"
+        f" -egal/bescheid {_MAY_I}",
         f"?~# {_BEFORE} repar/handwerker/gemacht./machen/fertig/kommen/geht./ginge"
-        " könn/kann./soll/geht./ginge/bitte -kann_ich/könnte_ich/muss_ich/darf_ich/soll_ich",
+        f" könn/kann./soll/geht./ginge/bitte -bescheid {_MAY_I}",
+        "# wenn_ich_einzieh/wenn_wir_einzieh/beim_einzug/zum_einzug fertig/repar/ordnung/gemacht."
+        f" wichtig/möcht/soll/muss./müss/will./wollen/gern/lieber/besser -egal {_MAY_I}",
         f"# {_AFTER} schlecht/schwierig/schwer./ungünstig/zu_spät/problem",
+        f"# {_AFTER} nicht/nie/niemand/kein/keine/keinen geht./gut./passt/zeit./möglich/hause/da."
+        " -vorher_/lieber_nach/besser_nach",
     ),
     "Könnten Sie das in den Vertrag schreiben?": (
-        "# *vertrag schreib/aufnehm/notier/ergänz/hinein/rein./festhalt/eintrag"
+        "# *vertrag schreib/aufnehm/notier/notiz/ergänz/hinein/rein./reinschreib/festhalt/eintrag"
         " -was./wo./ich_schreibe",
+        "# *vertrag nehm auf. -was./wo.",
         "# *vertrag steh/geschrieben/aufgenommen/notiert/festgehalten"
-        " möcht/soll/muss./kann./könnt/hätte/wäre/würde -was./wo.",
-        "# schriftlich",
-        "?~# schriftlich",
-        "# dazuschreib/aufschreib/notier/festhalt/hineinschreib/reinschreib"
-        " könn/kann./bitte/möcht/würde/sollte -ich_mir",
-        "# schreib dazu./auf./hinein./rein. -ich_schreibe",
+        " möcht/soll/muss./kann./könnt/hätte/wäre/würde/wichtig/möglich -was./wo.",
+        "# im_vertrag/im_mietvertrag haben./sein./möchte_das/will_das/hätte_das"
+        " möcht/soll/muss./will./wollen/gern/hätte/lieber/würde",
+        "# in_den_vertrag/in_den_mietvertrag/in_vertrag kann./könn/muss./soll/möcht/bitte"
+        f" -was./wo./schau/seh/les {_MAY_I}",
+        "# schriftlich/auf_papier -schon_schriftlich",
+        "?~# schriftlich -schon_schriftlich",
+        "~# schwarz_auf_weiß -brauch",
+        "# dazuschreib/aufschreib/hinschreib/hineinschreib/reinschreib/notier/ergänz/festhalt/"
+        "hinzufüg/dazufüg/einfüg könn/kann./bitte/möcht/würde/sollte/muss. -ich_mir",
+        "# schreib dazu./auf./hinein./rein./hin./drauf. -ich_schreibe"
+        " -nummer/adresse/telefon/mail/namen.",
+        "# füg dazu./hinzu./ein. -ich_füge",
+        f"# das. muss/soll/kann./könn rein./hinein. noch/da./fenster {_MAY_I}",
     ),
 }
