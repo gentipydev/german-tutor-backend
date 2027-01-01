@@ -34,8 +34,8 @@
     }
    ],
    "opening": {
-    "m": "Wir spielen: Du möchtest eine Wohnung mieten und hast noch Fragen zum Vertrag. Ich bin der Hausverwalter.",
-    "f": "Wir spielen: Du möchtest eine Wohnung mieten und hast noch Fragen zum Vertrag. Ich bin die Hausverwalterin."
+    "m": "Wir spielen: Du willst eine Wohnung mieten und hast Fragen zum Vertrag. Ich bin der Hausverwalter.",
+    "f": "Wir spielen: Du willst eine Wohnung mieten und hast Fragen zum Vertrag. Ich bin die Hausverwalterin."
    }
   }
  },
@@ -51,7 +51,7 @@
       "de": "Mietvertrag",
       "pos": "noun",
       "en": "tenancy agreement, lease",
-      "drawing": "mietvertrag",
+      "drawing": "lease",
       "article": "der",
       "plural": "Mietverträge"
      },
@@ -60,7 +60,7 @@
       "de": "Nebenkosten",
       "pos": "noun",
       "en": "additional costs, utilities",
-      "drawing": "nebenkosten",
+      "drawing": "extra_costs",
       "article": "die"
      },
      {
@@ -68,7 +68,7 @@
       "de": "Kaution",
       "pos": "noun",
       "en": "deposit",
-      "drawing": "kaution",
+      "drawing": "deposit",
       "article": "die",
       "plural": "Kautionen"
      },
@@ -77,7 +77,7 @@
       "de": "Kündigung",
       "pos": "noun",
       "en": "notice to end a contract",
-      "drawing": "kuendigung",
+      "drawing": "notice",
       "article": "die",
       "plural": "Kündigungen"
      },
@@ -86,7 +86,7 @@
       "de": "Hausverwaltung",
       "pos": "noun",
       "en": "property management",
-      "drawing": "hausverwaltung",
+      "drawing": "property_office",
       "article": "die",
       "plural": "Hausverwaltungen"
      },
@@ -95,7 +95,7 @@
       "de": "Schaden",
       "pos": "noun",
       "en": "damage",
-      "drawing": "schaden",
+      "drawing": "damage",
       "article": "der",
       "plural": "Schäden"
      },
@@ -104,7 +104,7 @@
       "de": "Übergabe",
       "pos": "noun",
       "en": "handover of the keys",
-      "drawing": "uebergabe",
+      "drawing": "handover",
       "article": "die",
       "plural": "Übergaben"
      },
@@ -113,7 +113,7 @@
       "de": "einziehen",
       "pos": "verb",
       "en": "to move in",
-      "drawing": "einziehen",
+      "drawing": "move_in",
       "example": {
        "de": "Wenn Sie heute unterschreiben, können Sie am Samstag einziehen.",
        "en": "If you sign today, you can move in on Saturday."
@@ -124,7 +124,7 @@
       "de": "unterschreiben",
       "pos": "verb",
       "en": "to sign",
-      "drawing": "unterschreiben",
+      "drawing": "sign",
       "example": {
        "de": "Dann unterschreibe ich jetzt.",
        "en": "Then I'll sign now."
@@ -135,7 +135,7 @@
       "de": "streichen",
       "pos": "verb",
       "en": "to paint a wall",
-      "drawing": "streichen",
+      "drawing": "paint_wall",
       "example": {
        "de": "Darf ich die Wände selbst streichen?",
        "en": "May I paint the walls myself?"

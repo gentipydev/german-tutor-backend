@@ -299,19 +299,19 @@
    "v": 1,
    "role": "exercise",
    "data": {
-    "sentence": "Kennst du das Restaurant, ___ ___ ___ ___?",
+    "sentence": "Das Restaurant, ___ ___ ___ ___, ist sehr gut.",
     "tiles": [
      "das",
      "gestern",
      "aufgemacht",
      "hat"
     ],
-    "en": "Do you know the restaurant that opened yesterday?",
+    "en": "The restaurant that opened yesterday is very good.",
     "show": {
      "sign": "place",
      "words": [
       {
-       "at": 7,
+       "at": 5,
        "word": "hat",
        "tag": "Ende"
       }
