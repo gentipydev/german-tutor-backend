@@ -11,8 +11,8 @@ from datetime import UTC, date, datetime, timedelta
 
 from app.brain.base import quote
 from app.brain.catalog import worth_pointing_out
-from app.brain.mastery import GRAMMAR_LEVELS
 from app.brain.memory import LearnerMemory
+from app.core.course import BEGINNERS, shows_rules
 from app.learners.languages import language_name
 from app.learners.schemas import (
     CALL_EARLY,
@@ -356,7 +356,7 @@ def instructions_for(
         _memory(memory, learner),
         _continuity(history, now, tutor),
         "" if role_play else _HONEST,
-        _app(learner, role_play, backend and calls, helps),
+        _app(learner, role_play, backend and calls, helps, shows_rules(learner.level, m.call.can)),
         *_sections(extras, m),
         _mission(topic, learner, tutor) if role_play else _topic(topic),
         _LISTENING,
@@ -430,6 +430,24 @@ _MISSION_HELP = {
     "back right once, within your role, and go on.",
 }
 
+# How the tutor holds a unit's role play, and how he helps in it.
+_MISSION_HOW = """\
+- How to help: speak slowly and simply. One short question at a time, then wait. When they are \
+stuck, offer two answers to choose from. Praise briefly ("Klasse!", "Genau!"). No grammar \
+lectures.
+- {help}"""
+
+# In one of B1 something is at stake: an answer of three words is asked after, not praised.
+_MISSION_HOW_B1 = """\
+- How to hold it: speak clearly and at a normal pace, in everyday German of level B1, and be a \
+real person in your role: friendly, with a will of your own. Once, say why something isn't so \
+easy for you, so that they have to explain, ask back or suggest something else; give in to a \
+good reason. One thing at a time, then wait. No praise within the role, no grammar lectures.
+- How to help: expect two or three sentences at a time, with a reason. When an answer is only a \
+few words, ask on within your role. When they are stuck, say it more simply, and if that \
+doesn't help, offer two answers to choose from. When a sentence comes out wrong, say it back \
+right once, within your role, and go on."""
+
 _MISSION_LANGUAGE = {
     ExplanationAmount.OFTEN: "When they look lost, you may add a few words in {lang}, "
     "then go back to German.",
@@ -443,7 +461,7 @@ _MISSION_LANGUAGE = {
 def _mission(topic: TopicContent, learner: Learner, tutor: Tutor) -> str:
     """A unit's Sprechzeit (the course, phase 3): a short role play with one
     goal, the unit's words and three things the learner should manage to
-    say, and how to help a beginner through it. The tutor plays the role
+    say, and how to help them through it. The tutor plays the role
     and steps out of it only at the end."""
     m = topic.course.mission
     role = _form(m.role, tutor)
@@ -451,6 +469,9 @@ def _mission(topic: TopicContent, learner: Learner, tutor: Tutor) -> str:
     phrases = "; ".join(f'"{p.de}" ({p.en})' for p in m.phrases)
     lang = language_name(learner.explanation_language)
     opening = _form(m.opening, tutor)
+    how = (_MISSION_HOW.format(
+               help=_MISSION_HELP.get(learner.level, _MISSION_HELP[CefrLevel.A2]))
+           if learner.level in BEGINNERS or topic.level in BEGINNERS else _MISSION_HOW_B1)
     sie = ("" if learner.address != Address.SIE else
            ' Say it with "Sie" instead of "du", as you address them.')
     lines = [
@@ -463,10 +484,7 @@ def _mission(topic: TopicContent, learner: Learner, tutor: Tutor) -> str:
         f"- Stay close to the unit's words and phrases: {words}.",
         f"- The learner should manage to say these three things: {phrases}. Give them "
         "a natural chance to say each one; never read the list out.",
-        "- How to help: speak slowly and simply. One short question at a time, then "
-        "wait. When they are stuck, offer two answers to choose from. Praise briefly "
-        '("Klasse!", "Genau!"). No grammar lectures.',
-        f"- {_MISSION_HELP.get(learner.level, _MISSION_HELP[CefrLevel.A2])}",
+        how,
         f"- {_MISSION_LANGUAGE[learner.explanation_amount].format(lang=lang)}",
         "- Stay in your role until you are told that time is nearly up; then step "
         "out of it for one sentence that names something they did well, and say "
@@ -528,16 +546,16 @@ def _delegation(backend: bool, calls: bool = False, offers: bool = True) -> str:
             + (_CALLS_RULES if offers else _CALLS_QUIET))
 
 
-def _app(learner: Learner, role_play: bool, calls: bool, helps: bool) -> str:
-    """What the learner sees around him. Within a role play only what they may ask
-    about there."""
+def _app(learner: Learner, role_play: bool, calls: bool, helps: bool, rules: bool) -> str:
+    """What the learner sees around him (`rules`: also the page with the grammar). Within a
+    role play only what they may ask about there."""
     button = _HELP if helps else _SHEET
     if role_play:
         return button
     pages = ['"Themen" (everyday situations)', '"Grammatik" (rules with exercises)',
              '"Notizbuch" (your conversations, their mistakes and, in "Wortschatz", all their '
              "new words)"]
-    if learner.level not in GRAMMAR_LEVELS:
+    if not rules:
         del pages[1]
     return button + _APP_BETWEEN.format(
         pages=_and(pages), but=" (you can only arrange the next one)" if calls else "")

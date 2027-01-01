@@ -26,6 +26,7 @@ from app.brain.review import ReviewSpawner, get_review_spawner
 from app.brain.session import BrainFactory, NextCalls, get_brain_factory
 from app.content.topics import ContentCache, get_content_cache
 from app.core.config import Settings, get_settings
+from app.core.course import heard_in_a_call
 from app.core.features import is_on
 from app.learners.repository import LearnerRepository, get_learner_repo
 from app.learners.schemas import History, Learner
@@ -33,9 +34,9 @@ from app.live.call import CallSpec, asked_for
 from app.live.extras import Extra, Extras, Moment, get_extras, safely
 from app.live.guard import CallGuard
 from app.live.line import GONE, Line
-from app.live.mission import result_of
 from app.live.relay import relay, session_start, stop_brain
 from app.live.running import RunningCalls, get_running_calls
+from app.live.unit_result import unit_result
 from app.sessions.allowance import (
     Allowance,
     CallLog,
@@ -162,7 +163,9 @@ async def live(
         *(_load(e.name, e.load(learner, item if e.name == play else None), None)
           for e in extras),
     )
-    call = _call(settings, on_topic, mode, asked_for(can) | ({"call"} if can_call else set()),
+    does = heard_in_a_call(settings, learner,
+                           asked_for(can) | ({"call"} if can_call else set()))
+    call = _call(settings, on_topic, mode, does,
                  {e.name: b for e, b in zip(extras, brought, strict=True)}, round_)
     for e in extras:
         if e.name == play:
@@ -354,7 +357,7 @@ def _result(call: CallSpec, guard: CallGuard | None) -> dict | None:
         if call.play is not None:
             return (call.play.result(guard.learner_turns(), guard.elapsed)
                     if call.play.result else None)
-        return result_of(call.topic.course.mission, guard.learner_turns(), guard.elapsed)
+        return unit_result(call.topic, guard.learner_turns(), guard.elapsed)
     except Exception:
         log.exception("could not work out the mission's result")
         return None
