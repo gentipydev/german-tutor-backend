@@ -263,6 +263,21 @@ _PATTERNS = [
                    label_de="deshalb und trotzdem",
                    description_de="Beide stehen oft auf Position 1, das Verb kommt gleich "
                    "danach: „Es regnet, deshalb bleibe ich hier.“"),
+    MistakePattern("passive.werden", "the passive: werden and the participle at the end: "
+                   "'Das Auto wird repariert'", B1, heard=False, draft=True,
+                   label_de="Passiv mit werden",
+                   description_de="Im Passiv ist wichtig, was passiert, und nicht, wer es "
+                   "macht: „Das Auto wird repariert.“"),
+    MistakePattern("passive.modal", "the passive with a modal verb: 'Die Miete muss "
+                   "bezahlt werden'", B1, heard=False, draft=True,
+                   label_de="Passiv mit müssen, können …",
+                   description_de="Mit einem Modalverb stehen am Ende das Partizip und "
+                   "danach „werden“: „Die Miete muss bezahlt werden.“"),
+    MistakePattern("case.genitive_preposition", "the genitive after wegen and trotz: 'wegen "
+                   "des Regens'", B1, heard=False, draft=True,
+                   label_de="Genitiv nach wegen und trotz",
+                   description_de="Nach wegen und trotz steht der Genitiv: „wegen des "
+                   "Regens“, „trotz der Kälte“."),
 ]
 
 CATALOG: dict[str, MistakePattern] = {p.key: p for p in _PATTERNS if not p.draft}

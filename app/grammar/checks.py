@@ -131,6 +131,8 @@ def path_report(steps: Sequence[Step], cards: Collection[str], units: Sequence[U
 _MODALS = (r"kann|kannst|könnt|können|muss|musst|müsst|müssen|will|willst|wollt|wollen|darf|"
            r"darfst|dürft|dürfen|soll|sollst|sollt|sollen|möchte|möchtest|möchtet|möchten")
 _BEFORE = r"in|an|auf|bei|mit|von|zu|aus|für|über|um"
+# (One with "be-", "ver-" … that ends in -en could be an infinitive.)
+_PARTICIPLE = r"(?:\w*ge\w{2,}(?:t|en)|\w+iert|(?:be|ver|er|ent|zer|unter|über)\w{2,}t)"
 MARKS: dict[str, re.Pattern[str]] = {key: re.compile(rf"\b(?:{words})\b", re.IGNORECASE)
                                      for key, words in {
     "word_order.verb_final": r"weil|dass|wenn|ob|obwohl|damit|bevor|nachdem",
@@ -160,6 +162,10 @@ MARKS: dict[str, re.Pattern[str]] = {key: re.compile(rf"\b(?:{words})\b", re.IGN
     "relative.pronoun": (rf"(?<=, )(?:(?:{_BEFORE}) )?(?:der|die|das|den|dem|denen) "
                          r"(?:ich|du|er|es|wir|ihr|man|Sie|mir|mich|dir|dich|ihm|ihn|uns|euch|"
                          r"Ihnen|ihnen)"),
+    "passive.werden": rf"(?:werde|wirst|wird|werdet|werden|wurden?)\b[^.!?]*\b{_PARTICIPLE}",
+    "passive.modal": rf"(?:{_MODALS}|sollten?|müssten?|könnten?)\b[^.!?]*\b{_PARTICIPLE} werden",
+    "case.genitive_preposition": (r"(?:wegen|trotz) (?:des|der|eines|einer|dieses|dieser|"
+                                  r"(?:mein|dein|sein|ihr|unser|eur)e[rs])"),
 }.items()}
 
 
