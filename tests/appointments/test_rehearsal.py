@@ -29,6 +29,7 @@ from app.appointments.situations import (
     every,
     named,
 )
+from app.appointments.sound import clip_name
 from app.brain.repository import InMemoryMemories, StoredFinding
 from app.brain.review import SessionReview, review_session
 from app.core.config import get_settings
@@ -114,8 +115,27 @@ def test_everything_of_a_reason_comes_with_its_place(client, repo):
             assert all(p["other"] for p in r["phrases"]) and len(r["questions"]) == 5
             assert all(q["short"]["de"] and q["full"]["en"] for q in r["questions"])
             assert len(r["papers"]) == len(reason.papers) and r["first_words"]["de"]
+            assert [n["dial"] for n in r["numbers"]] == [n.dial for n in reason.numbers]
+            assert bool(r["ask_first"]) is reason.ask_first
             # How he plays it isn't theirs to read.
             assert reason.play not in str(r) or not reason.play
+
+
+def test_every_sentence_comes_with_the_name_of_its_recording(client, repo, model):
+    got = client.get("/v1/appointments/situations", headers=ME).json()
+    office = got["situations"][0]
+    assert office["other_names"] == ["Bürgerbüro", "Einwohnermeldeamt"]
+    reasons = [r for p in (*got["situations"], *got["letters"])
+               for r in (*p["reasons"], p["general"])]
+    said = [x for r in reasons for x in (*r["questions"], *r["phrases"])]
+    day = got["day"]
+    assert day["show"]["de"] == "Ich lerne Deutsch. Bitte sprechen Sie langsam."
+    assert len(day["not_understood"]) == len(day["not_understood_phone"]) == 4
+    for x in (*said, day["show"], day["phone_hello"], *day["not_understood"]):
+        assert x["sound"] == clip_name(x["de"])
+    # Their own appointment's, too: also the ready ones among those the model wrote.
+    a = put(client, matter="Ich möchte ein Konto eröffnen.").json()
+    assert [p["sound"] for p in a["phrases"]] == [clip_name(p["de"]) for p in a["phrases"]]
 
 
 @pytest.mark.parametrize("s", [s for p in BY_ID for s in REASONS[p]],
