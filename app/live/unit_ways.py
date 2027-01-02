@@ -12,9 +12,15 @@ Every sentence of such a unit is tried out with natural and with wrong ways to s
 (tests/test_unit_ways.py): a new unit brings its own there, and here what they need."""
 
 _BEFORE = ("vorher./davor./früher./vor_dem/vor_der/vor_samstag/vorm./vor_uns/bevor_ich/bevor_wir/"
-           "bis_zum_einzug/bis_zur_übergabe/bis_samstag/diese_woche/noch_leer/schon_morgen/"
-           "zuerst_repar/erst_repar/zuerst_das_fenster/erst_das_fenster")
+           "vor_ich/vor_wir/bis_zum_einzug/bis_zur_übergabe/bis_samstag/diese_woche/noch_leer/"
+           "schon_morgen/zuerst_repar/erst_repar/zuerst_das_fenster/erst_das_fenster")
 _AFTER = "nachher./danach./später./nach_dem/nach_der"
+# "Danach ist mir lieber, weil ich vorher noch in Köln bin."
+_RATHER_AFTER = "/".join(f"{when}_{verb}" for when in (
+    "nachher", "danach", "später", "nach_dem_einzug", "nach_der_übergabe")
+    for verb in ("ist", "wäre", "passt", "geht"))
+# What may come before something else: "Rufen Sie mich bitte vorher an."
+_ELSE = "bescheid/anruf/ruf/melde/schlüssel/sehen./anschau/besichtig/einzuzieh"
 _MAY_I = "-kann_ich/könnte_ich/muss_ich/darf_ich/soll_ich"
 # What a lease is about, and what makes a question of it ("Die Kaution?" is none).
 _LEASE = ("nebenkosten/kaution/kündig/miete./heizung/strom./wasser./müll/haustier/hund./katze/"
@@ -31,27 +37,33 @@ WAYS: dict[str, tuple[str, ...]] = {
         "# ich wissen/wüsste noch/gern/genau",
         "# mich würde interess",
         "# noch_was/noch_etwas/noch_eins/noch_eine_sache zu./zum./zur./wegen -tun./sagen/erzähl",
+        "# eine_sache/ein_satz/einen_satz/eine_stelle/ein_punkt/einen_punkt nicht"
+        " klar./sicher./verst",
+        "# eine_sache/etwas/noch_was/noch_eins unklar",
         # What isn't clear in it is asked as well.
         f"# {_LEASE}/vertrag/seite/satz/punkt/stelle nicht verst/klar./sicher./genau"
-        " -frage./fragen.",
+        " -frage./fragen./kein_problem",
         # Most people just ask.
         f"?# {_LEASE} {_ASKS} -wie_bitte -haben_sie_noch/haben_sie_frage"
         " -vorher/früher/vor_der/vor_dem/bevor/repar/handwerker/schreib",
     ),
     "Vorher wäre es mir lieber, weil …": (
-        f"# {_BEFORE} lieber/besser/wichtig/bevorzug/vorzieh/vorziehen"
-        " -egal/lieber_nach/lieber_später/bescheid",
+        f"# {_BEFORE} lieber/besser/schöner/am_besten/am_liebsten/wichtig/bevorzug/vorzieh"
+        f" -egal/lieber_nach/lieber_später/{_RATHER_AFTER}/{_ELSE}",
         f"# {_BEFORE} will_das/möchte_das/möchte_es/hätte_das/hätte_es/brauche_das"
         " -egal/lesen./sehen./anschau/überleg",
         # "Nein, bitte vorher.": a few words are enough.
-        f"~# {_BEFORE} bitte -egal/bescheid/sagen/geben/schick/zeig/anruf/schlüssel/*vertrag"
-        f" {_MAY_I}",
-        f"# {_BEFORE} repar/handwerker/gemacht./machen/macht./fertig/ordnung/kommen/geht./ginge"
+        f"~# {_BEFORE} bitte -egal/{_ELSE}/sagen/geben/schick/zeig/*vertrag {_MAY_I}",
+        f"# {_BEFORE} repar/handwerker/gemacht./machen/macht./erledigt/fertig/ordnung/kommen/"
+        "geht./ginge"
         " könn/kann./möcht/soll/muss./müss/bitte/ginge/geht./hätte/würde/brauch/gern"
         f" -egal/bescheid {_MAY_I}",
-        f"?~# {_BEFORE} repar/handwerker/gemacht./machen/fertig/kommen/geht./ginge"
-        f" könn/kann./soll/geht./ginge/bitte -bescheid {_MAY_I}",
-        "# wenn_ich_einzieh/wenn_wir_einzieh/beim_einzug/zum_einzug fertig/repar/ordnung/gemacht."
+        f"?~# {_BEFORE} repar/handwerker/gemacht./machen/erledig/fertig/kommen/geht./ginge"
+        f" könn/kann./soll/geht./ginge/bitte/möglich -bescheid {_MAY_I}",
+        f"?~# {_BEFORE} es_möglich/das_möglich/auch_möglich/nicht_möglich/samstag_möglich/"
+        f"einzug_möglich/übergabe_möglich -{_ELSE} {_MAY_I}",
+        "# wenn_ich_einzieh/wenn_wir_einzieh/wenn_ich_komme./wenn_wir_kommen./beim_einzug/"
+        "zum_einzug fertig/repar/ordnung/gemacht./erledigt/zugeh/schließ"
         f" wichtig/möcht/soll/muss./müss/will./wollen/gern/lieber/besser -egal {_MAY_I}",
         f"# {_AFTER} schlecht/schwierig/schwer./ungünstig/zu_spät/problem",
         f"# {_AFTER} nicht/nie/niemand/kein/keine/keinen geht./gut./passt/zeit./möglich/hause/da."
@@ -76,5 +88,8 @@ WAYS: dict[str, tuple[str, ...]] = {
         " -nummer/adresse/telefon/mail/namen.",
         "# füg dazu./hinzu./ein. -ich_füge",
         f"# das. muss/soll/kann./könn rein./hinein. noch/da./fenster {_MAY_I}",
+        "# ein_satz/einen_satz/eine_zeile/eine_notiz könn/kann./bitte/möcht/muss./würde"
+        " mach/schreib/dazu/rein./ergänz/einfüg -ich_mir/streich",
+        "# drinsteh/draufsteh/dabeisteh wenn./dass./soll/muss./möcht -schon/was./wo.",
     ),
 }
