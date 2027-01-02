@@ -1,7 +1,7 @@
 {
  "pattern_key": "relative.pronoun",
- "rule_de": "Ein Relativsatz sagt mehr über ein Nomen: Das ist der Film, den ich meine. Er beginnt wie das Nomen mit der, die oder das. Im Akkusativ wird „der“ zu „den“. Das Verb steht am Ende.",
- "rule_en": "A relative clause tells you more about a noun: Das ist der Film, den ich meine. Like the noun, it begins with der, die or das. In the accusative “der” becomes “den”. The verb goes to the end.",
+ "rule_de": "Ein Relativsatz sagt mehr über ein Nomen: der Film, den ich meine (= ich meine ihn). Aus „er“ wird „der“, aus „ihn“ „den“, aus „sie“ „die“, aus „es“ „das“. Das Verb steht am Ende.",
+ "rule_en": "A relative clause tells you more about a noun: der Film, den ich meine (= ich meine ihn). “er” turns into “der”, “ihn” into “den”, “sie” into “die”, “es” into “das”. The verb goes to the end.",
  "pieces": [
   {
    "id": "grammar.relative.pronoun.grammar.scene.1",
@@ -114,8 +114,8 @@
          "tag": "Ende"
         }
        ],
-       "de": "Aus „er“ wird „der“, und das Verb geht ans Ende.",
-       "en": "“er” turns into “der”, and the verb goes to the end."
+       "de": "Zwischen zwei Kommas: Aus „er“ wird „der“, und das Verb geht ans Ende.",
+       "en": "Between two commas: “er” turns into “der”, and the verb goes to the end."
       }
      },
      {
@@ -165,7 +165,7 @@
         }
        ],
        "de": "Hier steht „ihn“: Ich sehe den Film.",
-       "en": "Here it’s “ihn”: Ich sehe den Film."
+       "en": "Here it's “ihn”: Ich sehe den Film."
       }
      },
      {
@@ -268,7 +268,7 @@
         }
        ],
        "de": "Ich sehe die Serie: also „die“.",
-       "en": "Ich sehe die Serie, so it’s “die”."
+       "en": "Ich sehe die Serie, so it's “die”."
       }
      }
     ]
@@ -330,7 +330,7 @@
       }
      ],
      "de": "Die Kollegin hilft mir: also „die“.",
-     "en": "Die Kollegin hilft mir, so it’s “die”."
+     "en": "Die Kollegin hilft mir, so it's “die”."
     }
    }
   },
@@ -360,7 +360,7 @@
       }
      ],
      "de": "Du hast den Kuchen gebacken: also „den“.",
-     "en": "Du hast den Kuchen gebacken, so it’s “den”."
+     "en": "Du hast den Kuchen gebacken, so it's “den”."
     }
    }
   },
@@ -373,11 +373,11 @@
     "sentence": "Das Restaurant, ___ ___ ___ ___, ist sehr gut.",
     "tiles": [
      "das",
-     "gestern",
+     "neu",
      "aufgemacht",
      "hat"
     ],
-    "en": "The restaurant that opened yesterday is very good.",
+    "en": "The restaurant that has just opened is very good.",
     "show": {
      "sign": "place",
      "words": [
@@ -415,7 +415,7 @@
       }
      ],
      "de": "die Schuhe: also „die“. Ganz am Ende steht „habe“.",
-     "en": "die Schuhe, so it’s “die”. “habe” goes right to the end."
+     "en": "die Schuhe, so it's “die”. “habe” goes right to the end."
     }
    }
   }

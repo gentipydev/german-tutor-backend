@@ -3,7 +3,7 @@
  "level": "B1",
  "title_de": "Wohnen",
  "title_en": "Housing",
- "blurb_de": "Vor dem Unterschreiben über den Mietvertrag sprechen",
+ "blurb_de": "Vor der Unterschrift über den Mietvertrag sprechen",
  "blurb_en": "Talking about the tenancy agreement before you sign",
  "drawing": "wohnen",
  "minutes": 6,
@@ -16,8 +16,8 @@
     "en": "property manager"
    },
    "situation": {
-    "de": "Du willst eine Wohnung mieten. Bevor du unterschreibst, hast du noch Fragen zum Vertrag. Außerdem ist im Bad etwas kaputt, und du möchtest, dass es vor dem Einzug repariert wird.",
-    "en": "You want to rent a flat. Before you sign, you still have questions about the agreement. Also, something in the bathroom is broken, and you want it repaired before you move in."
+    "de": "Du willst eine Wohnung mieten und hast noch Fragen zum Vertrag. Im Bad ist etwas kaputt. Die Hausverwaltung will es erst nach dem Einzug reparieren, aber du möchtest es vorher.",
+    "en": "You want to rent a flat and still have questions about the agreement. Something in the bathroom is broken. The management only wants to repair it after you move in, but you want it done before."
    },
    "phrases": [
     {
@@ -76,7 +76,7 @@
       "id": "kuendigungsfrist",
       "de": "Kündigungsfrist",
       "pos": "noun",
-      "en": "notice period",
+      "en": "notice period (kündigen: to give notice)",
       "drawing": "notice",
       "article": "die",
       "plural": "Kündigungsfristen"
@@ -126,8 +126,8 @@
       "en": "to paint (a wall, a room)",
       "drawing": "paint_wall",
       "example": {
-       "de": "Darf ich die Wände selbst streichen, wenn ich eingezogen bin?",
-       "en": "Can I paint the walls myself once I've moved in?"
+       "de": "Darf ich die Wände selbst streichen?",
+       "en": "Can I paint the walls myself?"
       }
      },
      {
@@ -138,7 +138,7 @@
       "drawing": "sign",
       "example": {
        "de": "Das glaube ich Ihnen gern, aber schriftlich ist es für uns beide sicherer.",
-       "en": "I'm sure you haven't, but it's safer for both of us in writing."
+       "en": "I believe you, but it's safer for both of us in writing."
       }
      }
     ]
@@ -176,8 +176,8 @@
         "en": "That sounds good, but I still have a question about the additional costs: is electricity included?"
        },
        {
-        "de": "Das klingt gut. Dann vermiete ich Ihnen die Wohnung gern.",
-        "en": "That sounds good. Then I'll be happy to let the flat to you."
+        "de": "Samstag passt mir gut. Dann reicht es ja, wenn ich den Vertrag nächste Woche unterschreibe.",
+        "en": "Saturday suits me. So it's enough if I sign the agreement next week."
        },
        {
         "de": "Schade, dass die Wohnung schon weg ist. Haben Sie vielleicht noch eine andere für mich?",
@@ -188,14 +188,14 @@
      {
       "id": "l3",
       "who": "partner",
-      "de": "Nein, nur Heizung, Wasser und Müll. Und bevor Sie fragen: Die Kündigungsfrist steht auf Seite vier.",
-      "en": "No, just heating, water and rubbish collection. And before you ask: the notice period is on page four."
+      "de": "Nein, aber Heizung, Wasser und Müll sind dabei. Und weil das immer alle fragen: Die Kündigungsfrist steht auf Seite vier.",
+      "en": "No, but heating, water and rubbish collection are. And because everybody always asks: the notice period is on page four."
      },
      {
       "id": "l4",
       "who": "learner",
-      "de": "Danke, die Seite habe ich schon gelesen. Noch etwas: Im Bad ist ein Fenster, das nicht richtig schließt.",
-      "en": "Thanks, I've already read that page. One more thing: there's a window in the bathroom that doesn't close properly."
+      "de": "Danke, dann melde ich den Strom selbst an. Noch etwas: Im Bad ist ein Fenster, das nicht richtig schließt.",
+      "en": "Thanks, then I'll set up the electricity myself. One more thing: there's a window in the bathroom that doesn't close properly."
      },
      {
       "id": "l5",
@@ -224,24 +224,24 @@
      {
       "id": "l7",
       "who": "partner",
-      "de": "Das wird schwierig. Wegen der Feiertage hat der Handwerker erst nach der Übergabe Zeit. Aber er kommt auch abends.",
-      "en": "That's going to be difficult. Because of the public holidays the workman isn't free until after the handover. But he also comes in the evening."
+      "de": "Das wird schwierig. Wegen der Feiertage hat der Handwerker erst nach der Übergabe Zeit. Aber er ruft Sie vorher an.",
+      "en": "That's going to be difficult. Because of the public holidays the workman isn't free until after the handover. But he'll call you first."
      },
      {
       "id": "l8",
       "who": "learner",
       "choices": [
        {
-        "de": "Könnten Sie das dann mit Datum in den Vertrag schreiben? So vergisst es niemand.",
-        "en": "Could you put that in the agreement, then, with a date? That way nobody will forget it."
+        "de": "Gut, das geht auch. Könnten Sie das dann in den Vertrag schreiben? So vergisst es niemand.",
+        "en": "All right, that works too. Could you put that in the agreement, then? That way nobody will forget it."
        },
        {
-        "de": "Gut, dann soll er am Vormittag kommen, da bin ich immer zu Hause.",
-        "en": "Fine, then he should come in the morning. I'm always at home then."
+        "de": "Gut, dann soll er vor der Übergabe kommen, vormittags bin ich immer zu Hause.",
+        "en": "Fine, then he should come before the handover. I'm always at home in the morning."
        },
        {
-        "de": "Es tut mir leid, ich kann erst nächste Woche kommen und Ihre Heizung reparieren.",
-        "en": "I'm sorry, I can't come and repair your heating until next week."
+        "de": "Dann kommt der Handwerker also gar nicht. Wer repariert das Fenster denn jetzt?",
+        "en": "So the workman isn't coming at all. Who's going to repair the window now?"
        }
       ]
      },
@@ -257,35 +257,35 @@
       "choices": [
        {
         "de": "Das glaube ich Ihnen gern, aber schriftlich ist es für uns beide sicherer.",
-        "en": "I'm sure you haven't, but it's safer for both of us in writing."
+        "en": "I believe you, but it's safer for both of us in writing."
        },
        {
-        "de": "Das macht doch nichts. Was haben Sie denn vergessen?",
-        "en": "That doesn't matter. What did you forget?"
+        "de": "Das macht doch nichts, das kann jedem passieren. Was haben Sie denn vergessen?",
+        "en": "That doesn't matter, it can happen to anybody. What did you forget?"
        },
        {
-        "de": "Vielen Dank! Dann steht es also schon im Vertrag.",
-        "en": "Thank you very much! So it's already in the agreement."
+        "de": "Vielen Dank! Dann steht es also schon im Vertrag, und ich kann unterschreiben.",
+        "en": "Thank you very much! So it's already in the agreement, and I can sign."
        }
       ]
      },
      {
       "id": "l11",
       "who": "partner",
-      "de": "Na gut, Sie haben recht. Ich schreibe dazu: Das Fenster im Bad wird bis Ende des Monats repariert.",
-      "en": "Fair enough, you're right. I'll add: the bathroom window will be repaired by the end of the month."
+      "de": "Na gut, Sie haben recht. Ich schreibe es in beide Exemplare: Das Fenster im Bad wird bis Ende des Monats repariert.",
+      "en": "Fair enough, you're right. I'll put it in both copies: the bathroom window will be repaired by the end of the month."
      },
      {
       "id": "l12",
       "who": "learner",
       "choices": [
        {
-        "de": "Danke, das hilft mir sehr. Noch eine Frage: Darf ich die Wände selbst streichen, wenn ich eingezogen bin?",
-        "en": "Thank you, that's a great help. One more question: can I paint the walls myself once I've moved in?"
+        "de": "Danke, dann bin ich beruhigt. Noch eine Frage: Darf ich die Wände selbst streichen?",
+        "en": "Thank you, that puts my mind at rest. One more question: can I paint the walls myself?"
        },
        {
-        "de": "Schade, dass Sie das nicht aufschreiben möchten.",
-        "en": "It's a pity you don't want to write that down."
+        "de": "Schade, dass Sie das nicht aufschreiben möchten. Dann kann ich heute leider noch nicht unterschreiben.",
+        "en": "It's a pity you don't want to write that down. Then I'm afraid I can't sign today."
        },
        {
         "de": "Gern geschehen. Wenn bei Ihnen wieder etwas kaputt ist, rufen Sie mich einfach an.",
@@ -296,14 +296,14 @@
      {
       "id": "l13",
       "who": "partner",
-      "de": "Ja, gern. Nur bitte nicht schwarz, das hatten wir schon einmal.",
-      "en": "Yes, of course. Just not black, please. We've had that before."
+      "de": "Ja, gern, aber bitte in hellen Farben. Schwarz hatten wir schon einmal.",
+      "en": "Yes, of course, but in light colours, please. We've had black before."
      },
      {
       "id": "l14",
       "who": "learner",
-      "de": "Keine Sorge, ich mag es hell. Dann unterschreibe ich jetzt. Und morgen überweise ich die Kaution.",
-      "en": "Don't worry, I like light colours. I'll sign now, then. And tomorrow I'll transfer the deposit."
+      "de": "Keine Sorge, ich mag es hell. Dann unterschreibe ich jetzt, und die Kaution bekommen Sie bei der Übergabe.",
+      "en": "Don't worry, I like light colours. I'll sign now, then, and you'll get the deposit at the handover."
      }
     ]
    }
@@ -314,27 +314,27 @@
    "v": 1,
    "pattern_key": "relative.pronoun",
    "data": {
-    "sentence": "Im Flur ist eine Lampe, ___ nicht mehr geht.",
+    "sentence": "Die Hausverwaltung, ___ uns den Vertrag geschickt hat, ist sehr freundlich.",
     "options": [
      "die",
      "der",
      "das"
     ],
-    "en": "There's a lamp in the hall that doesn't work any more.",
+    "en": "The property management company that sent us the agreement is very friendly.",
     "show": {
      "sign": "link",
      "words": [
       {
-       "at": 4,
-       "word": "Lampe"
+       "at": 1,
+       "word": "Hausverwaltung"
       },
       {
-       "at": 5,
+       "at": 2,
        "word": "die"
       }
      ],
-     "de": "„die“ steht hier für „eine Lampe“.",
-     "en": "“die” stands for “eine Lampe” here."
+     "de": "„die“ steht hier für „die Hausverwaltung“.",
+     "en": "“die” stands for “die Hausverwaltung” here."
     }
    }
   },
@@ -355,19 +355,19 @@
    "v": 1,
    "pattern_key": "relative.pronoun",
    "data": {
-    "sentence": "Ist der Mietvertrag, ___ ___ ___ ___, schon fertig?",
+    "sentence": "Ist das der Mietvertrag, ___ ___ ___ ___?",
     "tiles": [
      "den",
      "ich",
      "unterschreiben",
      "soll"
     ],
-    "en": "Is the tenancy agreement I'm supposed to sign ready yet?",
+    "en": "Is this the tenancy agreement I'm supposed to sign?",
     "show": {
      "sign": "place",
      "words": [
       {
-       "at": 6,
+       "at": 7,
        "word": "soll",
        "tag": "Ende"
       }
@@ -422,14 +422,14 @@
    "type": "gap",
    "v": 1,
    "data": {
-    "sentence": "Ich habe noch eine Frage ___ Kaution: Wann soll ich sie überweisen?",
+    "sentence": "Ich habe noch eine Frage ___ Kündigungsfrist: Wie lang ist sie?",
     "options": [
      "zur",
      "zum",
      "beim"
     ],
-    "en": "I still have a question about the deposit: when should I transfer it?",
-    "note": "eine Frage zu + Dativ: die Kaution, also „zu der“, kurz „zur“."
+    "en": "I still have a question about the notice period: how long is it?",
+    "note": "eine Frage zu + Dativ: die Kündigungsfrist, also „zu der“, kurz „zur“."
    }
   },
   {
@@ -439,14 +439,14 @@
    "optional": true,
    "data": {
     "line": "l8",
-    "sentence": "Könnten Sie das dann mit Datum ___ ___ ___ ___? So vergisst es niemand.",
+    "sentence": "Gut, das geht auch. Könnten Sie das dann ___ ___ ___ ___? So vergisst es niemand.",
     "tiles": [
      "in",
      "den",
      "Vertrag",
      "schreiben"
     ],
-    "en": "Could you put that in the agreement, then, with a date? That way nobody will forget it."
+    "en": "All right, that works too. Could you put that in the agreement, then? That way nobody will forget it."
    }
   },
   {
@@ -495,13 +495,13 @@
    "v": 1,
    "optional": true,
    "data": {
-    "line": "l9",
+    "line": "l10",
     "options": [
-     "Das ist doch nicht nötig. Ich habe noch nie etwas vergessen.",
-     "Das ist doch nicht nötig. Ich habe noch nie etwas verloren.",
-     "Das ist doch nicht möglich. Ich habe noch nie etwas vergessen."
+     "Das glaube ich Ihnen gern, aber schriftlich ist es für uns beide sicherer.",
+     "Das glaube ich Ihnen gern, aber schriftlich ist es für uns beide schwieriger.",
+     "Das glaube ich Ihnen gern, aber schriftlich ist es für Sie beide sicherer."
     ],
-    "en": "There's really no need for that. I've never forgotten anything."
+    "en": "I believe you, but it's safer for both of us in writing."
    }
   },
   {
@@ -510,27 +510,27 @@
    "v": 1,
    "pattern_key": "relative.pronoun",
    "data": {
-    "sentence": "Der Balkon, ___ meine Kinder so schön finden, ist leider sehr klein.",
+    "sentence": "Der Flur, ___ ich selbst streichen möchte, ist ziemlich dunkel.",
     "options": [
      "den",
      "der",
      "das"
     ],
-    "en": "The balcony my children like so much is unfortunately very small.",
+    "en": "The hallway, which I'd like to paint myself, is rather dark.",
     "show": {
      "sign": "link",
      "words": [
       {
        "at": 1,
-       "word": "Balkon"
+       "word": "Flur"
       },
       {
        "at": 2,
        "word": "den"
       }
      ],
-     "de": "„den“ steht für „Balkon“: Sie finden den Balkon schön.",
-     "en": "“den” stands for “Balkon”: Sie finden den Balkon schön."
+     "de": "„den“ steht für „ihn“: Ich möchte ihn streichen.",
+     "en": "“den” stands for “ihn”: Ich möchte ihn streichen."
     }
    }
   },
@@ -538,30 +538,27 @@
    "id": "wohnen.build.3",
    "type": "build",
    "v": 1,
+   "pattern_key": "word_order.verb_second",
    "data": {
-    "sentence": "Vor dem Einzug ___ ___ ___ ___ ___.",
+    "sentence": "Am liebsten ___ ___ ___ ___.",
     "tiles": [
-     "muss",
-     "das",
-     "Fenster",
-     "repariert",
-     "werden"
+     "hätte",
+     "ich",
+     "alles",
+     "schriftlich"
     ],
-    "en": "The window has to be repaired before I move in.",
+    "en": "I'd prefer to have everything in writing.",
     "show": {
-     "sign": "bracket",
+     "sign": "place",
      "words": [
       {
-       "at": 3,
-       "word": "muss"
-      },
-      {
-       "at": 7,
-       "word": "werden"
+       "at": 2,
+       "word": "hätte",
+       "tag": "2"
       }
      ],
-     "de": "Am Ende steht erst „repariert“, dann „werden“.",
-     "en": "At the end: first “repariert”, then “werden”."
+     "de": "Nach „Am liebsten“ kommt gleich das Verb.",
+     "en": "The verb comes right after “Am liebsten”."
     }
    }
   },

@@ -12,7 +12,7 @@
     "frames": [
      {
       "chip": "Aktiv",
-      "en": "Somebody is cleaning the corridor.",
+      "en": "Somebody is cleaning the hallway.",
       "words": [
        {
         "id": "w",
@@ -45,7 +45,7 @@
      },
      {
       "chip": "Passiv",
-      "en": "The corridor is being cleaned.",
+      "en": "The hallway is being cleaned.",
       "words": [
        {
         "id": "d",
@@ -87,7 +87,7 @@
      },
      {
       "chip": "wann?",
-      "en": "The corridor is being cleaned today.",
+      "en": "The hallway is being cleaned today.",
       "words": [
        {
         "id": "d",
@@ -127,13 +127,13 @@
          "word": "[ge]putz[t]"
         }
        ],
-       "de": "„heute“ steht dazwischen.",
-       "en": "“heute” goes in between."
+       "de": "„heute“ steht zwischen „wird“ und „geputzt“.",
+       "en": "“heute” goes between “wird” and “geputzt”."
       }
      },
      {
       "chip": "mehrere",
-      "en": "The corridors are being cleaned today.",
+      "en": "The hallways are being cleaned today.",
       "words": [
        {
         "id": "d",
@@ -174,7 +174,7 @@
         }
        ],
        "de": "mehrere Flure: „werden“",
-       "en": "more than one corridor: “werden”"
+       "en": "more than one hallway: “werden”"
       }
      }
     ]
@@ -309,11 +309,11 @@
    "data": {
     "prompt": "Was ist richtig?",
     "options": [
-     "Der Kaffee wird gleich gebracht.",
-     "Den Kaffee wird gleich gebracht.",
-     "Der Kaffee wird gleich bringen."
+     "Der Kaffee wird Ihnen gleich gebracht.",
+     "Den Kaffee wird Ihnen gleich gebracht.",
+     "Der Kaffee wird Ihnen gleich bringen."
     ],
-    "en": "The coffee will be brought in a moment.",
+    "en": "Your coffee will be with you in a moment.",
     "show": {
      "sign": "bracket",
      "words": [
@@ -322,7 +322,7 @@
        "word": "wird"
       },
       {
-       "at": 4,
+       "at": 5,
        "word": "gebracht"
       }
      ],

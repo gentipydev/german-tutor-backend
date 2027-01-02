@@ -92,8 +92,8 @@
          "word": "werden"
         }
        ],
-       "de": "Jetzt steht „muss“ auf Position 2, und „werden“ geht ans Ende.",
-       "en": "Now “muss” comes second, and “werden” goes to the end."
+       "de": "„muss“ steht auf Position 2. Aus „wird“ wird „werden“, ganz am Ende.",
+       "en": "“muss” comes second. “wird” turns into “werden”, right at the end."
       }
      },
      {
@@ -138,7 +138,7 @@
         }
        ],
        "de": "Mit „können“ ist es genauso.",
-       "en": "It’s the same with “können”."
+       "en": "It's the same with “können”."
       }
      },
      {

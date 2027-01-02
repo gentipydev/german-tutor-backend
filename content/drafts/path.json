@@ -6,9 +6,8 @@
   {"pattern": "case.genitive_preposition", "level": "B1", "after": "wohnen", "needs": ["case.dative_preposition"]}
  ],
  "phrases": [
-  {"rule": "mood.konjunktiv", "unit": "wohnen", "why": "„Vorher wäre es mir lieber, …“ and „Könnten Sie …?“ are learnt as a whole, to disagree and to ask politely."},
+  {"rule": "mood.konjunktiv", "unit": "wohnen", "why": "„Vorher wäre es mir lieber, …“, „Könnten Sie …?“ and „Am liebsten hätte ich …“ are learnt as a whole, to disagree and to ask politely."},
   {"rule": "passive.werden", "unit": "wohnen", "why": "„Das Fenster im Bad wird … repariert.“ is only heard, from the property manager."},
-  {"rule": "passive.modal", "unit": "wohnen", "why": "„Vor dem Einzug muss das Fenster repariert werden.“ is put together once, from words that are given."},
   {"rule": "case.genitive_preposition", "unit": "wohnen", "why": "„Wegen der Feiertage …“ is only heard, from the property manager."},
   {"rule": "case.genitive_preposition", "unit": "wohnung", "why": "„Sie kommen wegen der Anzeige, oder?“ is only heard, and looks like the dative they know."}
  ]

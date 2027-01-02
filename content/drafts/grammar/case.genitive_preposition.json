@@ -1,7 +1,7 @@
 {
  "pattern_key": "case.genitive_preposition",
- "rule_de": "„wegen“ nennt den Grund, mit „trotz“ ist es anders, als man denkt. Danach steht ein Nomen im Genitiv und kein Satz: wegen des Regens (= weil es regnet), trotz der Kälte.",
- "rule_en": "“wegen” gives the reason; with “trotz” it isn’t what you’d expect. A noun in the genitive follows, not a clause: wegen des Regens (= weil es regnet), trotz der Kälte.",
+ "rule_de": "„wegen“ nennt den Grund: wegen des Regens (= weil es regnet). Mit „trotz“ hält uns etwas nicht auf: trotz der Kälte (= es ist kalt, aber wir gehen raus). Danach steht ein Nomen im Genitiv, kein Satz.",
+ "rule_en": "“wegen” gives the reason: wegen des Regens (= weil es regnet). With “trotz”, something doesn't stop us: trotz der Kälte (= it's cold, but we're going out). A noun in the genitive follows, no clause.",
  "pieces": [
   {
    "id": "grammar.case.genitive_preposition.grammar.scene.1",
@@ -61,8 +61,8 @@
          "word": "Regen[s]"
         }
        ],
-       "de": "der Regen: „des“, und das Nomen bekommt ein -s.",
-       "en": "der Regen: “des”, and the noun takes an -s."
+       "de": "der Regen: „des“, und das Nomen bekommt ein -s (oder -es: des Tages).",
+       "en": "der Regen: “des”, and the noun takes an -s (or -es: des Tages)."
       }
      },
      {
@@ -167,52 +167,6 @@
       }
      },
      {
-      "chip": "gesprochen",
-      "en": "We're staying here because of the rain.",
-      "words": [
-       {
-        "id": "k",
-        "t": "Wegen"
-       },
-       {
-        "id": "a",
-        "t": "de",
-        "join": true
-       },
-       {
-        "id": "s",
-        "t": "m"
-       },
-       {
-        "id": "n",
-        "t": "Regen"
-       },
-       {
-        "id": "v",
-        "t": "bleiben"
-       },
-       {
-        "id": "w",
-        "t": "wir"
-       },
-       {
-        "id": "h",
-        "t": "hier."
-       }
-      ],
-      "show": {
-       "sign": "light",
-       "words": [
-        {
-         "at": 1,
-         "word": "de[m]"
-        }
-       ],
-       "de": "Im Gespräch hört man oft den Dativ. Schreib den Genitiv.",
-       "en": "In conversation you often hear the dative. In writing, use the genitive."
-      }
-     },
-     {
       "chip": "trotz",
       "en": "We're going out despite the cold.",
       "words": [
@@ -259,7 +213,53 @@
         }
        ],
        "de": "trotz: Die Kälte hält uns nicht auf.",
-       "en": "trotz: the cold doesn’t stop us."
+       "en": "trotz: the cold doesn't stop us."
+      }
+     },
+     {
+      "chip": "gesprochen",
+      "en": "We're staying here because of the rain.",
+      "words": [
+       {
+        "id": "k",
+        "t": "Wegen"
+       },
+       {
+        "id": "a",
+        "t": "de",
+        "join": true
+       },
+       {
+        "id": "s",
+        "t": "m"
+       },
+       {
+        "id": "n",
+        "t": "Regen"
+       },
+       {
+        "id": "v",
+        "t": "bleiben"
+       },
+       {
+        "id": "w",
+        "t": "wir"
+       },
+       {
+        "id": "h",
+        "t": "hier."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "de[m]"
+        }
+       ],
+       "de": "Im Gespräch hört man oft den Dativ. Beim Schreiben nimm lieber den Genitiv.",
+       "en": "In conversation you often hear the dative. In writing, use the genitive."
       }
      }
     ]
