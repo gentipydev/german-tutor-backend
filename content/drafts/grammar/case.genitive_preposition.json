@@ -1,7 +1,7 @@
 {
  "pattern_key": "case.genitive_preposition",
- "rule_de": "„wegen“ nennt den Grund: wegen des Regens (= weil es regnet). Mit „trotz“ hält uns etwas nicht auf: trotz der Kälte (= es ist kalt, aber wir gehen raus). Danach steht ein Nomen im Genitiv, kein Satz.",
- "rule_en": "“wegen” gives the reason: wegen des Regens (= weil es regnet). With “trotz”, something doesn't stop us: trotz der Kälte (= it's cold, but we're going out). A noun in the genitive follows, no clause.",
+ "rule_de": "„wegen“ nennt den Grund: wegen des Regens (= weil es regnet). „trotz“ ist wie „trotzdem“: trotz der Kälte (= Es ist kalt. Trotzdem gehen wir raus). Nach beiden steht ein Nomen im Genitiv, kein Satz.",
+ "rule_en": "“wegen” gives the reason: wegen des Regens (= weil es regnet). “trotz” is like “trotzdem”: trotz der Kälte (= Es ist kalt. Trotzdem gehen wir raus). Both take a noun in the genitive, not a clause.",
  "pieces": [
   {
    "id": "grammar.case.genitive_preposition.grammar.scene.1",
@@ -61,63 +61,8 @@
          "word": "Regen[s]"
         }
        ],
-       "de": "der Regen: „des“, und das Nomen bekommt ein -s (oder -es: des Tages).",
-       "en": "der Regen: “des”, and the noun takes an -s (or -es: des Tages)."
-      }
-     },
-     {
-      "chip": "das Wetter",
-      "en": "We're staying here because of the weather.",
-      "words": [
-       {
-        "id": "k",
-        "t": "Wegen"
-       },
-       {
-        "id": "a",
-        "t": "de",
-        "join": true
-       },
-       {
-        "id": "s",
-        "t": "s"
-       },
-       {
-        "id": "n",
-        "t": "Wetter",
-        "join": true
-       },
-       {
-        "id": "e",
-        "t": "s"
-       },
-       {
-        "id": "v",
-        "t": "bleiben"
-       },
-       {
-        "id": "w",
-        "t": "wir"
-       },
-       {
-        "id": "h",
-        "t": "hier."
-       }
-      ],
-      "show": {
-       "sign": "light",
-       "words": [
-        {
-         "at": 1,
-         "word": "de[s]"
-        },
-        {
-         "at": 2,
-         "word": "Wetter[s]"
-        }
-       ],
-       "de": "das Wetter: genauso",
-       "en": "das Wetter: the same"
+       "de": "der Regen, das Wetter: „des“, und am Nomen steht ein -s (oder -es: des Tages).",
+       "en": "der Regen, das Wetter: “des”, and the noun takes an -s (or -es: des Tages)."
       }
      },
      {
@@ -167,6 +112,52 @@
       }
      },
      {
+      "chip": "die Feiertage",
+      "en": "We're staying here because of the public holidays.",
+      "words": [
+       {
+        "id": "k",
+        "t": "Wegen"
+       },
+       {
+        "id": "a",
+        "t": "de",
+        "join": true
+       },
+       {
+        "id": "s",
+        "t": "r"
+       },
+       {
+        "id": "n",
+        "t": "Feiertage"
+       },
+       {
+        "id": "v",
+        "t": "bleiben"
+       },
+       {
+        "id": "w",
+        "t": "wir"
+       },
+       {
+        "id": "h",
+        "t": "hier."
+       }
+      ],
+      "show": {
+       "sign": "light",
+       "words": [
+        {
+         "at": 1,
+         "word": "de[r]"
+        }
+       ],
+       "de": "die Feiertage (Plural): auch „der“, das Nomen bleibt gleich.",
+       "en": "die Feiertage (plural): “der” as well, and the noun stays the same."
+      }
+     },
+     {
       "chip": "trotz",
       "en": "We're going out despite the cold.",
       "words": [
@@ -212,8 +203,8 @@
          "word": "de[r]"
         }
        ],
-       "de": "trotz: Die Kälte hält uns nicht auf.",
-       "en": "trotz: the cold doesn't stop us."
+       "de": "Es ist kalt. Trotzdem gehen wir raus.",
+       "en": "It's cold, but we're going out anyway: “trotzdem”."
       }
      },
      {
@@ -258,7 +249,7 @@
          "word": "de[m]"
         }
        ],
-       "de": "Im Gespräch hört man oft den Dativ. Beim Schreiben nimm lieber den Genitiv.",
+       "de": "Im Gespräch hört man oft den Dativ. Nimm beim Schreiben lieber den Genitiv.",
        "en": "In conversation you often hear the dative. In writing, use the genitive."
       }
      }
@@ -335,13 +326,13 @@
    "v": 1,
    "role": "exercise",
    "data": {
-    "sentence": "Trotz ___ Verspätung waren wir pünktlich da.",
+    "sentence": "Trotz ___ Verspätung haben wir den Zug noch bekommen.",
     "options": [
      "der",
      "die",
      "des"
     ],
-    "en": "Despite the delay we got there on time.",
+    "en": "Despite the delay we still caught the train.",
     "show": {
      "sign": "link",
      "words": [

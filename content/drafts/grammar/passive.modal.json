@@ -92,8 +92,8 @@
          "word": "werden"
         }
        ],
-       "de": "„muss“ steht auf Position 2. Aus „wird“ wird „werden“, ganz am Ende.",
-       "en": "“muss” comes second. “wird” turns into “werden”, right at the end."
+       "de": "„muss“ steht auf Position 2. „wird“ geht ganz ans Ende und heißt dort „werden“.",
+       "en": "“muss” comes second. “wird” goes right to the end and is “werden” there."
       }
      },
      {
@@ -143,7 +143,7 @@
      },
      {
       "chip": "dürfen",
-      "en": "The bill mustn't be forgotten.",
+      "en": "The bill mustn't be paid in cash.",
       "words": [
        {
         "id": "d",
@@ -162,8 +162,12 @@
         "t": "nicht"
        },
        {
+        "id": "b",
+        "t": "bar"
+       },
+       {
         "id": "p",
-        "t": "vergessen"
+        "t": "bezahlt"
        },
        {
         "id": "w",
@@ -178,7 +182,7 @@
          "word": "darf"
         },
         {
-         "at": 5,
+         "at": 6,
          "word": "werden"
         }
        ],

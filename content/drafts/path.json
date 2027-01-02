@@ -7,7 +7,7 @@
  ],
  "phrases": [
   {"rule": "mood.konjunktiv", "unit": "wohnen", "why": "„Vorher wäre es mir lieber, …“, „Könnten Sie …?“ and „Am liebsten hätte ich …“ are learnt as a whole, to disagree and to ask politely."},
-  {"rule": "passive.werden", "unit": "wohnen", "why": "„Das Fenster im Bad wird … repariert.“ is only heard, from the property manager."},
+  {"rule": "passive.werden", "unit": "wohnen", "why": "„Das Fenster im Bad wird … repariert.“ is heard from the property manager. „Werden die Wände … gestrichen?“ is one of three replies to choose from: „streichen“ is a word of the unit, and the others don't fit."},
   {"rule": "case.genitive_preposition", "unit": "wohnen", "why": "„Wegen der Feiertage …“ is only heard, from the property manager."},
   {"rule": "case.genitive_preposition", "unit": "wohnung", "why": "„Sie kommen wegen der Anzeige, oder?“ is only heard, and looks like the dative they know."}
  ]

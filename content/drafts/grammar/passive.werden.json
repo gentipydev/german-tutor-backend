@@ -265,7 +265,7 @@
        "word": "[ge]liefer[t]"
       }
      ],
-     "de": "liefern: ge- vorne, am Ende -t",
+     "de": "liefern: vorne ge-, am Ende -t",
      "en": "liefern: ge- in front, -t at the end"
     }
    }
@@ -309,11 +309,11 @@
    "data": {
     "prompt": "Was ist richtig?",
     "options": [
-     "Der Kaffee wird Ihnen gleich gebracht.",
-     "Den Kaffee wird Ihnen gleich gebracht.",
-     "Der Kaffee wird Ihnen gleich bringen."
+     "Der Kaffee wird Ihnen aufs Zimmer gebracht.",
+     "Den Kaffee wird Ihnen aufs Zimmer gebracht.",
+     "Der Kaffee wird Ihnen aufs Zimmer bringen."
     ],
-    "en": "Your coffee will be with you in a moment.",
+    "en": "Your coffee will be brought to your room.",
     "show": {
      "sign": "bracket",
      "words": [
@@ -322,7 +322,7 @@
        "word": "wird"
       },
       {
-       "at": 5,
+       "at": 6,
        "word": "gebracht"
       }
      ],

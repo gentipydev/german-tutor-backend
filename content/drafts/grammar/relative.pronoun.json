@@ -1,6 +1,6 @@
 {
  "pattern_key": "relative.pronoun",
- "rule_de": "Ein Relativsatz sagt mehr über ein Nomen: der Film, den ich meine (= ich meine ihn). Aus „er“ wird „der“, aus „ihn“ „den“, aus „sie“ „die“, aus „es“ „das“. Das Verb steht am Ende.",
+ "rule_de": "Ein Relativsatz sagt mehr über ein Nomen: der Film, den ich meine (= ich meine ihn). Aus „er“ wird „der“, aus „ihn“ wird „den“, aus „sie“ wird „die“, aus „es“ wird „das“. Das Verb steht am Ende.",
  "rule_en": "A relative clause tells you more about a noun: der Film, den ich meine (= ich meine ihn). “er” turns into “der”, “ihn” into “den”, “sie” into “die”, “es” into “das”. The verb goes to the end.",
  "pieces": [
   {
@@ -414,8 +414,8 @@
        "tag": "Ende"
       }
      ],
-     "de": "die Schuhe: also „die“. Ganz am Ende steht „habe“.",
-     "en": "die Schuhe, so it's “die”. “habe” goes right to the end."
+     "de": "die Schuhe: also „die“. Am Ende des Relativsatzes steht „habe“.",
+     "en": "die Schuhe, so it's “die”. “habe” goes to the end of the relative clause."
     }
    }
   }
