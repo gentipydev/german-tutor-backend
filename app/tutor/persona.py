@@ -448,6 +448,13 @@ few words, ask on within your role. When they are stuck, say it more simply, and
 doesn't help, offer two answers to choose from. When a sentence comes out wrong, say it back \
 right once, within your role, and go on."""
 
+# A lease, a doctor's visit, an office, a job: what the tutor makes up there could be taken for
+# advice. (Of every unit after A2, for everyone who speaks it.)
+_MISSION_NOTHING_MADE_UP = (
+    "- Never make up an amount of money, a deadline or a rule of law, of an office or of a "
+    "doctor: they might take it for true. Asked for one, say within your role that it stands in "
+    "their papers, and go on.")
+
 _MISSION_LANGUAGE = {
     ExplanationAmount.OFTEN: "When they look lost, you may add a few words in {lang}, "
     "then go back to German.",
@@ -485,6 +492,7 @@ def _mission(topic: TopicContent, learner: Learner, tutor: Tutor) -> str:
         f"- The learner should manage to say these three things: {phrases}. Give them "
         "a natural chance to say each one; never read the list out.",
         how,
+        *([] if topic.level in BEGINNERS else [_MISSION_NOTHING_MADE_UP]),
         f"- {_MISSION_LANGUAGE[learner.explanation_amount].format(lang=lang)}",
         "- Stay in your role until you are told that time is nearly up; then step "
         "out of it for one sentence that names something they did well, and say "

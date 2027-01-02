@@ -336,6 +336,10 @@ def test_a_role_play_of_b1_has_something_at_stake():
     for level in ("A2", "B1", "C1"):
         assert "speak slowly and simply" in told(level, unit=a2)
         assert "with a will of your own" not in told(level, unit=a2)
+    # Nothing in one of B1 may be taken for advice, whoever speaks it.
+    rule = "Never make up an amount of money, a deadline or a rule of law"
+    assert all(rule in told(level, unit=unit) for level in ("A2", "B1", "C1"))
+    assert all(rule not in told(level, unit=a2) for level in ("A2", "B1", "C1"))
 
 
 def test_at_b1_ones_own_words_count_after_the_call():
