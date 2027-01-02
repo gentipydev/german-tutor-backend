@@ -25,14 +25,15 @@ _MAY_I = "-kann_ich/könnte_ich/muss_ich/darf_ich/soll_ich"
 # What a lease is about, and what makes a question of it ("Die Kaution?" is none).
 _LEASE = ("nebenkosten/kaution/kündig/miete./heizung/strom./wasser./müll/haustier/hund./katze/"
           "keller/garten/garage/küche/schlüssel/übergabe/streichen/hausordnung")
-_ASKS = ("was./wie./wann/wo./wer./warum/welche/ob./ist./sind./muss/kann./darf/gibt/kostet/"
-         "bedeutet/heißt/gehör/bekomm/brauch")
+_ASKS = ("was./wie./wann/wo./wer./warum/welche/ob./ist./sind./muss/kann./können_wir/"
+         "könnten_wir/darf/gibt/kostet/bedeutet/heißt/gehör/bekomm/brauch")
 
 WAYS: dict[str, tuple[str, ...]] = {
     # Wohnen
     "Ich habe noch eine Frage zu …": (
         "# ich/wir/mir frage./fragen. noch/eine/etwas/zwei/paar/kurz/mal/da."
-        " -haben_sie -hast_du -meine./meinen. -später/falls/wenn_ich_noch_fragen/wenn_ich_fragen",
+        " -haben_sie -hast_du -meine./meinen./gute_frage"
+        " -später/falls/wenn_ich_noch_fragen/wenn_ich_fragen",
         "# eine_frage noch/zu./zum./zur. -haben_sie -hast_du -später/falls/wenn_ich_noch_eine",
         "# ich wissen/wüsste noch/gern/genau",
         "# mich würde interess",
@@ -52,6 +53,10 @@ WAYS: dict[str, tuple[str, ...]] = {
         f" -egal/lieber_nach/lieber_später/{_RATHER_AFTER}/{_ELSE}",
         f"# {_BEFORE} will_das/möchte_das/möchte_es/hätte_das/hätte_es/brauche_das"
         " -egal/lesen./sehen./anschau/überleg",
+        f"?~# {_BEFORE} lieber/besser/schöner/sinnvoll -egal/{_ELSE} {_MAY_I}",
+        # "Mit einem kaputten Fenster ziehe ich ungern ein."
+        "~# kaputte/kaputtem/kaputtes/offene ziehe./ziehen./einziehen./einziehe."
+        " ungern/nicht_ein/nicht_gern/möchte_ich_nicht/will_ich_nicht",
         # "Nein, bitte vorher.": a few words are enough.
         f"~# {_BEFORE} bitte -egal/{_ELSE}/sagen/geben/schick/zeig/*vertrag {_MAY_I}",
         f"# {_BEFORE} repar/handwerker/gemacht./machen/macht./erledigt/fertig/ordnung/kommen/"
@@ -63,8 +68,10 @@ WAYS: dict[str, tuple[str, ...]] = {
         f"?~# {_BEFORE} es_möglich/das_möglich/auch_möglich/nicht_möglich/samstag_möglich/"
         f"einzug_möglich/übergabe_möglich -{_ELSE} {_MAY_I}",
         "# wenn_ich_einzieh/wenn_wir_einzieh/wenn_ich_komme./wenn_wir_kommen./beim_einzug/"
-        "zum_einzug fertig/repar/ordnung/gemacht./erledigt/zugeh/schließ"
-        f" wichtig/möcht/soll/muss./müss/will./wollen/gern/lieber/besser -egal {_MAY_I}",
+        "zum_einzug/wenn_ich_den_schlüssel/wenn_wir_den_schlüssel/wenn_ich_die_schlüssel/"
+        "wenn_wir_die_schlüssel fertig/repar/ordnung/gemacht./erledigt/zugeh/schließ"
+        " wichtig/möcht/soll/muss./müss/will./wollen/gern/lieber/am_liebsten/besser"
+        f" -egal {_MAY_I}",
         f"# {_AFTER} schlecht/schwierig/schwer./ungünstig/zu_spät/problem",
         f"# {_AFTER} nicht/nie/niemand/kein/keine/keinen geht./gut./passt/zeit./möglich/hause/da."
         " -vorher_/lieber_nach/besser_nach",
@@ -83,13 +90,15 @@ WAYS: dict[str, tuple[str, ...]] = {
         "?~# schriftlich -schon_schriftlich",
         "~# schwarz_auf_weiß -brauch",
         "# dazuschreib/aufschreib/hinschreib/hineinschreib/reinschreib/notier/ergänz/festhalt/"
-        "hinzufüg/dazufüg/einfüg könn/kann./bitte/möcht/würde/sollte/muss. -ich_mir",
+        "hinzufüg/dazufüg/einfüg könn/kann./bitte/möcht/würde/sollte/muss."
+        " -ich_mir/*nummer/adresse/telefon/namen.",
         "# schreib dazu./auf./hinein./rein./hin./drauf. -ich_schreibe"
         " -nummer/adresse/telefon/mail/namen.",
         "# füg dazu./hinzu./ein. -ich_füge",
-        f"# das. muss/soll/kann./könn rein./hinein. noch/da./fenster {_MAY_I}",
+        f"# das. muss/müsst/soll/kann./könn rein./hinein. noch/da./fenster {_MAY_I}",
+        "# zusatz könn/kann./bitte/möcht/hätte/machen./schreib -was./wo.",
         "# ein_satz/einen_satz/eine_zeile/eine_notiz könn/kann./bitte/möcht/muss./würde"
         " mach/schreib/dazu/rein./ergänz/einfüg -ich_mir/streich",
-        "# drinsteh/draufsteh/dabeisteh wenn./dass./soll/muss./möcht -schon/was./wo.",
+        "# drinsteh/draufsteh/dabeisteh wenn./sobald/dass./soll/muss./möcht -schon/was./wo.",
     ),
 }

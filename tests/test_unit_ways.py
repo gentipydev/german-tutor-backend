@@ -87,6 +87,9 @@ TRIED = {
             "Ich hab mir zu Hause was aufgeschrieben, das wollte ich Sie noch fragen: Bleibt die "
             "Küche in der Wohnung?",
             "Und dann noch eine Frage für die Garage, gehört die auch zum Vertrag?",
+            # A third one:
+            "Können wir noch mal kurz über die Kaution reden? Ich weiß nicht, ob ich die auf "
+            "einmal zahlen muss.",
         ],
         "wrong": [
             "Ich habe keine Fragen mehr.",
@@ -143,6 +146,7 @@ TRIED = {
             "Die Frage mit dem Strom haben Sie mir ja am Telefon schon beantwortet, danke.",
             "Die Kündigungsfrist steht auf Seite vier, das habe ich gesehen.",
             # Nothing is asked:
+            "Das ist eine gute Frage, das muss ich erst zu Hause besprechen.",
             "Dann melde ich den Strom selbst an.",
             "Das ist sicher kein Problem mit der Kaution.",
         ],
@@ -250,6 +254,13 @@ TRIED = {
             "Wäre es möglich, dass Sie das vorher reparieren?",
             "Ist das auch vor dem Einzug möglich?",
             "Am liebsten vor dem Einzug, weil ich ein Baby habe.",
+            # A third one who rents:
+            "Ist es nicht besser, wenn die Wohnung noch leer ist? Nachher sind meine Möbel da, "
+            "und er hat keinen Platz.",
+            "Mit einem kaputten Fenster ziehe ich ungern ein. Das ist Erdgeschoss, da kommt ja "
+            "jeder rein.",
+            "Am liebsten hätte ich das fertig, wenn wir den Schlüssel kriegen, danach haben wir "
+            "mit den Kisten und den Kindern genug zu tun.",
         ],
         "wrong": [
             "Nachher ist es mir lieber.",
@@ -309,7 +320,7 @@ TRIED = {
             "Ich ziehe lieber erst am Ersten ein, weil ich meine alte Wohnung noch so lange habe.",
             "Sagen Sie mir bitte vorher Bescheid, weil ich sonst nicht da bin.",
             "Das kleine Fenster kann ich auch selbst reparieren, das ist keine große Sache.",
-            # After "Aber er ruft Sie vorher an.":
+            # "vorher", but of something else:
             "Mir ist wichtig, dass er mich vorher anruft.",
             "Am besten rufen Sie mich vorher an.",
             "Kann er sich bitte vorher melden?",
@@ -397,6 +408,10 @@ TRIED = {
             "Machen wir das doch schwarz auf weiß, hier über der Unterschrift ist noch Platz.",
             "Ich unterschreibe gern, aber erst, wenn das mit dem Fenster da drinsteht.",
             "Bitte können Sie das notieren in der Vertrag, mit Datum und Unterschrift?",
+            # A third one:
+            "Ich unterschreibe sofort, sobald das mit dem Fenster da drinsteht.",
+            "Ist es möglich, dass wir machen einen Zusatz im Vertrag? Dann ist für alle klar.",
+            "Und wo steht das jetzt? Im Vertrag finde ich nichts davon, das müsste da noch rein.",
         ],
         "wrong": [
             "Wo steht das im Vertrag?",
@@ -432,6 +447,7 @@ TRIED = {
             "Schreiben Sie mir bitte eine Nachricht.",
             "Das haben wir schon schriftlich.",
             "Schreiben Sie mir Ihre Nummer auf?",
+            "Könnten Sie mir bitte Ihre Telefonnummer aufschreiben?",
             "Kann ich den Vertrag haben?",
             "Ich glaube Ihnen das.",
             "Ist gut, danke.",
@@ -451,6 +467,7 @@ TRIED = {
             "Wo muss ich denn unterschreiben, hier unten?",
             "Dann rufe ich Sie Ende des Monats noch mal an und erinnere Sie an das Fenster.",
             "Den Vertrag habe ich Ihnen gestern schon unterschrieben zurückgeschickt.",
+            "Gut, dann brauchen wir das nicht schriftlich.",
             # Of what is written there:
             "Ich habe gelesen, dass das schon drinsteht.",
             "Können Sie mir einen Satz erklären?",
