@@ -23,6 +23,11 @@ recogniser hears exactly the sentence. What came out wrong is read once more, an
 wrong twice stays without sound: it stands in wrong_twice.json among the takes, and isn't
 tried again until its line is taken out there.
 
+The takes of 1 and 2 January 2027, all 216, aren't GPT-Live's: OpenAI's speech model
+gpt-4o-mini-tts-2025-12-15 read them for a third of the price, in the same two voices and
+checked in the same way. OpenAI switches it off on 6 January 2027, so a sentence that is
+changed or new is read by this script, and may sound a little different from the others.
+
 The cleaning and the loudness are scripts/record_greetings.py's, as for every other clip.
 - takes: scripts/takes/appointments/<tutor>/<name>.wav and .words.json
 - masters: ../german-tutor-mobile/audio_masters/appointments/<name>.wav

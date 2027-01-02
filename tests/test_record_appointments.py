@@ -108,6 +108,17 @@ def test_a_session_has_one_voice_and_no_more_than_fits(ra):
     assert ra.expected(todo) < 1.0
 
 
+def test_every_take_has_the_name_of_what_it_says(ra):
+    """(The app finds a sentence only by that name: app/appointments/sound.py.)"""
+    takes = SCRIPTS / "takes" / ra.FOLDER
+    for tutor in (EMMA, NICO):
+        found = sorted((takes / tutor.id).glob("*.wav"))
+        assert len(found) > 90, "half of them each"
+        for take in found:
+            said = json.loads(take.with_suffix(".words.json").read_text())["line"]
+            assert ra.clip_name(said) == take.stem, take
+
+
 # ---- Recording --------------------------------------------------------------------------
 
 def test_what_is_heard_right_is_kept_under_its_name(ra):
